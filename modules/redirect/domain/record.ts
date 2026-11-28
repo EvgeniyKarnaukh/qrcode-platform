@@ -1,0 +1,60 @@
+/**
+ * The record the edge redirect layer reads for one short link.
+ * Stored in Cloudflare KV under `code:<slug>`; Supabase stays the source of truth.
+ * Bump `v` when the shape changes so old and new workers can tell records apart.
+ */
+export const REDIRECT_RECORD_VERSION = 1 as const;
+
+/**
+ * `active` and `archived` both resolve. Archive only hides a code from the
+ * dashboard. Only the statuses below stop a code, and each one is an explicit
+ * exception to the "your QR code will never stop working" promise:
+ * a refund, a payment dispute, or a block for abuse.
+ */
+export const CODE_STATUSES = [
+  "active",
+  "archived",
+  "blocked",
+  "refunded",
+  "disputed",
+] as const;
+export type CodeStatus = (typeof CODE_STATUSES)[number];
+
+export const CONTENT_TYPES = [
+  "url",
+  "text",
+  "wifi",
+  "vcard",
+  "email",
+  "phone",
+  "sms",
+  "whatsapp",
+  "location",
+] as const;
+export type ContentType = (typeof CONTENT_TYPES)[number];
+
+export interface RedirectRecord {
+  v: typeof REDIRECT_RECORD_VERSION;
+  codeId: string;
+  ownerId: string;
+  status: CodeStatus;
+  contentType: ContentType;
+  /** Absolute http(s) URL for `url` codes; null for content codes. */
+  destination: string | null;
+  /** ISO time of the last change in Supabase; used by the daily reconciliation. */
+  updatedAt: string;
+}
+
+export const kvKeyForSlug = (slug: string) => `code:${slug}`;
+
+export function parseRedirectRecord(raw: unknown): RedirectRecord | null {
+  if (typeof raw !== "object" || raw === null) return null;
+  const r = raw as Record<string, unknown>;
+  if (r.v !== REDIRECT_RECORD_VERSION) return null;
+  if (typeof r.codeId !== "string" || typeof r.ownerId !== "string") return null;
+  if (!CODE_STATUSES.includes(r.status as CodeStatus)) return null;
+  if (!CONTENT_TYPES.includes(r.contentType as ContentType)) return null;
+  if (r.destination !== null && typeof r.destination !== "string") return null;
+  if (typeof r.updatedAt !== "string") return null;
+  return r as unknown as RedirectRecord;
+}
