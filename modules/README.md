@@ -1,0 +1,23 @@
+# Modules
+
+Each folder is one module with a hard boundary. See `docs/adr/0001-modular-architecture.md`.
+
+Rules (enforced by ESLint where possible):
+
+1. Other code imports a module only through its public entry: `@/modules/<name>` (pure, safe anywhere, including the Cloudflare Worker) or `@/modules/<name>/server` (server-only code: database, Stripe, email).
+2. Inside a module: `domain/` (pure logic and types, no framework imports), `server/`, `ui/`, tests next to the code as `*.test.ts`. Keep folders one level deep, so relative imports never climb above the module root.
+3. A module changes only its own tables, through its own migrations. It reads other modules' data only through their public API.
+4. Access to paid features is decided by `entitlements` only (phase 3); modules ask it "may this user do X", they never check a plan themselves.
+5. Internal imports use relative paths with the `.ts` extension so the Node test runner and the Worker bundler resolve them without aliases.
+
+| Module | Phase | Status |
+| --- | --- | --- |
+| core | 0 | started |
+| redirect | 0–1 | domain rules + tests |
+| codes | 1 | validation rules + tests |
+| qr-render, auth, billing, analytics, notifications, marketing, admin, ui | 1 | planned |
+| migration | 2 | planned |
+| entitlements, bulk | 3 | planned |
+| workspaces | 4 | planned |
+| domains, white-label, api | 5 | planned |
+| gs1, i18n | 6 | planned |
