@@ -39,3 +39,9 @@ test("shortLinkUrl joins base and slug without double slashes", () => {
   assert.equal(shortLinkUrl("https://ltqr.net/", "abc2345"), "https://ltqr.net/abc2345");
   assert.equal(shortLinkUrl("https://site.test/qr", "abc2345"), "https://site.test/qr/abc2345");
 });
+
+test("a typo in the domain ending is caught before payment", () => {
+  assert.equal(getDestinationIssue("https://lifetimeqrcode.com2"), "incomplete-host");
+  assert.equal(getDestinationIssue("https://cafe.ie/menu"), null);
+  assert.equal(getDestinationIssue("https://xn--caf-dma.xn--p1ai"), null);
+});
