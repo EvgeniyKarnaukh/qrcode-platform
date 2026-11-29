@@ -20,8 +20,8 @@ function packLinks(): Partial<Record<WaitlistPlan, string>> {
   const links: Partial<Record<WaitlistPlan, string>> = {};
   for (const [sku, item] of Object.entries(SKUS)) {
     const codes = item.codes as number;
-    if (codes === 10) links.pack_10 = `/create?sku=${sku}`;
-    if (codes === 50) links.pack_50 = `/create?sku=${sku}`;
+    if (codes === 10) links.pack_10 = `/packs#${sku}`;
+    if (codes === 50) links.pack_50 = `/packs#${sku}`;
   }
   return links;
 }
