@@ -3,7 +3,8 @@ import { FreeGenerator } from "./_components/free-generator";
 import { site } from "./_lib/site";
 import { navLinkClass, SiteHeader } from "./_components/site-chrome";
 import { ShieldIcon } from "./_components/free-generator";
-import { CODEX_RULES as RULES, RULE_STATUS } from "./_lib/codex";
+import { CODEX_RULES, RULE_STATUS_CLASS } from "./_lib/codex";
+import codex from "@/messages/codex/en";
 
 const USES = [
   { title: "Restaurants", text: "Update the menu without reprinting table cards." },
@@ -95,48 +96,40 @@ export default function Home() {
               </span>
               <div className="flex flex-col gap-3">
                 <h2 id="promise-title" className="font-display text-[30px] leading-tight font-semibold text-evergreen-deep sm:text-4xl">
-                  Your QR code will never stop working. Even if you stop paying us.
+                  {codex.promiseTitle}
                 </h2>
-                <p className="max-w-[720px] text-lg text-evergreen-ink">
-                  Other generators switch codes off when a subscription ends, after the menu or the box is already
-                  printed. We do not. A paid code stops only if it is used for fraud, or the payment is refunded or
-                  disputed.
-                </p>
+                <p className="max-w-[720px] text-lg text-evergreen-ink">{codex.promiseText}</p>
               </div>
             </div>
 
             <div className="flex flex-col gap-2">
-              <h3 className="font-display text-2xl font-semibold">10 rules we hold ourselves to</h3>
-              <p className="max-w-[720px] text-muted">
-                There is no common standard for QR code companies, so we wrote our own. Each rule shows honestly
-                whether it is already in place.
-              </p>
+              <h3 className="font-display text-2xl font-semibold">{codex.rulesTitle}</h3>
+              <p className="max-w-[720px] text-muted">{codex.rulesLead}</p>
             </div>
             <ol className="grid grid-cols-1 gap-4 md:grid-cols-2">
-              {RULES.map((rule, index) => {
-                const status = RULE_STATUS[rule.status];
-                return (
-                  <li key={rule.title} className="flex gap-4 rounded-card border border-line bg-surface p-6">
-                    <span aria-hidden="true" className="font-display text-2xl font-semibold text-muted">
-                      {index + 1}
+              {CODEX_RULES.map((rule, index) => (
+                <li key={rule.id} className="flex gap-4 rounded-card border border-line bg-surface p-6">
+                  <span aria-hidden="true" className="font-display text-2xl font-semibold text-muted">
+                    {index + 1}
+                  </span>
+                  <div className="flex flex-col gap-1.5">
+                    <strong className="font-semibold">{codex.rules[rule.id].title}</strong>
+                    <span className="text-muted">{codex.rules[rule.id].text}</span>
+                    <span
+                      className={`mt-1 self-start rounded-full px-2.5 py-0.5 text-sm font-medium ${RULE_STATUS_CLASS[rule.status]}`}
+                    >
+                      {codex.status[rule.status]}
                     </span>
-                    <div className="flex flex-col gap-1.5">
-                      <strong className="font-semibold">{rule.title}</strong>
-                      <span className="text-muted">{rule.text}</span>
-                      <span className={`mt-1 self-start rounded-full px-2.5 py-0.5 text-sm font-medium ${status.className}`}>
-                        {status.label}
-                      </span>
-                    </div>
-                  </li>
-                );
-              })}
+                  </div>
+                </li>
+              ))}
             </ol>
             <div className="flex flex-wrap gap-x-8 gap-y-2">
               <Link href="/codex" className="w-fit font-semibold text-evergreen">
-                Read the full rules
+                {codex.readAll}
               </Link>
               <Link href="/pricing" className="w-fit font-semibold text-evergreen">
-                See prices: pay once, from €29
+                {codex.seePrices}
               </Link>
             </div>
           </div>

@@ -4,8 +4,12 @@ import Link from "next/link";
 import { useActionState, useRef, useState } from "react";
 import type { BillingPeriod, WaitlistPlan } from "@/modules/marketing";
 import { buttonPrimary, buttonSecondary, inputClass } from "../_components/site-chrome";
+import type { PricingMessages } from "@/messages/pricing/en";
+import { format } from "../_lib/format";
 import { joinWaitlistAction, type WaitlistState } from "./actions";
-import { DEFAULT_PERIOD, PACKS, PLAN_LABELS, SUBSCRIPTIONS } from "./plans";
+import { DEFAULT_PERIOD, PACKS, SUBSCRIPTIONS, WAITLIST_PLAN_ORDER } from "./plans";
+
+export type PlanChooserMessages = Pick<PricingMessages, "packs" | "subs" | "waitlist">;
 
 const priceText = "font-display font-semibold";
 const card = "flex flex-col gap-5 rounded-card border border-line bg-surface p-7 sm:p-8";
@@ -13,10 +17,12 @@ const card = "flex flex-col gap-5 rounded-card border border-line bg-surface p-7
 export function PlanChooser({
   singlePrice,
   packLinks,
+  t,
 }: {
   singlePrice: string;
   /** Checkout links for packs that are on sale. A pack without a link shows the waitlist. */
   packLinks: Partial<Record<WaitlistPlan, string>>;
+  t: PlanChooserMessages;
 }) {
   const [period, setPeriod] = useState<BillingPeriod>(DEFAULT_PERIOD);
   const [plan, setPlan] = useState<WaitlistPlan>("business");
@@ -33,20 +39,20 @@ export function PlanChooser({
     <div className="flex flex-col gap-16">
       <section aria-labelledby="packs" className="flex flex-col gap-6">
         <h2 id="packs" className="font-display text-[26px] font-semibold sm:text-[28px]">
-          Permanent codes, one-time payment
+          {t.packs.title}
         </h2>
         <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
           <article className={card}>
             <div className="flex flex-col gap-1">
-              <h3 className="text-xl font-semibold">One code</h3>
-              <span className="text-muted">For a single menu, sign or flyer</span>
+              <h3 className="text-xl font-semibold">{t.packs.singleName}</h3>
+              <span className="text-muted">{t.packs.singleAudience}</span>
             </div>
             <div className="flex items-baseline gap-2">
               <span className={`${priceText} text-5xl`}>{singlePrice}</span>
               <span className="text-muted">once</span>
             </div>
             <Link href="/create" className={`${buttonSecondary} mt-auto min-h-13 border-ink font-semibold`}>
-              Buy one code
+              {t.packs.buySingle}
             </Link>
           </article>
           {PACKS.map((pack) => {
@@ -58,12 +64,12 @@ export function PlanChooser({
               >
                 {pack.featured && (
                   <span className="self-start rounded-full bg-evergreen-soft px-3 py-1 text-sm font-semibold text-evergreen-deep">
-                    Best for small business
+                    {t.packs.featuredBadge}
                   </span>
                 )}
                 <div className="flex flex-col gap-1">
-                  <h3 className="text-xl font-semibold">Pack of {pack.codes}</h3>
-                  <span className="text-muted">{pack.note}</span>
+                  <h3 className="text-xl font-semibold">{format(t.packs.packName, { count: pack.codes })}</h3>
+                  <span className="text-muted">{t.packs[pack.noteKey]}</span>
                 </div>
                 <div className="flex items-baseline gap-2">
                   <span className={`${priceText} text-5xl`}>€{pack.price}</span>
@@ -71,11 +77,11 @@ export function PlanChooser({
                 </div>
                 {href ? (
                   <Link href={href} className={`${pack.featured ? buttonPrimary : buttonSecondary} mt-auto font-semibold`}>
-                    Buy {pack.codes} codes
+                    {format(t.packs.buyPack, { count: pack.codes })}
                   </Link>
                 ) : (
                   <button type="button" onClick={() => choose(pack.plan)} className={`${buttonSecondary} mt-auto`}>
-                    Coming soon. Tell me when
+                    {t.packs.comingSoon}
                   </button>
                 )}
               </article>
@@ -83,10 +89,9 @@ export function PlanChooser({
           })}
         </div>
         <ul className="grid grid-cols-1 gap-x-8 gap-y-2 px-2 text-ink-soft sm:grid-cols-2 lg:grid-cols-4">
-          <li>Edit the link any time after printing</li>
-          <li>Download PNG and SVG</li>
-          <li>No monthly fee, ever</li>
-          <li>Never expires, never paused</li>
+          {t.packs.included.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
         </ul>
       </section>
 
@@ -94,16 +99,13 @@ export function PlanChooser({
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="flex max-w-[640px] flex-col gap-1.5">
             <h2 id="subs" className="font-display text-[26px] font-semibold sm:text-[28px]">
-              For teams and agencies
+              {t.subs.title}
             </h2>
-            <p className="text-muted">
-              Monthly tools on top of permanent codes. Opening soon: join the waitlist and we will email you when they
-              open. If you cancel later, your codes keep working. Only the tools stop.
-            </p>
+            <p className="text-muted">{t.subs.lead}</p>
           </div>
           <div
             role="group"
-            aria-label="Billing period"
+            aria-label={t.subs.periodGroup}
             className="inline-flex rounded-control border border-line-strong bg-surface p-1"
           >
             {(["monthly", "yearly"] as const).map((value) => (
@@ -116,7 +118,7 @@ export function PlanChooser({
                   period === value ? "bg-ink text-white" : "text-ink"
                 }`}
               >
-                {value === "monthly" ? "Monthly" : "Yearly, 2 months free"}
+                {value === "monthly" ? t.subs.monthly : t.subs.yearly}
               </button>
             ))}
           </div>
@@ -124,6 +126,7 @@ export function PlanChooser({
         <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
           {SUBSCRIPTIONS.map((sub) => {
             const dark = sub.plan === "partner";
+            const text = t.subs[sub.plan];
             const showYearly = period === "yearly" && sub.yearly !== null;
             return (
               <article
@@ -133,25 +136,27 @@ export function PlanChooser({
                 }`}
               >
                 <div className="flex flex-col gap-1">
-                  <h3 className="text-xl font-semibold">{sub.name}</h3>
-                  <span className={dark ? "text-[#C9CEDA]" : "text-muted"}>{sub.audience}</span>
+                  <h3 className="text-xl font-semibold">{text.name}</h3>
+                  <span className={dark ? "text-[#C9CEDA]" : "text-muted"}>{text.audience}</span>
                 </div>
                 <div className="flex flex-col gap-0.5">
                   <div className="flex items-baseline gap-2">
-                    {sub.yearly === null && <span className="text-[#C9CEDA]">from</span>}
+                    {sub.yearly === null && <span className="text-[#C9CEDA]">{t.subs.from}</span>}
                     <span className={`${priceText} text-[40px]`}>€{showYearly ? sub.yearly : sub.monthly}</span>
                     <span className={dark ? "text-[#C9CEDA]" : "text-muted"}>
-                      {showYearly ? "per year" : "per month"}
+                      {showYearly ? t.subs.perYear : t.subs.perMonth}
                     </span>
                   </div>
                   {sub.yearly !== null && (
                     <span className="text-sm text-muted">
-                      {showYearly ? `or €${sub.monthly} per month` : `or €${sub.yearly} per year`}
+                      {showYearly
+                        ? format(t.subs.orPerMonth, { price: sub.monthly })
+                        : format(t.subs.orPerYear, { price: sub.yearly ?? "" })}
                     </span>
                   )}
                 </div>
                 <ul className={`flex list-disc flex-col gap-2 pl-5 ${dark ? "text-[#E4E7EE]" : "text-ink-soft"}`}>
-                  {sub.features.map((feature) => (
+                  {text.features.map((feature) => (
                     <li key={feature}>{feature}</li>
                   ))}
                 </ul>
@@ -162,7 +167,7 @@ export function PlanChooser({
                     dark ? "bg-white text-ink hover:bg-ground" : "bg-ink text-white hover:bg-ink-soft"
                   }`}
                 >
-                  {dark ? "Talk to us" : `Join the ${sub.name} waitlist`}
+                  {dark ? t.subs.talkToUs : format(t.subs.joinWaitlist, { plan: text.name })}
                 </button>
               </article>
             );
@@ -171,7 +176,7 @@ export function PlanChooser({
       </section>
 
       <div ref={formRef} id="waitlist" className="scroll-mt-6">
-        <WaitlistForm plan={plan} onPlanChange={setPlan} period={period} emailRef={emailRef} />
+        <WaitlistForm plan={plan} onPlanChange={setPlan} period={period} emailRef={emailRef} t={t.waitlist} />
       </div>
     </div>
   );
@@ -182,7 +187,9 @@ function WaitlistForm({
   onPlanChange,
   period,
   emailRef,
+  t,
 }: {
+  t: PlanChooserMessages["waitlist"];
   plan: WaitlistPlan;
   onPlanChange: (plan: WaitlistPlan) => void;
   period: BillingPeriod;
@@ -197,20 +204,16 @@ function WaitlistForm({
     >
       <div className="flex flex-col gap-3">
         <h2 id="waitlist-title" className="font-display text-[26px] font-semibold">
-          Join the waitlist
+          {t.title}
         </h2>
-        <p className="text-muted">
-          Tell us which plan you need. We will write once when it opens, and we use your answer to decide what to build
-          first. No other emails.
-        </p>
+        <p className="text-muted">{t.lead}</p>
       </div>
 
       {state.joined ? (
         <div role="status" className="flex flex-col gap-2 self-center">
-          <strong className="text-lg">You are on the list</strong>
+          <strong className="text-lg">{t.joinedTitle}</strong>
           <p className="text-muted">
-            We will email <strong className="text-ink">{state.joined.email}</strong> when{" "}
-            {PLAN_LABELS[state.joined.plan]} opens. You can ask us to remove you at any time.
+            {format(t.joinedText, { email: state.joined.email, plan: t.planLabels[state.joined.plan] })}
           </p>
         </div>
       ) : (
@@ -224,7 +227,7 @@ function WaitlistForm({
           </div>
 
           <label htmlFor="waitlist-plan" className="text-sm font-medium">
-            Plan
+            {t.plan}
           </label>
           <select
             id="waitlist-plan"
@@ -233,15 +236,15 @@ function WaitlistForm({
             onChange={(event) => onPlanChange(event.target.value as WaitlistPlan)}
             className={inputClass}
           >
-            {(Object.keys(PLAN_LABELS) as WaitlistPlan[]).map((value) => (
+            {WAITLIST_PLAN_ORDER.map((value) => (
               <option key={value} value={value}>
-                {PLAN_LABELS[value]}
+                {t.planLabels[value]}
               </option>
             ))}
           </select>
 
           <label htmlFor="waitlist-email" className="text-sm font-medium">
-            Work email
+            {t.email}
           </label>
           <input
             ref={emailRef}
@@ -257,7 +260,7 @@ function WaitlistForm({
           />
 
           <label htmlFor="waitlist-company" className="text-sm font-medium">
-            Company <span className="font-normal text-muted">(optional)</span>
+            {t.company} <span className="font-normal text-muted">{t.optional}</span>
           </label>
           <input
             id="waitlist-company"
@@ -269,14 +272,18 @@ function WaitlistForm({
           />
 
           <span id="waitlist-help" role="status" className={`text-sm ${state.error ? "text-alert" : "text-muted"}`}>
-            {state.error ?? (
+            {state.error ? (
+              t.errors[state.error]
+            ) : (
               <>
-                We keep your email only for this. See our <Link href="/privacy">privacy notice</Link>.
+                {t.privacyBefore}
+                <Link href="/privacy">{t.privacyLink}</Link>
+                {t.privacyAfter}
               </>
             )}
           </span>
           <button type="submit" disabled={pending} className={buttonPrimary}>
-            {pending ? "Saving…" : "Join the waitlist"}
+            {pending ? t.submitting : t.submit}
           </button>
         </form>
       )}
