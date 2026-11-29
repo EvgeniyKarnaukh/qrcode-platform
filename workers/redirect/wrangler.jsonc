@@ -1,9 +1,9 @@
 {
   // Redirect layer for /qr/<slug>. See docs/adr/0002-redirects-on-cloudflare.md.
-  // KV namespace ids and queue names are filled in once the Cloudflare account exists.
-  // Production routes are added at the domain switch (phase 2), not before.
+  // Production serves the printed short links on ltqr.net (ADR 0004). Queues are created by the deploy workflow.
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "qrcode-redirect",
+  "account_id": "cdf3567f0ffad0ba625c4c50fb814836",
   "main": "src/index.ts",
   "compatibility_date": "2026-11-01",
   "observability": { "enabled": true },
@@ -11,13 +11,14 @@
     "staging": {
       "name": "qrcode-redirect-staging",
       "vars": { "ORIGIN_URL": "https://qrcode-platform-sigma.vercel.app" },
-      "kv_namespaces": [{ "binding": "CODES", "id": "TODO_STAGING_KV_NAMESPACE_ID" }],
+      "kv_namespaces": [{ "binding": "CODES", "id": "c60d443190934fa3b7f4c4815daf8ee4" }],
       "queues": { "producers": [{ "binding": "SCANS", "queue": "qrcode-scans-staging" }] }
     },
     "production": {
       "name": "qrcode-redirect",
-      "vars": { "ORIGIN_URL": "https://qrcode-platform-sigma.vercel.app", "SHORT_HOSTS": "ltqr.net" },
-      "kv_namespaces": [{ "binding": "CODES", "id": "TODO_PRODUCTION_KV_NAMESPACE_ID" }],
+      "vars": { "ORIGIN_URL": "https://lifetimeqrcode.com", "SHORT_HOSTS": "ltqr.net" },
+      "routes": [{ "pattern": "ltqr.net", "custom_domain": true }],
+      "kv_namespaces": [{ "binding": "CODES", "id": "c4c4a97304be4a48a86d9c31a87e4796" }],
       "queues": { "producers": [{ "binding": "SCANS", "queue": "qrcode-scans" }] }
     }
   }
