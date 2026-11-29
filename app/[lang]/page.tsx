@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { FreeGenerator } from "./_components/free-generator";
-import { site } from "./_lib/site";
-import { navLinkClass, SiteHeader } from "./_components/site-chrome";
+import { FreeGenerator } from "@/app/_components/free-generator";
+import { site } from "@/app/_lib/site";
+import { navLinkClass, SiteHeader } from "@/app/_components/site-chrome";
 
 const USES = [
   { title: "Restaurants", text: "Update the menu without reprinting table cards." },

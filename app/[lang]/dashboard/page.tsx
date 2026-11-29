@@ -4,8 +4,8 @@ import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { getCurrentUser } from "@/modules/auth/server";
 import { listCodesForOwner, shortLinkPartsFor } from "@/modules/codes/server";
-import { buttonPrimary, navLinkClass, SiteFooter, SiteHeader } from "../_components/site-chrome";
-import { requestOrigin } from "../_lib/origin";
+import { buttonPrimary, navLinkClass, SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
+import { requestOrigin } from "@/app/_lib/origin";
 import { CodeCard } from "./code-card";
 
 export const metadata: Metadata = {

@@ -1,0 +1,40 @@
+/**
+ * Which languages the site speaks and how they appear in URLs.
+ * English is the default and has no prefix (/create); every other language does (/de/create).
+ * To add a language: put it in LOCALES, add its files under messages/<namespace>/, and it goes live.
+ */
+export const LOCALES = ["en"] as const;
+export type Locale = (typeof LOCALES)[number];
+export const DEFAULT_LOCALE: Locale = "en";
+
+/** Names shown in the language switcher, in their own language. */
+export const LOCALE_NAMES: Record<Locale, string> = { en: "English" };
+
+export function isLocale(value: string | undefined | null): value is Locale {
+  return typeof value === "string" && (LOCALES as readonly string[]).includes(value);
+}
+
+/** A site path for this language: href("de", "/create") is "/de/create", English stays "/create". */
+export function href(locale: Locale, path: string): string {
+  const clean = path.startsWith("/") ? path : `/${path}`;
+  if (locale === DEFAULT_LOCALE) return clean;
+  return clean === "/" ? `/${locale}` : `/${locale}${clean}`;
+}
+
+/** Splits "/de/create" into { locale: "de", path: "/create" }. A path without a known prefix is English. */
+export function splitLocale(pathname: string): { locale: Locale; path: string; prefixed: boolean } {
+  const first = pathname.split("/")[1];
+  if (isLocale(first)) {
+    const rest = pathname.slice(first.length + 1);
+    return { locale: first, path: rest === "" ? "/" : rest, prefixed: true };
+  }
+  return { locale: DEFAULT_LOCALE, path: pathname, prefixed: false };
+}
+
+/** hreflang map for page metadata: every language version of a path, plus x-default. */
+export function languageAlternates(path: string): Record<string, string> {
+  const map: Record<string, string> = {};
+  for (const locale of LOCALES) map[locale] = href(locale, path);
+  map["x-default"] = href(DEFAULT_LOCALE, path);
+  return map;
+}

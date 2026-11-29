@@ -3,16 +3,16 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { fulfillCheckoutSession } from "@/modules/billing/server";
 import { shortLinkPartsFor } from "@/modules/codes/server";
-import { CodePicture } from "../../_components/code-picture";
-import { buttonPrimary, buttonSecondary, SiteFooter, SiteHeader } from "../../_components/site-chrome";
-import { requestOrigin } from "../../_lib/origin";
+import { CodePicture } from "@/app/_components/code-picture";
+import { buttonPrimary, buttonSecondary, SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
+import { requestOrigin } from "@/app/_lib/origin";
 
 export const metadata: Metadata = {
   title: "Your permanent QR code | Lifetime QR Code",
   robots: { index: false },
 };
 
-export default function DonePage({ searchParams }: PageProps<"/create/done">) {
+export default function DonePage({ searchParams }: PageProps<"/[lang]/create/done">) {
   return (
     <div className="flex min-h-screen flex-col bg-ground">
       <SiteHeader />
@@ -26,7 +26,7 @@ export default function DonePage({ searchParams }: PageProps<"/create/done">) {
   );
 }
 
-async function Result({ searchParams }: { searchParams: PageProps<"/create/done">["searchParams"] }) {
+async function Result({ searchParams }: { searchParams: PageProps<"/[lang]/create/done">["searchParams"] }) {
   const { session_id } = await searchParams;
   const sessionId = typeof session_id === "string" ? session_id : "";
   const result = sessionId ? await fulfillCheckoutSession(sessionId) : { state: "not-found" as const };

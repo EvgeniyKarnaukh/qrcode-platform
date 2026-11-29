@@ -2,8 +2,8 @@
 
 import { useActionState, useState } from "react";
 import { saveCode, setArchived, type EditState } from "./actions";
-import { CodePicture } from "../_components/code-picture";
-import { buttonPrimary, buttonSecondary, inputClass } from "../_components/site-chrome";
+import { CodePicture } from "@/app/_components/code-picture";
+import { buttonPrimary, buttonSecondary, inputClass } from "@/app/_components/site-chrome";
 
 export interface CardCode {
   id: string;

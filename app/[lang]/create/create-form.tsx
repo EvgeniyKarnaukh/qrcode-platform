@@ -2,7 +2,7 @@
 
 import { useActionState } from "react";
 import { startCheckout, type CreateState } from "./actions";
-import { buttonPrimary, inputClass } from "../_components/site-chrome";
+import { buttonPrimary, inputClass } from "@/app/_components/site-chrome";
 
 export function CreateForm({ price }: { price: string }) {
   const [state, action, pending] = useActionState<CreateState, FormData>(startCheckout, {});
