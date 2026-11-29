@@ -2,6 +2,8 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createRandomSlug, getSlugIssue, normalizeSlug } from "./slug.ts";
 import { getDestinationIssue, normalizeHttpUrl } from "./destination.ts";
+import { normalizeName } from "./name.ts";
+import { shortLinkUrl } from "./short-link.ts";
 
 test("normalizeSlug keeps only a-z, 0-9 and single dashes", () => {
   assert.equal(normalizeSlug("  Café Menu!! 2026 "), "caf-menu-2026");
@@ -25,4 +27,21 @@ test("destinations get https by default and must be complete http urls", () => {
   assert.equal(getDestinationIssue(""), "empty");
   assert.equal(getDestinationIssue("menu"), "incomplete-host");
   assert.equal(getDestinationIssue("x".repeat(2049)), "too-long");
+});
+
+test("normalizeName trims, collapses spaces and drops empty names", () => {
+  assert.equal(normalizeName("  Table   cards  "), "Table cards");
+  assert.equal(normalizeName("   "), null);
+  assert.equal(normalizeName("x".repeat(200))?.length, 120);
+});
+
+test("shortLinkUrl joins base and slug without double slashes", () => {
+  assert.equal(shortLinkUrl("https://ltqr.net/", "abc2345"), "https://ltqr.net/abc2345");
+  assert.equal(shortLinkUrl("https://site.test/qr", "abc2345"), "https://site.test/qr/abc2345");
+});
+
+test("a typo in the domain ending is caught before payment", () => {
+  assert.equal(getDestinationIssue("https://lifetimeqrcode.com2"), "incomplete-host");
+  assert.equal(getDestinationIssue("https://cafe.ie/menu"), null);
+  assert.equal(getDestinationIssue("https://xn--caf-dma.xn--p1ai"), null);
 });

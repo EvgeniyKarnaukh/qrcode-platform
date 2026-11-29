@@ -24,6 +24,7 @@ function setup(kv: Record<string, unknown>) {
     CODES: { get: async (key: string) => kv[key] ?? null },
     SCANS: { send: async (m: ScanMessage) => void sent.push(m) },
     ORIGIN_URL: "https://origin.test",
+    SHORT_HOSTS: "ltqr.net",
   } as unknown as Env;
   const ctx = { waitUntil: (p: Promise<unknown>) => void waits.push(p) } as unknown as ExecutionContext;
   return { env, ctx, sent, waits, originCalls };
@@ -67,4 +68,29 @@ test("a failing scan queue never breaks the redirect", async () => {
   const res = await handleRequest(new Request("https://qr.test/qr/menu-2026"), s.env, s.ctx);
   await Promise.all(s.waits);
   assert.equal(res.status, 302);
+});
+
+test("the short domain serves /<slug> from the same KV record", async () => {
+  const s = setup({ "code:menu-2026": record });
+  const res = await handleRequest(new Request("https://ltqr.net/menu-2026"), s.env, s.ctx);
+  assert.equal(res.status, 302);
+  assert.equal(res.headers.get("location"), "https://example.com/menu");
+});
+
+test("a short-domain KV miss reaches the app fallback at /qr/<slug>", async () => {
+  const s = setup({});
+  await handleRequest(new Request("https://ltqr.net/abc2345"), s.env, s.ctx);
+  assert.deepEqual(s.originCalls, ["https://origin.test/qr/abc2345"]);
+});
+
+test("other paths on the short domain go to the app unchanged", async () => {
+  const s = setup({});
+  await handleRequest(new Request("https://ltqr.net/favicon.ico"), s.env, s.ctx);
+  assert.deepEqual(s.originCalls, ["https://origin.test/favicon.ico"]);
+});
+
+test("root paths on the main site are never treated as codes", async () => {
+  const s = setup({ "code:pricing": record });
+  await handleRequest(new Request("https://lifetimeqrcode.com/pricing"), s.env, s.ctx);
+  assert.deepEqual(s.originCalls, ["https://origin.test/pricing"]);
 });

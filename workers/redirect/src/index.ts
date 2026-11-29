@@ -18,9 +18,16 @@ export interface Env {
   SCANS: Queue<ScanMessage>;
   /** The Next.js app on Vercel; serves content pages and the KV-miss fallback. */
   ORIGIN_URL: string;
+  /** Comma-separated short-link hosts that serve `/<slug>`, e.g. "ltqr.net". */
+  SHORT_HOSTS?: string;
 }
 
-const SLUG_PATH = /^\/qr\/([a-z0-9-]{1,48})\/?$/;
+/**
+ * `/qr/<slug>` on the main domain (old printed codes) and `/<slug>` on the
+ * short domain ltqr.net (new codes). Both map to the same KV record.
+ */
+const QR_PATH = /^\/qr\/([a-z0-9-]{1,48})\/?$/;
+const SHORT_PATH = /^\/([a-z0-9-]{1,48})\/?$/;
 
 export async function handleRequest(
   request: Request,
@@ -28,7 +35,9 @@ export async function handleRequest(
   ctx: ExecutionContext,
 ): Promise<Response> {
   const url = new URL(request.url);
-  const match = SLUG_PATH.exec(url.pathname.toLowerCase());
+  const path = url.pathname.toLowerCase();
+  // Root slugs only on the short domain, so site pages like /pricing are never treated as codes.
+  const match = QR_PATH.exec(path) ?? (isShortHost(url.hostname, env) ? SHORT_PATH.exec(path) : null);
   if (request.method !== "GET" && request.method !== "HEAD") return passToOrigin(request, env);
   if (!match) return passToOrigin(request, env);
 
@@ -40,7 +49,7 @@ export async function handleRequest(
   }
 
   // KV miss or unreadable record: the app reads Supabase and refills KV.
-  if (!record) return passToOrigin(request, env);
+  if (!record) return passToOrigin(request, env, `/qr/${match[1]}`);
 
   const decision = resolveRedirect(record);
   switch (decision.kind) {
@@ -52,12 +61,19 @@ export async function handleRequest(
       });
     case "content":
       ctx.waitUntil(recordScan(env, record, request));
-      return passToOrigin(request, env);
+      return passToOrigin(request, env, `/qr/${match[1]}`);
     case "unavailable":
       return unavailablePage();
     case "not-found":
-      return passToOrigin(request, env);
+      return passToOrigin(request, env, `/qr/${match[1]}`);
   }
+}
+
+function isShortHost(hostname: string, env: Env): boolean {
+  return (env.SHORT_HOSTS ?? "")
+    .split(",")
+    .map((h) => h.trim().toLowerCase())
+    .includes(hostname.toLowerCase());
 }
 
 async function recordScan(env: Env, record: RedirectRecord, request: Request) {
@@ -75,9 +91,9 @@ async function recordScan(env: Env, record: RedirectRecord, request: Request) {
   }
 }
 
-function passToOrigin(request: Request, env: Env): Promise<Response> {
+function passToOrigin(request: Request, env: Env, path?: string): Promise<Response> {
   const url = new URL(request.url);
-  const target = new URL(url.pathname + url.search, env.ORIGIN_URL);
+  const target = new URL((path ?? url.pathname) + url.search, env.ORIGIN_URL);
   return fetch(new Request(target, request));
 }
 

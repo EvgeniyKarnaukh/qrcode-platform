@@ -20,6 +20,9 @@ export function getDestinationIssue(value: string): DestinationIssue | null {
     const parsed = new URL(normalizeHttpUrl(value));
     if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return "not-http";
     if (!parsed.hostname.includes(".") && parsed.hostname !== "localhost") return "incomplete-host";
+    // A typo like "yourcafe.com2" would print a code that never opens: the last label must be a real TLD shape.
+    const tld = parsed.hostname.split(".").pop() ?? "";
+    if (parsed.hostname !== "localhost" && !/^([a-z]{2,63}|xn--[a-z0-9-]{1,59})$/i.test(tld)) return "incomplete-host";
     return null;
   } catch {
     return "invalid";
