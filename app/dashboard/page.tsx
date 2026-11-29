@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
+import receiptMessages from "@/messages/receipts/en";
 import { getCurrentUser } from "@/modules/auth/server";
 import { creditBalance } from "@/modules/billing/server";
 import { finishCodesPaidWithCredits } from "@/modules/bulk/server";
@@ -24,6 +25,9 @@ export default function DashboardPage() {
         </Link>
         <Link href="/dashboard/bulk" className={navLinkClass}>
           Make many
+        </Link>
+        <Link href="/dashboard/receipts" className={navLinkClass}>
+          {receiptMessages.nav}
         </Link>
         <form action="/auth/sign-out" method="post">
           <button type="submit" className={`${navLinkClass} cursor-pointer`}>

@@ -19,7 +19,8 @@ Rules (enforced by ESLint where possible):
 | auth | 1 | one-time email link (Supabase Auth), accounts for guest buyers |
 | billing | 1 | Stripe Checkout €29 single code and packs of 10 (€199) / 50 (€690), code credits ledger, webhook, refunds/disputes |
 | bulk | 1 | many codes from credits: pasted list, CSV import, ZIP export (SVG + CSV) |
-| analytics, notifications, marketing, admin, ui | 1 | planned |
+| notifications | 1 | branded email blocks, Resend sender, PNG for emails, Supabase sign-in templates |
+| analytics, marketing, admin, ui | 1 | planned |
 | migration | 2 | planned |
 | entitlements | 3 | planned |
 | workspaces | 4 | planned |
