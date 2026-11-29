@@ -13,7 +13,7 @@ export async function POST(request: Request) {
   }
 
   try {
-    await handleStripeEvent(event);
+    await handleStripeEvent(event, { siteOrigin: new URL(request.url).origin });
   } catch (error) {
     console.error(`[stripe] ${event.type} ${event.id} failed`, error);
     return new Response("retry later", { status: 500 });

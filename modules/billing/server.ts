@@ -3,3 +3,5 @@ export type { FulfillResult } from "./server/checkout.ts";
 export { fulfillCheckoutSession, startPackCheckout, startPermanentCodeCheckout } from "./server/checkout.ts";
 export { codeIdsPaidWithCredits, creditBalance, spendCreditsForCodes } from "./server/credits.ts";
 export { handleStripeEvent, verifyStripeEvent } from "./server/webhook.ts";
+export type { PurchaseEmailResult, ReceiptSummary } from "./server/receipts.ts";
+export { getReceiptForUser, listReceiptsForUser, sendPurchaseConfirmation } from "./server/receipts.ts";

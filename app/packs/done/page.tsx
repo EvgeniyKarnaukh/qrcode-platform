@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { after } from "next/server";
 import { Suspense } from "react";
 import { getCurrentUser } from "@/modules/auth/server";
-import { creditBalance, fulfillCheckoutSession } from "@/modules/billing/server";
+import { creditBalance, fulfillCheckoutSession, sendPurchaseConfirmation } from "@/modules/billing/server";
+import { requestOrigin } from "../../_lib/origin";
 import { buttonPrimary, buttonSecondary, SiteFooter, SiteHeader } from "../../_components/site-chrome";
 
 export const metadata: Metadata = {
@@ -28,6 +30,13 @@ async function Result({ searchParams }: { searchParams: PageProps<"/packs/done">
   const { session_id } = await searchParams;
   const sessionId = typeof session_id === "string" ? session_id : "";
   const result = sessionId ? await fulfillCheckoutSession(sessionId) : { state: "not-found" as const };
+  if (result.state === "paid" || result.state === "paid-pack") {
+    // Fallback for the webhook (previews have none): sends the confirmation once, after the page is out.
+    const origin = await requestOrigin();
+    after(() =>
+      sendPurchaseConfirmation(sessionId, origin).catch((error) => console.error("[email] purchase email failed", error)),
+    );
+  }
 
   if (result.state === "processing") {
     return (
