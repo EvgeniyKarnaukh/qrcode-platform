@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { getCurrentUser } from "@/modules/auth/server";
 import { getDestinationIssue, normalizeHttpUrl, normalizeName } from "@/modules/codes";
 import { updateOwnedCode } from "@/modules/codes/server";
-import { destinationMessage } from "../_lib/messages";
+import { destinationMessage } from "@/app/_lib/messages";
 
 export interface EditState {
   error?: string;
@@ -24,7 +24,7 @@ export async function saveCode(codeId: string, _prev: EditState, form: FormData)
     name: normalizeName(String(form.get("name") ?? "")),
   });
   if (!updated) return { error: "This code cannot be changed. Contact support if this is unexpected." };
-  revalidatePath("/dashboard");
+  revalidatePath("/[lang]/dashboard", "page");
   return { saved: true };
 }
 
@@ -33,5 +33,5 @@ export async function setArchived(codeId: string, archived: boolean): Promise<vo
   const user = await getCurrentUser();
   if (!user) return;
   await updateOwnedCode(user.id, codeId, { status: archived ? "archived" : "active" });
-  revalidatePath("/dashboard");
+  revalidatePath("/[lang]/dashboard", "page");
 }
