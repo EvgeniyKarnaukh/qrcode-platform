@@ -1,6 +1,8 @@
-/** Placeholders until the brand and legal pages are decided. One place to change them. */
+/** Brand and company facts used across the site. One place to change them. */
 export const site = {
-  brandName: "[Brand name]",
+  brandName: "Lifetime QR Code",
+  /** Canonical origin of the public site (www redirects here). */
+  url: "https://lifetimeqrcode.com",
   company: "Axion Web Studio Ltd, Ireland",
   /** Plan price of one permanent code, incl. VAT. */
   permanentPrice: "€29",

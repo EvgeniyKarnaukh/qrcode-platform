@@ -1,14 +1,18 @@
 import type { Metadata } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
+import { site } from "./_lib/site";
 import "./globals.css";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin", "latin-ext", "cyrillic"] });
 const spaceGrotesk = Space_Grotesk({ variable: "--font-space-grotesk", subsets: ["latin", "latin-ext"] });
 
 export const metadata: Metadata = {
-  title: "Free QR code generator: website, Wi-Fi, WhatsApp, no sign-up",
+  metadataBase: new URL(site.url),
+  title: `Free QR code generator: website, Wi-Fi, WhatsApp, no sign-up | ${site.brandName}`,
   description:
     "Make a free QR code for a website, Wi-Fi, contact card or WhatsApp. Download PNG or SVG, no sign-up, no watermark. Need to change the link after printing? Make it permanent.",
+  alternates: { canonical: "/" },
+  openGraph: { siteName: site.brandName, url: "/", type: "website" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

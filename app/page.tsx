@@ -15,10 +15,6 @@ const FAQ = [
     a: "Yes. No sign-up, no watermark, no limit on downloads. The link is stored in the picture itself, so it works without us.",
   },
   {
-    q: "What if your company closes?",
-    a: "[Escrow or handover policy, to be written with legal.]",
-  },
-  {
     q: "Is there really no subscription?",
     a: "Yes. A permanent code is a one-time payment. Teams can choose a monthly plan for extra features.",
   },
