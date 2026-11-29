@@ -1,7 +1,6 @@
 name: Deploy redirect worker
 
-# Manual until the Cloudflare account, KV namespaces and queues exist
-# (see workers/redirect/wrangler.jsonc). Production deploys come with the domain switch in phase 2.
+# Manual. Production serves ltqr.net (custom domain, see workers/redirect/wrangler.jsonc).
 on:
   workflow_dispatch:
     inputs:
@@ -25,9 +24,19 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm test
+      - name: Ensure scan queue exists
+        working-directory: workers/redirect
+        run: |
+          queue=qrcode-scans${{ inputs.environment == 'staging' && '-staging' || '' }}
+          if pnpm exec wrangler queues info "$queue" >/dev/null 2>&1; then
+            echo "Queue $queue exists"
+          else
+            pnpm exec wrangler queues create "$queue"
+          fi
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       - name: Deploy
         working-directory: workers/redirect
         run: pnpm exec wrangler deploy --env ${{ inputs.environment }}
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
