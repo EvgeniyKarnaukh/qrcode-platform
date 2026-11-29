@@ -1,69 +1,144 @@
-import Image from "next/image";
+import Link from "next/link";
+import { FreeGenerator } from "./_components/free-generator";
+import { site } from "./_lib/site";
+
+const USES = [
+  { title: "Restaurants", text: "Update the menu without reprinting table cards." },
+  { title: "Packaging", text: "One code on the box, years of shelf life." },
+  { title: "Agencies", text: "Manage client codes in one place, 10 or 50 at a time." },
+  { title: "Events and signs", text: "Point the same poster at this year's programme." },
+];
+
+const FAQ = [
+  {
+    q: "Is the free code really free?",
+    a: "Yes. No sign-up, no watermark, no limit on downloads. The link is stored in the picture itself, so it works without us.",
+  },
+  {
+    q: "What if your company closes?",
+    a: "[Escrow or handover policy, to be written with legal.]",
+  },
+  {
+    q: "Is there really no subscription?",
+    a: "Yes. A permanent code is a one-time payment. Teams can choose a monthly plan for extra features.",
+  },
+  {
+    q: "Can I move my free code to a permanent one?",
+    a: "A free code holds the link itself, so it cannot be edited. A permanent code is a new picture you print once.",
+  },
+];
+
+function LogoMark() {
+  return (
+    <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" className="flex-none">
+      <rect width="32" height="32" rx="6" fill="#141B2B" />
+      <path
+        fill="#FFFFFF"
+        d="M6 6h8v8H6zm2 2v4h4V8zM18 6h8v8h-8zm2 2v4h4V8zM6 18h8v8H6zm2 2v4h4v-4zM18 18h3v3h-3zm5 0h3v3h-3zm-5 5h3v3h-3zm5 0h3v3h-3z"
+      />
+    </svg>
+  );
+}
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+    <div className="min-h-screen bg-ground">
+      <header className="border-b border-line">
+        <nav
+          aria-label="Main"
+          className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-4 px-6 py-4"
+        >
+          <Link href="/" className="flex items-center gap-2.5 text-ink no-underline">
+            <LogoMark />
+            <span className="font-display text-lg font-semibold">{site.brandName}</span>
+          </Link>
+          <div className="flex flex-wrap items-center gap-2">
+            <a href="#permanent" className="px-3 py-2.5 font-medium text-ink no-underline hover:text-evergreen">
+              Free or permanent
+            </a>
+            <a href="#uses" className="px-3 py-2.5 font-medium text-ink no-underline hover:text-evergreen">
+              For business
+            </a>
+            <a href="#faq" className="px-3 py-2.5 font-medium text-ink no-underline hover:text-evergreen">
+              Questions
+            </a>
+          </div>
+        </nav>
+      </header>
+
+      <main>
+        <section className="mx-auto max-w-[1200px] px-6 pt-14 pb-18">
+          <FreeGenerator />
+        </section>
+
+        <section id="permanent" aria-labelledby="how" className="scroll-mt-4 border-t border-line bg-surface">
+          <div className="mx-auto flex max-w-[1200px] flex-col gap-8 px-6 py-18">
+            <h2 id="how" className="font-display text-[30px] font-semibold sm:text-4xl">
+              Free or permanent. Your choice.
+            </h2>
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+              <div className="flex flex-col gap-3 rounded-card border border-line p-7">
+                <h3 className="text-xl font-semibold">Free static code</h3>
+                <p className="text-muted">The link is baked into the picture. Great for things you will never change.</p>
+                <ul className="flex list-disc flex-col gap-1.5 pl-5">
+                  <li>Unlimited downloads, PNG and SVG</li>
+                  <li>No sign-up, no watermark</li>
+                  <li>Cannot be edited after printing</li>
+                </ul>
+              </div>
+              <div className="flex flex-col gap-3 rounded-card border-2 border-evergreen p-7">
+                <h3 className="text-xl font-semibold">Permanent dynamic code, {site.permanentPrice} once</h3>
+                <p className="text-muted">The picture points to us, we forward to your link. Change it any time.</p>
+                <ul className="flex list-disc flex-col gap-1.5 pl-5">
+                  <li>Edit the destination after printing</li>
+                  <li>Scan counts by day, country and device</li>
+                  <li>Works forever, written into our terms</li>
+                </ul>
+                <p className="mt-auto inline-flex w-fit items-center rounded-full border border-line-strong px-3 py-1 text-sm font-medium text-ink-soft">
+                  Coming soon
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="uses" aria-labelledby="who" className="scroll-mt-4 border-t border-line">
+          <div className="mx-auto flex max-w-[1200px] flex-col gap-8 px-6 py-18">
+            <h2 id="who" className="font-display text-[30px] font-semibold sm:text-4xl">
+              Made for print that lasts
+            </h2>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {USES.map((use) => (
+                <div key={use.title} className="flex flex-col gap-2 rounded-card border border-line bg-surface p-6">
+                  <strong className="font-semibold">{use.title}</strong>
+                  <span className="text-muted">{use.text}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="faq" aria-labelledby="faq-title" className="scroll-mt-4 border-t border-line bg-surface">
+          <div className="mx-auto flex max-w-[800px] flex-col gap-4 px-6 py-18">
+            <h2 id="faq-title" className="mb-2 font-display text-[30px] font-semibold sm:text-4xl">
+              Questions
+            </h2>
+            {FAQ.map((item) => (
+              <details key={item.q} className="border-b border-line py-4">
+                <summary className="cursor-pointer text-[17px] font-semibold">{item.q}</summary>
+                <p className="mt-3 text-muted">{item.a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
       </main>
+
+      <footer className="border-t border-line">
+        <div className="mx-auto flex max-w-[1200px] flex-wrap justify-between gap-6 px-6 py-8 text-sm text-muted">
+          <span>{site.company}</span>
+          <span>Free static codes work without us. Nothing to sign up for.</span>
+        </div>
+      </footer>
     </div>
   );
 }

@@ -15,7 +15,8 @@ Rules (enforced by ESLint where possible):
 | core | 0 | started |
 | redirect | 0–1 | domain rules + tests |
 | codes | 1 | validation rules + tests |
-| qr-render, auth, billing, analytics, notifications, marketing, admin, ui | 1 | planned |
+| qr-render | 1 | free static payloads (Wi-Fi, vCard, WhatsApp), matrix, SVG + decode tests |
+| auth, billing, analytics, notifications, marketing, admin, ui | 1 | planned |
 | migration | 2 | planned |
 | entitlements, bulk | 3 | planned |
 | workspaces | 4 | planned |
