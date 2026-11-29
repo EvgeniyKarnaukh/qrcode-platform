@@ -5,10 +5,12 @@ import { getCurrentUser } from "@/modules/auth/server";
 import { startPermanentCodeCheckout } from "@/modules/billing/server";
 import { getDestinationIssue, normalizeHttpUrl, normalizeName } from "@/modules/codes";
 import { requestOrigin } from "../_lib/origin";
+import { site } from "../_lib/site";
 import { destinationMessage } from "../_lib/messages";
 
 export interface CreateState {
   error?: string;
+  consentError?: string;
   destination?: string;
   name?: string;
 }
@@ -20,6 +22,13 @@ export async function startCheckout(_prev: CreateState, form: FormData): Promise
   if (issue) {
     return { error: destinationMessage(issue) || "Enter the link your code should open.", destination: rawDestination, name: rawName };
   }
+  if (form.get("consent") !== "on") {
+    return {
+      consentError: "Please tick the box to confirm. We can only deliver the code right away with your agreement.",
+      destination: rawDestination,
+      name: rawName,
+    };
+  }
 
   let url: string;
   try {
@@ -28,6 +37,7 @@ export async function startCheckout(_prev: CreateState, form: FormData): Promise
       name: normalizeName(rawName),
       siteOrigin: await requestOrigin(),
       user: await getCurrentUser(),
+      consent: { termsVersion: site.termsVersion, acceptedAt: new Date().toISOString() },
     });
   } catch (error) {
     console.error("[create] checkout failed", error);

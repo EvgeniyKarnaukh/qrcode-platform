@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { FreeGenerator } from "./_components/free-generator";
 import { site } from "./_lib/site";
-import { navLinkClass, SiteHeader } from "./_components/site-chrome";
+import { navLinkClass, SiteFooter, SiteHeader } from "./_components/site-chrome";
 
 const USES = [
   { title: "Restaurants", text: "Update the menu without reprinting table cards." },
@@ -113,12 +113,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="border-t border-line">
-        <div className="mx-auto flex max-w-[1200px] flex-wrap justify-between gap-6 px-6 py-8 text-sm text-muted">
-          <span>{site.company}</span>
-          <span>Free static codes work without us. Nothing to sign up for.</span>
-        </div>
-      </footer>
+      <SiteFooter tagline="Free static codes work without us. Nothing to sign up for." />
     </div>
   );
 }

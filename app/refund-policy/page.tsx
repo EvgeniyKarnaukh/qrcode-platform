@@ -1,0 +1,62 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { formatLegalDate, LegalPage } from "../_components/legal-page";
+import { site } from "../_lib/site";
+
+export const metadata: Metadata = {
+  title: `Refund policy | ${site.brandName}`,
+  description: "If your code does not work because of us and we cannot fix it, you get your money back.",
+  alternates: { canonical: "/refund-policy" },
+};
+
+export default function RefundPolicyPage() {
+  return (
+    <LegalPage title="Refund policy" updated={formatLegalDate(site.termsVersion)}>
+      <p>
+        <strong>
+          If your code does not work because of a fault on our side and we cannot fix it, you get your money back.
+        </strong>
+      </p>
+
+      <h2>When we refund</h2>
+      <p>
+        Tell us about the problem at <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a>, with the email
+        you paid with and the short link of the code. If the code does not open because of a fault on our side and we
+        cannot fix it within 5 working days of your report, we refund the full amount, at any time after purchase.
+      </p>
+
+      <h2>When we do not refund</h2>
+      <p>
+        Your code is delivered the moment you pay, so we do not refund for a change of mind. Most problems do not need
+        a refund anyway:
+      </p>
+      <ul>
+        <li>a wrong or broken destination link: change it in your dashboard, the printed code stays the same;</li>
+        <li>a website you link to is down: the code still works and will open it again once it is back;</li>
+        <li>a code blocked for abuse under section 5 of the <Link href="/terms">terms</Link>.</li>
+      </ul>
+
+      <h2>What happens to a refunded code</h2>
+      <p>
+        A refunded code stops redirecting, because it is no longer paid for. This is one of the three exceptions to
+        our promise listed in the <Link href="/terms">terms</Link>.
+      </p>
+
+      <h2>Packs of codes</h2>
+      <p>The same rule applies to each code created from a pack.</p>
+
+      <h2>Chargebacks</h2>
+      <p>
+        Please write to us before disputing a payment with your bank. While a dispute is open the code is paused. If
+        the dispute is closed in our favour, the code works again.
+      </p>
+
+      <h2>Your legal rights</h2>
+      <p>
+        When you buy, you ask us to deliver the code right away and confirm that the statutory 14-day right of
+        withdrawal for digital content ends at delivery. This policy does not limit your other rights as a consumer,
+        including your rights if the code is faulty.
+      </p>
+    </LegalPage>
+  );
+}
