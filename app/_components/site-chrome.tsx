@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import chrome from "@/messages/site-chrome/en";
 import { site } from "../_lib/site";
 
 export function LogoMark() {
@@ -39,6 +40,14 @@ export function SiteFooter() {
       <div className="mx-auto flex max-w-[1200px] flex-wrap justify-between gap-6 px-6 py-8 text-sm text-muted">
         <span>{site.company}</span>
         <span>Paid codes keep working even if you stop paying us.</span>
+        <nav aria-label="About us" className="flex flex-wrap gap-x-5 gap-y-2">
+          <Link href="/codex" className="text-muted underline-offset-4 hover:text-ink">
+            {chrome.footer.codex}
+          </Link>
+          <Link href="/support" className="text-muted underline-offset-4 hover:text-ink">
+            {chrome.footer.support}
+          </Link>
+        </nav>
       </div>
     </footer>
   );
