@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: `Free QR code generator: website, Wi-Fi, WhatsApp, no sign-up | ${site.brandName}`,
   description:
-    "Make a free QR code for a website, Wi-Fi, contact card or WhatsApp. Download PNG or SVG, no sign-up, no watermark. Need to change the link after printing? Make it permanent.",
+    "Free QR codes for links, Wi-Fi, contacts, WhatsApp, email, SMS and maps. PNG, SVG or print-ready PDF, no sign-up, no watermark. Need to edit after printing? Make it permanent.",
   alternates: { canonical: "/" },
   openGraph: { siteName: site.brandName, url: "/", type: "website" },
 };
