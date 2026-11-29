@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { fulfillCheckoutSession } from "@/modules/billing/server";
-import { shortLinkFor } from "@/modules/codes/server";
+import { shortLinkPartsFor } from "@/modules/codes/server";
 import { CodePicture } from "../../_components/code-picture";
 import { buttonPrimary, buttonSecondary, SiteFooter, SiteHeader } from "../../_components/site-chrome";
 import { requestOrigin } from "../../_lib/origin";
@@ -59,7 +59,7 @@ async function Result({ searchParams }: { searchParams: PageProps<"/create/done"
   }
 
   const { code, email } = result;
-  const link = shortLinkFor(await requestOrigin(), code.slug);
+  const { link, qrText } = shortLinkPartsFor(await requestOrigin(), code.slug);
   return (
     <div className="flex flex-col gap-8">
       <div className="flex flex-col gap-3">
@@ -73,7 +73,7 @@ async function Result({ searchParams }: { searchParams: PageProps<"/create/done"
         </p>
       </div>
       <div className="grid grid-cols-1 gap-8 rounded-card border border-line bg-surface p-6 sm:grid-cols-[280px_1fr] sm:p-8">
-        <CodePicture text={link} filename={`qr-${code.slug}`} />
+        <CodePicture text={qrText} filename={`qr-${code.slug}`} />
         <div className="flex flex-col gap-4">
           <div>
             <span className="text-sm text-muted">Short link inside the code</span>

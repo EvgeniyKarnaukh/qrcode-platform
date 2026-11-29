@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { createRandomSlug, getSlugIssue, normalizeSlug } from "./slug.ts";
 import { getDestinationIssue, normalizeHttpUrl } from "./destination.ts";
 import { normalizeName } from "./name.ts";
-import { shortLinkUrl } from "./short-link.ts";
+import { shortLinkQrText, shortLinkUrl } from "./short-link.ts";
 
 test("normalizeSlug keeps only a-z, 0-9 and single dashes", () => {
   assert.equal(normalizeSlug("  Café Menu!! 2026 "), "caf-menu-2026");
@@ -44,4 +44,9 @@ test("a typo in the domain ending is caught before payment", () => {
   assert.equal(getDestinationIssue("https://lifetimeqrcode.com2"), "incomplete-host");
   assert.equal(getDestinationIssue("https://cafe.ie/menu"), null);
   assert.equal(getDestinationIssue("https://xn--caf-dma.xn--p1ai"), null);
+});
+
+test("shortLinkQrText upper-cases only short-domain links", () => {
+  assert.equal(shortLinkQrText("https://ltqr.net/z8te8pw", true), "HTTPS://LTQR.NET/Z8TE8PW");
+  assert.equal(shortLinkQrText("https://site.test/qr/z8te8pw", false), "https://site.test/qr/z8te8pw");
 });

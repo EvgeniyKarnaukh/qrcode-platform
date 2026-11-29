@@ -3,7 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { getCurrentUser } from "@/modules/auth/server";
-import { listCodesForOwner, shortLinkFor } from "@/modules/codes/server";
+import { listCodesForOwner, shortLinkPartsFor } from "@/modules/codes/server";
 import { buttonPrimary, navLinkClass, SiteFooter, SiteHeader } from "../_components/site-chrome";
 import { requestOrigin } from "../_lib/origin";
 import { CodeCard } from "./code-card";
@@ -63,7 +63,7 @@ async function Codes() {
     name: c.name,
     destination: c.destination,
     status: c.status,
-    link: shortLinkFor(origin, c.slug),
+    ...shortLinkPartsFor(origin, c.slug),
     createdAt: c.createdAt,
   });
 

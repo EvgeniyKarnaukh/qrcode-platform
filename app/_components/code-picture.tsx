@@ -1,12 +1,25 @@
 "use client";
 
 import { useMemo } from "react";
-import { createMatrix, DEFAULT_COLORS, matrixToPath, QUIET_ZONE } from "@/modules/qr-render";
+import { createMatrix, DEFAULT_COLORS, matrixToPath, QUIET_ZONE, type ErrorCorrection } from "@/modules/qr-render";
 import { downloadPng, downloadSvg } from "../_lib/qr-download";
 
-/** The QR picture of a permanent code plus PNG and SVG downloads. */
-export function CodePicture({ text, filename, size = 280 }: { text: string; filename: string; size?: number }) {
-  const matrix = useMemo(() => createMatrix(text), [text]);
+/**
+ * The QR picture of a permanent code plus PNG and SVG downloads.
+ * Printed codes use level Q: they survive wear, and the upper-case short link keeps them small.
+ */
+export function CodePicture({
+  text,
+  filename,
+  size = 280,
+  ecc = "Q",
+}: {
+  text: string;
+  filename: string;
+  size?: number;
+  ecc?: ErrorCorrection;
+}) {
+  const matrix = useMemo(() => createMatrix(text, ecc), [text, ecc]);
   const side = matrix.size + QUIET_ZONE * 2;
   const path = useMemo(() => matrixToPath(matrix), [matrix]);
   return (
