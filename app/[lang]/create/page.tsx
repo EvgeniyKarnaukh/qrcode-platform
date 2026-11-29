@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { formatPrice, SKUS } from "@/modules/billing";
-import { navLinkClass, SiteFooter, SiteHeader } from "../_components/site-chrome";
-import { ShieldIcon } from "../_components/free-generator";
+import { navLinkClass, SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
+import { ShieldIcon } from "@/app/_components/free-generator";
 import { CreateForm } from "./create-form";
 
 export const metadata: Metadata = {
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 
 const price = formatPrice(SKUS.permanent_single.amount, SKUS.permanent_single.currency);
 
-export default function CreatePage({ searchParams }: PageProps<"/create">) {
+export default function CreatePage({ searchParams }: PageProps<"/[lang]/create">) {
   return (
     <div className="flex min-h-screen flex-col bg-ground">
       <SiteHeader>
@@ -58,7 +58,7 @@ export default function CreatePage({ searchParams }: PageProps<"/create">) {
   );
 }
 
-async function CanceledNotice({ searchParams }: { searchParams: PageProps<"/create">["searchParams"] }) {
+async function CanceledNotice({ searchParams }: { searchParams: PageProps<"/[lang]/create">["searchParams"] }) {
   const { canceled } = await searchParams;
   if (!canceled) return null;
   return (

@@ -4,8 +4,8 @@ import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/modules/auth/server";
 import { startPermanentCodeCheckout } from "@/modules/billing/server";
 import { getDestinationIssue, normalizeHttpUrl, normalizeName } from "@/modules/codes";
-import { requestOrigin } from "../_lib/origin";
-import { destinationMessage } from "../_lib/messages";
+import { requestOrigin } from "@/app/_lib/origin";
+import { destinationMessage } from "@/app/_lib/messages";
 
 export interface CreateState {
   error?: string;

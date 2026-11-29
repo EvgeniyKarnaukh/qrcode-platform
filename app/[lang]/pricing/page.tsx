@@ -1,42 +1,48 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { formatPrice, SKUS } from "@/modules/billing";
+import { SKUS } from "@/modules/billing";
+import { formatPrice, languageAlternates } from "@/modules/i18n";
+import { getHref, getLocale, getMessages } from "@/modules/i18n/server";
+import messages from "@/messages/pricing";
 import type { WaitlistPlan } from "@/modules/marketing";
-import { navLinkClass, SiteFooter, SiteHeader } from "../_components/site-chrome";
-import { ShieldIcon } from "../_components/free-generator";
+import { navLinkClass, SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
+import { ShieldIcon } from "@/app/_components/free-generator";
 import { PlanChooser } from "./plan-chooser";
-import t from "@/messages/pricing/en";
 
-export const metadata: Metadata = {
-  title: t.meta.title,
-  description: t.meta.description,
-  alternates: { canonical: "/pricing" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getMessages(messages);
+  return {
+    title: t.meta.title,
+    description: t.meta.description,
+    alternates: { canonical: "/pricing", languages: languageAlternates("/pricing") },
+  };
+}
 
 const single = SKUS.permanent_single;
 
 /** A pack goes on sale as soon as billing has a product with that many codes. */
-function packLinks(): Partial<Record<WaitlistPlan, string>> {
+function packLinks(to: (path: string) => string): Partial<Record<WaitlistPlan, string>> {
   const links: Partial<Record<WaitlistPlan, string>> = {};
   for (const [sku, item] of Object.entries(SKUS)) {
     const codes = item.codes as number;
-    if (codes === 10) links.pack_10 = `/packs#${sku}`;
-    if (codes === 50) links.pack_50 = `/packs#${sku}`;
+    if (codes === 10) links.pack_10 = to(`/packs#${sku}`);
+    if (codes === 50) links.pack_50 = to(`/packs#${sku}`);
   }
   return links;
 }
 
-export default function PricingPage() {
+export default async function PricingPage() {
+  const [t, to, locale] = await Promise.all([getMessages(messages), getHref(), getLocale()]);
   return (
     <div className="flex min-h-screen flex-col bg-ground">
       <SiteHeader>
-        <Link href="/pricing" aria-current="page" className={`${navLinkClass} font-semibold underline underline-offset-6`}>
+        <Link href={to("/pricing")} aria-current="page" className={`${navLinkClass} font-semibold underline underline-offset-6`}>
           {t.nav.pricing}
         </Link>
-        <Link href="/" className={navLinkClass}>
+        <Link href={to("/")} className={navLinkClass}>
           {t.nav.freeGenerator}
         </Link>
-        <Link href="/dashboard" className={navLinkClass}>
+        <Link href={to("/dashboard")} className={navLinkClass}>
           {t.nav.myCodes}
         </Link>
       </SiteHeader>
@@ -52,8 +58,9 @@ export default function PricingPage() {
         </div>
 
         <PlanChooser
-          singlePrice={formatPrice(single.amount, single.currency)}
-          packLinks={packLinks()}
+          singlePrice={formatPrice(locale, single.amount, single.currency.toUpperCase())}
+          packLinks={packLinks(to)}
+          hrefs={{ create: to("/create"), privacy: to("/privacy") }}
           t={{ packs: t.packs, subs: t.subs, waitlist: t.waitlist }}
         />
 
@@ -67,7 +74,7 @@ export default function PricingPage() {
             </h2>
             <p className="text-evergreen-ink">
               {t.promise.text}{" "}
-              <Link href="/codex" className="text-evergreen-ink">
+              <Link href={to("/codex")} className="text-evergreen-ink">
                 {t.promise.rulesLink}
               </Link>
               .

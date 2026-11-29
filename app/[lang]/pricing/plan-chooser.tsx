@@ -3,9 +3,9 @@
 import Link from "next/link";
 import { useActionState, useRef, useState } from "react";
 import type { BillingPeriod, WaitlistPlan } from "@/modules/marketing";
-import { buttonPrimary, buttonSecondary, inputClass } from "../_components/site-chrome";
-import type { PricingMessages } from "@/messages/pricing/en";
-import { format } from "../_lib/format";
+import { buttonPrimary, buttonSecondary, inputClass } from "@/app/_components/site-chrome";
+import { format } from "@/modules/i18n";
+import type { PricingMessages } from "@/messages/pricing";
 import { joinWaitlistAction, type WaitlistState } from "./actions";
 import { DEFAULT_PERIOD, PACKS, SUBSCRIPTIONS, WAITLIST_PLAN_ORDER } from "./plans";
 
@@ -17,8 +17,10 @@ const card = "flex flex-col gap-5 rounded-card border border-line bg-surface p-7
 export function PlanChooser({
   singlePrice,
   packLinks,
+  hrefs,
   t,
 }: {
+  hrefs: { create: string; privacy: string };
   singlePrice: string;
   /** Checkout links for packs that are on sale. A pack without a link shows the waitlist. */
   packLinks: Partial<Record<WaitlistPlan, string>>;
@@ -51,7 +53,7 @@ export function PlanChooser({
               <span className={`${priceText} text-5xl`}>{singlePrice}</span>
               <span className="text-muted">once</span>
             </div>
-            <Link href="/create" className={`${buttonSecondary} mt-auto min-h-13 border-ink font-semibold`}>
+            <Link href={hrefs.create} className={`${buttonSecondary} mt-auto min-h-13 border-ink font-semibold`}>
               {t.packs.buySingle}
             </Link>
           </article>
@@ -176,7 +178,7 @@ export function PlanChooser({
       </section>
 
       <div ref={formRef} id="waitlist" className="scroll-mt-6">
-        <WaitlistForm plan={plan} onPlanChange={setPlan} period={period} emailRef={emailRef} t={t.waitlist} />
+        <WaitlistForm plan={plan} onPlanChange={setPlan} period={period} emailRef={emailRef} t={t.waitlist} privacyHref={hrefs.privacy} />
       </div>
     </div>
   );
@@ -188,8 +190,10 @@ function WaitlistForm({
   period,
   emailRef,
   t,
+  privacyHref,
 }: {
   t: PlanChooserMessages["waitlist"];
+  privacyHref: string;
   plan: WaitlistPlan;
   onPlanChange: (plan: WaitlistPlan) => void;
   period: BillingPeriod;
@@ -277,7 +281,7 @@ function WaitlistForm({
             ) : (
               <>
                 {t.privacyBefore}
-                <Link href="/privacy">{t.privacyLink}</Link>
+                <Link href={privacyHref}>{t.privacyLink}</Link>
                 {t.privacyAfter}
               </>
             )}

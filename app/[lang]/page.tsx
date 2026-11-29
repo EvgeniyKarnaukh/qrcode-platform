@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { FreeGenerator } from "./_components/free-generator";
-import { site } from "./_lib/site";
-import { navLinkClass, SiteHeader } from "./_components/site-chrome";
-import { ShieldIcon } from "./_components/free-generator";
-import { CODEX_RULES, RULE_STATUS_CLASS } from "./_lib/codex";
-import codex from "@/messages/codex/en";
+import { FreeGenerator, ShieldIcon } from "@/app/_components/free-generator";
+import { site } from "@/app/_lib/site";
+import { navLinkClass, SiteHeader } from "@/app/_components/site-chrome";
+import { CODEX_RULES, RULE_STATUS_CLASS } from "@/app/_lib/codex";
+import { getHref, getMessages } from "@/modules/i18n/server";
+import codexMessages from "@/messages/codex";
 
 const USES = [
   { title: "Restaurants", text: "Update the menu without reprinting table cards." },
@@ -28,11 +28,13 @@ const FAQ = [
   },
 ];
 
-export default function Home() {
+export default async function Home() {
+  const codex = await getMessages(codexMessages);
+  const to = await getHref();
   return (
     <div className="min-h-screen bg-ground">
       <SiteHeader>
-        <Link href="/pricing" className={navLinkClass}>
+        <Link href={to("/pricing")} className={navLinkClass}>
           Pricing
         </Link>
         <a href="#promise" className={navLinkClass}>
@@ -44,7 +46,7 @@ export default function Home() {
         <a href="#faq" className={navLinkClass}>
           Questions
         </a>
-        <Link href="/dashboard" className={navLinkClass}>
+        <Link href={to("/dashboard")} className={navLinkClass}>
           My codes
         </Link>
       </SiteHeader>
@@ -78,7 +80,7 @@ export default function Home() {
                   <li>Works forever, written into our terms</li>
                 </ul>
                 <Link
-                  href="/create"
+                  href={to("/create")}
                   className="mt-auto inline-flex min-h-12 w-fit items-center justify-center rounded-control bg-evergreen px-5 font-semibold text-white no-underline hover:bg-evergreen-deep"
                 >
                   Make a permanent code, {site.permanentPrice}
@@ -125,10 +127,10 @@ export default function Home() {
               ))}
             </ol>
             <div className="flex flex-wrap gap-x-8 gap-y-2">
-              <Link href="/codex" className="w-fit font-semibold text-evergreen">
+              <Link href={to("/codex")} className="w-fit font-semibold text-evergreen">
                 {codex.readAll}
               </Link>
-              <Link href="/pricing" className="w-fit font-semibold text-evergreen">
+              <Link href={to("/pricing")} className="w-fit font-semibold text-evergreen">
                 {codex.seePrices}
               </Link>
             </div>

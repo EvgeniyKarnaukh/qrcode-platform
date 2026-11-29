@@ -2,10 +2,10 @@
  * The 10 rules (draft 1.0 from the business plan): order and honest status.
  * Texts live in messages/codex. Mark a rule "live" only when the product really does it.
  */
-import type { CodexMessages } from "@/messages/codex/en";
+import type en from "@/messages/codex/en";
 
 export type RuleStatus = "live" | "with-plans" | "building";
-export type RuleId = keyof CodexMessages["rules"];
+export type RuleId = keyof (typeof en)["rules"];
 
 export const RULE_STATUS_CLASS: Record<RuleStatus, string> = {
   live: "bg-evergreen-soft text-evergreen-deep",
