@@ -61,7 +61,7 @@ async function Result({ searchParams }: { searchParams: PageProps<"/create/done"
   const { code, email } = result;
   const { link, qrText } = shortLinkPartsFor(await requestOrigin(), code.slug);
   return (
-    <div className="flex flex-col gap-8">
+    <div className="flex flex-col gap-8" data-testid="code-ready" data-slug={code.slug}>
       <div className="flex flex-col gap-3">
         <p className="w-fit rounded-full bg-evergreen-soft px-3 py-1 text-sm font-semibold text-evergreen-deep">
           Paid. Thank you!
@@ -77,13 +77,15 @@ async function Result({ searchParams }: { searchParams: PageProps<"/create/done"
         <div className="flex flex-col gap-4">
           <div>
             <span className="text-sm text-muted">Short link inside the code</span>
-            <p className="font-mono text-[17px] break-all">{link}</p>
+            <p className="font-mono text-[17px] break-all" data-testid="short-link">
+              {link}
+            </p>
           </div>
           <p className="text-[15px] text-ink-soft">
             To edit the link or see this code later, sign in with <strong>{email}</strong>. We send a one-time link, no
             password needed.
           </p>
-          <Link href={`/login?email=${encodeURIComponent(email)}`} className={buttonPrimary}>
+          <Link href={`/login?email=${encodeURIComponent(email)}`} className={buttonPrimary} data-testid="open-dashboard">
             Open my dashboard
           </Link>
         </div>

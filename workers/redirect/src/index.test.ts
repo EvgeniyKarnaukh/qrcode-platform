@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { handleRequest, type Env, type ScanMessage } from "./index.ts";
+import { CRON_JOBS, handleRequest, handleScheduled, type Env, type ScanMessage } from "./index.ts";
 
 const record = {
   v: 1,
@@ -104,4 +104,44 @@ test("root paths on the main site are never treated as codes", async () => {
   const s = setup({ "code:pricing": record });
   await handleRequest(new Request("https://lifetimeqrcode.com/pricing"), s.env, s.ctx);
   assert.deepEqual(s.originCalls, ["https://origin.test/pricing"]);
+});
+
+test("/__health answers from KV without calling the app", async () => {
+  const s = setup({ "health:edge": { reconciledAt: "2026-11-29T03:17:00.000Z" } });
+  const res = await handleRequest(new Request("https://ltqr.net/__health"), s.env, s.ctx);
+  assert.equal(res.status, 200);
+  assert.deepEqual(await res.json(), { ok: true, reconciledAt: "2026-11-29T03:17:00.000Z" });
+  assert.equal(s.originCalls.length, 0);
+});
+
+test("/__health fails when KV cannot be read", async () => {
+  const s = setup({});
+  (s.env as unknown as { CODES: { get: () => Promise<never> } }).CODES.get = async () => {
+    throw new Error("kv down");
+  };
+  const res = await handleRequest(new Request("https://ltqr.net/__health"), s.env, s.ctx);
+  assert.equal(res.status, 503);
+});
+
+test("cron calls the app's edge-sync job with the shared secret", async () => {
+  const calls: { url: string; auth: string | null }[] = [];
+  globalThis.fetch = (async (input: string | URL, init?: RequestInit) => {
+    calls.push({ url: String(input), auth: new Headers(init?.headers).get("authorization") });
+    return new Response("{}", { status: 200 });
+  }) as typeof fetch;
+  const env = { ORIGIN_URL: "https://origin.test", CRON_SECRET: "s3cret" } as unknown as Env;
+  await handleScheduled({ cron: "*/10 * * * *" }, env);
+  await handleScheduled({ cron: "47 3 * * *" }, env);
+  assert.deepEqual(calls, [
+    { url: "https://origin.test/api/cron/edge-sync?job=retry", auth: "Bearer s3cret" },
+    { url: "https://origin.test/api/cron/edge-sync?job=reconcile", auth: "Bearer s3cret" },
+  ]);
+});
+
+test("every cron in wrangler.jsonc maps to a job", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const config = await readFile(new URL("../wrangler.jsonc", import.meta.url), "utf8");
+  const crons = [...config.matchAll(/"crons":\s*\[([^\]]*)\]/g)].flatMap((m) => [...m[1].matchAll(/"([^"]+)"/g)].map((c) => c[1]));
+  assert.ok(crons.length > 0);
+  for (const cron of crons) assert.ok(CRON_JOBS[cron], cron);
 });
