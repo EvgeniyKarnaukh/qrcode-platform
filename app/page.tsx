@@ -2,12 +2,75 @@ import Link from "next/link";
 import { FreeGenerator } from "./_components/free-generator";
 import { site } from "./_lib/site";
 import { navLinkClass, SiteHeader } from "./_components/site-chrome";
+import { ShieldIcon } from "./_components/free-generator";
 
 const USES = [
   { title: "Restaurants", text: "Update the menu without reprinting table cards." },
   { title: "Packaging", text: "One code on the box, years of shelf life." },
   { title: "Agencies", text: "Manage client codes in one place, 10 or 50 at a time." },
   { title: "Events and signs", text: "Point the same poster at this year's programme." },
+];
+
+type RuleStatus = "live" | "with-plans" | "building";
+
+const RULE_STATUS: Record<RuleStatus, { label: string; className: string }> = {
+  live: { label: "In place", className: "bg-evergreen-soft text-evergreen-deep" },
+  "with-plans": { label: "From day one of plans", className: "bg-ground text-ink-soft border border-line-strong" },
+  building: { label: "In progress", className: "bg-ground text-ink-soft border border-line-strong" },
+};
+
+/** Draft 1.0 of the rules from the business plan. Mark a rule "live" only when the product really does it. */
+const RULES: { title: string; text: string; status: RuleStatus }[] = [
+  {
+    title: "A printed code never switches off",
+    text: "Even if you stop paying. After a plan ends, the code keeps opening your last link.",
+    status: "live",
+  },
+  {
+    title: "No hidden trials",
+    text: "You see the price before you make a code. Nothing turns into a paid plan without your yes.",
+    status: "live",
+  },
+  {
+    title: "A reminder before every renewal",
+    text: "An email before each charge, for companies too.",
+    status: "with-plans",
+  },
+  {
+    title: "Cancel in two clicks",
+    text: "No phone calls, no chain of retention offers.",
+    status: "with-plans",
+  },
+  {
+    title: "Your codes belong to you",
+    text: "Use your own domain, and export every code and link as CSV or JSON.",
+    status: "building",
+  },
+  {
+    title: "Codes outlive the company",
+    text: "Short link domains paid years ahead, and a written plan to hand over redirects if we ever close.",
+    status: "building",
+  },
+  {
+    title: "Protection from phishing",
+    text: "Links checked against lists of harmful sites, and a reply to every report within 24 hours.",
+    status: "building",
+  },
+  {
+    title: "Minimum data about scans",
+    text: "We record only the time, country and device of a scan. No IP addresses, no cookies on people who scan.",
+    status: "live",
+  },
+  {
+    title: "Technically correct codes",
+    text: "Made to the ISO/IEC 18004 standard with strong error correction, and a contrast check before you download.",
+    status: "live",
+  },
+  {
+    title: "Support from a person",
+    text: "A real person answers within 2 working days.",
+    status: "building",
+  },
 ];
 
 const FAQ = [
@@ -29,8 +92,11 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-ground">
       <SiteHeader>
-        <a href="#permanent" className={navLinkClass}>
-          Free or permanent
+        <Link href="/pricing" className={navLinkClass}>
+          Pricing
+        </Link>
+        <a href="#promise" className={navLinkClass}>
+          Our promise
         </a>
         <a href="#uses" className={navLinkClass}>
           For business
@@ -79,6 +145,56 @@ export default function Home() {
                 </Link>
               </div>
             </div>
+          </div>
+        </section>
+
+        <section id="promise" aria-labelledby="promise-title" className="scroll-mt-4 border-t border-line">
+          <div className="mx-auto flex max-w-[1200px] flex-col gap-10 px-6 py-18">
+            <div className="flex flex-col gap-4 rounded-card bg-evergreen-soft p-7 sm:flex-row sm:items-start sm:p-10">
+              <span className="flex-none text-evergreen-deep">
+                <ShieldIcon size={40} />
+              </span>
+              <div className="flex flex-col gap-3">
+                <h2 id="promise-title" className="font-display text-[30px] leading-tight font-semibold text-evergreen-deep sm:text-4xl">
+                  Your QR code will never stop working. Even if you stop paying us.
+                </h2>
+                <p className="max-w-[720px] text-lg text-evergreen-ink">
+                  Other generators switch codes off when a subscription ends, after the menu or the box is already
+                  printed. We do not. A paid code stops only if it is used for fraud, or the payment is refunded or
+                  disputed.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-2">
+              <h3 className="font-display text-2xl font-semibold">10 rules we hold ourselves to</h3>
+              <p className="max-w-[720px] text-muted">
+                There is no common standard for QR code companies, so we wrote our own. Each rule shows honestly
+                whether it is already in place.
+              </p>
+            </div>
+            <ol className="grid grid-cols-1 gap-4 md:grid-cols-2">
+              {RULES.map((rule, index) => {
+                const status = RULE_STATUS[rule.status];
+                return (
+                  <li key={rule.title} className="flex gap-4 rounded-card border border-line bg-surface p-6">
+                    <span aria-hidden="true" className="font-display text-2xl font-semibold text-muted">
+                      {index + 1}
+                    </span>
+                    <div className="flex flex-col gap-1.5">
+                      <strong className="font-semibold">{rule.title}</strong>
+                      <span className="text-muted">{rule.text}</span>
+                      <span className={`mt-1 self-start rounded-full px-2.5 py-0.5 text-sm font-medium ${status.className}`}>
+                        {status.label}
+                      </span>
+                    </div>
+                  </li>
+                );
+              })}
+            </ol>
+            <Link href="/pricing" className="w-fit font-semibold text-evergreen">
+              See prices: pay once, from €29
+            </Link>
           </div>
         </section>
 
