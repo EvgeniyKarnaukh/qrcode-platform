@@ -1,6 +1,7 @@
 /** Paths that must never become short-link slugs. */
 const RESERVED_SLUGS = new Set([
-  "admin", "api", "app", "auth", "dashboard", "login", "pricing", "privacy", "qr", "terms",
+  "admin", "api", "app", "auth", "contact", "create", "dashboard", "login", "pricing", "privacy", "qr",
+  "refund-policy", "terms",
 ]);
 
 /** No 0/o, 1/l/i: easier to read when someone types a printed code by hand. */

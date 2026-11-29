@@ -1,0 +1,37 @@
+import Link from "next/link";
+import type { ReactNode } from "react";
+import { navLinkClass, SiteFooter, SiteHeader } from "./site-chrome";
+
+/** Shared frame for Terms, Refund policy and Privacy: readable column, last-updated date. */
+export function LegalPage({ title, updated, children }: { title: string; updated: string; children: ReactNode }) {
+  return (
+    <div className="flex min-h-screen flex-col bg-ground">
+      <SiteHeader>
+        <Link href="/" className={navLinkClass}>
+          Free generator
+        </Link>
+        <Link href="/dashboard" className={navLinkClass}>
+          My codes
+        </Link>
+      </SiteHeader>
+      <main className="mx-auto w-full max-w-[760px] px-6 py-14">
+        <h1 className="font-display text-[34px] leading-tight font-semibold sm:text-[42px]">{title}</h1>
+        <p className="mt-3 text-sm text-muted">Last updated {updated}</p>
+        <div className="mt-8 flex flex-col gap-4 text-[17px] leading-relaxed text-ink-soft [&_a]:text-evergreen-deep [&_a]:underline [&_a]:underline-offset-4 [&_h2]:mt-6 [&_h2]:font-display [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:text-ink [&_li]:mt-1.5 [&_strong]:text-ink [&_ul]:list-disc [&_ul]:pl-6">
+          {children}
+        </div>
+      </main>
+      <SiteFooter />
+    </div>
+  );
+}
+
+/** "29 November 2026" from an ISO date, fixed to en-IE so server and client agree. */
+export function formatLegalDate(iso: string): string {
+  return new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-IE", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+}
