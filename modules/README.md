@@ -18,9 +18,11 @@ Rules (enforced by ESLint where possible):
 | qr-render | 1 | free static payloads (Wi-Fi, vCard, WhatsApp), matrix, SVG + decode tests |
 | auth | 1 | one-time email link (Supabase Auth), accounts for guest buyers |
 | billing | 1 | Stripe Checkout €29 single code, webhook, refunds/disputes |
-| analytics, notifications, marketing, admin, ui | 1 | planned |
+| marketing | 1 | waitlist for subscriptions and packs not on sale yet |
+| analytics, notifications, admin, ui | 1 | planned |
 | migration | 2 | planned |
 | entitlements, bulk | 3 | planned |
 | workspaces | 4 | planned |
 | domains, white-label, api | 5 | planned |
-| gs1, i18n | 6 | planned |
+| i18n | 1 | languages, URL prefixes, message catalogs, formatting (ADR 0005) |
+| gs1 | 6 | planned |

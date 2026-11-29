@@ -1,0 +1,88 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { redirect } from "next/navigation";
+import { Suspense } from "react";
+import { getCurrentUser } from "@/modules/auth/server";
+import { listCodesForOwner, shortLinkPartsFor } from "@/modules/codes/server";
+import { buttonPrimary, navLinkClass, SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
+import { requestOrigin } from "@/app/_lib/origin";
+import { CodeCard } from "./code-card";
+
+export const metadata: Metadata = {
+  title: "My codes | Lifetime QR Code",
+  robots: { index: false },
+};
+
+export default function DashboardPage() {
+  return (
+    <div className="flex min-h-screen flex-col bg-ground">
+      <SiteHeader>
+        <Link href="/create" className={navLinkClass}>
+          New permanent code
+        </Link>
+        <form action="/auth/sign-out" method="post">
+          <button type="submit" className={`${navLinkClass} cursor-pointer`}>
+            Sign out
+          </button>
+        </form>
+      </SiteHeader>
+      <main className="mx-auto flex w-full max-w-[1000px] flex-col gap-6 px-6 py-12">
+        <h1 className="font-display text-4xl font-semibold">My codes</h1>
+        <Suspense fallback={<p className="text-muted">Loading your codes…</p>}>
+          <Codes />
+        </Suspense>
+      </main>
+      <SiteFooter />
+    </div>
+  );
+}
+
+async function Codes() {
+  const user = await getCurrentUser();
+  if (!user) redirect("/login?next=/dashboard");
+  const [codes, origin] = await Promise.all([listCodesForOwner(user.id), requestOrigin()]);
+  const visible = codes.filter((c) => c.status !== "archived");
+  const archived = codes.filter((c) => c.status === "archived");
+
+  if (codes.length === 0) {
+    return (
+      <div className="flex flex-col items-start gap-4 rounded-card border border-line bg-surface p-8">
+        <p className="text-muted">
+          No permanent codes on <strong className="text-ink">{user.email}</strong> yet.
+        </p>
+        <Link href="/create" className={buttonPrimary}>
+          Make a permanent code
+        </Link>
+      </div>
+    );
+  }
+
+  const toCard = (c: (typeof codes)[number]) => ({
+    id: c.id,
+    slug: c.slug,
+    name: c.name,
+    destination: c.destination,
+    status: c.status,
+    ...shortLinkPartsFor(origin, c.slug),
+    createdAt: c.createdAt,
+  });
+
+  return (
+    <>
+      <p className="text-muted">Signed in as {user.email}</p>
+      {visible.map((c) => (
+        <CodeCard key={c.id} code={toCard(c)} />
+      ))}
+      {archived.length > 0 ? (
+        <details className="flex flex-col gap-4">
+          <summary className="cursor-pointer py-2 font-medium">Archived ({archived.length}), still working</summary>
+          <div className="mt-4 flex flex-col gap-6">
+            {archived.map((c) => (
+              <CodeCard key={c.id} code={toCard(c)} />
+            ))}
+          </div>
+        </details>
+      ) : null}
+    </>
+  );
+}
