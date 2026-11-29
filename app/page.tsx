@@ -1,5 +1,7 @@
 import Link from "next/link";
+import generatorMessages from "@/messages/generator";
 import { FreeGenerator } from "./_components/free-generator";
+import { LandingDirectory } from "./_components/landing/landing-page";
 import { site } from "./_lib/site";
 import { navLinkClass, SiteHeader } from "./_components/site-chrome";
 
@@ -45,7 +47,7 @@ export default function Home() {
 
       <main>
         <section className="mx-auto max-w-[1200px] px-6 pt-14 pb-18">
-          <FreeGenerator />
+          <FreeGenerator m={generatorMessages} />
         </section>
 
         <section id="permanent" aria-labelledby="how" className="scroll-mt-4 border-t border-line bg-surface">
@@ -95,6 +97,12 @@ export default function Home() {
                 </div>
               ))}
             </div>
+          </div>
+        </section>
+
+        <section aria-label="QR code types" className="border-t border-line">
+          <div className="mx-auto max-w-[1200px] px-6 py-18">
+            <LandingDirectory />
           </div>
         </section>
 

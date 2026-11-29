@@ -1,0 +1,7 @@
+import { LandingPage, landingMetadata } from "../_components/landing/landing-page";
+
+export const metadata = landingMetadata("qr-code-for-real-estate");
+
+export default function Page() {
+  return <LandingPage slug="qr-code-for-real-estate" />;
+}
