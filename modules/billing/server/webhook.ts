@@ -2,7 +2,9 @@ import "server-only";
 import type Stripe from "stripe";
 import { serviceSupabase, requireEnv } from "@/modules/core/server";
 import { restoreDisputedCode, stopCodeForPayment } from "@/modules/codes/server";
+import { isPackSku } from "../domain/catalog.ts";
 import { fulfillCheckoutSession } from "./checkout.ts";
+import { codeIdsFromPack, restoreDisputedPackCredits, revokePackCredits } from "./credits.ts";
 import { stripe } from "./stripe.ts";
 
 export function verifyStripeEvent(payload: string, signature: string): Stripe.Event {
@@ -53,9 +55,23 @@ async function setOrderStatusByPaymentIntent(
     .from("orders")
     .update({ status })
     .eq("stripe_payment_intent_id", id)
-    .select("code_id")
-    .maybeSingle<{ code_id: string | null }>();
-  if (!data?.code_id) return;
+    .select("id, code_id, sku")
+    .maybeSingle<{ id: string; code_id: string | null; sku: string }>();
+  if (!data) return;
+
+  // A pack: unused credits go away, and the codes made from this pack stop (ADR 0003).
+  // Codes from other packs or single purchases are never touched.
+  if (isPackSku(data.sku)) {
+    if (status === "paid") await restoreDisputedPackCredits(data.id);
+    else await revokePackCredits(data.id, status === "refunded" ? "pack_refunded" : "pack_disputed");
+    for (const codeId of await codeIdsFromPack(data.id)) {
+      if (status === "paid") await restoreDisputedCode(codeId);
+      else await stopCodeForPayment(codeId, status);
+    }
+    return;
+  }
+
+  if (!data.code_id) return;
   if (status === "paid") await restoreDisputedCode(data.code_id);
   else await stopCodeForPayment(data.code_id, status);
 }

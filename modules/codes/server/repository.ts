@@ -16,6 +16,8 @@ export interface Code {
   paidAt: string | null;
   createdAt: string;
   updatedAt: string;
+  /** Codes made together (bulk create, CSV import) share one batch id. */
+  batchId: string | null;
 }
 
 interface CodeRow {
@@ -29,9 +31,10 @@ interface CodeRow {
   paid_at: string | null;
   created_at: string;
   updated_at: string;
+  batch_id: string | null;
 }
 
-const COLUMNS = "id, slug, owner_id, name, content_type, destination, status, paid_at, created_at, updated_at";
+const COLUMNS = "id, slug, owner_id, name, content_type, destination, status, paid_at, created_at, updated_at, batch_id";
 
 export function fromRow(row: CodeRow): Code {
   return {
@@ -45,6 +48,7 @@ export function fromRow(row: CodeRow): Code {
     paidAt: row.paid_at,
     createdAt: row.created_at,
     updatedAt: row.updated_at,
+    batchId: row.batch_id,
   };
 }
 
@@ -75,6 +79,84 @@ export async function createPendingCode(input: { destination: string; name: stri
     if (error?.code !== "23505") throw new Error(`create code failed: ${error?.message}`);
   }
   throw new Error("create code failed: no free slug after 5 attempts");
+}
+
+/**
+ * Reserves slugs for several codes at once (bulk create, CSV import), in input order.
+ * They stay `pending_payment`, so they never resolve, until activatePaidCodes.
+ */
+export async function createPendingCodes(
+  items: { destination: string; name: string | null }[],
+  batchId: string,
+): Promise<Code[]> {
+  if (items.length === 0) return [];
+  const db = serviceSupabase();
+  for (let attempt = 0; attempt < 5; attempt++) {
+    const rows = items.map((item, index) => ({
+      slug: createRandomSlug(),
+      destination: item.destination,
+      name: item.name,
+      batch_id: batchId,
+      batch_position: index + 1,
+    }));
+    if (new Set(rows.map((r) => r.slug)).size !== rows.length) continue;
+    const { data, error } = await db.from("codes").insert(rows).select(COLUMNS).returns<CodeRow[]>();
+    if (data && !error) {
+      const bySlug = new Map(data.map((row) => [row.slug, fromRow(row)]));
+      return rows.map((r) => bySlug.get(r.slug)!);
+    }
+    if (error?.code !== "23505") throw new Error(`create codes failed: ${error?.message}`);
+  }
+  throw new Error("create codes failed: no free slugs after 5 attempts");
+}
+
+/**
+ * Turns on codes paid with credits. Safe to call again: codes already active are
+ * left as they are. Returns the codes that are now working, in no particular order.
+ */
+export async function activatePaidCodes(codeIds: string[], ownerId: string): Promise<Code[]> {
+  if (codeIds.length === 0) return [];
+  const { data, error } = await serviceSupabase()
+    .from("codes")
+    .update({ status: "active", owner_id: ownerId, paid_at: new Date().toISOString() })
+    .in("id", codeIds)
+    .eq("status", "pending_payment")
+    .select(COLUMNS)
+    .returns<CodeRow[]>();
+  if (error) throw new Error(`activate codes failed: ${error.message}`);
+  const codes = (data ?? []).map(fromRow);
+  // KV writes in small groups: a big batch must not open 500 connections at once.
+  for (let i = 0; i < codes.length; i += 10) {
+    await Promise.all(codes.slice(i, i + 10).map(syncEdge));
+  }
+  return codes;
+}
+
+/** The owner's codes from one bulk create, in the order they were made. */
+export async function listCodesInBatch(ownerId: string, batchId: string): Promise<Code[]> {
+  const { data, error } = await serviceSupabase()
+    .from("codes")
+    .select(COLUMNS)
+    .eq("owner_id", ownerId)
+    .eq("batch_id", batchId)
+    .neq("status", "pending_payment")
+    .order("batch_position", { ascending: true })
+    .returns<CodeRow[]>();
+  if (error) throw new Error(`list batch failed: ${error.message}`);
+  return (data ?? []).map(fromRow);
+}
+
+/** Owned codes still waiting for payment, among the given ids. */
+export async function pendingCodeIds(codeIds: string[]): Promise<string[]> {
+  if (codeIds.length === 0) return [];
+  const { data, error } = await serviceSupabase()
+    .from("codes")
+    .select("id")
+    .in("id", codeIds)
+    .eq("status", "pending_payment")
+    .returns<{ id: string }[]>();
+  if (error) throw new Error(`read pending codes failed: ${error.message}`);
+  return (data ?? []).map((r) => r.id);
 }
 
 export async function getCodeById(id: string): Promise<Code | null> {

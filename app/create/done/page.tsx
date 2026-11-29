@@ -46,6 +46,18 @@ async function Result({ searchParams }: { searchParams: PageProps<"/create/done"
     );
   }
 
+  if (result.state === "paid-pack") {
+    return (
+      <div className="flex flex-col gap-4">
+        <h1 className="font-display text-4xl font-semibold">Your pack is paid</h1>
+        <p className="text-muted">{result.credits} code credits are on {result.email}.</p>
+        <Link href="/dashboard/bulk" className={buttonPrimary}>
+          Make my codes
+        </Link>
+      </div>
+    );
+  }
+
   if (result.state === "not-found") {
     return (
       <div className="flex flex-col gap-4">

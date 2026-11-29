@@ -1,3 +1,3 @@
-/** billing: Stripe Checkout for permanent codes. Server code lives in ./server.ts. */
-export type { Sku } from "./domain/catalog.ts";
-export { formatPrice, SKUS } from "./domain/catalog.ts";
+/** billing: Stripe Checkout for permanent codes and packs, code credits. Server code lives in ./server.ts. */
+export type { PackSku, Sku } from "./domain/catalog.ts";
+export { formatPrice, isPackSku, PACK_SKUS, packSavingPercent, pricePerCode, SKUS } from "./domain/catalog.ts";

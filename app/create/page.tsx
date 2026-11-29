@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { Suspense } from "react";
-import { formatPrice, SKUS } from "@/modules/billing";
+import { getCurrentUser } from "@/modules/auth/server";
+import { formatPrice, isPackSku, SKUS } from "@/modules/billing";
+import { creditBalance } from "@/modules/billing/server";
 import { navLinkClass, SiteFooter, SiteHeader } from "../_components/site-chrome";
 import { ShieldIcon } from "../_components/free-generator";
 import { CreateForm } from "./create-form";
@@ -35,7 +38,9 @@ export default function CreatePage({ searchParams }: PageProps<"/create">) {
             <CanceledNotice searchParams={searchParams} />
           </Suspense>
           <div className="rounded-card border border-line bg-surface p-6 sm:p-8">
-            <CreateForm price={price} />
+            <Suspense fallback={<CreateForm price={price} />}>
+              <FormWithCredits />
+            </Suspense>
           </div>
         </section>
         <aside className="flex flex-col gap-4 self-start rounded-card border-2 border-evergreen bg-surface p-7">
@@ -50,6 +55,12 @@ export default function CreatePage({ searchParams }: PageProps<"/create">) {
             <li>No subscription, no renewal, no expiry date</li>
             <li>Download PNG and SVG for print right after payment</li>
             <li>Manage it from your dashboard with your email</li>
+            <li>
+              Need more?{" "}
+              <Link href="/packs" className="font-medium text-evergreen-deep underline underline-offset-4">
+                10 codes for €199, 50 for €690
+              </Link>
+            </li>
           </ul>
         </aside>
       </main>
@@ -59,11 +70,20 @@ export default function CreatePage({ searchParams }: PageProps<"/create">) {
 }
 
 async function CanceledNotice({ searchParams }: { searchParams: PageProps<"/create">["searchParams"] }) {
-  const { canceled } = await searchParams;
+  const { canceled, sku } = await searchParams;
+  // /pricing links packs as /create?sku=pack_10; packs are bought on /packs.
+  if (isPackSku(sku)) redirect(`/packs#${sku}`);
   if (!canceled) return null;
   return (
     <p role="status" className="rounded-control bg-alert-soft px-4 py-3 text-ink">
       Payment was cancelled, nothing was charged. Your link is not saved yet, so enter it again when you are ready.
     </p>
   );
+}
+
+/** Signed in with pack credits: the same form also offers "use 1 credit". */
+async function FormWithCredits() {
+  const user = await getCurrentUser();
+  const credits = user ? await creditBalance(user.id) : 0;
+  return <CreateForm price={price} credits={credits} />;
 }
