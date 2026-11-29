@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { FreeGenerator } from "./_components/free-generator";
 import { site } from "./_lib/site";
+import { navLinkClass, SiteHeader } from "./_components/site-chrome";
 
 const USES = [
   { title: "Restaurants", text: "Update the menu without reprinting table cards." },
@@ -24,43 +25,23 @@ const FAQ = [
   },
 ];
 
-function LogoMark() {
-  return (
-    <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" className="flex-none">
-      <rect width="32" height="32" rx="6" fill="#141B2B" />
-      <path
-        fill="#FFFFFF"
-        d="M6 6h8v8H6zm2 2v4h4V8zM18 6h8v8h-8zm2 2v4h4V8zM6 18h8v8H6zm2 2v4h4v-4zM18 18h3v3h-3zm5 0h3v3h-3zm-5 5h3v3h-3zm5 0h3v3h-3z"
-      />
-    </svg>
-  );
-}
-
 export default function Home() {
   return (
     <div className="min-h-screen bg-ground">
-      <header className="border-b border-line">
-        <nav
-          aria-label="Main"
-          className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-4 px-6 py-4"
-        >
-          <Link href="/" className="flex items-center gap-2.5 text-ink no-underline">
-            <LogoMark />
-            <span className="font-display text-lg font-semibold">{site.brandName}</span>
-          </Link>
-          <div className="flex flex-wrap items-center gap-2">
-            <a href="#permanent" className="px-3 py-2.5 font-medium text-ink no-underline hover:text-evergreen">
-              Free or permanent
-            </a>
-            <a href="#uses" className="px-3 py-2.5 font-medium text-ink no-underline hover:text-evergreen">
-              For business
-            </a>
-            <a href="#faq" className="px-3 py-2.5 font-medium text-ink no-underline hover:text-evergreen">
-              Questions
-            </a>
-          </div>
-        </nav>
-      </header>
+      <SiteHeader>
+        <a href="#permanent" className={navLinkClass}>
+          Free or permanent
+        </a>
+        <a href="#uses" className={navLinkClass}>
+          For business
+        </a>
+        <a href="#faq" className={navLinkClass}>
+          Questions
+        </a>
+        <Link href="/dashboard" className={navLinkClass}>
+          My codes
+        </Link>
+      </SiteHeader>
 
       <main>
         <section className="mx-auto max-w-[1200px] px-6 pt-14 pb-18">
@@ -90,9 +71,12 @@ export default function Home() {
                   <li>Scan counts by day, country and device</li>
                   <li>Works forever, written into our terms</li>
                 </ul>
-                <p className="mt-auto inline-flex w-fit items-center rounded-full border border-line-strong px-3 py-1 text-sm font-medium text-ink-soft">
-                  Coming soon
-                </p>
+                <Link
+                  href="/create"
+                  className="mt-auto inline-flex min-h-12 w-fit items-center justify-center rounded-control bg-evergreen px-5 font-semibold text-white no-underline hover:bg-evergreen-deep"
+                >
+                  Make a permanent code, {site.permanentPrice}
+                </Link>
               </div>
             </div>
           </div>

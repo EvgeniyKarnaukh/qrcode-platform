@@ -16,7 +16,7 @@
     },
     "production": {
       "name": "qrcode-redirect",
-      "vars": { "ORIGIN_URL": "https://qrcode-platform-sigma.vercel.app" },
+      "vars": { "ORIGIN_URL": "https://qrcode-platform-sigma.vercel.app", "SHORT_HOSTS": "ltqr.net" },
       "kv_namespaces": [{ "binding": "CODES", "id": "TODO_PRODUCTION_KV_NAMESPACE_ID" }],
       "queues": { "producers": [{ "binding": "SCANS", "queue": "qrcode-scans" }] }
     }

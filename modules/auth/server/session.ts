@@ -1,0 +1,55 @@
+import "server-only";
+import { cookies } from "next/headers";
+import { createServerClient } from "@supabase/ssr";
+import { supabasePublishableKey, supabaseUrl } from "@/modules/core/server";
+
+/** Supabase client that acts as the signed-in visitor (row level security applies). */
+export async function userSupabase() {
+  const store = await cookies();
+  return createServerClient(supabaseUrl(), supabasePublishableKey(), {
+    cookies: {
+      getAll: () => store.getAll(),
+      setAll: (list) => {
+        try {
+          list.forEach(({ name, value, options }) => store.set(name, value, options));
+        } catch {
+          // Called from a Server Component: cookies are read-only there; proxy.ts refreshes them.
+        }
+      },
+    },
+  });
+}
+
+export interface CurrentUser {
+  id: string;
+  email: string;
+}
+
+/** The signed-in user, verified with Supabase Auth, or null. */
+export async function getCurrentUser(): Promise<CurrentUser | null> {
+  const supabase = await userSupabase();
+  const { data } = await supabase.auth.getUser();
+  if (!data.user) return null;
+  return { id: data.user.id, email: data.user.email ?? "" };
+}
+
+/** Sends a one-time sign-in link. The link comes back to /auth/callback in the same browser. */
+export async function sendSignInLink(email: string, redirectTo: string) {
+  const supabase = await userSupabase();
+  const { error } = await supabase.auth.signInWithOtp({
+    email,
+    options: { emailRedirectTo: redirectTo, shouldCreateUser: true },
+  });
+  return error ? { ok: false as const, error: error.message } : { ok: true as const };
+}
+
+export async function exchangeSignInCode(code: string) {
+  const supabase = await userSupabase();
+  const { error } = await supabase.auth.exchangeCodeForSession(code);
+  return !error;
+}
+
+export async function signOut() {
+  const supabase = await userSupabase();
+  await supabase.auth.signOut();
+}
