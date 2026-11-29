@@ -1,26 +1,39 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* Design system: canvas "qrcode-platform design" (approved 2026-11-29). */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ground: #fbfaf7;
+  --color-surface: #ffffff;
+  --color-ink: #141b2b;
+  --color-ink-soft: #3d4352;
+  --color-muted: #5b6272;
+  --color-line: #e6e3dc;
+  --color-line-strong: #d5d1c8;
+  --color-evergreen: #0f7b5f;
+  --color-evergreen-deep: #0a5c47;
+  --color-evergreen-ink: #1d3b33;
+  --color-evergreen-soft: #e3f1ec;
+  --color-alert: #a3401b;
+  --color-alert-soft: #f6e6df;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), var(--font-inter), sans-serif;
+  --radius-control: 12px;
+  --radius-card: 16px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  color-scheme: light;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-ground);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-evergreen);
+  outline-offset: 2px;
 }

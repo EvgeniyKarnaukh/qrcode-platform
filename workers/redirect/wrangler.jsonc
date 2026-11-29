@@ -10,13 +10,13 @@
   "env": {
     "staging": {
       "name": "qrcode-redirect-staging",
-      "vars": { "ORIGIN_URL": "https://qrcode-platform.vercel.app" },
+      "vars": { "ORIGIN_URL": "https://qrcode-platform-sigma.vercel.app" },
       "kv_namespaces": [{ "binding": "CODES", "id": "TODO_STAGING_KV_NAMESPACE_ID" }],
       "queues": { "producers": [{ "binding": "SCANS", "queue": "qrcode-scans-staging" }] }
     },
     "production": {
       "name": "qrcode-redirect",
-      "vars": { "ORIGIN_URL": "https://qrcode-platform.vercel.app" },
+      "vars": { "ORIGIN_URL": "https://qrcode-platform-sigma.vercel.app" },
       "kv_namespaces": [{ "binding": "CODES", "id": "TODO_PRODUCTION_KV_NAMESPACE_ID" }],
       "queues": { "producers": [{ "binding": "SCANS", "queue": "qrcode-scans" }] }
     }
