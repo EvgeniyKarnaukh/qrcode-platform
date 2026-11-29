@@ -12,6 +12,8 @@ export interface CardCode {
   destination: string | null;
   status: string;
   link: string;
+  /** What the QR picture encodes; may differ from `link` only in letter case. */
+  qrText: string;
   createdAt: string;
 }
 
@@ -31,7 +33,7 @@ export function CodeCard({ code }: { code: CardCode }) {
 
   return (
     <article className="grid grid-cols-1 gap-6 rounded-card border border-line bg-surface p-6 sm:grid-cols-[180px_1fr]">
-      <CodePicture text={code.link} filename={`qr-${code.slug}`} size={180} />
+      <CodePicture text={code.qrText} filename={`qr-${code.slug}`} size={180} />
       <div className="flex min-w-0 flex-col gap-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-lg font-semibold">{code.name ?? code.slug}</h2>

@@ -11,4 +11,4 @@ export {
   toRedirectRecord,
   updateOwnedCode,
 } from "./server/repository.ts";
-export { isShortLinkBaseConfigured, shortLinkBase, shortLinkFor } from "./server/short-link.ts";
+export { isShortLinkBaseConfigured, shortLinkBase, shortLinkFor, shortLinkPartsFor } from "./server/short-link.ts";

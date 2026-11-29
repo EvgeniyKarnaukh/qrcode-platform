@@ -77,6 +77,17 @@ test("the short domain serves /<slug> from the same KV record", async () => {
   assert.equal(res.headers.get("location"), "https://example.com/menu");
 });
 
+test("upper-case short links from QR pictures open the same code", async () => {
+  const s = setup({ "code:menu-2026": record });
+  const res = await handleRequest(new Request("HTTPS://LTQR.NET/MENU-2026"), s.env, s.ctx);
+  assert.equal(res.status, 302);
+  assert.equal(res.headers.get("location"), "https://example.com/menu");
+
+  const miss = setup({});
+  await handleRequest(new Request("HTTPS://LTQR.NET/ABC2345"), miss.env, miss.ctx);
+  assert.deepEqual(miss.originCalls, ["https://origin.test/qr/abc2345"]);
+});
+
 test("a short-domain KV miss reaches the app fallback at /qr/<slug>", async () => {
   const s = setup({});
   await handleRequest(new Request("https://ltqr.net/abc2345"), s.env, s.ctx);
