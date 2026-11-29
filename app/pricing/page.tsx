@@ -82,7 +82,7 @@ export default function PricingPage() {
             </h2>
             <p className="text-evergreen-ink">
               A paid code stops only if it is used for fraud, or the payment is refunded or disputed.{" "}
-              <Link href="/#promise" className="text-evergreen-ink">
+              <Link href="/codex" className="text-evergreen-ink">
                 Read the 10 rules we hold ourselves to
               </Link>
               .
