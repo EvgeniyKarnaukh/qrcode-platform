@@ -11,4 +11,6 @@ export {
   toRedirectRecord,
   updateOwnedCode,
 } from "./server/repository.ts";
+export type { EdgeHealth, EdgeJobResult } from "./server/edge-jobs.ts";
+export { drainEdgeQueue, edgeHealth, reconcileEdge, syncEdge } from "./server/edge-jobs.ts";
 export { isShortLinkBaseConfigured, shortLinkBase, shortLinkFor, shortLinkPartsFor } from "./server/short-link.ts";

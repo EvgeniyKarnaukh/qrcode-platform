@@ -1,7 +1,7 @@
 import "server-only";
 import { serviceSupabase } from "@/modules/core/server";
 import type { CodeStatus, ContentType, RedirectRecord } from "@/modules/redirect";
-import { publishRedirectRecord } from "@/modules/redirect/server";
+import { syncEdge } from "./edge-jobs.ts";
 import { createRandomSlug } from "../domain/slug.ts";
 
 /** A code row as the app uses it. `pending_payment` exists only in the database. */
@@ -18,7 +18,7 @@ export interface Code {
   updatedAt: string;
 }
 
-interface CodeRow {
+export interface CodeRow {
   id: string;
   slug: string;
   owner_id: string | null;
@@ -31,7 +31,7 @@ interface CodeRow {
   updated_at: string;
 }
 
-const COLUMNS = "id, slug, owner_id, name, content_type, destination, status, paid_at, created_at, updated_at";
+export const COLUMNS = "id, slug, owner_id, name, content_type, destination, status, paid_at, created_at, updated_at";
 
 export function fromRow(row: CodeRow): Code {
   return {
@@ -82,8 +82,10 @@ export async function getCodeById(id: string): Promise<Code | null> {
   return data ? fromRow(data) : null;
 }
 
+/** Throws when Supabase cannot answer, so callers never mistake an outage for "no such code". */
 export async function getCodeBySlug(slug: string): Promise<Code | null> {
-  const { data } = await serviceSupabase().from("codes").select(COLUMNS).eq("slug", slug).maybeSingle<CodeRow>();
+  const { data, error } = await serviceSupabase().from("codes").select(COLUMNS).eq("slug", slug).maybeSingle<CodeRow>();
+  if (error) throw new Error(`read code ${slug} failed: ${error.message}`);
   return data ? fromRow(data) : null;
 }
 
@@ -161,9 +163,4 @@ export async function restoreDisputedCode(codeId: string): Promise<void> {
     .select(COLUMNS)
     .maybeSingle<CodeRow>();
   if (data) await syncEdge(fromRow(data));
-}
-
-async function syncEdge(code: Code) {
-  const record = toRedirectRecord(code);
-  if (record) await publishRedirectRecord(code.slug, record);
 }

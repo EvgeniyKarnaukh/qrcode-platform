@@ -43,3 +43,8 @@ next-env.d.ts
 # cloudflare
 .wrangler
 !.env.example
+
+# e2e and lighthouse
+/playwright-report
+/test-results
+/.lighthouseci

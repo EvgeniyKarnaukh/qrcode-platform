@@ -1,7 +1,13 @@
 name: Deploy redirect worker
 
-# Manual. Production serves ltqr.net (custom domain, see workers/redirect/wrangler.jsonc).
+# Staging deploys itself after every merge that touches the redirect layer.
+# Production stays manual (Actions → Deploy redirect worker → production); it serves ltqr.net.
 on:
+  push:
+    branches: [main]
+    paths:
+      - "workers/redirect/**"
+      - "modules/redirect/**"
   workflow_dispatch:
     inputs:
       environment:
@@ -11,10 +17,16 @@ on:
         type: choice
         options: [staging, production]
 
+concurrency:
+  group: deploy-worker-${{ inputs.environment || 'staging' }}
+  cancel-in-progress: false
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    environment: ${{ inputs.environment }}
+    environment: ${{ inputs.environment || 'staging' }}
+    env:
+      TARGET: ${{ inputs.environment || 'staging' }}
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -27,7 +39,7 @@ jobs:
       - name: Ensure scan queue exists
         working-directory: workers/redirect
         run: |
-          queue=qrcode-scans${{ inputs.environment == 'staging' && '-staging' || '' }}
+          queue=qrcode-scans${{ env.TARGET == 'staging' && '-staging' || '' }}
           if pnpm exec wrangler queues info "$queue" >/dev/null 2>&1; then
             echo "Queue $queue exists"
           else
@@ -36,7 +48,28 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       - name: Deploy
+        id: deploy
         working-directory: workers/redirect
-        run: pnpm exec wrangler deploy --env ${{ inputs.environment }}
+        run: |
+          pnpm exec wrangler deploy --env "$TARGET" | tee deploy.log
+          url=$(grep -oE 'https://[a-z0-9.-]+\.workers\.dev' deploy.log | head -1 || true)
+          echo "url=$url" >> "$GITHUB_OUTPUT"
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      - name: Set cron secret
+        if: env.TARGET == 'production' && env.CRON_SECRET != ''
+        working-directory: workers/redirect
+        run: printf '%s' "$CRON_SECRET" | pnpm exec wrangler secret put CRON_SECRET --env production
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+      - name: Smoke test
+        run: |
+          base=${{ env.TARGET == 'production' && 'https://ltqr.net' || steps.deploy.outputs.url }}
+          if [ -z "$base" ]; then echo "No workers.dev URL in deploy output; skipping smoke test"; exit 0; fi
+          for i in 1 2 3 4 5 6; do
+            if curl -fsS "$base/__health"; then echo; echo "Edge health OK at $base"; exit 0; fi
+            sleep 10
+          done
+          echo "::error::$base/__health did not answer 200"
+          exit 1
