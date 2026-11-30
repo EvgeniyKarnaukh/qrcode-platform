@@ -4,6 +4,8 @@ import { revalidatePath } from "next/cache";
 import { getCurrentUser } from "@/modules/auth/server";
 import { getDestinationIssue, normalizeHttpUrl, normalizeName } from "@/modules/codes";
 import { updateOwnedCode } from "@/modules/codes/server";
+import { screenDestination } from "@/modules/safety/server";
+import safetyMessages from "@/messages/safety";
 import { destinationMessage } from "@/app/_lib/messages";
 
 export interface EditState {
@@ -19,8 +21,12 @@ export async function saveCode(codeId: string, _prev: EditState, form: FormData)
   const issue = getDestinationIssue(rawDestination);
   if (issue) return { error: destinationMessage(issue) };
 
+  const destination = normalizeHttpUrl(rawDestination);
+  const screen = await screenDestination(destination, "edit", codeId);
+  if (!screen.allowed) return { error: safetyMessages.en.unsafeLink };
+
   const updated = await updateOwnedCode(user.id, codeId, {
-    destination: normalizeHttpUrl(rawDestination),
+    destination,
     name: normalizeName(String(form.get("name") ?? "")),
   });
   if (!updated) return { error: "This code cannot be changed. Contact support if this is unexpected." };

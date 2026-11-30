@@ -50,3 +50,12 @@ test("shortLinkQrText upper-cases only short-domain links", () => {
   assert.equal(shortLinkQrText("https://ltqr.net/z8te8pw", true), "HTTPS://LTQR.NET/Z8TE8PW");
   assert.equal(shortLinkQrText("https://site.test/qr/z8te8pw", false), "https://site.test/qr/z8te8pw");
 });
+
+test("dynamic codes open only https and never hide the real host behind user@", () => {
+  assert.equal(getDestinationIssue("http://example.com/menu"), "not-https");
+  assert.equal(getDestinationIssue("HTTP://example.com/menu"), "not-https");
+  assert.equal(getDestinationIssue("http://example.com/menu", { httpsOnly: false }), null);
+  assert.equal(getDestinationIssue("https://example.com/menu"), null);
+  assert.equal(getDestinationIssue("https://bank.ie@evil.example/login"), "credentials");
+  assert.equal(getDestinationIssue("https://user:pass@example.com"), "credentials");
+});
