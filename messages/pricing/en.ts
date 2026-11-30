@@ -120,4 +120,3 @@ const en = {
 };
 
 export default en;
-export type PricingMessages = typeof en;

@@ -97,4 +97,3 @@ const en = {
 };
 
 export default en;
-export type CodexMessages = typeof en;

@@ -25,4 +25,5 @@ Rules (enforced by ESLint where possible):
 | entitlements, bulk | 3 | planned |
 | workspaces | 4 | planned |
 | domains, white-label, api | 5 | planned |
-| gs1, i18n | 6 | planned |
+| i18n | 1 | languages, URL prefixes, message catalogs, formatting (ADR 0005) |
+| gs1 | 6 | planned |

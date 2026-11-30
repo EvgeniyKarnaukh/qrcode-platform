@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+// Footer is shared with client components, so it cannot read the page language yet: English for now.
 import chrome from "@/messages/site-chrome/en";
 import { site } from "../_lib/site";
 
