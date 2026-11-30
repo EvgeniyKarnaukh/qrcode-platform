@@ -2,6 +2,8 @@ import Link from "next/link";
 import { FreeGenerator } from "@/app/_components/free-generator";
 import { site } from "@/app/_lib/site";
 import { navLinkClass, SiteHeader } from "@/app/_components/site-chrome";
+import { getMessages } from "@/modules/i18n/server";
+import codeStyle from "@/messages/code-style";
 
 const USES = [
   { title: "Restaurants", text: "Update the menu without reprinting table cards." },
@@ -25,7 +27,8 @@ const FAQ = [
   },
 ];
 
-export default function Home() {
+export default async function Home() {
+  const styleMessages = await getMessages(codeStyle);
   return (
     <div className="min-h-screen bg-ground">
       <SiteHeader>
@@ -45,7 +48,7 @@ export default function Home() {
 
       <main>
         <section className="mx-auto max-w-[1200px] px-6 pt-14 pb-18">
-          <FreeGenerator />
+          <FreeGenerator styleMessages={styleMessages} />
         </section>
 
         <section id="permanent" aria-labelledby="how" className="scroll-mt-4 border-t border-line bg-surface">

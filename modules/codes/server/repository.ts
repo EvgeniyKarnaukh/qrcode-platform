@@ -14,6 +14,8 @@ export interface Code {
   destination: string | null;
   status: CodeStatus | "pending_payment";
   paidAt: string | null;
+  /** Design of the QR picture as stored; read it with parseQrStyle from qr-render. */
+  style: unknown;
   createdAt: string;
   updatedAt: string;
 }
@@ -27,11 +29,12 @@ interface CodeRow {
   destination: string | null;
   status: Code["status"];
   paid_at: string | null;
+  style: unknown;
   created_at: string;
   updated_at: string;
 }
 
-const COLUMNS = "id, slug, owner_id, name, content_type, destination, status, paid_at, created_at, updated_at";
+const COLUMNS = "id, slug, owner_id, name, content_type, destination, status, paid_at, style, created_at, updated_at";
 
 export function fromRow(row: CodeRow): Code {
   return {
@@ -43,6 +46,7 @@ export function fromRow(row: CodeRow): Code {
     destination: row.destination,
     status: row.status,
     paidAt: row.paid_at,
+    style: row.style,
     createdAt: row.created_at,
     updatedAt: row.updated_at,
   };
@@ -63,12 +67,16 @@ export function toRedirectRecord(code: Code): RedirectRecord | null {
 }
 
 /** Reserves a random slug for a code that is waiting for payment. */
-export async function createPendingCode(input: { destination: string; name: string | null }): Promise<Code> {
+export async function createPendingCode(input: {
+  destination: string;
+  name: string | null;
+  style?: object | null;
+}): Promise<Code> {
   const db = serviceSupabase();
   for (let attempt = 0; attempt < 5; attempt++) {
     const { data, error } = await db
       .from("codes")
-      .insert({ slug: createRandomSlug(), destination: input.destination, name: input.name })
+      .insert({ slug: createRandomSlug(), destination: input.destination, name: input.name, style: input.style ?? null })
       .select(COLUMNS)
       .single<CodeRow>();
     if (data) return fromRow(data);
@@ -116,7 +124,11 @@ export async function activatePaidCode(codeId: string, ownerId: string): Promise
   return code;
 }
 
-type OwnerChange = { destination: string; name: string | null } | { status: "active" | "archived" };
+type OwnerChange =
+  | { destination: string; name: string | null }
+  | { status: "active" | "archived" }
+  /** Picture only: no effect on where the code leads. */
+  | { style: object | null };
 
 /**
  * Changes made by the owner in the dashboard. Archive and unarchive only switch

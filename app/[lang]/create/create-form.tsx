@@ -3,8 +3,18 @@
 import { useActionState } from "react";
 import { startCheckout, type CreateState } from "./actions";
 import { buttonPrimary, inputClass } from "@/app/_components/site-chrome";
+import { CodeStyleField } from "@/app/_components/style/code-style-field";
+import type { CodeStyleMessages } from "@/messages/code-style";
 
-export function CreateForm({ price }: { price: string }) {
+export function CreateForm({
+  price,
+  styleMessages,
+  sampleText,
+}: {
+  price: string;
+  styleMessages: CodeStyleMessages;
+  sampleText: string;
+}) {
   const [state, action, pending] = useActionState<CreateState, FormData>(startCheckout, {});
   return (
     <form action={action} className="flex flex-col gap-5" noValidate>
@@ -42,6 +52,9 @@ export function CreateForm({ price }: { price: string }) {
           className={inputClass}
         />
         <span className="text-sm text-muted">Only you see it, in your dashboard.</span>
+      </div>
+      <div className="border-t border-line pt-5">
+        <CodeStyleField name="style" sampleText={sampleText} t={styleMessages} note={styleMessages.sampleNote} />
       </div>
       <button type="submit" disabled={pending} className={buttonPrimary}>
         {pending ? "Opening secure payment…" : `Pay ${price} and get my code`}

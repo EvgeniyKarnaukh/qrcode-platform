@@ -3,6 +3,9 @@
 import { useActionState, useState } from "react";
 import { saveCode, setArchived, type EditState } from "./actions";
 import { CodePicture } from "@/app/_components/code-picture";
+import type { QrStyle } from "@/modules/qr-render";
+import type { CodeStyleMessages } from "@/messages/code-style";
+import { DesignEditor } from "./design-editor";
 import { buttonPrimary, buttonSecondary, inputClass } from "@/app/_components/site-chrome";
 
 export interface CardCode {
@@ -14,6 +17,7 @@ export interface CardCode {
   link: string;
   /** What the QR picture encodes; may differ from `link` only in letter case. */
   qrText: string;
+  style: QrStyle;
   createdAt: string;
 }
 
@@ -25,15 +29,16 @@ const STATUS_TEXT: Record<string, string> = {
   disputed: "Paused: payment disputed",
 };
 
-export function CodeCard({ code }: { code: CardCode }) {
+export function CodeCard({ code, styleMessages }: { code: CardCode; styleMessages: CodeStyleMessages }) {
   const [editing, setEditing] = useState(false);
+  const [designing, setDesigning] = useState(false);
   const [state, action, pending] = useActionState<EditState, FormData>(saveCode.bind(null, code.id), {});
   const editable = code.status === "active" || code.status === "archived";
   const working = editable;
 
   return (
     <article className="grid grid-cols-1 gap-6 rounded-card border border-line bg-surface p-6 sm:grid-cols-[180px_1fr]">
-      <CodePicture text={code.qrText} filename={`qr-${code.slug}`} size={180} />
+      <CodePicture text={code.qrText} filename={`qr-${code.slug}`} size={180} style={code.style} />
       <div className="flex min-w-0 flex-col gap-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-lg font-semibold">{code.name ?? code.slug}</h2>
@@ -52,7 +57,15 @@ export function CodeCard({ code }: { code: CardCode }) {
           <dd className="font-mono break-all">{code.link}</dd>
         </dl>
 
-        {editing && editable ? (
+        {designing && editable ? (
+          <DesignEditor
+            codeId={code.id}
+            qrText={code.qrText}
+            style={code.style}
+            t={styleMessages}
+            onClose={() => setDesigning(false)}
+          />
+        ) : editing && editable ? (
           <form action={action} className="flex flex-col gap-3 border-t border-line pt-4" noValidate>
             <label htmlFor={`d-${code.id}`} className="text-sm font-medium">
               New link
@@ -86,6 +99,9 @@ export function CodeCard({ code }: { code: CardCode }) {
           <div className="mt-auto flex flex-wrap gap-3">
             <button type="button" onClick={() => setEditing(true)} className={buttonSecondary}>
               Change link
+            </button>
+            <button type="button" onClick={() => setDesigning(true)} className={buttonSecondary}>
+              {styleMessages.changeDesign}
             </button>
             <button
               type="button"

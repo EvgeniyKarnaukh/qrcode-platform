@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/modules/auth/server";
 import { startPermanentCodeCheckout } from "@/modules/billing/server";
 import { getDestinationIssue, normalizeHttpUrl, normalizeName } from "@/modules/codes";
+import { styleFromForm } from "@/app/_lib/style-form";
 import { requestOrigin } from "@/app/_lib/origin";
 import { destinationMessage } from "@/app/_lib/messages";
 
@@ -26,6 +27,7 @@ export async function startCheckout(_prev: CreateState, form: FormData): Promise
     url = await startPermanentCodeCheckout({
       destination: normalizeHttpUrl(rawDestination),
       name: normalizeName(rawName),
+      style: styleFromForm(form.get("style")),
       siteOrigin: await requestOrigin(),
       user: await getCurrentUser(),
     });
