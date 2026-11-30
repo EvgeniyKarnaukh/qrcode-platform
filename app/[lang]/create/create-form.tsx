@@ -1,0 +1,79 @@
+"use client";
+
+import { useActionState } from "react";
+import { plural, type Locale } from "@/modules/i18n";
+import type { PacksMessages } from "@/messages/packs";
+import { createWithCredit, startCheckout, type CreateState, type CreditState } from "./actions";
+import { buttonPrimary, buttonSecondary, inputClass } from "@/app/_components/site-chrome";
+
+/** Shown only to a signed-in buyer who has pack credits. */
+export interface CreditOption {
+  count: number;
+  locale: Locale;
+  t: Pick<PacksMessages["credits"], "useCredit" | "making" | "errors"> & { destination: PacksMessages["bulk"]["form"]["destination"] };
+}
+
+export function CreateForm({ price, credits }: { price: string; credits?: CreditOption }) {
+  const [paid, action, pending] = useActionState<CreateState, FormData>(startCheckout, {});
+  const [credit, creditAction, creditPending] = useActionState<CreditState, FormData>(createWithCredit, {});
+  const creditError = credit.issue ? credits?.t.destination[credit.issue] : credit.error ? credits?.t.errors[credit.error] : undefined;
+  // Show whichever form action ran last with a problem.
+  const state = creditError ? { error: creditError, destination: credit.destination, name: credit.name } : paid;
+  return (
+    <form action={action} className="flex flex-col gap-5" noValidate>
+      <div className="flex flex-col gap-2">
+        <label htmlFor="destination" className="text-sm font-medium">
+          Link the code opens
+        </label>
+        <input
+          id="destination"
+          name="destination"
+          type="url"
+          inputMode="url"
+          autoComplete="url"
+          required
+          placeholder="https://yourcafe.com/menu"
+          defaultValue={state.destination}
+          aria-invalid={Boolean(state.error)}
+          aria-describedby="destination-help"
+          className={inputClass}
+        />
+        <span id="destination-help" className={`text-sm ${state.error ? "text-alert" : "text-muted"}`} role="status">
+          {state.error ?? "You can change it any time after printing."}
+        </span>
+      </div>
+      <div className="flex flex-col gap-2">
+        <label htmlFor="name" className="text-sm font-medium">
+          Name (optional)
+        </label>
+        <input
+          id="name"
+          name="name"
+          maxLength={120}
+          placeholder="Table cards, Dublin"
+          defaultValue={state.name}
+          className={inputClass}
+        />
+        <span className="text-sm text-muted">Only you see it, in your dashboard.</span>
+      </div>
+      {credits && credits.count > 0 ? (
+        <>
+          <input type="hidden" name="lang" value={credits.locale} />
+          <button type="submit" formAction={creditAction} disabled={pending || creditPending} className={buttonPrimary}>
+            {creditPending ? credits.t.making : plural(credits.locale, credits.count, credits.t.useCredit)}
+          </button>
+        </>
+      ) : null}
+      <button
+        type="submit"
+        disabled={pending || creditPending}
+        className={credits && credits.count > 0 ? buttonSecondary : buttonPrimary}
+      >
+        {pending ? "Opening secure payment…" : `Pay ${price} and get my code`}
+      </button>
+      <p className="text-sm text-muted">
+        One-time payment, VAT included. Card, Apple Pay or Google Pay through Stripe. No subscription.
+      </p>
+    </form>
+  );
+}

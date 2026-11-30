@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useDeferredValue, useId, useMemo, useState } from "react";
 import { getDestinationIssue, normalizeHttpUrl, type DestinationIssue } from "@/modules/codes";
 import {
@@ -462,12 +463,12 @@ export function FreeGenerator() {
               </span>
             </div>
           </div>
-          <a
+          <Link
             href="/create"
             className="flex min-h-12 items-center justify-center rounded-control bg-evergreen px-4 font-semibold text-white no-underline hover:bg-evergreen-deep"
           >
             Make it permanent, {site.permanentPrice} once
-          </a>
+          </Link>
         </div>
       </div>
     </div>
