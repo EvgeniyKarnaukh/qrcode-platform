@@ -57,6 +57,7 @@ test("buy → download → scan → sign in → edit → archive → refund", as
   expect(await scan(request, scanUrl)).toEqual({ status: 302, location: second });
 
   // 7. Archive only hides the code: it keeps redirecting.
+  await card.getByTestId("close-edit").click();
   await card.getByTestId("archive-code").click();
   await expect(card).toHaveAttribute("data-status", "archived");
   expect(await scan(request, scanUrl)).toEqual({ status: 302, location: second });

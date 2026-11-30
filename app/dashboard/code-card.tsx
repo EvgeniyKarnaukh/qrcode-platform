@@ -86,7 +86,7 @@ export function CodeCard({ code }: { code: CardCode }) {
               <button type="submit" disabled={pending} className={buttonPrimary}>
                 {pending ? "Saving…" : "Save"}
               </button>
-              <button type="button" onClick={() => setEditing(false)} className={buttonSecondary}>
+              <button type="button" data-testid="close-edit" onClick={() => setEditing(false)} className={buttonSecondary}>
                 Close
               </button>
             </div>
