@@ -39,6 +39,8 @@ const URL_MESSAGES: Record<DestinationIssue, string> = {
   "too-long": "This link is too long for a QR code. Use a shorter address.",
   "control-characters": "The link has hidden characters. Paste it again or type it.",
   "not-http": "Use a web address that starts with https://",
+  "not-https": "Use a secure address that starts with https://",
+  credentials: "Remove the name and @ before the address. Links like this are used to fake trusted sites.",
   "incomplete-host": "Add the full address, like https://yourcafe.com",
   invalid: "This does not look like a web address. Try https://yourcafe.com",
 };
@@ -62,7 +64,7 @@ function getOutcome(
   whatsapp: WhatsAppInput,
 ): Outcome {
   if (kind === "website") {
-    const issue = getDestinationIssue(url);
+    const issue = getDestinationIssue(url, { httpsOnly: false });
     if (issue) return { message: URL_MESSAGES[issue] };
     return { text: normalizeHttpUrl(url) };
   }

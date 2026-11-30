@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import reportMessages from "@/messages/report";
 import { site } from "../_lib/site";
 
 export function LogoMark() {
@@ -39,6 +40,9 @@ export function SiteFooter() {
       <div className="mx-auto flex max-w-[1200px] flex-wrap justify-between gap-6 px-6 py-8 text-sm text-muted">
         <span>{site.company}</span>
         <span>Paid codes keep working even if you stop paying us.</span>
+        <Link href="/report" className="text-muted underline underline-offset-4 hover:text-ink">
+          {reportMessages.en.footerLink}
+        </Link>
       </div>
     </footer>
   );

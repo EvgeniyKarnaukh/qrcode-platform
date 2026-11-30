@@ -18,7 +18,9 @@ Rules (enforced by ESLint where possible):
 | qr-render | 1 | free static payloads (Wi-Fi, vCard, WhatsApp), matrix, SVG + decode tests |
 | auth | 1 | one-time email link (Supabase Auth), accounts for guest buyers |
 | billing | 1 | Stripe Checkout €29 single code, webhook, refunds/disputes |
-| analytics, notifications, marketing, admin, ui | 1 | planned |
+| safety | 1 | Google link checks, abuse reports (24 h), pause/restore log, daily recheck (ADR 0006) |
+| admin | 1 | /admin overview and read-only lists; changes codes only through safety |
+| analytics, notifications, marketing, ui | 1 | planned |
 | migration | 2 | planned |
 | entitlements, bulk | 3 | planned |
 | workspaces | 4 | planned |

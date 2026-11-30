@@ -4,6 +4,8 @@ import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/modules/auth/server";
 import { startPermanentCodeCheckout } from "@/modules/billing/server";
 import { getDestinationIssue, normalizeHttpUrl, normalizeName } from "@/modules/codes";
+import { screenDestination } from "@/modules/safety/server";
+import safetyMessages from "@/messages/safety";
 import { requestOrigin } from "@/app/_lib/origin";
 import { destinationMessage } from "@/app/_lib/messages";
 
@@ -20,6 +22,9 @@ export async function startCheckout(_prev: CreateState, form: FormData): Promise
   if (issue) {
     return { error: destinationMessage(issue) || "Enter the link your code should open.", destination: rawDestination, name: rawName };
   }
+
+  const screen = await screenDestination(normalizeHttpUrl(rawDestination), "create");
+  if (!screen.allowed) return { error: safetyMessages.en.unsafeLink, destination: rawDestination, name: rawName };
 
   let url: string;
   try {
