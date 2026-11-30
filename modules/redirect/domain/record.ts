@@ -43,6 +43,11 @@ export interface RedirectRecord {
   destination: string | null;
   /** ISO time of the last change in Supabase; used by the daily reconciliation. */
   updatedAt: string;
+  /**
+   * `false` when the owner turned scan counting off (ADR 0006). Absent means on,
+   * so records written before this field existed keep counting. Optional, so `v` stays 1.
+   */
+  analytics?: false;
 }
 
 export const kvKeyForSlug = (slug: string) => `code:${slug}`;
@@ -56,5 +61,6 @@ export function parseRedirectRecord(raw: unknown): RedirectRecord | null {
   if (!CONTENT_TYPES.includes(r.contentType as ContentType)) return null;
   if (r.destination !== null && typeof r.destination !== "string") return null;
   if (typeof r.updatedAt !== "string") return null;
+  // An odd `analytics` value never rejects a record: counting must not stop a redirect.
   return r as unknown as RedirectRecord;
 }

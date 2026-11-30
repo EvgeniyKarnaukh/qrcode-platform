@@ -1,0 +1,27 @@
+{
+  // Scan counter: consumes the scan queue the redirect Worker fills and adds the scans to
+  // daily counters in Supabase. Separate from the redirect Worker on purpose: a bug or a deploy
+  // here can never touch redirects. See docs/adr/0006-scan-analytics.md.
+  // Secrets (set by the deploy workflow): SUPABASE_URL, SUPABASE_SECRET_KEY.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "qrcode-scans",
+  "account_id": "cdf3567f0ffad0ba625c4c50fb814836",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  "observability": { "enabled": true },
+  "workers_dev": false,
+  "env": {
+    "staging": {
+      "name": "qrcode-scans-staging",
+      "queues": {
+        "consumers": [{ "queue": "qrcode-scans-staging", "max_batch_size": 100, "max_batch_timeout": 30, "max_retries": 10 }]
+      }
+    },
+    "production": {
+      "name": "qrcode-scans",
+      "queues": {
+        "consumers": [{ "queue": "qrcode-scans", "max_batch_size": 100, "max_batch_timeout": 30, "max_retries": 10 }]
+      }
+    }
+  }
+}

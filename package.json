@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "typecheck": "next typegen && tsc --noEmit && pnpm --filter ./workers/redirect typecheck",
+    "typecheck": "next typegen && tsc --noEmit && pnpm --filter ./workers/redirect typecheck && pnpm --filter ./workers/scans typecheck",
     "test": "node --test \"modules/**/*.test.ts\" \"workers/**/src/**/*.test.ts\"",
     "check": "pnpm typecheck && pnpm lint && pnpm test"
   },

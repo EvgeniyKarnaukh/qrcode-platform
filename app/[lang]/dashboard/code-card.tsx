@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState, useState } from "react";
 import { saveCode, setArchived, type EditState } from "./actions";
 import { CodePicture } from "@/app/_components/code-picture";
@@ -15,6 +16,8 @@ export interface CardCode {
   /** What the QR picture encodes; may differ from `link` only in letter case. */
   qrText: string;
   createdAt: string;
+  /** Scan count line and link to the stats page, texts ready from the server (analytics). */
+  scans: { label: string; href: string; linkText: string };
 }
 
 const STATUS_TEXT: Record<string, string> = {
@@ -50,6 +53,13 @@ export function CodeCard({ code }: { code: CardCode }) {
           <dd className="break-all">{code.destination}</dd>
           <dt className="mt-2 text-sm text-muted">Short link</dt>
           <dd className="font-mono break-all">{code.link}</dd>
+          <dt className="sr-only">{code.scans.linkText}</dt>
+          <dd className="mt-2 flex flex-wrap items-baseline gap-x-3 text-muted">
+            <span>{code.scans.label}</span>
+            <Link href={code.scans.href} className="font-medium text-ink underline underline-offset-4">
+              {code.scans.linkText}
+            </Link>
+          </dd>
         </dl>
 
         {editing && editable ? (

@@ -1,3 +1,4 @@
+import { scanEventFrom, type ScanEvent } from "../../../modules/analytics/index.ts";
 import {
   kvKeyForSlug,
   parseRedirectRecord,
@@ -5,13 +6,8 @@ import {
   type RedirectRecord,
 } from "../../../modules/redirect/index.ts";
 
-export interface ScanMessage {
-  codeId: string;
-  ownerId: string;
-  scannedAt: string;
-  country: string | null;
-  userAgent: string;
-}
+/** Queue message body: a day, a country and a device class. No IP, no user agent (ADR 0006). */
+export type ScanMessage = ScanEvent;
 
 export interface Env {
   CODES: KVNamespace;
@@ -76,16 +72,22 @@ function isShortHost(hostname: string, env: Env): boolean {
     .includes(hostname.toLowerCase());
 }
 
+/**
+ * Runs after the response is sent (waitUntil), so it never delays the redirect.
+ * Bots, HEAD requests and codes with counting off send nothing.
+ */
 async function recordScan(env: Env, record: RedirectRecord, request: Request) {
   try {
     const cf = (request as Request & { cf?: { country?: string } }).cf;
-    await env.SCANS.send({
+    const event = scanEventFrom({
       codeId: record.codeId,
-      ownerId: record.ownerId,
-      scannedAt: new Date().toISOString(),
-      country: cf?.country ?? null,
-      userAgent: request.headers.get("user-agent") ?? "",
+      analytics: record.analytics !== false,
+      method: request.method,
+      userAgent: request.headers.get("user-agent"),
+      country: cf?.country,
+      now: new Date(),
     });
+    if (event) await env.SCANS.send(event);
   } catch {
     // A lost scan event must never affect the redirect itself.
   }
