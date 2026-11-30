@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { fulfillCheckoutSession } from "@/modules/billing/server";
 import { shortLinkPartsFor } from "@/modules/codes/server";
+import { parseQrStyle } from "@/modules/qr-render";
 import { CodePicture } from "@/app/_components/code-picture";
 import { buttonPrimary, buttonSecondary, SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
 import { requestOrigin } from "@/app/_lib/origin";
@@ -73,7 +74,7 @@ async function Result({ searchParams }: { searchParams: PageProps<"/[lang]/creat
         </p>
       </div>
       <div className="grid grid-cols-1 gap-8 rounded-card border border-line bg-surface p-6 sm:grid-cols-[280px_1fr] sm:p-8">
-        <CodePicture text={qrText} filename={`qr-${code.slug}`} />
+        <CodePicture text={qrText} filename={`qr-${code.slug}`} style={parseQrStyle(code.style)} />
         <div className="flex flex-col gap-4">
           <div>
             <span className="text-sm text-muted">Short link inside the code</span>

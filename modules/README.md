@@ -15,7 +15,7 @@ Rules (enforced by ESLint where possible):
 | core | 0 | Result, env, Supabase service client |
 | redirect | 0–1 | domain rules + tests |
 | codes | 1 | validation, storage (Supabase), edge sync on every write |
-| qr-render | 1 | free static payloads (Wi-Fi, vCard, WhatsApp), matrix, SVG + decode tests |
+| qr-render | 1 | free static payloads (Wi-Fi, vCard, WhatsApp), matrix, SVG, styles (shapes, colours, logo, frame) + decode tests |
 | auth | 1 | one-time email link (Supabase Auth), accounts for guest buyers |
 | billing | 1 | Stripe Checkout €29 single code, webhook, refunds/disputes |
 | analytics, notifications, marketing, admin, ui | 1 | planned |

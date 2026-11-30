@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { formatPrice, SKUS } from "@/modules/billing";
+import { shortLinkQrText, shortLinkUrl } from "@/modules/codes";
+import { getMessages } from "@/modules/i18n/server";
+import codeStyle from "@/messages/code-style";
 import { navLinkClass, SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
 import { ShieldIcon } from "@/app/_components/free-generator";
 import { CreateForm } from "./create-form";
@@ -14,8 +17,11 @@ export const metadata: Metadata = {
 };
 
 const price = formatPrice(SKUS.permanent_single.amount, SKUS.permanent_single.currency);
+/** Same length as a real printed link, so the design preview has the real density. */
+const SAMPLE_QR_TEXT = shortLinkQrText(shortLinkUrl("https://ltqr.net", "abcdefg"), true);
 
-export default function CreatePage({ searchParams }: PageProps<"/[lang]/create">) {
+export default async function CreatePage({ searchParams }: PageProps<"/[lang]/create">) {
+  const styleMessages = await getMessages(codeStyle);
   return (
     <div className="flex min-h-screen flex-col bg-ground">
       <SiteHeader>
@@ -35,7 +41,7 @@ export default function CreatePage({ searchParams }: PageProps<"/[lang]/create">
             <CanceledNotice searchParams={searchParams} />
           </Suspense>
           <div className="rounded-card border border-line bg-surface p-6 sm:p-8">
-            <CreateForm price={price} />
+            <CreateForm price={price} styleMessages={styleMessages} sampleText={SAMPLE_QR_TEXT} />
           </div>
         </section>
         <aside className="flex flex-col gap-4 self-start rounded-card border-2 border-evergreen bg-surface p-7">

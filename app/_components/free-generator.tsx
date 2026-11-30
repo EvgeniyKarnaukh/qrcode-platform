@@ -8,20 +8,20 @@ import {
   buildWhatsAppPayload,
   buildWifiPayload,
   createMatrix,
-  DEFAULT_COLORS,
-  getColorIssue,
-  matrixToPath,
-  matrixToSvg,
+  DEFAULT_STYLE,
   MAX_PAYLOAD_BYTES,
   payloadBytes,
-  QUIET_ZONE,
+  styleEcc,
   type ContactInput,
   type PayloadIssue,
   type WhatsAppInput,
   type WifiInput,
 } from "@/modules/qr-render";
+import type { CodeStyleMessages } from "@/messages/code-style";
 import { site } from "../_lib/site";
-import { download, downloadPng } from "../_lib/qr-download";
+import { downloadStyledPng, downloadStyledSvg } from "../_lib/styled-download";
+import { CodeStylePanel } from "./style/code-style-panel";
+import { ScanCheckNote, StyledPicture, useScanCheck } from "./style/styled-code";
 
 type Kind = "website" | "wifi" | "contact" | "whatsapp";
 
@@ -32,7 +32,7 @@ const KINDS: { id: Kind; label: string }[] = [
   { id: "whatsapp", label: "WhatsApp" },
 ];
 
-const EXAMPLE = createMatrix("https://example.com");
+const EXAMPLE = createMatrix("https://example.com", "H");
 
 const URL_MESSAGES: Record<DestinationIssue, string> = {
   empty: "",
@@ -118,7 +118,7 @@ function Field({
   );
 }
 
-export function FreeGenerator() {
+export function FreeGenerator({ styleMessages }: { styleMessages: CodeStyleMessages }) {
   const [kind, setKind] = useState<Kind>("website");
   const [url, setUrl] = useState("");
   const [wifi, setWifi] = useState<WifiInput>({ ssid: "", password: "", security: "WPA", hidden: false });
@@ -131,18 +131,17 @@ export function FreeGenerator() {
     website: "",
   });
   const [whatsapp, setWhatsapp] = useState<WhatsAppInput>({ phone: "", message: "" });
-  const [colors, setColors] = useState(DEFAULT_COLORS);
+  const [style, setStyle] = useState(DEFAULT_STYLE);
 
   const outcome = getOutcome(kind, url, wifi, contact, whatsapp);
   const text = "text" in outcome ? outcome.text : null;
   const tooLong = text !== null && payloadBytes(text) > MAX_PAYLOAD_BYTES;
   const deferredText = useDeferredValue(tooLong ? null : text);
-  const matrix = useMemo(() => (deferredText ? createMatrix(deferredText) : null), [deferredText]);
+  const ecc = styleEcc(style, "M");
+  const matrix = useMemo(() => (deferredText ? createMatrix(deferredText, ecc) : null), [deferredText, ecc]);
   const ready = matrix !== null && text !== null && !tooLong;
   const shown = matrix ?? EXAMPLE;
-  const path = useMemo(() => matrixToPath(shown), [shown]);
-  const side = shown.size + QUIET_ZONE * 2;
-  const colorIssue = getColorIssue(colors.foreground, colors.background);
+  const scan = useScanCheck(ready ? matrix : null, style, ready ? deferredText : null);
   const message = tooLong
     ? "Too much text for one QR code. Shorten it."
     : "message" in outcome
@@ -376,67 +375,32 @@ export function FreeGenerator() {
             </>
           ) : null}
 
-          <details className="border-t border-line pt-4">
-            <summary className="min-h-7 cursor-pointer font-medium">Colour</summary>
-            <div className="mt-4 flex flex-col gap-4">
-              <div className="flex flex-wrap gap-6">
-                <label className="flex min-h-11 items-center gap-3 text-[15px]">
-                  <input
-                    type="color"
-                    value={colors.foreground}
-                    onChange={(event) => setColors({ ...colors, foreground: event.target.value })}
-                    className="h-11 w-14 cursor-pointer rounded-lg border border-line-strong bg-surface p-1"
-                  />
-                  Code colour
-                </label>
-                <label className="flex min-h-11 items-center gap-3 text-[15px]">
-                  <input
-                    type="color"
-                    value={colors.background}
-                    onChange={(event) => setColors({ ...colors, background: event.target.value })}
-                    className="h-11 w-14 cursor-pointer rounded-lg border border-line-strong bg-surface p-1"
-                  />
-                  Background
-                </label>
-                <button
-                  type="button"
-                  onClick={() => setColors(DEFAULT_COLORS)}
-                  className="min-h-11 cursor-pointer px-3 text-[15px] font-medium underline underline-offset-4"
-                >
-                  Reset
-                </button>
-              </div>
-              <p role="status" className={`text-sm ${colorIssue ? "text-alert" : "text-muted"}`}>
-                {colorIssue === "low-contrast"
-                  ? "These colours are too close. Many phones will not scan this code."
-                  : colorIssue === "inverted"
-                    ? "Light code on a dark background does not scan on many phones. Keep the code darker."
-                    : "Keep the code dark on a light background so every phone can scan it."}
-              </p>
-            </div>
-          </details>
+          <div className="border-t border-line pt-4">
+            <CodeStylePanel style={style} onChange={setStyle} t={styleMessages} />
+          </div>
         </form>
       </div>
 
       <div className="flex flex-col items-center gap-4 rounded-[20px] border border-line bg-surface p-6 sm:p-8">
-        <svg
-          viewBox={`0 0 ${side} ${side}`}
-          shapeRendering="crispEdges"
-          role="img"
-          aria-label={ready ? "Your QR code" : "Example QR code"}
-          className={`aspect-square w-full max-w-[320px] rounded-lg transition-opacity ${ready ? "" : "opacity-25"}`}
-        >
-          <rect width={side} height={side} fill={colors.background} />
-          <path d={path} fill={colors.foreground} />
-        </svg>
-        <span aria-live="polite" className="text-center text-sm text-muted">
-          {hint}
-        </span>
+        <StyledPicture
+          matrix={shown}
+          style={style}
+          label={ready ? "Your QR code" : "Example QR code"}
+          maxWidth={320}
+          className={`rounded-lg transition-opacity ${ready ? "" : "opacity-25"}`}
+        />
+        {ready ? (
+          <ScanCheckNote state={scan} t={styleMessages} />
+        ) : (
+          <span aria-live="polite" className="text-center text-sm text-muted">
+            {hint}
+          </span>
+        )}
         <div className="flex w-full flex-wrap justify-center gap-3">
           <button
             type="button"
             disabled={!ready}
-            onClick={() => matrix && downloadPng(matrix, colors, `qr-${kind}.png`)}
+            onClick={() => matrix && void downloadStyledPng(matrix, style, `qr-${kind}.png`)}
             className="min-h-13 flex-[1_1_160px] cursor-pointer rounded-control bg-ink px-6 font-semibold text-white disabled:cursor-not-allowed disabled:opacity-40"
           >
             Download PNG
@@ -444,10 +408,7 @@ export function FreeGenerator() {
           <button
             type="button"
             disabled={!ready}
-            onClick={() =>
-              matrix &&
-              download(new Blob([matrixToSvg(matrix, colors)], { type: "image/svg+xml" }), `qr-${kind}.svg`)
-            }
+            onClick={() => matrix && downloadStyledSvg(matrix, style, `qr-${kind}.svg`)}
             className="min-h-13 flex-[1_1_120px] cursor-pointer rounded-control border border-line-strong bg-surface px-6 font-medium text-ink disabled:cursor-not-allowed disabled:opacity-40"
           >
             SVG

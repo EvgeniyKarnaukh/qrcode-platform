@@ -1,0 +1,81 @@
+/**
+ * Code design (style, colours, logo, frame) in the free generator, on /create
+ * and in the dashboard. English is the source of truth; other languages are
+ * added by the i18n module.
+ */
+const en = {
+  styleLegend: "Style",
+  presets: {
+    classic: "Classic",
+    rounded: "Rounded",
+    dots: "Dots",
+    logo: "With logo",
+  },
+  moreSettings: "More settings",
+  colours: "Colours",
+  codeColour: "Code colour",
+  background: "Background",
+  reset: "Reset",
+  contrastOk: "Keep the code dark on a light background so every phone can scan it.",
+  contrastLow: "These colours are too close. Many phones will not scan this code.",
+  contrastInverted: "Light code on a dark background does not scan on many phones. Keep the code darker.",
+  cornersLegend: "Corner squares",
+  corners: {
+    square: "Square",
+    rounded: "Rounded",
+    circle: "Circle",
+  },
+  shapesLegend: "Dot shape",
+  shapes: {
+    square: "Square",
+    rounded: "Rounded",
+    dots: "Dots",
+  },
+  logoLegend: "Logo in the middle",
+  noLogo: "None",
+  icons: {
+    link: "Link",
+    globe: "Website",
+    wifi: "Wi-Fi",
+    menu: "Menu",
+    phone: "Phone",
+    mail: "Email",
+    chat: "Chat",
+    location: "Location",
+    cart: "Shop",
+    star: "Review",
+    play: "Video",
+    calendar: "Booking",
+  },
+  uploadLogo: "Upload your logo",
+  uploadHint: "PNG, JPG or SVG, up to 5 MB. Square logos look best.",
+  uploadError: "We could not read this image. Try a PNG or JPG file.",
+  uploadTooBig: "This file is larger than 5 MB.",
+  yourLogo: "Your logo",
+  logoNote: "With a logo the code uses the strongest error correction, so it still scans.",
+  frameLegend: "Frame with text",
+  frameToggle: "Add a frame",
+  frameText: "Text under the code",
+  frameDefault: "SCAN ME",
+  check: {
+    checking: "Checking that the code scans…",
+    ok: "Scan check passed: our scanner read this code.",
+    weak: "It scans up close, but not from far. Print it larger or try fewer effects.",
+    fail: "Our scanner could not read this code. Try darker colours, the Classic style or no logo.",
+    tip: "Always test-scan with your phone before printing.",
+  },
+  previewLabel: "Preview of your QR code",
+  sampleNote: "Preview. Your own short link is added after payment, the design stays the same.",
+  designSaved: "Design saved. Download the code again to print the new look.",
+  designErrors: {
+    "signed-out": "Your session ended. Sign in again.",
+    "not-saved": "We could not save the design. Please try again.",
+  },
+  changeDesign: "Change design",
+  saveDesign: "Save design",
+  close: "Close",
+  saving: "Saving…",
+  designNote: "The link inside stays the same, so codes you already printed keep working.",
+};
+
+export default en;

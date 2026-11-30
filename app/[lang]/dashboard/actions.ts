@@ -5,6 +5,7 @@ import { getCurrentUser } from "@/modules/auth/server";
 import { getDestinationIssue, normalizeHttpUrl, normalizeName } from "@/modules/codes";
 import { updateOwnedCode } from "@/modules/codes/server";
 import { destinationMessage } from "@/app/_lib/messages";
+import { styleFromForm } from "@/app/_lib/style-form";
 
 export interface EditState {
   error?: string;
@@ -34,4 +35,16 @@ export async function setArchived(codeId: string, archived: boolean): Promise<vo
   if (!user) return;
   await updateOwnedCode(user.id, codeId, { status: archived ? "archived" : "active" });
   revalidatePath("/[lang]/dashboard", "page");
+}
+
+export type DesignState = { saved?: boolean; error?: "signed-out" | "not-saved" };
+
+/** Saves the picture design only. The link inside the code never changes (ADR 0004). */
+export async function saveDesign(codeId: string, _prev: DesignState, form: FormData): Promise<DesignState> {
+  const user = await getCurrentUser();
+  if (!user) return { error: "signed-out" };
+  const updated = await updateOwnedCode(user.id, codeId, { style: styleFromForm(form.get("style")) });
+  if (!updated) return { error: "not-saved" };
+  revalidatePath("/[lang]/dashboard", "page");
+  return { saved: true };
 }
