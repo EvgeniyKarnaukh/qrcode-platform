@@ -1,4 +1,5 @@
-/** billing (server only): Stripe Checkout, fulfilment, webhook. */
+/** billing (server only): Stripe Checkout, fulfilment, webhook, code credits. */
 export type { FulfillResult } from "./server/checkout.ts";
-export { fulfillCheckoutSession, startPermanentCodeCheckout } from "./server/checkout.ts";
+export { fulfillCheckoutSession, startPackCheckout, startPermanentCodeCheckout } from "./server/checkout.ts";
+export { codeIdsPaidWithCredits, creditBalance, spendCreditsForCodes } from "./server/credits.ts";
 export { handleStripeEvent, verifyStripeEvent } from "./server/webhook.ts";

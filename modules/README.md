@@ -17,10 +17,11 @@ Rules (enforced by ESLint where possible):
 | codes | 1 | validation, storage (Supabase), edge sync on every write |
 | qr-render | 1 | free static payloads (Wi-Fi, vCard, WhatsApp), matrix, SVG + decode tests |
 | auth | 1 | one-time email link (Supabase Auth), accounts for guest buyers |
-| billing | 1 | Stripe Checkout €29 single code, webhook, refunds/disputes |
+| billing | 1 | Stripe Checkout €29 single code and packs of 10 (€199) / 50 (€690), code credits ledger, webhook, refunds/disputes |
+| bulk | 1 | many codes from credits: pasted list, CSV import, ZIP export (SVG + CSV) |
 | analytics, notifications, marketing, admin, ui | 1 | planned |
 | migration | 2 | planned |
-| entitlements, bulk | 3 | planned |
+| entitlements | 3 | planned |
 | workspaces | 4 | planned |
 | domains, white-label, api | 5 | planned |
 | i18n | 1 | languages, URL prefixes, message catalogs, formatting (ADR 0005) |

@@ -2,10 +2,14 @@
 export type { Code } from "./server/repository.ts";
 export {
   activatePaidCode,
+  activatePaidCodes,
   createPendingCode,
+  createPendingCodes,
   getCodeById,
   getCodeBySlug,
   listCodesForOwner,
+  listCodesInBatch,
+  pendingCodeIds,
   restoreDisputedCode,
   stopCodeForPayment,
   toRedirectRecord,

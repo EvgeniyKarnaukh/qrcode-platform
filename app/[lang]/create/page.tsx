@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { Suspense } from "react";
-import { formatPrice, SKUS } from "@/modules/billing";
+import { getCurrentUser } from "@/modules/auth/server";
+import { formatPrice, isPackSku, SKUS } from "@/modules/billing";
+import { creditBalance } from "@/modules/billing/server";
+import { format, formatParts, formatPrice as formatLocalPrice } from "@/modules/i18n";
+import { getHref, getLocale, getMessages } from "@/modules/i18n/server";
+import packsMessages from "@/messages/packs";
 import { navLinkClass, SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
 import { ShieldIcon } from "@/app/_components/free-generator";
 import { CreateForm } from "./create-form";
@@ -35,7 +41,9 @@ export default function CreatePage({ searchParams }: PageProps<"/[lang]/create">
             <CanceledNotice searchParams={searchParams} />
           </Suspense>
           <div className="rounded-card border border-line bg-surface p-6 sm:p-8">
-            <CreateForm price={price} />
+            <Suspense fallback={<CreateForm price={price} />}>
+              <FormWithCredits />
+            </Suspense>
           </div>
         </section>
         <aside className="flex flex-col gap-4 self-start rounded-card border-2 border-evergreen bg-surface p-7">
@@ -50,6 +58,9 @@ export default function CreatePage({ searchParams }: PageProps<"/[lang]/create">
             <li>No subscription, no renewal, no expiry date</li>
             <li>Download PNG and SVG for print right after payment</li>
             <li>Manage it from your dashboard with your email</li>
+            <li>
+              <PacksLink />
+            </li>
           </ul>
         </aside>
       </main>
@@ -59,11 +70,46 @@ export default function CreatePage({ searchParams }: PageProps<"/[lang]/create">
 }
 
 async function CanceledNotice({ searchParams }: { searchParams: PageProps<"/[lang]/create">["searchParams"] }) {
-  const { canceled } = await searchParams;
+  const { canceled, sku } = await searchParams;
+  // Older pricing links point at /create?sku=pack_10; packs are bought on /packs.
+  if (isPackSku(sku)) redirect(`${(await getHref())("/packs")}#${sku}`);
   if (!canceled) return null;
   return (
     <p role="status" className="rounded-control bg-alert-soft px-4 py-3 text-ink">
       Payment was cancelled, nothing was charged. Your link is not saved yet, so enter it again when you are ready.
     </p>
+  );
+}
+
+/** Signed in with pack credits: the same form also offers "use 1 credit". */
+async function FormWithCredits() {
+  const user = await getCurrentUser();
+  const count = user ? await creditBalance(user.id) : 0;
+  if (count === 0) return <CreateForm price={price} />;
+  const [t, locale] = await Promise.all([getMessages(packsMessages), getLocale()]);
+  const credits = {
+    count,
+    locale,
+    t: { useCredit: t.credits.useCredit, making: t.credits.making, errors: t.credits.errors, destination: t.bulk.form.destination },
+  };
+  return <CreateForm price={price} credits={credits} />;
+}
+
+async function PacksLink() {
+  const [t, locale, to] = await Promise.all([getMessages(packsMessages), getLocale(), getHref()]);
+  const prices = {
+    price10: formatLocalPrice(locale, SKUS.pack_10.amount, "EUR"),
+    price50: formatLocalPrice(locale, SKUS.pack_50.amount, "EUR"),
+  };
+  return (
+    <>
+      {formatParts(t.credits.createMore, {
+        link: (
+          <Link key="link" href={to("/packs")} className="font-medium text-evergreen-deep underline underline-offset-4">
+            {format(t.credits.createMoreLink, prices)}
+          </Link>
+        ),
+      })}
+    </>
   );
 }

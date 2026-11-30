@@ -1,11 +1,24 @@
 "use client";
 
 import { useActionState } from "react";
-import { startCheckout, type CreateState } from "./actions";
-import { buttonPrimary, inputClass } from "@/app/_components/site-chrome";
+import { plural, type Locale } from "@/modules/i18n";
+import type { PacksMessages } from "@/messages/packs";
+import { createWithCredit, startCheckout, type CreateState, type CreditState } from "./actions";
+import { buttonPrimary, buttonSecondary, inputClass } from "@/app/_components/site-chrome";
 
-export function CreateForm({ price }: { price: string }) {
-  const [state, action, pending] = useActionState<CreateState, FormData>(startCheckout, {});
+/** Shown only to a signed-in buyer who has pack credits. */
+export interface CreditOption {
+  count: number;
+  locale: Locale;
+  t: Pick<PacksMessages["credits"], "useCredit" | "making" | "errors"> & { destination: PacksMessages["bulk"]["form"]["destination"] };
+}
+
+export function CreateForm({ price, credits }: { price: string; credits?: CreditOption }) {
+  const [paid, action, pending] = useActionState<CreateState, FormData>(startCheckout, {});
+  const [credit, creditAction, creditPending] = useActionState<CreditState, FormData>(createWithCredit, {});
+  const creditError = credit.issue ? credits?.t.destination[credit.issue] : credit.error ? credits?.t.errors[credit.error] : undefined;
+  // Show whichever form action ran last with a problem.
+  const state = creditError ? { error: creditError, destination: credit.destination, name: credit.name } : paid;
   return (
     <form action={action} className="flex flex-col gap-5" noValidate>
       <div className="flex flex-col gap-2">
@@ -43,7 +56,19 @@ export function CreateForm({ price }: { price: string }) {
         />
         <span className="text-sm text-muted">Only you see it, in your dashboard.</span>
       </div>
-      <button type="submit" disabled={pending} className={buttonPrimary}>
+      {credits && credits.count > 0 ? (
+        <>
+          <input type="hidden" name="lang" value={credits.locale} />
+          <button type="submit" formAction={creditAction} disabled={pending || creditPending} className={buttonPrimary}>
+            {creditPending ? credits.t.making : plural(credits.locale, credits.count, credits.t.useCredit)}
+          </button>
+        </>
+      ) : null}
+      <button
+        type="submit"
+        disabled={pending || creditPending}
+        className={credits && credits.count > 0 ? buttonSecondary : buttonPrimary}
+      >
         {pending ? "Opening secure payment…" : `Pay ${price} and get my code`}
       </button>
       <p className="text-sm text-muted">

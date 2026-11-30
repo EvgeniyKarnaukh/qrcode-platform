@@ -3,7 +3,9 @@
 import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/modules/auth/server";
 import { startPermanentCodeCheckout } from "@/modules/billing/server";
-import { getDestinationIssue, normalizeHttpUrl, normalizeName } from "@/modules/codes";
+import { createCodesFromCredits } from "@/modules/bulk/server";
+import { getDestinationIssue, normalizeHttpUrl, normalizeName, type DestinationIssue } from "@/modules/codes";
+import { DEFAULT_LOCALE, href, isLocale } from "@/modules/i18n";
 import { requestOrigin } from "@/app/_lib/origin";
 import { destinationMessage } from "@/app/_lib/messages";
 
@@ -38,4 +40,40 @@ export async function startCheckout(_prev: CreateState, form: FormData): Promise
     };
   }
   redirect(url);
+}
+
+/** Errors are codes; the form shows the text in the visitor's language (messages/packs). */
+export type CreditError = "signed-out" | "no-credits" | "failed";
+
+export interface CreditState {
+  error?: CreditError;
+  /** The link is not a web address; the form explains which problem. */
+  issue?: DestinationIssue;
+  destination?: string;
+  name?: string;
+}
+
+/** A signed-in buyer with pack credits makes the code without paying again. */
+export async function createWithCredit(_prev: CreditState, form: FormData): Promise<CreditState> {
+  const rawDestination = String(form.get("destination") ?? "");
+  const rawName = String(form.get("name") ?? "");
+  const lang = String(form.get("lang") ?? "");
+  const keep = { destination: rawDestination, name: rawName };
+  const issue = getDestinationIssue(rawDestination);
+  if (issue) return { issue, ...keep };
+
+  const user = await getCurrentUser();
+  if (!user) return { error: "signed-out", ...keep };
+
+  let result;
+  try {
+    result = await createCodesFromCredits(user.id, [
+      { destination: normalizeHttpUrl(rawDestination), name: normalizeName(rawName) },
+    ]);
+  } catch (error) {
+    console.error("[create] credit code failed", error);
+    return { error: "failed", ...keep };
+  }
+  if (!result.ok) return { error: "no-credits", ...keep };
+  redirect(href(isLocale(lang) ? lang : DEFAULT_LOCALE, "/dashboard"));
 }
