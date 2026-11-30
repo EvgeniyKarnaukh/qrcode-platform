@@ -2,7 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
+import { getScanTotals } from "@/modules/analytics/server";
 import { getCurrentUser } from "@/modules/auth/server";
+import { plural } from "@/modules/i18n";
+import { getHref, getLocale, getMessages } from "@/modules/i18n/server";
+import analyticsMessages from "@/messages/analytics";
 import { listCodesForOwner, shortLinkPartsFor } from "@/modules/codes/server";
 import { buttonPrimary, navLinkClass, SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
 import { requestOrigin } from "@/app/_lib/origin";
@@ -40,7 +44,14 @@ export default function DashboardPage() {
 async function Codes() {
   const user = await getCurrentUser();
   if (!user) redirect("/login?next=/dashboard");
-  const [codes, origin] = await Promise.all([listCodesForOwner(user.id), requestOrigin()]);
+  const [codes, origin, scans, ta, locale, to] = await Promise.all([
+    listCodesForOwner(user.id),
+    requestOrigin(),
+    getScanTotals(user.id, 30),
+    getMessages(analyticsMessages),
+    getLocale(),
+    getHref(),
+  ]);
   const visible = codes.filter((c) => c.status !== "archived");
   const archived = codes.filter((c) => c.status === "archived");
 
@@ -65,6 +76,11 @@ async function Codes() {
     status: c.status,
     ...shortLinkPartsFor(origin, c.slug),
     createdAt: c.createdAt,
+    scans: {
+      label: c.analyticsEnabled ? plural(locale, scans.get(c.id) ?? 0, ta.cardScans) : ta.cardCountingOff,
+      href: to(`/dashboard/scans/${c.id}`),
+      linkText: ta.cardStats,
+    },
   });
 
   return (

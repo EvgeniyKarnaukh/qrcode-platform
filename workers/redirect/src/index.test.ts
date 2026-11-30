@@ -4,7 +4,7 @@ import { handleRequest, type Env, type ScanMessage } from "./index.ts";
 
 const record = {
   v: 1,
-  codeId: "c1",
+  codeId: "6f1c2a8e-3b4d-4c5e-9f60-718293a4b5c6",
   ownerId: "u1",
   status: "active",
   contentType: "url",
@@ -30,14 +30,53 @@ function setup(kv: Record<string, unknown>) {
   return { env, ctx, sent, waits, originCalls };
 }
 
+const IPHONE =
+  "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1";
+const scan = (url: string, ua = IPHONE, init: RequestInit = {}) =>
+  new Request(url, { ...init, headers: { "user-agent": ua, "cf-connecting-ip": "203.0.113.7" } });
+
 test("a code in KV redirects at the edge and queues a scan", async () => {
   const s = setup({ "code:menu-2026": record });
-  const res = await handleRequest(new Request("https://qr.test/qr/menu-2026"), s.env, s.ctx);
+  const res = await handleRequest(scan("https://qr.test/qr/menu-2026"), s.env, s.ctx);
   await Promise.all(s.waits);
   assert.equal(res.status, 302);
   assert.equal(res.headers.get("location"), "https://example.com/menu");
   assert.equal(s.sent.length, 1);
   assert.equal(s.originCalls.length, 0);
+});
+
+test("codex: the queued scan holds no IP address and no user agent", async () => {
+  const s = setup({ "code:menu-2026": record });
+  await handleRequest(scan("https://qr.test/qr/menu-2026"), s.env, s.ctx);
+  await Promise.all(s.waits);
+  assert.deepEqual(Object.keys(s.sent[0]).sort(), ["codeId", "country", "day", "device", "os"]);
+  assert.equal(s.sent[0].device, "mobile");
+  assert.equal(s.sent[0].os, "ios");
+  assert.equal(s.sent[0].country, "XX");
+  const body = JSON.stringify(s.sent[0]);
+  assert.ok(!body.includes("203.0.113.7") && !body.includes("Mozilla"));
+});
+
+test("link previews and bots redirect but are not counted", async () => {
+  const s = setup({ "code:menu-2026": record });
+  const res = await handleRequest(scan("https://qr.test/qr/menu-2026", "WhatsApp/2.24.1 A"), s.env, s.ctx);
+  await Promise.all(s.waits);
+  assert.equal(res.status, 302);
+  assert.equal(s.sent.length, 0);
+});
+
+test("a code with counting off redirects and queues nothing", async () => {
+  const s = setup({ "code:menu-2026": { ...record, analytics: false } });
+  const res = await handleRequest(scan("https://qr.test/qr/menu-2026"), s.env, s.ctx);
+  await Promise.all(s.waits);
+  assert.equal(res.status, 302);
+  assert.equal(s.sent.length, 0);
+});
+
+test("an unexpected analytics value never stops a redirect", async () => {
+  const s = setup({ "code:menu-2026": { ...record, analytics: "yes" } });
+  const res = await handleRequest(scan("https://qr.test/qr/menu-2026"), s.env, s.ctx);
+  assert.equal(res.status, 302);
 });
 
 test("an archived code still redirects", async () => {
@@ -65,7 +104,7 @@ test("a failing scan queue never breaks the redirect", async () => {
   (s.env.SCANS as unknown as { send: () => Promise<void> }).send = async () => {
     throw new Error("queue down");
   };
-  const res = await handleRequest(new Request("https://qr.test/qr/menu-2026"), s.env, s.ctx);
+  const res = await handleRequest(scan("https://qr.test/qr/menu-2026"), s.env, s.ctx);
   await Promise.all(s.waits);
   assert.equal(res.status, 302);
 });

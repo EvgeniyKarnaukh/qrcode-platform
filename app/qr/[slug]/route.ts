@@ -1,4 +1,7 @@
+import { randomUUID } from "node:crypto";
 import { after } from "next/server";
+import { scanEventFrom } from "@/modules/analytics";
+import { recordScans } from "@/modules/analytics/server";
 import { getCodeBySlug, toRedirectRecord } from "@/modules/codes/server";
 import { resolveRedirect } from "@/modules/redirect";
 import { publishRedirectRecord } from "@/modules/redirect/server";
@@ -8,7 +11,7 @@ import { publishRedirectRecord } from "@/modules/redirect/server";
  * previews use it directly. The decision itself is resolveRedirect (ADR 0003),
  * the same function the Worker runs.
  */
-export async function GET(_request: Request, { params }: RouteContext<"/qr/[slug]">) {
+export async function GET(request: Request, { params }: RouteContext<"/qr/[slug]">) {
   const slug = (await params).slug.toLowerCase();
   if (!/^[a-z0-9-]{1,48}$/.test(slug)) return page(404, "QR code not found", "Check the link and try again.");
 
@@ -25,6 +28,9 @@ export async function GET(_request: Request, { params }: RouteContext<"/qr/[slug
 
   switch (decision.kind) {
     case "redirect":
+      // The Worker counts scans it answers itself; this route only sees KV misses and direct
+      // visits, so counting here never doubles a scan. Runs after the response is sent.
+      if (record) after(() => countScan(request, record.codeId, record.analytics !== false));
       return new Response(null, { status: 302, headers: { Location: decision.location, "Cache-Control": "no-store" } });
     case "unavailable":
       return page(
@@ -36,6 +42,18 @@ export async function GET(_request: Request, { params }: RouteContext<"/qr/[slug
     case "not-found":
       return page(404, "QR code not found", "This code does not exist yet, or the link was typed with a mistake.");
   }
+}
+
+async function countScan(request: Request, codeId: string, analytics: boolean) {
+  const event = scanEventFrom({
+    codeId,
+    analytics,
+    method: request.method,
+    userAgent: request.headers.get("user-agent"),
+    country: request.headers.get("x-vercel-ip-country"),
+    now: new Date(),
+  });
+  if (event) await recordScans([{ id: `app-${randomUUID()}`, ...event }]);
 }
 
 function page(status: number, title: string, text: string) {

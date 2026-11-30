@@ -14,6 +14,8 @@ export interface Code {
   destination: string | null;
   status: CodeStatus | "pending_payment";
   paidAt: string | null;
+  /** Owner's switch for scan counting (ADR 0006). The code works the same either way. */
+  analyticsEnabled: boolean;
   createdAt: string;
   updatedAt: string;
 }
@@ -27,11 +29,12 @@ interface CodeRow {
   destination: string | null;
   status: Code["status"];
   paid_at: string | null;
+  analytics_enabled: boolean;
   created_at: string;
   updated_at: string;
 }
 
-const COLUMNS = "id, slug, owner_id, name, content_type, destination, status, paid_at, created_at, updated_at";
+const COLUMNS = "id, slug, owner_id, name, content_type, destination, status, paid_at, analytics_enabled, created_at, updated_at";
 
 export function fromRow(row: CodeRow): Code {
   return {
@@ -43,6 +46,7 @@ export function fromRow(row: CodeRow): Code {
     destination: row.destination,
     status: row.status,
     paidAt: row.paid_at,
+    analyticsEnabled: row.analytics_enabled ?? true,
     createdAt: row.created_at,
     updatedAt: row.updated_at,
   };
@@ -59,6 +63,8 @@ export function toRedirectRecord(code: Code): RedirectRecord | null {
     contentType: code.contentType,
     destination: code.destination,
     updatedAt: code.updatedAt,
+    // Only written when off, so records of codes that count scans stay as before.
+    ...(code.analyticsEnabled === false ? { analytics: false as const } : {}),
   };
 }
 
@@ -116,7 +122,10 @@ export async function activatePaidCode(codeId: string, ownerId: string): Promise
   return code;
 }
 
-type OwnerChange = { destination: string; name: string | null } | { status: "active" | "archived" };
+type OwnerChange =
+  | { destination: string; name: string | null }
+  | { status: "active" | "archived" }
+  | { analytics_enabled: boolean };
 
 /**
  * Changes made by the owner in the dashboard. Archive and unarchive only switch

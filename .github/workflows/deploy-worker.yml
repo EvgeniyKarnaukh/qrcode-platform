@@ -35,8 +35,25 @@ jobs:
           fi
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-      - name: Deploy
+      - name: Deploy redirect worker
         working-directory: workers/redirect
         run: pnpm exec wrangler deploy --env ${{ inputs.environment }}
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      # Scan counter (ADR 0006). Separate Worker, so it can never affect redirects.
+      # Needs the repository (or environment) secret SUPABASE_SECRET_KEY; without it this step
+      # fails after the redirect Worker is already deployed, and scans wait in the queue (24 h).
+      - name: Deploy scan counter worker
+        working-directory: workers/scans
+        run: |
+          if [ -z "$SUPABASE_SECRET_KEY" ]; then
+            echo "::error::Add the GitHub secret SUPABASE_SECRET_KEY (Supabase → Project settings → API Keys → Secret key)"
+            exit 1
+          fi
+          pnpm exec wrangler deploy --env ${{ inputs.environment }}
+          printf '%s' "$SUPABASE_URL" | pnpm exec wrangler secret put SUPABASE_URL --env ${{ inputs.environment }}
+          printf '%s' "$SUPABASE_SECRET_KEY" | pnpm exec wrangler secret put SUPABASE_SECRET_KEY --env ${{ inputs.environment }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          SUPABASE_URL: ${{ vars.SUPABASE_URL || 'https://vktvqhzpdfmgztpvtphm.supabase.co' }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
