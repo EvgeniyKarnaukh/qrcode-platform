@@ -23,6 +23,11 @@ export async function startPermanentCodeCheckout(input: {
   name: string | null;
   siteOrigin: string;
   user: { id: string; email: string } | null;
+  /**
+   * The buyer asked for immediate delivery and accepted these Terms (EU Consumer
+   * Rights Directive art. 16(m)). Stored on the session as proof.
+   */
+  consent: { termsVersion: string; acceptedAt: string };
 }): Promise<string> {
   // A printed code can never change its address, so real sales must use the short domain.
   if (isLiveMode() && !isShortLinkBaseConfigured()) {
@@ -35,7 +40,14 @@ export async function startPermanentCodeCheckout(input: {
   if (!price) throw new Error(`Stripe price ${sku.lookupKey} not found`);
 
   const code = await createPendingCode({ destination: input.destination, name: input.name });
-  const metadata = { app: APP_TAG, code_id: code.id, sku: "permanent_single", user_id: input.user?.id ?? "" };
+  const metadata = {
+    app: APP_TAG,
+    code_id: code.id,
+    sku: "permanent_single",
+    user_id: input.user?.id ?? "",
+    terms_version: input.consent.termsVersion,
+    immediate_delivery_consent_at: input.consent.acceptedAt,
+  };
 
   const session = await stripe().checkout.sessions.create({
     mode: "payment",
@@ -48,6 +60,12 @@ export async function startPermanentCodeCheckout(input: {
     billing_address_collection: "auto",
     tax_id_collection: { enabled: true },
     allow_promotion_codes: true,
+    custom_text: {
+      submit: {
+        message:
+          "You asked for your code to be delivered right away, so the statutory 14-day withdrawal right ends at delivery.",
+      },
+    },
     success_url: `${input.siteOrigin}/create/done?session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${input.siteOrigin}/create?canceled=1`,
   });

@@ -33,12 +33,34 @@ export function SiteHeader({ children }: { children?: ReactNode }) {
   );
 }
 
-export function SiteFooter() {
+export const LEGAL_LINKS = [
+  { href: "/terms", label: "Terms" },
+  { href: "/refund-policy", label: "Refund policy" },
+  { href: "/privacy", label: "Privacy" },
+] as const;
+
+export function SiteFooter({ tagline = "Paid codes keep working even if you stop paying us." }: { tagline?: string }) {
+  const { legal } = site;
   return (
     <footer className="mt-auto border-t border-line">
-      <div className="mx-auto flex max-w-[1200px] flex-wrap justify-between gap-6 px-6 py-8 text-sm text-muted">
-        <span>{site.company}</span>
-        <span>Paid codes keep working even if you stop paying us.</span>
+      <div className="mx-auto flex max-w-[1200px] flex-col gap-4 px-6 py-8 text-sm text-muted">
+        <div className="flex flex-wrap justify-between gap-x-6 gap-y-3">
+          <span>{tagline}</span>
+          <nav aria-label="Legal" className="flex flex-wrap gap-x-5 gap-y-2">
+            {LEGAL_LINKS.map((link) => (
+              <Link key={link.href} href={link.href} className="text-muted underline-offset-4 hover:text-ink">
+                {link.label}
+              </Link>
+            ))}
+            <a href={`mailto:${site.supportEmail}`} className="text-muted underline-offset-4 hover:text-ink">
+              Contact
+            </a>
+          </nav>
+        </div>
+        <p>
+          {site.brandName} is operated by {legal.name}, registered in Ireland, company number {legal.croNumber}, VAT{" "}
+          {legal.vatNumber}. Registered office: {legal.registeredOffice}.
+        </p>
       </div>
     </footer>
   );
