@@ -6,6 +6,8 @@ import { startPermanentCodeCheckout } from "@/modules/billing/server";
 import { createCodesFromCredits } from "@/modules/bulk/server";
 import { getDestinationIssue, normalizeHttpUrl, normalizeName, type DestinationIssue } from "@/modules/codes";
 import { DEFAULT_LOCALE, href, isLocale } from "@/modules/i18n";
+import { screenDestination } from "@/modules/safety/server";
+import safetyMessages from "@/messages/safety";
 import { requestOrigin } from "@/app/_lib/origin";
 import { site } from "@/app/_lib/site";
 import { destinationMessage } from "@/app/_lib/messages";
@@ -32,6 +34,9 @@ export async function startCheckout(_prev: CreateState, form: FormData): Promise
     };
   }
 
+  const screen = await screenDestination(normalizeHttpUrl(rawDestination), "create");
+  if (!screen.allowed) return { error: safetyMessages.en.unsafeLink, destination: rawDestination, name: rawName };
+
   let url: string;
   try {
     url = await startPermanentCodeCheckout({
@@ -53,7 +58,7 @@ export async function startCheckout(_prev: CreateState, form: FormData): Promise
 }
 
 /** Errors are codes; the form shows the text in the visitor's language (messages/packs). */
-export type CreditError = "signed-out" | "no-credits" | "failed";
+export type CreditError = "signed-out" | "no-credits" | "unsafe" | "failed";
 
 export interface CreditState {
   error?: CreditError;
@@ -75,11 +80,13 @@ export async function createWithCredit(_prev: CreditState, form: FormData): Prom
   const user = await getCurrentUser();
   if (!user) return { error: "signed-out", ...keep };
 
+  const destination = normalizeHttpUrl(rawDestination);
+  const screen = await screenDestination(destination, "create");
+  if (!screen.allowed) return { error: "unsafe", ...keep };
+
   let result;
   try {
-    result = await createCodesFromCredits(user.id, [
-      { destination: normalizeHttpUrl(rawDestination), name: normalizeName(rawName) },
-    ]);
+    result = await createCodesFromCredits(user.id, [{ destination, name: normalizeName(rawName) }]);
   } catch (error) {
     console.error("[create] credit code failed", error);
     return { error: "failed", ...keep };

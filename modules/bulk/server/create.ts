@@ -2,12 +2,14 @@ import "server-only";
 import { codeIdsPaidWithCredits, creditBalance, spendCreditsForCodes } from "@/modules/billing/server";
 import { getDestinationIssue, normalizeHttpUrl, normalizeName, type DestinationIssue } from "@/modules/codes";
 import { activatePaidCodes, createPendingCodes, pendingCodeIds } from "@/modules/codes/server";
+import { screenDestination } from "@/modules/safety/server";
 import { parseCodeList, type ListIssue } from "../domain/csv.ts";
 
 export interface RowProblem {
   line: number;
   value: string;
-  issue: DestinationIssue;
+  /** "unsafe": Google lists the page as phishing or malware (ADR 0007). */
+  issue: DestinationIssue | "unsafe";
 }
 
 export type BulkCreateResult =
@@ -31,7 +33,31 @@ export async function createCodesFromList(userId: string, text: string): Promise
     return { destination: normalizeHttpUrl(row.destination), name: normalizeName(row.name) };
   });
   if (problems.length > 0) return { ok: false, reason: "invalid-rows", problems };
+
+  const unsafe = await unsafeDestinations(items.map((item) => item.destination));
+  if (unsafe.size > 0) {
+    const flagged = parsed.rows
+      .map((row, i) => ({ line: row.line, value: row.destination, issue: "unsafe" as const, url: items[i].destination }))
+      .filter((row) => unsafe.has(row.url))
+      .map(({ line, value, issue }) => ({ line, value, issue }));
+    return { ok: false, reason: "invalid-rows", problems: flagged };
+  }
   return createCodesFromCredits(userId, items);
+}
+
+/** Google check for every distinct link, a few at a time (a list may hold 500 rows). */
+async function unsafeDestinations(urls: string[]): Promise<Set<string>> {
+  const unique = [...new Set(urls)];
+  const unsafe = new Set<string>();
+  const CONCURRENCY = 8;
+  for (let i = 0; i < unique.length; i += CONCURRENCY) {
+    const slice = unique.slice(i, i + CONCURRENCY);
+    const results = await Promise.all(slice.map((url) => screenDestination(url, "bulk")));
+    results.forEach((result, j) => {
+      if (!result.allowed) unsafe.add(slice[j]);
+    });
+  }
+  return unsafe;
 }
 
 /** Same as createCodesFromList for rows that are already checked. */

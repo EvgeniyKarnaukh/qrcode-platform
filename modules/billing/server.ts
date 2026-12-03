@@ -5,3 +5,5 @@ export { codeIdsPaidWithCredits, creditBalance, spendCreditsForCodes } from "./s
 export { handleStripeEvent, verifyStripeEvent } from "./server/webhook.ts";
 export type { CustomerOrder } from "./server/orders.ts";
 export { listOrdersForUser } from "./server/orders.ts";
+export type { AdminOrder } from "./server/admin.ts";
+export { listOrdersForAdmin, paidOrderTotals } from "./server/admin.ts";

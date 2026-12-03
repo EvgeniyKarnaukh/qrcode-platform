@@ -98,8 +98,11 @@ const en = {
         "too-long": "This link is too long. Use a shorter address.",
         "control-characters": "The link has hidden characters. Paste it again or type it.",
         "not-http": "Use a web address that starts with https://",
+        "not-https": "Use a secure address that starts with https://. Permanent codes open only encrypted sites, to keep the people who scan them safe.",
+        credentials: "Remove the name and @ before the address. Links like this are used to fake trusted sites.",
         "incomplete-host": "Add the full address, like https://yourcafe.com",
         invalid: "This does not look like a web address. Try https://yourcafe.com",
+        unsafe: "Google lists this page as dangerous (phishing or malware), so a code cannot open it.",
       },
     },
   },
@@ -118,6 +121,8 @@ const en = {
     errors: {
       "signed-out": "Your session ended. Sign in again to use your credits.",
       "no-credits": "You have no credits left. Pay for this code or buy a pack.",
+      unsafe:
+        "Google lists this page as dangerous (phishing or malware), so a code cannot open it. If it is your site, check it in Google Search Console, then try again.",
       failed: "We could not make the code. No credit was taken. Please try again.",
     },
     packPaidTitle: "Your pack is paid",

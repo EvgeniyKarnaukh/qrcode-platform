@@ -13,18 +13,22 @@ import { COLUMNS, fromRow, toRedirectRecord, type Code, type CodeRow } from "./r
 
 const db = () => serviceSupabase();
 
-/** Called after every change to a code in Supabase. Never throws: the change itself already succeeded. */
-export async function syncEdge(code: Code): Promise<void> {
-  if (!isEdgeConfigured()) return;
+/**
+ * Called after every change to a code in Supabase. Never throws: the change itself already succeeded.
+ * Returns false when KV could not be written now and the change waits in the retry queue
+ * (true when it was written, or when the edge is not configured, as on previews).
+ */
+export async function syncEdge(code: Code): Promise<boolean> {
+  if (!isEdgeConfigured()) return true;
   try {
     let current: Code | null = code;
     for (let round = 0; round < 2 && current; round++) {
       const record = toRedirectRecord(current);
-      if (!record) return;
+      if (!record) return true;
       const result = await writeRedirectRecords([{ slug: current.slug, record }]);
       if (!result.ok) {
         await enqueue(current.slug, result.error);
-        return;
+        return false;
       }
       // Two edits racing can land in KV in the wrong order. Re-read: if Supabase moved on, write again.
       const latest = await readBySlug(current.slug);
@@ -32,7 +36,9 @@ export async function syncEdge(code: Code): Promise<void> {
     }
   } catch (error) {
     await enqueue(code.slug, error instanceof Error ? error.message : String(error));
+    return false;
   }
+  return true;
 }
 
 async function readBySlug(slug: string): Promise<Code | null> {

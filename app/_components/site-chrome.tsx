@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 // Footer is shared with client components, so it cannot read the page language yet: English for now.
 import chrome from "@/messages/site-chrome/en";
+import reportMessages from "@/messages/report";
 import { site } from "../_lib/site";
 
 export function LogoMark() {
@@ -63,6 +64,9 @@ export function SiteFooter({ tagline = "Paid codes keep working even if you stop
             <a href={`mailto:${site.supportEmail}`} className="text-muted underline-offset-4 hover:text-ink">
               Contact
             </a>
+            <Link href="/report" className="text-muted underline-offset-4 hover:text-ink">
+              {reportMessages.en.footerLink}
+            </Link>
           </nav>
         </div>
         <p>

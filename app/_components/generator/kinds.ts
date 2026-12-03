@@ -75,7 +75,7 @@ const filled = (value: object) => Object.values(value).some((field) => typeof fi
 export function getOutcome(kind: Kind, input: GeneratorInput): Outcome {
   switch (kind) {
     case "website": {
-      const issue = getDestinationIssue(input.url);
+      const issue = getDestinationIssue(input.url, { httpsOnly: false });
       if (issue) return { issue: issue === "empty" ? null : issue };
       return { text: normalizeHttpUrl(input.url) };
     }
