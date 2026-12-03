@@ -3,11 +3,13 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { getCurrentUser } from "@/modules/auth/server";
+import { finishCodesPaidWithCredits } from "@/modules/bulk/server";
 import { listCodesForOwner, shortLinkPartsFor } from "@/modules/codes/server";
 import { buttonPrimary, navLinkClass, SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
 import { requestOrigin } from "@/app/_lib/origin";
 import { CodeCard } from "./code-card";
 import { YourData } from "./your-data";
+import { CreditsBar, MakeManyLink } from "./credits-bar";
 
 export const metadata: Metadata = {
   title: "My codes | Lifetime QR Code",
@@ -21,6 +23,7 @@ export default function DashboardPage() {
         <Link href="/create" className={navLinkClass}>
           New permanent code
         </Link>
+        <MakeManyLink />
         <form action="/auth/sign-out" method="post">
           <button type="submit" className={`${navLinkClass} cursor-pointer`}>
             Sign out
@@ -41,12 +44,16 @@ export default function DashboardPage() {
 async function Codes() {
   const user = await getCurrentUser();
   if (!user) redirect("/login?next=/dashboard");
+  // Finishes codes paid with a credit whose request was cut off midway.
+  await finishCodesPaidWithCredits(user.id);
   const [codes, origin] = await Promise.all([listCodesForOwner(user.id), requestOrigin()]);
   const visible = codes.filter((c) => c.status !== "archived");
   const archived = codes.filter((c) => c.status === "archived");
 
   if (codes.length === 0) {
     return (
+      <>
+      <CreditsBar userId={user.id} hasCodes={false} />
       <div className="flex flex-col items-start gap-4 rounded-card border border-line bg-surface p-8">
         <p className="text-muted">
           No permanent codes on <strong className="text-ink">{user.email}</strong> yet.
@@ -55,6 +62,7 @@ async function Codes() {
           Make a permanent code
         </Link>
       </div>
+      </>
     );
   }
 
@@ -70,6 +78,7 @@ async function Codes() {
 
   return (
     <>
+      <CreditsBar userId={user.id} hasCodes />
       <p className="text-muted">Signed in as {user.email}</p>
       {visible.map((c) => (
         <CodeCard key={c.id} code={toCard(c)} />

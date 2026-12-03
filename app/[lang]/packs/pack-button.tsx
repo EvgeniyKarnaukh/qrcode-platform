@@ -1,0 +1,63 @@
+"use client";
+
+import Link from "next/link";
+import { useActionState, useId } from "react";
+import { formatParts } from "@/modules/i18n";
+import type { PackSku } from "@/modules/billing";
+import type { PacksMessages } from "@/messages/packs";
+import { buyPack, type PackState } from "./actions";
+import { buttonPrimary } from "@/app/_components/site-chrome";
+
+export function PackButton({
+  sku,
+  label,
+  t,
+  links,
+}: {
+  sku: PackSku;
+  label: string;
+  t: Pick<PacksMessages["packs"], "opening" | "errors" | "consent" | "terms" | "refund">;
+  /** Links to /terms and /refund-policy in the page language. */
+  links: { terms: string; refund: string };
+}) {
+  const [state, action, pending] = useActionState<PackState, FormData>(buyPack, {});
+  const errorId = useId();
+  const linkClass = "text-evergreen-deep underline underline-offset-4";
+  return (
+    <form action={action} className="flex flex-col gap-3" noValidate>
+      <input type="hidden" name="sku" value={sku} />
+      <label className="flex items-start gap-3 text-[15px] leading-snug text-ink-soft">
+        <input
+          type="checkbox"
+          name="consent"
+          required
+          aria-invalid={state.error === "consent"}
+          aria-describedby={errorId}
+          className="mt-0.5 size-5 flex-none accent-evergreen"
+        />
+        <span>
+          {formatParts(t.consent, {
+            terms: (
+              <Link key="terms" href={links.terms} className={linkClass}>
+                {t.terms}
+              </Link>
+            ),
+            refund: (
+              <Link key="refund" href={links.refund} className={linkClass}>
+                {t.refund}
+              </Link>
+            ),
+          })}
+        </span>
+      </label>
+      <button type="submit" disabled={pending} className={buttonPrimary}>
+        {pending ? t.opening : label}
+      </button>
+      {state.error ? (
+        <p id={errorId} role="alert" className="text-sm text-alert">
+          {t.errors[state.error]}
+        </p>
+      ) : null}
+    </form>
+  );
+}

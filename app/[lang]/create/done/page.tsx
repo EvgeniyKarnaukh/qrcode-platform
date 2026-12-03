@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { Suspense } from "react";
+import { getHref } from "@/modules/i18n/server";
 import { fulfillCheckoutSession } from "@/modules/billing/server";
 import { shortLinkPartsFor } from "@/modules/codes/server";
 import { CodePicture } from "@/app/_components/code-picture";
@@ -45,6 +47,9 @@ async function Result({ searchParams }: { searchParams: PageProps<"/[lang]/creat
       </div>
     );
   }
+
+  // A pack has its own result page; packs never send buyers here, but an old link might.
+  if (result.state === "paid-pack") redirect(`${(await getHref())("/packs/done")}?session_id=${encodeURIComponent(sessionId)}`);
 
   if (result.state === "not-found") {
     return (

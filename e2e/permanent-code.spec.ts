@@ -18,6 +18,7 @@ test("buy → download → scan → sign in → edit → archive → refund", as
   await page.goto(page$("/create"));
   await page.locator('input[name="destination"]').fill(first);
   await page.locator('input[name="name"]').fill("E2E table cards");
+  await page.locator('input[name="consent"]').check();
   await page.locator('form button[type="submit"]').click();
 
   // 2. (Fake) Stripe Checkout, then back to the success page.
@@ -83,6 +84,7 @@ test("a partial refund never stops a code", async ({ page, request }, info) => {
   const destination = `https://example.com/partial-${Date.now()}`;
   await page.goto(page$("/create"));
   await page.locator('input[name="destination"]').fill(destination);
+  await page.locator('input[name="consent"]').check();
   await page.locator('form button[type="submit"]').click();
   await page.getByTestId("fake-email").fill(email);
   await page.getByTestId("fake-pay").click();
