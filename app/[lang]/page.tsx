@@ -1,7 +1,10 @@
 import Link from "next/link";
-import { FreeGenerator } from "@/app/_components/free-generator";
+import { FreeGenerator, ShieldIcon } from "@/app/_components/free-generator";
 import { site } from "@/app/_lib/site";
 import { navLinkClass, SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
+import { CODEX_RULES, RULE_STATUS_CLASS } from "@/app/_lib/codex";
+import { getHref, getMessages } from "@/modules/i18n/server";
+import codexMessages from "@/messages/codex";
 
 const USES = [
   { title: "Restaurants", text: "Update the menu without reprinting table cards." },
@@ -25,12 +28,17 @@ const FAQ = [
   },
 ];
 
-export default function Home() {
+export default async function Home() {
+  const codex = await getMessages(codexMessages);
+  const to = await getHref();
   return (
     <div className="min-h-screen bg-ground">
       <SiteHeader>
-        <a href="#permanent" className={navLinkClass}>
-          Free or permanent
+        <Link href={to("/pricing")} className={navLinkClass}>
+          Pricing
+        </Link>
+        <a href="#promise" className={navLinkClass}>
+          Our promise
         </a>
         <a href="#uses" className={navLinkClass}>
           For business
@@ -38,7 +46,7 @@ export default function Home() {
         <a href="#faq" className={navLinkClass}>
           Questions
         </a>
-        <Link href="/dashboard" className={navLinkClass}>
+        <Link href={to("/dashboard")} className={navLinkClass}>
           My codes
         </Link>
       </SiteHeader>
@@ -72,12 +80,59 @@ export default function Home() {
                   <li>Works forever, written into our terms</li>
                 </ul>
                 <Link
-                  href="/create"
+                  href={to("/create")}
                   className="mt-auto inline-flex min-h-12 w-fit items-center justify-center rounded-control bg-evergreen px-5 font-semibold text-white no-underline hover:bg-evergreen-deep"
                 >
                   Make a permanent code, {site.permanentPrice}
                 </Link>
               </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="promise" aria-labelledby="promise-title" className="scroll-mt-4 border-t border-line">
+          <div className="mx-auto flex max-w-[1200px] flex-col gap-10 px-6 py-18">
+            <div className="flex flex-col gap-4 rounded-card bg-evergreen-soft p-7 sm:flex-row sm:items-start sm:p-10">
+              <span className="flex-none text-evergreen-deep">
+                <ShieldIcon size={40} />
+              </span>
+              <div className="flex flex-col gap-3">
+                <h2 id="promise-title" className="font-display text-[30px] leading-tight font-semibold text-evergreen-deep sm:text-4xl">
+                  {codex.promiseTitle}
+                </h2>
+                <p className="max-w-[720px] text-lg text-evergreen-ink">{codex.promiseText}</p>
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-2">
+              <h3 className="font-display text-2xl font-semibold">{codex.rulesTitle}</h3>
+              <p className="max-w-[720px] text-muted">{codex.rulesLead}</p>
+            </div>
+            <ol className="grid grid-cols-1 gap-4 md:grid-cols-2">
+              {CODEX_RULES.map((rule, index) => (
+                <li key={rule.id} className="flex gap-4 rounded-card border border-line bg-surface p-6">
+                  <span aria-hidden="true" className="font-display text-2xl font-semibold text-muted">
+                    {index + 1}
+                  </span>
+                  <div className="flex flex-col gap-1.5">
+                    <strong className="font-semibold">{codex.rules[rule.id].title}</strong>
+                    <span className="text-muted">{codex.rules[rule.id].text}</span>
+                    <span
+                      className={`mt-1 self-start rounded-full px-2.5 py-0.5 text-sm font-medium ${RULE_STATUS_CLASS[rule.status]}`}
+                    >
+                      {codex.status[rule.status]}
+                    </span>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <div className="flex flex-wrap gap-x-8 gap-y-2">
+              <Link href={to("/codex")} className="w-fit font-semibold text-evergreen">
+                {codex.readAll}
+              </Link>
+              <Link href={to("/pricing")} className="w-fit font-semibold text-evergreen">
+                {codex.seePrices}
+              </Link>
             </div>
           </div>
         </section>
