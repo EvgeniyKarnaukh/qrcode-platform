@@ -32,7 +32,12 @@ export function CodeCard({ code }: { code: CardCode }) {
   const working = editable;
 
   return (
-    <article className="grid grid-cols-1 gap-6 rounded-card border border-line bg-surface p-6 sm:grid-cols-[180px_1fr]">
+    <article
+      data-testid="code-card"
+      data-slug={code.slug}
+      data-code-id={code.id}
+      data-status={code.status}
+      className="grid grid-cols-1 gap-6 rounded-card border border-line bg-surface p-6 sm:grid-cols-[180px_1fr]">
       <CodePicture text={code.qrText} filename={`qr-${code.slug}`} size={180} />
       <div className="flex min-w-0 flex-col gap-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -70,25 +75,30 @@ export function CodeCard({ code }: { code: CardCode }) {
               Name
             </label>
             <input id={`n-${code.id}`} name="name" maxLength={120} defaultValue={code.name ?? ""} className={inputClass} />
-            <span role="status" className={`text-sm ${state.error ? "text-alert" : "text-muted"}`}>
+            <span
+              role="status"
+              data-testid="save-status"
+              data-state={state.error ? "error" : state.saved ? "saved" : "idle"}
+              className={`text-sm ${state.error ? "text-alert" : "text-muted"}`}>
               {state.error ?? (state.saved ? "Saved. Scans use the new link within a minute." : "The printed code stays the same.")}
             </span>
             <div className="flex flex-wrap gap-3">
               <button type="submit" disabled={pending} className={buttonPrimary}>
                 {pending ? "Saving…" : "Save"}
               </button>
-              <button type="button" onClick={() => setEditing(false)} className={buttonSecondary}>
+              <button type="button" data-testid="close-edit" onClick={() => setEditing(false)} className={buttonSecondary}>
                 Close
               </button>
             </div>
           </form>
         ) : editable ? (
           <div className="mt-auto flex flex-wrap gap-3">
-            <button type="button" onClick={() => setEditing(true)} className={buttonSecondary}>
+            <button type="button" data-testid="edit-code" onClick={() => setEditing(true)} className={buttonSecondary}>
               Change link
             </button>
             <button
               type="button"
+              data-testid="archive-code"
               onClick={() => setArchived(code.id, code.status === "active")}
               className="min-h-12 cursor-pointer px-3 font-medium text-ink-soft underline underline-offset-4"
             >

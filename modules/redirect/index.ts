@@ -16,3 +16,14 @@ export {
 } from "./domain/record.ts";
 export type { RedirectDecision } from "./domain/resolve.ts";
 export { resolveRedirect } from "./domain/resolve.ts";
+export type { EdgeMetadata, ReconcilePlan } from "./domain/edge-sync.ts";
+export {
+  EDGE_HEALTH_KEY,
+  KV_WRITE_ATTEMPTS,
+  QUEUE_ALERT_ATTEMPTS,
+  edgeMetadataFor,
+  inlineBackoffMs,
+  isRetryableStatus,
+  planReconcile,
+  queueBackoffMinutes,
+} from "./domain/edge-sync.ts";

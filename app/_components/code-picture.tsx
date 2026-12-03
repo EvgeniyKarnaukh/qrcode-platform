@@ -38,6 +38,7 @@ export function CodePicture({
       <div className="flex w-full flex-wrap justify-center gap-3">
         <button
           type="button"
+          data-testid="download-png"
           onClick={() => downloadPng(matrix, DEFAULT_COLORS, `${filename}.png`)}
           className="min-h-12 flex-[1_1_140px] cursor-pointer rounded-control bg-ink px-5 font-semibold text-white"
         >
@@ -45,6 +46,7 @@ export function CodePicture({
         </button>
         <button
           type="button"
+          data-testid="download-svg"
           onClick={() => downloadSvg(matrix, DEFAULT_COLORS, `${filename}.svg`)}
           className="min-h-12 flex-[1_1_100px] cursor-pointer rounded-control border border-line-strong bg-surface px-5 font-medium text-ink"
         >

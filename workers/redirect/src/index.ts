@@ -1,4 +1,5 @@
 import {
+  EDGE_HEALTH_KEY,
   kvKeyForSlug,
   parseRedirectRecord,
   resolveRedirect,
@@ -20,6 +21,8 @@ export interface Env {
   ORIGIN_URL: string;
   /** Comma-separated short-link hosts that serve `/<slug>`, e.g. "ltqr.net". */
   SHORT_HOSTS?: string;
+  /** Secret shared with the app's /api/cron/edge-sync (wrangler secret put CRON_SECRET). */
+  CRON_SECRET?: string;
 }
 
 /**
@@ -36,6 +39,7 @@ export async function handleRequest(
 ): Promise<Response> {
   const url = new URL(request.url);
   const path = url.pathname.toLowerCase();
+  if (path === "/__health") return edgeHealth(env);
   // Root slugs only on the short domain, so site pages like /pricing are never treated as codes.
   const match = QR_PATH.exec(path) ?? (isShortHost(url.hostname, env) ? SHORT_PATH.exec(path) : null);
   if (request.method !== "GET" && request.method !== "HEAD") return passToOrigin(request, env);
@@ -105,6 +109,40 @@ function unavailablePage(): Response {
   });
 }
 
+/**
+ * For uptime monitors: proves DNS, the Worker and KV answer, without touching the app.
+ * Also reports when the app's daily reconciliation last stamped KV.
+ */
+async function edgeHealth(env: Env): Promise<Response> {
+  const headers = { "Content-Type": "application/json", "Cache-Control": "no-store" };
+  try {
+    const stamp = (await env.CODES.get(EDGE_HEALTH_KEY, "json")) as { reconciledAt?: string } | null;
+    return new Response(JSON.stringify({ ok: true, reconciledAt: stamp?.reconciledAt ?? null }), { headers });
+  } catch {
+    return new Response(JSON.stringify({ ok: false }), { status: 503, headers });
+  }
+}
+
+/** Cron schedules in wrangler.jsonc. Each calls the app, which owns Supabase and the KV write token. */
+export const CRON_JOBS: Record<string, "retry" | "reconcile"> = {
+  "*/10 * * * *": "retry",
+  "47 3 * * *": "reconcile",
+};
+
+export async function handleScheduled(controller: { cron: string }, env: Env): Promise<void> {
+  const job = CRON_JOBS[controller.cron];
+  if (!job || !env.CRON_SECRET) {
+    console.error(`[cron] skipped ${controller.cron}: ${job ? "CRON_SECRET not set" : "unknown schedule"}`);
+    return;
+  }
+  const res = await fetch(new URL(`/api/cron/edge-sync?job=${job}`, env.ORIGIN_URL), {
+    headers: { Authorization: `Bearer ${env.CRON_SECRET}` },
+  });
+  // A thrown error marks the cron run as failed in Cloudflare's dashboard.
+  if (!res.ok) throw new Error(`edge-sync ${job} answered HTTP ${res.status}`);
+}
+
 export default {
   fetch: handleRequest,
+  scheduled: (controller, env, ctx) => ctx.waitUntil(handleScheduled(controller, env)),
 } satisfies ExportedHandler<Env>;

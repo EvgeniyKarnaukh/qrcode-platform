@@ -1,0 +1,32 @@
+import { timingSafeEqual } from "node:crypto";
+import { drainEdgeQueue, reconcileEdge } from "@/modules/codes/server";
+
+/**
+ * Scheduled jobs that keep Cloudflare KV equal to Supabase (ADR 0006).
+ * - ?job=retry      every 10 minutes, from the redirect Worker's cron
+ * - ?job=reconcile  daily, from Vercel Cron (vercel.json) and the Worker as a backup
+ * Both send `Authorization: Bearer $CRON_SECRET`.
+ */
+export const maxDuration = 300;
+
+export async function GET(request: Request) {
+  if (!authorized(request.headers.get("authorization"))) return new Response("unauthorized", { status: 401 });
+  const job = new URL(request.url).searchParams.get("job") ?? "reconcile";
+  if (job !== "retry" && job !== "reconcile") return new Response("unknown job", { status: 400 });
+
+  try {
+    const result = job === "retry" ? await drainEdgeQueue() : await reconcileEdge();
+    return Response.json(result, { status: result.ok ? 200 : 500 });
+  } catch (error) {
+    console.error(`[cron] edge-sync ${job} failed`, error);
+    return Response.json({ job, ok: false }, { status: 500 });
+  }
+}
+
+function authorized(header: string | null): boolean {
+  const secret = process.env.CRON_SECRET;
+  if (!secret || !header) return false;
+  const given = Buffer.from(header);
+  const expected = Buffer.from(`Bearer ${secret}`);
+  return given.length === expected.length && timingSafeEqual(given, expected);
+}

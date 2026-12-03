@@ -1,7 +1,6 @@
 import { after } from "next/server";
-import { getCodeBySlug, toRedirectRecord } from "@/modules/codes/server";
+import { getCodeBySlug, syncEdge, toRedirectRecord } from "@/modules/codes/server";
 import { resolveRedirect } from "@/modules/redirect";
-import { publishRedirectRecord } from "@/modules/redirect/server";
 
 /**
  * Fallback for /qr/<slug>: the Cloudflare Worker sends KV misses here, and
@@ -15,13 +14,18 @@ export async function GET(_request: Request, { params }: RouteContext<"/qr/[slug
   let code;
   try {
     code = await getCodeBySlug(slug);
-  } catch {
-    code = null;
+  } catch (error) {
+    // An outage is not "this code does not exist": ask the phone to try again shortly.
+    console.error(`[qr] ${slug}: database unavailable`, error);
+    return page(503, "One moment, please", "This QR code works, but we could not open it this second. Please scan again.", {
+      "Retry-After": "5",
+    });
   }
   const record = code ? toRedirectRecord(code) : null;
   const decision = resolveRedirect(record);
 
-  if (record) after(() => publishRedirectRecord(slug, record));
+  // The Worker sent this scan here because KV had no copy: refill it.
+  if (code && record) after(() => syncEdge(code));
 
   switch (decision.kind) {
     case "redirect":
@@ -38,10 +42,10 @@ export async function GET(_request: Request, { params }: RouteContext<"/qr/[slug
   }
 }
 
-function page(status: number, title: string, text: string) {
+function page(status: number, title: string, text: string, extraHeaders: Record<string, string> = {}) {
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${title}</title></head><body style="font-family:system-ui,sans-serif;max-width:36rem;margin:15vh auto;padding:0 1rem;line-height:1.5;color:#141b2b;background:#fbfaf7"><h1>${title}</h1><p>${text}</p></body></html>`;
   return new Response(html, {
     status,
-    headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" },
+    headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", ...extraHeaders },
   });
 }
