@@ -1,5 +1,7 @@
 import Link from "next/link";
+import generatorMessages from "@/messages/generator";
 import { FreeGenerator, ShieldIcon } from "@/app/_components/free-generator";
+import { LandingDirectory } from "@/app/_components/landing/landing-page";
 import { site } from "@/app/_lib/site";
 import { navLinkClass, SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
 import { CODEX_RULES, RULE_STATUS_CLASS } from "@/app/_lib/codex";
@@ -53,7 +55,7 @@ export default async function Home() {
 
       <main>
         <section className="mx-auto max-w-[1200px] px-6 pt-14 pb-18">
-          <FreeGenerator />
+          <FreeGenerator m={generatorMessages} />
         </section>
 
         <section id="permanent" aria-labelledby="how" className="scroll-mt-4 border-t border-line bg-surface">
@@ -150,6 +152,12 @@ export default async function Home() {
                 </div>
               ))}
             </div>
+          </div>
+        </section>
+
+        <section aria-label="QR code types" className="border-t border-line">
+          <div className="mx-auto max-w-[1200px] px-6 py-18">
+            <LandingDirectory />
           </div>
         </section>
 

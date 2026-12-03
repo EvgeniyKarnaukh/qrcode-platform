@@ -3,7 +3,7 @@ const en = {
   meta: {
     title: "Free QR code generator: website, Wi-Fi, WhatsApp, no sign-up | {brand}",
     description:
-      "Make a free QR code for a website, Wi-Fi, contact card or WhatsApp. Download PNG or SVG, no sign-up, no watermark. Need to change the link after printing? Make it permanent.",
+      "Free QR codes for links, Wi-Fi, contacts, WhatsApp, email, SMS and maps. PNG, SVG or print-ready PDF, no sign-up, no watermark. Need to edit after printing? Make it permanent.",
   },
   notFound: {
     title: "Page not found",
