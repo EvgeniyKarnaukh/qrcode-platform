@@ -7,6 +7,7 @@ import { listCodesForOwner, shortLinkPartsFor } from "@/modules/codes/server";
 import { buttonPrimary, navLinkClass, SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
 import { requestOrigin } from "@/app/_lib/origin";
 import { CodeCard } from "./code-card";
+import { YourData } from "./your-data";
 
 export const metadata: Metadata = {
   title: "My codes | Lifetime QR Code",
@@ -83,6 +84,7 @@ async function Codes() {
           </div>
         </details>
       ) : null}
+      <YourData />
     </>
   );
 }

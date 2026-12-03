@@ -19,6 +19,7 @@ Rules (enforced by ESLint where possible):
 | auth | 1 | one-time email link (Supabase Auth), accounts for guest buyers |
 | billing | 1 | Stripe Checkout €29 single code, webhook, refunds/disputes |
 | marketing | 1 | waitlist for subscriptions and packs not on sale yet |
+| portability | 1 | export of codes and orders as CSV/JSON (codex rule 5) |
 | analytics, notifications, admin, ui | 1 | planned |
 | migration | 2 | planned |
 | entitlements, bulk | 3 | planned |

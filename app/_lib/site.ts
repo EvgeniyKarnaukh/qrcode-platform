@@ -11,7 +11,7 @@ export const site = {
     vatNumber: "IE4480705KH",
     registeredOffice: "28 Hunters Lane, Hunters Wood, Ballycullen, Dublin 24, D24 FN32, Ireland",
   },
-  /** Where customers write for support, refunds and privacy requests. */
+  /** Where customers write for support, refunds, privacy requests and abuse reports. */
   supportEmail: "admin@axo.ie",
   /** Bump when Terms change; stored with every order as proof of what the buyer accepted. */
   termsVersion: "2026-11-29",
