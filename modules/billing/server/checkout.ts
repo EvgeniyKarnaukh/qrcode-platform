@@ -1,4 +1,5 @@
 import "server-only";
+import { connection } from "next/server";
 import { ensureAccountForEmail } from "@/modules/auth/server";
 import { serviceSupabase } from "@/modules/core/server";
 import {
@@ -171,6 +172,9 @@ export type FulfillResult =
  * of times. The first call that sees a paid session activates the code.
  */
 export async function fulfillCheckoutSession(sessionId: string): Promise<FulfillResult> {
+  // Stripe and the order update read the clock. With Cache Components a done page must not do that
+  // while it is prerendered, so wait for the real request first (no-op in the webhook).
+  await connection();
   let session;
   try {
     session = await stripe().checkout.sessions.retrieve(sessionId);
