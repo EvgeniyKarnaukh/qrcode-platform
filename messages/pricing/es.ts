@@ -1,7 +1,7 @@
 const es = {
   "meta": {
-    "title": "Precio: códigos permanentes QR desde €29 una vez, sin suscripción | Lifetime QR Code",
-    "description": "Un código dinámico permanente QR para €29, paquetes de 10 y 50, y planes para equipos. Pague una vez, edite el enlace en cualquier momento y sigue funcionando incluso si deja de pagarnos. Los precios incluyen VAT."
+    "title": "Precio: códigos QR permanentes desde 29 € una vez, sin suscripción | Lifetime QR Code",
+    "description": "Un código QR dinámico permanente para 29 €, paquetes de 10 y 50, y planes para equipos. Pague una vez, edite el enlace en cualquier momento y sigue funcionando incluso si deja de pagarnos. Los precios incluyen el IVA."
   },
   "nav": {
     "pricing": "Precios",
@@ -10,7 +10,7 @@ const es = {
   },
   "hero": {
     "title": "Pague una vez. Funciona para siempre.",
-    "lead": "Cada código pagado sigue redirigiendo de por vida, incluso si nunca nos vuelves a pagar. Los precios incluyen VAT."
+    "lead": "Cada código pagado sigue redirigiendo de por vida, incluso si nunca nos vuelves a pagar. Los precios incluyen el IVA."
   },
   "packs": {
     "title": "Códigos permanentes, pago único",
@@ -19,8 +19,8 @@ const es = {
     "singleAudience": "Para un solo menú, signo o flyer",
     "buySingle": "Comprar un código",
     "packName": "Pack de {count}",
-    "pack10Note": "€19.90 por código, ahorre 31%",
-    "pack50Note": "€13.80 por código, ahorre 52%",
+    "pack10Note": "19,90 € por código, ahorre 31%",
+    "pack50Note": "13,80 € por código, ahorre 52%",
     "featuredBadge": "Lo mejor para pequeñas empresas",
     "buyPack": "Comprar códigos {count}",
     "comingSoon": "Llegará pronto. Dime cuándo",
@@ -40,8 +40,8 @@ const es = {
     "from": "from",
     "perMonth": "Por mes",
     "perYear": "Por año",
-    "orPerMonth": "o €{price} por mes",
-    "orPerYear": "o €{price} por año",
+    "orPerMonth": "o {price} por mes",
+    "orPerYear": "o {price} por año",
     "joinWaitlist": "Únete a la lista de espera {plan}",
     "talkToUs": "Háblanos",
     "business": {
@@ -101,7 +101,7 @@ const es = {
     "joinedTitle": "Estás en la lista",
     "joinedText": "Enviaremos un correo electrónico a {email} cuando {plan} se abra. Puede pedirnos que lo eliminemos en cualquier momento.",
     "errors": {
-      "email": "Revisa la dirección de correo electrónico, como anna@yourcafe.com",
+      "email": "Revise la dirección de correo electrónico, como anna@yourcafe.com",
       "plan": "Elija el plan que le interesa.",
       "company-too-long": "Utilice un nombre de empresa más corto, hasta 120 caracteres.",
       "failed": "No podríamos salvar esto ahora. Por favor, inténtalo de nuevo en un minuto."
@@ -120,8 +120,8 @@ const es = {
         "a": "No. No. Úsalos cuando quieras. Cada código que haces sigue trabajando para toda la vida."
       },
       {
-        "q": "¿Puedo obtener una factura VAT?",
-        "a": "Sí. Sí. Agregue el nombre de su empresa y el número VAT al finalizar la compra y el recibo los muestra."
+        "q": "¿Puedo obtener una factura con IVA?",
+        "a": "Sí. Agregue el nombre de su empresa y el número de IVA al finalizar la compra y el recibo los muestra."
       },
       {
         "q": "¿Qué sucede cuando cancelo una suscripción?",

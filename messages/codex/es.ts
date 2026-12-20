@@ -4,7 +4,7 @@ const es = {
   "rulesTitle": "10 reglas a las que nos aferramos",
   "rulesLead": "No existe un estándar común para las empresas de código QR, por lo que escribimos el nuestro. Cada regla muestra honestamente si ya está en su lugar.",
   "readAll": "Lea las reglas completas",
-  "seePrices": "Ver precios: pagar una vez, desde €29",
+  "seePrices": "Ver precios: pagar una vez, desde 29 €",
   "status": {
     "live": "En su lugar",
     "partly": "En parte en su lugar",

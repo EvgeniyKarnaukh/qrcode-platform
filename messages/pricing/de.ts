@@ -1,7 +1,7 @@
 const de = {
   "meta": {
-    "title": "Preisgestaltung: permanent QR Codes von €29 einmal, kein Abonnement | Lifetime QR Code",
-    "description": "Ein permanenter dynamischer QR Code für €29, Packungen von 10 und 50 und Pläne für Teams. Einmal bezahlen, den Link jederzeit bearbeiten, und es funktioniert weiter, auch wenn Sie uns nicht mehr bezahlen. Die Preise beinhalten VAT."
+    "title": "Preise: dauerhafte QR-Codes ab 29 € einmalig, ohne Abo | Lifetime QR Code",
+    "description": "Ein dauerhafter dynamischer QR-Code für 29 €, Pakete von 10 und 50 und Pläne für Teams. Einmal bezahlen, den Link jederzeit bearbeiten, und es funktioniert weiter, auch wenn Sie uns nicht mehr bezahlen. Die Preise beinhalten MwSt.."
   },
   "nav": {
     "pricing": "Preise",
@@ -10,7 +10,7 @@ const de = {
   },
   "hero": {
     "title": "Bezahlen Sie einmal. Es funktioniert für immer.",
-    "lead": "Jeder bezahlte Code leitet weiterhin für das Leben um, auch wenn Sie uns nie wieder bezahlen. Die Preise beinhalten VAT."
+    "lead": "Jeder bezahlte Code leitet lebenslang weiter, auch wenn Sie uns nie wieder bezahlen. Die Preise beinhalten MwSt.."
   },
   "packs": {
     "title": "Permanente Codes, einmalige Zahlung",
@@ -19,8 +19,8 @@ const de = {
     "singleAudience": "Für ein einzelnes Menü, Zeichen oder Flyer",
     "buySingle": "Kaufen Sie einen Code",
     "packName": "Packung mit {count}",
-    "pack10Note": "€19.90 pro Code, sparen Sie 31%",
-    "pack50Note": "€13.80 pro Code, sparen Sie 52%",
+    "pack10Note": "19,90 € pro Code, sparen Sie 31%",
+    "pack50Note": "13,80 € pro Code, sparen Sie 52%",
     "featuredBadge": "Am besten für kleine Unternehmen",
     "buyPack": "Kaufen {count} Codes",
     "comingSoon": "Bald kommen. Sag mir, wann",
@@ -40,8 +40,8 @@ const de = {
     "from": "from",
     "perMonth": "pro Monat",
     "perYear": "pro Jahr",
-    "orPerMonth": "oder €{price} pro Monat",
-    "orPerYear": "oder €{price} pro Jahr",
+    "orPerMonth": "oder {price} pro Monat",
+    "orPerYear": "oder {price} pro Jahr",
     "joinWaitlist": "Treten Sie der {plan} Warteliste bei",
     "talkToUs": "Sprechen Sie mit uns",
     "business": {
@@ -120,8 +120,8 @@ const de = {
         "a": "Nein. Verwenden Sie sie, wann immer Sie möchten. Jeder Code, den Sie erstellen, arbeitet weiter für das Leben."
       },
       {
-        "q": "Kann ich eine VAT Rechnung erhalten?",
-        "a": "Ja. Fügen Sie Ihren Firmennamen und VAT Nummer an der Kasse hinzu und die Quittung zeigt sie an."
+        "q": "Kann ich eine Rechnung mit MwSt. erhalten?",
+        "a": "Ja. Fügen Sie Ihren Firmennamen und MwSt. Nummer an der Kasse hinzu und die Quittung zeigt sie an."
       },
       {
         "q": "Was passiert, wenn ich ein Abonnement kündige?",

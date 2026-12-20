@@ -115,7 +115,7 @@ const es = {
       "invalid": "Esto no parece una dirección web. Prueba https://yourcafe.com"
     },
     "password-too-short": "WPA Las contraseñas tienen al menos 8 caracteres.",
-    "email-invalid": "Revisa la dirección de correo electrónico, como anna@yourcafe.com",
+    "email-invalid": "Revise la dirección de correo electrónico, como anna@yourcafe.com",
     "phone-invalid": "Utilice el número completo con el código de país, como +353 87 123 4567",
     "latitude-invalid": "La latitud es un número de -90 a 90, como 53.3498",
     "longitude-invalid": "La longitud es un número de -180 a 180, como -6.2603",

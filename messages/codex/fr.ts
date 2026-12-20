@@ -4,7 +4,7 @@ const fr = {
   "rulesTitle": "10 règles à lesquelles nous nous tenons",
   "rulesLead": "Il n'y a pas de norme commune pour les entreprises de code QR, nous avons donc écrit la nôtre. Chaque règle montre honnêtement si elle est déjà en place.",
   "readAll": "Lire les règles complètes",
-  "seePrices": "Voir les prix: payer une fois, à partir de €29",
+  "seePrices": "Voir les prix: payer une fois, à partir de 29 €",
   "status": {
     "live": "En place",
     "partly": "En partie en place",

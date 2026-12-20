@@ -1,5 +1,5 @@
 const de = {
-  "defaultHeading": "Kostenlos QR Codegenerator. Codes, die nie aufhören zu arbeiten.",
+  "defaultHeading": "Kostenloser QR-Code-Generator. Codes, die nie aufhören zu arbeiten.",
   "defaultIntro": "Machen Sie einen in Sekunden frei. Zahlen Sie einmal, um den Link später zu ändern und sehen Sie Scans. Kein Abonnement.",
   "kindLegend": "Was sollte es öffnen?",
   "kinds": {
@@ -144,7 +144,7 @@ const de = {
     "pdfPlainNote": "PDF behält nur Ihre Farben. Für Formen, Logo und Rahmen verwenden SVG oder Drucken."
   },
   "upsell": {
-    "title": "Das drucken? Mach es dauerhaft.",
+    "title": "Das drucken? Machen Sie ihn dauerhaft.",
     "text": "Ändern Sie den Link nach dem Drucken, sehen Sie Scans und halten Sie es für immer arbeit, auch wenn Sie aufhören, uns zu bezahlen.",
     "cta": "Machen Sie es dauerhaft, {price} einmal"
   }

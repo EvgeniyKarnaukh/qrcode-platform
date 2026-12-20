@@ -1,7 +1,7 @@
 const de = {
   "meta": {
-    "title": "Kostenlos QR Codegenerator: Website, Wi-Fi, WhatsApp, keine Anmeldung | {brand}",
-    "description": "Kostenlos QR Codes für Links, Wi-Fi, Kontakte, WhatsApp, E-Mail, SMS und Karten. PNG, SVG oder druckfertig PDF, keine Anmeldung, kein Wasserzeichen. Sie müssen nach dem Drucken bearbeiten? Mach es dauerhaft."
+    "title": "Kostenloser QR-Code-Generator: Website, Wi-Fi, WhatsApp, keine Anmeldung | {brand}",
+    "description": "Kostenlose QR-Codes für Links, Wi-Fi, Kontakte, WhatsApp, E-Mail, SMS und Karten. PNG, SVG oder druckfertiges PDF, keine Anmeldung, kein Wasserzeichen. Sie müssen nach dem Drucken bearbeiten? Machen Sie ihn dauerhaft."
   },
   "notFound": {
     "title": "Seite nicht gefunden",

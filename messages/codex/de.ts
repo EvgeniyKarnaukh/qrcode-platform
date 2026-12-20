@@ -4,7 +4,7 @@ const de = {
   "rulesTitle": "10 Regeln, an die wir uns halten",
   "rulesLead": "Es gibt keinen gemeinsamen Standard für QR Code-Unternehmen, also haben wir unseren eigenen geschrieben. Jede Regel zeigt ehrlich, ob sie bereits vorhanden ist.",
   "readAll": "Lesen Sie die vollständigen Regeln",
-  "seePrices": "Preise ansehen: einmal bezahlen, ab €29",
+  "seePrices": "Preise ansehen: einmal bezahlen, ab 29 €",
   "status": {
     "live": "An Ort und Stelle",
     "partly": "Teils an Ort und Stelle",

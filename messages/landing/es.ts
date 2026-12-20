@@ -94,7 +94,7 @@ const es = {
         },
         {
           "q": "¿Trabaja para redes ocultas?",
-          "a": "Sí. Sí. Tic de la red oculta para que los teléfonos sepan que deben buscarla."
+          "a": "Sí. Tic de la red oculta para que los teléfonos sepan que deben buscarla."
         }
       ]
     },
@@ -272,7 +272,7 @@ const es = {
         },
         {
           "q": "¿Puedo usar un número fijo?",
-          "a": "Sí. Sí. Cualquier número que pueda marcar funciona, móvil o fijo."
+          "a": "Sí. Cualquier número que pueda marcar funciona, móvil o fijo."
         }
       ]
     },
@@ -419,7 +419,7 @@ const es = {
       "faq": [
         {
           "q": "¿Puedo enlazar a un menú PDF?",
-          "a": "Sí. Sí. Suba el PDF a su sitio web o un host de archivo y utilice su enlace. Con un código permanente puedes intercambiar el enlace PDF cuando el menú cambia."
+          "a": "Sí. Suba el PDF a su sitio web o un host de archivo y utilice su enlace. Con un código permanente puedes intercambiar el enlace PDF cuando el menú cambia."
         },
         {
           "q": "¿Qué tan grande debería ser el código en una mesa?",
@@ -457,7 +457,7 @@ const es = {
       "faq": [
         {
           "q": "¿Funcionará en el iPhone?",
-          "a": "Sí. Sí. La cámara del iPhone lee los códigos de contacto y ofrece agregar el contacto."
+          "a": "Sí. La cámara del iPhone lee los códigos de contacto y ofrece agregar el contacto."
         }
       ]
     },
@@ -530,7 +530,7 @@ const es = {
       "faq": [
         {
           "q": "Tenemos muchos productos. ¿Hay un precio de volumen?",
-          "a": "Sí. Sí. Paquetes de 10 y 50 códigos permanentes, con creación a granel e CSV importación."
+          "a": "Sí. Paquetes de 10 y 50 códigos permanentes, con creación a granel e CSV importación."
         }
       ]
     },
@@ -564,7 +564,7 @@ const es = {
       "faq": [
         {
           "q": "¿Puedo enlazar a una tienda de entradas?",
-          "a": "Sí. Sí. Cualquier enlace https funciona: Eventbrite, Ticketmaster, tu propio sitio."
+          "a": "Sí. Cualquier enlace https funciona: Eventbrite, Ticketmaster, tu propio sitio."
         }
       ]
     },

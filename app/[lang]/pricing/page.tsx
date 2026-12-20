@@ -58,6 +58,7 @@ export default async function PricingPage() {
         </div>
 
         <PlanChooser
+          locale={locale}
           singlePrice={formatPrice(locale, single.amount, single.currency.toUpperCase())}
           packLinks={packLinks(to)}
           hrefs={{ create: to("/create"), privacy: to("/privacy") }}

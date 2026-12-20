@@ -3,7 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { getCurrentUser } from "@/modules/auth/server";
-import { formatPrice, isPackSku, SKUS } from "@/modules/billing";
+import { isPackSku, SKUS } from "@/modules/billing";
 import { creditBalance } from "@/modules/billing/server";
 import { shortLinkQrText, shortLinkUrl } from "@/modules/codes";
 import { format, formatParts, localizedAlternates, formatPrice as formatLocalPrice } from "@/modules/i18n";
@@ -18,13 +18,13 @@ import { CreateForm } from "./create-form";
 export async function generateMetadata(): Promise<Metadata> {
   const [copy, locale] = await Promise.all([getMessages(siteMessages), getLocale()]);
   return {
-    title: format(copy.create.createTitle, { price }),
+    title: format(copy.create.createTitle, { price: codePrice(locale) }),
     description: copy.create.createPromise,
     alternates: localizedAlternates(locale, "/create"),
   };
 }
 
-const price = formatPrice(SKUS.permanent_single.amount, SKUS.permanent_single.currency);
+const codePrice = (locale: Awaited<ReturnType<typeof getLocale>>) => formatLocalPrice(locale, SKUS.permanent_single.amount, "EUR");
 /** Same length as a real printed link, so the design preview has the real density. */
 const SAMPLE_QR_TEXT = shortLinkQrText(shortLinkUrl("https://ltqr.net", "abcdefg"), true);
 
@@ -47,13 +47,13 @@ export default async function CreatePage({ searchParams }: PageProps<"/[lang]/cr
       <main className="mx-auto grid w-full max-w-[1200px] grid-cols-1 gap-10 px-6 py-14 lg:grid-cols-[1fr_420px]">
         <section className="flex flex-col gap-6">
           <h1 className="font-display text-[34px] leading-tight font-semibold sm:text-5xl">
-            {format(c.createTitle, { price })}
+            {format(c.createTitle, { price: codePrice(locale) })}
           </h1>
           <Suspense>
             <CanceledNotice searchParams={searchParams} />
           </Suspense>
           <div className="rounded-card border border-line bg-surface p-6 sm:p-8">
-            <Suspense fallback={<CreateForm price={price} copy={copy.formUi} locale={locale} styleMessages={styleMessages} sampleText={SAMPLE_QR_TEXT} />}>
+            <Suspense fallback={null}>
               <FormWithCredits styleMessages={styleMessages} />
             </Suspense>
           </div>
@@ -98,7 +98,7 @@ async function FormWithCredits({ styleMessages }: { styleMessages: CodeStyleMess
   const user = await getCurrentUser();
   const count = user ? await creditBalance(user.id) : 0;
   const [copy, locale] = await Promise.all([getMessages(siteMessages), getLocale()]);
-  const form = { price, styleMessages, sampleText: SAMPLE_QR_TEXT, copy: copy.formUi, locale };
+  const form = { price: codePrice(locale), styleMessages, sampleText: SAMPLE_QR_TEXT, copy: copy.formUi, locale };
   if (count === 0) return <CreateForm {...form} />;
   const t = await getMessages(packsMessages);
   const credits = {

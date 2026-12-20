@@ -2,7 +2,7 @@ const fr = {
   "nav": "Reçus",
   "listTitle": "Reçus",
   "listMetaTitle": "Reçus | Lifetime QR Code",
-  "listIntro": "Chaque achat a un reçu qui double comme une facture VAT. Ouvrez-en un pour l'imprimer ou l'enregistrer comme PDF.",
+  "listIntro": "Chaque achat a un reçu qui fait aussi office de facture avec TVA. Ouvrez-en un pour l'imprimer ou l'enregistrer comme PDF.",
   "empty": "Pas encore d'achat sur ce compte.",
   "loading": "Chargement de vos reçus...",
   "backToCodes": "Retour à mes codes",

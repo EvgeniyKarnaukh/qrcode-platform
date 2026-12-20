@@ -21,7 +21,7 @@ const es = {
     "emailLabel": "Su correo electrónico (opcional)",
     "emailHelp": "Sólo si quieres oír lo que decidimos. No lo usamos para nada más.",
     "submit": "Enviar informe",
-    "sending": "¿Enviando...",
+    "sending": "Enviando...",
     "doneTitle": "Gracias. Gracias. Tenemos su informe.",
     "doneText": "Una persona lo comprobará dentro de las 24 horas.",
     "donePaused": "Google confirma que la página es peligrosa, por lo que ya hemos pausado este código.",
@@ -31,8 +31,8 @@ const es = {
       "code-invalid": "Esto no parece uno de nuestros enlaces. Parece ltqr.net/AB3DEF7.",
       "category": "Elija lo que está mal.",
       "details-too-long": "Por favor, manténgalo por debajo de los 2.000 caracteres.",
-      "email-invalid": "Revisa la dirección de correo electrónico o déjala vacía.",
-      "unknown-code": "No pudimos encontrar este código. Revisa las letras bajo el código. Los códigos de otros servicios se informan a ese servicio.",
+      "email-invalid": "Revise la dirección de correo electrónico o déjala vacía.",
+      "unknown-code": "No pudimos encontrar este código. Revise las letras bajo el código. Los códigos de otros servicios se informan a ese servicio.",
       "rate-limited": "Demasiados informes de su red en la última hora. Por favor, inténtalo de nuevo más tarde.",
       "server": "Algo salió mal de nuestro lado. Por favor, inténtelo de nuevo en un minuto."
     }

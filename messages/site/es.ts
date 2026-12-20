@@ -71,7 +71,7 @@ const es = {
     "processingBody": "Tu banco aún está confirmando el pago. Recarga la página para comprobarlo. El código aparecerá en tu panel cuando se confirme.",
     "again": "Comprobar de nuevo",
     "missing": "No encontramos este pago",
-    "missingBody": "Si pagaste, tu código está a salvo. Inicia sesión con el correo que usaste al pagar.",
+    "missingBody": "Si pagaste, tu código está a salvo. Inicie sesión con el correo que usaste al pagar.",
     "signIn": "Iniciar sesión",
     "paid": "¡Pagado, gracias!",
     "ready": "Tu código QR permanente está listo",

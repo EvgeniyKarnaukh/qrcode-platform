@@ -20,7 +20,7 @@ const de = {
     },
     "makeNow": "Jetzt Codes erstellen",
     "save": "Sparen {percent}%",
-    "once": "einmal, VAT inklusive",
+    "once": "einmal, MwSt. inklusive",
     "perCode": "{perCode} pro Code statt {single}.",
     "pack_10": {
       "title": "10 permanente Codes",
@@ -133,7 +133,7 @@ const de = {
     "makeCodes": "Codes erstellen",
     "makeMany": "Machen Sie viele",
     "downloadAll": "Laden Sie alles als ZIP herunter",
-    "packsLink": "Packungen mit 10 und 50 Stück",
+    "packsLink": "Pakete mit 10 und 50 Stück",
     "createMore": "Brauchen Sie mehr? {link}",
     "createMoreLink": "10 Codes für {price10}, 50 für {price50}",
     "useCredit": {

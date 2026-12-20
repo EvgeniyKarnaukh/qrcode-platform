@@ -10,7 +10,7 @@ const de = {
     "submit": "Senden Sie mir einen Anmeldelink",
     "sending": "Senden...",
     "sentTitle": "Überprüfen Sie Ihren Posteingang",
-    "sentBody": "Wir haben einen Anmeldelink an {email} geschickt. Öffnen Sie es auf diesem Gerät. Es funktioniert einmal und läuft in einer Stunde ab.",
+    "sentBody": "Wir haben einen Anmeldelink an {email} geschickt. Öffnen Sie ihn auf diesem Gerät. Er funktioniert einmal und läuft in einer Stunde ab.",
     "errors": {
       "invalid-email": "Überprüfen Sie die E-Mail-Adresse, wie anna@yourcafe.com",
       "send-failed": "Wir konnten den Link jetzt nicht senden. Bitte versuchen Sie es in einer Minute noch einmal."

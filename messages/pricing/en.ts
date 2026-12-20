@@ -38,8 +38,8 @@ const en = {
     from: "from",
     perMonth: "per month",
     perYear: "per year",
-    orPerMonth: "or €{price} per month",
-    orPerYear: "or €{price} per year",
+    orPerMonth: "or {price} per month",
+    orPerYear: "or {price} per year",
     joinWaitlist: "Join the {plan} waitlist",
     talkToUs: "Talk to us",
     business: {

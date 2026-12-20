@@ -20,7 +20,7 @@ const fr = {
     },
     "makeNow": "Faites des codes maintenant",
     "save": "Économisez {percent}%",
-    "once": "une fois, VAT inclus",
+    "once": "une fois, TVA inclus",
     "perCode": "{perCode} par code au lieu de {single}.",
     "pack_10": {
       "title": "10 codes permanents",

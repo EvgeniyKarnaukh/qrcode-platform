@@ -63,7 +63,7 @@ const es = {
   "sampleNote": "Vista previa. Su propio enlace corto se agrega después del pago, el diseño sigue siendo el mismo.",
   "designSaved": "Diseño salvado. Descargue el código de nuevo para imprimir el nuevo look.",
   "designErrors": {
-    "signed-out": "Tu sesión terminó. Inicia sesión de nuevo.",
+    "signed-out": "Tu sesión terminó. Inicie sesión de nuevo.",
     "not-saved": "No pudimos salvar el diseño. Por favor, inténtalo de nuevo."
   },
   "changeDesign": "Cambiar diseño",

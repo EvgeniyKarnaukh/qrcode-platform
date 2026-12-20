@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { CookieSettingsButton } from "./consent/settings-button";
-import { Suspense, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import chromeMessages from "@/messages/site-chrome";
 import consentMessages from "@/messages/consent";
 import reportMessages from "@/messages/report";
 import { format, href } from "@/modules/i18n";
 import { getLocale, getMessages } from "@/modules/i18n/server";
-import { LanguageSwitcher, LegalLanguageNotice } from "./language-switcher";
+import { LanguageSwitcher } from "./language-switcher";
 import { site } from "../_lib/site";
 
 export function LogoMark() {
@@ -23,7 +23,7 @@ export function LogoMark() {
 
 export { navLinkClass } from "./chrome-classes";
 
-export async function SiteHeader({ children }: { children?: ReactNode }) {
+export async function SiteHeader({ children, legal = false }: { children?: ReactNode; legal?: boolean }) {
   const [locale, t] = await Promise.all([getLocale(), getMessages(chromeMessages)]);
   return (
     <header className="border-b border-line">
@@ -37,7 +37,7 @@ export async function SiteHeader({ children }: { children?: ReactNode }) {
         </Link>
         <div className="flex flex-wrap items-center gap-2">{children}<LanguageSwitcher locale={locale} label={t.language} /></div>
       </nav>
-      <Suspense fallback={null}><LegalLanguageNotice locale={locale} text={t.legalNotice} /></Suspense>
+      {legal && locale !== "en" ? <p className="mx-auto max-w-[1200px] px-6 pb-3 text-sm text-muted">{t.legalNotice}</p> : null}
     </header>
   );
 }
@@ -61,7 +61,7 @@ export async function SiteFooter({ tagline }: { tagline?: string }) {
             {links.map((link) => (
               <Link key={link.path} href={href(locale, link.path)} className="text-muted underline-offset-4 hover:text-ink">{link.label}</Link>
             ))}
-<CookieSettingsButton label={consent.footer} />
+            <CookieSettingsButton label={consent.footer} />
             <a href={`mailto:${site.supportEmail}`} className="text-muted underline-offset-4 hover:text-ink">{t.footer.contact}</a>
             <Link href={href(locale, "/report")} className="text-muted underline-offset-4 hover:text-ink">{report.footerLink}</Link>
             <LanguageSwitcher locale={locale} label={t.language} />

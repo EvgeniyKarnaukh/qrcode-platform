@@ -2,7 +2,7 @@ const es = {
   "nav": "Recibos",
   "listTitle": "Recibos",
   "listMetaTitle": "Recibos | Lifetime QR Code",
-  "listIntro": "Cada compra tiene un recibo que se duplica como una factura VAT. Abra uno para imprimirlo o guardarlo como PDF.",
+  "listIntro": "Cada compra tiene un recibo que también sirve como factura con IVA. Abra uno para imprimirlo o guardarlo como PDF.",
   "empty": "No hay compras en esta cuenta todavía.",
   "loading": "Cargando tus recibos...",
   "backToCodes": "Volviendo a mis códigos",

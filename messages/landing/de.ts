@@ -60,7 +60,7 @@ const de = {
       "group": "type",
       "nav": "Wi-Fi",
       "title": "Wi-Fi QR Codegenerator: Gäste nehmen an einem Scan teil",
-      "description": "Erstellen Sie einen kostenlosen Wi-Fi QR-Code, damit Gäste Ihrem Netzwerk beitreten, ohne das Passwort einzugeben. Funktioniert auf iPhone und Android. Keine Anmeldung, druckfertig PDF.",
+      "description": "Erstellen Sie einen kostenlosen Wi-Fi QR-Code, damit Gäste Ihrem Netzwerk beitreten, ohne das Passwort einzugeben. Funktioniert auf iPhone und Android. Keine Anmeldung, druckfertiges PDF.",
       "h1": "Kostenlos Wi-Fi QR Codegenerator",
       "intro": "Gäste richten ihre Kamera, tippen auf Join, und sie sind online. Keine langen Passwörter eingeben.",
       "steps": [
@@ -370,7 +370,7 @@ const de = {
         {
           "heading": "Was du bekommst",
           "paragraphs": [
-            "Ein kurzer Link von uns im Bild, so dass der Code einfach und einfach zu scannen bleibt. Bearbeiten Sie das Ziel jederzeit. Siehe Scan-Counts. Packungen mit 10 und 50 Personen und Produktlinien."
+            "Ein kurzer Link von uns im Bild, so dass der Code einfach und einfach zu scannen bleibt. Bearbeiten Sie das Ziel jederzeit. Siehe Scan-Counts. Pakete mit 10 und 50 Personen und Produktlinien."
           ]
         }
       ],
@@ -466,7 +466,7 @@ const de = {
       "group": "use",
       "nav": "Google Bewertungen",
       "title": "QR Code für Google Bewertungen: mehr Bewertungen erhalten",
-      "description": "Erstellen Sie einen QR-Code, der Ihr Google Überprüfungsformular in einem Scan öffnet. Legen Sie es auf Quittungen, Tische und die Theke. Kostenlos, ohne Anmeldung, druckfertig PDF.",
+      "description": "Erstellen Sie einen QR-Code, der Ihr Google Überprüfungsformular in einem Scan öffnet. Legen Sie es auf Quittungen, Tische und die Theke. Kostenlos, ohne Anmeldung, druckfertiges PDF.",
       "h1": "QR Code für Google Bewertungen",
       "intro": "Glückliche Kunden scannen und landen direkt auf Ihrem Bewertungsformular. Keine Suche nach Ihrem Geschäft.",
       "steps": [
@@ -504,7 +504,7 @@ const de = {
       "group": "use",
       "nav": "Verpackung und Etiketten",
       "title": "QR Code für Verpackungen und Etiketten, die jahrelang halten",
-      "description": "QR Codes für Produktverpackungen, die für die gesamte Haltbarkeit arbeiten. Ändern Sie den Link jederzeit, eine Zahlung, schalten Sie nie aus. Packungen mit 10 und 50.",
+      "description": "QR Codes für Produktverpackungen, die für die gesamte Haltbarkeit arbeiten. Ändern Sie den Link jederzeit, eine Zahlung, schalten Sie nie aus. Pakete mit 10 und 50.",
       "h1": "QR Codes für Verpackung und Etiketten",
       "intro": "Eine Schachtele kann jahrelang auf einem Regal sitzen. Der Code darauf muss genauso lange funktionieren.",
       "steps": [
@@ -530,7 +530,7 @@ const de = {
       "faq": [
         {
           "q": "Wir haben viele Produkte. Gibt es einen Volumenpreis?",
-          "a": "Ja. Packungen mit 10 und 50 permanenten Codes, mit Massenerstellung und CSV Import."
+          "a": "Ja. Pakete mit 10 und 50 permanenten Codes, mit Massenerstellung und CSV Import."
         }
       ]
     },

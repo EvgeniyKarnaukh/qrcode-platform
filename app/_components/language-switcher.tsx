@@ -1,7 +1,5 @@
 "use client";
 
-import { usePathname } from "next/navigation";
-import { useSyncExternalStore } from "react";
 import { href, isLocale, LOCALES, LOCALE_NAMES, splitLocale, type Locale } from "@/modules/i18n";
 
 export function LanguageSwitcher({ locale, label }: { locale: Locale; label: string }) {
@@ -18,13 +16,4 @@ export function LanguageSwitcher({ locale, label }: { locale: Locale; label: str
       {LOCALES.map((lang) => <option key={lang} value={lang} lang={lang}>{LOCALE_NAMES[lang]}</option>)}
     </select>
   </label>;
-}
-
-const subscribe = () => () => {};
-export function LegalLanguageNotice({ locale, text }: { locale: Locale; text: string }) {
-  const pathname = usePathname();
-  const hydrated = useSyncExternalStore(subscribe, () => true, () => false);
-  const path = splitLocale(pathname).path;
-  if (!hydrated || locale === "en" || !["/terms", "/privacy", "/refund-policy"].includes(path)) return null;
-  return <p className="mx-auto max-w-[1200px] px-6 pb-3 text-sm text-muted">{text}</p>;
 }

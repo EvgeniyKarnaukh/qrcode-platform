@@ -4,7 +4,7 @@ const es = {
   "csv": "Descargar CSV",
   "json": "Descargar JSON",
   "csvHint": "CSV se abre en Excel o Google Hojas. JSON incluye sus pedidos también.",
-  "signIn": "Inicia sesión primero",
+  "signIn": "Inicie sesión primero",
   "unknownFormat": "Formato desconocido. Utilice csv o json."
 };
 export default es;

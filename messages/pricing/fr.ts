@@ -1,7 +1,7 @@
 const fr = {
   "meta": {
-    "title": "Prix: permanent QR codes à partir de €29 une fois, pas d'abonnement | Lifetime QR Code",
-    "description": "Un code dynamique permanent QR pour €29, des packs de 10 et 50, et des plans pour les équipes. Payez une fois, modifiez le lien à tout moment, et il continue de fonctionner même si vous arrêtez de nous payer. Les prix incluent VAT."
+    "title": "Tarifs : QR codes permanents dès 29 € sans abonnement | Lifetime QR Code",
+    "description": "Un QR code dynamique permanent pour 29 €, des packs de 10 et 50, et des plans pour les équipes. Payez une fois, modifiez le lien à tout moment, et il continue de fonctionner même si vous arrêtez de nous payer. Les prix incluent la TVA."
   },
   "nav": {
     "pricing": "Prix",
@@ -10,7 +10,7 @@ const fr = {
   },
   "hero": {
     "title": "Payer une fois. Ça marche pour toujours.",
-    "lead": "Chaque code payant continue de se rediriger à vie, même si vous ne nous payez plus jamais. Les prix incluent VAT."
+    "lead": "Chaque code payé continue de rediriger à vie, même si vous ne nous payez plus jamais. Les prix incluent la TVA."
   },
   "packs": {
     "title": "Codes permanents, paiement unique",
@@ -19,8 +19,8 @@ const fr = {
     "singleAudience": "Pour un seul menu, signez ou flyer",
     "buySingle": "Acheter un code",
     "packName": "Pack de {count}",
-    "pack10Note": "€19.90 par code, économisez 31%",
-    "pack50Note": "€13.80 par code, économisez 52%",
+    "pack10Note": "19,90 € par code, économisez 31%",
+    "pack50Note": "13,80 € par code, économisez 52%",
     "featuredBadge": "Idéal pour les petites entreprises",
     "buyPack": "Acheter {count} codes",
     "comingSoon": "Bientôt. Dites-moi quand",
@@ -40,8 +40,8 @@ const fr = {
     "from": "from",
     "perMonth": "par mois",
     "perYear": "par année",
-    "orPerMonth": "ou €{price} par mois",
-    "orPerYear": "ou €{price} par an",
+    "orPerMonth": "ou {price} par mois",
+    "orPerYear": "ou {price} par an",
     "joinWaitlist": "Rejoignez la liste d'attente {plan}",
     "talkToUs": "Parlez-nous",
     "business": {
@@ -120,8 +120,8 @@ const fr = {
         "a": "Non. Utilisez-les quand vous voulez. Chaque code que vous faites continue à travailler pour la vie."
       },
       {
-        "q": "Puis-je obtenir une facture VAT ?",
-        "a": "Oui. Ajoutez le nom de votre entreprise et le numéro VAT à la caisse et le reçu les indique."
+        "q": "Puis-je obtenir une facture avec TVA ?",
+        "a": "Oui. Ajoutez le nom de votre entreprise et le numéro de TVA au moment du paiement et le reçu les indique."
       },
       {
         "q": "Que se passe-t-il lorsque j’annule un abonnement ?",

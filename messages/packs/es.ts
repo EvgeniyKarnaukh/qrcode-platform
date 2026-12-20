@@ -20,7 +20,7 @@ const es = {
     },
     "makeNow": "Haga códigos ahora",
     "save": "Ahorre {percent}%",
-    "once": "Una vez, VAT incluido",
+    "once": "Una vez, IVA incluido",
     "perCode": "{perCode} por código en lugar de {single}.",
     "pack_10": {
       "title": "10 códigos permanentes",
@@ -53,8 +53,8 @@ const es = {
     "processingBody": "Su banco sigue confirmando el pago. Los créditos aparecen en su cuenta tan pronto como se borra.",
     "checkAgain": "Verifique de nuevo",
     "notFoundTitle": "No pudimos encontrar este pago",
-    "notFoundBody": "Si pagas, tus créditos son seguros. Inicia sesión con el correo electrónico que pagaste para verlos.",
-    "signIn": "Inicia sesión",
+    "notFoundBody": "Si pagas, tus créditos son seguros. Inicie sesión con el correo electrónico que pagaste para verlos.",
+    "signIn": "Inicie sesión",
     "paid": "Pagado. ¡Gracias!",
     "title": "{count} créditos de código añadidos",
     "body": "Cada crédito hace un código permanente QR. Pegue una lista de enlaces o cargue un archivo CSV para hacerlos todos a la vez, o haga que los haga uno por uno cuando los necesite. Los créditos no caducan.",
@@ -63,8 +63,8 @@ const es = {
       "other": "Ahora tienes créditos {count}."
     },
     "makeCodes": "Haz mis códigos",
-    "otherEmail": "Los créditos están en {email}. Inicia sesión con ese correo electrónico para usarlos. Enviamos un enlace único, no se necesita contraseña.",
-    "signInAndMake": "Inicia sesión y haz mis códigos"
+    "otherEmail": "Los créditos están en {email}. Inicie sesión con ese correo electrónico para usarlos. Enviamos un enlace único, no se necesita contraseña.",
+    "signInAndMake": "Inicie sesión y haz mis códigos"
   },
   "bulk": {
     "title": "Hacer muchos códigos",
@@ -100,7 +100,7 @@ const es = {
       "rowProblem": "Línea {line}: “{value}”. {problem}",
       "rowProblemEmpty": "Línea {line}: {problem}",
       "errors": {
-        "signed-out": "Tu sesión terminó. Inicia sesión de nuevo.",
+        "signed-out": "Tu sesión terminó. Inicie sesión de nuevo.",
         "file-too-big": "Este archivo es demasiado grande. Sube como máximo 500 filas.",
         "failed": "No pudimos hacer los códigos. No se tomaron créditos. Por favor, inténtalo de nuevo.",
         "empty": "Agregue al menos un enlace, uno por línea o cargue un archivo CSV.",
@@ -142,7 +142,7 @@ const es = {
     },
     "making": "Hacer tu código...",
     "errors": {
-      "signed-out": "Tu sesión terminó. Inicia sesión de nuevo para usar tus créditos.",
+      "signed-out": "Tu sesión terminó. Inicie sesión de nuevo para usar tus créditos.",
       "no-credits": "No te quedan créditos. Pague por este código o compre un paquete.",
       "unsafe": "Google enumera esta página como peligrosa (phishing o malware), por lo que un código no puede abrirla. Si es su sitio, compruébelo Google Search Console, luego inténtelo de nuevo.",
       "failed": "No pudimos hacer el código. No se tomó crédito. Por favor, inténtalo de nuevo."

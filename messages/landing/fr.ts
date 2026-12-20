@@ -478,7 +478,7 @@ const fr = {
         {
           "heading": "Demandez au bon moment",
           "paragraphs": [
-            "Le meilleur moment est juste après une bonne expérience: à la caisse, sur le reçu, sur la table avec la facture. Un code supprime chaque étape entre je devrais laisser un examen et le formulaire de révision."
+            "Le meilleur moment est juste après une bonne expérience: au moment du paiement, sur le reçu, sur la table avec la facture. Un code supprime chaque étape entre je devrais laisser un examen et le formulaire de révision."
           ]
         },
         {

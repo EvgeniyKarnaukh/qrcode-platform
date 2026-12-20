@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useActionState, useRef, useState } from "react";
 import type { BillingPeriod, WaitlistPlan } from "@/modules/marketing";
 import { buttonPrimary, buttonSecondary, inputClass } from "@/app/_components/chrome-classes";
-import { format } from "@/modules/i18n";
+import { format, formatPrice, type Locale } from "@/modules/i18n";
 import type { PricingMessages } from "@/messages/pricing";
 import { joinWaitlistAction, type WaitlistState } from "./actions";
 import { DEFAULT_PERIOD, PACKS, SUBSCRIPTIONS, WAITLIST_PLAN_ORDER } from "./plans";
@@ -15,12 +15,14 @@ const priceText = "font-display font-semibold";
 const card = "flex flex-col gap-5 rounded-card border border-line bg-surface p-7 sm:p-8";
 
 export function PlanChooser({
+  locale,
   singlePrice,
   packLinks,
   hrefs,
   t,
 }: {
   hrefs: { create: string; privacy: string };
+  locale: Locale;
   singlePrice: string;
   /** Checkout links for packs that are on sale. A pack without a link shows the waitlist. */
   packLinks: Partial<Record<WaitlistPlan, string>>;
@@ -74,7 +76,7 @@ export function PlanChooser({
                   <span className="text-muted">{t.packs[pack.noteKey]}</span>
                 </div>
                 <div className="flex items-baseline gap-2">
-                  <span className={`${priceText} text-5xl`}>€{pack.price}</span>
+                  <span className={`${priceText} text-5xl`}>{formatPrice(locale, pack.price * 100)}</span>
                   <span className="text-muted">{t.packs.once}</span>
                 </div>
                 {href ? (
@@ -144,7 +146,7 @@ export function PlanChooser({
                 <div className="flex flex-col gap-0.5">
                   <div className="flex items-baseline gap-2">
                     {sub.yearly === null && <span className="text-[#C9CEDA]">{t.subs.from}</span>}
-                    <span className={`${priceText} text-[40px]`}>€{showYearly ? sub.yearly : sub.monthly}</span>
+                    <span className={`${priceText} text-[40px]`}>{formatPrice(locale, (showYearly ? sub.yearly ?? sub.monthly : sub.monthly) * 100)}</span>
                     <span className={dark ? "text-[#C9CEDA]" : "text-muted"}>
                       {showYearly ? t.subs.perYear : t.subs.perMonth}
                     </span>
@@ -152,8 +154,8 @@ export function PlanChooser({
                   {sub.yearly !== null && (
                     <span className="text-sm text-muted">
                       {showYearly
-                        ? format(t.subs.orPerMonth, { price: sub.monthly })
-                        : format(t.subs.orPerYear, { price: sub.yearly ?? "" })}
+                        ? format(t.subs.orPerMonth, { price: formatPrice(locale, sub.monthly * 100) })
+                        : format(t.subs.orPerYear, { price: formatPrice(locale, (sub.yearly ?? 0) * 100) })}
                     </span>
                   )}
                 </div>
