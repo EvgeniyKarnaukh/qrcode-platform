@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
-import { format, languageAlternates, LOCALES } from "@/modules/i18n";
+import { format, href, languageAlternates, LOCALES } from "@/modules/i18n";
 import { getLocale, getMessages } from "@/modules/i18n/server";
 import messages from "@/messages/site";
 import consentMessages from "@/messages/consent";
@@ -16,13 +16,13 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata(): Promise<Metadata> {
-  const t = await getMessages(messages);
+  const [t, locale] = await Promise.all([getMessages(messages), getLocale()]);
   return {
     metadataBase: new URL(site.url),
     title: format(t.meta.title, { brand: site.brandName }),
     description: t.meta.description,
-    alternates: { canonical: "/", languages: languageAlternates("/") },
-    openGraph: { siteName: site.brandName, url: "/", type: "website", locale: await getLocale() },
+    alternates: { canonical: href(locale, "/"), languages: languageAlternates("/") },
+    openGraph: { siteName: site.brandName, url: href(locale, "/"), type: "website", locale },
   };
 }
 

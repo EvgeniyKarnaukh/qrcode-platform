@@ -6,56 +6,35 @@ import { site } from "@/app/_lib/site";
 import { navLinkClass, SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
 import { CODEX_RULES, RULE_STATUS_CLASS } from "@/app/_lib/codex";
 import { getHref, getMessages } from "@/modules/i18n/server";
+import siteMessages from "@/messages/site";
+import { format } from "@/modules/i18n";
 import codexMessages from "@/messages/codex";
 import codeStyle from "@/messages/code-style";
 
-const USES = [
-  { title: "Restaurants", text: "Update the menu without reprinting table cards." },
-  { title: "Packaging", text: "One code on the box, years of shelf life." },
-  { title: "Agencies", text: "Manage client codes in one place, 10 or 50 at a time." },
-  { title: "Events and signs", text: "Point the same poster at this year's programme." },
-];
-
-const FAQ = [
-  {
-    q: "Is the free code really free?",
-    a: "Yes. No sign-up, no watermark, no limit on downloads. The link is stored in the picture itself, so it works without us.",
-  },
-  {
-    q: "Is there really no subscription?",
-    a: "Yes. A permanent code is a one-time payment. Teams can choose a monthly plan for extra features.",
-  },
-  {
-    q: "Can I move my free code to a permanent one?",
-    a: "A free code holds the link itself, so it cannot be edited. A permanent code is a new picture you print once.",
-  },
-];
-
 export default async function Home() {
-  const [codex, generatorMessages, styleMessages, to] = await Promise.all([
+  const [codex, generatorMessages, styleMessages, to, copy] = await Promise.all([
     getMessages(codexMessages),
     getMessages(generatorCatalog),
     getMessages(codeStyle),
     getHref(),
+    getMessages(siteMessages),
   ]);
+  const h = copy.home;
+  const uses = [
+    { title: h.restaurants, text: h.restaurantText },
+    { title: h.packaging, text: h.packagingText },
+    { title: h.agencies, text: h.agencyText },
+    { title: h.events, text: h.eventText },
+  ];
+  const faq = [{ q: h.freeQ, a: h.freeA }, { q: h.subQ, a: h.subA }, { q: h.moveQ, a: h.moveA }];
   return (
     <div className="min-h-screen bg-ground">
       <SiteHeader>
-        <Link href={to("/pricing")} className={navLinkClass}>
-          Pricing
-        </Link>
-        <a href="#promise" className={navLinkClass}>
-          Our promise
-        </a>
-        <a href="#uses" className={navLinkClass}>
-          For business
-        </a>
-        <a href="#faq" className={navLinkClass}>
-          Questions
-        </a>
-        <Link href={to("/dashboard")} className={navLinkClass}>
-          My codes
-        </Link>
+        <Link href={to("/pricing")} className={navLinkClass}>{h.pricing}</Link>
+        <a href="#promise" className={navLinkClass}>{h.promise}</a>
+        <a href="#uses" className={navLinkClass}>{h.business}</a>
+        <a href="#faq" className={navLinkClass}>{h.questions}</a>
+        <Link href={to("/dashboard")} className={navLinkClass}>{h.codes}</Link>
       </SiteHeader>
 
       <main>
@@ -65,32 +44,30 @@ export default async function Home() {
 
         <section id="permanent" aria-labelledby="how" className="scroll-mt-4 border-t border-line bg-surface">
           <div className="mx-auto flex max-w-[1200px] flex-col gap-8 px-6 py-18">
-            <h2 id="how" className="font-display text-[30px] font-semibold sm:text-4xl">
-              Free or permanent. Your choice.
-            </h2>
+            <h2 id="how" className="font-display text-[30px] font-semibold sm:text-4xl">{h.choice}</h2>
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
               <div className="flex flex-col gap-3 rounded-card border border-line p-7">
-                <h3 className="text-xl font-semibold">Free static code</h3>
-                <p className="text-muted">The link is baked into the picture. Great for things you will never change.</p>
+                <h3 className="text-xl font-semibold">{h.static}</h3>
+                <p className="text-muted">{h.staticText}</p>
                 <ul className="flex list-disc flex-col gap-1.5 pl-5">
-                  <li>Unlimited downloads, PNG and SVG</li>
-                  <li>No sign-up, no watermark</li>
-                  <li>Cannot be edited after printing</li>
+                  <li>{h.downloads}</li>
+                  <li>{h.signup}</li>
+                  <li>{h.noEdit}</li>
                 </ul>
               </div>
               <div className="flex flex-col gap-3 rounded-card border-2 border-evergreen p-7">
-                <h3 className="text-xl font-semibold">Permanent dynamic code, {site.permanentPrice} once</h3>
-                <p className="text-muted">The picture points to us, we forward to your link. Change it any time.</p>
+                <h3 className="text-xl font-semibold">{format(h.permanent, { price: site.permanentPrice })}</h3>
+                <p className="text-muted">{h.dynamicText}</p>
                 <ul className="flex list-disc flex-col gap-1.5 pl-5">
-                  <li>Edit the destination after printing</li>
-                  <li>Scan counts by day, country and device</li>
-                  <li>Works forever, written into our terms</li>
+                  <li>{h.edit}</li>
+                  <li>{h.scans}</li>
+                  <li>{h.forever}</li>
                 </ul>
                 <Link
                   href={to("/create")}
                   className="mt-auto inline-flex min-h-12 w-fit items-center justify-center rounded-control bg-evergreen px-5 font-semibold text-white no-underline hover:bg-evergreen-deep"
                 >
-                  Make a permanent code, {site.permanentPrice}
+                  {format(h.make, { price: site.permanentPrice })}
                 </Link>
               </div>
             </div>
@@ -146,11 +123,9 @@ export default async function Home() {
 
         <section id="uses" aria-labelledby="who" className="scroll-mt-4 border-t border-line">
           <div className="mx-auto flex max-w-[1200px] flex-col gap-8 px-6 py-18">
-            <h2 id="who" className="font-display text-[30px] font-semibold sm:text-4xl">
-              Made for print that lasts
-            </h2>
+            <h2 id="who" className="font-display text-[30px] font-semibold sm:text-4xl">{h.print}</h2>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {USES.map((use) => (
+              {uses.map((use) => (
                 <div key={use.title} className="flex flex-col gap-2 rounded-card border border-line bg-surface p-6">
                   <strong className="font-semibold">{use.title}</strong>
                   <span className="text-muted">{use.text}</span>
@@ -168,10 +143,8 @@ export default async function Home() {
 
         <section id="faq" aria-labelledby="faq-title" className="scroll-mt-4 border-t border-line bg-surface">
           <div className="mx-auto flex max-w-[800px] flex-col gap-4 px-6 py-18">
-            <h2 id="faq-title" className="mb-2 font-display text-[30px] font-semibold sm:text-4xl">
-              Questions
-            </h2>
-            {FAQ.map((item) => (
+            <h2 id="faq-title" className="mb-2 font-display text-[30px] font-semibold sm:text-4xl">{h.questions}</h2>
+            {faq.map((item) => (
               <details key={item.q} className="border-b border-line py-4">
                 <summary className="cursor-pointer text-[17px] font-semibold">{item.q}</summary>
                 <p className="mt-3 text-muted">{item.a}</p>
@@ -181,7 +154,7 @@ export default async function Home() {
         </section>
       </main>
 
-      <SiteFooter tagline="Free static codes work without us. Nothing to sign up for." />
+      <SiteFooter tagline={h.footerTag} />
     </div>
   );
 }

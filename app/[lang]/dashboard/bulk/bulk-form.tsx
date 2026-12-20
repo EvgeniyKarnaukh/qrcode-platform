@@ -4,7 +4,7 @@ import { useActionState, useState } from "react";
 import { format, plural, type Locale } from "@/modules/i18n";
 import type { PacksMessages } from "@/messages/packs";
 import { createBulk, type BulkState } from "./actions";
-import { buttonPrimary } from "@/app/_components/site-chrome";
+import { buttonPrimary } from "@/app/_components/chrome-classes";
 
 export function BulkForm({
   balance,

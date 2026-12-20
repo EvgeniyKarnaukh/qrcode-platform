@@ -19,7 +19,7 @@ test("splitLocale treats unknown prefixes as English paths", () => {
 });
 
 test("hreflang alternates include x-default", () => {
-  assert.deepEqual(languageAlternates("/pricing"), { en: "/pricing", "x-default": "/pricing" });
+  assert.deepEqual(languageAlternates("/pricing"), { en: "/pricing", de: "/de/pricing", fr: "/fr/pricing", es: "/es/pricing", "x-default": "/pricing" });
 });
 
 test("format fills placeholders and keeps unknown ones visible", () => {

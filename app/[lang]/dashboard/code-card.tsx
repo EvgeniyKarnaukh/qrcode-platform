@@ -5,9 +5,11 @@ import { useActionState, useState } from "react";
 import { saveCode, setArchived, type EditState } from "./actions";
 import { CodePicture } from "@/app/_components/code-picture";
 import type { QrStyle } from "@/modules/qr-render";
+import type en from "@/messages/site/en";
+import type { Messages } from "@/modules/i18n";
 import type { CodeStyleMessages } from "@/messages/code-style";
 import { DesignEditor } from "./design-editor";
-import { buttonPrimary, buttonSecondary, inputClass } from "@/app/_components/site-chrome";
+import { buttonPrimary, buttonSecondary, inputClass } from "@/app/_components/chrome-classes";
 
 export interface CardCode {
   id: string;
@@ -24,15 +26,12 @@ export interface CardCode {
   scans: { label: string; href: string; linkText: string };
 }
 
-const STATUS_TEXT: Record<string, string> = {
-  active: "Working",
-  archived: "Archived, still working",
-  blocked: "Paused for review",
-  refunded: "Stopped after refund",
-  disputed: "Paused: payment disputed",
-};
+type DashboardCopy = Messages<typeof en>["dashboardUi"];
 
-export function CodeCard({ code, styleMessages }: { code: CardCode; styleMessages: CodeStyleMessages }) {
+export function CodeCard({ code, styleMessages, copy }: { code: CardCode; styleMessages: CodeStyleMessages; copy: DashboardCopy }) {
+  const statusText: Record<string, string> = {
+    active: copy.working, archived: copy.archivedStatus, blocked: copy.blocked, refunded: copy.refunded, disputed: copy.disputed,
+  };
   const [editing, setEditing] = useState(false);
   const [designing, setDesigning] = useState(false);
   const [state, action, pending] = useActionState<EditState, FormData>(saveCode.bind(null, code.id), {});
@@ -55,13 +54,13 @@ export function CodeCard({ code, styleMessages }: { code: CardCode; styleMessage
               working ? "bg-evergreen-soft text-evergreen-deep" : "bg-alert-soft text-alert"
             }`}
           >
-            {STATUS_TEXT[code.status] ?? code.status}
+            {statusText[code.status] ?? code.status}
           </span>
         </div>
         <dl className="grid grid-cols-1 gap-1 text-[15px]">
-          <dt className="text-sm text-muted">Opens</dt>
+          <dt className="text-sm text-muted">{copy.opens}</dt>
           <dd className="break-all">{code.destination}</dd>
-          <dt className="mt-2 text-sm text-muted">Short link</dt>
+          <dt className="mt-2 text-sm text-muted">{copy.short}</dt>
           <dd className="font-mono break-all">{code.link}</dd>
           <dt className="sr-only">{code.scans.linkText}</dt>
           <dd className="mt-2 flex flex-wrap items-baseline gap-x-3 text-muted">
@@ -83,7 +82,7 @@ export function CodeCard({ code, styleMessages }: { code: CardCode; styleMessage
         ) : editing && editable ? (
           <form action={action} className="flex flex-col gap-3 border-t border-line pt-4" noValidate>
             <label htmlFor={`d-${code.id}`} className="text-sm font-medium">
-              New link
+              {copy.newLink}
             </label>
             <input
               id={`d-${code.id}`}
@@ -95,7 +94,7 @@ export function CodeCard({ code, styleMessages }: { code: CardCode; styleMessage
               className={inputClass}
             />
             <label htmlFor={`n-${code.id}`} className="text-sm font-medium">
-              Name
+              {copy.name}
             </label>
             <input id={`n-${code.id}`} name="name" maxLength={120} defaultValue={code.name ?? ""} className={inputClass} />
             <span
@@ -103,21 +102,21 @@ export function CodeCard({ code, styleMessages }: { code: CardCode; styleMessage
               data-testid="save-status"
               data-state={state.error ? "error" : state.saved ? "saved" : "idle"}
               className={`text-sm ${state.error ? "text-alert" : "text-muted"}`}>
-              {state.error ?? (state.saved ? "Saved. Scans use the new link within a minute." : "The printed code stays the same.")}
+              {state.error ?? (state.saved ? copy.saved : copy.same)}
             </span>
             <div className="flex flex-wrap gap-3">
               <button type="submit" disabled={pending} className={buttonPrimary}>
-                {pending ? "Saving…" : "Save"}
+                {pending ? copy.saving : copy.save}
               </button>
               <button type="button" data-testid="close-edit" onClick={() => setEditing(false)} className={buttonSecondary}>
-                Close
+                {copy.close}
               </button>
             </div>
           </form>
         ) : editable ? (
           <div className="mt-auto flex flex-wrap gap-3">
             <button type="button" data-testid="edit-code" onClick={() => setEditing(true)} className={buttonSecondary}>
-              Change link
+              {copy.change}
             </button>
             <button type="button" onClick={() => setDesigning(true)} className={buttonSecondary}>
               {styleMessages.changeDesign}
@@ -128,7 +127,7 @@ export function CodeCard({ code, styleMessages }: { code: CardCode; styleMessage
               onClick={() => setArchived(code.id, code.status === "active")}
               className="min-h-12 cursor-pointer px-3 font-medium text-ink-soft underline underline-offset-4"
             >
-              {code.status === "active" ? "Archive" : "Move back to active"}
+              {code.status === "active" ? copy.archive : copy.restore}
             </button>
           </div>
         ) : null}

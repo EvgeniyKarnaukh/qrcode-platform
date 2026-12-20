@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { languageAlternates } from "@/modules/i18n";
-import { getHref, getMessages } from "@/modules/i18n/server";
+import { localizedAlternates } from "@/modules/i18n";
+import { getHref, getLocale, getMessages } from "@/modules/i18n/server";
 import messages, { type ReportMessages } from "@/messages/report";
 import { SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
 import { ReportForm } from "./report-form";
@@ -11,7 +11,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: t.metaTitle,
     description: t.metaDescription,
-    alternates: { canonical: "/report", languages: languageAlternates("/report") },
+    alternates: localizedAlternates(await getLocale(), "/report"),
   };
 }
 

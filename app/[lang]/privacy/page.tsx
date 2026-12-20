@@ -1,12 +1,16 @@
 import type { Metadata } from "next";
+import { localizedAlternates } from "@/modules/i18n";
+import { getLocale } from "@/modules/i18n/server";
 import { formatLegalDate, LegalPage } from "@/app/_components/legal-page";
 import { site } from "@/app/_lib/site";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  return {
   title: `Privacy policy | ${site.brandName}`,
   description: `What data ${site.brandName} keeps, why, for how long, and how to get it deleted.`,
-  alternates: { canonical: "/privacy" },
-};
+  alternates: localizedAlternates(await getLocale(), "/privacy"),
+  };
+}
 
 export default function PrivacyPage() {
   const { legal } = site;

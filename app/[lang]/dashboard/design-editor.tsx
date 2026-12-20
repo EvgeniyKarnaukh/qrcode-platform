@@ -3,7 +3,7 @@
 import { useActionState } from "react";
 import type { QrStyle } from "@/modules/qr-render";
 import type { CodeStyleMessages } from "@/messages/code-style";
-import { buttonPrimary, buttonSecondary } from "@/app/_components/site-chrome";
+import { buttonPrimary, buttonSecondary } from "@/app/_components/chrome-classes";
 import { CodeStyleField } from "@/app/_components/style/code-style-field";
 import { saveDesign, type DesignState } from "./actions";
 

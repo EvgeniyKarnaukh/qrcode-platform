@@ -3,7 +3,7 @@
 import { useActionState } from "react";
 import { REPORT_CATEGORIES } from "@/modules/safety";
 import type { ReportMessages } from "@/messages/report";
-import { buttonPrimary, buttonSecondary, inputClass } from "@/app/_components/site-chrome";
+import { buttonPrimary, buttonSecondary, inputClass } from "@/app/_components/chrome-classes";
 import { sendReport, type ReportState } from "./actions";
 
 export function ReportForm({

@@ -4,7 +4,7 @@ import { useActionState } from "react";
 import { formatParts } from "@/modules/i18n";
 import type { LoginMessages } from "@/messages/login";
 import { requestSignInLink, type LoginState } from "./actions";
-import { buttonPrimary, inputClass } from "@/app/_components/site-chrome";
+import { buttonPrimary, inputClass } from "@/app/_components/chrome-classes";
 
 export function LoginForm({ t, email, next }: { t: LoginMessages["form"]; email?: string; next?: string }) {
   const [state, action, pending] = useActionState<LoginState, FormData>(requestSignInLink, {});

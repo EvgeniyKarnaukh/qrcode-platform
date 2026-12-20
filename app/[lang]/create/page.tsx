@@ -6,47 +6,54 @@ import { getCurrentUser } from "@/modules/auth/server";
 import { formatPrice, isPackSku, SKUS } from "@/modules/billing";
 import { creditBalance } from "@/modules/billing/server";
 import { shortLinkQrText, shortLinkUrl } from "@/modules/codes";
-import { format, formatParts, formatPrice as formatLocalPrice } from "@/modules/i18n";
+import { format, formatParts, localizedAlternates, formatPrice as formatLocalPrice } from "@/modules/i18n";
 import { getHref, getLocale, getMessages } from "@/modules/i18n/server";
+import siteMessages from "@/messages/site";
 import packsMessages from "@/messages/packs";
 import codeStyle, { type CodeStyleMessages } from "@/messages/code-style";
 import { navLinkClass, SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
 import { ShieldIcon } from "@/app/_components/free-generator";
 import { CreateForm } from "./create-form";
 
-export const metadata: Metadata = {
-  title: "Make a permanent QR code, €29 once | Lifetime QR Code",
-  description:
-    "A dynamic QR code you can edit after printing. One payment, no subscription, and it keeps working even if you stop paying us.",
-  alternates: { canonical: "/create" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const [copy, locale] = await Promise.all([getMessages(siteMessages), getLocale()]);
+  return {
+    title: format(copy.create.createTitle, { price }),
+    description: copy.create.createPromise,
+    alternates: localizedAlternates(locale, "/create"),
+  };
+}
 
 const price = formatPrice(SKUS.permanent_single.amount, SKUS.permanent_single.currency);
 /** Same length as a real printed link, so the design preview has the real density. */
 const SAMPLE_QR_TEXT = shortLinkQrText(shortLinkUrl("https://ltqr.net", "abcdefg"), true);
 
 export default async function CreatePage({ searchParams }: PageProps<"/[lang]/create">) {
-  const styleMessages = await getMessages(codeStyle);
+  const [styleMessages, copy, to] = await Promise.all([
+    getMessages(codeStyle), getMessages(siteMessages), getHref(),
+  ]);
+  const c = copy.create;
+  const locale = await getLocale();
   return (
     <div className="flex min-h-screen flex-col bg-ground">
       <SiteHeader>
-        <Link href="/" className={navLinkClass}>
-          Free generator
+        <Link href={to("/")} className={navLinkClass}>
+          {c.free}
         </Link>
-        <Link href="/dashboard" className={navLinkClass}>
-          My codes
+        <Link href={to("/dashboard")} className={navLinkClass}>
+          {c.codes}
         </Link>
       </SiteHeader>
       <main className="mx-auto grid w-full max-w-[1200px] grid-cols-1 gap-10 px-6 py-14 lg:grid-cols-[1fr_420px]">
         <section className="flex flex-col gap-6">
           <h1 className="font-display text-[34px] leading-tight font-semibold sm:text-5xl">
-            A permanent QR code, {price} once
+            {format(c.createTitle, { price })}
           </h1>
           <Suspense>
             <CanceledNotice searchParams={searchParams} />
           </Suspense>
           <div className="rounded-card border border-line bg-surface p-6 sm:p-8">
-            <Suspense fallback={<CreateForm price={price} styleMessages={styleMessages} sampleText={SAMPLE_QR_TEXT} />}>
+            <Suspense fallback={<CreateForm price={price} copy={copy.formUi} locale={locale} styleMessages={styleMessages} sampleText={SAMPLE_QR_TEXT} />}>
               <FormWithCredits styleMessages={styleMessages} />
             </Suspense>
           </div>
@@ -55,14 +62,14 @@ export default async function CreatePage({ searchParams }: PageProps<"/[lang]/cr
           <div className="flex items-start gap-3">
             <ShieldIcon />
             <strong className="text-lg font-semibold text-evergreen-deep">
-              Your QR code will never stop working. Even if you stop paying us.
+              {c.createPromise}
             </strong>
           </div>
           <ul className="flex list-disc flex-col gap-2 pl-5 text-ink-soft">
-            <li>Change the link after printing, as often as you like</li>
-            <li>No subscription, no renewal, no expiry date</li>
-            <li>Download PNG and SVG for print right after payment</li>
-            <li>Manage it from your dashboard with your email</li>
+            <li>{c.createEdit}</li>
+            <li>{c.createNoSub}</li>
+            <li>{c.createDownload}</li>
+            <li>{c.createManage}</li>
             <li>
               <PacksLink />
             </li>
@@ -90,9 +97,10 @@ async function CanceledNotice({ searchParams }: { searchParams: PageProps<"/[lan
 async function FormWithCredits({ styleMessages }: { styleMessages: CodeStyleMessages }) {
   const user = await getCurrentUser();
   const count = user ? await creditBalance(user.id) : 0;
-  const form = { price, styleMessages, sampleText: SAMPLE_QR_TEXT };
+  const [copy, locale] = await Promise.all([getMessages(siteMessages), getLocale()]);
+  const form = { price, styleMessages, sampleText: SAMPLE_QR_TEXT, copy: copy.formUi, locale };
   if (count === 0) return <CreateForm {...form} />;
-  const [t, locale] = await Promise.all([getMessages(packsMessages), getLocale()]);
+  const t = await getMessages(packsMessages);
   const credits = {
     count,
     locale,

@@ -6,7 +6,7 @@ import { formatParts } from "@/modules/i18n";
 import type { PackSku } from "@/modules/billing";
 import type { PacksMessages } from "@/messages/packs";
 import { buyPack, type PackState } from "./actions";
-import { buttonPrimary } from "@/app/_components/site-chrome";
+import { buttonPrimary } from "@/app/_components/chrome-classes";
 
 export function PackButton({
   sku,

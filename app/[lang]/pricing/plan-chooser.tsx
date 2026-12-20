@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useActionState, useRef, useState } from "react";
 import type { BillingPeriod, WaitlistPlan } from "@/modules/marketing";
-import { buttonPrimary, buttonSecondary, inputClass } from "@/app/_components/site-chrome";
+import { buttonPrimary, buttonSecondary, inputClass } from "@/app/_components/chrome-classes";
 import { format } from "@/modules/i18n";
 import type { PricingMessages } from "@/messages/pricing";
 import { joinWaitlistAction, type WaitlistState } from "./actions";
@@ -51,7 +51,7 @@ export function PlanChooser({
             </div>
             <div className="flex items-baseline gap-2">
               <span className={`${priceText} text-5xl`}>{singlePrice}</span>
-              <span className="text-muted">once</span>
+              <span className="text-muted">{t.packs.once}</span>
             </div>
             <Link href={hrefs.create} className={`${buttonSecondary} mt-auto min-h-13 border-ink font-semibold`}>
               {t.packs.buySingle}
@@ -75,7 +75,7 @@ export function PlanChooser({
                 </div>
                 <div className="flex items-baseline gap-2">
                   <span className={`${priceText} text-5xl`}>€{pack.price}</span>
-                  <span className="text-muted">once</span>
+                  <span className="text-muted">{t.packs.once}</span>
                 </div>
                 {href ? (
                   <Link href={href} className={`${pack.featured ? buttonPrimary : buttonSecondary} mt-auto font-semibold`}>

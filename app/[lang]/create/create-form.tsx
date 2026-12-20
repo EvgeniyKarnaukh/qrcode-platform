@@ -2,10 +2,13 @@
 
 import Link from "next/link";
 import { useActionState } from "react";
-import { plural, type Locale } from "@/modules/i18n";
+import { format, formatParts, href, plural, type Locale } from "@/modules/i18n";
+import type en from "@/messages/site/en";
+import type { Messages } from "@/modules/i18n";
+type SiteMessages = Messages<typeof en>;
 import type { PacksMessages } from "@/messages/packs";
 import { createWithCredit, startCheckout, type CreateState, type CreditState } from "./actions";
-import { buttonPrimary, buttonSecondary, inputClass } from "@/app/_components/site-chrome";
+import { buttonPrimary, buttonSecondary, inputClass } from "@/app/_components/chrome-classes";
 import { CodeStyleField } from "@/app/_components/style/code-style-field";
 import type { CodeStyleMessages } from "@/messages/code-style";
 
@@ -18,11 +21,15 @@ export interface CreditOption {
 
 export function CreateForm({
   price,
+  copy,
+  locale,
   styleMessages,
   sampleText,
   credits,
 }: {
   price: string;
+  copy: SiteMessages["formUi"];
+  locale: Locale;
   styleMessages: CodeStyleMessages;
   sampleText: string;
   credits?: CreditOption;
@@ -36,7 +43,7 @@ export function CreateForm({
     <form action={action} className="flex flex-col gap-5" noValidate>
       <div className="flex flex-col gap-2">
         <label htmlFor="destination" className="text-sm font-medium">
-          Link the code opens
+          {copy.link}
         </label>
         <input
           id="destination"
@@ -52,22 +59,22 @@ export function CreateForm({
           className={inputClass}
         />
         <span id="destination-help" className={`text-sm ${state.error ? "text-alert" : "text-muted"}`} role="status">
-          {state.error ?? "You can change it any time after printing."}
+          {state.error ?? copy.linkHelp}
         </span>
       </div>
       <div className="flex flex-col gap-2">
         <label htmlFor="name" className="text-sm font-medium">
-          Name (optional)
+          {copy.name}
         </label>
         <input
           id="name"
           name="name"
           maxLength={120}
-          placeholder="Table cards, Dublin"
+          placeholder={copy.example}
           defaultValue={state.name}
           className={inputClass}
         />
-        <span className="text-sm text-muted">Only you see it, in your dashboard.</span>
+        <span className="text-sm text-muted">{copy.private}</span>
       </div>
       <div className="border-t border-line pt-5">
         <CodeStyleField name="style" sampleText={sampleText} t={styleMessages} note={styleMessages.sampleNote} />
@@ -83,16 +90,10 @@ export function CreateForm({
             className="mt-0.5 size-5 flex-none accent-evergreen"
           />
           <span>
-            Deliver my code right away. I understand the 14-day statutory withdrawal right ends once it is delivered.
-            I accept the{" "}
-            <Link href="/terms" className="text-evergreen-deep underline underline-offset-4">
-              Terms
-            </Link>{" "}
-            and the{" "}
-            <Link href="/refund-policy" className="text-evergreen-deep underline underline-offset-4">
-              refund policy
-            </Link>
-            .
+            {formatParts(copy.consent, {
+              terms: <Link key="terms" href={href(locale, "/terms")} className="text-evergreen-deep underline underline-offset-4">{copy.terms}</Link>,
+              refund: <Link key="refund" href={href(locale, "/refund-policy")} className="text-evergreen-deep underline underline-offset-4">{copy.refund}</Link>,
+            })}
           </span>
         </label>
         {state.consentError && (
@@ -114,10 +115,10 @@ export function CreateForm({
         disabled={pending || creditPending}
         className={credits && credits.count > 0 ? buttonSecondary : buttonPrimary}
       >
-        {pending ? "Opening secure payment…" : `Pay ${price} and get my code`}
+        {pending ? copy.opening : format(copy.pay, { price })}
       </button>
       <p className="text-sm text-muted">
-        One-time payment, VAT included. Card, Apple Pay or Google Pay through Stripe. No subscription.
+        {copy.payment}
       </p>
     </form>
   );
