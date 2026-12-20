@@ -1,0 +1,203 @@
+# Backlog
+
+Written by **Claude** (management). **Codex reads it and never edits it.** Rules: `AGENTS.md`
+section 3. Last updated: 2026-12-20.
+
+How to read it:
+- Owner `codex` = Codex does it; owner `claude` = Claude does it (payments, database security,
+  redirects, production). Codex never touches files listed under a Claude task in progress.
+- Status: `ready` (take it) · `queued` (not yet, waits for something) · `in-progress` · `in-review`
+  (PR open) · `changes-requested` (fix it first) · `blocked` · `done`.
+- At most **2** Codex tasks are `ready`/`in-progress`/`in-review`/`changes-requested` at a time.
+  Claude moves the next task to `ready` when one is merged.
+- Take the **first** `ready` task with owner `codex`, from the top.
+- Plan references (Т05 etc.) point to the launch plan: https://claude.ai/artifact/W6ByXwahhnXCEpdqM9iec3
+
+## Queue overview
+
+| ID | Title | Owner | Status | Depends on | Due | PR |
+| --- | --- | --- | --- | --- | --- | --- |
+| C-01 | Cookie consent and ad conversion events | codex | ready | — | 22 Dec | |
+| C-02 | Languages, part 1: German, French, Spanish + language switcher | codex | ready | — | 23 Dec | |
+| C-03 | Dashboard search, folders and tags | codex | queued | — | 23 Dec | |
+| C-04 | Structured data and technical SEO | codex | queued | — | 24 Dec | |
+| C-05 | Languages, part 2: Italian, Portuguese, Dutch, Polish, Ukrainian, Turkish | codex | queued | C-02 | 24 Dec | |
+| C-06 | FAQ page and help center (20 articles) | codex | queued | — | 25 Dec | |
+| C-07 | Small fixes: branded digest email, framed codes on print sheet | codex | queued | — | 25 Dec | |
+| C-08 | /pricing: live subscription checkout | codex | queued | L-02 | 26 Dec | |
+| C-09 | Business features UI (Brand Kit, advanced stats, full export) | codex | queued | L-01, L-02 | 27 Dec | |
+| C-10 | Agency UI: team, invites, clients, client reports | codex | queued | L-03 | 27 Dec | |
+| C-11 | Tender batch: 1,000 codes in one file + customer report | codex | queued | — | 27 Dec | |
+| C-12 | GS1 Digital Link generator (stretch) | codex | queued | — | 28 Dec | |
+| L-01 | `entitlements` module and plan table | claude | in-progress | founder: plan limits | 22 Dec | |
+| L-02 | Stripe subscriptions Business/Agency, portal, webhooks, multi-currency | claude | queued | L-01 | 23 Dec | |
+| L-03 | Workspaces (agencies): teams, roles, clients, code transfer | claude | queued | L-01 | 25 Dec | |
+| L-04 | Public API v1: keys, limits, docs, scan webhooks | claude | queued | L-01 | 26 Dec | |
+| L-05 | Paid dynamic codes of every type (vCard, text, etc. via hosted page) | claude | queued | — | 24 Dec | |
+| L-06 | Language prefix in Stripe return URLs and dashboard links | claude | queued | C-02 | 23 Dec | |
+| L-07 | Logos and print files in Cloudflare R2 | claude | queued | founder: R2 bucket | 24 Dec | |
+| L-08 | Monitoring, alerts, incident runbook | claude | queued | — | 24 Dec | |
+| L-09 | Codex rules: honest statuses, analytics switch, ltqr.net handover plan | claude | queued | — | 26 Dec | |
+| L-10 | Legal texts for subscriptions, cookies, DPA; one support promise | claude | queued | founder: wording | 26 Dec | |
+| L-11 | Security review and load test on staging | claude | queued | L-04 | 27 Dec | |
+| L-12 | Production: Supabase Pro, live Stripe, regression, go/no-go | claude | queued | founder: spend 28–30 Dec | 30 Dec | |
+| L-13 | Custom domain for customers (stretch) | claude | queued | L-03 | 28 Dec | |
+
+---
+
+## Codex tasks
+
+### C-01 · Cookie consent and ad conversion events
+- **Owner:** codex · **Status:** ready · **Plan:** Т08 · **Due:** 22 Dec
+- **Goal:** Ads start on 1 January. We must measure conversions in Google Ads, but under EU law no
+  advertising cookie or tag may load before the visitor agrees.
+- **May touch:** new `modules/consent/` (domain + ui), new `app/_components/consent/`,
+  `app/[lang]/layout.tsx` (mount only), new `messages/consent/`, `app/[lang]/privacy/page.tsx` (cookie section only), `app/[lang]/create/done/page.tsx` and
+  `app/[lang]/packs/done/` (fire the purchase event only), `modules/README.md` (one row), e2e test.
+- **Must not touch:** `modules/billing`, `modules/redirect`, `workers/`, Stripe checkout code.
+- **Acceptance criteria:**
+  1. Banner on first visit with equal-weight "Accept all" and "Reject all" buttons and
+     "Settings" (necessary always on; analytics; advertising). Choice stored for 12 months in a
+     first-party cookie; "Cookie settings" link in the footer reopens it.
+  2. Google Consent Mode v2: defaults `denied` for `ad_storage`, `ad_user_data`,
+     `ad_personalization`, `analytics_storage` before any tag; updated only after consent.
+  3. The Google tag loads only if `NEXT_PUBLIC_GOOGLE_ADS_ID` is set **and** advertising consent is
+     given. With no ID set, nothing loads (so preview and CI stay clean).
+  4. Events: `begin_checkout` (code and packs), `purchase` with value and currency `EUR` on the
+     done pages (once per Stripe session id, no duplicates on reload), `sign_up` after first login.
+  5. No layout shift from the banner (CLS stays < 0.1); Lighthouse mobile stays ≥ 0.95 on all 5
+     CI pages; banner is keyboard and screen-reader usable.
+  6. Unit tests for the consent state logic; one e2e test: reject all → no request to
+     googletagmanager.com.
+- **Needs from Yevhen (list in report):** Google Ads conversion ID and labels as env vars.
+
+### C-02 · Languages, part 1: German, French, Spanish + language switcher
+- **Owner:** codex · **Status:** ready · **Plan:** Т21 · **Due:** 23 Dec
+- **Goal:** The approved plan has 10 site languages by 31 Dec (EN, DE, FR, ES, IT, PT, NL, PL, UK,
+  TR). This task proves the pipeline on 3 languages; C-05 adds the other 6.
+- **May touch:** `modules/i18n/domain/locales.ts`, `modules/i18n/` tests, `messages/*/de.ts`,
+  `messages/*/fr.ts`, `messages/*/es.ts`, `messages/*/index.ts` (register loaders only),
+  `app/_components/site-chrome.tsx` (language switcher + translatable footer),
+  `app/[lang]/layout.tsx` (`lang` attribute, hreflang), `app/sitemap.ts`, e2e test.
+- **Must not touch:** legal page texts (stay English per ADR 0005, add a note "English text is
+  binding" in the target language), `modules/billing`, `workers/`.
+- **Acceptance criteria:**
+  1. `LOCALES` = en, de, fr, es. `/de`, `/fr`, `/es` versions of every page under `app/[lang]`
+     render translated text; English unchanged with no prefix.
+  2. Every namespace has de/fr/es files with **all** keys (write a unit test that fails if a key is
+     missing in a registered language). Natural, native-quality copy; keep brand terms (Lifetime QR
+     Code, ltqr.net) and prices exact. Never translate "€29" into other currencies.
+  3. Footer is translated (today it is English-only because client components share it: pass the
+     text from the server layout).
+  4. Language switcher in the header/footer keeps the current page; no automatic redirect by
+     browser language (ADR 0005).
+  5. `hreflang` alternates + `x-default` on every page and in the sitemap; canonical per language.
+  6. Lighthouse mobile ≥ 0.95 still passes; no page grows its JS bundle by loading all languages.
+- **Notes:** if a sentence cannot be translated without gluing pieces, change the English
+  catalog to use `format()` placeholders first.
+
+### C-03 · Dashboard search, folders and tags
+- **Owner:** codex · **Status:** queued · **Plan:** Т06 · **Due:** 23 Dec
+- **Goal:** Pack buyers (10 or 50 codes) and agencies need to find codes fast.
+- **May touch:** `app/[lang]/dashboard/` (list, code card, filters), `modules/codes` (new
+  repository functions for folder/tag; no change to redirect fields or `syncEdge`), one new
+  migration `supabase/migrations/<unique>_codes_folders_tags.sql` with RLS, `modules/portability`
+  (add folder and tags columns to export), new `messages/dashboard/` namespace for new texts, tests.
+- **Must not touch:** `modules/redirect`, `workers/`, `modules/billing`.
+- **Acceptance criteria:**
+  1. Search by name, slug and destination; results update as you type (debounced) and are
+     server-filtered; with 500 codes the query is < 300 ms (add an index; show the `EXPLAIN` in the
+     report).
+  2. Folders (one per code) and tags (many per code): create, rename, delete (deleting a folder
+     never deletes codes), filter by them.
+  3. Folder and tags appear in CSV/JSON export.
+  4. Archived codes still filterable and still redirect (ADR 0003 tests unchanged).
+  5. Works at 360 px wide and with keyboard; e2e test for search and tag filter.
+
+### C-04 · Structured data and technical SEO
+- **Owner:** codex · **Status:** queued · **Plan:** Т32 · **Due:** 24 Dec
+- **Goal:** Organic traffic is the cheapest channel; Google must understand every page.
+- **May touch:** `app/[lang]/**/page.tsx` metadata and JSON-LD only, new `app/_lib/seo.ts`,
+  `app/robots.ts`, `app/sitemap.ts`, `app/[lang]/not-found.tsx`, `messages/*` (titles and
+  descriptions only), tests.
+- **Acceptance criteria:**
+  1. JSON-LD: Organization (Axion Web Studio Ltd), Product with Offer €29 / €199 / €690 (EUR, VAT
+     included), FAQPage where a FAQ is shown, BreadcrumbList on landing pages,
+     SoftwareApplication on the home page. No fake ratings or reviews.
+  2. Unique title (≤ 60 chars) and description (≤ 155 chars) per page and language; canonical on
+     every page; `noindex` on dashboard, admin, login, report, done pages.
+  3. robots and sitemap list only indexable pages, with hreflang.
+  4. Unit test that validates every page's JSON-LD against required fields.
+  5. Report lists the URL set to check in Google's Rich Results Test after deploy.
+
+### C-05 · Languages, part 2
+- **Owner:** codex · **Status:** queued (after C-02 is merged) · **Plan:** Т21 · **Due:** 24 Dec
+- Same rules and criteria as C-02 for Italian, Portuguese, Dutch, Polish, Ukrainian, Turkish.
+  `LOCALES` ends as the 10 approved languages.
+
+### C-06 · FAQ page and help center
+- **Owner:** codex · **Status:** queued · **Plan:** Т13 · **Due:** 25 Dec
+- **Goal:** Answer buyers' doubts before they ask; fewer support emails, better conversion.
+- **May touch:** new `app/[lang]/faq/`, new `app/[lang]/help/` (+ `[slug]`), new `messages/faq/`,
+  `messages/help/`, home page FAQ block, `app/sitemap.ts`, footer links.
+- **Acceptance criteria:**
+  1. `/faq` with 15–20 questions (what "lifetime" means and why it is believable, what happens if
+     we close: ltqr.net handover plan from `/codex`, refunds per refund policy, packs, editing
+     links, scans, privacy, invoices with VAT, subscriptions).
+  2. `/help` with 20 short how-to articles (create, edit, style, print, packs, bulk CSV, export,
+     invoices, report abuse…), each with steps that match the real UI.
+  3. Every claim matches the code and legal pages; no invented numbers. FAQPage JSON-LD.
+  4. English first; other languages fall back to English until translated.
+
+### C-07 · Small fixes
+- **Owner:** codex · **Status:** queued · **Due:** 25 Dec
+- **May touch:** `modules/analytics/server/digest.ts`, `modules/analytics/domain/digest.ts`,
+  `modules/notifications` (only to export what the digest needs), print sheet code in
+  `app/_components/generator/` and `app/_lib/styled-download.ts`, tests.
+- **Acceptance criteria:**
+  1. Weekly digest email uses the branded blocks and footer of `modules/notifications` (same look
+     as purchase emails); snapshot test.
+  2. On the print sheet a code with a frame fits its sticker cell exactly (no ~20% overflow):
+     scale the framed code to the cell; test with 3 frame styles.
+
+### C-08 · /pricing: live subscription checkout
+- **Owner:** codex · **Status:** queued (waits for L-02) · **Plan:** Т18 · **Due:** 26 Dec
+- Details written when L-02 is merged: waitlist replaced by "Subscribe" (monthly/yearly toggle,
+  currency by choice), checkout in 3 clicks, email to the waitlist.
+
+### C-09 · Business features UI
+- **Owner:** codex · **Status:** queued (waits for L-01, L-02) · **Plan:** Т17 · **Due:** 27 Dec
+- Details written when L-01 and L-02 are merged: Brand Kit (saved styles and logos), advanced
+  stats, full export; every feature asks `entitlements`, never checks a plan itself.
+
+### C-10 · Agency UI
+- **Owner:** codex · **Status:** queued (waits for L-03) · **Plan:** Т19 · **Due:** 27 Dec
+- Details written when L-03 is merged: team page, invites, roles, clients, client report PDF/CSV.
+
+### C-11 · Tender batch
+- **Owner:** codex · **Status:** queued · **Plan:** Т22 · **Due:** 27 Dec
+- Details written before it becomes `ready`: 1,000 codes from credits in under a minute, ZIP of
+  SVG/PNG + CSV + PDF report for the customer, through `modules/bulk` and `modules/codes`.
+
+### C-12 · GS1 Digital Link generator (stretch)
+- **Owner:** codex · **Status:** queued · **Plan:** Т24 · **Due:** 28 Dec
+- Details written before it becomes `ready`: new `modules/gs1`, links pass the GS1 validator.
+
+---
+
+## Claude tasks (Codex: do not touch these areas while in progress)
+
+- **L-01 `entitlements`** — `modules/entitlements/`, its migration, plan table. Waits on the
+  founder's plan limits (Е13); Claude proposes them.
+- **L-02 subscriptions** — `modules/billing/`, `app/api/stripe/`, billing migrations.
+- **L-03 workspaces** — `modules/workspaces/`, its migrations, RLS.
+- **L-04 API v1** — `modules/api/`, `app/api/v1/`, API docs page.
+- **L-05 paid codes of every type** — `modules/codes`, `app/[lang]/create/`, hosted page route.
+- **L-06 language prefixes** — `modules/billing/server/checkout.ts`, dashboard links.
+- **L-07 R2** — storage for logos/print files, `app/_lib/logo-upload.ts`.
+- **L-08 monitoring** — `docs/runbook.md`, health checks, alerts.
+- **L-09 codex rules** — `app/_lib/codex.ts`, `messages/codex/`, analytics switch.
+- **L-10 legal and support promise** — `app/[lang]/terms|privacy|refund-policy|support`, `messages/support`, `messages/codex` (support line).
+- **L-11 security and load** — review across modules, staging Worker only.
+- **L-12 production switch** — env, Supabase, Stripe live, regression, go/no-go report.
+- **L-13 custom domain** — Cloudflare for SaaS, `workers/redirect`.
