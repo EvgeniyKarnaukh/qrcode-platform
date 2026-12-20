@@ -62,8 +62,25 @@ function parseWifi(text: string): HostedContent | null {
   return { type: "wifi", ssid, password: map.get("P") ?? "", security, hidden: map.get("H") === "true" };
 }
 
-const unescapeVcard = (value: string) =>
-  value.replace(/\\n/gi, "\n").replace(/\\([\\,;])/g, "$1");
+/** One pass, so an escaped backslash followed by "n" stays a backslash and an "n". */
+const unescapeVcard = (value: string) => value.replace(/\\([\\,;nN])/g, (_, ch: string) => (ch === "n" || ch === "N" ? "\n" : ch));
+
+/** Splits a vCard structured value on unescaped `;`, keeping escapes for unescapeVcard. */
+function splitVcard(value: string): string[] {
+  const out: string[] = [];
+  let current = "";
+  for (let i = 0; i < value.length; i++) {
+    if (value[i] === "\\" && i + 1 < value.length) {
+      current += value[i] + value[i + 1];
+      i++;
+    } else if (value[i] === ";") {
+      out.push(current);
+      current = "";
+    } else current += value[i];
+  }
+  out.push(current);
+  return out;
+}
 
 function parseVcard(text: string): HostedContent | null {
   if (!/^BEGIN:VCARD/i.test(text)) return null;
@@ -74,9 +91,9 @@ function parseVcard(text: string): HostedContent | null {
     const key = line.slice(0, i).split(";")[0].toUpperCase();
     const value = line.slice(i + 1);
     if (key === "N") {
-      const [last = "", first = ""] = splitEscaped(value, ";");
-      view.lastName = last.replace(/\n/g, " ");
-      view.firstName = first.replace(/\n/g, " ");
+      const [last = "", first = ""] = splitVcard(value);
+      view.lastName = unescapeVcard(last).replace(/\n/g, " ");
+      view.firstName = unescapeVcard(first).replace(/\n/g, " ");
     } else if (key === "ORG") view.company = unescapeVcard(value);
     else if (key === "TEL") view.phone = value;
     else if (key === "EMAIL") view.email = unescapeVcard(value);
@@ -91,7 +108,8 @@ function parseMailto(text: string): HostedContent | null {
   const params = new URLSearchParams(query.replace(/\+/g, "%2B"));
   return {
     type: "email",
-    to: decodeURIComponent(address),
+    // The builder never encodes the address, so it is shown exactly as stored.
+    to: address,
     subject: params.get("subject") ?? "",
     body: params.get("body") ?? "",
     href: text,
@@ -112,8 +130,19 @@ function parseSms(text: string): HostedContent | null {
 
 const HTTPS = /^https:\/\//;
 
-/** What the hosted page shows for a code, or null when the stored text does not fit its type. */
+/**
+ * What the hosted page shows for a code, or null when the stored text does not fit its type.
+ * Never throws: a bad stored value must not break the scan page or the dashboard.
+ */
 export function hostedContentFor(contentType: ContentType, destination: string | null): HostedContent | null {
+  try {
+    return parseHosted(contentType, destination);
+  } catch {
+    return null;
+  }
+}
+
+function parseHosted(contentType: ContentType, destination: string | null): HostedContent | null {
   if (!destination) return null;
   switch (contentType) {
     case "text":

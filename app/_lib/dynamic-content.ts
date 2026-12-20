@@ -36,6 +36,11 @@ function readInput(kind: Exclude<Kind, "website">, raw: unknown): GeneratorInput
     const value = (source as Record<string, unknown>)[key];
     if (typeof value === typeof target[key]) target[key] = typeof value === "string" ? value.slice(0, 1000) : value;
   }
+  if (kind === "wifi") {
+    const security = input.wifi.security as string;
+    input.wifi.security = security === "WEP" || security === "nopass" ? security : "WPA";
+    input.wifi.hidden = input.wifi.hidden === true;
+  }
   return input;
 }
 

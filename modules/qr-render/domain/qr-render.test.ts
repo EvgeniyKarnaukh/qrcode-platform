@@ -49,6 +49,11 @@ test("Wi-Fi payload escapes special characters and scans", () => {
   if (result.ok) assert.equal(decode(createMatrix(result.text)), result.text);
 });
 
+test("Wi-Fi payload escapes a backslash too, so a name ending in one keeps its password", () => {
+  const result = buildWifiPayload({ ssid: "Home\\", password: "password1", security: "WPA", hidden: false });
+  assert.deepEqual(result, { ok: true, text: "WIFI:T:WPA;S:Home\\\\;P:password1;;" });
+});
+
 test("Wi-Fi checks name and password", () => {
   const base = { ssid: "Cafe", password: "", security: "WPA" as const, hidden: false };
   assert.deepEqual(buildWifiPayload({ ...base, ssid: " " }), { ok: false, issue: "ssid-empty" });

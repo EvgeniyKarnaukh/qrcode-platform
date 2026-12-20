@@ -51,7 +51,10 @@ export async function saveCode(codeId: string, _prev: EditState, form: FormData)
   const existing = await getCodeById(codeId);
   if (!existing || existing.ownerId !== accountId) return { error: "This code cannot be changed. Contact support if this is unexpected." };
   const content = await dynamicContentFromForm(form, "edit", codeId);
-  if ((existing.contentType === "url") !== (content.kind === "website")) {
+  if (
+    (existing.contentType === "url") !== (content.kind === "website") ||
+    (content.kind !== "website" && content.ok && content.contentType !== existing.contentType)
+  ) {
     return { error: "This code cannot be changed. Contact support if this is unexpected." };
   }
   if (content.kind !== "website") {

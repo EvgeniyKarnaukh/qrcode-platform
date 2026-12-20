@@ -42,7 +42,7 @@ export type PayloadResult = { ok: true; text: string } | { ok: false; issue: Pay
 
 /** Wi-Fi: escape \ ; , : " with a backslash (ZXing / Android / iOS convention). */
 function escapeWifi(value: string): string {
-  return value.replace(/([\;,:"])/g, "\\$1");
+  return value.replace(/([\\;,:"])/g, "\\$1");
 }
 
 export function buildWifiPayload(input: WifiInput): PayloadResult {

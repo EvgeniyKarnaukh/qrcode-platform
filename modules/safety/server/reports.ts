@@ -1,5 +1,6 @@
 import "server-only";
 import { createHash } from "node:crypto";
+import { hostedContentFor } from "@/modules/codes";
 import { getCodeBySlug, type Code } from "@/modules/codes/server";
 import { optionalEnv, serviceSupabase } from "@/modules/core/server";
 import { REPORTS_PER_IP_PER_HOUR, validateReport, type ReportCategory, type ReportInput, type ReportIssue } from "../domain/report.ts";
@@ -80,8 +81,13 @@ export async function submitReport(input: ReportInput & { ip: string | null }): 
 
   let autoPaused = false;
   let checkText = "not run";
-  if (code.destination && (code.status === "active" || code.status === "archived")) {
-    const verdict = await checkDestination(code.destination, "report", code.id);
+  // Only web links go to Google. A hosted-page code (ADR 0012) holds Wi-Fi passwords or contact
+  // details: check just a contact's website, never send the rest anywhere.
+  const hosted = code.contentType === "url" ? null : hostedContentFor(code.contentType, code.destination);
+  const checkUrl =
+    code.contentType === "url" ? code.destination : hosted?.type === "vcard" && hosted.website ? hosted.website : null;
+  if (checkUrl && (code.status === "active" || code.status === "archived")) {
+    const verdict = await checkDestination(checkUrl, "report", code.id);
     checkText = verdict.verdict === "unsafe" ? `UNSAFE (${verdict.threats.join(", ")})` : verdict.verdict;
     if (verdict.verdict === "unsafe") {
       const paused = await pauseCode({
@@ -107,7 +113,7 @@ export async function submitReport(input: ReportInput & { ip: string | null }): 
     fill("adminReportSubject", { slug: code.slug, category: valid.value.category, due: report.due_at.slice(0, 16).replace("T", " ") + " UTC" }),
     fill("adminReportBody", {
       slug: code.slug,
-      destination: code.destination ?? "",
+      destination: code.contentType === "url" ? (code.destination ?? "") : `hosted ${code.contentType} page`,
       category: valid.value.category,
       details: valid.value.details ?? "none",
       reporter: valid.value.email ?? "anonymous",

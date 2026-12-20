@@ -59,3 +59,16 @@ test("WhatsApp and location go straight to their HTTPS links; anything else is r
   assert.equal(hostedContentFor("phone", "tel:abc"), null);
   assert.equal(hostedContentFor("text", null), null);
 });
+
+test("escaped backslashes and percent signs read back exactly", () => {
+  // SSID `Home\` as the builder now writes it: the backslash itself is escaped.
+  const wifi = hostedContentFor("wifi", "WIFI:T:WPA;S:Home\\\\;P:password1;;");
+  assert.equal(wifi?.type === "wifi" ? wifi.ssid : null, "Home\\");
+  assert.equal(wifi?.type === "wifi" ? wifi.password : null, "password1");
+  const card = hostedContentFor("vcard", "BEGIN:VCARD\r\nN:O\\;Neil;Sea\\\\n;;;\r\nORG:A\\\\nB\r\nEND:VCARD");
+  assert.equal(card?.type === "vcard" ? card.lastName : null, "O;Neil");
+  assert.equal(card?.type === "vcard" ? card.firstName : null, "Sea\\n");
+  assert.equal(card?.type === "vcard" ? card.company : null, "A\\nB");
+  const mail = hostedContentFor("email", "mailto:a%zz@b.c");
+  assert.equal(mail?.type === "email" ? mail.to : null, "a%zz@b.c");
+});
