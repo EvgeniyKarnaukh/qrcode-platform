@@ -9,11 +9,10 @@ import {
   type Code,
 } from "@/modules/codes/server";
 import { isPackSku, SKUS, type PackSku } from "../domain/catalog.ts";
+import { APP_TAG } from "./app-tag.ts";
 import { grantPackCredits } from "./credits.ts";
 import { isLiveMode, stripe } from "./stripe.ts";
 
-/** Marks our Checkout sessions; the Stripe account also serves qrcodeforfree.com. */
-const APP_TAG = "lifetimeqrcode";
 
 /**
  * Starts payment for one permanent code: reserves the slug, opens Stripe Checkout.

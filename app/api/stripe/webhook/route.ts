@@ -1,4 +1,5 @@
 import { handleStripeEvent, verifyStripeEvent } from "@/modules/billing/server";
+import { includedCodesPerMonth } from "@/modules/entitlements/server";
 
 /** Stripe → us. Signature is checked; handling is idempotent, so retries are safe. */
 export async function POST(request: Request) {
@@ -13,7 +14,11 @@ export async function POST(request: Request) {
   }
 
   try {
-    await handleStripeEvent(event, { siteOrigin: new URL(request.url).origin });
+    await handleStripeEvent(event, {
+      siteOrigin: new URL(request.url).origin,
+      // Entitlements owns the plan limits; billing only asks how many codes a paid month adds.
+      includedCodesPerMonth,
+    });
   } catch (error) {
     console.error(`[stripe] ${event.type} ${event.id} failed`, error);
     return new Response("retry later", { status: 500 });

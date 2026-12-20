@@ -29,8 +29,8 @@ How to read it:
 | C-10 | Agency UI: team, invites, clients, client reports | codex | queued | L-03 | 27 Dec | |
 | C-11 | Tender batch: 1,000 codes in one file + customer report | codex | queued | — | 27 Dec | |
 | C-12 | GS1 Digital Link generator (stretch) | codex | queued | — | 28 Dec | |
-| L-01 | `entitlements` module and plan table | claude | in-progress | founder: plan limits | 22 Dec | |
-| L-02 | Stripe subscriptions Business/Agency, portal, webhooks, multi-currency | claude | queued | L-01 | 23 Dec | |
+| L-01 | `entitlements` module and plan table | claude | in-review | founder: plan limits | 22 Dec | |
+| L-02 | Stripe subscriptions Business/Agency, portal, webhooks, multi-currency | claude | in-review | L-01 | 23 Dec | |
 | L-03 | Workspaces (agencies): teams, roles, clients, code transfer | claude | queued | L-01 | 25 Dec | |
 | L-04 | Public API v1: keys, limits, docs, scan webhooks | claude | queued | L-01 | 26 Dec | |
 | L-05 | Paid dynamic codes of every type (vCard, text, etc. via hosted page) | claude | queued | — | 24 Dec | |
@@ -161,14 +161,42 @@ How to read it:
      scale the framed code to the cell; test with 3 frame styles.
 
 ### C-08 · /pricing: live subscription checkout
-- **Owner:** codex · **Status:** queued (waits for L-02) · **Plan:** Т18 · **Due:** 26 Dec
-- Details written when L-02 is merged: waitlist replaced by "Subscribe" (monthly/yearly toggle,
-  currency by choice), checkout in 3 clicks, email to the waitlist.
+- **Owner:** codex · **Status:** queued (becomes `ready` when L-01/L-02 are merged) · **Plan:** Т18 · **Due:** 26 Dec
+- **Goal:** Business and Agency can be bought on /pricing in 3 clicks, honestly described.
+- **Read first:** `docs/adr/0009-subscriptions-and-entitlements.md`, `modules/billing/server/subscriptions.ts`,
+  `modules/entitlements/domain/plans.ts`.
+- **May touch:** `app/[lang]/pricing/` (page, plan-chooser, actions, plans), new
+  `app/[lang]/pricing/done/page.tsx`, `messages/pricing/`, `app/[lang]/dashboard/page.tsx` (one
+  "Subscription" block only, new file `app/[lang]/dashboard/subscription-card.tsx`), new
+  `app/[lang]/dashboard/billing-actions.ts`, e2e test + `e2e/fake-stripe.mjs` (subscription mode).
+- **Must not touch:** `modules/billing`, `modules/entitlements`, `app/api/stripe/`, migrations, `workers/`.
+- **Acceptance criteria:**
+  1. Business and Agency cards: "Subscribe" button per card, monthly/yearly toggle (yearly default),
+     a required Terms checkbox (same wording pattern as /packs). A server action calls
+     `startSubscriptionCheckout({ plan, period, siteOrigin, user, consent: { termsVersion: site.termsVersion,
+     acceptedAt }, successPath: "/pricing/done", cancelPath: "/pricing?canceled=1" })` and redirects to the
+     returned `url` (it is the billing portal when the user already has a subscription). Use `getHref()` paths.
+  2. `/pricing/done?session_id=…` calls `fulfillSubscriptionCheckout(sessionId)`: shows plan, period, next
+     renewal date and "Go to my codes"; shows a "still processing, refresh in a minute" state when it
+     returns null. `noindex`.
+  3. Features listed per plan come from `DEFAULT_PLANS`/`getPlans()` (seats, included codes per month,
+     clients, API per day): **no hard-coded numbers in copy**. Show the included codes as "N new permanent
+     codes every month, yours to keep". Remove claims we do not have yet: "Your own domain on your codes" and
+     "White-label domain" become "Coming in 2027" in muted text (honest copy rule).
+  4. Partner stays "Talk to us" (mailto). The waitlist form stays only for Partner.
+  5. Dashboard "Subscription" block: plan, status, renewal or end date, "Manage or cancel" button (server
+     action → `openBillingPortal(userId, returnUrl)`), and for `past_due` a calm note to update the card.
+     Text says cancelling never stops a code.
+  6. FAQ answer "When do Business and Agency open?" replaced; e2e: subscribe with the fake Stripe →
+     done page shows the plan. Lighthouse mobile ≥ 0.95 on /pricing.
+- **Needs from Yevhen:** none (Stripe test prices and webhook events are set up by Claude/Yevhen in L-02).
 
 ### C-09 · Business features UI
-- **Owner:** codex · **Status:** queued (waits for L-01, L-02) · **Plan:** Т17 · **Due:** 27 Dec
-- Details written when L-01 and L-02 are merged: Brand Kit (saved styles and logos), advanced
-  stats, full export; every feature asks `entitlements`, never checks a plan itself.
+- **Owner:** codex · **Status:** queued (becomes `ready` when L-01/L-02 are merged) · **Plan:** Т17 · **Due:** 27 Dec
+- Details written when C-08 is in review: Brand Kit (saved styles and logos, up to `limitOf(e, "brandKits")`),
+  advanced stats, full export. Every feature asks `getEntitlements(userId)` + `can(e, "<feature>")`; it never
+  checks a plan name. Features that exist today for code buyers (basic stats, CSV/JSON export, bulk from
+  credits) stay free: subscriptions add, they never take away.
 
 ### C-10 · Agency UI
 - **Owner:** codex · **Status:** queued (waits for L-03) · **Plan:** Т19 · **Due:** 27 Dec
@@ -187,8 +215,8 @@ How to read it:
 
 ## Claude tasks (Codex: do not touch these areas while in progress)
 
-- **L-01 `entitlements`** — `modules/entitlements/`, its migration, plan table. Waits on the
-  founder's plan limits (Е13); Claude proposes them.
+- **L-01 `entitlements`** — `modules/entitlements/`, its migration, plan table (in review; limits
+  are configurable in `plan_limits`, founder decides the included codes, Е13).
 - **L-02 subscriptions** — `modules/billing/`, `app/api/stripe/`, billing migrations.
 - **L-03 workspaces** — `modules/workspaces/`, its migrations, RLS.
 - **L-04 API v1** — `modules/api/`, `app/api/v1/`, API docs page.

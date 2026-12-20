@@ -17,7 +17,7 @@ Rules (enforced by ESLint where possible):
 | codes | 1 | validation, storage (Supabase), edge sync on every write |
 | qr-render | 1 | free static payloads (Wi-Fi, vCard, WhatsApp), matrix, SVG, styles (shapes, colours, logo, frame) + decode tests |
 | auth | 1 | one-time email link (Supabase Auth), accounts for guest buyers |
-| billing | 1 | Stripe Checkout €29 single code and packs of 10 (€199) / 50 (€690), code credits ledger, webhook, refunds/disputes |
+| billing | 1, 3 | Stripe Checkout €29 single code and packs of 10 (€199) / 50 (€690), code credits ledger, webhook, refunds/disputes; subscriptions Business/Agency, billing portal, included codes (ADR 0009) |
 | bulk | 1 | many codes from credits: pasted list, CSV import, ZIP export (SVG + CSV) |
 | marketing | 1 | waitlist for subscriptions and packs not on sale yet |
 | portability | 1 | export of codes and orders as CSV/JSON (codex rule 5) |
@@ -27,7 +27,7 @@ Rules (enforced by ESLint where possible):
 | notifications | 1 | branded email blocks, Resend sender, PNG for emails, Supabase sign-in templates |
 | ui | 1 | planned |
 | migration | 2 | planned |
-| entitlements | 3 | planned |
+| entitlements | 3 | plans free/business/agency, features and limits, overrides in `plan_limits` (ADR 0009) |
 | workspaces | 4 | planned |
 | domains, white-label, api | 5 | planned |
 | i18n | 1 | languages, URL prefixes, message catalogs, formatting (ADR 0005) |
