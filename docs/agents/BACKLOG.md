@@ -36,7 +36,7 @@ How to read it:
 | L-05 | Paid dynamic codes of every type (vCard, text, etc. via hosted page) | claude | in-review | — | 24 Dec | #29 |
 | L-06 | Language prefix in Stripe return URLs and dashboard links | claude | queued | C-02 | 23 Dec | |
 | L-07 | Logos and print files in Cloudflare R2 | claude | queued | founder: R2 bucket | 24 Dec | |
-| L-08 | Monitoring, alerts, incident runbook | claude | queued | — | 24 Dec | |
+| L-08 | Monitoring, alerts, incident runbook | claude | in-review | — | 24 Dec | #30 |
 | L-09 | Codex rules: honest statuses, analytics switch, ltqr.net handover plan | claude | queued | — | 26 Dec | |
 | L-10 | Legal texts for subscriptions, cookies, DPA; one support promise | claude | queued | founder: wording | 26 Dec | |
 | L-11 | Security review and load test on staging | claude | queued | L-04 | 27 Dec | |
