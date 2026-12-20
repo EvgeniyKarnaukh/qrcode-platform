@@ -9,3 +9,10 @@ export type { AdminOrder } from "./server/admin.ts";
 export { listOrdersForAdmin, paidOrderTotals } from "./server/admin.ts";
 export type { PurchaseEmailResult, ReceiptSummary } from "./server/receipts.ts";
 export { getReceiptForUser, listReceiptsForUser, sendPurchaseConfirmation } from "./server/receipts.ts";
+export type { CustomerSubscription, IncludedCodesResolver, SubscriptionCheckoutResult } from "./server/subscriptions.ts";
+export {
+  currentSubscriptionFor,
+  fulfillSubscriptionCheckout,
+  openBillingPortal,
+  startSubscriptionCheckout,
+} from "./server/subscriptions.ts";

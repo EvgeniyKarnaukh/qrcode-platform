@@ -1,5 +1,15 @@
-/** billing: Stripe Checkout for permanent codes and packs, code credits. Server code lives in ./server.ts. */
+/** billing: Stripe Checkout for permanent codes and packs, code credits, subscriptions Business and Agency. Server code lives in ./server.ts. */
 export type { PackSku, Sku } from "./domain/catalog.ts";
 export { formatPrice, isPackSku, PACK_SKUS, packSavingPercent, pricePerCode, SKUS } from "./domain/catalog.ts";
 export type { Receipt, ReceiptBuyer, ReceiptLine } from "./domain/receipt.ts";
 export { SELLER, splitVat, VAT_RATE_PERCENT } from "./domain/receipt.ts";
+export type { BillingPeriod, SubscriptionPlan } from "./domain/subscriptions.ts";
+export {
+  BILLING_PERIODS,
+  codesForInvoice,
+  isBillingPeriod,
+  isSubscriptionPlan,
+  planFromLookupKey,
+  SUBSCRIPTION_PLANS,
+  SUBSCRIPTION_PRICES,
+} from "./domain/subscriptions.ts";

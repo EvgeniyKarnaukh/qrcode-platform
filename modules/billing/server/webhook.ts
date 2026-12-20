@@ -7,6 +7,13 @@ import { fulfillCheckoutSession } from "./checkout.ts";
 import { sendPurchaseConfirmation } from "./receipts.ts";
 import { codeIdsFromPack, restoreDisputedPackCredits, revokePackCredits } from "./credits.ts";
 import { stripe } from "./stripe.ts";
+import {
+  fulfillSubscriptionCheckout,
+  recordPaidInvoice,
+  setInvoiceStatusByPaymentIntent,
+  syncSubscription,
+  type IncludedCodesResolver,
+} from "./subscriptions.ts";
 
 export function verifyStripeEvent(payload: string, signature: string): Stripe.Event {
   return stripe().webhooks.constructEvent(payload, signature, requireEnv("STRIPE_WEBHOOK_SECRET"));
@@ -14,12 +21,20 @@ export function verifyStripeEvent(payload: string, signature: string): Stripe.Ev
 
 /**
  * Stripe events we act on. Ending or failing anything else never touches a code:
- * only a full refund or a chargeback stops one (ADR 0003).
+ * only a full refund or a chargeback stops one (ADR 0003). Subscription events change
+ * only the subscriptions table, which switches tools on and off.
  */
-export async function handleStripeEvent(event: Stripe.Event, context: { siteOrigin: string }): Promise<void> {
+export async function handleStripeEvent(
+  event: Stripe.Event,
+  context: { siteOrigin: string; includedCodesPerMonth: IncludedCodesResolver },
+): Promise<void> {
   switch (event.type) {
     case "checkout.session.completed":
     case "checkout.session.async_payment_succeeded": {
+      if (event.data.object.mode === "subscription") {
+        await fulfillSubscriptionCheckout(event.data.object.id);
+        return;
+      }
       const result = await fulfillCheckoutSession(event.data.object.id);
       // Confirmation + receipt, once per order. A failed send fails the webhook, so Stripe retries.
       if (result.state === "paid" || result.state === "paid-pack") {
@@ -33,6 +48,17 @@ export async function handleStripeEvent(event: Stripe.Event, context: { siteOrig
         .update({ status: "expired" })
         .eq("stripe_checkout_session_id", event.data.object.id)
         .eq("status", "open");
+      return;
+    case "customer.subscription.created":
+    case "customer.subscription.updated":
+    case "customer.subscription.deleted":
+    case "customer.subscription.paused":
+    case "customer.subscription.resumed":
+      // Status only: tools on or off. Codes are never touched here.
+      await syncSubscription(event.data.object.id);
+      return;
+    case "invoice.paid":
+      await recordPaidInvoice(event.data.object.id, context.includedCodesPerMonth);
       return;
     case "charge.refunded": {
       const charge = event.data.object;
@@ -57,6 +83,8 @@ async function setOrderStatusByPaymentIntent(
 ) {
   const id = typeof paymentIntent === "string" ? paymentIntent : paymentIntent?.id;
   if (!id) return;
+  // A subscription invoice: its unused included codes go away, codes made from them stop.
+  if (await setInvoiceStatusByPaymentIntent(id, status)) return;
   const { data } = await serviceSupabase()
     .from("orders")
     .update({ status })
