@@ -66,10 +66,9 @@ test("each plan's limits are at least those of the plan below", () => {
   }
 });
 
-test("included codes never make a code cheaper than in a pack of 10 (€19.90)", () => {
-  // Business €29/month, Agency €99/month: price per included code, in cents.
-  assert.ok(2900 / DEFAULT_PLANS.business.limits.includedCodesPerMonth >= 1990);
-  assert.ok(9900 / DEFAULT_PLANS.agency.limits.includedCodesPerMonth >= 1980);
+test("included codes per month are the founder's decision of 2026-12-20: Business 2, Agency 10", () => {
+  assert.equal(DEFAULT_PLANS.business.limits.includedCodesPerMonth, 2);
+  assert.equal(DEFAULT_PLANS.agency.limits.includedCodesPerMonth, 10);
 });
 
 test("the founder's overrides from plan_limits apply key by key", () => {
