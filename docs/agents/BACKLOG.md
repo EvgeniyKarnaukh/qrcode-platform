@@ -96,6 +96,17 @@ How to read it:
   6. Lighthouse mobile ≥ 0.95 still passes; no page grows its JS bundle by loading all languages.
 - **Notes:** if a sentence cannot be translated without gluing pieces, change the English
   catalog to use `format()` placeholders first.
+- **Review (round 1, PR #25), fix on branch `codex/C-02-...` and push:**
+  1. e2e fails: `/create` renders two forms (Suspense fallback `CreateForm` stays next to the real
+     one; two `#destination` inputs) → `e2e/permanent-code.spec.ts:86` strict mode violation. Passes
+     on `main`. Fix the cause (likely the async `SiteHeader` + its `Suspense`, or the extra
+     `getLocale()` await in `CreatePage`); do not change the test.
+  2. Lighthouse: `/login` LCP 2911 ms > 2500. Passes on `main`. Remove what this PR adds to the
+     critical path there. Keep thresholds.
+  3. Translations to native quality: e.g. de "Kostenloser QR-Code-Generator", "druckfertiges PDF",
+     one form of address (Sie / vous / usted), packs = "Pakete"; translate VAT (MwSt. / TVA / IVA);
+     local price format (`29 €`, `19,90 €`). Full proofreading pass of de, fr, es.
+  4. Add "Round 2" to `docs/agents/reports/C-02.md` with the fixes and CI Lighthouse numbers.
 
 ### C-03 · Dashboard search, folders and tags
 - **Owner:** codex · **Status:** queued · **Plan:** Т06 · **Due:** 23 Dec
