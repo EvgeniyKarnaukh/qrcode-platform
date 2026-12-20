@@ -1,0 +1,117 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { formatLegalDate, LegalPage } from "@/app/_components/legal-page";
+import { site } from "@/app/_lib/site";
+
+export const metadata: Metadata = {
+  title: `Data processing agreement | ${site.brandName}`,
+  description: `How ${site.brandName} processes personal data for business customers under Article 28 GDPR.`,
+  alternates: { canonical: "/dpa" },
+};
+
+export default function DpaPage() {
+  const { legal } = site;
+  const email = <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a>;
+  return (
+    <LegalPage title="Data processing agreement" updated={formatLegalDate(site.termsVersion)}>
+      <p>
+        This agreement is part of our <Link href="/terms">terms of service</Link>. It applies when you use{" "}
+        {site.brandName} for a business and put other people&rsquo;s personal data into your account. For that data
+        you (&ldquo;the customer&rdquo;) are the controller and {legal.name}, company number {legal.croNumber},{" "}
+        {legal.registeredOffice} (&ldquo;we&rdquo;) is the processor, as Article 28 of the GDPR requires. You accept
+        it by using the service; no signature is needed. If you need a signed copy, write to {email}.
+      </p>
+
+      <h2>1. What we process</h2>
+      <ul>
+        <li>
+          <strong>Purpose:</strong> running your account: storing and showing your codes, hosted pages and scan
+          statistics, giving your team access, sending invitations, and serving your API and webhooks.
+        </li>
+        <li>
+          <strong>Data:</strong> names, emails, phone numbers, job titles, addresses and other details you put into
+          contact cards and other hosted pages; team members&rsquo; and invited people&rsquo;s emails and roles; client
+          names; any personal data inside links you set.
+        </li>
+        <li>
+          <strong>People concerned:</strong> your employees, team members, clients and their contacts, and anyone whose
+          details you put into a code.
+        </li>
+        <li>
+          <strong>Duration:</strong> for as long as you use the service, and then until deletion under section 7.
+        </li>
+      </ul>
+      <p>Do not put special categories of data (such as health data) into codes or hosted pages.</p>
+
+      <h2>2. Your instructions</h2>
+      <p>
+        We process the data only to provide the service as described in the terms and as you set it up in your
+        account. Using the dashboard or the API is your instruction. If we think an instruction breaks data
+        protection law, we will tell you. If EU or Irish law requires us to process data otherwise, we will tell you
+        first unless the law forbids it.
+      </p>
+
+      <h2>3. Confidentiality and security</h2>
+      <p>
+        Only people who need it to run the service can access the data, and they are bound to confidentiality. We
+        protect the data with measures that fit the risk, including:
+      </p>
+      <ul>
+        <li>encryption in transit (HTTPS only) and at rest by our hosting providers;</li>
+        <li>row-level access rules in the database, so each account reads only its own data;</li>
+        <li>sign-in by one-time email links, with no passwords to steal; API keys stored only as hashes;</li>
+        <li>least-privilege access for staff, and server-side checks of every team role;</li>
+        <li>monitoring of the service with alerts to us.</li>
+      </ul>
+
+      <h2>4. Sub-processors</h2>
+      <p>
+        You allow us to use the sub-processors listed in our <Link href="/privacy#processors">privacy policy</Link>.
+        We bind each of them to data protection terms at least as strict as these. We will announce a new
+        sub-processor on that page and by email at least 30 days before it starts. If you object for a good reason
+        and we cannot solve it, you may end your plan and we refund the unused part of the period you paid for.
+      </p>
+
+      <h2>5. Transfers outside the EU</h2>
+      <p>
+        Our database is in the EU (Ireland). Where a sub-processor handles data outside the EU, the transfer relies on
+        the EU&ndash;US Data Privacy Framework or the European Commission&rsquo;s standard contractual clauses.
+      </p>
+
+      <h2>6. Helping you</h2>
+      <ul>
+        <li>
+          <strong>Requests from people.</strong> Most data can be viewed, changed or exported by you in the dashboard. If a request reaches us directly, we pass it to you and help you answer it.
+        </li>
+        <li>
+          <strong>Breaches.</strong> We tell you without undue delay, and within 48 hours of becoming aware, of a
+          personal data breach that affects your data, with what we know and what we are doing.
+        </li>
+        <li>
+          <strong>Assessments and authorities.</strong> We give you the information you reasonably need for an impact
+          assessment or a question from a data protection authority.
+        </li>
+      </ul>
+
+      <h2>7. When you leave</h2>
+      <p>
+        You can export your codes at any time. When you ask us at {email} to delete your account, we delete the
+        personal data we process for you within 30 days, except what the law requires us to keep. Copies in backups
+        are overwritten within a further 30 days. Deleting data does not stop paid codes from redirecting unless you ask us to stop them.
+      </p>
+
+      <h2>8. Audits</h2>
+      <p>
+        We make available the information needed to show that we meet this agreement. If that is not enough, you may
+        audit us once a year, or after a breach, with 30 days&rsquo; notice, at your cost, through an independent
+        auditor bound to confidentiality.
+      </p>
+
+      <h2>9. Liability and precedence</h2>
+      <p>
+        The liability terms in our terms of service apply to this agreement, except where data protection law does not
+        allow it. If this agreement and the terms differ on personal data, this agreement wins.
+      </p>
+    </LegalPage>
+  );
+}

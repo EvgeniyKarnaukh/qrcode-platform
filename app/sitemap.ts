@@ -17,6 +17,7 @@ const PAGES: { path: `/${string}`; priority: number; changeFrequency: "weekly" |
   { path: "/terms", priority: 0.3, changeFrequency: "monthly" },
   { path: "/refund-policy", priority: 0.3, changeFrequency: "monthly" },
   { path: "/privacy", priority: 0.3, changeFrequency: "monthly" },
+  { path: "/dpa", priority: 0.2, changeFrequency: "monthly" },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

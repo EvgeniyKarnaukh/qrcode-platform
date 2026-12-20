@@ -38,7 +38,7 @@ How to read it:
 | L-07 | Logos and print files in Cloudflare R2 | claude | queued | founder: R2 bucket | 24 Dec | |
 | L-08 | Monitoring, alerts, incident runbook | claude | queued | — | 24 Dec | |
 | L-09 | Codex rules: honest statuses, analytics switch, ltqr.net handover plan | claude | queued | — | 26 Dec | |
-| L-10 | Legal texts for subscriptions, cookies, DPA; one support promise | claude | queued | founder: wording | 26 Dec | |
+| L-10 | Legal texts for subscriptions, cookies, DPA; one support promise | claude | in-review | founder: wording | 26 Dec | #31 |
 | L-11 | Security review and load test on staging | claude | queued | L-04 | 27 Dec | |
 | L-12 | Production: Supabase Pro, live Stripe, regression, go/no-go | claude | queued | founder: spend 28–30 Dec | 30 Dec | |
 | L-13 | Custom domain for customers (stretch) | claude | queued | L-03 | 28 Dec | |

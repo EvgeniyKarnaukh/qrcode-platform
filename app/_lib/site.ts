@@ -14,7 +14,7 @@ export const site = {
   /** Where customers write for support, refunds, privacy requests and abuse reports. */
   supportEmail: "admin@axo.ie",
   /** Bump when Terms change; stored with every order as proof of what the buyer accepted. */
-  termsVersion: "2026-11-29",
+  termsVersion: "2026-12-20",
   /** Plan price of one permanent code, incl. VAT. */
   permanentPrice: "€29",
 };
