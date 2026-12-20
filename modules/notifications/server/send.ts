@@ -68,6 +68,8 @@ export async function sendEmail(email: OutgoingEmail): Promise<SendResult> {
         ? Object.entries(email.tags).map(([name, value]) => ({ name, value: value.replace(/[^\w-]/g, "_") }))
         : undefined,
     }),
+    // One hanging call must not stall a batch (weekly digest) or a payment page.
+    signal: AbortSignal.timeout(10_000),
   });
 
   const body = (await response.json().catch(() => ({}))) as { id?: string; message?: string };

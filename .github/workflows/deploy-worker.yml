@@ -1,4 +1,4 @@
-name: Deploy redirect worker
+name: Deploy redirect and scan workers
 
 # Staging deploys itself after every merge that touches the redirect layer.
 # Production stays manual (Actions → Deploy redirect worker → production); it serves ltqr.net.
@@ -9,6 +9,7 @@ on:
       - "workers/redirect/**"
       - "workers/scans/**"
       - "modules/redirect/**"
+      - "modules/analytics/**"
   workflow_dispatch:
     inputs:
       environment:
