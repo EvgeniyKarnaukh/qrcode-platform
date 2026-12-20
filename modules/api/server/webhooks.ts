@@ -10,6 +10,7 @@ import {
   MAX_WEBHOOKS_PER_ACCOUNT,
   signatureHeader,
   signedPayload,
+  missedDays,
   WEBHOOK_MAX_FAILURES,
   webhookUrlIssue,
 } from "../domain/api.ts";
@@ -139,6 +140,7 @@ export async function deliver(endpoint: { url: string; secret: string }, event: 
 /** Sends a test event now (dashboard "Send test"). */
 export async function sendTestWebhook(context: AccountContext, id: string): Promise<WebhookResult<{ status: number }>> {
   if (!hasPermission(context, "api.manage")) return { ok: false, error: "notAllowed" };
+  if (!can(await getEntitlements(context.accountId), "api")) return { ok: false, error: "noApiPlan" };
   if (!isUuid(id)) return { ok: false, error: "notFound" };
   const { data } = await serviceSupabase()
     .from("webhook_endpoints")
@@ -163,33 +165,66 @@ export interface WebhookRunResult {
   failed: number;
   disabled: number;
   skipped: number;
+  errors: number;
 }
 
 const yesterday = (now: Date) => new Date(now.getTime() - 86_400_000).toISOString().slice(0, 10);
 
 /**
- * Daily cron: for each enabled endpoint of an account that still has the API, posts
- * `scans.daily` with yesterday's scans per code (UTC). Sent once per day per endpoint
- * (`last_sent_day`); an endpoint failing WEBHOOK_MAX_FAILURES days in a row is switched off.
+ * Daily cron: for each enabled endpoint of an account that still has the API, posts one
+ * `scans.daily` event per UTC day not sent yet (yesterday, plus up to a week of missed days).
+ * Each day is claimed in the database before sending, so overlapping runs never send it twice.
+ * An endpoint failing WEBHOOK_MAX_FAILURES days in a row is switched off. One failing account
+ * never stops the others.
  */
 export async function runDailyWebhooks(now = new Date()): Promise<WebhookRunResult> {
-  const day = yesterday(now);
-  const result: WebhookRunResult = { endpoints: 0, delivered: 0, failed: 0, disabled: 0, skipped: 0 };
+  const lastDay = yesterday(now);
+  const result: WebhookRunResult = { endpoints: 0, delivered: 0, failed: 0, disabled: 0, skipped: 0, errors: 0 };
   const { data, error } = await serviceSupabase()
     .from("webhook_endpoints")
     .select("id, account_id, url, secret, enabled, consecutive_failures, last_delivery_at, last_status, last_sent_day, created_at")
     .eq("enabled", true)
-    .or(`last_sent_day.is.null,last_sent_day.lt.${day}`)
+    .or(`last_sent_day.is.null,last_sent_day.lt.${lastDay}`)
+    .order("last_sent_day", { ascending: true, nullsFirst: true })
+    .order("id", { ascending: true })
     .limit(500)
     .returns<EndpointRow[]>();
   if (error) throw new Error(`read webhooks failed: ${error.message}`);
-  for (const endpoint of data ?? []) {
-    result.endpoints++;
-    const entitlements = await getEntitlements(endpoint.account_id);
-    if (!can(entitlements, "api")) {
-      result.skipped++;
-      continue;
-    }
+  const endpoints = data ?? [];
+  const CONCURRENCY = 8;
+  for (let i = 0; i < endpoints.length; i += CONCURRENCY) {
+    await Promise.all(
+      endpoints.slice(i, i + CONCURRENCY).map(async (endpoint) => {
+        result.endpoints++;
+        try {
+          await sendMissedDays(endpoint, lastDay, now, result);
+        } catch (sendError) {
+          result.errors++;
+          console.error(`[api] webhook ${endpoint.id} failed`, sendError);
+        }
+      }),
+    );
+  }
+  return result;
+}
+
+async function sendMissedDays(endpoint: EndpointRow, lastDay: string, now: Date, result: WebhookRunResult) {
+  const entitlements = await getEntitlements(endpoint.account_id);
+  if (!can(entitlements, "api")) {
+    result.skipped++;
+    return;
+  }
+  let failures = endpoint.consecutive_failures;
+  let previous = endpoint.last_sent_day;
+  for (const day of missedDays(endpoint.last_sent_day, lastDay)) {
+    // Claim the day: only one run moves last_sent_day forward from `previous`.
+    const claim = serviceSupabase().from("webhook_endpoints").update({ last_sent_day: day }).eq("id", endpoint.id).eq("enabled", true);
+    const { data: claimed } = await (previous === null ? claim.is("last_sent_day", null) : claim.eq("last_sent_day", previous))
+      .select("id")
+      .maybeSingle();
+    if (!claimed) return;
+    previous = day;
+
     const totals = await scanTotalsOnDay(endpoint.account_id, day);
     const codes = await getOwnedCodes(endpoint.account_id, [...totals.keys()]);
     const event = {
@@ -214,21 +249,22 @@ export async function runDailyWebhooks(now = new Date()): Promise<WebhookRunResu
     };
     const status = await deliver(endpoint, event);
     const ok = status >= 200 && status < 300;
-    const failures = ok ? 0 : endpoint.consecutive_failures + 1;
+    failures = ok ? 0 : failures + 1;
     const disable = failures >= WEBHOOK_MAX_FAILURES;
     await serviceSupabase()
       .from("webhook_endpoints")
       .update({
-        last_delivery_at: now.toISOString(),
+        last_delivery_at: new Date().toISOString(),
         last_status: status,
-        last_sent_day: day,
         consecutive_failures: failures,
         ...(disable ? { enabled: false } : {}),
       })
       .eq("id", endpoint.id);
     if (ok) result.delivered++;
     else result.failed++;
-    if (disable) result.disabled++;
+    if (disable) {
+      result.disabled++;
+      return;
+    }
   }
-  return result;
 }

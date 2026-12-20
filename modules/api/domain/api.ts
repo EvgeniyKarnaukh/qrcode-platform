@@ -34,7 +34,14 @@ export const API_ERRORS = {
   unsafe_destination: { status: 422, message: "Google lists this link as unsafe (phishing or malware)." },
   not_enough_credits: { status: 402, message: "Not enough code credits. Buy a pack or wait for your plan's monthly codes." },
   conflict: { status: 409, message: "This code cannot be changed (it is paused, refunded or disputed)." },
-  server_error: { status: 500, message: "Something went wrong on our side. Retry later; nothing was changed twice." },
+  server_error: {
+    status: 500,
+    message: "Something went wrong on our side. Retry with the same Idempotency-Key, or check GET /codes before creating again.",
+  },
+  idempotency_conflict: {
+    status: 409,
+    message: "A request with this Idempotency-Key is still running or stopped midway. Check GET /codes before retrying.",
+  },
 } as const;
 export type ApiErrorCode = keyof typeof API_ERRORS;
 
@@ -48,6 +55,9 @@ export function parseLimit(value: string | null): number | null {
   const n = Number(value);
   return n >= 1 && n <= MAX_LIMIT ? n : null;
 }
+
+/** Only strict ISO timestamps go into a cursor (they end up inside a database filter). */
+const ISO_TIMESTAMP = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{1,6})?(Z|[+-]\d{2}:\d{2})$/;
 
 /** Opaque cursor: the created_at and id of the last item, base64url JSON. */
 export interface Cursor {
@@ -67,7 +77,7 @@ export function decodeCursor(value: string | null): Cursor | null | "invalid" {
       Array.isArray(parsed) &&
       parsed.length === 2 &&
       typeof parsed[0] === "string" &&
-      !Number.isNaN(Date.parse(parsed[0])) &&
+      ISO_TIMESTAMP.test(parsed[0]) &&
       typeof parsed[1] === "string" &&
       /^[0-9a-f-]{36}$/i.test(parsed[1])
     ) {
@@ -81,6 +91,22 @@ export function decodeCursor(value: string | null): Cursor | null | "invalid" {
 
 /** Most codes one POST /v1/codes may create. */
 export const MAX_CREATE = 100;
+
+/** Idempotency-Key header for POST /codes: 8–100 visible ASCII characters. */
+export function idempotencyKey(header: string | null): string | null | "invalid" {
+  if (header === null) return null;
+  return /^[\x21-\x7e]{8,100}$/.test(header) ? header : "invalid";
+}
+
+/** UTC days after `lastSent` up to `yesterday`, at most `max` (oldest first). */
+export function missedDays(lastSent: string | null, yesterday: string, max = 7): string[] {
+  const end = Date.parse(`${yesterday}T00:00:00Z`);
+  const firstAllowed = end - (max - 1) * 86_400_000;
+  const start = lastSent ? Math.max(Date.parse(`${lastSent}T00:00:00Z`) + 86_400_000, firstAllowed) : end;
+  const days: string[] = [];
+  for (let t = start; t <= end; t += 86_400_000) days.push(new Date(t).toISOString().slice(0, 10));
+  return days;
+}
 
 export interface CreateCodeInput {
   destination: string;
@@ -147,7 +173,9 @@ export function webhookUrlIssue(value: unknown): "invalid" | "https-only" | "pri
   if (url.protocol !== "https:") return "https-only";
   if (url.username || url.password) return "invalid";
   if (url.port && url.port !== "443") return "private-host";
-  const host = url.hostname.toLowerCase();
+  // "localhost." is the same host as "localhost": drop one trailing dot before the checks.
+  const host = url.hostname.toLowerCase().replace(/\.$/, "");
+  if (host.endsWith(".")) return "private-host";
   if (
     !host.includes(".") ||
     host.startsWith("[") ||

@@ -4,7 +4,9 @@ import {
   bearerKey,
   decodeCursor,
   encodeCursor,
+  idempotencyKey,
   isKeyShaped,
+  missedDays,
   MAX_CREATE,
   parseCreateBody,
   parseLimit,
@@ -37,6 +39,22 @@ test("cursors round-trip and junk is refused", () => {
   assert.equal(decodeCursor(null), null);
   assert.equal(decodeCursor("not-json"), "invalid");
   assert.equal(decodeCursor(Buffer.from('["x","y"]').toString("base64url")), "invalid");
+  const sneaky = JSON.stringify(['Jan 1 2026 (",id.gt.0)', "0b0b0b0b-0000-4000-8000-000000000000"]);
+  assert.equal(decodeCursor(Buffer.from(sneaky).toString("base64url")), "invalid");
+});
+
+test("missed webhook days are caught up, at most a week back", () => {
+  assert.deepEqual(missedDays(null, "2026-12-20"), ["2026-12-20"]);
+  assert.deepEqual(missedDays("2026-12-20", "2026-12-20"), []);
+  assert.deepEqual(missedDays("2026-12-17", "2026-12-20"), ["2026-12-18", "2026-12-19", "2026-12-20"]);
+  assert.equal(missedDays("2026-11-01", "2026-12-20").length, 7);
+});
+
+test("idempotency keys are visible ASCII, 8–100 characters", () => {
+  assert.equal(idempotencyKey(null), null);
+  assert.equal(idempotencyKey("order-12345"), "order-12345");
+  assert.equal(idempotencyKey("short"), "invalid");
+  assert.equal(idempotencyKey("has space here"), "invalid");
 });
 
 test("create accepts one code or a list, up to the maximum", () => {
@@ -69,4 +87,7 @@ test("webhooks go to public HTTPS hosts only", () => {
   assert.equal(webhookUrlIssue("https://hooks.agency.com:8443/x"), "private-host");
   assert.equal(webhookUrlIssue("https://user:pw@hooks.agency.com/x"), "invalid");
   assert.equal(webhookUrlIssue("nope"), "invalid");
+  assert.equal(webhookUrlIssue("https://localhost./x"), "private-host");
+  assert.equal(webhookUrlIssue("https://metadata.google.internal./x"), "private-host");
+  assert.equal(webhookUrlIssue("https://hooks.agency.com./x"), null);
 });

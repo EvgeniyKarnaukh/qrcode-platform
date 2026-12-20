@@ -12,10 +12,11 @@ import {
   updateOwnedCode,
   type Code,
 } from "@/modules/codes/server";
-import { optionalEnv } from "@/modules/core/server";
+import { optionalEnv, serviceSupabase } from "@/modules/core/server";
 import { screenDestination } from "@/modules/safety/server";
 import {
   decodeCursor,
+  idempotencyKey,
   encodeCursor,
   parseCreateBody,
   parseLimit,
@@ -106,9 +107,37 @@ export async function getCode(caller: ApiCaller, id: string): Promise<Response> 
  * link, or too few credits, and nothing is made or spent.
  */
 export async function createCodes(caller: ApiCaller, request: Request): Promise<Response> {
+  const key = idempotencyKey(request.headers.get("idempotency-key"));
+  if (key === "invalid") return apiError("invalid_request", caller);
   const items = parseCreateBody(await readJson(request));
   if (!items) return apiError("invalid_request", caller);
 
+  if (key) {
+    const db = serviceSupabase();
+    const { error: reserveError } = await db.from("api_idempotency").insert({ account_id: caller.accountId, key });
+    if (reserveError?.code === "23505") {
+      const { data } = await db
+        .from("api_idempotency")
+        .select("batch_id")
+        .eq("account_id", caller.accountId)
+        .eq("key", key)
+        .maybeSingle<{ batch_id: string | null }>();
+      if (!data?.batch_id) return apiError("idempotency_conflict", caller);
+      const codes = await listCodesInBatch(caller.accountId, data.batch_id);
+      return apiJson({ object: "list", data: codes.map(serializeCode), has_more: false, next_cursor: null }, caller, 201);
+    }
+    if (reserveError) throw new Error(`idempotency reserve failed: ${reserveError.message}`);
+  }
+  // A key that made nothing is released, so the client may retry it after fixing the request.
+  const release = async () => {
+    if (key) await serviceSupabase().from("api_idempotency").delete().eq("account_id", caller.accountId).eq("key", key).is("batch_id", null);
+  };
+  const response = await createChecked(caller, items, key);
+  if (response.status !== 201) await release();
+  return response;
+}
+
+async function createChecked(caller: ApiCaller, items: { destination: string; name: string | null }[], key: string | null): Promise<Response> {
   const problems: { index: number; issue: string }[] = [];
   const clean = items.map((item, index) => {
     const issue = getDestinationIssue(item.destination);
@@ -132,6 +161,9 @@ export async function createCodes(caller: ApiCaller, request: Request): Promise<
   }
 
   const result = await createCodesFromCredits(caller.accountId, clean);
+  if (result.ok && key) {
+    await serviceSupabase().from("api_idempotency").update({ batch_id: result.batchId }).eq("account_id", caller.accountId).eq("key", key);
+  }
   if (!result.ok) {
     if (result.reason === "not-enough-credits") {
       return apiError("not_enough_credits", caller, { balance: result.balance, needed: result.needed });
@@ -150,7 +182,8 @@ export async function updateCode(caller: ApiCaller, id: string, request: Request
   if (!existing) return apiError("not_found", caller);
   if (existing.status !== "active" && existing.status !== "archived") return apiError("conflict", caller);
 
-  let latest: Code | null = existing;
+  const status = change.archived === undefined ? existing.status : change.archived ? "archived" : "active";
+  let latest: Code | null;
   if (change.destination !== undefined || change.name !== undefined) {
     if (existing.contentType !== "url" && change.destination !== undefined) return apiError("invalid_request", caller);
     let destination = existing.destination ?? "";
@@ -161,13 +194,12 @@ export async function updateCode(caller: ApiCaller, id: string, request: Request
       if (!(await screenDestination(destination, "edit", id)).allowed) return apiError("unsafe_destination", caller);
     }
     const name = change.name !== undefined ? normalizeName(change.name ?? "") : existing.name;
-    latest = await updateOwnedCode(caller.accountId, id, { destination, name });
-    if (!latest) return apiError("conflict", caller);
+    // One write, so the change is all or nothing.
+    latest = await updateOwnedCode(caller.accountId, id, { destination, name, status });
+  } else {
+    latest = await updateOwnedCode(caller.accountId, id, { status });
   }
-  if (change.archived !== undefined) {
-    latest = await updateOwnedCode(caller.accountId, id, { status: change.archived ? "archived" : "active" });
-    if (!latest) return apiError("conflict", caller);
-  }
+  if (!latest) return apiError("conflict", caller);
   return apiJson(serializeCode(latest), caller);
 }
 

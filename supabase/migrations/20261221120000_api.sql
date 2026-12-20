@@ -2,8 +2,8 @@
 -- Keys belong to an account (the paying user). Only the SHA-256 of a key is stored.
 -- The API reads and changes codes only through modules/codes, so nothing here can
 -- stop a code (ADR 0003). All access goes through the server (service role).
--- Rollback: drop function public.api_take_request; drop table public.webhook_endpoints,
--- public.api_usage, public.api_keys.
+-- Rollback: drop function public.api_take_request; drop table public.api_idempotency,
+-- public.webhook_endpoints, public.api_usage, public.api_keys.
 
 create table public.api_keys (
   id uuid primary key default gen_random_uuid(),
@@ -60,6 +60,19 @@ end;
 $$;
 revoke all on function public.api_take_request(uuid, date, integer) from public, anon, authenticated;
 grant execute on function public.api_take_request(uuid, date, integer) to service_role;
+
+-- POST /codes with an Idempotency-Key: the first request reserves the key, then records the
+-- batch it made, so a retry returns the same codes instead of spending credits again.
+create table public.api_idempotency (
+  account_id uuid not null references auth.users (id) on delete cascade,
+  key text not null check (char_length(key) between 8 and 100),
+  batch_id uuid,
+  created_at timestamptz not null default now(),
+  primary key (account_id, key)
+);
+
+alter table public.api_idempotency enable row level security;
+-- No client policy: only the server reads it.
 
 create table public.webhook_endpoints (
   id uuid primary key default gen_random_uuid(),
