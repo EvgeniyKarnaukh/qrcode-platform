@@ -32,7 +32,7 @@ How to read it:
 | L-01 | `entitlements` module and plan table | claude | done | founder: plan limits | 22 Dec | |
 | L-02 | Stripe subscriptions Business/Agency, portal, webhooks, multi-currency | claude | done | L-01 | 23 Dec | |
 | L-03 | Workspaces (agencies): teams, roles, clients, code transfer | claude | in-review | L-01 | 25 Dec | #27 |
-| L-04 | Public API v1: keys, limits, docs, scan webhooks | claude | queued | L-01 | 26 Dec | |
+| L-04 | Public API v1: keys, limits, docs, scan webhooks | claude | in-review | L-01, L-03 | 26 Dec | #28 |
 | L-05 | Paid dynamic codes of every type (vCard, text, etc. via hosted page) | claude | queued | — | 24 Dec | |
 | L-06 | Language prefix in Stripe return URLs and dashboard links | claude | queued | C-02 | 23 Dec | |
 | L-07 | Logos and print files in Cloudflare R2 | claude | queued | founder: R2 bucket | 24 Dec | |
@@ -266,7 +266,8 @@ How to read it:
 - **L-02 subscriptions** — `modules/billing/`, `app/api/stripe/`, billing migrations.
 - **L-03 workspaces** — `modules/workspaces/`, its migrations, RLS, `app/[lang]/invite/`, `app/[lang]/transfer/`,
   `app/[lang]/dashboard/workspace-actions.ts`, account context in dashboard actions (PR #27).
-- **L-04 API v1** — `modules/api/`, `app/api/v1/`, API docs page.
+- **L-04 API v1** — `modules/api/`, `app/api/v1/`, `app/api/cron/api-webhooks/`, `app/[lang]/developers/`,
+  `app/[lang]/dashboard/api/`, `messages/api/` (PR #28).
 - **L-05 paid codes of every type** — `modules/codes`, `app/[lang]/create/`, hosted page route.
 - **L-06 language prefixes** — `modules/billing/server/checkout.ts`, dashboard links.
 - **L-07 R2** — storage for logos/print files, `app/_lib/logo-upload.ts`.

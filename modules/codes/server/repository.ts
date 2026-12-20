@@ -230,6 +230,8 @@ type OwnerChange =
   /** Picture only: no effect on where the code leads. */
   | { style: object | null }
   | { analytics_enabled: boolean }
+  /** Link, name and archive state at once (public API PATCH, ADR 0011). */
+  | { destination: string; name: string | null; status: "active" | "archived" }
   /** Agency client label (ADR 0010); the caller checks the client belongs to the account. */
   | { client_id: string | null };
 
@@ -314,4 +316,47 @@ export async function countCodesByClient(ownerId: string): Promise<Map<string, n
   const counts = new Map<string, number>();
   for (const row of data ?? []) counts.set(row.client_id, (counts.get(row.client_id) ?? 0) + 1);
   return counts;
+}
+
+/**
+ * One page of the owner's working codes, newest first, for the public API. `after` is the
+ * last code of the previous page. Archived codes are included unless asked otherwise.
+ */
+export async function listCodesPage(
+  ownerId: string,
+  options: { limit: number; after?: { createdAt: string; id: string } | null; clientId?: string | null; includeArchived?: boolean },
+): Promise<Code[]> {
+  let query = serviceSupabase()
+    .from("codes")
+    .select(COLUMNS)
+    .eq("owner_id", ownerId)
+    .neq("status", "pending_payment");
+  if (options.includeArchived === false) query = query.neq("status", "archived");
+  if (options.clientId === null) query = query.is("client_id", null);
+  else if (options.clientId) query = query.eq("client_id", options.clientId);
+  if (options.after) {
+    const { createdAt, id } = options.after;
+    query = query.or(`created_at.lt."${createdAt}",and(created_at.eq."${createdAt}",id.lt.${id})`);
+  }
+  const { data, error } = await query
+    .order("created_at", { ascending: false })
+    .order("id", { ascending: false })
+    .limit(options.limit)
+    .returns<CodeRow[]>();
+  if (error) throw new Error(`list codes page failed: ${error.message}`);
+  return (data ?? []).map(fromRow);
+}
+
+/** The owner's codes with the given ids (any order); others are left out. */
+export async function getOwnedCodes(ownerId: string, ids: string[]): Promise<Code[]> {
+  if (ids.length === 0) return [];
+  const { data, error } = await serviceSupabase()
+    .from("codes")
+    .select(COLUMNS)
+    .eq("owner_id", ownerId)
+    .in("id", ids)
+    .neq("status", "pending_payment")
+    .returns<CodeRow[]>();
+  if (error) throw new Error(`read codes failed: ${error.message}`);
+  return (data ?? []).map(fromRow);
 }
