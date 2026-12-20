@@ -61,7 +61,8 @@ export default function PrivacyPage() {
       <p>
         Some of these companies are based in the USA or process data worldwide. Transfers outside the EU rely on the
         EU&ndash;US Data Privacy Framework or the European Commission&rsquo;s standard contractual clauses. We do not
-        sell personal data and do not share it for advertising.
+        sell personal data. Only if you allow advertising cookies, Google Ads receives a conversion event (for
+        example the order value, without your name or email) so we can measure our ads.
       </p>
 
       <h2>How long we keep it</h2>
@@ -77,8 +78,10 @@ export default function PrivacyPage() {
 
       <h2>Cookies</h2>
       <p>
-        We use only the cookies needed to keep you signed in. We do not use advertising or analytics cookies. If that
-        changes, we will ask for your consent first and update this page.
+        We use necessary cookies for sign-in and to remember your cookie choices for 12 months. With your consent,
+        we may use Google Ads cookies to measure advertising conversions. Analytics and advertising choices can be
+        changed at any time using Cookie settings in the footer. Google receives data only after advertising consent
+        and when the advertising tag is configured.
       </p>
 
       <h2>Your rights</h2>

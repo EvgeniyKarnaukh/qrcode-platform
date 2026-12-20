@@ -1,4 +1,6 @@
 import Link from "next/link";
+import consentMessages from "@/messages/consent";
+import { CookieSettingsButton } from "./consent/settings-button";
 import type { ReactNode } from "react";
 // Footer is shared with client components, so it cannot read the page language yet: English for now.
 import chrome from "@/messages/site-chrome/en";
@@ -61,6 +63,7 @@ export function SiteFooter({ tagline = "Paid codes keep working even if you stop
                 {link.label}
               </Link>
             ))}
+            <CookieSettingsButton label={consentMessages.en.footer} />
             <a href={`mailto:${site.supportEmail}`} className="text-muted underline-offset-4 hover:text-ink">
               Contact
             </a>

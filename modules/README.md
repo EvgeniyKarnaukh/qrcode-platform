@@ -30,5 +30,6 @@ Rules (enforced by ESLint where possible):
 | entitlements | 3 | plans free/business/agency, features and limits, overrides in `plan_limits` (ADR 0009) |
 | workspaces | 4 | planned |
 | domains, white-label, api | 5 | planned |
+| consent | 1 | Cookie choices and Google consent state |
 | i18n | 1 | languages, URL prefixes, message catalogs, formatting (ADR 0005) |
 | gs1 | 6 | planned |

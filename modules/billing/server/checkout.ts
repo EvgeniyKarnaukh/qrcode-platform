@@ -152,9 +152,17 @@ async function priceFor(sku: keyof typeof SKUS) {
   return price;
 }
 
+/** What the buyer actually paid for this Checkout Session, after discounts, VAT included. */
+export interface PaidAmount {
+  /** Minor units (cents), or null if Stripe did not report it. */
+  total: number | null;
+  /** Lower-case ISO currency, e.g. "eur". */
+  currency: string | null;
+}
+
 export type FulfillResult =
-  | { state: "paid"; code: Code; email: string }
-  | { state: "paid-pack"; credits: number; email: string; userId: string }
+  | { state: "paid"; code: Code; email: string; paid: PaidAmount }
+  | { state: "paid-pack"; credits: number; email: string; userId: string; paid: PaidAmount }
   | { state: "processing" }
   | { state: "not-found" };
 
@@ -177,6 +185,7 @@ export async function fulfillCheckoutSession(sessionId: string): Promise<Fulfill
   if (session.payment_status === "unpaid") return { state: "processing" };
 
   const email = session.customer_details?.email ?? session.customer_email ?? "";
+  const paid: PaidAmount = { total: session.amount_total ?? null, currency: session.currency ?? null };
   const ownerId = session.metadata?.user_id || (email ? await ensureAccountForEmail(email) : null);
   if (!ownerId) throw new Error(`session ${session.id} is paid but has no email`);
 
@@ -207,12 +216,12 @@ export async function fulfillCheckoutSession(sessionId: string): Promise<Fulfill
   if (packOrderId && isPackSku(sku)) {
     // Always run: the ledger credits a pack once, so a repeat call changes nothing.
     await grantPackCredits(packOrderId, ownerId, SKUS[sku].codes);
-    return { state: "paid-pack", credits: SKUS[sku].codes, email, userId: ownerId };
+    return { state: "paid-pack", credits: SKUS[sku].codes, email, userId: ownerId, paid };
   }
   if (!codeId) return { state: "not-found" };
 
   // Always run: it is a no-op once active, and it repairs a half-finished earlier call.
   const code = (await activatePaidCode(codeId, ownerId)) ?? (await getCodeById(codeId));
   if (!code) return { state: "not-found" };
-  return { state: "paid", code, email };
+  return { state: "paid", code, email, paid };
 }
