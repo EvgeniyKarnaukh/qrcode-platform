@@ -8,6 +8,7 @@ import { getDestinationIssue, normalizeHttpUrl, normalizeName, type DestinationI
 import { DEFAULT_LOCALE, href, isLocale } from "@/modules/i18n";
 import { screenDestination } from "@/modules/safety/server";
 import safetyMessages from "@/messages/safety";
+import { styleFromForm } from "@/app/_lib/style-form";
 import { requestOrigin } from "@/app/_lib/origin";
 import { site } from "@/app/_lib/site";
 import { destinationMessage } from "@/app/_lib/messages";
@@ -42,6 +43,7 @@ export async function startCheckout(_prev: CreateState, form: FormData): Promise
     url = await startPermanentCodeCheckout({
       destination: normalizeHttpUrl(rawDestination),
       name: normalizeName(rawName),
+      style: styleFromForm(form.get("style")),
       siteOrigin: await requestOrigin(),
       user: await getCurrentUser(),
       consent: { termsVersion: site.termsVersion, acceptedAt: new Date().toISOString() },
@@ -86,7 +88,9 @@ export async function createWithCredit(_prev: CreditState, form: FormData): Prom
 
   let result;
   try {
-    result = await createCodesFromCredits(user.id, [{ destination, name: normalizeName(rawName) }]);
+    result = await createCodesFromCredits(user.id, [
+      { destination, name: normalizeName(rawName), style: styleFromForm(form.get("style")) },
+    ]);
   } catch (error) {
     console.error("[create] credit code failed", error);
     return { error: "failed", ...keep };

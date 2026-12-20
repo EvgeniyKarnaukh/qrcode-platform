@@ -103,6 +103,7 @@ const en = {
       stickers: "A4 sticker sheet, 12 codes of 5 cm",
     },
     formatsNote: "PDF and print are vector, sharp at any size.",
+    pdfPlainNote: "PDF keeps your colours only. For shapes, logo and frame use SVG or Print.",
   },
   upsell: {
     title: "Printing this? Make it permanent.",

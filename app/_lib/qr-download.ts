@@ -65,7 +65,7 @@ export function printSvg(svg: string, layout: PrintLayout, title: string) {
   const codes = layoutPositions(layout)
     .map(
       ({ left, top }) =>
-        `<img src="${image}" alt="" style="position:absolute;left:${left}mm;top:${top}mm;width:${layout.codeSize}mm;height:${layout.codeSize}mm">`,
+        `<img src="${image}" alt="" style="position:absolute;left:${left}mm;top:${top}mm;width:${layout.codeSize}mm;height:auto">`,
     )
     .join("");
   const safeTitle = title.replace(/[<>&"]/g, "");

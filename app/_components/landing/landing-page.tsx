@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import landing, { type LandingContent, type LandingSlug } from "@/messages/landing";
 import generator from "@/messages/generator";
+import codeStyle from "@/messages/code-style";
+import { getMessages } from "@/modules/i18n/server";
 import { languageAlternates } from "@/modules/i18n";
 import { site } from "../../_lib/site";
 import { FreeGenerator, ShieldIcon } from "../free-generator";
@@ -108,8 +110,9 @@ export function LandingDirectory({ current }: { current?: LandingSlug }) {
   );
 }
 
-export function LandingPage({ slug }: { slug: LandingSlug }) {
+export async function LandingPage({ slug }: { slug: LandingSlug }) {
   const content = page(slug);
+  const styleMessages = await getMessages(codeStyle);
   const kind = isKind(content.kind) ? content.kind : "website";
 
   return (
@@ -128,7 +131,7 @@ export function LandingPage({ slug }: { slug: LandingSlug }) {
 
       <main>
         <section className="mx-auto max-w-[1200px] px-6 pt-14 pb-18">
-          <FreeGenerator m={generator} initialKind={kind} heading={fill(content.h1)} intro={fill(content.intro)} />
+          <FreeGenerator m={generator} styleMessages={styleMessages} initialKind={kind} heading={fill(content.h1)} intro={fill(content.intro)} />
         </section>
 
         <section aria-labelledby="steps" className="border-t border-line bg-surface">

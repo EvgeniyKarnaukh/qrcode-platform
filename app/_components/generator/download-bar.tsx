@@ -1,9 +1,21 @@
 "use client";
 
 import { useState } from "react";
-import { matrixToSvg, PRINT_LAYOUTS, type PrintLayoutId, type QrColors, type QrMatrix } from "@/modules/qr-render";
+import {
+  PRINT_LAYOUTS,
+  renderStyledSvg,
+  type PrintLayoutId,
+  type QrMatrix,
+  type QrStyle,
+} from "@/modules/qr-render";
 import type { GeneratorMessages } from "@/messages/generator";
-import { download, downloadPdf, downloadPng, printSvg } from "../../_lib/qr-download";
+import { downloadPdf, printSvg } from "../../_lib/qr-download";
+import { downloadStyledPng, downloadStyledSvg } from "../../_lib/styled-download";
+
+/** The vector PDF draws square modules in the chosen colours; shapes, logo and frame need SVG or print. */
+function plainShapes(style: QrStyle): boolean {
+  return style.modules === "square" && style.corners === "square" && !style.logo && !style.frame;
+}
 
 const LAYOUT_IDS = Object.keys(PRINT_LAYOUTS) as PrintLayoutId[];
 
@@ -13,12 +25,12 @@ const secondary =
 /** PNG, SVG, vector PDF and print at real size. Disabled until the code is ready. */
 export function DownloadBar({
   matrix,
-  colors,
+  style,
   filename,
   m,
 }: {
   matrix: QrMatrix | null;
-  colors: QrColors;
+  style: QrStyle;
   filename: string;
   m: GeneratorMessages["download"];
 }) {
@@ -32,7 +44,7 @@ export function DownloadBar({
         <button
           type="button"
           disabled={!ready}
-          onClick={() => matrix && downloadPng(matrix, colors, `${filename}.png`)}
+          onClick={() => matrix && void downloadStyledPng(matrix, style, `${filename}.png`)}
           className="min-h-13 flex-[1_1_160px] cursor-pointer rounded-control bg-ink px-6 font-semibold text-white disabled:cursor-not-allowed disabled:opacity-40"
         >
           {m.png}
@@ -40,9 +52,7 @@ export function DownloadBar({
         <button
           type="button"
           disabled={!ready}
-          onClick={() =>
-            matrix && download(new Blob([matrixToSvg(matrix, colors)], { type: "image/svg+xml" }), `${filename}.svg`)
-          }
+          onClick={() => matrix && downloadStyledSvg(matrix, style, `${filename}.svg`)}
           className={secondary}
         >
           {m.svg}
@@ -66,7 +76,7 @@ export function DownloadBar({
         <button
           type="button"
           disabled={!ready}
-          onClick={() => matrix && downloadPdf(matrix, colors, layout, `${filename}-${layoutId}.pdf`)}
+          onClick={() => matrix && downloadPdf(matrix, { foreground: style.foreground, background: style.background }, layout, `${filename}-${layoutId}.pdf`)}
           className={secondary}
         >
           {m.pdf}
@@ -74,13 +84,15 @@ export function DownloadBar({
         <button
           type="button"
           disabled={!ready}
-          onClick={() => matrix && printSvg(matrixToSvg(matrix, colors), layout, m.printTitle)}
+          onClick={() => matrix && printSvg(renderStyledSvg(matrix, style), layout, m.printTitle)}
           className={secondary}
         >
           {m.print}
         </button>
       </div>
-      <span className="text-center text-xs text-muted">{m.formatsNote}</span>
+      <span className="text-center text-xs text-muted">
+        {plainShapes(style) ? m.formatsNote : m.pdfPlainNote}
+      </span>
     </div>
   );
 }

@@ -22,6 +22,8 @@ const APP_TAG = "lifetimeqrcode";
 export async function startPermanentCodeCheckout(input: {
   destination: string;
   name: string | null;
+  /** Design chosen before payment, already validated (parseQrStyle). */
+  style?: object | null;
   siteOrigin: string;
   user: { id: string; email: string } | null;
   /**
@@ -37,7 +39,7 @@ export async function startPermanentCodeCheckout(input: {
 
   const price = await priceFor("permanent_single");
 
-  const code = await createPendingCode({ destination: input.destination, name: input.name });
+  const code = await createPendingCode({ destination: input.destination, name: input.name, style: input.style ?? null });
   const metadata = {
     app: APP_TAG,
     code_id: code.id,

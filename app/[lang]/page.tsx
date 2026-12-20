@@ -7,6 +7,7 @@ import { navLinkClass, SiteFooter, SiteHeader } from "@/app/_components/site-chr
 import { CODEX_RULES, RULE_STATUS_CLASS } from "@/app/_lib/codex";
 import { getHref, getMessages } from "@/modules/i18n/server";
 import codexMessages from "@/messages/codex";
+import codeStyle from "@/messages/code-style";
 
 const USES = [
   { title: "Restaurants", text: "Update the menu without reprinting table cards." },
@@ -31,8 +32,7 @@ const FAQ = [
 ];
 
 export default async function Home() {
-  const codex = await getMessages(codexMessages);
-  const to = await getHref();
+  const [codex, styleMessages, to] = await Promise.all([getMessages(codexMessages), getMessages(codeStyle), getHref()]);
   return (
     <div className="min-h-screen bg-ground">
       <SiteHeader>
@@ -55,7 +55,7 @@ export default async function Home() {
 
       <main>
         <section className="mx-auto max-w-[1200px] px-6 pt-14 pb-18">
-          <FreeGenerator m={generatorMessages} />
+          <FreeGenerator m={generatorMessages} styleMessages={styleMessages} />
         </section>
 
         <section id="permanent" aria-labelledby="how" className="scroll-mt-4 border-t border-line bg-surface">

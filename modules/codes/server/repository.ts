@@ -14,6 +14,8 @@ export interface Code {
   destination: string | null;
   status: CodeStatus | "pending_payment";
   paidAt: string | null;
+  /** Design of the QR picture as stored; read it with parseQrStyle from qr-render. */
+  style: unknown;
   createdAt: string;
   updatedAt: string;
   /** Codes made together (bulk create, CSV import) share one batch id. */
@@ -29,12 +31,13 @@ export interface CodeRow {
   destination: string | null;
   status: Code["status"];
   paid_at: string | null;
+  style: unknown;
   created_at: string;
   updated_at: string;
   batch_id: string | null;
 }
 
-export const COLUMNS = "id, slug, owner_id, name, content_type, destination, status, paid_at, created_at, updated_at, batch_id";
+export const COLUMNS = "id, slug, owner_id, name, content_type, destination, status, paid_at, style, created_at, updated_at, batch_id";
 
 export function fromRow(row: CodeRow): Code {
   return {
@@ -46,6 +49,7 @@ export function fromRow(row: CodeRow): Code {
     destination: row.destination,
     status: row.status,
     paidAt: row.paid_at,
+    style: row.style,
     createdAt: row.created_at,
     updatedAt: row.updated_at,
     batchId: row.batch_id,
@@ -67,12 +71,16 @@ export function toRedirectRecord(code: Code): RedirectRecord | null {
 }
 
 /** Reserves a random slug for a code that is waiting for payment. */
-export async function createPendingCode(input: { destination: string; name: string | null }): Promise<Code> {
+export async function createPendingCode(input: {
+  destination: string;
+  name: string | null;
+  style?: object | null;
+}): Promise<Code> {
   const db = serviceSupabase();
   for (let attempt = 0; attempt < 5; attempt++) {
     const { data, error } = await db
       .from("codes")
-      .insert({ slug: createRandomSlug(), destination: input.destination, name: input.name })
+      .insert({ slug: createRandomSlug(), destination: input.destination, name: input.name, style: input.style ?? null })
       .select(COLUMNS)
       .single<CodeRow>();
     if (data) return fromRow(data);
@@ -86,7 +94,7 @@ export async function createPendingCode(input: { destination: string; name: stri
  * They stay `pending_payment`, so they never resolve, until activatePaidCodes.
  */
 export async function createPendingCodes(
-  items: { destination: string; name: string | null }[],
+  items: { destination: string; name: string | null; style?: object | null }[],
   batchId: string,
 ): Promise<Code[]> {
   if (items.length === 0) return [];
@@ -96,6 +104,7 @@ export async function createPendingCodes(
       slug: createRandomSlug(),
       destination: item.destination,
       name: item.name,
+      style: item.style ?? null,
       batch_id: batchId,
       batch_position: index + 1,
     }));
@@ -200,7 +209,11 @@ export async function activatePaidCode(codeId: string, ownerId: string): Promise
   return code;
 }
 
-type OwnerChange = { destination: string; name: string | null } | { status: "active" | "archived" };
+type OwnerChange =
+  | { destination: string; name: string | null }
+  | { status: "active" | "archived" }
+  /** Picture only: no effect on where the code leads. */
+  | { style: object | null };
 
 /**
  * Changes made by the owner in the dashboard. Archive and unarchive only switch

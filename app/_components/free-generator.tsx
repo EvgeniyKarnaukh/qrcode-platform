@@ -4,28 +4,31 @@ import Link from "next/link";
 import { useDeferredValue, useMemo, useState } from "react";
 import {
   createMatrix,
-  DEFAULT_COLORS,
-  getColorIssue,
-  matrixToPath,
+  DEFAULT_STYLE,
   MAX_PAYLOAD_BYTES,
   payloadBytes,
-  QUIET_ZONE,
+  styleEcc,
 } from "@/modules/qr-render";
+import type { CodeStyleMessages } from "@/messages/code-style";
 import type { GeneratorMessages } from "@/messages/generator";
 import { site } from "../_lib/site";
 import { DownloadBar } from "./generator/download-bar";
 import { EMPTY_INPUT, getOutcome, KINDS, type GeneratorInput, type Kind } from "./generator/kinds";
 import { TypeForm } from "./generator/type-forms";
+import { CodeStylePanel } from "./style/code-style-panel";
+import { ScanCheckNote, StyledPicture, useScanCheck } from "./style/styled-code";
 
-const EXAMPLE = createMatrix("https://example.com");
+const EXAMPLE = createMatrix("https://example.com", "H");
 
 export function FreeGenerator({
   m,
+  styleMessages,
   initialKind = "website",
   heading,
   intro,
 }: {
   m: GeneratorMessages;
+  styleMessages: CodeStyleMessages;
   initialKind?: Kind;
   /** Page H1. Landing pages pass their own; the home page uses the default. */
   heading?: string;
@@ -33,18 +36,17 @@ export function FreeGenerator({
 }) {
   const [kind, setKind] = useState<Kind>(initialKind);
   const [input, setInput] = useState<GeneratorInput>(EMPTY_INPUT);
-  const [colors, setColors] = useState(DEFAULT_COLORS);
+  const [style, setStyle] = useState(DEFAULT_STYLE);
 
   const outcome = getOutcome(kind, input);
   const text = "text" in outcome ? outcome.text : null;
   const tooLong = text !== null && payloadBytes(text) > MAX_PAYLOAD_BYTES;
   const deferredText = useDeferredValue(tooLong ? null : text);
-  const matrix = useMemo(() => (deferredText ? createMatrix(deferredText) : null), [deferredText]);
+  const ecc = styleEcc(style, "M");
+  const matrix = useMemo(() => (deferredText ? createMatrix(deferredText, ecc) : null), [deferredText, ecc]);
   const ready = matrix !== null && text !== null && !tooLong;
   const shown = matrix ?? EXAMPLE;
-  const path = useMemo(() => matrixToPath(shown), [shown]);
-  const side = shown.size + QUIET_ZONE * 2;
-  const colorIssue = getColorIssue(colors.foreground, colors.background);
+  const scan = useScanCheck(ready ? matrix : null, style, ready ? deferredText : null);
   const issue = "issue" in outcome ? outcome.issue : null;
 
   return (
@@ -86,63 +88,28 @@ export function FreeGenerator({
             </p>
           ) : null}
 
-          <details className="border-t border-line pt-4">
-            <summary className="min-h-7 cursor-pointer font-medium">Colour</summary>
-            <div className="mt-4 flex flex-col gap-4">
-              <div className="flex flex-wrap gap-6">
-                <label className="flex min-h-11 items-center gap-3 text-[15px]">
-                  <input
-                    type="color"
-                    value={colors.foreground}
-                    onChange={(event) => setColors({ ...colors, foreground: event.target.value })}
-                    className="h-11 w-14 cursor-pointer rounded-lg border border-line-strong bg-surface p-1"
-                  />
-                  Code colour
-                </label>
-                <label className="flex min-h-11 items-center gap-3 text-[15px]">
-                  <input
-                    type="color"
-                    value={colors.background}
-                    onChange={(event) => setColors({ ...colors, background: event.target.value })}
-                    className="h-11 w-14 cursor-pointer rounded-lg border border-line-strong bg-surface p-1"
-                  />
-                  Background
-                </label>
-                <button
-                  type="button"
-                  onClick={() => setColors(DEFAULT_COLORS)}
-                  className="min-h-11 cursor-pointer px-3 text-[15px] font-medium underline underline-offset-4"
-                >
-                  Reset
-                </button>
-              </div>
-              <p role="status" className={`text-sm ${colorIssue ? "text-alert" : "text-muted"}`}>
-                {colorIssue === "low-contrast"
-                  ? "These colours are too close. Many phones will not scan this code."
-                  : colorIssue === "inverted"
-                    ? "Light code on a dark background does not scan on many phones. Keep the code darker."
-                    : "Keep the code dark on a light background so every phone can scan it."}
-              </p>
-            </div>
-          </details>
+          <div className="border-t border-line pt-4">
+            <CodeStylePanel style={style} onChange={setStyle} t={styleMessages} />
+          </div>
         </form>
       </div>
 
       <div className="flex flex-col items-center gap-4 rounded-[20px] border border-line bg-surface p-6 sm:p-8">
-        <svg
-          viewBox={`0 0 ${side} ${side}`}
-          shapeRendering="crispEdges"
-          role="img"
-          aria-label={ready ? m.preview.yourCode : m.preview.exampleCode}
-          className={`aspect-square w-full max-w-[320px] rounded-lg transition-opacity ${ready ? "" : "opacity-25"}`}
-        >
-          <rect width={side} height={side} fill={colors.background} />
-          <path d={path} fill={colors.foreground} />
-        </svg>
-        <span aria-live="polite" className="text-center text-sm text-muted">
-          {ready ? m.preview.ready : m.preview.example}
-        </span>
-        <DownloadBar matrix={ready ? matrix : null} colors={colors} filename={`qr-${kind}`} m={m.download} />
+        <StyledPicture
+          matrix={shown}
+          style={style}
+          label={ready ? m.preview.yourCode : m.preview.exampleCode}
+          maxWidth={320}
+          className={`rounded-lg transition-opacity ${ready ? "" : "opacity-25"}`}
+        />
+        {ready ? (
+          <ScanCheckNote state={scan} t={styleMessages} />
+        ) : (
+          <span aria-live="polite" className="text-center text-sm text-muted">
+            {m.preview.example}
+          </span>
+        )}
+        <DownloadBar matrix={ready ? matrix : null} style={style} filename={`qr-${kind}`} m={m.download} />
         <div className="flex w-full flex-col gap-3 rounded-[14px] bg-evergreen-soft p-5">
           <div className="flex items-start gap-3">
             <ShieldIcon />

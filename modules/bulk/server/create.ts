@@ -63,7 +63,7 @@ async function unsafeDestinations(urls: string[]): Promise<Set<string>> {
 /** Same as createCodesFromList for rows that are already checked. */
 export async function createCodesFromCredits(
   userId: string,
-  items: { destination: string; name: string | null }[],
+  items: { destination: string; name: string | null; style?: object | null }[],
 ): Promise<BulkCreateResult> {
   const balance = await creditBalance(userId);
   if (balance < items.length) return { ok: false, reason: "not-enough-credits", balance, needed: items.length };

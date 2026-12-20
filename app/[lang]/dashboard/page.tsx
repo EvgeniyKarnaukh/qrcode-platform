@@ -5,6 +5,9 @@ import { Suspense } from "react";
 import { getCurrentUser } from "@/modules/auth/server";
 import { finishCodesPaidWithCredits } from "@/modules/bulk/server";
 import { listCodesForOwner, shortLinkPartsFor } from "@/modules/codes/server";
+import { getMessages } from "@/modules/i18n/server";
+import { parseQrStyle } from "@/modules/qr-render";
+import codeStyle from "@/messages/code-style";
 import { buttonPrimary, navLinkClass, SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
 import { requestOrigin } from "@/app/_lib/origin";
 import { CodeCard } from "./code-card";
@@ -46,7 +49,11 @@ async function Codes() {
   if (!user) redirect("/login?next=/dashboard");
   // Finishes codes paid with a credit whose request was cut off midway.
   await finishCodesPaidWithCredits(user.id);
-  const [codes, origin] = await Promise.all([listCodesForOwner(user.id), requestOrigin()]);
+  const [codes, origin, styleMessages] = await Promise.all([
+    listCodesForOwner(user.id),
+    requestOrigin(),
+    getMessages(codeStyle),
+  ]);
   const visible = codes.filter((c) => c.status !== "archived");
   const archived = codes.filter((c) => c.status === "archived");
 
@@ -73,6 +80,7 @@ async function Codes() {
     destination: c.destination,
     status: c.status,
     ...shortLinkPartsFor(origin, c.slug),
+    style: parseQrStyle(c.style),
     createdAt: c.createdAt,
   });
 
@@ -81,14 +89,14 @@ async function Codes() {
       <CreditsBar userId={user.id} hasCodes />
       <p className="text-muted">Signed in as {user.email}</p>
       {visible.map((c) => (
-        <CodeCard key={c.id} code={toCard(c)} />
+        <CodeCard key={c.id} code={toCard(c)} styleMessages={styleMessages} />
       ))}
       {archived.length > 0 ? (
         <details className="flex flex-col gap-4">
           <summary className="cursor-pointer py-2 font-medium">Archived ({archived.length}), still working</summary>
           <div className="mt-4 flex flex-col gap-6">
             {archived.map((c) => (
-              <CodeCard key={c.id} code={toCard(c)} />
+              <CodeCard key={c.id} code={toCard(c)} styleMessages={styleMessages} />
             ))}
           </div>
         </details>

@@ -5,9 +5,11 @@ import { Suspense } from "react";
 import { getCurrentUser } from "@/modules/auth/server";
 import { formatPrice, isPackSku, SKUS } from "@/modules/billing";
 import { creditBalance } from "@/modules/billing/server";
+import { shortLinkQrText, shortLinkUrl } from "@/modules/codes";
 import { format, formatParts, formatPrice as formatLocalPrice } from "@/modules/i18n";
 import { getHref, getLocale, getMessages } from "@/modules/i18n/server";
 import packsMessages from "@/messages/packs";
+import codeStyle, { type CodeStyleMessages } from "@/messages/code-style";
 import { navLinkClass, SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
 import { ShieldIcon } from "@/app/_components/free-generator";
 import { CreateForm } from "./create-form";
@@ -20,8 +22,11 @@ export const metadata: Metadata = {
 };
 
 const price = formatPrice(SKUS.permanent_single.amount, SKUS.permanent_single.currency);
+/** Same length as a real printed link, so the design preview has the real density. */
+const SAMPLE_QR_TEXT = shortLinkQrText(shortLinkUrl("https://ltqr.net", "abcdefg"), true);
 
-export default function CreatePage({ searchParams }: PageProps<"/[lang]/create">) {
+export default async function CreatePage({ searchParams }: PageProps<"/[lang]/create">) {
+  const styleMessages = await getMessages(codeStyle);
   return (
     <div className="flex min-h-screen flex-col bg-ground">
       <SiteHeader>
@@ -41,8 +46,8 @@ export default function CreatePage({ searchParams }: PageProps<"/[lang]/create">
             <CanceledNotice searchParams={searchParams} />
           </Suspense>
           <div className="rounded-card border border-line bg-surface p-6 sm:p-8">
-            <Suspense fallback={<CreateForm price={price} />}>
-              <FormWithCredits />
+            <Suspense fallback={<CreateForm price={price} styleMessages={styleMessages} sampleText={SAMPLE_QR_TEXT} />}>
+              <FormWithCredits styleMessages={styleMessages} />
             </Suspense>
           </div>
         </section>
@@ -82,17 +87,18 @@ async function CanceledNotice({ searchParams }: { searchParams: PageProps<"/[lan
 }
 
 /** Signed in with pack credits: the same form also offers "use 1 credit". */
-async function FormWithCredits() {
+async function FormWithCredits({ styleMessages }: { styleMessages: CodeStyleMessages }) {
   const user = await getCurrentUser();
   const count = user ? await creditBalance(user.id) : 0;
-  if (count === 0) return <CreateForm price={price} />;
+  const form = { price, styleMessages, sampleText: SAMPLE_QR_TEXT };
+  if (count === 0) return <CreateForm {...form} />;
   const [t, locale] = await Promise.all([getMessages(packsMessages), getLocale()]);
   const credits = {
     count,
     locale,
     t: { useCredit: t.credits.useCredit, making: t.credits.making, errors: t.credits.errors, destination: t.bulk.form.destination },
   };
-  return <CreateForm price={price} credits={credits} />;
+  return <CreateForm {...form} credits={credits} />;
 }
 
 async function PacksLink() {

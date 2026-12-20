@@ -6,6 +6,8 @@ import { plural, type Locale } from "@/modules/i18n";
 import type { PacksMessages } from "@/messages/packs";
 import { createWithCredit, startCheckout, type CreateState, type CreditState } from "./actions";
 import { buttonPrimary, buttonSecondary, inputClass } from "@/app/_components/site-chrome";
+import { CodeStyleField } from "@/app/_components/style/code-style-field";
+import type { CodeStyleMessages } from "@/messages/code-style";
 
 /** Shown only to a signed-in buyer who has pack credits. */
 export interface CreditOption {
@@ -14,7 +16,17 @@ export interface CreditOption {
   t: Pick<PacksMessages["credits"], "useCredit" | "making" | "errors"> & { destination: PacksMessages["bulk"]["form"]["destination"] };
 }
 
-export function CreateForm({ price, credits }: { price: string; credits?: CreditOption }) {
+export function CreateForm({
+  price,
+  styleMessages,
+  sampleText,
+  credits,
+}: {
+  price: string;
+  styleMessages: CodeStyleMessages;
+  sampleText: string;
+  credits?: CreditOption;
+}) {
   const [paid, action, pending] = useActionState<CreateState, FormData>(startCheckout, {});
   const [credit, creditAction, creditPending] = useActionState<CreditState, FormData>(createWithCredit, {});
   const creditError = credit.issue ? credits?.t.destination[credit.issue] : credit.error ? credits?.t.errors[credit.error] : undefined;
@@ -56,6 +68,9 @@ export function CreateForm({ price, credits }: { price: string; credits?: Credit
           className={inputClass}
         />
         <span className="text-sm text-muted">Only you see it, in your dashboard.</span>
+      </div>
+      <div className="border-t border-line pt-5">
+        <CodeStyleField name="style" sampleText={sampleText} t={styleMessages} note={styleMessages.sampleNote} />
       </div>
       <div className="flex flex-col gap-2">
         <label className="flex items-start gap-3 text-[15px] leading-snug text-ink-soft">
