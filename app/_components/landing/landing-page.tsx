@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import landing, { type LandingContent, type LandingSlug } from "@/messages/landing";
-import generator from "@/messages/generator";
+import landingCatalog, { type LandingContent, type LandingMessages, type LandingSlug } from "@/messages/landing";
+import generatorCatalog from "@/messages/generator";
 import codeStyle from "@/messages/code-style";
 import { getMessages } from "@/modules/i18n/server";
 import { languageAlternates } from "@/modules/i18n";
@@ -13,7 +13,7 @@ import { landingPath, LANDING_SLUGS } from "./slugs";
 
 const fill = (text: string) => text.replaceAll("{price}", site.permanentPrice);
 
-function page(slug: LandingSlug): LandingContent {
+function page(landing: LandingMessages, slug: LandingSlug): LandingContent {
   return landing.pages[slug];
 }
 
@@ -22,8 +22,8 @@ function languages(slug: LandingSlug): Record<string, string> {
   return languageAlternates(landingPath(slug));
 }
 
-export function landingMetadata(slug: LandingSlug): Metadata {
-  const content = page(slug);
+export async function landingMetadata(slug: LandingSlug): Promise<Metadata> {
+  const content = page(await getMessages(landingCatalog), slug);
   const title = `${fill(content.title)} | ${site.brandName}`;
   const description = fill(content.description);
   return {
@@ -45,7 +45,7 @@ function JsonLd({ data }: { data: object }) {
   );
 }
 
-function structuredData(slug: LandingSlug, content: LandingContent) {
+function structuredData(landing: LandingMessages, slug: LandingSlug, content: LandingContent) {
   const url = `${site.url}${landingPath(slug)}`;
   return [
     {
@@ -80,10 +80,11 @@ function structuredData(slug: LandingSlug, content: LandingContent) {
 }
 
 /** Links to every landing page, grouped. Used on landing pages and the home page. */
-export function LandingDirectory({ current }: { current?: LandingSlug }) {
+export async function LandingDirectory({ current }: { current?: LandingSlug }) {
+  const landing = await getMessages(landingCatalog);
   const groups: { heading: string; slugs: LandingSlug[] }[] = [
-    { heading: landing.typesHeading, slugs: LANDING_SLUGS.filter((slug) => page(slug).group === "type") },
-    { heading: landing.usesHeading, slugs: LANDING_SLUGS.filter((slug) => page(slug).group === "use") },
+    { heading: landing.typesHeading, slugs: LANDING_SLUGS.filter((slug) => page(landing, slug).group === "type") },
+    { heading: landing.usesHeading, slugs: LANDING_SLUGS.filter((slug) => page(landing, slug).group === "use") },
   ];
   return (
     <div className="flex flex-col gap-10">
@@ -99,7 +100,7 @@ export function LandingDirectory({ current }: { current?: LandingSlug }) {
                   aria-current={slug === current ? "page" : undefined}
                   className="flex min-h-12 items-center rounded-control border border-line bg-surface px-4 font-medium text-ink no-underline hover:border-ink aria-[current=page]:border-ink aria-[current=page]:bg-ground"
                 >
-                  {page(slug).nav}
+                  {page(landing, slug).nav}
                 </Link>
               </li>
             ))}
@@ -111,13 +112,17 @@ export function LandingDirectory({ current }: { current?: LandingSlug }) {
 }
 
 export async function LandingPage({ slug }: { slug: LandingSlug }) {
-  const content = page(slug);
-  const styleMessages = await getMessages(codeStyle);
+  const [landing, generator, styleMessages] = await Promise.all([
+    getMessages(landingCatalog),
+    getMessages(generatorCatalog),
+    getMessages(codeStyle),
+  ]);
+  const content = page(landing, slug);
   const kind = isKind(content.kind) ? content.kind : "website";
 
   return (
     <div className="flex min-h-screen flex-col bg-ground">
-      {structuredData(slug, content).map((data) => (
+      {structuredData(landing, slug, content).map((data) => (
         <JsonLd key={data["@type"]} data={data} />
       ))}
       <SiteHeader>

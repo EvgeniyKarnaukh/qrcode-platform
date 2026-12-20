@@ -1,5 +1,5 @@
 import Link from "next/link";
-import generatorMessages from "@/messages/generator";
+import generatorCatalog from "@/messages/generator";
 import { FreeGenerator, ShieldIcon } from "@/app/_components/free-generator";
 import { LandingDirectory } from "@/app/_components/landing/landing-page";
 import { site } from "@/app/_lib/site";
@@ -32,7 +32,12 @@ const FAQ = [
 ];
 
 export default async function Home() {
-  const [codex, styleMessages, to] = await Promise.all([getMessages(codexMessages), getMessages(codeStyle), getHref()]);
+  const [codex, generatorMessages, styleMessages, to] = await Promise.all([
+    getMessages(codexMessages),
+    getMessages(generatorCatalog),
+    getMessages(codeStyle),
+    getHref(),
+  ]);
   return (
     <div className="min-h-screen bg-ground">
       <SiteHeader>

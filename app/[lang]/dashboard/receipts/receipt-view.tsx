@@ -1,5 +1,5 @@
-import type emailMessages from "@/messages/emails/en";
-import type receiptMessages from "@/messages/receipts/en";
+import type { EmailMessages } from "@/messages/emails";
+import type { ReceiptMessages } from "@/messages/receipts";
 import { SELLER, type Receipt } from "@/modules/billing";
 import { buyerLines, fill, formatReceiptDate, receiptRows } from "@/modules/notifications";
 
@@ -12,8 +12,8 @@ export function ReceiptView({
 }: {
   receipt: Receipt;
   locale: string;
-  m: (typeof emailMessages)["receipt"];
-  t: typeof receiptMessages;
+  m: EmailMessages["receipt"];
+  t: ReceiptMessages;
 }) {
   const date = formatReceiptDate(receipt.paidAt, locale);
   const money = receiptRows(receipt, m, locale);
