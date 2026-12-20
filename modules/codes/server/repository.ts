@@ -16,6 +16,8 @@ export interface Code {
   paidAt: string | null;
   /** Design of the QR picture as stored; read it with parseQrStyle from qr-render. */
   style: unknown;
+  /** Owner's switch for scan counting (ADR 0008). The code works the same either way. */
+  analyticsEnabled: boolean;
   createdAt: string;
   updatedAt: string;
   /** Codes made together (bulk create, CSV import) share one batch id. */
@@ -32,12 +34,14 @@ export interface CodeRow {
   status: Code["status"];
   paid_at: string | null;
   style: unknown;
+  analytics_enabled: boolean;
   created_at: string;
   updated_at: string;
   batch_id: string | null;
 }
 
-export const COLUMNS = "id, slug, owner_id, name, content_type, destination, status, paid_at, style, created_at, updated_at, batch_id";
+export const COLUMNS =
+  "id, slug, owner_id, name, content_type, destination, status, paid_at, style, analytics_enabled, created_at, updated_at, batch_id";
 
 export function fromRow(row: CodeRow): Code {
   return {
@@ -50,6 +54,7 @@ export function fromRow(row: CodeRow): Code {
     status: row.status,
     paidAt: row.paid_at,
     style: row.style,
+    analyticsEnabled: row.analytics_enabled ?? true,
     createdAt: row.created_at,
     updatedAt: row.updated_at,
     batchId: row.batch_id,
@@ -67,6 +72,8 @@ export function toRedirectRecord(code: Code): RedirectRecord | null {
     contentType: code.contentType,
     destination: code.destination,
     updatedAt: code.updatedAt,
+    // Only written when off, so records of codes that count scans stay as before.
+    ...(code.analyticsEnabled === false ? { analytics: false as const } : {}),
   };
 }
 
@@ -213,7 +220,8 @@ type OwnerChange =
   | { destination: string; name: string | null }
   | { status: "active" | "archived" }
   /** Picture only: no effect on where the code leads. */
-  | { style: object | null };
+  | { style: object | null }
+  | { analytics_enabled: boolean };
 
 /**
  * Changes made by the owner in the dashboard. Archive and unarchive only switch

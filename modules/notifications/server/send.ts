@@ -16,6 +16,8 @@ export interface OutgoingEmail {
   html: string;
   text: string;
   replyTo?: string;
+  /** Extra headers, such as List-Unsubscribe for the weekly digest. */
+  headers?: Record<string, string>;
   attachments?: EmailAttachment[];
   /** Same key = same email: Resend drops a repeat within 24 hours. */
   idempotencyKey?: string;
@@ -55,6 +57,7 @@ export async function sendEmail(email: OutgoingEmail): Promise<SendResult> {
       html: email.html,
       text: email.text,
       reply_to: email.replyTo ? [email.replyTo] : undefined,
+      headers: email.headers,
       attachments: email.attachments?.map((file) => ({
         filename: file.filename,
         content: Buffer.isBuffer(file.content) ? file.content.toString("base64") : Buffer.from(file.content).toString("base64"),

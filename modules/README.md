@@ -23,8 +23,9 @@ Rules (enforced by ESLint where possible):
 | portability | 1 | export of codes and orders as CSV/JSON (codex rule 5) |
 | safety | 1 | Google link checks, abuse reports (24 h), pause/restore log, daily recheck (ADR 0007) |
 | admin | 1 | /admin overview and read-only lists; changes codes only through safety |
+| analytics | 1 | scan counts by day/country/device (ADR 0008), stats page, weekly digest |
 | notifications | 1 | branded email blocks, Resend sender, PNG for emails, Supabase sign-in templates |
-| analytics, ui | 1 | planned |
+| ui | 1 | planned |
 | migration | 2 | planned |
 | entitlements | 3 | planned |
 | workspaces | 4 | planned |

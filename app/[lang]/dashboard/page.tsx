@@ -3,8 +3,12 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import receiptMessages from "@/messages/receipts/en";
+import { getScanTotals } from "@/modules/analytics/server";
 import { getCurrentUser } from "@/modules/auth/server";
 import { finishCodesPaidWithCredits } from "@/modules/bulk/server";
+import { plural } from "@/modules/i18n";
+import { getHref, getLocale } from "@/modules/i18n/server";
+import analyticsMessages from "@/messages/analytics";
 import { listCodesForOwner, shortLinkPartsFor } from "@/modules/codes/server";
 import { getMessages } from "@/modules/i18n/server";
 import { parseQrStyle } from "@/modules/qr-render";
@@ -53,10 +57,14 @@ async function Codes() {
   if (!user) redirect("/login?next=/dashboard");
   // Finishes codes paid with a credit whose request was cut off midway.
   await finishCodesPaidWithCredits(user.id);
-  const [codes, origin, styleMessages] = await Promise.all([
+  const [codes, origin, styleMessages, scans, ta, locale, to] = await Promise.all([
     listCodesForOwner(user.id),
     requestOrigin(),
     getMessages(codeStyle),
+    getScanTotals(user.id, 30),
+    getMessages(analyticsMessages),
+    getLocale(),
+    getHref(),
   ]);
   const visible = codes.filter((c) => c.status !== "archived");
   const archived = codes.filter((c) => c.status === "archived");
@@ -86,6 +94,11 @@ async function Codes() {
     ...shortLinkPartsFor(origin, c.slug),
     style: parseQrStyle(c.style),
     createdAt: c.createdAt,
+    scans: {
+      label: c.analyticsEnabled ? plural(locale, scans.get(c.id) ?? 0, ta.cardScans) : ta.cardCountingOff,
+      href: to(`/dashboard/scans/${c.id}`),
+      linkText: ta.cardStats,
+    },
   });
 
   return (
