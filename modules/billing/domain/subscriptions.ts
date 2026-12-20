@@ -66,3 +66,28 @@ export function codesForInvoice(input: {
 /** Stripe statuses in which a subscription still holds the customer's place (no second checkout). */
 const OPEN_STATUSES = new Set(["active", "trialing", "past_due", "incomplete", "unpaid", "paused"]);
 export const isOpenSubscriptionStatus = (status: string) => OPEN_STATUSES.has(status);
+
+const RENEWING_STATUSES = new Set(["active", "trialing", "past_due"]);
+
+/**
+ * Whether to send the reminder before a renewal (codex rule 3) and its once-only key.
+ * No reminder when nothing will be charged: the plan is set to end, it is not open, or the amount is 0.
+ */
+export function renewalReminder(input: {
+  subscriptionId: string;
+  status: string;
+  cancelAtPeriodEnd: boolean;
+  amountDue: number;
+  currency: string | null;
+  /** Unix seconds of the planned charge. */
+  chargeAt: number | null;
+}): { key: string; chargeAt: string; amount: number; currency: string } | null {
+  if (input.cancelAtPeriodEnd || !RENEWING_STATUSES.has(input.status)) return null;
+  if (!(input.amountDue > 0) || !input.currency || !input.chargeAt) return null;
+  return {
+    key: `renewal-${input.subscriptionId}-${input.chargeAt}`,
+    chargeAt: new Date(input.chargeAt * 1000).toISOString(),
+    amount: input.amountDue,
+    currency: input.currency,
+  };
+}

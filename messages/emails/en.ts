@@ -63,6 +63,20 @@ const en = {
     view: "View or print this receipt",
     refunded: "This order was refunded.",
   },
+  /** Sent a few days before every subscription renewal (codex rule 3). */
+  renewal: {
+    subject: "Your {plan} plan renews on {date}: {amount}",
+    preheader: "A reminder before we charge you. Nothing changes for your codes either way.",
+    heading: "Your plan renews soon",
+    intro: "On {date} we will charge {amount} for your {plan} plan ({period}). If you want to keep it, there is nothing to do.",
+    cancel: "Want to stop or change it? Cancel or switch in your dashboard before {date}. Every code you made keeps working either way; only the plan tools stop.",
+    planLabel: "Plan",
+    amountLabel: "Amount",
+    dateLabel: "Charge date",
+    periods: { monthly: "monthly", yearly: "yearly" },
+    plans: { business: "Business", agency: "Agency" },
+    cta: "Manage or cancel",
+  },
   auth: {
     magicLinkSubject: "Your sign-in link for Lifetime QR Code",
     magicLinkPreheader: "One click and you are in. The link works once.",
