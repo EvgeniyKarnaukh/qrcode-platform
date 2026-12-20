@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
-import receiptMessages from "@/messages/receipts/en";
+import receiptCatalog from "@/messages/receipts";
 import { getScanTotals } from "@/modules/analytics/server";
 import { getCurrentUser } from "@/modules/auth/server";
 import { finishCodesPaidWithCredits } from "@/modules/bulk/server";
@@ -24,7 +24,8 @@ export const metadata: Metadata = {
   robots: { index: false },
 };
 
-export default function DashboardPage() {
+export default async function DashboardPage() {
+  const receiptMessages = await getMessages(receiptCatalog);
   return (
     <div className="flex min-h-screen flex-col bg-ground">
       <SiteHeader>

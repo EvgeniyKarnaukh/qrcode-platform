@@ -2,19 +2,21 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
-import emailMessages from "@/messages/emails/en";
-import t from "@/messages/receipts/en";
+import emailCatalog from "@/messages/emails";
+import receiptCatalog from "@/messages/receipts";
+import { getLocale, getMessages } from "@/modules/i18n/server";
 import { getCurrentUser } from "@/modules/auth/server";
 import { listReceiptsForUser } from "@/modules/billing/server";
 import { formatMoney, formatReceiptDate, receiptItemLabel } from "@/modules/notifications";
 import { navLinkClass, SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
 
-export const metadata: Metadata = {
-  title: t.listMetaTitle,
-  robots: { index: false },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getMessages(receiptCatalog);
+  return { title: t.listMetaTitle, robots: { index: false } };
+}
 
-export default function ReceiptsPage() {
+export default async function ReceiptsPage() {
+  const t = await getMessages(receiptCatalog);
   return (
     <div className="flex min-h-screen flex-col bg-ground">
       <SiteHeader>
@@ -35,11 +37,11 @@ export default function ReceiptsPage() {
 }
 
 async function List() {
+  const [t, emailMessages, locale] = await Promise.all([getMessages(receiptCatalog), getMessages(emailCatalog), getLocale()]);
   const user = await getCurrentUser();
   if (!user) redirect("/login?next=/dashboard/receipts");
   const receipts = await listReceiptsForUser(user.id);
   if (receipts.length === 0) return <p className="text-muted">{t.empty}</p>;
-  const locale = "en";
   return (
     <ul className="flex flex-col divide-y divide-line rounded-card border border-line bg-surface">
       {receipts.map(({ orderId, receipt }) => (

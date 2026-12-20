@@ -1,7 +1,8 @@
+import { defineMessages, type Messages } from "@/modules/i18n";
 import en from "./en.ts";
 
-/** Until the i18n module lands this namespace is English only; it then becomes defineMessages(en, {}). */
-export type LandingMessages = typeof en;
+export type LandingMessages = Messages<typeof en>;
 export type LandingSlug = keyof typeof en.pages;
-export type { LandingContent, LandingSection } from "./en.ts";
-export default en;
+export type LandingContent = LandingMessages["pages"][LandingSlug];
+export type { LandingSection } from "./en.ts";
+export default defineMessages(en, {});

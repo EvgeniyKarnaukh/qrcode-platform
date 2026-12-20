@@ -2,20 +2,22 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
-import emailMessages from "@/messages/emails/en";
-import t from "@/messages/receipts/en";
+import emailCatalog from "@/messages/emails";
+import receiptCatalog from "@/messages/receipts";
+import { getLocale, getMessages } from "@/modules/i18n/server";
 import { getCurrentUser } from "@/modules/auth/server";
 import { getReceiptForUser } from "@/modules/billing/server";
 import { navLinkClass, SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
 import { PrintButton } from "../print-button";
 import { ReceiptView } from "../receipt-view";
 
-export const metadata: Metadata = {
-  title: t.listMetaTitle,
-  robots: { index: false },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getMessages(receiptCatalog);
+  return { title: t.listMetaTitle, robots: { index: false } };
+}
 
-export default function ReceiptPage({ params }: PageProps<"/[lang]/dashboard/receipts/[orderId]">) {
+export default async function ReceiptPage({ params }: PageProps<"/[lang]/dashboard/receipts/[orderId]">) {
+  const t = await getMessages(receiptCatalog);
   return (
     <div className="flex min-h-screen flex-col bg-ground print:bg-white">
       <div className="print:hidden">
@@ -39,6 +41,7 @@ export default function ReceiptPage({ params }: PageProps<"/[lang]/dashboard/rec
 
 async function Receipt({ params }: { params: PageProps<"/[lang]/dashboard/receipts/[orderId]">["params"] }) {
   const { orderId } = await params;
+  const [t, emailMessages, locale] = await Promise.all([getMessages(receiptCatalog), getMessages(emailCatalog), getLocale()]);
   const user = await getCurrentUser();
   if (!user) redirect(`/login?next=${encodeURIComponent(`/dashboard/receipts/${orderId}`)}`);
   const receipt = await getReceiptForUser(orderId, user.id);
@@ -48,7 +51,7 @@ async function Receipt({ params }: { params: PageProps<"/[lang]/dashboard/receip
       <div className="flex justify-end print:hidden">
         <PrintButton label={t.print} />
       </div>
-      <ReceiptView receipt={receipt} locale="en" m={emailMessages.receipt} t={t} />
+      <ReceiptView receipt={receipt} locale={locale} m={emailMessages.receipt} t={t} />
     </>
   );
 }
