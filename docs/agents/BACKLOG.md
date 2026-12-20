@@ -42,7 +42,7 @@ How to read it:
 | L-11 | Security review and load test on staging | claude | queued | L-04 | 27 Dec | |
 | L-12 | Production: Supabase Pro, live Stripe, regression, go/no-go | claude | queued | founder: spend 28–30 Dec | 30 Dec | |
 | L-13 | Custom domain for customers (stretch) | claude | queued | L-03 | 28 Dec | |
-| L-14 | HIGH: Date.now() during prerender of signed-in pages (Supabase session) | claude | done | — | 20 Dec | #23 |
+| L-14 | HIGH: Date.now() during prerender of signed-in pages (Supabase session) | claude | done | — | 20 Dec | #23, #26 |
 
 ---
 
@@ -107,6 +107,11 @@ How to read it:
      one form of address (Sie / vous / usted), packs = "Pakete"; translate VAT (MwSt. / TVA / IVA);
      local price format (`29 €`, `19,90 €`). Full proofreading pass of de, fr, es.
   4. Add "Round 2" to `docs/agents/reports/C-02.md` with the fixes and CI Lighthouse numbers.
+- **Review (round 2):** items 1 and 3 accepted. Still blocking: Lighthouse `/login` performance 0.93,
+  LCP 3159 ms (passes on `main`). Compare the Lighthouse artifacts of this PR and `main`. Suspects:
+  `language-switcher.tsx` pulls `@/modules/i18n` into the client bundle (pass ready-made URLs from the
+  server, keep the client part minimal); the switcher renders twice (header and footer). Add CI
+  Lighthouse numbers for all 5 pages to "Round 3".
 
 ### C-03 · Dashboard search, folders and tags
 - **Owner:** codex · **Status:** queued · **Plan:** Т06 · **Due:** 23 Dec
