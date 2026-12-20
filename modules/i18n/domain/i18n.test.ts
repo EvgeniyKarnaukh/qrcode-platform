@@ -1,0 +1,58 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { format, formatParts, formatPrice, plural } from "./format.ts";
+import { href, isLocale, languageAlternates, splitLocale } from "./locales.ts";
+import { defineMessages, mergeFallback } from "./messages.ts";
+
+test("English paths have no prefix", () => {
+  assert.equal(href("en", "/create"), "/create");
+  assert.equal(href("en", "pricing"), "/pricing");
+  assert.equal(href("en", "/"), "/");
+});
+
+test("splitLocale treats unknown prefixes as English paths", () => {
+  assert.deepEqual(splitLocale("/create"), { locale: "en", path: "/create", prefixed: false });
+  assert.deepEqual(splitLocale("/en"), { locale: "en", path: "/", prefixed: true });
+  assert.deepEqual(splitLocale("/en/create/done"), { locale: "en", path: "/create/done", prefixed: true });
+  assert.deepEqual(splitLocale("/english"), { locale: "en", path: "/english", prefixed: false });
+  assert.equal(isLocale("xx"), false);
+});
+
+test("hreflang alternates include x-default", () => {
+  assert.deepEqual(languageAlternates("/pricing"), { en: "/pricing", "x-default": "/pricing" });
+});
+
+test("format fills placeholders and keeps unknown ones visible", () => {
+  assert.equal(format("Buy {count} codes for {price}", { count: 10, price: "€199" }), "Buy 10 codes for €199");
+  assert.equal(format("Hi {name}", {}), "Hi {name}");
+});
+
+test("plural picks the form by count", () => {
+  const forms = { one: "{count} code", other: "{count} codes" };
+  assert.equal(plural("en", 1, forms), "1 code");
+  assert.equal(plural("en", 1000, forms), "1,000 codes");
+  assert.equal(plural("en", 0, { ...forms, zero: "No codes yet" }), "No codes yet");
+  assert.equal(plural("en", 0, forms), "0 codes");
+});
+
+test("prices drop cents only when whole", () => {
+  assert.equal(formatPrice("en", 2900), "€29");
+  assert.equal(formatPrice("en", 1990), "€19.90");
+});
+
+test("a partial translation falls back to English key by key", () => {
+  const en = { title: "Pricing", nav: { home: "Home", codes: "My codes" }, list: ["a", "b"] };
+  const merged = mergeFallback(en, { nav: { home: "Startseite" }, list: ["x"] });
+  assert.deepEqual(merged, { title: "Pricing", nav: { home: "Startseite", codes: "My codes" }, list: ["x"] });
+  assert.deepEqual(mergeFallback(en, { title: 5 }), en);
+});
+
+test("a catalog without a translation returns English", async () => {
+  const catalog = defineMessages({ hello: "Hello" });
+  assert.equal((await catalog.load("en")).hello, "Hello");
+});
+
+test("formatParts keeps rich values inside one sentence", () => {
+  const bold = { tag: "strong" };
+  assert.deepEqual(formatParts("Sent to {email}. Open it.", { email: bold }), ["Sent to ", bold, ". Open it."]);
+});

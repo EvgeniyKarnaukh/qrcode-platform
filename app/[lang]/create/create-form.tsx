@@ -1,0 +1,124 @@
+"use client";
+
+import Link from "next/link";
+import { useActionState } from "react";
+import { plural, type Locale } from "@/modules/i18n";
+import type { PacksMessages } from "@/messages/packs";
+import { createWithCredit, startCheckout, type CreateState, type CreditState } from "./actions";
+import { buttonPrimary, buttonSecondary, inputClass } from "@/app/_components/site-chrome";
+import { CodeStyleField } from "@/app/_components/style/code-style-field";
+import type { CodeStyleMessages } from "@/messages/code-style";
+
+/** Shown only to a signed-in buyer who has pack credits. */
+export interface CreditOption {
+  count: number;
+  locale: Locale;
+  t: Pick<PacksMessages["credits"], "useCredit" | "making" | "errors"> & { destination: PacksMessages["bulk"]["form"]["destination"] };
+}
+
+export function CreateForm({
+  price,
+  styleMessages,
+  sampleText,
+  credits,
+}: {
+  price: string;
+  styleMessages: CodeStyleMessages;
+  sampleText: string;
+  credits?: CreditOption;
+}) {
+  const [paid, action, pending] = useActionState<CreateState, FormData>(startCheckout, {});
+  const [credit, creditAction, creditPending] = useActionState<CreditState, FormData>(createWithCredit, {});
+  const creditError = credit.issue ? credits?.t.destination[credit.issue] : credit.error ? credits?.t.errors[credit.error] : undefined;
+  // Show whichever form action ran last with a problem.
+  const state = creditError ? { error: creditError, destination: credit.destination, name: credit.name } : paid;
+  return (
+    <form action={action} className="flex flex-col gap-5" noValidate>
+      <div className="flex flex-col gap-2">
+        <label htmlFor="destination" className="text-sm font-medium">
+          Link the code opens
+        </label>
+        <input
+          id="destination"
+          name="destination"
+          type="url"
+          inputMode="url"
+          autoComplete="url"
+          required
+          placeholder="https://yourcafe.com/menu"
+          defaultValue={state.destination}
+          aria-invalid={Boolean(state.error)}
+          aria-describedby="destination-help"
+          className={inputClass}
+        />
+        <span id="destination-help" className={`text-sm ${state.error ? "text-alert" : "text-muted"}`} role="status">
+          {state.error ?? "You can change it any time after printing."}
+        </span>
+      </div>
+      <div className="flex flex-col gap-2">
+        <label htmlFor="name" className="text-sm font-medium">
+          Name (optional)
+        </label>
+        <input
+          id="name"
+          name="name"
+          maxLength={120}
+          placeholder="Table cards, Dublin"
+          defaultValue={state.name}
+          className={inputClass}
+        />
+        <span className="text-sm text-muted">Only you see it, in your dashboard.</span>
+      </div>
+      <div className="border-t border-line pt-5">
+        <CodeStyleField name="style" sampleText={sampleText} t={styleMessages} note={styleMessages.sampleNote} />
+      </div>
+      <div className="flex flex-col gap-2">
+        <label className="flex items-start gap-3 text-[15px] leading-snug text-ink-soft">
+          <input
+            type="checkbox"
+            name="consent"
+            required
+            aria-invalid={Boolean(state.consentError)}
+            aria-describedby="consent-error"
+            className="mt-0.5 size-5 flex-none accent-evergreen"
+          />
+          <span>
+            Deliver my code right away. I understand the 14-day statutory withdrawal right ends once it is delivered.
+            I accept the{" "}
+            <Link href="/terms" className="text-evergreen-deep underline underline-offset-4">
+              Terms
+            </Link>{" "}
+            and the{" "}
+            <Link href="/refund-policy" className="text-evergreen-deep underline underline-offset-4">
+              refund policy
+            </Link>
+            .
+          </span>
+        </label>
+        {state.consentError && (
+          <span id="consent-error" className="text-sm text-alert" role="status">
+            {state.consentError}
+          </span>
+        )}
+      </div>
+      {credits && credits.count > 0 ? (
+        <>
+          <input type="hidden" name="lang" value={credits.locale} />
+          <button type="submit" formAction={creditAction} disabled={pending || creditPending} className={buttonPrimary}>
+            {creditPending ? credits.t.making : plural(credits.locale, credits.count, credits.t.useCredit)}
+          </button>
+        </>
+      ) : null}
+      <button
+        type="submit"
+        disabled={pending || creditPending}
+        className={credits && credits.count > 0 ? buttonSecondary : buttonPrimary}
+      >
+        {pending ? "Opening secure payment…" : `Pay ${price} and get my code`}
+      </button>
+      <p className="text-sm text-muted">
+        One-time payment, VAT included. Card, Apple Pay or Google Pay through Stripe. No subscription.
+      </p>
+    </form>
+  );
+}

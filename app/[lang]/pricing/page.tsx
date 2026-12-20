@@ -1,0 +1,100 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { SKUS } from "@/modules/billing";
+import { formatPrice, languageAlternates } from "@/modules/i18n";
+import { getHref, getLocale, getMessages } from "@/modules/i18n/server";
+import messages from "@/messages/pricing";
+import type { WaitlistPlan } from "@/modules/marketing";
+import { navLinkClass, SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
+import { ShieldIcon } from "@/app/_components/free-generator";
+import { PlanChooser } from "./plan-chooser";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getMessages(messages);
+  return {
+    title: t.meta.title,
+    description: t.meta.description,
+    alternates: { canonical: "/pricing", languages: languageAlternates("/pricing") },
+  };
+}
+
+const single = SKUS.permanent_single;
+
+/** A pack goes on sale as soon as billing has a product with that many codes. */
+function packLinks(to: (path: string) => string): Partial<Record<WaitlistPlan, string>> {
+  const links: Partial<Record<WaitlistPlan, string>> = {};
+  for (const [sku, item] of Object.entries(SKUS)) {
+    const codes = item.codes as number;
+    if (codes === 10) links.pack_10 = to(`/packs#${sku}`);
+    if (codes === 50) links.pack_50 = to(`/packs#${sku}`);
+  }
+  return links;
+}
+
+export default async function PricingPage() {
+  const [t, to, locale] = await Promise.all([getMessages(messages), getHref(), getLocale()]);
+  return (
+    <div className="flex min-h-screen flex-col bg-ground">
+      <SiteHeader>
+        <Link href={to("/pricing")} aria-current="page" className={`${navLinkClass} font-semibold underline underline-offset-6`}>
+          {t.nav.pricing}
+        </Link>
+        <Link href={to("/")} className={navLinkClass}>
+          {t.nav.freeGenerator}
+        </Link>
+        <Link href={to("/dashboard")} className={navLinkClass}>
+          {t.nav.myCodes}
+        </Link>
+      </SiteHeader>
+
+      <main className="mx-auto flex w-full max-w-[1200px] flex-col gap-16 px-6 pt-14 pb-24">
+        <div className="flex flex-col items-center gap-4 text-center">
+          <h1 className="font-display text-[40px] leading-[1.05] font-semibold tracking-tight sm:text-[56px]">
+            {t.hero.title}
+          </h1>
+          <p className="max-w-[600px] text-lg text-muted">
+            {t.hero.lead}
+          </p>
+        </div>
+
+        <PlanChooser
+          singlePrice={formatPrice(locale, single.amount, single.currency.toUpperCase())}
+          packLinks={packLinks(to)}
+          hrefs={{ create: to("/create"), privacy: to("/privacy") }}
+          t={{ packs: t.packs, subs: t.subs, waitlist: t.waitlist }}
+        />
+
+        <section className="flex items-start gap-4 rounded-card bg-evergreen-soft p-7 sm:p-8">
+          <span className="flex-none text-evergreen-deep">
+            <ShieldIcon size={32} />
+          </span>
+          <div className="flex flex-col gap-1.5">
+            <h2 className="font-display text-2xl font-semibold text-evergreen-deep">
+              {t.promise.title}
+            </h2>
+            <p className="text-evergreen-ink">
+              {t.promise.text}{" "}
+              <Link href={to("/codex")} className="text-evergreen-ink">
+                {t.promise.rulesLink}
+              </Link>
+              .
+            </p>
+          </div>
+        </section>
+
+        <section aria-labelledby="pfaq" className="mx-auto flex w-full max-w-[800px] flex-col gap-2">
+          <h2 id="pfaq" className="mb-2 font-display text-[26px] font-semibold sm:text-[28px]">
+            {t.faq.title}
+          </h2>
+          {t.faq.items.map((item) => (
+            <details key={item.q} className="border-b border-line py-4">
+              <summary className="cursor-pointer text-[17px] font-semibold">{item.q}</summary>
+              <p className="mt-3 text-muted">{item.a}</p>
+            </details>
+          ))}
+        </section>
+      </main>
+      <SiteFooter />
+    </div>
+  );
+}

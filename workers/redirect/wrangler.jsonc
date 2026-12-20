@@ -18,6 +18,9 @@
       "name": "qrcode-redirect",
       "vars": { "ORIGIN_URL": "https://lifetimeqrcode.com", "SHORT_HOSTS": "ltqr.net" },
       "routes": [{ "pattern": "ltqr.net", "custom_domain": true }],
+      // Edge sync jobs (ADR 0006): retry queue every 10 minutes, reconciliation daily as a backup to Vercel Cron.
+      // Needs: wrangler secret put CRON_SECRET --env production (same value as CRON_SECRET in Vercel).
+      "triggers": { "crons": ["*/10 * * * *", "47 3 * * *"] },
       "kv_namespaces": [{ "binding": "CODES", "id": "c4c4a97304be4a48a86d9c31a87e4796" }],
       "queues": { "producers": [{ "binding": "SCANS", "queue": "qrcode-scans" }] }
     }

@@ -1,0 +1,83 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { listOrdersForAdmin, type AdminOrder } from "@/modules/billing/server";
+import { format, formatPrice } from "@/modules/i18n";
+import adminMessages from "@/messages/admin";
+import { AdminPage, fieldClass, formatWhen, Pager, pageNumber, searchValue, smallButton, tableClass } from "../_lib/frame";
+
+export const metadata: Metadata = { title: adminMessages.en.metaTitle, robots: { index: false, follow: false } };
+
+const STATUSES: AdminOrder["status"][] = ["paid", "open", "refunded", "disputed", "expired"];
+const PER_PAGE = 50;
+
+export default function AdminOrdersPage({ searchParams }: PageProps<"/[lang]/admin/orders">) {
+  return (
+    <AdminPage section="orders">
+      {async ({ t }) => {
+        const sp = await searchParams;
+        const search = searchValue(sp.q);
+        const status = STATUSES.find((s) => s === sp.status) ?? "all";
+        const page = pageNumber(sp.page);
+        const { orders, total } = await listOrdersForAdmin({ search, status, limit: PER_PAGE, offset: (page - 1) * PER_PAGE });
+        const o = t.orders;
+        const qs = (p: number) =>
+          `/admin/orders?${new URLSearchParams({ ...(search && { q: search }), ...(status !== "all" && { status }), page: String(p) })}`;
+        return (
+          <>
+            <h1 className="font-display text-3xl font-semibold">{o.title}</h1>
+            <form className="flex flex-wrap gap-2" action="/admin/orders">
+              <input name="q" defaultValue={search} placeholder={o.searchPlaceholder} className={`${fieldClass} min-w-64 flex-1`} />
+              <select name="status" defaultValue={status} className={fieldClass}>
+                <option value="all">{o.allStatuses}</option>
+                {STATUSES.map((s) => (
+                  <option key={s} value={s}>
+                    {o.statuses[s]}
+                  </option>
+                ))}
+              </select>
+              <button type="submit" className={smallButton}>
+                {t.codes.search}
+              </button>
+            </form>
+            <p className="text-sm text-muted">{format(o.total, { count: total })}</p>
+            {orders.length === 0 ? (
+              <p className="text-muted">{o.empty}</p>
+            ) : (
+              <div className="overflow-x-auto rounded-card border border-line bg-surface">
+                <table className={tableClass}>
+                  <thead>
+                    <tr>
+                      <th>{o.when}</th>
+                      <th>{o.buyer}</th>
+                      <th>{o.product}</th>
+                      <th>{o.amount}</th>
+                      <th>{o.status}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {orders.map((order) => (
+                      <tr key={order.id}>
+                        <td className="whitespace-nowrap">{formatWhen(order.createdAt)}</td>
+                        <td className="break-all">{order.email ?? "—"}</td>
+                        <td>
+                          {order.codeId ? <Link href={`/admin/codes/${order.codeId}`}>{order.sku}</Link> : order.sku} ×{order.quantity}
+                        </td>
+                        <td className="whitespace-nowrap">
+                          {order.amountTotal != null ? formatPrice("en", order.amountTotal, (order.currency ?? "eur").toUpperCase()) : "—"}
+                        </td>
+                        <td>
+                          {o.statuses[order.status]} <span className="text-sm text-muted">· {order.livemode ? o.live : o.test}</span>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+            <Pager page={page} total={total} perPage={PER_PAGE} baseHref={qs} t={t.codes} />
+          </>
+        );
+      }}
+    </AdminPage>
+  );
+}

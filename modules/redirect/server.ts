@@ -1,2 +1,9 @@
 /** redirect (server only): keeps the edge copy of each code in Cloudflare KV. */
-export { publishRedirectRecord } from "./server/edge-sync.ts";
+export type { EdgeWriteResult } from "./server/edge-sync.ts";
+export {
+  isEdgeConfigured,
+  listEdgeRecords,
+  publishRedirectRecord,
+  stampEdgeHealth,
+  writeRedirectRecords,
+} from "./server/edge-sync.ts";

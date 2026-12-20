@@ -4,7 +4,16 @@ import jsQR from "jsqr";
 import { createMatrix, QUIET_ZONE, type QrMatrix } from "./matrix.ts";
 import { matrixToSvg } from "./svg.ts";
 import { contrastRatio, getColorIssue } from "./contrast.ts";
-import { buildContactPayload, buildWhatsAppPayload, buildWifiPayload } from "./payload.ts";
+import {
+  buildContactPayload,
+  buildEmailPayload,
+  buildLocationPayload,
+  buildPhonePayload,
+  buildSmsPayload,
+  buildTextPayload,
+  buildWhatsAppPayload,
+  buildWifiPayload,
+} from "./payload.ts";
 
 /** Rasterises a matrix the way the PNG download does and reads it back with a real decoder. */
 function decode(matrix: QrMatrix): string | null {
@@ -69,7 +78,7 @@ test("contact card is a valid vCard 3.0", () => {
       "VERSION:3.0",
       "N:Byrne;Anna;;;",
       "FN:Anna Byrne",
-      "ORG:Byrne\\, Sons\; Co",
+      "ORG:Byrne\\, Sons\\; Co",
       "TEL;TYPE=CELL:+353871234567",
       "EMAIL:anna@example.ie",
       "URL:https://example.ie",
@@ -110,4 +119,45 @@ test("colour checks catch unscannable combinations", () => {
   assert.equal(getColorIssue("#141B2B", "#FFFFFF"), null);
   assert.equal(getColorIssue("#BBBBBB", "#FFFFFF"), "low-contrast");
   assert.equal(getColorIssue("#FFFFFF", "#141B2B"), "inverted");
+});
+
+test("text code keeps the text exactly, line breaks included", () => {
+  assert.deepEqual(buildTextPayload("  "), { ok: false, issue: "text-empty" });
+  const result = buildTextPayload("Door code 4512\nFloor 2");
+  assert.deepEqual(result, { ok: true, text: "Door code 4512\nFloor 2" });
+  if (result.ok) assert.equal(decode(createMatrix(result.text)), result.text);
+});
+
+test("email code is a mailto link with encoded subject and body", () => {
+  assert.deepEqual(buildEmailPayload({ to: "", subject: "", body: "" }), { ok: false, issue: "email-empty" });
+  assert.deepEqual(buildEmailPayload({ to: "anna@", subject: "", body: "" }), { ok: false, issue: "email-invalid" });
+  const result = buildEmailPayload({ to: "anna@example.ie", subject: "Table for 2 & more", body: "Hi,\nFriday?" });
+  assert.deepEqual(result, {
+    ok: true,
+    text: "mailto:anna@example.ie?subject=Table%20for%202%20%26%20more&body=Hi%2C%0D%0AFriday%3F",
+  });
+  if (result.ok) assert.equal(decode(createMatrix(result.text)), result.text);
+});
+
+test("phone code is a tel link with digits only", () => {
+  assert.deepEqual(buildPhonePayload({ phone: "+353 (87) 123-4567" }), { ok: true, text: "tel:+353871234567" });
+  assert.deepEqual(buildPhonePayload({ phone: "12" }), { ok: false, issue: "phone-invalid" });
+});
+
+test("SMS code opens messages with number and text", () => {
+  assert.deepEqual(buildSmsPayload({ phone: "+44 7700 900123", message: " STOP " }), {
+    ok: true,
+    text: "SMSTO:+447700900123:STOP",
+  });
+  assert.deepEqual(buildSmsPayload({ phone: "50505", message: "" }), { ok: true, text: "SMSTO:50505" });
+  assert.deepEqual(buildSmsPayload({ phone: "", message: "Hi" }), { ok: false, issue: "phone-invalid" });
+});
+
+test("location code accepts a pasted pair or two fields and opens a maps link", () => {
+  const expected = { ok: true, text: "https://www.google.com/maps/search/?api=1&query=53.349805,-6.26031" };
+  assert.deepEqual(buildLocationPayload({ latitude: "53.3498053, -6.2603097", longitude: "" }), expected);
+  assert.deepEqual(buildLocationPayload({ latitude: "53,3498053", longitude: "-6,2603097" }), expected);
+  assert.deepEqual(buildLocationPayload({ latitude: "91", longitude: "0" }), { ok: false, issue: "latitude-invalid" });
+  assert.deepEqual(buildLocationPayload({ latitude: "10", longitude: "abc" }), { ok: false, issue: "longitude-invalid" });
+  if (expected.ok) assert.equal(decode(createMatrix(expected.text)), expected.text);
 });

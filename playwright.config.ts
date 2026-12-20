@@ -1,0 +1,40 @@
+import { defineConfig, devices } from "@playwright/test";
+
+/**
+ * End-to-end tests: buy → download → sign in → edit → scan, against a local
+ * Supabase (supabase start) and a fake Stripe (e2e/fake-stripe.mjs).
+ * CI: .github/workflows/e2e.yml. Locally: see e2e/README.md.
+ */
+const PORT = 3000;
+
+export default defineConfig({
+  testDir: "e2e",
+  fullyParallel: false,
+  workers: 1,
+  retries: process.env.CI ? 1 : 0,
+  forbidOnly: Boolean(process.env.CI),
+  reporter: process.env.CI ? [["list"], ["html", { open: "never" }]] : "list",
+  timeout: 60_000,
+  use: {
+    baseURL: `http://localhost:${PORT}`,
+    trace: "off",
+    screenshot: "only-on-failure",
+  },
+  projects: [
+    { name: "desktop", use: { ...devices["Desktop Chrome"] } },
+    { name: "mobile", use: { ...devices["Pixel 7"] } },
+  ],
+  webServer: [
+    {
+      command: "node e2e/fake-stripe.mjs",
+      url: "http://localhost:12111/v1/prices",
+      reuseExistingServer: !process.env.CI,
+    },
+    {
+      command: process.env.E2E_SKIP_BUILD ? "pnpm start" : "pnpm build && pnpm start",
+      url: `http://localhost:${PORT}/`,
+      timeout: 240_000,
+      reuseExistingServer: !process.env.CI,
+    },
+  ],
+});

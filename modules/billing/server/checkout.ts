@@ -8,7 +8,8 @@ import {
   isShortLinkBaseConfigured,
   type Code,
 } from "@/modules/codes/server";
-import { SKUS } from "../domain/catalog.ts";
+import { isPackSku, SKUS, type PackSku } from "../domain/catalog.ts";
+import { grantPackCredits } from "./credits.ts";
 import { isLiveMode, stripe } from "./stripe.ts";
 
 /** Marks our Checkout sessions; the Stripe account also serves qrcodeforfree.com. */
@@ -21,21 +22,32 @@ const APP_TAG = "lifetimeqrcode";
 export async function startPermanentCodeCheckout(input: {
   destination: string;
   name: string | null;
+  /** Design chosen before payment, already validated (parseQrStyle). */
+  style?: object | null;
   siteOrigin: string;
   user: { id: string; email: string } | null;
+  /**
+   * The buyer asked for immediate delivery and accepted these Terms (EU Consumer
+   * Rights Directive art. 16(m)). Stored on the session as proof.
+   */
+  consent: { termsVersion: string; acceptedAt: string };
 }): Promise<string> {
   // A printed code can never change its address, so real sales must use the short domain.
   if (isLiveMode() && !isShortLinkBaseConfigured()) {
     throw new Error("SHORT_LINK_BASE must be set before taking live payments");
   }
 
-  const sku = SKUS.permanent_single;
-  const prices = await stripe().prices.list({ lookup_keys: [sku.lookupKey], active: true, limit: 1 });
-  const price = prices.data[0];
-  if (!price) throw new Error(`Stripe price ${sku.lookupKey} not found`);
+  const price = await priceFor("permanent_single");
 
-  const code = await createPendingCode({ destination: input.destination, name: input.name });
-  const metadata = { app: APP_TAG, code_id: code.id, sku: "permanent_single", user_id: input.user?.id ?? "" };
+  const code = await createPendingCode({ destination: input.destination, name: input.name, style: input.style ?? null });
+  const metadata = {
+    app: APP_TAG,
+    code_id: code.id,
+    sku: "permanent_single",
+    user_id: input.user?.id ?? "",
+    terms_version: input.consent.termsVersion,
+    immediate_delivery_consent_at: input.consent.acceptedAt,
+  };
 
   const session = await stripe().checkout.sessions.create({
     mode: "payment",
@@ -48,6 +60,12 @@ export async function startPermanentCodeCheckout(input: {
     billing_address_collection: "auto",
     tax_id_collection: { enabled: true },
     allow_promotion_codes: true,
+    custom_text: {
+      submit: {
+        message:
+          "You asked for your code to be delivered right away, so the statutory 14-day withdrawal right ends at delivery.",
+      },
+    },
     success_url: `${input.siteOrigin}/create/done?session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${input.siteOrigin}/create?canceled=1`,
   });
@@ -66,8 +84,78 @@ export async function startPermanentCodeCheckout(input: {
   return session.url;
 }
 
+/**
+ * Starts payment for a pack of 10 or 50 codes. Paying adds credits to the account;
+ * the buyer then makes codes from them (one by one, in bulk or from a CSV file).
+ */
+export async function startPackCheckout(input: {
+  sku: PackSku;
+  siteOrigin: string;
+  user: { id: string; email: string } | null;
+  /** Same proof as for a single code: Terms version and consent to immediate delivery. */
+  consent: { termsVersion: string; acceptedAt: string };
+}): Promise<string> {
+  if (isLiveMode() && !isShortLinkBaseConfigured()) {
+    throw new Error("SHORT_LINK_BASE must be set before taking live payments");
+  }
+  const price = await priceFor(input.sku);
+
+  const { data: order, error } = await serviceSupabase()
+    .from("orders")
+    .insert({ user_id: input.user?.id ?? null, sku: input.sku, quantity: SKUS[input.sku].codes, status: "open" })
+    .select("id")
+    .single<{ id: string }>();
+  if (error || !order) throw new Error(`create order failed: ${error?.message}`);
+
+  const metadata = {
+    app: APP_TAG,
+    order_id: order.id,
+    sku: input.sku,
+    user_id: input.user?.id ?? "",
+    terms_version: input.consent.termsVersion,
+    immediate_delivery_consent_at: input.consent.acceptedAt,
+  };
+  const session = await stripe().checkout.sessions.create({
+    mode: "payment",
+    line_items: [{ price: price.id, quantity: 1 }],
+    client_reference_id: order.id,
+    metadata,
+    payment_intent_data: { metadata },
+    customer_email: input.user?.email || undefined,
+    customer_creation: "always",
+    billing_address_collection: "auto",
+    tax_id_collection: { enabled: true },
+    allow_promotion_codes: true,
+    custom_text: {
+      submit: {
+        message:
+          "You asked for codes to be delivered right away: the statutory 14-day withdrawal right for each code ends when you make it.",
+      },
+    },
+    success_url: `${input.siteOrigin}/packs/done?session_id={CHECKOUT_SESSION_ID}`,
+    cancel_url: `${input.siteOrigin}/packs?canceled=1`,
+  });
+
+  const update = await serviceSupabase()
+    .from("orders")
+    .update({ stripe_checkout_session_id: session.id, livemode: session.livemode })
+    .eq("id", order.id);
+  if (update.error) throw new Error(`save checkout session failed: ${update.error.message}`);
+  if (!session.url) throw new Error("Stripe returned no checkout url");
+  return session.url;
+}
+
+async function priceFor(sku: keyof typeof SKUS) {
+  const { lookupKey } = SKUS[sku];
+  const prices = await stripe().prices.list({ lookup_keys: [lookupKey], active: true, limit: 1 });
+  const price = prices.data[0];
+  if (!price) throw new Error(`Stripe price ${lookupKey} not found`);
+  return price;
+}
+
 export type FulfillResult =
   | { state: "paid"; code: Code; email: string }
+  | { state: "paid-pack"; credits: number; email: string; userId: string }
   | { state: "processing" }
   | { state: "not-found" };
 
@@ -84,7 +172,9 @@ export async function fulfillCheckoutSession(sessionId: string): Promise<Fulfill
   }
   // The Stripe account is shared with the old site: ignore sessions that are not ours.
   const codeId = session.metadata?.code_id;
-  if (session.metadata?.app !== APP_TAG || !codeId) return { state: "not-found" };
+  const sku = session.metadata?.sku;
+  const packOrderId = isPackSku(sku) ? session.metadata?.order_id : undefined;
+  if (session.metadata?.app !== APP_TAG || (!codeId && !packOrderId)) return { state: "not-found" };
   if (session.payment_status === "unpaid") return { state: "processing" };
 
   const email = session.customer_details?.email ?? session.customer_email ?? "";
@@ -99,7 +189,14 @@ export async function fulfillCheckoutSession(sessionId: string): Promise<Fulfill
       user_id: ownerId,
       email,
       amount_total: session.amount_total,
+      amount_subtotal: session.amount_subtotal,
+      amount_discount: session.total_details?.amount_discount ?? 0,
       currency: session.currency,
+      // For the receipt (VAT invoice): who paid, as entered at checkout.
+      buyer_name: session.customer_details?.business_name || session.customer_details?.name || null,
+      buyer_address: session.customer_details?.address ?? null,
+      buyer_country: session.customer_details?.address?.country ?? null,
+      buyer_tax_id: session.customer_details?.tax_ids?.[0]?.value ?? null,
       stripe_payment_intent_id: paymentIntentId ?? null,
       livemode: session.livemode,
       paid_at: new Date().toISOString(),
@@ -107,6 +204,13 @@ export async function fulfillCheckoutSession(sessionId: string): Promise<Fulfill
     .eq("stripe_checkout_session_id", session.id)
     .eq("status", "open");
   if (error) throw new Error(`mark order paid failed: ${error.message}`);
+
+  if (packOrderId && isPackSku(sku)) {
+    // Always run: the ledger credits a pack once, so a repeat call changes nothing.
+    await grantPackCredits(packOrderId, ownerId, SKUS[sku].codes);
+    return { state: "paid-pack", credits: SKUS[sku].codes, email, userId: ownerId };
+  }
+  if (!codeId) return { state: "not-found" };
 
   // Always run: it is a no-op once active, and it repairs a half-finished earlier call.
   const code = (await activatePaidCode(codeId, ownerId)) ?? (await getCodeById(codeId));

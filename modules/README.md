@@ -15,12 +15,20 @@ Rules (enforced by ESLint where possible):
 | core | 0 | Result, env, Supabase service client |
 | redirect | 0–1 | domain rules + tests |
 | codes | 1 | validation, storage (Supabase), edge sync on every write |
-| qr-render | 1 | free static payloads (Wi-Fi, vCard, WhatsApp), matrix, SVG + decode tests |
+| qr-render | 1 | free static payloads (Wi-Fi, vCard, WhatsApp), matrix, SVG, styles (shapes, colours, logo, frame) + decode tests |
 | auth | 1 | one-time email link (Supabase Auth), accounts for guest buyers |
-| billing | 1 | Stripe Checkout €29 single code, webhook, refunds/disputes |
-| analytics, notifications, marketing, admin, ui | 1 | planned |
+| billing | 1 | Stripe Checkout €29 single code and packs of 10 (€199) / 50 (€690), code credits ledger, webhook, refunds/disputes |
+| bulk | 1 | many codes from credits: pasted list, CSV import, ZIP export (SVG + CSV) |
+| marketing | 1 | waitlist for subscriptions and packs not on sale yet |
+| portability | 1 | export of codes and orders as CSV/JSON (codex rule 5) |
+| safety | 1 | Google link checks, abuse reports (24 h), pause/restore log, daily recheck (ADR 0007) |
+| admin | 1 | /admin overview and read-only lists; changes codes only through safety |
+| analytics | 1 | scan counts by day/country/device (ADR 0008), stats page, weekly digest |
+| notifications | 1 | branded email blocks, Resend sender, PNG for emails, Supabase sign-in templates |
+| ui | 1 | planned |
 | migration | 2 | planned |
-| entitlements, bulk | 3 | planned |
+| entitlements | 3 | planned |
 | workspaces | 4 | planned |
 | domains, white-label, api | 5 | planned |
-| gs1, i18n | 6 | planned |
+| i18n | 1 | languages, URL prefixes, message catalogs, formatting (ADR 0005) |
+| gs1 | 6 | planned |

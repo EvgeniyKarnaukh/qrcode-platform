@@ -2,7 +2,10 @@ import "server-only";
 import type Stripe from "stripe";
 import { serviceSupabase, requireEnv } from "@/modules/core/server";
 import { restoreDisputedCode, stopCodeForPayment } from "@/modules/codes/server";
+import { isPackSku } from "../domain/catalog.ts";
 import { fulfillCheckoutSession } from "./checkout.ts";
+import { sendPurchaseConfirmation } from "./receipts.ts";
+import { codeIdsFromPack, restoreDisputedPackCredits, revokePackCredits } from "./credits.ts";
 import { stripe } from "./stripe.ts";
 
 export function verifyStripeEvent(payload: string, signature: string): Stripe.Event {
@@ -13,12 +16,17 @@ export function verifyStripeEvent(payload: string, signature: string): Stripe.Ev
  * Stripe events we act on. Ending or failing anything else never touches a code:
  * only a full refund or a chargeback stops one (ADR 0003).
  */
-export async function handleStripeEvent(event: Stripe.Event): Promise<void> {
+export async function handleStripeEvent(event: Stripe.Event, context: { siteOrigin: string }): Promise<void> {
   switch (event.type) {
     case "checkout.session.completed":
-    case "checkout.session.async_payment_succeeded":
-      await fulfillCheckoutSession(event.data.object.id);
+    case "checkout.session.async_payment_succeeded": {
+      const result = await fulfillCheckoutSession(event.data.object.id);
+      // Confirmation + receipt, once per order. A failed send fails the webhook, so Stripe retries.
+      if (result.state === "paid" || result.state === "paid-pack") {
+        await sendPurchaseConfirmation(event.data.object.id, context.siteOrigin);
+      }
       return;
+    }
     case "checkout.session.expired":
       await serviceSupabase()
         .from("orders")
@@ -53,9 +61,23 @@ async function setOrderStatusByPaymentIntent(
     .from("orders")
     .update({ status })
     .eq("stripe_payment_intent_id", id)
-    .select("code_id")
-    .maybeSingle<{ code_id: string | null }>();
-  if (!data?.code_id) return;
+    .select("id, code_id, sku")
+    .maybeSingle<{ id: string; code_id: string | null; sku: string }>();
+  if (!data) return;
+
+  // A pack: unused credits go away, and the codes made from this pack stop (ADR 0003).
+  // Codes from other packs or single purchases are never touched.
+  if (isPackSku(data.sku)) {
+    if (status === "paid") await restoreDisputedPackCredits(data.id);
+    else await revokePackCredits(data.id, status === "refunded" ? "pack_refunded" : "pack_disputed");
+    for (const codeId of await codeIdsFromPack(data.id)) {
+      if (status === "paid") await restoreDisputedCode(codeId);
+      else await stopCodeForPayment(codeId, status);
+    }
+    return;
+  }
+
+  if (!data.code_id) return;
   if (status === "paid") await restoreDisputedCode(data.code_id);
   else await stopCodeForPayment(data.code_id, status);
 }
