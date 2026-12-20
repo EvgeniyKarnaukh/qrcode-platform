@@ -4,6 +4,7 @@ import { serviceSupabase, requireEnv } from "@/modules/core/server";
 import { restoreDisputedCode, stopCodeForPayment } from "@/modules/codes/server";
 import { isPackSku } from "../domain/catalog.ts";
 import { fulfillCheckoutSession } from "./checkout.ts";
+import { sendPurchaseConfirmation } from "./receipts.ts";
 import { codeIdsFromPack, restoreDisputedPackCredits, revokePackCredits } from "./credits.ts";
 import { stripe } from "./stripe.ts";
 
@@ -15,12 +16,17 @@ export function verifyStripeEvent(payload: string, signature: string): Stripe.Ev
  * Stripe events we act on. Ending or failing anything else never touches a code:
  * only a full refund or a chargeback stops one (ADR 0003).
  */
-export async function handleStripeEvent(event: Stripe.Event): Promise<void> {
+export async function handleStripeEvent(event: Stripe.Event, context: { siteOrigin: string }): Promise<void> {
   switch (event.type) {
     case "checkout.session.completed":
-    case "checkout.session.async_payment_succeeded":
-      await fulfillCheckoutSession(event.data.object.id);
+    case "checkout.session.async_payment_succeeded": {
+      const result = await fulfillCheckoutSession(event.data.object.id);
+      // Confirmation + receipt, once per order. A failed send fails the webhook, so Stripe retries.
+      if (result.state === "paid" || result.state === "paid-pack") {
+        await sendPurchaseConfirmation(event.data.object.id, context.siteOrigin);
+      }
       return;
+    }
     case "checkout.session.expired":
       await serviceSupabase()
         .from("orders")

@@ -9,7 +9,8 @@
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit && pnpm --filter ./workers/redirect typecheck",
     "test": "node --test \"modules/**/*.test.ts\" \"workers/**/src/**/*.test.ts\"",
-    "check": "pnpm typecheck && pnpm lint && pnpm test"
+    "check": "pnpm typecheck && pnpm lint && pnpm test",
+    "emails": "node scripts/emails.mts"
   },
   "dependencies": {
     "@supabase/ssr": "0.12.7",
