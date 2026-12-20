@@ -17,7 +17,7 @@ How to read it:
 
 | ID | Title | Owner | Status | Depends on | Due | PR |
 | --- | --- | --- | --- | --- | --- | --- |
-| C-01 | Cookie consent and ad conversion events | codex | ready | — | 22 Dec | |
+| C-01 | Cookie consent and ad conversion events | codex | in-review | — | 22 Dec | #24 |
 | C-02 | Languages, part 1: German, French, Spanish + language switcher | codex | ready | — | 23 Dec | |
 | C-03 | Dashboard search, folders and tags | codex | queued | — | 23 Dec | |
 | C-04 | Structured data and technical SEO | codex | queued | — | 24 Dec | |
@@ -29,8 +29,8 @@ How to read it:
 | C-10 | Agency UI: team, invites, clients, client reports | codex | queued | L-03 | 27 Dec | |
 | C-11 | Tender batch: 1,000 codes in one file + customer report | codex | queued | — | 27 Dec | |
 | C-12 | GS1 Digital Link generator (stretch) | codex | queued | — | 28 Dec | |
-| L-01 | `entitlements` module and plan table | claude | in-review | founder: plan limits | 22 Dec | |
-| L-02 | Stripe subscriptions Business/Agency, portal, webhooks, multi-currency | claude | in-review | L-01 | 23 Dec | |
+| L-01 | `entitlements` module and plan table | claude | done | founder: plan limits | 22 Dec | |
+| L-02 | Stripe subscriptions Business/Agency, portal, webhooks, multi-currency | claude | done | L-01 | 23 Dec | |
 | L-03 | Workspaces (agencies): teams, roles, clients, code transfer | claude | queued | L-01 | 25 Dec | |
 | L-04 | Public API v1: keys, limits, docs, scan webhooks | claude | queued | L-01 | 26 Dec | |
 | L-05 | Paid dynamic codes of every type (vCard, text, etc. via hosted page) | claude | queued | — | 24 Dec | |
@@ -42,14 +42,14 @@ How to read it:
 | L-11 | Security review and load test on staging | claude | queued | L-04 | 27 Dec | |
 | L-12 | Production: Supabase Pro, live Stripe, regression, go/no-go | claude | queued | founder: spend 28–30 Dec | 30 Dec | |
 | L-13 | Custom domain for customers (stretch) | claude | queued | L-03 | 28 Dec | |
-| L-14 | HIGH: Date.now() during prerender of signed-in pages (Supabase session) | claude | in-review | — | 20 Dec | |
+| L-14 | HIGH: Date.now() during prerender of signed-in pages (Supabase session) | claude | done | — | 20 Dec | #23 |
 
 ---
 
 ## Codex tasks
 
 ### C-01 · Cookie consent and ad conversion events
-- **Owner:** codex · **Status:** ready · **Plan:** Т08 · **Due:** 22 Dec
+- **Owner:** codex · **Status:** in-review (PR #24) · **Plan:** Т08 · **Due:** 22 Dec
 - **Goal:** Ads start on 1 January. We must measure conversions in Google Ads, but under EU law no
   advertising cookie or tag may load before the visitor agrees.
 - **May touch:** new `modules/consent/` (domain + ui), new `app/_components/consent/`,
