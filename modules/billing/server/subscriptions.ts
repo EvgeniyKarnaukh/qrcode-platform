@@ -28,6 +28,7 @@ export interface CustomerSubscription {
   plan: SubscriptionPlan;
   period: BillingPeriod;
   status: string;
+  currentPeriodStart: string | null;
   currentPeriodEnd: string | null;
   cancelAtPeriodEnd: boolean;
   currency: string | null;
@@ -40,19 +41,21 @@ interface SubscriptionRow {
   plan: SubscriptionPlan;
   period: BillingPeriod;
   status: string;
+  current_period_start: string | null;
   current_period_end: string | null;
   cancel_at_period_end: boolean;
   currency: string | null;
   created_at: string;
 }
 
-const ROW_COLUMNS = "id, user_id, stripe_customer_id, plan, period, status, current_period_end, cancel_at_period_end, currency, created_at";
+const ROW_COLUMNS = "id, user_id, stripe_customer_id, plan, period, status, current_period_start, current_period_end, cancel_at_period_end, currency, created_at";
 
 const toCustomerSubscription = (r: SubscriptionRow): CustomerSubscription => ({
   id: r.id,
   plan: r.plan,
   period: r.period,
   status: r.status,
+  currentPeriodStart: r.current_period_start,
   currentPeriodEnd: r.current_period_end,
   cancelAtPeriodEnd: r.cancel_at_period_end,
   currency: r.currency,
@@ -91,13 +94,17 @@ export async function startSubscriptionCheckout(input: {
   period: BillingPeriod;
   siteOrigin: string;
   user: { id: string; email: string } | null;
+  /** Email a signed-out visitor typed before checkout, if the form asks for one. */
+  guestEmail?: string | null;
   /** Terms version and the moment the customer accepted them, stored on the session as proof. */
   consent: { termsVersion: string; acceptedAt: string };
   /** Where Stripe sends the customer back. Paths on siteOrigin; defaults keep today's pages. */
   successPath?: string;
   cancelPath?: string;
 }): Promise<SubscriptionCheckoutResult> {
-  const rows = input.user ? await subscriptionRowsFor(input.user.id) : [];
+  // A guest who types the email of an account that already subscribes goes to the portal too.
+  const accountId = input.user?.id ?? (input.guestEmail ? await accountIdByEmail(input.guestEmail) : null);
+  const rows = accountId ? await subscriptionRowsFor(accountId) : [];
   const open = rows.find((r) => isOpenSubscriptionStatus(r.status));
   if (open) {
     return { kind: "portal", url: await portalUrl(open.stripe_customer_id, `${input.siteOrigin}/dashboard`) };
@@ -127,7 +134,7 @@ export async function startSubscriptionCheckout(input: {
     subscription_data: { metadata },
     ...(knownCustomer
       ? { customer: knownCustomer, customer_update: { name: "auto", address: "auto" } }
-      : { customer_email: input.user?.email || undefined }),
+      : { customer_email: input.user?.email || input.guestEmail || undefined }),
     billing_address_collection: "auto",
     tax_id_collection: { enabled: true },
     allow_promotion_codes: true,
@@ -239,6 +246,12 @@ export async function syncSubscription(
   return toCustomerSubscription(data);
 }
 
+async function accountIdByEmail(email: string): Promise<string | null> {
+  const { data, error } = await serviceSupabase().rpc("billing_user_id_by_email", { p_email: email });
+  if (error) throw new Error(`account lookup failed: ${error.message}`);
+  return (data as string | null) ?? null;
+}
+
 async function customerEmail(customerId: string): Promise<string | null> {
   const customer = await stripe().customers.retrieve(customerId);
   return "deleted" in customer && customer.deleted ? null : (customer.email ?? null);
@@ -274,14 +287,20 @@ export async function recordPaidInvoice(invoiceId: string, includedCodesPerMonth
   if (!owner.data.user_id) throw new Error(`subscription ${subscriptionId} is paid but has no account`);
 
   const paymentIntent = invoice.payments?.data
+    .filter((p) => p.status === "paid")
     .map((p) => p.payment)
     .find((p) => p.type === "payment_intent")?.payment_intent;
   const paymentIntentId = typeof paymentIntent === "string" ? paymentIntent : (paymentIntent?.id ?? null);
 
+  // A plan change that restarted the billing period (e.g. monthly → yearly) bills a new
+  // period from now: the period starts within minutes of the invoice.
+  const periodStart = subscription.currentPeriodStart ? Date.parse(subscription.currentPeriodStart) / 1000 : 0;
   const codes = codesForInvoice({
     billingReason: invoice.billing_reason,
     period: subscription.period,
     codesPerMonth: await includedCodesPerMonth(subscription.plan),
+    amountPaid: invoice.amount_paid,
+    startedNewPeriod: Math.abs(periodStart - invoice.created) < 15 * 60,
   });
 
   const inserted = await db

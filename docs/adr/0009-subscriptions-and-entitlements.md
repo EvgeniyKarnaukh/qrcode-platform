@@ -19,8 +19,10 @@ the plans (brand kit, team, clients, API…) are built by different tasks and mu
   table touches `codes`.
 - **Included codes are credits.** Each paid first invoice and renewal adds `includedCodesPerMonth × months`
   credits (a yearly invoice adds 12 months at once) to `credit_ledger`, tied to a `subscription_invoices`
-  row. They never expire and stay after cancelling, like pack credits. Proration invoices after a plan change
-  add none; the new plan's codes come with the next renewal. A code made from such a credit is a permanent
+  row. They never expire and stay after cancelling, like pack credits. A plan change that restarts the
+  billing period (monthly → yearly) adds the new period's codes; a plain proration adds none, and the new
+  plan's codes come with the next renewal. A €0 invoice (100 % coupon) adds none, since nothing could be
+  taken back from it. A code made from such a credit is a permanent
   code like any other.
 - **Refunds and chargebacks** follow the pack rule: a full refund or a chargeback of an invoice removes its
   unused credits and stops only the codes made from that invoice's credits; a won chargeback restores both.
@@ -29,7 +31,9 @@ the plans (brand kit, team, clients, API…) are built by different tasks and mu
   Default included codes (Business 1, Agency 5 per month) never make a code cheaper than in a pack of 10.
 - **One subscription per account.** A user with an open subscription who starts checkout again is sent to
   the Stripe billing portal, where plan and period changes, card updates, invoices and one-click cancel live.
-- **Guests may subscribe**; the account is made from the email they pay with, as for codes.
+- **Guests may subscribe**; the account is made from the email they pay with, as for codes. If the form
+  passes the guest's email and that account already subscribes, they go to the portal. A guest who types a
+  different email at Stripe can still open a second subscription; Stripe refunds handle that rare case.
 - Prices are found by lookup key `ltqr_<plan>_<period>_eur`. Multi-currency is done in Stripe with
   `currency_options` on those prices; Checkout picks the customer's currency, so the code needs no change.
 

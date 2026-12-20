@@ -41,16 +41,24 @@ export function planFromLookupKey(lookupKey: string | null | undefined): { plan:
 export const monthsInPeriod = (period: BillingPeriod) => (period === "yearly" ? 12 : 1);
 
 /**
- * Codes added by one paid invoice. Only the first invoice and each renewal add codes;
- * a proration invoice after a plan change adds none (the new plan's codes come with the
- * next renewal), and neither does any other invoice.
+ * Codes added by one paid invoice. The first invoice and each renewal add codes. A plan
+ * change adds codes only when it starts a new billing period (for example monthly to
+ * yearly, which charges a whole new year at once); a plain proration adds none, and the
+ * new plan's codes come with the next renewal. A €0 invoice (100 % coupon) adds none.
  */
 export function codesForInvoice(input: {
   billingReason: string | null | undefined;
   period: BillingPeriod;
   codesPerMonth: number;
+  amountPaid: number;
+  /** The plan change started a new billing period with this invoice. */
+  startedNewPeriod?: boolean;
 }): number {
-  if (input.billingReason !== "subscription_create" && input.billingReason !== "subscription_cycle") return 0;
+  const counts =
+    input.billingReason === "subscription_create" ||
+    input.billingReason === "subscription_cycle" ||
+    (input.billingReason === "subscription_update" && input.startedNewPeriod === true);
+  if (!counts || !(input.amountPaid > 0)) return 0;
   const perMonth = Number.isInteger(input.codesPerMonth) && input.codesPerMonth > 0 ? input.codesPerMonth : 0;
   return perMonth * monthsInPeriod(input.period);
 }

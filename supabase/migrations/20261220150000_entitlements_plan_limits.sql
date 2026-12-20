@@ -10,7 +10,6 @@
 create table public.plan_limits (
   plan text primary key check (plan in ('free', 'business', 'agency')),
   limits jsonb not null default '{}'::jsonb check (jsonb_typeof(limits) = 'object'),
-  note text,
   updated_at timestamptz not null default now()
 );
 
