@@ -50,24 +50,34 @@ export const ownerContext = (userId: string, email: string): AccountContext => (
   isOwner: true,
 });
 
+export const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+export const isUuid = (value: unknown): value is string => typeof value === "string" && UUID_PATTERN.test(value);
+
 /**
  * The member's role in someone else's account, or null. A team only works while the
- * account's plan includes "team": when the subscription ends, members lose access to the
- * tools (the owner keeps everything, and every code keeps working).
+ * account's plan includes "team", and only for the first members who joined, up to the
+ * plan's seats (owner included): after a downgrade the latest joiners lose access until
+ * a seat frees up. The owner keeps everything, and every code keeps working.
  */
 const membershipRole = cache(async (userId: string, accountId: string): Promise<Role | null> => {
   if (userId === accountId) return "owner";
+  if (!isUuid(accountId)) return null;
+  const entitlements = await getEntitlements(accountId);
+  if (!can(entitlements, "team")) return null;
+  const memberSeats = Math.max(0, entitlements.limits.teamSeats - 1);
+  if (memberSeats === 0) return null;
   const { data, error } = await serviceSupabase()
     .from("team_members")
-    .select("role")
+    .select("user_id, role")
     .eq("account_id", accountId)
-    .eq("user_id", userId)
     .not("accepted_at", "is", null)
-    .maybeSingle<{ role: string }>();
+    .order("accepted_at", { ascending: true })
+    .order("id", { ascending: true })
+    .limit(memberSeats)
+    .returns<{ user_id: string; role: string }[]>();
   if (error) throw new Error(`read membership failed: ${error.message}`);
-  if (!data || !isMemberRole(data.role)) return null;
-  const entitlements = await getEntitlements(accountId);
-  return can(entitlements, "team") ? data.role : null;
+  const row = (data ?? []).find((r) => r.user_id === userId);
+  return row && isMemberRole(row.role) ? row.role : null;
 });
 
 /** Context for acting in a given account, or null when the person has no role there now. */
@@ -84,7 +94,7 @@ export async function contextFor(userId: string, email: string, accountId: strin
 export const getAccountContext = cache(async (userId: string, email: string): Promise<AccountContext> => {
   const store = await cookies();
   const chosen = store.get(ACCOUNT_COOKIE)?.value;
-  if (chosen && chosen !== userId && /^[0-9a-f-]{36}$/i.test(chosen)) {
+  if (chosen && chosen !== userId && isUuid(chosen)) {
     const context = await contextFor(userId, email, chosen);
     if (context) return context;
   }

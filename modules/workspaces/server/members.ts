@@ -15,7 +15,7 @@ import {
   seatsUsed,
   type MemberRole,
 } from "../domain/roles.ts";
-import { fail, hasPermission, type AccountContext, type WorkspaceResult } from "./context.ts";
+import { fail, hasPermission, isUuid, type AccountContext, type WorkspaceResult } from "./context.ts";
 import { sendInviteEmail } from "./emails.ts";
 import { hashToken, newToken } from "./tokens.ts";
 
@@ -155,6 +155,7 @@ export async function changeMemberRole(
   role: unknown,
 ): Promise<WorkspaceResult> {
   if (!hasPermission(context, "members.manage")) return fail("notAllowed");
+  if (!isUuid(memberId)) return fail("notFound");
   if (!isMemberRole(role)) return fail("badRole");
   if (!mayAssignRole(context.role, role)) return fail("notAllowed");
   const { data, error } = await serviceSupabase()
@@ -173,13 +174,15 @@ export async function changeMemberRole(
  * The member's past work stays: codes belong to the account, not to who made them.
  */
 export async function removeMember(context: AccountContext, memberId: string): Promise<WorkspaceResult> {
+  if (!isUuid(memberId)) return fail("notFound");
   const db = serviceSupabase();
-  const { data: row } = await db
+  const { data: row, error: readError } = await db
     .from("team_members")
     .select("id, user_id")
     .eq("id", memberId)
     .eq("account_id", context.accountId)
     .maybeSingle<{ id: string; user_id: string | null }>();
+  if (readError) return fail("failed");
   if (!row) return fail("notFound");
   const leaving = row.user_id === context.userId;
   if (!leaving && !hasPermission(context, "members.manage")) return fail("notAllowed");
@@ -213,17 +216,31 @@ export async function getInvite(token: unknown): Promise<InviteView> {
 
 export type AcceptInviteResult =
   | { ok: true; accountId: string }
-  | { ok: false; error: "invalid" | "wrongEmail" | "failed"; email?: string };
+  | { ok: false; error: "invalid" | "wrongEmail" | "seatsFull" | "failed"; email?: string };
 
 /**
  * Joins the team. Only the person signed in with the invited email can accept, so a
  * forwarded link is useless to anyone else. The link works once.
  */
-export async function acceptInvite(user: { id: string; email: string }, token: unknown): Promise<AcceptInviteResult> {
+export async function acceptInvite(
+  user: { id: string; email: string; emailConfirmed?: boolean },
+  token: unknown,
+): Promise<AcceptInviteResult> {
   const row = await openInviteByToken(token);
   if (!row) return { ok: false, error: "invalid" };
-  if (row.email !== normalizeEmail(user.email)) return { ok: false, error: "wrongEmail", email: row.email };
+  // An address nobody proved they own (sign-up without confirmation) never matches.
+  if (!user.emailConfirmed || row.email !== normalizeEmail(user.email)) return { ok: false, error: "wrongEmail", email: row.email };
   if (row.account_id === user.id) return { ok: false, error: "invalid" };
+  // Seats may have shrunk since the invite (downgrade); joining needs a free one now.
+  const entitlements = await getEntitlements(row.account_id);
+  if (!can(entitlements, "team")) return { ok: false, error: "invalid" };
+  const { count: joined, error: countError } = await serviceSupabase()
+    .from("team_members")
+    .select("id", { count: "exact", head: true })
+    .eq("account_id", row.account_id)
+    .not("accepted_at", "is", null);
+  if (countError) return { ok: false, error: "failed" };
+  if (!hasRoomFor(entitlements, "teamSeats", 1 + (joined ?? 0))) return { ok: false, error: "seatsFull" };
   const { data, error } = await serviceSupabase()
     .from("team_members")
     .update({ user_id: user.id, accepted_at: new Date().toISOString(), invite_token_hash: null })

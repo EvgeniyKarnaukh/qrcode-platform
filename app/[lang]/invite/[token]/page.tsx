@@ -69,6 +69,7 @@ async function Invite({
     <form action={acceptInviteAction.bind(null, token)} className="flex flex-col gap-5">
       <p>{lead}</p>
       {error === "failed" ? <p role="alert">{t.errors.failed}</p> : null}
+      {error === "seatsFull" ? <p role="alert">{t.invite.seatsFull}</p> : null}
       <button data-testid="invite-accept" type="submit" className={button}>
         {t.invite.accept}
       </button>

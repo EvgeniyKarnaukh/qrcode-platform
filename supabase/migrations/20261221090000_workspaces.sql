@@ -5,8 +5,7 @@
 -- tools away (ADR 0003). Codes keep owner_id; a transfer changes it through modules/codes.
 -- All writes go through the server (service role) after it checks the signed-in user's role,
 -- so these tables have read policies only.
--- Rollback: drop table public.code_transfers, public.clients, public.team_members;
--- drop function public.is_team_member.
+-- Rollback: drop table public.code_transfers, public.clients, public.team_members.
 
 create table public.team_members (
   id uuid primary key default gen_random_uuid(),
@@ -40,18 +39,6 @@ create policy "owners read their team" on public.team_members
   for select to authenticated
   using ((select auth.uid()) = account_id or (select auth.uid()) = user_id);
 
--- True when the signed-in user has joined this account's team. Security definer so RLS
--- policies on other tables can ask it without exposing team_members.
-create function public.is_team_member(p_account uuid) returns boolean
-language sql stable security definer set search_path = '' as $$
-  select exists (
-    select 1 from public.team_members m
-    where m.account_id = p_account and m.user_id = (select auth.uid()) and m.accepted_at is not null
-  );
-$$;
-revoke all on function public.is_team_member(uuid) from public;
-grant execute on function public.is_team_member(uuid) to authenticated;
-
 create table public.clients (
   id uuid primary key default gen_random_uuid(),
   account_id uuid not null references auth.users (id) on delete cascade,
@@ -70,9 +57,11 @@ create trigger clients_touch before update on public.clients
 
 alter table public.clients enable row level security;
 
-create policy "account and team read clients" on public.clients
+-- Only the owner reads directly. Members read through the server, which also checks the
+-- owner's plan and seats (a plain RLS policy could not), see modules/workspaces.
+create policy "owners read their clients" on public.clients
   for select to authenticated
-  using ((select auth.uid()) = account_id or public.is_team_member(account_id));
+  using ((select auth.uid()) = account_id);
 
 -- An offer to give one code to another account for good. Accepted by the person who signs
 -- in with to_email; then modules/codes changes the code's owner and updates the edge.

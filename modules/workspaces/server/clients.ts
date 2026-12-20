@@ -4,7 +4,7 @@ import { can, hasRoomFor } from "@/modules/entitlements";
 import { getEntitlements } from "@/modules/entitlements/server";
 import { countCodesByClient, updateOwnedCode } from "@/modules/codes/server";
 import { normalizeClientName, normalizeEmail } from "../domain/roles.ts";
-import { fail, hasPermission, type AccountContext, type WorkspaceResult } from "./context.ts";
+import { fail, hasPermission, isUuid, type AccountContext, type WorkspaceResult } from "./context.ts";
 
 interface ClientRow {
   id: string;
@@ -65,7 +65,7 @@ export async function listClients(
 
 /** One client of this account, or null (also for another account's client). */
 export async function getClient(context: AccountContext, clientId: string): Promise<Client | null> {
-  if (!hasPermission(context, "codes.read") || !/^[0-9a-f-]{36}$/i.test(clientId)) return null;
+  if (!hasPermission(context, "codes.read") || !isUuid(clientId)) return null;
   const { data } = await serviceSupabase()
     .from("clients")
     .select(CLIENT_COLUMNS)
@@ -118,6 +118,7 @@ export async function updateClient(
   input: { name: unknown; contactEmail?: unknown },
 ): Promise<WorkspaceResult> {
   if (!hasPermission(context, "clients.manage")) return fail("notAllowed");
+  if (!isUuid(clientId)) return fail("notFound");
   const name = normalizeClientName(input.name);
   if (!name) return fail("badName");
   const rawEmail = typeof input.contactEmail === "string" ? input.contactEmail.trim() : "";
@@ -140,6 +141,7 @@ export async function updateClient(
  */
 export async function setClientArchived(context: AccountContext, clientId: string, archived: boolean): Promise<WorkspaceResult> {
   if (!hasPermission(context, "clients.manage")) return fail("notAllowed");
+  if (!isUuid(clientId)) return fail("notFound");
   if (!archived) {
     const room = await clientRoom(context);
     if (room !== "ok") return fail(room);
@@ -165,6 +167,7 @@ export async function assignCodeToClient(
   clientId: string | null,
 ): Promise<WorkspaceResult> {
   if (!hasPermission(context, "codes.edit")) return fail("notAllowed");
+  if (!isUuid(codeId)) return fail("notFound");
   if (clientId !== null) {
     const entitlements = await getEntitlements(context.accountId);
     if (!can(entitlements, "client_workspaces")) return fail("noClientPlan");

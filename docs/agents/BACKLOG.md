@@ -240,8 +240,9 @@ How to read it:
      limit"; without `client_workspaces` a note and link to /pricing.
   4. Code card: client select (assign / remove), "Transfer to someone" (owner only: email field,
      explains the code keeps working and becomes theirs), list of open transfers with cancel.
-  5. Viewers see no edit controls; editors see no team/client management. Server errors from actions are
-     shown as returned (`{ error }`).
+  5. Viewers see no edit, archive or counting controls; editors see no team/client management. Server
+     errors from actions are shown as returned (`{ error }`). In someone else's account the credits bar
+     shows that account's credits (`account.accountId`), and buy links only for the owner.
   6. e2e: owner on Agency (fake Stripe subscription) invites an email, the invited person signs in via
      Mailpit link and accepts on `/invite/…`, switches account and sees the owner's codes; a viewer cannot
      save a change. Lighthouse unaffected (dashboard is not in the Lighthouse set).

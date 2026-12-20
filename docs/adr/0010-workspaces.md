@@ -19,9 +19,11 @@ days before launch would touch every module and the redirect path.
 - **Which account:** `getAccountContext(userId, email)` returns the account chosen with
   `switchAccount` (cookie `ltqr_account`, a hint only, re-checked on every request) or the user's own.
   A membership counts only while the owner's plan includes `team`; when the subscription ends, members
-  lose access, the owner keeps everything, and every code keeps working (ADR 0003).
+  lose access, the owner keeps everything, and every code keeps working (ADR 0003). Only the first
+  members who joined, up to `teamSeats − 1`, have access; after a downgrade the latest joiners wait
+  for a free seat (joining also re-checks seats).
 - **Invites** go by email with a one-time link (32 random bytes; only the SHA-256 is stored), valid
-  7 days, accepted only by the person signed in with the invited email. Open invites take a seat, so
+  7 days, accepted only by the person signed in with the invited, confirmed email. Open invites take a seat, so
   the plan's `teamSeats` (owner included) holds before anyone accepts.
 - **Clients are labels on codes** (`codes.client_id`, table `clients`), limited by
   `clientWorkspaces` and the `client_workspaces` feature. Archiving a client frees a slot and keeps its
@@ -31,8 +33,9 @@ days before launch would touch every module and the redirect path.
   `modules/codes.transferCodeOwnership` changes `owner_id`, clears the client label and updates the
   edge record. The code redirects throughout. Scan history moves with the code; receipts stay with
   the buyer.
-- All writes go through the server with the service role after these checks; the new tables have RLS
-  with read policies only, and joined members may read the account's codes (`is_team_member`).
+- All writes and all member reads go through the server with the service role after these checks
+  (role, plan, seats: rules an RLS policy cannot see). The new tables have RLS with owner-only read
+  policies; there is no member read policy on `codes`.
 
 ## Consequences
 - Every dashboard page that reads or writes codes must use `getAccountContext` instead of `user.id`.

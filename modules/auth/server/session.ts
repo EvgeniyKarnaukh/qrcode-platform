@@ -27,6 +27,8 @@ export async function userSupabase() {
 export interface CurrentUser {
   id: string;
   email: string;
+  /** True once the person proved they own the email (opened a sign-in or confirmation link). */
+  emailConfirmed?: boolean;
 }
 
 /** The signed-in user, verified with Supabase Auth, or null. */
@@ -34,7 +36,7 @@ export async function getCurrentUser(): Promise<CurrentUser | null> {
   const supabase = await userSupabase();
   const { data } = await supabase.auth.getUser();
   if (!data.user) return null;
-  return { id: data.user.id, email: data.user.email ?? "" };
+  return { id: data.user.id, email: data.user.email ?? "", emailConfirmed: Boolean(data.user.email_confirmed_at) };
 }
 
 /** Sends a one-time sign-in link. The link comes back to /auth/callback in the same browser. */

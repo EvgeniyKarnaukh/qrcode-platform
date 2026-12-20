@@ -3,7 +3,7 @@ import { serviceSupabase } from "@/modules/core/server";
 import { getUserEmails } from "@/modules/auth/server";
 import { getCodeById, shortLinkFor, transferCodeOwnership } from "@/modules/codes/server";
 import { expiresAt, isExpired, isTokenShaped, normalizeEmail, TRANSFER_TTL_DAYS } from "../domain/roles.ts";
-import { fail, hasPermission, type AccountContext, type WorkspaceResult } from "./context.ts";
+import { fail, hasPermission, isUuid, type AccountContext, type WorkspaceResult } from "./context.ts";
 import { sendTransferEmail, siteUrl } from "./emails.ts";
 import { hashToken, newToken } from "./tokens.ts";
 
@@ -40,7 +40,7 @@ export async function startTransfer(
   if (!toEmail) return fail("badEmail");
   if (toEmail === normalizeEmail(context.email)) return fail("selfInvite");
 
-  const code = await getCodeById(input.codeId);
+  const code = isUuid(input.codeId) ? await getCodeById(input.codeId) : null;
   if (!code || code.ownerId !== context.accountId || (code.status !== "active" && code.status !== "archived")) {
     return fail("codeNotTransferable");
   }
@@ -96,6 +96,7 @@ export async function listOpenTransfers(context: AccountContext): Promise<OpenTr
 
 export async function cancelTransfer(context: AccountContext, transferId: string): Promise<WorkspaceResult> {
   if (!hasPermission(context, "codes.transfer")) return fail("notAllowed");
+  if (!isUuid(transferId)) return fail("notFound");
   const { data, error } = await serviceSupabase()
     .from("code_transfers")
     .update({ status: "canceled" })
@@ -148,10 +149,14 @@ export type AcceptTransferResult =
  * Takes the code. Only the person signed in with the offered email can accept; the code
  * must still belong to the sender and still work. The link works once.
  */
-export async function acceptTransfer(user: { id: string; email: string }, token: unknown): Promise<AcceptTransferResult> {
+export async function acceptTransfer(
+  user: { id: string; email: string; emailConfirmed?: boolean },
+  token: unknown,
+): Promise<AcceptTransferResult> {
   const row = await openTransferByToken(token);
   if (!row || !row.from_account_id) return { ok: false, error: "invalid" };
-  if (row.to_email !== normalizeEmail(user.email)) return { ok: false, error: "wrongEmail", email: row.to_email };
+  // An address nobody proved they own (sign-up without confirmation) never matches.
+  if (!user.emailConfirmed || row.to_email !== normalizeEmail(user.email)) return { ok: false, error: "wrongEmail", email: row.to_email };
   if (row.from_account_id === user.id) return { ok: false, error: "invalid" };
 
   const db = serviceSupabase();

@@ -27,6 +27,7 @@ const en = {
     toDashboard: "Go to the dashboard",
     wrongEmail: "This invite is for {email}, but you are signed in as {current}. Sign out and sign in with {email}.",
     invalid: "This invite link is no longer valid. Ask for a new one.",
+    seatsFull: "All seats of this team are taken right now. Ask the person who invited you to free one.",
   },
   transfer: {
     metaTitle: "Receive a QR code | Lifetime QR Code",
