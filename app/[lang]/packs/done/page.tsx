@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { after } from "next/server";
 import { Suspense } from "react";
-import { purchaseValueFor } from "@/app/_components/consent/purchase-value";
+import { conversionValue } from "@/modules/consent";
 import { PurchaseConversion } from "@/app/_components/consent/conversion";
 import { getCurrentUser } from "@/modules/auth/server";
 import { creditBalance, fulfillCheckoutSession, sendPurchaseConfirmation } from "@/modules/billing/server";
@@ -79,7 +79,7 @@ async function Result({
     );
   }
 
-  const value = await purchaseValueFor(result.userId, result.credits === 10 ? "pack_10" : "pack_50");
+  const value = conversionValue(result.paid);
   const user = await getCurrentUser();
   const signedInAsBuyer = user?.id === result.userId;
   const balance = signedInAsBuyer ? await creditBalance(result.userId) : null;

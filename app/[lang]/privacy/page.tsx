@@ -61,7 +61,8 @@ export default function PrivacyPage() {
       <p>
         Some of these companies are based in the USA or process data worldwide. Transfers outside the EU rely on the
         EU&ndash;US Data Privacy Framework or the European Commission&rsquo;s standard contractual clauses. We do not
-        sell personal data and do not share it for advertising.
+        sell personal data. Only if you allow advertising cookies, Google Ads receives a conversion event (for
+        example the order value, without your name or email) so we can measure our ads.
       </p>
 
       <h2>How long we keep it</h2>

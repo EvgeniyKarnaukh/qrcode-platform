@@ -6,7 +6,7 @@ import { Suspense } from "react";
 import { getHref } from "@/modules/i18n/server";
 import { fulfillCheckoutSession, sendPurchaseConfirmation } from "@/modules/billing/server";
 import { shortLinkPartsFor } from "@/modules/codes/server";
-import { purchaseValueFor } from "@/app/_components/consent/purchase-value";
+import { conversionValue } from "@/modules/consent";
 import { PurchaseConversion } from "@/app/_components/consent/conversion";
 import { parseQrStyle } from "@/modules/qr-render";
 import { CodePicture } from "@/app/_components/code-picture";
@@ -75,7 +75,7 @@ async function Result({ searchParams }: { searchParams: PageProps<"/[lang]/creat
   }
 
   const { code, email } = result;
-  const value = await purchaseValueFor(code.ownerId, "permanent_single");
+  const value = conversionValue(result.paid);
   const { link, qrText } = shortLinkPartsFor(await requestOrigin(), code.slug);
   return (
     <div className="flex flex-col gap-8" data-testid="code-ready" data-slug={code.slug}>
