@@ -4,6 +4,7 @@ import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
 import { PERIODS, parsePeriod, percent, type CodeStats, type Share } from "@/modules/analytics";
 import { getCodeStats, getDigestEnabled } from "@/modules/analytics/server";
+import { getAccountContext } from "@/modules/workspaces/server";
 import { getCurrentUser } from "@/modules/auth/server";
 import { format, formatDate, formatNumber, plural, type Locale } from "@/modules/i18n";
 import { getHref, getLocale, getMessages } from "@/modules/i18n/server";
@@ -45,7 +46,8 @@ async function Stats({
   if (!user) redirect(`${to("/login")}?next=${encodeURIComponent(to(`/dashboard/scans/${id}`))}`);
   if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
   const period = parsePeriod(query.days);
-  const [result, digestOn] = await Promise.all([getCodeStats(user.id, id, period), getDigestEnabled(user.id)]);
+  const account = await getAccountContext(user.id, user.email);
+  const [result, digestOn] = await Promise.all([getCodeStats(account.accountId, id, period), getDigestEnabled(user.id)]);
   if (!result) notFound();
   const { code, stats } = result;
   const name = code.name ?? code.slug;

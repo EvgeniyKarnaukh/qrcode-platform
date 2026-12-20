@@ -22,6 +22,8 @@ export interface Code {
   updatedAt: string;
   /** Codes made together (bulk create, CSV import) share one batch id. */
   batchId: string | null;
+  /** Agency client this code is grouped under (ADR 0010). A label only: never affects the redirect. */
+  clientId: string | null;
 }
 
 export interface CodeRow {
@@ -38,10 +40,11 @@ export interface CodeRow {
   created_at: string;
   updated_at: string;
   batch_id: string | null;
+  client_id?: string | null;
 }
 
 export const COLUMNS =
-  "id, slug, owner_id, name, content_type, destination, status, paid_at, style, analytics_enabled, created_at, updated_at, batch_id";
+  "id, slug, owner_id, name, content_type, destination, status, paid_at, style, analytics_enabled, created_at, updated_at, batch_id, client_id";
 
 export function fromRow(row: CodeRow): Code {
   return {
@@ -58,6 +61,7 @@ export function fromRow(row: CodeRow): Code {
     createdAt: row.created_at,
     updatedAt: row.updated_at,
     batchId: row.batch_id,
+    clientId: row.client_id ?? null,
   };
 }
 
@@ -187,15 +191,19 @@ export async function getCodeBySlug(slug: string): Promise<Code | null> {
   return data ? fromRow(data) : null;
 }
 
-/** Codes the owner sees in the dashboard, newest first. */
-export async function listCodesForOwner(ownerId: string): Promise<Code[]> {
-  const { data, error } = await serviceSupabase()
+/**
+ * Codes the owner sees in the dashboard, newest first. `clientId` narrows to one agency
+ * client (`null` = codes without a client).
+ */
+export async function listCodesForOwner(ownerId: string, filter: { clientId?: string | null } = {}): Promise<Code[]> {
+  let query = serviceSupabase()
     .from("codes")
     .select(COLUMNS)
     .eq("owner_id", ownerId)
-    .neq("status", "pending_payment")
-    .order("created_at", { ascending: false })
-    .returns<CodeRow[]>();
+    .neq("status", "pending_payment");
+  if (filter.clientId === null) query = query.is("client_id", null);
+  else if (filter.clientId) query = query.eq("client_id", filter.clientId);
+  const { data, error } = await query.order("created_at", { ascending: false }).returns<CodeRow[]>();
   if (error) throw new Error(`list codes failed: ${error.message}`);
   return (data ?? []).map(fromRow);
 }
@@ -221,7 +229,9 @@ type OwnerChange =
   | { status: "active" | "archived" }
   /** Picture only: no effect on where the code leads. */
   | { style: object | null }
-  | { analytics_enabled: boolean };
+  | { analytics_enabled: boolean }
+  /** Agency client label (ADR 0010); the caller checks the client belongs to the account. */
+  | { client_id: string | null };
 
 /**
  * Changes made by the owner in the dashboard. Archive and unarchive only switch
@@ -266,4 +276,42 @@ export async function restoreDisputedCode(codeId: string): Promise<void> {
     .select(COLUMNS)
     .maybeSingle<CodeRow>();
   if (data) await syncEdge(fromRow(data));
+}
+
+/**
+ * Gives a code to another account for good (accepted code transfer, ADR 0010). Only an
+ * `active` or `archived` code still owned by `fromOwnerId` moves; its client label is
+ * cleared because clients belong to the old account. The edge record gets the new owner,
+ * and the code keeps redirecting throughout (ADR 0003). Returns null when nothing moved.
+ */
+export async function transferCodeOwnership(codeId: string, fromOwnerId: string, toOwnerId: string): Promise<Code | null> {
+  if (fromOwnerId === toOwnerId) return null;
+  const { data, error } = await serviceSupabase()
+    .from("codes")
+    .update({ owner_id: toOwnerId, client_id: null })
+    .eq("id", codeId)
+    .eq("owner_id", fromOwnerId)
+    .in("status", ["active", "archived"])
+    .select(COLUMNS)
+    .maybeSingle<CodeRow>();
+  if (error) throw new Error(`transfer code failed: ${error.message}`);
+  if (!data) return null;
+  const code = fromRow(data);
+  await syncEdge(code);
+  return code;
+}
+
+/** How many of the account's codes carry each client label (for the clients list). */
+export async function countCodesByClient(ownerId: string): Promise<Map<string, number>> {
+  const { data, error } = await serviceSupabase()
+    .from("codes")
+    .select("client_id")
+    .eq("owner_id", ownerId)
+    .not("client_id", "is", null)
+    .neq("status", "pending_payment")
+    .returns<{ client_id: string }[]>();
+  if (error) throw new Error(`count codes by client failed: ${error.message}`);
+  const counts = new Map<string, number>();
+  for (const row of data ?? []) counts.set(row.client_id, (counts.get(row.client_id) ?? 0) + 1);
+  return counts;
 }

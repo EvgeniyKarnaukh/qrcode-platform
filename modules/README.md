@@ -28,7 +28,7 @@ Rules (enforced by ESLint where possible):
 | ui | 1 | planned |
 | migration | 2 | planned |
 | entitlements | 3 | plans free/business/agency, features and limits, overrides in `plan_limits` (ADR 0009) |
-| workspaces | 4 | planned |
+| workspaces | 3 | team members with roles, agency clients (code labels), code transfers between accounts (ADR 0010) |
 | domains, white-label, api | 5 | planned |
 | consent | 1 | Cookie choices and Google consent state |
 | i18n | 1 | languages, URL prefixes, message catalogs, formatting (ADR 0005) |
