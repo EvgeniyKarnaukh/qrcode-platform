@@ -1,7 +1,7 @@
 name: Deploy redirect and scan workers
 
 # Staging deploys itself after every merge that touches the redirect layer.
-# Production stays manual (Actions → Deploy redirect worker → production); it serves ltqr.net.
+# Production stays manual (Actions → Deploy redirect and scan workers → production); it serves ltqr.net.
 on:
   push:
     branches: [main]
