@@ -2,6 +2,7 @@ import "server-only";
 import { codeIdsPaidWithCredits, creditBalance, spendCreditsForCodes } from "@/modules/billing/server";
 import { getDestinationIssue, normalizeHttpUrl, normalizeName, type DestinationIssue } from "@/modules/codes";
 import { activatePaidCodes, createPendingCodes, pendingCodeIds } from "@/modules/codes/server";
+import type { ContentType } from "@/modules/redirect";
 import { screenDestination } from "@/modules/safety/server";
 import { parseCodeList, type ListIssue } from "../domain/csv.ts";
 
@@ -63,7 +64,7 @@ async function unsafeDestinations(urls: string[]): Promise<Set<string>> {
 /** Same as createCodesFromList for rows that are already checked. */
 export async function createCodesFromCredits(
   userId: string,
-  items: { destination: string; name: string | null; style?: object | null }[],
+  items: { destination: string; name: string | null; style?: object | null; contentType?: ContentType }[],
 ): Promise<BulkCreateResult> {
   const balance = await creditBalance(userId);
   if (balance < items.length) return { ok: false, reason: "not-enough-credits", balance, needed: items.length };

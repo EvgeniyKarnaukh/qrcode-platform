@@ -3,7 +3,8 @@
 import { revalidatePath } from "next/cache";
 import { getCurrentUser } from "@/modules/auth/server";
 import { getDestinationIssue, normalizeHttpUrl, normalizeName } from "@/modules/codes";
-import { updateOwnedCode } from "@/modules/codes/server";
+import { getCodeById, updateOwnedCode } from "@/modules/codes/server";
+import { dynamicContentFromForm } from "@/app/_lib/dynamic-content";
 import { screenDestination } from "@/modules/safety/server";
 import safetyMessages from "@/messages/safety";
 import { destinationMessage } from "@/app/_lib/messages";
@@ -18,6 +19,23 @@ async function editingAccount(): Promise<string | null> {
   return hasPermission(account, "codes.edit") ? account.accountId : null;
 }
 
+/** Short English texts for content problems (the edit form is English-only for now). */
+const CONTENT_ERRORS: Record<string, string> = {
+  empty: "Fill in what the code should show.",
+  "too-long": "This is too long for one code. Shorten the text.",
+  unsafe: "Google lists this website as unsafe, so we cannot put it on a code.",
+  "ssid-empty": "Enter the network name.",
+  "password-empty": "Enter the Wi-Fi password.",
+  "password-too-short": "A WPA password has at least 8 characters.",
+  "contact-empty": "Fill in at least a name, company, phone or email.",
+  "email-invalid": "Check the email address.",
+  "phone-invalid": "Check the phone number, with the country code.",
+  "text-empty": "Enter the text.",
+  "email-empty": "Enter the email address.",
+  "latitude-invalid": "Check the latitude.",
+  "longitude-invalid": "Check the longitude.",
+};
+
 export interface EditState {
   error?: string;
   saved?: boolean;
@@ -28,6 +46,25 @@ export async function saveCode(codeId: string, _prev: EditState, form: FormData)
   if (!user) return { error: "Your session ended. Sign in again." };
   const accountId = await editingAccount();
   if (!accountId) return { error: "Your role in this account does not allow changes." };
+
+  // A code keeps its kind: a link stays a link, a hosted-page code (vCard, Wi-Fi…) keeps its page.
+  const existing = await getCodeById(codeId);
+  if (!existing || existing.ownerId !== accountId) return { error: "This code cannot be changed. Contact support if this is unexpected." };
+  const content = await dynamicContentFromForm(form, "edit", codeId);
+  if ((existing.contentType === "url") !== (content.kind === "website")) {
+    return { error: "This code cannot be changed. Contact support if this is unexpected." };
+  }
+  if (content.kind !== "website") {
+    if (!content.ok) return { error: CONTENT_ERRORS[content.issue] ?? "Check the fields and try again." };
+    const saved = await updateOwnedCode(accountId, codeId, {
+      destination: content.destination,
+      name: normalizeName(String(form.get("name") ?? "")),
+      content_type: content.contentType,
+    });
+    if (!saved) return { error: "This code cannot be changed. Contact support if this is unexpected." };
+    revalidatePath("/[lang]/dashboard", "page");
+    return { saved: true };
+  }
 
   const rawDestination = String(form.get("destination") ?? "");
   const issue = getDestinationIssue(rawDestination);

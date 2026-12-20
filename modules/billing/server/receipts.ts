@@ -6,6 +6,17 @@ import { renderPurchaseEmail } from "@/modules/notifications";
 import { encodeMonochromePng, sendEmail } from "@/modules/notifications/server";
 import { createMatrix, matrixToSvg, QUIET_ZONE } from "@/modules/qr-render";
 import { isPackSku, SKUS } from "../domain/catalog.ts";
+
+const HOSTED_LABEL: Record<string, string> = {
+  text: "A page with your text",
+  wifi: "A page to join your Wi-Fi",
+  vcard: "Your contact card",
+  email: "A ready email to you",
+  phone: "A call to your number",
+  sms: "A ready text message",
+  whatsapp: "A WhatsApp chat",
+  location: "Your location on the map",
+};
 import { receiptFromOrder, SELLER, type Receipt, type ReceiptOrderRow } from "../domain/receipt.ts";
 
 interface OrderRow extends ReceiptOrderRow {
@@ -119,7 +130,8 @@ async function buildPurchaseEmail(order: OrderRow, receipt: Receipt, origin: str
   const rendered = renderPurchaseEmail({
     ...common,
     kind: "code",
-    code: { name: code.name, link, destination: code.destination ?? "" },
+    // A hosted-page code (ADR 0012) stores Wi-Fi passwords, vCards…: name its kind instead.
+    code: { name: code.name, link, destination: code.contentType === "url" ? (code.destination ?? "") : HOSTED_LABEL[code.contentType] ?? "Page" },
     imageSrc: `cid:${file}`,
     actionUrl: signInUrl(origin, receipt.buyer.email, "/dashboard"),
   });
