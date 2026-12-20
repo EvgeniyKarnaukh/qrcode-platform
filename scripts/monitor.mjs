@@ -49,9 +49,18 @@ if (SLUG && LOCATION) {
     run: async () => {
       const res = await get(`${SHORT}/${SLUG}`);
       const location = res.headers.get("location");
-      return res.status === 302 && location === LOCATION ? null : `HTTP ${res.status}, Location ${location}`;
+      return res.status === 302 && sameUrl(location, LOCATION) ? null : `HTTP ${res.status}, Location ${location}`;
     },
   });
+}
+
+/** The Worker sends `new URL(destination).toString()`, so compare normalised forms. */
+function sameUrl(a, b) {
+  try {
+    return new URL(a).toString() === new URL(b).toString();
+  } catch {
+    return a === b;
+  }
 }
 
 function get(url) {
@@ -81,28 +90,39 @@ async function withRetries(check) {
   return last;
 }
 
-async function alert(failures) {
+/** Our email, only when the state changes (DOWN after a passing run, RECOVERED after a failing one). */
+async function email(subject, text) {
   const key = process.env.RESEND_API_KEY;
   const to = process.env.OPS_ALERT_EMAIL;
   if (!key || !to) return;
-  const text = `${failures.map((f) => `- ${f.name}: ${f.problem}`).join("\n")}\n\nRunbook: https://github.com/EvgeniyKarnaukh/qrcode-platform/blob/main/docs/runbook.md`;
-  await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-    body: JSON.stringify({
-      from: "Lifetime QR alerts <alerts@lifetimeqrcode.com>",
-      to: to.split(",").map((s) => s.trim()),
-      subject: `[lifetimeqrcode] DOWN: ${failures.map((f) => f.name).join(", ")}`,
-      text,
-    }),
-    signal: AbortSignal.timeout(10_000),
-  }).catch(() => undefined);
+  try {
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        from: process.env.OPS_ALERT_FROM || "Lifetime QR alerts <alerts@lifetimeqrcode.com>",
+        to: to.split(",").map((s) => s.trim()),
+        subject: `[lifetimeqrcode] ${subject}`,
+        text: `${text}\n\nRunbook: https://github.com/EvgeniyKarnaukh/qrcode-platform/blob/main/docs/runbook.md`,
+      }),
+      signal: AbortSignal.timeout(10_000),
+    });
+    if (!res.ok) console.error(`alert email failed: HTTP ${res.status}`);
+  } catch (error) {
+    console.error("alert email failed", error);
+  }
 }
+
+/** Conclusion of the previous scheduled run ("success", "failure", or "" when unknown). */
+const previous = process.env.PREVIOUS_CONCLUSION || "";
 
 const results = await Promise.all(checks.map(async (check) => ({ name: check.name, problem: await withRetries(check) })));
 for (const r of results) console.log(`${r.problem ? "FAIL" : "ok  "} ${r.name}${r.problem ? `: ${r.problem}` : ""}`);
 const failures = results.filter((r) => r.problem);
 if (failures.length > 0) {
-  await alert(failures);
+  if (previous !== "failure") {
+    await email(`DOWN: ${failures.map((f) => f.name).join(", ")}`, failures.map((f) => `- ${f.name}: ${f.problem}`).join("\n"));
+  }
   process.exit(1);
 }
+if (previous === "failure") await email("RECOVERED: all checks pass", results.map((r) => `- ${r.name}: ok`).join("\n"));

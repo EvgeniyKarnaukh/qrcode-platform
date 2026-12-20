@@ -7,14 +7,18 @@ working** (ADR 0003). Fix the site second, everything else third.
 
 | Signal | Where it comes from | Reaches |
 | --- | --- | --- |
-| Uptime monitor fails (site, `/api/health`, `ltqr.net/__health`, canary code) | `.github/workflows/monitor.yml`, every 10 min, 3 tries 20 s apart | GitHub email to the repo owner; our alert email if `RESEND_API_KEY` + `OPS_ALERT_EMAIL` are GitHub secrets |
+| Uptime monitor fails (site, `/api/health`, `ltqr.net/__health`, canary code) | `.github/workflows/monitor.yml`, every 10 min, 3 tries 20 s apart | GitHub email on each failed run (to whoever last edited the workflow's schedule); our email once on DOWN and once on RECOVERED if `RESEND_API_KEY` + `OPS_ALERT_EMAIL` are GitHub secrets |
 | KV write failed, queue stuck, nightly reconcile drift | `modules/codes/server/edge-jobs.ts` → `alertOps` | `OPS_ALERT_EMAIL` (Vercel env) |
 | Stripe webhook handler failed | `app/api/stripe/webhook` → `alertOps`; Stripe also emails after repeated failures | `OPS_ALERT_EMAIL` |
 | Abuse report, auto-pause, daily safety digest | `modules/safety` | `SAFETY_ALERT_EMAIL` |
 | Runtime errors | Vercel → Logs / Observability (filter `[alert]`, `[stripe]`, `[api]`, `[workspaces]`) | look when alerted |
 
 Set up once: repo variables `MONITOR_CANARY_SLUG` (a real paid code kept for monitoring) and
-`MONITOR_CANARY_LOCATION` (its exact destination), and repo secrets `RESEND_API_KEY`, `OPS_ALERT_EMAIL`.
+`MONITOR_CANARY_LOCATION` (copy the `Location` from `curl -sI https://ltqr.net/<slug>`), and repo secrets
+`RESEND_API_KEY`, `OPS_ALERT_EMAIL`. Limits: GitHub may start scheduled runs a few minutes late, and
+pauses schedules after 60 days without commits; `/api/health` also fails when the nightly reconcile
+is over 26 h old (a real problem, not an outage of codes).
+A Stripe webhook failure alerts once per event (attempts in its first 15 minutes), not per retry.
 
 ## Severity
 
@@ -26,7 +30,8 @@ Set up once: repo variables `MONITOR_CANARY_SLUG` (a real paid code kept for mon
 
 1. Check `https://ltqr.net/__health` and a known code (`curl -sI https://ltqr.net/<slug>`).
 2. **Worker error or bad deploy:** Cloudflare dashboard → Workers → `qrcode-redirect` → Deployments →
-   *Rollback* to the previous version (or `wrangler rollback --env production`). Redirects need only KV,
+   *Rollback* to the previous version (or, with `CLOUDFLARE_API_TOKEN` set:
+   `cd workers/redirect && pnpm exec wrangler rollback --env production`). Redirects need only KV,
    not Supabase or Vercel.
 3. **KV record missing or stale:** the Worker sends misses to `lifetimeqrcode.com/qr/<slug>`, which
    answers from Supabase and refills KV. If many are wrong, run the reconcile job:
@@ -35,7 +40,7 @@ Set up once: repo variables `MONITOR_CANARY_SLUG` (a real paid code kept for mon
    `orders` for that code; restore through `/admin` (safety module), never by editing `codes` by hand
    (it would skip `syncEdge`).
 5. **DNS / domain:** Cloudflare → ltqr.net → DNS and Workers routes. The domain must stay on
-   auto-renew (codex rule 6).
+   auto-renew (ADR 0004).
 
 ## S2: site, sign-in or payments
 
@@ -65,5 +70,6 @@ fix, what prevents a repeat. If a paid code failed for over 5 working days, the 
 ## Rotations and access
 
 - Secrets live in Vercel env, GitHub secrets and Cloudflare; never in the repo. Rotating
-  `CRON_SECRET`: change it in Vercel **and** GitHub, redeploy.
+  `CRON_SECRET`: change it in Vercel and GitHub, redeploy the site, then run Actions → "Deploy redirect
+  and scan workers" → production (its "Set cron secret" step gives the Worker the new value).
 - Accounts: Cloudflare, Vercel, Supabase, Stripe, Resend, GitHub belong to the founder; 2FA on all.
