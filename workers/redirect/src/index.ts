@@ -60,7 +60,8 @@ export async function handleRequest(
         headers: { Location: decision.location, "Cache-Control": "no-store" },
       });
     case "content":
-      ctx.waitUntil(recordScan(env, record, request));
+      // "Save contact" (?download=vcf) on a hosted page is not a new scan (ADR 0012).
+      if (!url.searchParams.has("download")) ctx.waitUntil(recordScan(env, record, request));
       return passToOrigin(request, env, `/qr/${match[1]}`);
     case "unavailable":
       return unavailablePage();

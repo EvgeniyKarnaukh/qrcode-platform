@@ -1,13 +1,28 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import { plural, type Locale } from "@/modules/i18n";
 import type { PacksMessages } from "@/messages/packs";
 import { createWithCredit, startCheckout, type CreateState, type CreditState } from "./actions";
 import { buttonPrimary, buttonSecondary, inputClass } from "@/app/_components/site-chrome";
 import { CodeStyleField } from "@/app/_components/style/code-style-field";
 import type { CodeStyleMessages } from "@/messages/code-style";
+import type { GeneratorMessages } from "@/messages/generator";
+import { EMPTY_INPUT, getOutcome, KINDS, type GeneratorInput, type Kind } from "@/app/_components/generator/kinds";
+import { issueText, TypeForm } from "@/app/_components/generator/type-forms";
+import type { ContentIssue } from "./actions";
+
+/** Fields of one kind only, so the server never gets the others. */
+const contentJson = (kind: Kind, input: GeneratorInput) => JSON.stringify(kind === "website" ? {} : { [kind]: input[kind] });
+
+function contentIssueText(issue: ContentIssue | undefined, m: GeneratorMessages): string | undefined {
+  if (!issue) return undefined;
+  if (issue === "empty") return "Fill in what the code should show.";
+  if (issue === "too-long") return "This is too long for one code. Shorten the text.";
+  if (issue === "unsafe") return "Google lists this website as unsafe, so we cannot put it on a code.";
+  return issueText(issue, m);
+}
 
 /** Shown only to a signed-in buyer who has pack credits. */
 export interface CreditOption {
@@ -21,19 +36,58 @@ export function CreateForm({
   styleMessages,
   sampleText,
   credits,
+  generator,
 }: {
   price: string;
   styleMessages: CodeStyleMessages;
   sampleText: string;
   credits?: CreditOption;
+  /** Kinds and fields of the free generator, reused for paid non-link codes (ADR 0012). */
+  generator: GeneratorMessages;
 }) {
+  const [kind, setKind] = useState<Kind>("website");
+  const [input, setInput] = useState<GeneratorInput>(EMPTY_INPUT);
+  const outcome = kind === "website" ? null : getOutcome(kind, input);
   const [paid, action, pending] = useActionState<CreateState, FormData>(startCheckout, {});
   const [credit, creditAction, creditPending] = useActionState<CreditState, FormData>(createWithCredit, {});
   const creditError = credit.issue ? credits?.t.destination[credit.issue] : credit.error ? credits?.t.errors[credit.error] : undefined;
   // Show whichever form action ran last with a problem.
   const state = creditError ? { error: creditError, destination: credit.destination, name: credit.name } : paid;
+  const contentIssue = contentIssueText(credit.contentIssue ?? paid.contentIssue, generator);
   return (
     <form action={action} className="flex flex-col gap-5" noValidate>
+      <fieldset className="flex flex-col gap-2.5">
+        <legend className="mb-2.5 text-sm font-medium">{generator.kindLegend}</legend>
+        <div className="flex flex-wrap gap-2" data-testid="create-kinds">
+          {KINDS.map((id) => (
+            <button
+              key={id}
+              type="button"
+              aria-pressed={kind === id}
+              onClick={() => setKind(id)}
+              data-testid={`create-kind-${id}`}
+              className="min-h-11 cursor-pointer rounded-full border border-line-strong bg-surface px-4 text-[15px] font-medium text-ink aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-white"
+            >
+              {generator.kinds[id]}
+            </button>
+          ))}
+        </div>
+      </fieldset>
+      <input type="hidden" name="kind" value={kind} />
+      <input type="hidden" name="content" value={contentJson(kind, input)} />
+      {kind !== "website" ? (
+        <div className="flex flex-col gap-4">
+          <TypeForm kind={kind} input={input} onChange={setInput} issue={outcome && "issue" in outcome ? outcome.issue : null} m={generator} />
+          {contentIssue ? (
+            <span className="text-sm text-alert" role="status">
+              {contentIssue}
+            </span>
+          ) : null}
+          <span className="text-sm text-muted">
+            The code opens a simple page with this content. You can change it any time after printing.
+          </span>
+        </div>
+      ) : (
       <div className="flex flex-col gap-2">
         <label htmlFor="destination" className="text-sm font-medium">
           Link the code opens
@@ -55,6 +109,12 @@ export function CreateForm({
           {state.error ?? "You can change it any time after printing."}
         </span>
       </div>
+      )}
+      {kind !== "website" && state.error ? (
+        <span className="text-sm text-alert" role="status">
+          {state.error}
+        </span>
+      ) : null}
       <div className="flex flex-col gap-2">
         <label htmlFor="name" className="text-sm font-medium">
           Name (optional)

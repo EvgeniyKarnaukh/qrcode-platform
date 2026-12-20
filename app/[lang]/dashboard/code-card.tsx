@@ -8,6 +8,9 @@ import type { QrStyle } from "@/modules/qr-render";
 import type { CodeStyleMessages } from "@/messages/code-style";
 import { DesignEditor } from "./design-editor";
 import { buttonPrimary, buttonSecondary, inputClass } from "@/app/_components/site-chrome";
+import type { GeneratorMessages } from "@/messages/generator";
+import { getOutcome, type GeneratorInput, type Kind } from "@/app/_components/generator/kinds";
+import { TypeForm } from "@/app/_components/generator/type-forms";
 
 export interface CardCode {
   id: string;
@@ -20,6 +23,8 @@ export interface CardCode {
   qrText: string;
   style: QrStyle;
   createdAt: string;
+  /** Set for paid non-link codes (vCard, Wi-Fi…): the form fields and a one-line summary (ADR 0012). */
+  content?: { kind: Exclude<Kind, "website">; input: GeneratorInput; summary: string };
   /** Scan count line and link to the stats page, texts ready from the server (analytics). */
   scans: { label: string; href: string; linkText: string };
 }
@@ -32,7 +37,28 @@ const STATUS_TEXT: Record<string, string> = {
   disputed: "Paused: payment disputed",
 };
 
-export function CodeCard({ code, styleMessages }: { code: CardCode; styleMessages: CodeStyleMessages }) {
+/** Fields of a non-link code, edited with the free generator's form. */
+function ContentFields({ content, m }: { content: NonNullable<CardCode["content"]>; m: GeneratorMessages }) {
+  const [input, setInput] = useState<GeneratorInput>(content.input);
+  const outcome = getOutcome(content.kind, input);
+  return (
+    <>
+      <input type="hidden" name="kind" value={content.kind} />
+      <input type="hidden" name="content" value={JSON.stringify({ [content.kind]: input[content.kind] })} />
+      <TypeForm kind={content.kind} input={input} onChange={setInput} issue={"issue" in outcome ? outcome.issue : null} m={m} />
+    </>
+  );
+}
+
+export function CodeCard({
+  code,
+  styleMessages,
+  generator,
+}: {
+  code: CardCode;
+  styleMessages: CodeStyleMessages;
+  generator: GeneratorMessages;
+}) {
   const [editing, setEditing] = useState(false);
   const [designing, setDesigning] = useState(false);
   const [state, action, pending] = useActionState<EditState, FormData>(saveCode.bind(null, code.id), {});
@@ -60,7 +86,7 @@ export function CodeCard({ code, styleMessages }: { code: CardCode; styleMessage
         </div>
         <dl className="grid grid-cols-1 gap-1 text-[15px]">
           <dt className="text-sm text-muted">Opens</dt>
-          <dd className="break-all">{code.destination}</dd>
+          <dd className="break-all">{code.content ? `${generator.kinds[code.content.kind]}: ${code.content.summary}` : code.destination}</dd>
           <dt className="mt-2 text-sm text-muted">Short link</dt>
           <dd className="font-mono break-all">{code.link}</dd>
           <dt className="sr-only">{code.scans.linkText}</dt>
@@ -82,18 +108,24 @@ export function CodeCard({ code, styleMessages }: { code: CardCode; styleMessage
           />
         ) : editing && editable ? (
           <form action={action} className="flex flex-col gap-3 border-t border-line pt-4" noValidate>
-            <label htmlFor={`d-${code.id}`} className="text-sm font-medium">
-              New link
-            </label>
-            <input
-              id={`d-${code.id}`}
-              name="destination"
-              type="url"
-              inputMode="url"
-              defaultValue={code.destination ?? ""}
-              aria-invalid={Boolean(state.error)}
-              className={inputClass}
-            />
+            {code.content ? (
+              <ContentFields content={code.content} m={generator} />
+            ) : (
+              <>
+                <label htmlFor={`d-${code.id}`} className="text-sm font-medium">
+                  New link
+                </label>
+                <input
+                  id={`d-${code.id}`}
+                  name="destination"
+                  type="url"
+                  inputMode="url"
+                  defaultValue={code.destination ?? ""}
+                  aria-invalid={Boolean(state.error)}
+                  className={inputClass}
+                />
+              </>
+            )}
             <label htmlFor={`n-${code.id}`} className="text-sm font-medium">
               Name
             </label>
@@ -117,7 +149,7 @@ export function CodeCard({ code, styleMessages }: { code: CardCode; styleMessage
         ) : editable ? (
           <div className="mt-auto flex flex-wrap gap-3">
             <button type="button" data-testid="edit-code" onClick={() => setEditing(true)} className={buttonSecondary}>
-              Change link
+              {code.content ? "Change content" : "Change link"}
             </button>
             <button type="button" onClick={() => setDesigning(true)} className={buttonSecondary}>
               {styleMessages.changeDesign}

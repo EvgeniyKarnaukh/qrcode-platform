@@ -86,12 +86,20 @@ export async function createPendingCode(input: {
   destination: string;
   name: string | null;
   style?: object | null;
+  /** Non-link codes open a hosted page (ADR 0012). Default: a plain link. */
+  contentType?: ContentType;
 }): Promise<Code> {
   const db = serviceSupabase();
   for (let attempt = 0; attempt < 5; attempt++) {
     const { data, error } = await db
       .from("codes")
-      .insert({ slug: createRandomSlug(), destination: input.destination, name: input.name, style: input.style ?? null })
+      .insert({
+        slug: createRandomSlug(),
+        destination: input.destination,
+        name: input.name,
+        style: input.style ?? null,
+        content_type: input.contentType ?? "url",
+      })
       .select(COLUMNS)
       .single<CodeRow>();
     if (data) return fromRow(data);
@@ -105,7 +113,7 @@ export async function createPendingCode(input: {
  * They stay `pending_payment`, so they never resolve, until activatePaidCodes.
  */
 export async function createPendingCodes(
-  items: { destination: string; name: string | null; style?: object | null }[],
+  items: { destination: string; name: string | null; style?: object | null; contentType?: ContentType }[],
   batchId: string,
 ): Promise<Code[]> {
   if (items.length === 0) return [];
@@ -116,6 +124,7 @@ export async function createPendingCodes(
       destination: item.destination,
       name: item.name,
       style: item.style ?? null,
+      content_type: item.contentType ?? "url",
       batch_id: batchId,
       batch_position: index + 1,
     }));
@@ -226,6 +235,8 @@ export async function activatePaidCode(codeId: string, ownerId: string): Promise
 
 type OwnerChange =
   | { destination: string; name: string | null }
+  /** New content of a hosted-page code (ADR 0012); the type itself never changes. */
+  | { destination: string; name: string | null; content_type: ContentType }
   | { status: "active" | "archived" }
   /** Picture only: no effect on where the code leads. */
   | { style: object | null }
