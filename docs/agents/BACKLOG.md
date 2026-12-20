@@ -17,14 +17,14 @@ How to read it:
 
 | ID | Title | Owner | Status | Depends on | Due | PR |
 | --- | --- | --- | --- | --- | --- | --- |
-| C-01 | Cookie consent and ad conversion events | codex | in-review | — | 22 Dec | #24 |
+| C-01 | Cookie consent and ad conversion events | codex | done | — | 22 Dec | #24 |
 | C-02 | Languages, part 1: German, French, Spanish + language switcher | codex | ready | — | 23 Dec | |
 | C-03 | Dashboard search, folders and tags | codex | queued | — | 23 Dec | |
 | C-04 | Structured data and technical SEO | codex | queued | — | 24 Dec | |
 | C-05 | Languages, part 2: Italian, Portuguese, Dutch, Polish, Ukrainian, Turkish | codex | queued | C-02 | 24 Dec | |
 | C-06 | FAQ page and help center (20 articles) | codex | queued | — | 25 Dec | |
 | C-07 | Small fixes: branded digest email, framed codes on print sheet | codex | queued | — | 25 Dec | |
-| C-08 | /pricing: live subscription checkout | codex | queued | L-02 | 26 Dec | |
+| C-08 | /pricing: live subscription checkout | codex | ready | L-02 (done) | 26 Dec | |
 | C-09 | Business features UI (Brand Kit, advanced stats, full export) | codex | queued | L-01, L-02 | 27 Dec | |
 | C-10 | Agency UI: team, invites, clients, client reports | codex | queued | L-03 | 27 Dec | |
 | C-11 | Tender batch: 1,000 codes in one file + customer report | codex | queued | — | 27 Dec | |
@@ -49,7 +49,7 @@ How to read it:
 ## Codex tasks
 
 ### C-01 · Cookie consent and ad conversion events
-- **Owner:** codex · **Status:** in-review (PR #24) · **Plan:** Т08 · **Due:** 22 Dec
+- **Owner:** codex · **Status:** done (PR #24) · **Plan:** Т08 · **Due:** 22 Dec
 - **Goal:** Ads start on 1 January. We must measure conversions in Google Ads, but under EU law no
   advertising cookie or tag may load before the visitor agrees.
 - **May touch:** new `modules/consent/` (domain + ui), new `app/_components/consent/`,
@@ -162,7 +162,7 @@ How to read it:
      scale the framed code to the cell; test with 3 frame styles.
 
 ### C-08 · /pricing: live subscription checkout
-- **Owner:** codex · **Status:** queued (becomes `ready` when L-01/L-02 are merged) · **Plan:** Т18 · **Due:** 26 Dec
+- **Owner:** codex · **Status:** ready · **Plan:** Т18 · **Due:** 26 Dec
 - **Goal:** Business and Agency can be bought on /pricing in 3 clicks, honestly described.
 - **Read first:** `docs/adr/0009-subscriptions-and-entitlements.md`, `modules/billing/server/subscriptions.ts`,
   `modules/entitlements/domain/plans.ts`.
