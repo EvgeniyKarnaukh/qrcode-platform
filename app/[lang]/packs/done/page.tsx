@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { after } from "next/server";
 import { Suspense } from "react";
+import { purchaseValueFor } from "@/app/_components/consent/purchase-value";
+import { PurchaseConversion } from "@/app/_components/consent/conversion";
 import { getCurrentUser } from "@/modules/auth/server";
 import { creditBalance, fulfillCheckoutSession, sendPurchaseConfirmation } from "@/modules/billing/server";
 import { format, formatParts, plural, type Locale } from "@/modules/i18n";
@@ -77,11 +79,13 @@ async function Result({
     );
   }
 
+  const value = await purchaseValueFor(result.userId, result.credits === 10 ? "pack_10" : "pack_50");
   const user = await getCurrentUser();
   const signedInAsBuyer = user?.id === result.userId;
   const balance = signedInAsBuyer ? await creditBalance(result.userId) : null;
   return (
     <div className="flex flex-col gap-6">
+      {value !== null && <PurchaseConversion sessionId={sessionId} value={value} />}
       <p className="w-fit rounded-full bg-evergreen-soft px-3 py-1 text-sm font-semibold text-evergreen-deep">{t.paid}</p>
       <h1 className="font-display text-4xl font-semibold">{format(t.title, { count: result.credits })}</h1>
       <p className="text-ink-soft">{t.body}</p>

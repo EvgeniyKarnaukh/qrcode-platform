@@ -3,6 +3,8 @@ import { Inter, Space_Grotesk } from "next/font/google";
 import { format, languageAlternates, LOCALES } from "@/modules/i18n";
 import { getLocale, getMessages } from "@/modules/i18n/server";
 import messages from "@/messages/site";
+import consentMessages from "@/messages/consent";
+import { ConsentPanel } from "@/app/_components/consent/consent-panel";
 import { site } from "@/app/_lib/site";
 import "./globals.css";
 
@@ -25,9 +27,10 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
+  const [locale, consent] = await Promise.all([getLocale(), getMessages(consentMessages)]);
   return (
-    <html lang={await getLocale()} className={`${inter.variable} ${spaceGrotesk.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang={locale} className={`${inter.variable} ${spaceGrotesk.variable} h-full antialiased`}>
+      <body className="min-h-full flex flex-col">{children}<ConsentPanel t={consent} /></body>
     </html>
   );
 }

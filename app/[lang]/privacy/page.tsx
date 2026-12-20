@@ -77,8 +77,10 @@ export default function PrivacyPage() {
 
       <h2>Cookies</h2>
       <p>
-        We use only the cookies needed to keep you signed in. We do not use advertising or analytics cookies. If that
-        changes, we will ask for your consent first and update this page.
+        We use necessary cookies for sign-in and to remember your cookie choices for 12 months. With your consent,
+        we may use Google Ads cookies to measure advertising conversions. Analytics and advertising choices can be
+        changed at any time using Cookie settings in the footer. Google receives data only after advertising consent
+        and when the advertising tag is configured.
       </p>
 
       <h2>Your rights</h2>

@@ -6,6 +6,8 @@ import { Suspense } from "react";
 import { getHref } from "@/modules/i18n/server";
 import { fulfillCheckoutSession, sendPurchaseConfirmation } from "@/modules/billing/server";
 import { shortLinkPartsFor } from "@/modules/codes/server";
+import { purchaseValueFor } from "@/app/_components/consent/purchase-value";
+import { PurchaseConversion } from "@/app/_components/consent/conversion";
 import { parseQrStyle } from "@/modules/qr-render";
 import { CodePicture } from "@/app/_components/code-picture";
 import { buttonPrimary, buttonSecondary, SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
@@ -73,9 +75,11 @@ async function Result({ searchParams }: { searchParams: PageProps<"/[lang]/creat
   }
 
   const { code, email } = result;
+  const value = await purchaseValueFor(code.ownerId, "permanent_single");
   const { link, qrText } = shortLinkPartsFor(await requestOrigin(), code.slug);
   return (
     <div className="flex flex-col gap-8" data-testid="code-ready" data-slug={code.slug}>
+      {value !== null && <PurchaseConversion sessionId={sessionId} value={value} />}
       <div className="flex flex-col gap-3">
         <p className="w-fit rounded-full bg-evergreen-soft px-3 py-1 text-sm font-semibold text-evergreen-deep">
           Paid. Thank you!
