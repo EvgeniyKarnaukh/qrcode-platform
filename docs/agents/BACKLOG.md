@@ -31,7 +31,7 @@ How to read it:
 | C-12 | GS1 Digital Link generator (stretch) | codex | queued | — | 28 Dec | |
 | L-01 | `entitlements` module and plan table | claude | done | founder: plan limits | 22 Dec | |
 | L-02 | Stripe subscriptions Business/Agency, portal, webhooks, multi-currency | claude | done | L-01 | 23 Dec | |
-| L-03 | Workspaces (agencies): teams, roles, clients, code transfer | claude | queued | L-01 | 25 Dec | |
+| L-03 | Workspaces (agencies): teams, roles, clients, code transfer | claude | in-review | L-01 | 25 Dec | #27 |
 | L-04 | Public API v1: keys, limits, docs, scan webhooks | claude | queued | L-01 | 26 Dec | |
 | L-05 | Paid dynamic codes of every type (vCard, text, etc. via hosted page) | claude | queued | — | 24 Dec | |
 | L-06 | Language prefix in Stripe return URLs and dashboard links | claude | queued | C-02 | 23 Dec | |
@@ -216,8 +216,37 @@ How to read it:
   credits) stay free: subscriptions add, they never take away.
 
 ### C-10 · Agency UI
-- **Owner:** codex · **Status:** queued (waits for L-03) · **Plan:** Т19 · **Due:** 27 Dec
-- Details written when L-03 is merged: team page, invites, roles, clients, client report PDF/CSV.
+- **Owner:** codex · **Status:** queued (becomes `ready` when L-03 is merged) · **Plan:** Т19 · **Due:** 27 Dec
+- **Goal:** An agency runs its team and its clients' codes from the dashboard, and hands a code to a
+  client in two clicks.
+- **Read first:** `docs/adr/0010-workspaces.md`, `modules/workspaces/server.ts`,
+  `app/[lang]/dashboard/workspace-actions.ts` (all server actions exist; every rule is checked there).
+- **May touch:** new `app/[lang]/dashboard/team/`, new `app/[lang]/dashboard/clients/` (+ `[id]`),
+  `app/[lang]/dashboard/page.tsx` and `code-card.tsx` (account switcher, client filter and label,
+  "Transfer" button; hide controls the role cannot use), `app/[lang]/dashboard/bulk/` and
+  `app/[lang]/dashboard/export/` (use `getAccountContext` instead of `user.id`, check `codes.create`
+  / `codes.read`), `messages/workspaces/` (new keys only), new `messages/dashboard-team/` if needed, e2e.
+- **Must not touch:** `modules/workspaces`, `modules/codes`, `modules/billing`, migrations, `workers/`,
+  `workspace-actions.ts` (ask in the report if an action is missing).
+- **Acceptance criteria:**
+  1. Account switcher in the dashboard header when `listAccountsForUser` returns more than one
+     account (owner email + role); calls `switchAccountAction`.
+  2. `/dashboard/team`: owner and members with role and state (joined / invited / expired), seats
+     "used of limit", invite form (email + role), change role, remove, resend (= invite again). Without
+     the `team` feature: a calm note and a link to /pricing, no form.
+  3. `/dashboard/clients`: list with code counts, add, rename, archive/unarchive; `/dashboard/clients/[id]`
+     shows that client's codes (`listCodesForOwner(accountId, { clientId })`) and a client report: scans
+     of the last 30 days per code (`getScanTotals`), download as CSV and print-friendly page. Limit "used of
+     limit"; without `client_workspaces` a note and link to /pricing.
+  4. Code card: client select (assign / remove), "Transfer to someone" (owner only: email field,
+     explains the code keeps working and becomes theirs), list of open transfers with cancel.
+  5. Viewers see no edit, archive or counting controls; editors see no team/client management. Server
+     errors from actions are shown as returned (`{ error }`). In someone else's account the credits bar
+     shows that account's credits (`account.accountId`), and buy links only for the owner.
+  6. e2e: owner on Agency (fake Stripe subscription) invites an email, the invited person signs in via
+     Mailpit link and accepts on `/invite/…`, switches account and sees the owner's codes; a viewer cannot
+     save a change. Lighthouse unaffected (dashboard is not in the Lighthouse set).
+- **Needs from Yevhen:** none.
 
 ### C-11 · Tender batch
 - **Owner:** codex · **Status:** queued · **Plan:** Т22 · **Due:** 27 Dec
@@ -235,7 +264,8 @@ How to read it:
 - **L-01 `entitlements`** — `modules/entitlements/`, its migration, plan table (in review; limits
   are configurable in `plan_limits`, founder decides the included codes, Е13).
 - **L-02 subscriptions** — `modules/billing/`, `app/api/stripe/`, billing migrations.
-- **L-03 workspaces** — `modules/workspaces/`, its migrations, RLS.
+- **L-03 workspaces** — `modules/workspaces/`, its migrations, RLS, `app/[lang]/invite/`, `app/[lang]/transfer/`,
+  `app/[lang]/dashboard/workspace-actions.ts`, account context in dashboard actions (PR #27).
 - **L-04 API v1** — `modules/api/`, `app/api/v1/`, API docs page.
 - **L-05 paid codes of every type** — `modules/codes`, `app/[lang]/create/`, hosted page route.
 - **L-06 language prefixes** — `modules/billing/server/checkout.ts`, dashboard links.

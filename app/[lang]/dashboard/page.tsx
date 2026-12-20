@@ -10,6 +10,7 @@ import { plural } from "@/modules/i18n";
 import { getHref, getLocale } from "@/modules/i18n/server";
 import analyticsMessages from "@/messages/analytics";
 import { listCodesForOwner, shortLinkPartsFor } from "@/modules/codes/server";
+import { getAccountContext } from "@/modules/workspaces/server";
 import { getMessages } from "@/modules/i18n/server";
 import { parseQrStyle } from "@/modules/qr-render";
 import codeStyle from "@/messages/code-style";
@@ -56,13 +57,15 @@ export default async function DashboardPage() {
 async function Codes() {
   const user = await getCurrentUser();
   if (!user) redirect("/login?next=/dashboard");
+  // Team members work in the account they chose (ADR 0010); everyone else in their own.
+  const account = await getAccountContext(user.id, user.email);
   // Finishes codes paid with a credit whose request was cut off midway.
-  await finishCodesPaidWithCredits(user.id);
+  await finishCodesPaidWithCredits(account.accountId);
   const [codes, origin, styleMessages, scans, ta, locale, to] = await Promise.all([
-    listCodesForOwner(user.id),
+    listCodesForOwner(account.accountId),
     requestOrigin(),
     getMessages(codeStyle),
-    getScanTotals(user.id, 30),
+    getScanTotals(account.accountId, 30),
     getMessages(analyticsMessages),
     getLocale(),
     getHref(),
