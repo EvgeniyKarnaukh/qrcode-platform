@@ -28,7 +28,7 @@ the plans (brand kit, team, clients, API…) are built by different tasks and mu
   unused credits and stops only the codes made from that invoice's credits; a won chargeback restores both.
 - **Limits are configurable without a deploy.** Defaults live in `modules/entitlements/domain/plans.ts`;
   rows in `plan_limits` override them key by key. Bad values are ignored, so a typo can never lock anyone out.
-  Default included codes (Business 1, Agency 5 per month) never make a code cheaper than in a pack of 10.
+  Included codes: Business 2, Agency 10 per month (founder's decision, 2026-12-20).
 - **One subscription per account.** A user with an open subscription who starts checkout again is sent to
   the Stripe billing portal, where plan and period changes, card updates, invoices and one-click cancel live.
 - **Guests may subscribe**; the account is made from the email they pay with, as for codes. If the form

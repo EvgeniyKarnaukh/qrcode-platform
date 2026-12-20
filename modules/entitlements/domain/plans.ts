@@ -54,8 +54,7 @@ export interface PlanDefinition {
 /**
  * Defaults. The founder can change any limit without a deploy through the
  * public.plan_limits table; see supabase/migrations/20261220150000_entitlements_plan_limits.sql.
- * includedCodesPerMonth is the founder's decision (Е13); the defaults never make a code
- * from a subscription cheaper than a code from a pack.
+ * includedCodesPerMonth: founder's decision 2026-12-20 (Е13): Business 2, Agency 10 per month.
  */
 export const DEFAULT_PLANS: Record<PlanId, PlanDefinition> = {
   free: {
@@ -66,12 +65,12 @@ export const DEFAULT_PLANS: Record<PlanId, PlanDefinition> = {
   business: {
     id: "business",
     features: ["brand_kit", "advanced_stats", "full_export", "team", "custom_domain", "priority_support"],
-    limits: { includedCodesPerMonth: 1, teamSeats: 3, clientWorkspaces: 0, apiRequestsPerDay: 0, brandKits: 3 },
+    limits: { includedCodesPerMonth: 2, teamSeats: 3, clientWorkspaces: 0, apiRequestsPerDay: 0, brandKits: 3 },
   },
   agency: {
     id: "agency",
     features: [...FEATURES],
-    limits: { includedCodesPerMonth: 5, teamSeats: 10, clientWorkspaces: 25, apiRequestsPerDay: 10_000, brandKits: 50 },
+    limits: { includedCodesPerMonth: 10, teamSeats: 10, clientWorkspaces: 25, apiRequestsPerDay: 10_000, brandKits: 50 },
   },
 };
 
