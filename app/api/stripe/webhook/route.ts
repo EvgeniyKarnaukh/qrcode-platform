@@ -1,4 +1,5 @@
 import { handleStripeEvent, verifyStripeEvent } from "@/modules/billing/server";
+import { alertOps } from "@/modules/core/server";
 import { includedCodesPerMonth } from "@/modules/entitlements/server";
 
 /** Stripe → us. Signature is checked; handling is idempotent, so retries are safe. */
@@ -21,6 +22,11 @@ export async function POST(request: Request) {
     });
   } catch (error) {
     console.error(`[stripe] ${event.type} ${event.id} failed`, error);
+    // Stripe retries for 3 days; a person should still know at once (runbook: "Payments").
+    await alertOps(
+      `Stripe webhook failed: ${event.type}`,
+      `Event ${event.id} (${event.type}) failed and Stripe will retry it.\n${error instanceof Error ? error.message : String(error)}\nRunbook: docs/runbook.md#payments`,
+    );
     return new Response("retry later", { status: 500 });
   }
   return Response.json({ received: true });
