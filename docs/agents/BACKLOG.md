@@ -42,6 +42,7 @@ How to read it:
 | L-11 | Security review and load test on staging | claude | queued | L-04 | 27 Dec | |
 | L-12 | Production: Supabase Pro, live Stripe, regression, go/no-go | claude | queued | founder: spend 28–30 Dec | 30 Dec | |
 | L-13 | Custom domain for customers (stretch) | claude | queued | L-03 | 28 Dec | |
+| L-14 | HIGH: Date.now() during prerender of signed-in pages (Supabase session) | claude | in-review | — | 20 Dec | |
 
 ---
 
@@ -229,3 +230,7 @@ How to read it:
 - **L-11 security and load** — review across modules, staging Worker only.
 - **L-12 production switch** — env, Supabase, Stripe live, regression, go/no-go report.
 - **L-13 custom domain** — Cloudflare for SaaS, `workers/redirect`.
+- **L-14 prerender clock bug** — `modules/auth/server/session.ts`: production logs show "unstable value
+  Date.now() while prerendering" on /dashboard, /dashboard/bulk, /dashboard/receipts,
+  /dashboard/scans/[id], /create, /packs (Supabase `_loadSession`). Fix: `await connection()` before
+  the Supabase client reads the session.

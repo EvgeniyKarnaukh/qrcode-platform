@@ -1,10 +1,14 @@
 import "server-only";
 import { cookies } from "next/headers";
+import { connection } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 import { supabasePublishableKey, supabaseUrl } from "@/modules/core/server";
 
 /** Supabase client that acts as the signed-in visitor (row level security applies). */
 export async function userSupabase() {
+  // Supabase Auth reads the clock (Date.now) to check the session. With Cache Components that is
+  // not allowed while a page is prerendered, so wait for the real request first.
+  await connection();
   const store = await cookies();
   return createServerClient(supabaseUrl(), supabasePublishableKey(), {
     cookies: {
