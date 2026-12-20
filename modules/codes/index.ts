@@ -8,3 +8,5 @@ export type { DestinationIssue } from "./domain/destination.ts";
 export { getDestinationIssue, normalizeHttpUrl } from "./domain/destination.ts";
 export { NAME_MAX_LENGTH, normalizeName } from "./domain/name.ts";
 export { shortLinkQrText, shortLinkUrl } from "./domain/short-link.ts";
+export type { HostedContent, HostedType } from "./domain/content.ts";
+export { HOSTED_TYPES, hostedContentFor, isHostedType, MAX_CONTENT_LENGTH } from "./domain/content.ts";

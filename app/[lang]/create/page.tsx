@@ -10,6 +10,7 @@ import { format, formatParts, formatPrice as formatLocalPrice } from "@/modules/
 import { getHref, getLocale, getMessages } from "@/modules/i18n/server";
 import packsMessages from "@/messages/packs";
 import codeStyle, { type CodeStyleMessages } from "@/messages/code-style";
+import generatorMessages, { type GeneratorMessages } from "@/messages/generator";
 import { navLinkClass, SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
 import { ShieldIcon } from "@/app/_components/free-generator";
 import { CreateForm } from "./create-form";
@@ -26,7 +27,7 @@ const price = formatPrice(SKUS.permanent_single.amount, SKUS.permanent_single.cu
 const SAMPLE_QR_TEXT = shortLinkQrText(shortLinkUrl("https://ltqr.net", "abcdefg"), true);
 
 export default async function CreatePage({ searchParams }: PageProps<"/[lang]/create">) {
-  const styleMessages = await getMessages(codeStyle);
+  const [styleMessages, generator] = await Promise.all([getMessages(codeStyle), getMessages(generatorMessages)]);
   return (
     <div className="flex min-h-screen flex-col bg-ground">
       <SiteHeader>
@@ -46,8 +47,10 @@ export default async function CreatePage({ searchParams }: PageProps<"/[lang]/cr
             <CanceledNotice searchParams={searchParams} />
           </Suspense>
           <div className="rounded-card border border-line bg-surface p-6 sm:p-8">
-            <Suspense fallback={<CreateForm price={price} styleMessages={styleMessages} sampleText={SAMPLE_QR_TEXT} />}>
-              <FormWithCredits styleMessages={styleMessages} />
+            <Suspense
+              fallback={<CreateForm price={price} styleMessages={styleMessages} sampleText={SAMPLE_QR_TEXT} generator={generator} />}
+            >
+              <FormWithCredits styleMessages={styleMessages} generator={generator} />
             </Suspense>
           </div>
         </section>
@@ -87,10 +90,10 @@ async function CanceledNotice({ searchParams }: { searchParams: PageProps<"/[lan
 }
 
 /** Signed in with pack credits: the same form also offers "use 1 credit". */
-async function FormWithCredits({ styleMessages }: { styleMessages: CodeStyleMessages }) {
+async function FormWithCredits({ styleMessages, generator }: { styleMessages: CodeStyleMessages; generator: GeneratorMessages }) {
   const user = await getCurrentUser();
   const count = user ? await creditBalance(user.id) : 0;
-  const form = { price, styleMessages, sampleText: SAMPLE_QR_TEXT };
+  const form = { price, styleMessages, sampleText: SAMPLE_QR_TEXT, generator };
   if (count === 0) return <CreateForm {...form} />;
   const [t, locale] = await Promise.all([getMessages(packsMessages), getLocale()]);
   const credits = {

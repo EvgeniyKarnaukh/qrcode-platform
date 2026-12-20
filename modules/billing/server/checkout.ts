@@ -9,6 +9,7 @@ import {
   isShortLinkBaseConfigured,
   type Code,
 } from "@/modules/codes/server";
+import type { ContentType } from "@/modules/redirect";
 import { isPackSku, SKUS, type PackSku } from "../domain/catalog.ts";
 import { APP_TAG } from "./app-tag.ts";
 import { grantPackCredits } from "./credits.ts";
@@ -24,6 +25,8 @@ export async function startPermanentCodeCheckout(input: {
   name: string | null;
   /** Design chosen before payment, already validated (parseQrStyle). */
   style?: object | null;
+  /** Non-link codes (vCard, Wi-Fi…) open a hosted page; content already validated (ADR 0012). */
+  contentType?: ContentType;
   siteOrigin: string;
   user: { id: string; email: string } | null;
   /**
@@ -39,7 +42,12 @@ export async function startPermanentCodeCheckout(input: {
 
   const price = await priceFor("permanent_single");
 
-  const code = await createPendingCode({ destination: input.destination, name: input.name, style: input.style ?? null });
+  const code = await createPendingCode({
+    destination: input.destination,
+    name: input.name,
+    style: input.style ?? null,
+    contentType: input.contentType,
+  });
   const metadata = {
     app: APP_TAG,
     code_id: code.id,

@@ -31,12 +31,12 @@ How to read it:
 | C-12 | GS1 Digital Link generator (stretch) | codex | queued | — | 28 Dec | |
 | L-01 | `entitlements` module and plan table | claude | done | founder: plan limits | 22 Dec | |
 | L-02 | Stripe subscriptions Business/Agency, portal, webhooks, multi-currency | claude | done | L-01 | 23 Dec | |
-| L-03 | Workspaces (agencies): teams, roles, clients, code transfer | claude | in-review | L-01 | 25 Dec | #27 |
-| L-04 | Public API v1: keys, limits, docs, scan webhooks | claude | in-review | L-01, L-03 | 26 Dec | #28 |
-| L-05 | Paid dynamic codes of every type (vCard, text, etc. via hosted page) | claude | queued | — | 24 Dec | |
+| L-03 | Workspaces (agencies): teams, roles, clients, code transfer | claude | done | L-01 | 25 Dec | #27 |
+| L-04 | Public API v1: keys, limits, docs, scan webhooks | claude | done | L-01, L-03 | 26 Dec | #28 |
+| L-05 | Paid dynamic codes of every type (vCard, text, etc. via hosted page) | claude | in-review | — | 24 Dec | #29 |
 | L-06 | Language prefix in Stripe return URLs and dashboard links | claude | queued | C-02 | 23 Dec | |
 | L-07 | Logos and print files in Cloudflare R2 | claude | queued | founder: R2 bucket | 24 Dec | |
-| L-08 | Monitoring, alerts, incident runbook | claude | queued | — | 24 Dec | |
+| L-08 | Monitoring, alerts, incident runbook | claude | in-review | — | 24 Dec | #30 |
 | L-09 | Codex rules: honest statuses, analytics switch, ltqr.net handover plan | claude | queued | — | 26 Dec | |
 | L-10 | Legal texts for subscriptions, cookies, DPA; one support promise | claude | in-review | founder: wording | 26 Dec | #31 |
 | L-11 | Security review and load test on staging | claude | queued | L-04 | 27 Dec | |
@@ -268,7 +268,8 @@ How to read it:
   `app/[lang]/dashboard/workspace-actions.ts`, account context in dashboard actions (PR #27).
 - **L-04 API v1** — `modules/api/`, `app/api/v1/`, `app/api/cron/api-webhooks/`, `app/[lang]/developers/`,
   `app/[lang]/dashboard/api/`, `messages/api/` (PR #28).
-- **L-05 paid codes of every type** — `modules/codes`, `app/[lang]/create/`, hosted page route.
+- **L-05 paid codes of every type** — `modules/codes`, `app/[lang]/create/`, `app/qr/[slug]/`, dashboard
+  `actions.ts` and `code-card.tsx` (content editing), `app/_lib/dynamic-content.ts`, `messages/hosted/` (PR #29).
 - **L-06 language prefixes** — `modules/billing/server/checkout.ts`, dashboard links.
 - **L-07 R2** — storage for logos/print files, `app/_lib/logo-upload.ts`.
 - **L-08 monitoring** — `docs/runbook.md`, health checks, alerts.

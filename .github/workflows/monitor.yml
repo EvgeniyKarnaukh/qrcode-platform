@@ -1,0 +1,42 @@
+name: Uptime monitor
+
+# Outside-in check of the site, the redirect Worker and (optionally) a canary code.
+# A failed run emails the repository owner (GitHub notifications for scheduled workflows);
+# with the secrets RESEND_API_KEY and OPS_ALERT_EMAIL it also sends our own alert.
+# Runbook: docs/runbook.md
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: uptime-monitor
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Previous run
+        id: previous
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: echo "conclusion=$(gh run list -R "$GITHUB_REPOSITORY" --workflow monitor.yml --status completed -L 1 --json conclusion -q '.[0].conclusion' || true)" >> "$GITHUB_OUTPUT"
+      - run: node scripts/monitor.mjs
+        env:
+          PREVIOUS_CONCLUSION: ${{ steps.previous.outputs.conclusion }}
+          MONITOR_CANARY_SLUG: ${{ vars.MONITOR_CANARY_SLUG }}
+          MONITOR_CANARY_LOCATION: ${{ vars.MONITOR_CANARY_LOCATION }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          OPS_ALERT_EMAIL: ${{ secrets.OPS_ALERT_EMAIL }}
