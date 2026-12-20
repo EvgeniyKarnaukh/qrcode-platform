@@ -189,7 +189,7 @@ How to read it:
 - **Must not touch:** `modules/billing`, `modules/entitlements`, `app/api/stripe/`, migrations, `workers/`.
 - **Acceptance criteria:**
   1. Business and Agency cards: "Subscribe" button per card, monthly/yearly toggle (yearly default),
-     a required Terms checkbox (same wording pattern as /packs). A server action calls
+     a required Terms checkbox (same wording pattern as /packs) that also asks to start the plan at once: "I accept the {terms} and the {refund}. Start my plan now; if I withdraw within 14 days I pay only for the days used." (Terms §5; `subscriptions.ts` stores it as `immediate_start_consent_at`). A server action calls
      `startSubscriptionCheckout({ plan, period, siteOrigin, user, consent: { termsVersion: site.termsVersion,
      acceptedAt }, successPath: "/pricing/done", cancelPath: "/pricing?canceled=1" })` and redirects to the
      returned `url` (it is the billing portal when the user already has a subscription). Use `getHref()` paths.

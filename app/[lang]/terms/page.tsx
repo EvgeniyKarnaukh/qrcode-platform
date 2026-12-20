@@ -41,7 +41,7 @@ export default function TermsPage() {
         </li>
         <li>
           <strong>Business and Agency plans.</strong> Subscriptions that add tools on top of permanent codes: included
-          codes every month, team members, client workspaces, bulk creation, statistics and, on Agency, the API. The
+          codes every month, team members, client workspaces, advanced statistics and, on Agency, the API. The
           current tools and limits of each plan are listed on the <Link href="/pricing">pricing page</Link>.
         </li>
       </ul>
@@ -78,16 +78,17 @@ export default function TermsPage() {
       <ul>
         <li>
           <strong>Renewal.</strong> A Business or Agency plan renews automatically every month or every year, as you
-          chose, until you cancel. We charge the card you gave at the start of each period.
+          chose, until you cancel. We charge the payment method you gave at the start of each period.
         </li>
         <li>
-          <strong>Cancel in one click.</strong> You can cancel at any time with Manage or cancel in your dashboard. The plan
+          <strong>Cancel any time.</strong> You can cancel at any time from the Subscription block in your
+          dashboard, with one confirmation. The plan
           stays on until the end of the period you paid for and then ends. We do not refund the rest of a period you
           cancel, except under section 5 and the refund policy.
         </li>
         <li>
-          <strong>What ends with the plan.</strong> Team access, client workspaces, bulk creation, the API and the
-          other plan tools. Your codes keep redirecting, and you can still change where they lead.
+          <strong>What ends with the plan.</strong> Team access, client workspaces, the API and the other plan
+          tools. Your codes keep redirecting, and you can still change where they lead.
         </li>
         <li>
           <strong>Included codes.</strong> Each paid period adds the included codes to your account as credits. They
@@ -95,14 +96,14 @@ export default function TermsPage() {
         </li>
         <li>
           <strong>Failed payments.</strong> If a renewal fails, Stripe retries the card for a while and the tools stay
-          on. If it still fails, the plan ends. A failed payment never stops a code.
+          on. If it still fails, the plan ends and the tools switch off. A failed payment never stops a code.
         </li>
         <li>
           <strong>Price changes.</strong> We tell you by email at least 30 days before a new price applies to your
           plan. It starts at your next renewal after that notice, and you can cancel before it does.
         </li>
         <li>
-          <strong>Changing plans.</strong> You can switch between plans and periods with Manage or cancel in your dashboard. Stripe shows the
+          <strong>Changing plans.</strong> You can switch between plans and periods from the Subscription block in your dashboard. Stripe shows the
           amount before you confirm.
         </li>
       </ul>
@@ -111,16 +112,15 @@ export default function TermsPage() {
       <p>
         <strong>Codes and packs.</strong> A code is delivered right after payment, on screen and in your dashboard,
         and pack credits are added to your account at once. Before paying, you ask us to deliver immediately and
-        confirm that you know this ends the 14-day statutory right of withdrawal for digital content once delivery
-        starts. Unused pack credits are delivered too, so this applies to them as well.
+        confirm that you know the 14-day statutory right of withdrawal for digital content ends for each code when
+        it is made. Within 14 days of buying a pack, a consumer can still withdraw for the credits not yet used: we
+        refund them at the pack&rsquo;s price per code and remove them.
       </p>
       <p>
         <strong>Subscriptions.</strong> If you are a consumer, you can withdraw from a new subscription within 14 days
-        of starting it by writing to {email} or cancelling in your dashboard and telling us you withdraw. You asked us to
-        start the service at once, so we refund the first payment minus a proportional amount for the days you had
-        the plan. Codes you already made from included credits are digital content delivered at your request: they
-        stay yours and keep working, and we also deduct their value at the pack-of-10 price of €19.90 per code. We
-        never deduct more than you paid.
+        of starting it by writing to {email}. At checkout you asked us to start the plan at once, so we refund the
+        first payment minus a proportional amount for the days you had the plan. Codes you already made stay yours
+        and keep working; included codes you have not used are removed.
       </p>
       <p>
         If a code does not work because of a fault on our side, the <Link href="/refund-policy">refund policy</Link>{" "}
@@ -135,9 +135,9 @@ export default function TermsPage() {
         while the plan includes it and only for the number of seats the plan allows.
       </p>
       <p>
-        On the Agency plan you can group codes by client. You can also transfer a code to someone else&rsquo;s
-        account: once they accept, the code, its statistics and our promise belong to them, and you can no longer
-        change it.
+        On the Agency plan you can group codes by client. On any plan you can transfer a code to someone
+        else&rsquo;s account: once they accept, the code, its statistics and our promise belong to them, and you can
+        no longer change it. A refund or chargeback of the original payment still stops it, as section 2 says.
       </p>
 
       <h2 id="api">7. API</h2>
@@ -164,8 +164,8 @@ export default function TermsPage() {
       <h2 id="support">8. Support</h2>
       <p>
         A person reads every message to {email} and replies within 2 working days, Monday to Friday, Irish time.
-        Reports of harmful codes are checked within 24 hours, every day. Every plan gets the same support; we do not
-        sell faster answers.
+        Reports of harmful codes are checked within 24 hours, every day. Business and Agency customers are answered
+        first, within the same promise.
       </p>
 
       <h2 id="acceptable-use">9. Acceptable use</h2>

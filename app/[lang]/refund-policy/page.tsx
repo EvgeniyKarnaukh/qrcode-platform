@@ -43,7 +43,11 @@ export default function RefundPolicyPage() {
       </p>
 
       <h2>Packs of codes</h2>
-      <p>The same rule applies to each code created from a pack. Unused credits are not refunded for a change of mind.</p>
+      <p>
+        The same rule applies to each code created from a pack. Within 14 days of buying, a consumer can get the
+        unused credits refunded at the pack&rsquo;s price per code, as section 5 of the{" "}
+        <Link href="/terms#withdrawal">terms</Link> explains.
+      </p>
 
       <h2>Business and Agency plans</h2>
       <ul>
@@ -53,17 +57,17 @@ export default function RefundPolicyPage() {
         </li>
         <li>
           If you are a consumer, you can withdraw from a new subscription within 14 days and get the first payment
-          back, minus the days used and the codes you already made from it, as section 5 of the{" "}
+          back, minus the days used, as section 5 of the{" "}
           <Link href="/terms#withdrawal">terms</Link> explains.
         </li>
         <li>
           If a plan tool does not work because of a fault on our side and we cannot fix it within 5 working days of
-          your report, we refund the current period in full.
+          your report, we refund the current period minus any included codes you made from it, so those codes keep
+          working.
         </li>
         <li>
-          A full refund of a subscription payment stops only the codes made from that payment&rsquo;s included
-          credits, as with packs. A partial refund, including a withdrawal under section 5 of the terms, never stops
-          a code.
+          A partial refund, including a withdrawal, never stops a code. Only a full refund of a payment stops the
+          codes made from that payment&rsquo;s included credits, as with packs.
         </li>
       </ul>
 

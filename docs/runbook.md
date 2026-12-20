@@ -67,6 +67,18 @@ A Stripe webhook failure alerts once per event (attempts in its first 15 minutes
 Write 5 lines in `docs/incidents/YYYY-MM-DD.md`: what broke, when noticed, impact (codes affected?),
 fix, what prevents a repeat. If a paid code failed for over 5 working days, the refund promise applies.
 
+## Customer requests about money
+
+- **Subscription withdrawal (consumer, within 14 days, Terms §5):** in Stripe refund the first invoice
+  partially (amount minus the days used, pro rata), cancel the subscription now, then remove the unused
+  included credits of that invoice with a `credit_ledger` row (`delta` = minus the unused count,
+  `reason` = `subscription_refunded`, `subscription_invoice_id` set). A partial refund never stops a code.
+- **Unused pack credits (consumer, within 14 days):** partial refund of the pack at its price per code
+  for the unused credits, then the same kind of negative `credit_ledger` row with the pack `order_id`
+  and `reason` = `pack_refunded`.
+- **Fault refund of a plan period (refund policy):** partial refund that leaves the price of the codes
+  made from that invoice, so they keep working. Never a full refund in that case.
+
 ## Rotations and access
 
 - Secrets live in Vercel env, GitHub secrets and Cloudflare; never in the repo. Rotating

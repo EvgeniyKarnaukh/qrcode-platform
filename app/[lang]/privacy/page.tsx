@@ -54,12 +54,14 @@ export default function PrivacyPage() {
           subscription references. Legal basis: contract and our duty to keep accounting records.
         </li>
         <li>
-          <strong>Teams</strong>: the email and role of each person you invite, when they joined, and client names you
-          use to group codes. Legal basis: contract with the account holder.
+          <strong>Teams and clients</strong>: the email and role of each person invited to an account, when they
+          joined, client names and contact emails used to group codes, and the email a code is offered to when it is
+          transferred (the offer lapses after 14 days). We process this for the account holder, as described below.
         </li>
         <li>
-          <strong>API</strong>: a fingerprint (hash) of each API key, never the key itself; the number of requests per
-          day; the addresses of webhooks you add and their signing secrets. Legal basis: contract.
+          <strong>API</strong>: a fingerprint (hash) of each API key, never the key itself, with its name, its first
+          characters and when it was last used; the number of requests per day; request keys that stop a request
+          from running twice; the addresses of webhooks you add and their signing secrets. Legal basis: contract.
         </li>
         <li>
           <strong>Technical logs</strong> kept by our hosting providers for a short time to run and protect the
@@ -94,8 +96,8 @@ export default function PrivacyPage() {
         <li>Purchase records: 6 years after the end of the tax year, as Irish tax law requires.</li>
         <li>Scan records: while the code exists in your account.</li>
         <li>
-          Team members, invitations, clients, API keys, API request counts and webhooks: while the account exists, or
-          until you remove them.
+          Team members, invitations, code transfer offers, clients, API keys, API request counts and webhooks: while
+          the account exists, or until you remove them.
         </li>
       </ul>
       <p>
@@ -106,12 +108,15 @@ export default function PrivacyPage() {
       <h2 id="cookies">Cookies</h2>
       <p>
         We use only the cookies below. Necessary cookies need no consent because the site cannot work without them.
-        You can change your analytics and advertising choice at any time with Cookie settings in the footer.
+        You can change your analytics and advertising choice at any time with Cookie settings in the footer. We do
+        not use any analytics cookies today; the analytics choice is kept for when we do, and we will list them here
+        first.
       </p>
       <ul>
         <li>
           <strong>sb-&hellip;-auth-token</strong> (necessary, set by Supabase): keeps you signed in. Up to 400 days;
-          removed when you sign out.
+          removed when you sign out. While a sign-in link is being used, a second cookie,{" "}
+          <strong>sb-&hellip;-auth-token-code-verifier</strong>, protects the link from being used by someone else.
         </li>
         <li>
           <strong>ltqr_account</strong> (necessary): remembers which team account you are working in, if you belong to
@@ -127,8 +132,8 @@ export default function PrivacyPage() {
         </li>
       </ul>
       <p>
-        After a purchase we also store one small note in your browser&rsquo;s local storage, so the same purchase is
-        not reported to Google twice. It holds no personal data.
+        Only with advertising consent, after a purchase we store one small note in your browser&rsquo;s local
+        storage with the payment session reference, so the same purchase is not reported to Google twice.
       </p>
 
       <h2>Your rights</h2>

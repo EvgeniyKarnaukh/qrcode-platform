@@ -97,7 +97,7 @@ export default function DpaPage() {
       <p>
         You can export your codes at any time. When you ask us at {email} to delete your account, we delete the
         personal data we process for you within 30 days, except what the law requires us to keep. Copies in backups
-        are overwritten within a further 30 days. Deleting data does not stop paid codes from redirecting unless you ask us to stop them.
+        are overwritten within a further 30 days. Paid codes keep redirecting unless you ask us to stop them, and the hosted pages of codes that keep working stay public until you do.
       </p>
 
       <h2>8. Audits</h2>
