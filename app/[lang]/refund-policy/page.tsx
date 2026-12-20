@@ -33,7 +33,7 @@ export default function RefundPolicyPage() {
       <ul>
         <li>a wrong or broken destination link: change it in your dashboard, the printed code stays the same;</li>
         <li>a website you link to is down: the code still works and will open it again once it is back;</li>
-        <li>a code blocked for abuse under section 5 of the <Link href="/terms">terms</Link>.</li>
+        <li>a code blocked for abuse under section 9 of the <Link href="/terms">terms</Link>.</li>
       </ul>
 
       <h2>What happens to a refunded code</h2>
@@ -43,7 +43,33 @@ export default function RefundPolicyPage() {
       </p>
 
       <h2>Packs of codes</h2>
-      <p>The same rule applies to each code created from a pack.</p>
+      <p>
+        The same rule applies to each code created from a pack. Within 14 days of buying, a consumer can get the
+        unused credits refunded at the pack&rsquo;s price per code, as section 5 of the{" "}
+        <Link href="/terms#withdrawal">terms</Link> explains.
+      </p>
+
+      <h2>Business and Agency plans</h2>
+      <ul>
+        <li>
+          You can cancel at any time in your dashboard. The plan runs to the end of the period you paid for; we do
+          not refund the rest of that period.
+        </li>
+        <li>
+          If you are a consumer, you can withdraw from a new subscription within 14 days and get the first payment
+          back, minus the days used, as section 5 of the{" "}
+          <Link href="/terms#withdrawal">terms</Link> explains.
+        </li>
+        <li>
+          If a plan tool does not work because of a fault on our side and we cannot fix it within 5 working days of
+          your report, we refund the current period minus any included codes you made from it, so those codes keep
+          working.
+        </li>
+        <li>
+          A partial refund, including a withdrawal, never stops a code. Only a full refund of a payment stops the
+          codes made from that payment&rsquo;s included credits, as with packs.
+        </li>
+      </ul>
 
       <h2>Chargebacks</h2>
       <p>

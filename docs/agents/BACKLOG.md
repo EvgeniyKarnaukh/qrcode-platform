@@ -38,7 +38,7 @@ How to read it:
 | L-07 | Logos and print files in Cloudflare R2 | claude | queued | founder: R2 bucket | 24 Dec | |
 | L-08 | Monitoring, alerts, incident runbook | claude | in-review | — | 24 Dec | #30 |
 | L-09 | Codex rules: honest statuses, analytics switch, ltqr.net handover plan | claude | queued | — | 26 Dec | |
-| L-10 | Legal texts for subscriptions, cookies, DPA; one support promise | claude | queued | founder: wording | 26 Dec | |
+| L-10 | Legal texts for subscriptions, cookies, DPA; one support promise | claude | in-review | founder: wording | 26 Dec | #31 |
 | L-11 | Security review and load test on staging | claude | queued | L-04 | 27 Dec | |
 | L-12 | Production: Supabase Pro, live Stripe, regression, go/no-go | claude | queued | founder: spend 28–30 Dec | 30 Dec | |
 | L-13 | Custom domain for customers (stretch) | claude | queued | L-03 | 28 Dec | |
@@ -189,7 +189,7 @@ How to read it:
 - **Must not touch:** `modules/billing`, `modules/entitlements`, `app/api/stripe/`, migrations, `workers/`.
 - **Acceptance criteria:**
   1. Business and Agency cards: "Subscribe" button per card, monthly/yearly toggle (yearly default),
-     a required Terms checkbox (same wording pattern as /packs). A server action calls
+     a required Terms checkbox (same wording pattern as /packs) that also asks to start the plan at once: "I accept the {terms} and the {refund}. Start my plan now; if I withdraw within 14 days I pay only for the days used." (Terms §5; `subscriptions.ts` stores it as `immediate_start_consent_at`). A server action calls
      `startSubscriptionCheckout({ plan, period, siteOrigin, user, consent: { termsVersion: site.termsVersion,
      acceptedAt }, successPath: "/pricing/done", cancelPath: "/pricing?canceled=1" })` and redirects to the
      returned `url` (it is the billing portal when the user already has a subscription). Use `getHref()` paths.
