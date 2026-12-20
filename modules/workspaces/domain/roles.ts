@@ -19,12 +19,13 @@ export const PERMISSIONS = [
   "members.manage", // invite, change role, remove team members
   "codes.transfer", // give a code to another account for good
   "billing.manage", // subscription, receipts, buying
+  "api.manage", // API keys and webhooks (ADR 0011)
 ] as const;
 export type Permission = (typeof PERMISSIONS)[number];
 
 const ROLE_PERMISSIONS: Record<Role, readonly Permission[]> = {
   owner: PERMISSIONS,
-  admin: ["codes.read", "codes.edit", "codes.create", "clients.manage", "members.manage"],
+  admin: ["codes.read", "codes.edit", "codes.create", "clients.manage", "members.manage", "api.manage"],
   editor: ["codes.read", "codes.edit", "codes.create"],
   viewer: ["codes.read"],
 };

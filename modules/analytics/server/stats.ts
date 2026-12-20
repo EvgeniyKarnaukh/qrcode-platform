@@ -46,3 +46,10 @@ export async function getScanTotals(ownerId: string, days: number, now = new Dat
   }
   return totals;
 }
+
+/** Scans per code of one owner on one UTC day (`YYYY-MM-DD`), only codes with scans. Throws on failure. */
+export async function scanTotalsOnDay(ownerId: string, day: string): Promise<Map<string, number>> {
+  const { data, error } = await serviceSupabase().rpc("analytics_totals_on_day", { p_owner: ownerId, p_day: day });
+  if (error) throw new Error(`scan totals failed: ${error.message}`);
+  return new Map(((data ?? []) as { code_id: string; scans: number }[]).map((r) => [r.code_id, Number(r.scans)]));
+}
