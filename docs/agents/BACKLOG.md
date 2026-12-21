@@ -19,7 +19,7 @@ How to read it:
 | --- | --- | --- | --- | --- | --- | --- |
 | C-01 | Cookie consent and ad conversion events | codex | done | — | 22 Dec | #24 |
 | C-02 | Languages, part 1: German, French, Spanish + language switcher | codex | done | — | 23 Dec | #25 |
-| C-03 | Dashboard search, folders and tags | codex | done | — | 23 Dec | #39 |
+| C-03 | Dashboard search, folders and tags | codex | blocked | founder: approve staging migration | 23 Dec | #39 |
 | C-04 | Structured data and technical SEO | codex | ready | — | 24 Dec | |
 | C-05 | Languages, part 2: Italian, Portuguese, Dutch, Polish, Ukrainian, Turkish | codex | in-progress | C-02 | 24 Dec | |
 | C-06 | FAQ page and help center (20 articles) | codex | queued | — | 25 Dec | |
@@ -129,7 +129,7 @@ How to read it:
      bringing back the duplicate form (same-height fallback or reserved height).
 
 ### C-03 · Dashboard search, folders and tags
-- **Owner:** codex · **Status:** done (PR #39) · **Plan:** Т06 · **Due:** 23 Dec
+- **Owner:** codex · **Status:** blocked (approved by Claude; merged then reverted until the migration is on staging; Claude re-lands it, Codex does nothing) · **Plan:** Т06 · **Due:** 23 Dec
 - **Goal:** Pack buyers (10 or 50 codes) and agencies need to find codes fast.
 - **May touch:** `app/[lang]/dashboard/` (list, code card, filters), `modules/codes` (new
   repository functions for folder/tag; no change to redirect fields or `syncEdge`), one new
