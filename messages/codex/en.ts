@@ -61,14 +61,14 @@ const en = {
     renewalReminder: {
       title: "A reminder before every renewal",
       text: "An email before each charge, for companies too.",
-      now: "Business and Agency are not on sale yet, so nothing renews. The reminder email is built and goes out a few days before every charge.",
-      next: "Reminders start with the first Business and Agency subscriptions.",
+      now: "Business and Agency are on sale now. A reminder email goes out a few days before every renewal charge, monthly and yearly.",
+      next: "",
     },
     easyCancel: {
       title: "Cancel in two clicks",
       text: "No phone calls, no chain of retention offers.",
-      now: "Business and Agency are not on sale yet, so there is nothing to cancel.",
-      next: "A cancel button in your account from day one of the plans, with no calls and no retention offers.",
+      now: "In My codes, \"Manage or cancel\" opens the billing page where you cancel in two clicks. No calls, no retention offers, and your codes keep working.",
+      next: "",
     },
     yourCodes: {
       title: "Your codes belong to you",
