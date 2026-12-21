@@ -73,7 +73,7 @@ How to read it:
 - **Needs from Yevhen (list in report):** Google Ads conversion ID and labels as env vars.
 
 ### C-02 · Languages, part 1: German, French, Spanish + language switcher
-- **Owner:** codex · **Status:** changes-requested (PR #25, see the review there) · **Plan:** Т21 · **Due:** 23 Dec
+- **Owner:** codex · **Status:** done (PR #25) · **Plan:** Т21 · **Due:** 23 Dec
 - **Goal:** The approved plan has 10 site languages by 31 Dec (EN, DE, FR, ES, IT, PT, NL, PL, UK,
   TR). This task proves the pipeline on 3 languages; C-05 adds the other 6.
 - **May touch:** `modules/i18n/domain/locales.ts`, `modules/i18n/` tests, `messages/*/de.ts`,
