@@ -1,4 +1,4 @@
-export default {
+const es = {
   search: "Buscar códigos",
   searchPlaceholder: "Nombre, código corto o destino",
   folderFilter: "Carpeta",
@@ -34,3 +34,5 @@ export default {
   invalid: "Revisa los campos e inténtalo de nuevo.",
   forbidden: "No tienes permiso para modificar estas etiquetas.",
 };
+
+export default es;

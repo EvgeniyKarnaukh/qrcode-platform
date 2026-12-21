@@ -1,4 +1,4 @@
-export default {
+const en = {
   search: "Search codes",
   searchPlaceholder: "Name, short code or destination",
   folderFilter: "Folder",
@@ -34,3 +34,5 @@ export default {
   invalid: "Check the fields and try again.",
   forbidden: "You do not have permission to change these labels.",
 };
+
+export default en;

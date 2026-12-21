@@ -8,10 +8,15 @@ test("search, organize, filter and export codes without changing an archived red
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL!;
   if (!["localhost", "127.0.0.1"].includes(new URL(url).hostname)) throw new Error("local Supabase required");
   const admin = createClient(url, process.env.SUPABASE_SECRET_KEY!, { auth: { persistSession: false } });
-  const result = await admin.auth.admin.generateLink({ type: "magiclink", email: uniqueEmail(info.project.name) });
+  const email = uniqueEmail(info.project.name);
+  const created = await admin.auth.admin.createUser({ email, email_confirm: true });
+  expect(created.error).toBeNull();
+  if (!created.data.user) throw new Error("local test user missing");
+  const result = await admin.auth.admin.generateLink({ type: "magiclink", email });
   expect(result.error).toBeNull();
   if (!result.data.user || !result.data.properties) throw new Error("local magic link missing");
-  const ownerId = result.data.user.id;
+  expect(result.data.user.id).toBe(created.data.user.id);
+  const ownerId = created.data.user.id;
   const cookies = new Map<string, { name: string; value: string; options: CookieOptions }>();
   const supabase = createServerClient(url, process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!, {
     cookies: {

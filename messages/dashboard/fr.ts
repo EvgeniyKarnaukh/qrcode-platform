@@ -1,4 +1,4 @@
-export default {
+const fr = {
   search: "Rechercher des codes",
   searchPlaceholder: "Nom, code court ou destination",
   folderFilter: "Dossier",
@@ -34,3 +34,5 @@ export default {
   invalid: "Vérifiez les champs et réessayez.",
   forbidden: "Vous n’avez pas l’autorisation de modifier ces libellés.",
 };
+
+export default fr;

@@ -1,4 +1,4 @@
-export default {
+const de = {
   search: "Codes suchen",
   searchPlaceholder: "Name, Kurzcode oder Ziel",
   folderFilter: "Ordner",
@@ -34,3 +34,5 @@ export default {
   invalid: "Prüfe die Felder und versuche es erneut.",
   forbidden: "Du hast keine Berechtigung, diese Bezeichnungen zu ändern.",
 };
+
+export default de;
