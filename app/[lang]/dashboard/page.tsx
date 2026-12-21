@@ -10,9 +10,9 @@ import { finishCodesPaidWithCredits } from "@/modules/bulk/server";
 import { format, formatParts, plural } from "@/modules/i18n";
 import { getHref, getLocale } from "@/modules/i18n/server";
 import analyticsMessages from "@/messages/analytics";
-import { listCodesForOwner, shortLinkPartsFor } from "@/modules/codes/server";
-import { getAccountContext } from "@/modules/workspaces/server";
-import { hostedContentFor } from "@/modules/codes";
+import { searchDashboardCodes, listCodeLabels, accountHasCodes, shortLinkPartsFor } from "@/modules/codes/server";
+import { getAccountContext, hasPermission } from "@/modules/workspaces/server";
+import { hostedContentFor, filtersActive, parseCodeFilters, type CodeFilters } from "@/modules/codes";
 import generatorMessages from "@/messages/generator";
 import { inputFromHosted } from "@/app/_lib/hosted-input";
 import { getMessages } from "@/modules/i18n/server";
@@ -27,13 +27,15 @@ import { currentSubscriptionFor } from "@/modules/billing/server";
 import pricingMessages from "@/messages/pricing";
 import { SubscriptionCard } from "./subscription-card";
 import { manageSubscription } from "./billing-actions";
+import dashboardMessages from "@/messages/dashboard";
+import { CodeFilterBar, CodeOrganization, ManageLabels } from "./organization";
 
 export const metadata: Metadata = {
   title: "My codes | Lifetime QR Code",
   robots: { index: false },
 };
 
-export default async function DashboardPage() {
+export default async function DashboardPage({ searchParams }: PageProps<"/[lang]/dashboard">) {
   const [receiptMessages, copy, to] = await Promise.all([getMessages(receiptCatalog), getMessages(siteMessages), getHref()]);
   const t = copy.dashboardUi;
   return (
@@ -55,7 +57,7 @@ export default async function DashboardPage() {
       <main className="mx-auto flex w-full max-w-[1000px] flex-col gap-6 px-6 py-12">
         <h1 className="font-display text-4xl font-semibold">{t.title}</h1>
         <Suspense fallback={<p className="text-muted">{t.loading}</p>}>
-          <Codes />
+          <Codes searchParams={searchParams} />
         </Suspense>
       </main>
       <SiteFooter />
@@ -63,7 +65,7 @@ export default async function DashboardPage() {
   );
 }
 
-async function Codes() {
+async function Codes({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const user = await getCurrentUser();
   if (!user) {
     const to = await getHref();
@@ -73,8 +75,12 @@ async function Codes() {
   const account = await getAccountContext(user.id, user.email);
   // Finishes codes paid with a credit whose request was cut off midway.
   await finishCodesPaidWithCredits(account.accountId);
-  const [codes, origin, styleMessages, scans, ta, locale, to, generator] = await Promise.all([
-    listCodesForOwner(account.accountId),
+  const filters: CodeFilters = parseCodeFilters(await searchParams);
+  const filtered = filtersActive(filters);
+  const [codes, labels, organizationCopy, origin, styleMessages, scans, ta, locale, to, generator] = await Promise.all([
+    searchDashboardCodes(account.accountId, filters),
+    listCodeLabels(account.accountId),
+    getMessages(dashboardMessages),
     requestOrigin(),
     getMessages(codeStyle),
     getScanTotals(account.accountId, 30),
@@ -87,11 +93,14 @@ async function Codes() {
   const visible = codes.filter((c) => c.status !== "archived");
   const archived = codes.filter((c) => c.status === "archived");
 
-  if (codes.length === 0) {
+  const hasCodes = codes.length > 0 || (filtered && await accountHasCodes(account.accountId));
+  const canEdit = hasPermission(account, "codes.edit");
+  if (!hasCodes && !filtered && labels.length === 0) {
     return (
       <>
       <Suspense><SubscriptionBlock userId={user.id} /></Suspense>
       <CreditsBar userId={user.id} hasCodes={false} />
+      {canEdit && <ManageLabels labels={labels} t={organizationCopy} />}
       <div className="flex flex-col items-start gap-4 rounded-card border border-line bg-surface p-8">
         <p className="text-muted">
           {formatParts(copy.empty, { email: <strong key="email" className="text-ink">{user.email}</strong> })}
@@ -124,21 +133,29 @@ async function Codes() {
   };
   };
 
+  const renderCard = (c: (typeof codes)[number]) => (
+    <CodeCard key={c.id} code={toCard(c)} styleMessages={styleMessages} copy={copy} generator={generator}>
+      <CodeOrganization codeId={c.id} assigned={{ folderId: c.folderId, folderName: c.folderName, tagIds: c.tagIds, tagNames: c.tagNames }}
+        labels={labels} editable={canEdit} t={organizationCopy} />
+    </CodeCard>
+  );
+
   return (
     <>
       <Suspense><SubscriptionBlock userId={user.id} /></Suspense>
-      <CreditsBar userId={user.id} hasCodes />
+      <CreditsBar userId={user.id} hasCodes={hasCodes} />
       <p className="text-muted">{format(copy.signedIn, { email: user.email })}</p>
-      {visible.map((c) => (
-        <CodeCard key={c.id} code={toCard(c)} styleMessages={styleMessages} copy={copy} generator={generator} />
-      ))}
+      <CodeFilterBar key={account.accountId} filters={filters} labels={labels} href={to("/dashboard")} t={organizationCopy} />
+      {canEdit && <ManageLabels labels={labels} t={organizationCopy} />}
+      <p role="status" data-testid="code-results" data-count={codes.length} className="text-muted">
+        {codes.length === 0 ? organizationCopy.noResults : format(organizationCopy.results, { count: codes.length })}
+      </p>
+      {visible.map(renderCard)}
       {archived.length > 0 ? (
-        <details className="flex flex-col gap-4">
+        <details open={filtered || undefined} className="flex flex-col gap-4">
           <summary className="cursor-pointer py-2 font-medium">{format(copy.archived, { count: archived.length })}</summary>
           <div className="mt-4 flex flex-col gap-6">
-            {archived.map((c) => (
-              <CodeCard key={c.id} code={toCard(c)} styleMessages={styleMessages} copy={copy} generator={generator} />
-            ))}
+            {archived.map(renderCard)}
           </div>
         </details>
       ) : null}
