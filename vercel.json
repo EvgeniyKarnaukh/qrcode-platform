@@ -3,6 +3,7 @@
   "crons": [
     { "path": "/api/cron/edge-sync?job=reconcile", "schedule": "17 3 * * *" },
     { "path": "/api/cron/safety", "schedule": "0 6 * * *" },
-    { "path": "/api/cron/weekly-digest", "schedule": "0 8 * * 1" }
+    { "path": "/api/cron/weekly-digest", "schedule": "0 8 * * 1" },
+    { "path": "/api/cron/api-webhooks", "schedule": "30 1 * * *" }
   ]
 }

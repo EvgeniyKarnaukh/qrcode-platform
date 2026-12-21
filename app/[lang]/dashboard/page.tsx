@@ -11,6 +11,10 @@ import { format, formatParts, plural } from "@/modules/i18n";
 import { getHref, getLocale } from "@/modules/i18n/server";
 import analyticsMessages from "@/messages/analytics";
 import { listCodesForOwner, shortLinkPartsFor } from "@/modules/codes/server";
+import { getAccountContext } from "@/modules/workspaces/server";
+import { hostedContentFor } from "@/modules/codes";
+import generatorMessages from "@/messages/generator";
+import { inputFromHosted } from "@/app/_lib/hosted-input";
 import { getMessages } from "@/modules/i18n/server";
 import { parseQrStyle } from "@/modules/qr-render";
 import codeStyle from "@/messages/code-style";
@@ -61,16 +65,19 @@ async function Codes() {
     const to = await getHref();
     redirect(`${to("/login")}?next=${encodeURIComponent(to("/dashboard"))}`);
   }
+  // Team members work in the account they chose (ADR 0010); everyone else in their own.
+  const account = await getAccountContext(user.id, user.email);
   // Finishes codes paid with a credit whose request was cut off midway.
-  await finishCodesPaidWithCredits(user.id);
-  const [codes, origin, styleMessages, scans, ta, locale, to] = await Promise.all([
-    listCodesForOwner(user.id),
+  await finishCodesPaidWithCredits(account.accountId);
+  const [codes, origin, styleMessages, scans, ta, locale, to, generator] = await Promise.all([
+    listCodesForOwner(account.accountId),
     requestOrigin(),
     getMessages(codeStyle),
-    getScanTotals(user.id, 30),
+    getScanTotals(account.accountId, 30),
     getMessages(analyticsMessages),
     getLocale(),
     getHref(),
+    getMessages(generatorMessages),
   ]);
   const copy = (await getMessages(siteMessages)).dashboardUi;
   const visible = codes.filter((c) => c.status !== "archived");
@@ -92,8 +99,11 @@ async function Codes() {
     );
   }
 
-  const toCard = (c: (typeof codes)[number]) => ({
+  const toCard = (c: (typeof codes)[number]) => {
+    const hosted = c.contentType === "url" ? null : hostedContentFor(c.contentType, c.destination);
+    return {
     id: c.id,
+    content: hosted ? inputFromHosted(hosted) : undefined,
     slug: c.slug,
     name: c.name,
     destination: c.destination,
@@ -106,21 +116,22 @@ async function Codes() {
       href: to(`/dashboard/scans/${c.id}`),
       linkText: ta.cardStats,
     },
-  });
+  };
+  };
 
   return (
     <>
       <CreditsBar userId={user.id} hasCodes />
       <p className="text-muted">{format(copy.signedIn, { email: user.email })}</p>
       {visible.map((c) => (
-        <CodeCard key={c.id} code={toCard(c)} styleMessages={styleMessages} copy={copy} />
+        <CodeCard key={c.id} code={toCard(c)} styleMessages={styleMessages} copy={copy} generator={generator} />
       ))}
       {archived.length > 0 ? (
         <details className="flex flex-col gap-4">
           <summary className="cursor-pointer py-2 font-medium">{format(copy.archived, { count: archived.length })}</summary>
           <div className="mt-4 flex flex-col gap-6">
             {archived.map((c) => (
-              <CodeCard key={c.id} code={toCard(c)} styleMessages={styleMessages} copy={copy} />
+              <CodeCard key={c.id} code={toCard(c)} styleMessages={styleMessages} copy={copy} generator={generator} />
             ))}
           </div>
         </details>

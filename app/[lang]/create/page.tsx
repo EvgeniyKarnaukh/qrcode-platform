@@ -11,6 +11,7 @@ import { getHref, getLocale, getMessages } from "@/modules/i18n/server";
 import siteMessages from "@/messages/site";
 import packsMessages from "@/messages/packs";
 import codeStyle, { type CodeStyleMessages } from "@/messages/code-style";
+import generatorMessages, { type GeneratorMessages } from "@/messages/generator";
 import { navLinkClass, SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
 import { ShieldIcon } from "@/app/_components/free-generator";
 import { CreateForm } from "./create-form";
@@ -29,8 +30,8 @@ const codePrice = (locale: Awaited<ReturnType<typeof getLocale>>) => formatLocal
 const SAMPLE_QR_TEXT = shortLinkQrText(shortLinkUrl("https://ltqr.net", "abcdefg"), true);
 
 export default async function CreatePage({ searchParams }: PageProps<"/[lang]/create">) {
-  const [styleMessages, copy, to] = await Promise.all([
-    getMessages(codeStyle), getMessages(siteMessages), getHref(),
+  const [styleMessages, generator, copy, to] = await Promise.all([
+    getMessages(codeStyle), getMessages(generatorMessages), getMessages(siteMessages), getHref(),
   ]);
   const c = copy.create;
   const locale = await getLocale();
@@ -54,7 +55,7 @@ export default async function CreatePage({ searchParams }: PageProps<"/[lang]/cr
           </Suspense>
           <div className="rounded-card border border-line bg-surface p-6 sm:p-8">
             <Suspense fallback={null}>
-              <FormWithCredits styleMessages={styleMessages} />
+              <FormWithCredits styleMessages={styleMessages} generator={generator} />
             </Suspense>
           </div>
         </section>
@@ -94,11 +95,11 @@ async function CanceledNotice({ searchParams }: { searchParams: PageProps<"/[lan
 }
 
 /** Signed in with pack credits: the same form also offers "use 1 credit". */
-async function FormWithCredits({ styleMessages }: { styleMessages: CodeStyleMessages }) {
+async function FormWithCredits({ styleMessages, generator }: { styleMessages: CodeStyleMessages; generator: GeneratorMessages }) {
   const user = await getCurrentUser();
   const count = user ? await creditBalance(user.id) : 0;
   const [copy, locale] = await Promise.all([getMessages(siteMessages), getLocale()]);
-  const form = { price: codePrice(locale), styleMessages, sampleText: SAMPLE_QR_TEXT, copy: copy.formUi, locale };
+  const form = { price: codePrice(locale), styleMessages, sampleText: SAMPLE_QR_TEXT, copy: copy.formUi, locale, generator };
   if (count === 0) return <CreateForm {...form} />;
   const t = await getMessages(packsMessages);
   const credits = {

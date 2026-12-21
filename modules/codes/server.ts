@@ -13,6 +13,10 @@ export {
   restoreDisputedCode,
   stopCodeForPayment,
   toRedirectRecord,
+  transferCodeOwnership,
+  countCodesByClient,
+  getOwnedCodes,
+  listCodesPage,
   updateOwnedCode,
 } from "./server/repository.ts";
 export type { EdgeHealth, EdgeJobResult } from "./server/edge-jobs.ts";

@@ -24,7 +24,7 @@ export async function proxy(request: NextRequest) {
   return refreshSession(request, pass);
 }
 
-const SESSION_PATHS = ["/dashboard", "/create", "/packs", "/admin"];
+const SESSION_PATHS = ["/dashboard", "/create", "/packs", "/admin", "/invite", "/transfer"];
 
 function needsSession(path: string): boolean {
   return SESSION_PATHS.some((p) => path === p || path.startsWith(`${p}/`));

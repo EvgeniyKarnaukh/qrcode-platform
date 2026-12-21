@@ -123,6 +123,8 @@ export async function startSubscriptionCheckout(input: {
     user_id: input.user?.id ?? "",
     terms_version: input.consent.termsVersion,
     terms_accepted_at: input.consent.acceptedAt,
+    // The Terms checkbox also asks to start the plan at once (consumer withdrawal, Terms §5).
+    immediate_start_consent_at: input.consent.acceptedAt,
   };
   // A returning customer keeps one Stripe customer, so the portal shows all their invoices.
   const knownCustomer = rows[0]?.stripe_customer_id;
@@ -140,7 +142,8 @@ export async function startSubscriptionCheckout(input: {
     allow_promotion_codes: true,
     custom_text: {
       submit: {
-        message: "Cancel any time in one click. If you cancel, every code you made keeps working; only the tools stop.",
+        message:
+          "Your plan starts now, as you asked. If you withdraw within 14 days you pay only for the days used. Cancel any time: every code you made keeps working; only the tools stop.",
       },
     },
     success_url: `${input.siteOrigin}${input.successPath ?? "/dashboard?subscription=started"}${

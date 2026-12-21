@@ -18,7 +18,7 @@ How to read it:
 | ID | Title | Owner | Status | Depends on | Due | PR |
 | --- | --- | --- | --- | --- | --- | --- |
 | C-01 | Cookie consent and ad conversion events | codex | done | — | 22 Dec | #24 |
-| C-02 | Languages, part 1: German, French, Spanish + language switcher | codex | ready | — | 23 Dec | |
+| C-02 | Languages, part 1: German, French, Spanish + language switcher | codex | changes-requested | — | 23 Dec | #25 |
 | C-03 | Dashboard search, folders and tags | codex | queued | — | 23 Dec | |
 | C-04 | Structured data and technical SEO | codex | queued | — | 24 Dec | |
 | C-05 | Languages, part 2: Italian, Portuguese, Dutch, Polish, Ukrainian, Turkish | codex | queued | C-02 | 24 Dec | |
@@ -31,18 +31,18 @@ How to read it:
 | C-12 | GS1 Digital Link generator (stretch) | codex | queued | — | 28 Dec | |
 | L-01 | `entitlements` module and plan table | claude | done | founder: plan limits | 22 Dec | |
 | L-02 | Stripe subscriptions Business/Agency, portal, webhooks, multi-currency | claude | done | L-01 | 23 Dec | |
-| L-03 | Workspaces (agencies): teams, roles, clients, code transfer | claude | queued | L-01 | 25 Dec | |
-| L-04 | Public API v1: keys, limits, docs, scan webhooks | claude | queued | L-01 | 26 Dec | |
-| L-05 | Paid dynamic codes of every type (vCard, text, etc. via hosted page) | claude | queued | — | 24 Dec | |
+| L-03 | Workspaces (agencies): teams, roles, clients, code transfer | claude | done | L-01 | 25 Dec | #27 |
+| L-04 | Public API v1: keys, limits, docs, scan webhooks | claude | done | L-01, L-03 | 26 Dec | #28 |
+| L-05 | Paid dynamic codes of every type (vCard, text, etc. via hosted page) | claude | in-review | — | 24 Dec | #29 |
 | L-06 | Language prefix in Stripe return URLs and dashboard links | claude | queued | C-02 | 23 Dec | |
 | L-07 | Logos and print files in Cloudflare R2 | claude | queued | founder: R2 bucket | 24 Dec | |
-| L-08 | Monitoring, alerts, incident runbook | claude | queued | — | 24 Dec | |
+| L-08 | Monitoring, alerts, incident runbook | claude | in-review | — | 24 Dec | #30 |
 | L-09 | Codex rules: honest statuses, analytics switch, ltqr.net handover plan | claude | queued | — | 26 Dec | |
-| L-10 | Legal texts for subscriptions, cookies, DPA; one support promise | claude | queued | founder: wording | 26 Dec | |
+| L-10 | Legal texts for subscriptions, cookies, DPA; one support promise | claude | in-review | founder: wording | 26 Dec | #31 |
 | L-11 | Security review and load test on staging | claude | queued | L-04 | 27 Dec | |
 | L-12 | Production: Supabase Pro, live Stripe, regression, go/no-go | claude | queued | founder: spend 28–30 Dec | 30 Dec | |
 | L-13 | Custom domain for customers (stretch) | claude | queued | L-03 | 28 Dec | |
-| L-14 | HIGH: Date.now() during prerender of signed-in pages (Supabase session) | claude | done | — | 20 Dec | #23 |
+| L-14 | HIGH: Date.now() during prerender of signed-in pages (Supabase session) | claude | done | — | 20 Dec | #23, #26 |
 
 ---
 
@@ -73,7 +73,7 @@ How to read it:
 - **Needs from Yevhen (list in report):** Google Ads conversion ID and labels as env vars.
 
 ### C-02 · Languages, part 1: German, French, Spanish + language switcher
-- **Owner:** codex · **Status:** ready · **Plan:** Т21 · **Due:** 23 Dec
+- **Owner:** codex · **Status:** changes-requested (PR #25, see the review there) · **Plan:** Т21 · **Due:** 23 Dec
 - **Goal:** The approved plan has 10 site languages by 31 Dec (EN, DE, FR, ES, IT, PT, NL, PL, UK,
   TR). This task proves the pipeline on 3 languages; C-05 adds the other 6.
 - **May touch:** `modules/i18n/domain/locales.ts`, `modules/i18n/` tests, `messages/*/de.ts`,
@@ -96,6 +96,22 @@ How to read it:
   6. Lighthouse mobile ≥ 0.95 still passes; no page grows its JS bundle by loading all languages.
 - **Notes:** if a sentence cannot be translated without gluing pieces, change the English
   catalog to use `format()` placeholders first.
+- **Review (round 1, PR #25), fix on branch `codex/C-02-...` and push:**
+  1. e2e fails: `/create` renders two forms (Suspense fallback `CreateForm` stays next to the real
+     one; two `#destination` inputs) → `e2e/permanent-code.spec.ts:86` strict mode violation. Passes
+     on `main`. Fix the cause (likely the async `SiteHeader` + its `Suspense`, or the extra
+     `getLocale()` await in `CreatePage`); do not change the test.
+  2. Lighthouse: `/login` LCP 2911 ms > 2500. Passes on `main`. Remove what this PR adds to the
+     critical path there. Keep thresholds.
+  3. Translations to native quality: e.g. de "Kostenloser QR-Code-Generator", "druckfertiges PDF",
+     one form of address (Sie / vous / usted), packs = "Pakete"; translate VAT (MwSt. / TVA / IVA);
+     local price format (`29 €`, `19,90 €`). Full proofreading pass of de, fr, es.
+  4. Add "Round 2" to `docs/agents/reports/C-02.md` with the fixes and CI Lighthouse numbers.
+- **Review (round 2):** items 1 and 3 accepted. Still blocking: Lighthouse `/login` performance 0.93,
+  LCP 3159 ms (passes on `main`). Compare the Lighthouse artifacts of this PR and `main`. Suspects:
+  `language-switcher.tsx` pulls `@/modules/i18n` into the client bundle (pass ready-made URLs from the
+  server, keep the client part minimal); the switcher renders twice (header and footer). Add CI
+  Lighthouse numbers for all 5 pages to "Round 3".
 
 ### C-03 · Dashboard search, folders and tags
 - **Owner:** codex · **Status:** queued · **Plan:** Т06 · **Due:** 23 Dec
@@ -173,7 +189,7 @@ How to read it:
 - **Must not touch:** `modules/billing`, `modules/entitlements`, `app/api/stripe/`, migrations, `workers/`.
 - **Acceptance criteria:**
   1. Business and Agency cards: "Subscribe" button per card, monthly/yearly toggle (yearly default),
-     a required Terms checkbox (same wording pattern as /packs). A server action calls
+     a required Terms checkbox (same wording pattern as /packs) that also asks to start the plan at once: "I accept the {terms} and the {refund}. Start my plan now; if I withdraw within 14 days I pay only for the days used." (Terms §5; `subscriptions.ts` stores it as `immediate_start_consent_at`). A server action calls
      `startSubscriptionCheckout({ plan, period, siteOrigin, user, consent: { termsVersion: site.termsVersion,
      acceptedAt }, successPath: "/pricing/done", cancelPath: "/pricing?canceled=1" })` and redirects to the
      returned `url` (it is the billing portal when the user already has a subscription). Use `getHref()` paths.
@@ -200,8 +216,37 @@ How to read it:
   credits) stay free: subscriptions add, they never take away.
 
 ### C-10 · Agency UI
-- **Owner:** codex · **Status:** queued (waits for L-03) · **Plan:** Т19 · **Due:** 27 Dec
-- Details written when L-03 is merged: team page, invites, roles, clients, client report PDF/CSV.
+- **Owner:** codex · **Status:** queued (becomes `ready` when L-03 is merged) · **Plan:** Т19 · **Due:** 27 Dec
+- **Goal:** An agency runs its team and its clients' codes from the dashboard, and hands a code to a
+  client in two clicks.
+- **Read first:** `docs/adr/0010-workspaces.md`, `modules/workspaces/server.ts`,
+  `app/[lang]/dashboard/workspace-actions.ts` (all server actions exist; every rule is checked there).
+- **May touch:** new `app/[lang]/dashboard/team/`, new `app/[lang]/dashboard/clients/` (+ `[id]`),
+  `app/[lang]/dashboard/page.tsx` and `code-card.tsx` (account switcher, client filter and label,
+  "Transfer" button; hide controls the role cannot use), `app/[lang]/dashboard/bulk/` and
+  `app/[lang]/dashboard/export/` (use `getAccountContext` instead of `user.id`, check `codes.create`
+  / `codes.read`), `messages/workspaces/` (new keys only), new `messages/dashboard-team/` if needed, e2e.
+- **Must not touch:** `modules/workspaces`, `modules/codes`, `modules/billing`, migrations, `workers/`,
+  `workspace-actions.ts` (ask in the report if an action is missing).
+- **Acceptance criteria:**
+  1. Account switcher in the dashboard header when `listAccountsForUser` returns more than one
+     account (owner email + role); calls `switchAccountAction`.
+  2. `/dashboard/team`: owner and members with role and state (joined / invited / expired), seats
+     "used of limit", invite form (email + role), change role, remove, resend (= invite again). Without
+     the `team` feature: a calm note and a link to /pricing, no form.
+  3. `/dashboard/clients`: list with code counts, add, rename, archive/unarchive; `/dashboard/clients/[id]`
+     shows that client's codes (`listCodesForOwner(accountId, { clientId })`) and a client report: scans
+     of the last 30 days per code (`getScanTotals`), download as CSV and print-friendly page. Limit "used of
+     limit"; without `client_workspaces` a note and link to /pricing.
+  4. Code card: client select (assign / remove), "Transfer to someone" (owner only: email field,
+     explains the code keeps working and becomes theirs), list of open transfers with cancel.
+  5. Viewers see no edit, archive or counting controls; editors see no team/client management. Server
+     errors from actions are shown as returned (`{ error }`). In someone else's account the credits bar
+     shows that account's credits (`account.accountId`), and buy links only for the owner.
+  6. e2e: owner on Agency (fake Stripe subscription) invites an email, the invited person signs in via
+     Mailpit link and accepts on `/invite/…`, switches account and sees the owner's codes; a viewer cannot
+     save a change. Lighthouse unaffected (dashboard is not in the Lighthouse set).
+- **Needs from Yevhen:** none.
 
 ### C-11 · Tender batch
 - **Owner:** codex · **Status:** queued · **Plan:** Т22 · **Due:** 27 Dec
@@ -219,9 +264,12 @@ How to read it:
 - **L-01 `entitlements`** — `modules/entitlements/`, its migration, plan table (in review; limits
   are configurable in `plan_limits`, founder decides the included codes, Е13).
 - **L-02 subscriptions** — `modules/billing/`, `app/api/stripe/`, billing migrations.
-- **L-03 workspaces** — `modules/workspaces/`, its migrations, RLS.
-- **L-04 API v1** — `modules/api/`, `app/api/v1/`, API docs page.
-- **L-05 paid codes of every type** — `modules/codes`, `app/[lang]/create/`, hosted page route.
+- **L-03 workspaces** — `modules/workspaces/`, its migrations, RLS, `app/[lang]/invite/`, `app/[lang]/transfer/`,
+  `app/[lang]/dashboard/workspace-actions.ts`, account context in dashboard actions (PR #27).
+- **L-04 API v1** — `modules/api/`, `app/api/v1/`, `app/api/cron/api-webhooks/`, `app/[lang]/developers/`,
+  `app/[lang]/dashboard/api/`, `messages/api/` (PR #28).
+- **L-05 paid codes of every type** — `modules/codes`, `app/[lang]/create/`, `app/qr/[slug]/`, dashboard
+  `actions.ts` and `code-card.tsx` (content editing), `app/_lib/dynamic-content.ts`, `messages/hosted/` (PR #29).
 - **L-06 language prefixes** — `modules/billing/server/checkout.ts`, dashboard links.
 - **L-07 R2** — storage for logos/print files, `app/_lib/logo-upload.ts`.
 - **L-08 monitoring** — `docs/runbook.md`, health checks, alerts.

@@ -1,0 +1,87 @@
+# Runbook: incidents and checks
+
+For whoever is on duty (today: Yevhen with Claude). Goal of every step: **printed codes keep
+working** (ADR 0003). Fix the site second, everything else third.
+
+## How we find out
+
+| Signal | Where it comes from | Reaches |
+| --- | --- | --- |
+| Uptime monitor fails (site, `/api/health`, `ltqr.net/__health`, canary code) | `.github/workflows/monitor.yml`, every 10 min, 3 tries 20 s apart | GitHub email on each failed run (to whoever last edited the workflow's schedule); our email once on DOWN and once on RECOVERED if `RESEND_API_KEY` + `OPS_ALERT_EMAIL` are GitHub secrets |
+| KV write failed, queue stuck, nightly reconcile drift | `modules/codes/server/edge-jobs.ts` → `alertOps` | `OPS_ALERT_EMAIL` (Vercel env) |
+| Stripe webhook handler failed | `app/api/stripe/webhook` → `alertOps`; Stripe also emails after repeated failures | `OPS_ALERT_EMAIL` |
+| Abuse report, auto-pause, daily safety digest | `modules/safety` | `SAFETY_ALERT_EMAIL` |
+| Runtime errors | Vercel → Logs / Observability (filter `[alert]`, `[stripe]`, `[api]`, `[workspaces]`) | look when alerted |
+
+Set up once: repo variables `MONITOR_CANARY_SLUG` (a real paid code kept for monitoring) and
+`MONITOR_CANARY_LOCATION` (copy the `Location` from `curl -sI https://ltqr.net/<slug>`), and repo secrets
+`RESEND_API_KEY`, `OPS_ALERT_EMAIL`. Limits: GitHub may start scheduled runs a few minutes late, and
+pauses schedules after 60 days without commits; `/api/health` also fails when the nightly reconcile
+is over 26 h old (a real problem, not an outage of codes).
+A Stripe webhook failure alerts once per event (attempts in its first 15 minutes), not per retry.
+
+## Severity
+
+- **S1 – codes do not open** (ltqr.net down, wrong redirects, mass 410). Act now, any hour.
+- **S2 – people cannot buy or sign in** (site down, checkout or webhook failing). Act within 1 hour.
+- **S3 – degraded** (stats missing, emails late, API errors for one account). Same day.
+
+## S1: printed codes do not open
+
+1. Check `https://ltqr.net/__health` and a known code (`curl -sI https://ltqr.net/<slug>`).
+2. **Worker error or bad deploy:** Cloudflare dashboard → Workers → `qrcode-redirect` → Deployments →
+   *Rollback* to the previous version (or, with `CLOUDFLARE_API_TOKEN` set:
+   `cd workers/redirect && pnpm exec wrangler rollback --env production`). Redirects need only KV,
+   not Supabase or Vercel.
+3. **KV record missing or stale:** the Worker sends misses to `lifetimeqrcode.com/qr/<slug>`, which
+   answers from Supabase and refills KV. If many are wrong, run the reconcile job:
+   `curl -H "Authorization: Bearer $CRON_SECRET" "https://lifetimeqrcode.com/api/cron/edge-sync?job=reconcile"`.
+4. **Wrong 410s:** only `blocked`, `refunded`, `disputed` stop a code. Check `moderation_actions` and
+   `orders` for that code; restore through `/admin` (safety module), never by editing `codes` by hand
+   (it would skip `syncEdge`).
+5. **DNS / domain:** Cloudflare → ltqr.net → DNS and Workers routes. The domain must stay on
+   auto-renew (ADR 0004).
+
+## S2: site, sign-in or payments
+
+- **Site down:** Vercel → Deployments → promote the last good deployment (instant rollback). Codes keep
+  working meanwhile (they do not need the site).
+- **Supabase down:** status.supabase.com. Codes keep working from KV; sign-in, buying and edits fail.
+  Nothing to do but wait and tell customers on support if it lasts.
+### Payments
+
+- Stripe → Developers → Webhooks → our endpoint → failed events → *Resend* after
+  the fix (handling is idempotent). A paid customer without a code: the done page and the webhook both
+  fulfil; resending the event is safe.
+- **Sign-in emails not arriving:** Resend → Logs; Supabase → Auth → SMTP settings (Resend SMTP).
+
+## S3: degraded
+
+- **Scan counts missing:** Cloudflare Queue `qrcode-scans` backlog and the `qrcode-scans` Worker logs.
+  Over ~3,300 scans a day the free queue limit drops events (ADR 0008): move to Workers Paid.
+- **API errors:** Vercel logs `[api]`; a customer over the daily limit gets 429 by design.
+- **Webhooks to customers switched off:** they turn them on again in `/dashboard/api` (ADR 0011).
+
+## After every S1/S2
+
+Write 5 lines in `docs/incidents/YYYY-MM-DD.md`: what broke, when noticed, impact (codes affected?),
+fix, what prevents a repeat. If a paid code failed for over 5 working days, the refund promise applies.
+
+## Customer requests about money
+
+- **Subscription withdrawal (consumer, within 14 days, Terms §5):** in Stripe refund the first invoice
+  partially (amount minus the days used, pro rata), cancel the subscription now, then remove the unused
+  included credits of that invoice with a `credit_ledger` row (`delta` = minus the unused count,
+  `reason` = `subscription_refunded`, `subscription_invoice_id` set). A partial refund never stops a code.
+- **Unused pack credits (consumer, within 14 days):** partial refund of the pack at its price per code
+  for the unused credits, then the same kind of negative `credit_ledger` row with the pack `order_id`
+  and `reason` = `pack_refunded`.
+- **Fault refund of a plan period (refund policy):** partial refund that leaves the price of the codes
+  made from that invoice, so they keep working. Never a full refund in that case.
+
+## Rotations and access
+
+- Secrets live in Vercel env, GitHub secrets and Cloudflare; never in the repo. Rotating
+  `CRON_SECRET`: change it in Vercel and GitHub, redeploy the site, then run Actions → "Deploy redirect
+  and scan workers" → production (its "Set cron secret" step gives the Worker the new value).
+- Accounts: Cloudflare, Vercel, Supabase, Stripe, Resend, GitHub belong to the founder; 2FA on all.

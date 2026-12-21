@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { localizedAlternates } from "@/modules/i18n";
 import { getLocale } from "@/modules/i18n/server";
 import { formatLegalDate, LegalPage } from "@/app/_components/legal-page";
@@ -49,18 +50,42 @@ export default function PrivacyPage() {
           Legal basis: our legitimate interest in showing you scan statistics and keeping the service secure.
         </li>
         <li>
+          <strong>Hosted pages</strong>: what you put on a contact card, Wi-Fi, text or similar page. It is shown to
+          anyone who scans the code. Legal basis: contract.
+        </li>
+        <li>
+          <strong>Subscriptions</strong>: plan, billing period, status, renewal dates and Stripe&rsquo;s customer and
+          subscription references. Legal basis: contract and our duty to keep accounting records.
+        </li>
+        <li>
+          <strong>Teams and clients</strong>: the email and role of each person invited to an account, when they
+          joined, client names and contact emails used to group codes, and the email a code is offered to when it is
+          transferred (the offer lapses after 14 days). We process this for the account holder, as described below.
+        </li>
+        <li>
+          <strong>API</strong>: a fingerprint (hash) of each API key, never the key itself, with its name, its first
+          characters and when it was last used; the number of requests per day; request keys that stop a request
+          from running twice; the addresses of webhooks you add and their signing secrets. Legal basis: contract.
+        </li>
+        <li>
           <strong>Technical logs</strong> kept by our hosting providers for a short time to run and protect the
           service. Legal basis: legitimate interest.
         </li>
       </ul>
+      <p>
+        When a business puts other people&rsquo;s personal data into its account, such as team members&rsquo; emails
+        or an employee&rsquo;s contact card, that business is the controller and we process the data for it under our{" "}
+        <Link href="/dpa">data processing agreement</Link>.
+      </p>
 
-      <h2>Who processes data for us</h2>
+      <h2 id="processors">Who processes data for us</h2>
       <ul>
         <li>Supabase: database and sign-in, hosted in the EU (Ireland).</li>
         <li>Vercel: hosting of this website.</li>
         <li>Cloudflare: domains, protection and the redirects behind our short links.</li>
         <li>Stripe: payments.</li>
         <li>Resend: sending emails, from the EU (Ireland).</li>
+        <li>Google: checking the links in codes against lists of harmful sites (only the link is sent).</li>
       </ul>
       <p>
         Some of these companies are based in the USA or process data worldwide. Transfers outside the EU rely on the
@@ -74,18 +99,45 @@ export default function PrivacyPage() {
         <li>Account and codes: while your account exists.</li>
         <li>Purchase records: 6 years after the end of the tax year, as Irish tax law requires.</li>
         <li>Scan records: while the code exists in your account.</li>
+        <li>
+          Team members, invitations, code transfer offers, clients, API keys, API request counts and webhooks: while
+          the account exists, or until you remove them.
+        </li>
       </ul>
       <p>
         If you delete your account, your paid codes keep redirecting to their last destination unless you ask us to
         stop them, because people may still scan them from print.
       </p>
 
-      <h2>Cookies</h2>
+      <h2 id="cookies">Cookies</h2>
       <p>
-        We use necessary cookies for sign-in and to remember your cookie choices for 12 months. With your consent,
-        we may use Google Ads cookies to measure advertising conversions. Analytics and advertising choices can be
-        changed at any time using Cookie settings in the footer. Google receives data only after advertising consent
-        and when the advertising tag is configured.
+        We use only the cookies below. Necessary cookies need no consent because the site cannot work without them.
+        You can change your analytics and advertising choice at any time with Cookie settings in the footer. We do
+        not use any analytics cookies today; the analytics choice is kept for when we do, and we will list them here
+        first.
+      </p>
+      <ul>
+        <li>
+          <strong>sb-&hellip;-auth-token</strong> (necessary, set by Supabase): keeps you signed in. Up to 400 days;
+          removed when you sign out. While a sign-in link is being used, a second cookie,{" "}
+          <strong>sb-&hellip;-auth-token-code-verifier</strong>, protects the link from being used by someone else.
+        </li>
+        <li>
+          <strong>ltqr_account</strong> (necessary): remembers which team account you are working in, if you belong to
+          more than one. 12 months.
+        </li>
+        <li>
+          <strong>ltqr_consent</strong> (necessary): remembers your cookie choice. 12 months.
+        </li>
+        <li>
+          <strong>Google Ads cookies</strong> (advertising, only with your consent, set by Google): measure whether
+          our ads led to a sign-up or purchase. Google receives data only after advertising consent and when the
+          advertising tag is configured. Lifetimes are set by Google, up to 13 months.
+        </li>
+      </ul>
+      <p>
+        Only with advertising consent, after a purchase we store one small note in your browser&rsquo;s local
+        storage with the payment session reference, so the same purchase is not reported to Google twice.
       </p>
 
       <h2>Your rights</h2>

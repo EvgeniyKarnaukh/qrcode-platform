@@ -89,9 +89,16 @@ async function Result({ searchParams }: { searchParams: PageProps<"/[lang]/creat
           Paid. Thank you!
         </p>
         <h1 className="font-display text-4xl font-semibold">{t.ready}</h1>
-        <p className="text-muted">
-          {formatParts(t.opens, { destination: <span key="destination" className="font-medium break-all text-ink">{code.destination}</span> })}
-        </p>
+        {code.contentType === "url" ? (
+          <p className="text-muted">
+            {formatParts(t.opens, { destination: <span key="destination" className="font-medium break-all text-ink">{code.destination}</span> })}
+          </p>
+        ) : (
+          <p className="text-muted">
+            It opens a simple page with your content. You can change the content any time in your dashboard, the
+            printed code stays the same.
+          </p>
+        )}
       </div>
       <div className="grid grid-cols-1 gap-8 rounded-card border border-line bg-surface p-6 sm:grid-cols-[280px_1fr] sm:p-8">
         <CodePicture text={qrText} filename={`qr-${code.slug}`} style={parseQrStyle(code.style)} />

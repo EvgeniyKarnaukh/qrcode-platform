@@ -14,7 +14,7 @@ const en = {
   },
   report: {
     title: "Report a harmful code",
-    text: "If a code made with our service leads to a scam, malware or a fake login page, tell us. Send the short link and, if you can, a photo of where you found it. We check reports first.",
+    text: "If a code made with our service leads to a scam, malware or a fake login page, tell us. Send the short link and, if you can, a photo of where you found it. A person checks every report within 24 hours.",
     button: "Report a code",
     subject: "Report a harmful code",
   },

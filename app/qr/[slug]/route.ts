@@ -2,8 +2,10 @@ import { randomUUID } from "node:crypto";
 import { after } from "next/server";
 import { scanEventFrom } from "@/modules/analytics";
 import { recordScans } from "@/modules/analytics/server";
+import { hostedContentFor } from "@/modules/codes";
 import { getCodeBySlug, syncEdge, toRedirectRecord } from "@/modules/codes/server";
 import { resolveRedirect } from "@/modules/redirect";
+import { hostedPage, vcardFile } from "./hosted";
 
 /**
  * Fallback for /qr/<slug>: the Cloudflare Worker sends KV misses here, and
@@ -42,7 +44,19 @@ export async function GET(request: Request, { params }: RouteContext<"/qr/[slug]
         "This QR code is paused",
         "For your safety this link is not opening right now. If you own this code, sign in to see why.",
       );
-    case "content":
+    case "content": {
+      // Paid non-link codes (ADR 0012). The Worker already counted this scan before passing
+      // it here, so this route never counts content scans (no double counts).
+      const content = hostedContentFor(decision.record.contentType, decision.record.destination);
+      if (!content) return page(410, "This QR code is not set up", "The owner has not finished this code yet.");
+      if (content.type === "whatsapp" || content.type === "location") {
+        return new Response(null, { status: 302, headers: { Location: content.href, "Cache-Control": "no-store" } });
+      }
+      if (content.type === "vcard" && new URL(request.url).searchParams.get("download") === "vcf") {
+        return vcardFile(content.vcard, code?.name ?? null);
+      }
+      return hostedPage(content, slug, code?.name ?? null);
+    }
     case "not-found":
       return page(404, "QR code not found", "This code does not exist yet, or the link was typed with a mistake.");
   }
