@@ -13,6 +13,7 @@ const es = {
     "sms": "SMS",
     "location": "Ubicación"
   },
+  "paidTextHint": "Se muestra en el teléfono al escanear el código. Se necesita conexión a Internet.",
   "fields": {
     "link": {
       "label": "Enlace",

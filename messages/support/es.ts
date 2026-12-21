@@ -13,7 +13,7 @@ const es = {
   },
   "report": {
     "title": "Reportar un código dañino",
-    "text": "Si un código hecho con nuestro servicio conduce a una estafa, malware o una página de inicio de sesión falsa, díganoslo. Envía el enlace corto y, si puedes, una foto de donde lo encontraste. Primero revisamos los informes.",
+    "text": "Si un código creado con nuestro servicio conduce a una estafa, a software malicioso o a una página de inicio de sesión falsa, avísenos. Envíe el enlace corto y, si puede, una foto del lugar donde lo encontró. Una persona revisa cada aviso en un plazo de 24 horas.",
     "button": "Reportar un código",
     "subject": "Reportar un código dañino"
   },

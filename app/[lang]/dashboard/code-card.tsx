@@ -41,7 +41,7 @@ function ContentFields({ content, m }: { content: NonNullable<CardCode["content"
     <>
       <input type="hidden" name="kind" value={content.kind} />
       <input type="hidden" name="content" value={JSON.stringify({ [content.kind]: input[content.kind] })} />
-      <TypeForm kind={content.kind} input={input} onChange={setInput} issue={"issue" in outcome ? outcome.issue : null} m={m} />
+      <TypeForm kind={content.kind} input={input} onChange={setInput} issue={"issue" in outcome ? outcome.issue : null} m={content.kind === "text" ? { ...m, fields: { ...m.fields, text: { ...m.fields.text, hint: m.paidTextHint } } } : m} />
     </>
   );
 }
@@ -150,7 +150,7 @@ export function CodeCard({
         ) : editable ? (
           <div className="mt-auto flex flex-wrap gap-3">
             <button type="button" data-testid="edit-code" onClick={() => setEditing(true)} className={buttonSecondary}>
-              {code.content ? "Change content" : copy.change}
+              {code.content ? copy.changeContent : copy.change}
             </button>
             <button type="button" onClick={() => setDesigning(true)} className={buttonSecondary}>
               {styleMessages.changeDesign}

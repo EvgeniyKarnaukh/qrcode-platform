@@ -13,6 +13,7 @@ const de = {
     "sms": "SMS",
     "location": "Standort"
   },
+  "paidTextHint": "Wird nach dem Scannen auf dem Smartphone angezeigt. Eine Internetverbindung ist erforderlich.",
   "fields": {
     "link": {
       "label": "Link",

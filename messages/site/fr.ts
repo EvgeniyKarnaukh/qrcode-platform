@@ -54,6 +54,13 @@ const fr = {
     "createManage": "Gérer le code dans votre tableau de bord avec votre e-mail"
   },
   "formUi": {
+    "loading": "Chargement du formulaire de code QR…",
+    "contentErrors": {
+      "empty": "Renseignez le contenu que le code doit afficher.",
+      "too-long": "Ce contenu est trop long pour un seul code. Raccourcissez le texte.",
+      "unsafe": "Google considère ce site comme dangereux. Nous ne pouvons donc pas l’utiliser dans un code."
+    },
+    "contentHelp": "Une fois scanné, le code ouvre ce contenu. Vous pouvez le modifier à tout moment après l’impression.",
     "link": "Lien ouvert par le code",
     "linkHelp": "Vous pouvez le modifier à tout moment après impression.",
     "name": "Nom (facultatif)",
@@ -67,6 +74,8 @@ const fr = {
     "payment": "Paiement unique, TVA incluse. Carte, Apple Pay ou Google Pay via Stripe. Sans abonnement."
   },
   "doneUi": {
+    "opensContent": "Le code ouvre votre contenu. Vous pouvez le modifier à tout moment dans votre tableau de bord. Le code imprimé reste identique.",
+    "editContent": "Pour modifier le contenu ou retrouver ce code, connectez-vous avec {email}. Nous vous envoyons un lien à usage unique, sans mot de passe.",
     "processing": "Paiement en cours",
     "processingBody": "Votre banque confirme encore le paiement. Rechargez la page pour vérifier. Le code apparaîtra dans votre tableau de bord une fois le paiement confirmé.",
     "again": "Vérifier à nouveau",
@@ -81,6 +90,7 @@ const fr = {
     "dashboard": "Ouvrir mon tableau de bord"
   },
   "dashboardUi": {
+    "changeContent": "Modifier le contenu",
     "new": "Nouveau code permanent",
     "signOut": "Se déconnecter",
     "title": "Mes codes",

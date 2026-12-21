@@ -57,7 +57,7 @@ async function Result({ searchParams }: { searchParams: PageProps<"/[lang]/creat
           {t.processingBody}
         </p>
         <Link href={`${to("/create/done")}?session_id=${encodeURIComponent(sessionId)}`} className={buttonSecondary}>
-          Check again
+          {t.again}
         </Link>
       </div>
     );
@@ -71,8 +71,8 @@ async function Result({ searchParams }: { searchParams: PageProps<"/[lang]/creat
       <div className="flex flex-col gap-4">
         <h1 className="font-display text-4xl font-semibold">{t.missing}</h1>
         <p className="text-muted">{t.missingBody}</p>
-        <Link href={to("/login")} className={buttonPrimary}>
-          Sign in
+        <Link href={to("/login")} className={buttonPrimary} data-testid="done-sign-in">
+          {t.signIn}
         </Link>
       </div>
     );
@@ -86,7 +86,7 @@ async function Result({ searchParams }: { searchParams: PageProps<"/[lang]/creat
       {value !== null && <PurchaseConversion sessionId={sessionId} value={value} />}
       <div className="flex flex-col gap-3">
         <p className="w-fit rounded-full bg-evergreen-soft px-3 py-1 text-sm font-semibold text-evergreen-deep">
-          Paid. Thank you!
+          {t.paid}
         </p>
         <h1 className="font-display text-4xl font-semibold">{t.ready}</h1>
         {code.contentType === "url" ? (
@@ -95,8 +95,7 @@ async function Result({ searchParams }: { searchParams: PageProps<"/[lang]/creat
           </p>
         ) : (
           <p className="text-muted">
-            It opens a simple page with your content. You can change the content any time in your dashboard, the
-            printed code stays the same.
+            {t.opensContent}
           </p>
         )}
       </div>
@@ -110,10 +109,10 @@ async function Result({ searchParams }: { searchParams: PageProps<"/[lang]/creat
             </p>
           </div>
           <p className="text-[15px] text-ink-soft">
-            {formatParts(t.edit, { email: <strong key="email">{email}</strong> })}
+            {formatParts(code.contentType === "url" ? t.edit : t.editContent, { email: <strong key="email">{email}</strong> })}
           </p>
           <Link href={`${to("/login")}?email=${encodeURIComponent(email)}`} className={buttonPrimary} data-testid="open-dashboard">
-            Open my dashboard
+            {t.dashboard}
           </Link>
         </div>
       </div>

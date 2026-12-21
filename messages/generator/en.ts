@@ -17,6 +17,7 @@ const en = {
     sms: "SMS",
     location: "Location",
   },
+  paidTextHint: "Shown on the phone after scanning. An internet connection is required.",
   fields: {
     link: { label: "Link", placeholder: "https://yourcafe.com/menu" },
     ssid: { label: "Network name (SSID)", placeholder: "Cafe Guest" },

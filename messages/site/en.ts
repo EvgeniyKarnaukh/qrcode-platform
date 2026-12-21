@@ -54,6 +54,13 @@ const en = {
     "createManage": "Manage it from your dashboard with your email"
   },
   "formUi": {
+    "loading": "Loading the QR code form…",
+    "contentErrors": {
+      "empty": "Fill in what the code should show.",
+      "too-long": "This is too long for one code. Shorten the text.",
+      "unsafe": "Google lists this website as unsafe, so we cannot put it on a code."
+    },
+    "contentHelp": "When scanned, the code opens this content. You can change it any time after printing.",
     "link": "Link the code opens",
     "linkHelp": "You can change it any time after printing.",
     "name": "Name (optional)",
@@ -67,6 +74,8 @@ const en = {
     "payment": "One-time payment, VAT included. Card, Apple Pay or Google Pay through Stripe. No subscription."
   },
   "doneUi": {
+    "opensContent": "The code opens your content. You can change it any time in your dashboard. The printed code stays the same.",
+    "editContent": "To edit the content or see this code later, sign in with {email}. We send a one-time link, no password needed.",
     "processing": "Payment is processing",
     "processingBody": "Your bank is still confirming the payment. Reload this page to check again. Your code will appear in your dashboard when payment clears.",
     "again": "Check again",
@@ -81,6 +90,7 @@ const en = {
     "dashboard": "Open my dashboard"
   },
   "dashboardUi": {
+    "changeContent": "Change content",
     "new": "New permanent code",
     "signOut": "Sign out",
     "title": "My codes",

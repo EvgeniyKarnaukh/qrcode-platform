@@ -13,7 +13,7 @@ const de = {
   },
   "report": {
     "title": "Melden Sie einen schädlichen Code",
-    "text": "Wenn ein Code, der mit unserem Service erstellt wurde, zu einem Betrug, Malware oder einer gefälschten Anmeldeseite führt, sagen Sie es uns. Senden Sie den kurzen Link und, wenn Sie können, ein Foto, wo Sie es gefunden haben. Wir überprüfen zuerst Berichte.",
+    "text": "Wenn ein mit unserem Dienst erstellter Code zu Betrug, Schadsoftware oder einer gefälschten Anmeldeseite führt, informieren Sie uns. Senden Sie den Kurzlink und, wenn möglich, ein Foto des Fundorts. Eine Person prüft jede Meldung innerhalb von 24 Stunden.",
     "button": "Einen Code melden",
     "subject": "Melden Sie einen schädlichen Code"
   },

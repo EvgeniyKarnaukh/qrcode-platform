@@ -19,11 +19,11 @@ import type { ContentIssue } from "./actions";
 /** Fields of one kind only, so the server never gets the others. */
 const contentJson = (kind: Kind, input: GeneratorInput) => JSON.stringify(kind === "website" ? {} : { [kind]: input[kind] });
 
-function contentIssueText(issue: ContentIssue | undefined, m: GeneratorMessages): string | undefined {
+function contentIssueText(issue: ContentIssue | undefined, m: GeneratorMessages, copy: SiteMessages["formUi"]["contentErrors"]): string | undefined {
   if (!issue) return undefined;
-  if (issue === "empty") return "Fill in what the code should show.";
-  if (issue === "too-long") return "This is too long for one code. Shorten the text.";
-  if (issue === "unsafe") return "Google lists this website as unsafe, so we cannot put it on a code.";
+  if (issue === "empty") return copy.empty;
+  if (issue === "too-long") return copy["too-long"];
+  if (issue === "unsafe") return copy.unsafe;
   return issueText(issue, m);
 }
 
@@ -60,7 +60,7 @@ export function CreateForm({
   const creditError = credit.issue ? credits?.t.destination[credit.issue] : credit.error ? credits?.t.errors[credit.error] : undefined;
   // Show whichever form action ran last with a problem.
   const state = creditError ? { error: creditError, destination: credit.destination, name: credit.name } : paid;
-  const contentIssue = contentIssueText(credit.contentIssue ?? paid.contentIssue, generator);
+  const contentIssue = contentIssueText(credit.contentIssue ?? paid.contentIssue, generator, copy.contentErrors);
   return (
     <form action={action} className="flex flex-col gap-5" noValidate>
       <fieldset className="flex flex-col gap-2.5">
@@ -84,14 +84,14 @@ export function CreateForm({
       <input type="hidden" name="content" value={contentJson(kind, input)} />
       {kind !== "website" ? (
         <div className="flex flex-col gap-4">
-          <TypeForm kind={kind} input={input} onChange={setInput} issue={outcome && "issue" in outcome ? outcome.issue : null} m={generator} />
+          <TypeForm kind={kind} input={input} onChange={setInput} issue={outcome && "issue" in outcome ? outcome.issue : null} m={kind === "text" ? { ...generator, fields: { ...generator.fields, text: { ...generator.fields.text, hint: generator.paidTextHint } } } : generator} />
           {contentIssue ? (
             <span className="text-sm text-alert" role="status">
               {contentIssue}
             </span>
           ) : null}
-          <span className="text-sm text-muted">
-            The code opens a simple page with this content. You can change it any time after printing.
+          <span data-testid="paid-content-help" className="text-sm text-muted">
+            {copy.contentHelp}
           </span>
         </div>
       ) : (

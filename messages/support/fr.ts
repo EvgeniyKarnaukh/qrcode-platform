@@ -13,7 +13,7 @@ const fr = {
   },
   "report": {
     "title": "Signaler un code nuisible",
-    "text": "Si un code fait avec notre service conduit à une arnaque, un logiciel malveillant ou une fausse page de connexion, dites-le-nous. Envoyez le lien court et, si vous le pouvez, une photo de l'endroit où vous l'avez trouvé. Nous vérifions d'abord les rapports.",
+    "text": "Si un code créé avec notre service mène à une arnaque, à un logiciel malveillant ou à une fausse page de connexion, signalez-le-nous. Envoyez le lien court et, si possible, une photo de l’endroit où vous l’avez trouvé. Une personne examine chaque signalement dans les 24 heures.",
     "button": "Signaler un code",
     "subject": "Signaler un code nuisible"
   },

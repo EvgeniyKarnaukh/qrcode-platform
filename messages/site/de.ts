@@ -54,6 +54,13 @@ const de = {
     "createManage": "Mit Ihrer E-Mail im Dashboard verwalten"
   },
   "formUi": {
+    "loading": "Das QR-Code-Formular wird geladen…",
+    "contentErrors": {
+      "empty": "Geben Sie ein, was der Code anzeigen soll.",
+      "too-long": "Der Inhalt ist zu lang für einen einzelnen Code. Kürzen Sie den Text.",
+      "unsafe": "Google stuft diese Website als unsicher ein. Deshalb können wir sie nicht in einem Code verwenden."
+    },
+    "contentHelp": "Beim Scannen öffnet der Code diesen Inhalt. Sie können ihn nach dem Drucken jederzeit ändern.",
     "link": "Link, den der Code öffnet",
     "linkHelp": "Sie können ihn nach dem Drucken jederzeit ändern.",
     "name": "Name (optional)",
@@ -67,6 +74,8 @@ const de = {
     "payment": "Einmalzahlung inkl. MwSt. Per Karte, Apple Pay oder Google Pay über Stripe. Kein Abonnement."
   },
   "doneUi": {
+    "opensContent": "Der Code öffnet Ihren Inhalt. Sie können ihn jederzeit in Ihrem Dashboard ändern. Der gedruckte Code bleibt gleich.",
+    "editContent": "Um den Inhalt zu ändern oder den Code später anzusehen, melden Sie sich mit {email} an. Wir senden Ihnen einen einmalig verwendbaren Link. Ein Passwort ist nicht nötig.",
     "processing": "Zahlung wird verarbeitet",
     "processingBody": "Ihre Bank bestätigt die Zahlung noch. Laden Sie die Seite erneut, um nachzusehen. Sobald die Zahlung abgeschlossen ist, erscheint der Code im Dashboard.",
     "again": "Erneut prüfen",
@@ -81,6 +90,7 @@ const de = {
     "dashboard": "Dashboard öffnen"
   },
   "dashboardUi": {
+    "changeContent": "Inhalt ändern",
     "new": "Neuer dauerhafter Code",
     "signOut": "Abmelden",
     "title": "Meine Codes",

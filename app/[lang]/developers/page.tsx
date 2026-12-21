@@ -1,18 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { DEFAULT_PLANS } from "@/modules/entitlements";
-import { format, formatNumber, languageAlternates } from "@/modules/i18n";
+import { format, formatNumber, localizedAlternates } from "@/modules/i18n";
 import { getHref, getLocale, getMessages } from "@/modules/i18n/server";
 import messages from "@/messages/api";
 import { buttonPrimary, SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
 import { SAMPLES } from "./samples";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const t = await getMessages(messages);
+  const [t, locale] = await Promise.all([getMessages(messages), getLocale()]);
   return {
     title: t.docs.metaTitle,
     description: t.docs.metaDescription,
-    alternates: { canonical: "/developers", languages: languageAlternates("/developers") },
+    alternates: localizedAlternates(locale, "/developers"),
   };
 }
 
@@ -49,7 +49,7 @@ export default async function DevelopersPage() {
           </p>
         </header>
         <section className={section}>
-          <h2 className={h2}>{t.authTitle}</h2>
+          <h2 className={h2} data-testid="api-auth-title">{t.authTitle}</h2>
           <p>{t.authText}</p>
           <Code>{SAMPLES.auth}</Code>
         </section>

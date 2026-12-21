@@ -54,7 +54,9 @@ export default async function CreatePage({ searchParams }: PageProps<"/[lang]/cr
             <CanceledNotice searchParams={searchParams} />
           </Suspense>
           <div className="rounded-card border border-line bg-surface p-6 sm:p-8">
-            <Suspense fallback={null}>
+            {/* The paid form streams after the credit lookup. Reserve its space so
+                the mobile reassurance card cannot jump through the viewport. */}
+            <Suspense fallback={<CreateFormFallback label={copy.formUi.loading} />}>
               <FormWithCredits styleMessages={styleMessages} generator={generator} />
             </Suspense>
           </div>
@@ -78,6 +80,21 @@ export default async function CreatePage({ searchParams }: PageProps<"/[lang]/cr
         </aside>
       </main>
       <SiteFooter />
+    </div>
+  );
+}
+
+/** Non-interactive fallback: only the resolved form owns inputs or actions. */
+function CreateFormFallback({ label }: { label: string }) {
+  return (
+    <div role="status" className="min-h-[1280px] text-sm text-muted sm:min-h-[900px]">
+      {label}
+      <div aria-hidden="true" className="mt-5 flex flex-col gap-5">
+        <div className="h-28 rounded-control bg-ground" />
+        <div className="h-24 rounded-control bg-ground" />
+        <div className="h-24 rounded-control bg-ground" />
+        <div className="h-80 rounded-control bg-ground" />
+      </div>
     </div>
   );
 }

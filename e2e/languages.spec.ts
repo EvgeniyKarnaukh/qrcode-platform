@@ -31,3 +31,23 @@ test("language switch preserves the home page and login parameters", async ({ pa
   await switcher.selectOption("en");
   await expect(page).toHaveURL(/\/login\?next=%2Fdashboard&email=test%40example.com$/);
 });
+
+test("new paid content and API pages render translated copy", async ({ page }) => {
+  const cases = [
+    { lang: "de", help: "Beim Scannen öffnet der Code diesen Inhalt.", signIn: "Anmelden", auth: "Authentifizierung" },
+    { lang: "fr", help: "Une fois scanné, le code ouvre ce contenu.", signIn: "Se connecter", auth: "Authentification" },
+    { lang: "es", help: "Al escanearlo, el código abre este contenido.", signIn: "Iniciar sesión", auth: "Autenticación" },
+  ];
+  for (const { lang, help, signIn, auth } of cases) {
+    await page.goto(`/${lang}/create`);
+    await page.getByTestId("create-kind-text").click();
+    await expect(page.getByTestId("paid-content-help")).toContainText(help);
+    await page.goto(`/${lang}/create/done`);
+    await expect(page.getByTestId("done-sign-in")).toHaveText(signIn);
+    await expect(page.getByTestId("done-sign-in")).toHaveAttribute("href", `/${lang}/login`);
+    await page.goto(`/${lang}/developers`);
+    await expect(page.getByTestId("api-auth-title")).toHaveText(auth);
+    const canonical = await page.evaluate(() => Array.from(document.head.querySelectorAll("link")).find((link) => link.rel === "canonical")?.href);
+    expect(new URL(canonical!).pathname).toBe(`/${lang}/developers`);
+  }
+});
