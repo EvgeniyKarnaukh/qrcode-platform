@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState, useState, type ReactNode } from "react";
+import { useActionState, useState } from "react";
 import { saveCode, setArchived, type EditState } from "./actions";
 import { CodePicture } from "@/app/_components/code-picture";
 import type { QrStyle } from "@/modules/qr-render";
@@ -51,13 +51,11 @@ export function CodeCard({
   styleMessages,
   copy,
   generator,
-  children,
 }: {
   code: CardCode;
   styleMessages: CodeStyleMessages;
   copy: DashboardCopy;
   generator: GeneratorMessages;
-  children?: ReactNode;
 }) {
   const statusText: Record<string, string> = {
     active: copy.working, archived: copy.archivedStatus, blocked: copy.blocked, refunded: copy.refunded, disputed: copy.disputed,
@@ -76,7 +74,7 @@ export function CodeCard({
       data-status={code.status}
       className="grid grid-cols-1 gap-6 rounded-card border border-line bg-surface p-6 sm:grid-cols-[180px_1fr]">
       <CodePicture text={code.qrText} filename={`qr-${code.slug}`} size={180} style={code.style} />
-      <div data-testid={`code-details-${code.id}`} className="flex min-w-0 flex-col gap-3">
+      <div className="flex min-w-0 flex-col gap-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-lg font-semibold">{code.name ?? code.slug}</h2>
           <span
@@ -100,7 +98,6 @@ export function CodeCard({
             </Link>
           </dd>
         </dl>
-        {children}
 
         {designing && editable ? (
           <DesignEditor

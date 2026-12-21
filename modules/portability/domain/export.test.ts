@@ -20,8 +20,6 @@ const code: ExportCode = {
   createdAt: "2026-11-29T10:00:00.000Z",
   updatedAt: "2026-11-29T11:00:00.000Z",
   paidAt: "2026-11-29T10:01:00.000Z",
-  folder: "=Menus",
-  tags: ["Lunch, special", "Table 4"],
 };
 
 test("csvCell quotes separators and neutralises formulas", () => {
@@ -33,15 +31,15 @@ test("csvCell quotes separators and neutralises formulas", () => {
 });
 
 test("codesCsv has a BOM, a header and one row per code", () => {
-  const csv = codesCsv([code, { ...code, slug: "x2", name: null, paidAt: null, folder: null, tags: [] }]);
-  assert.ok(csv.startsWith("﻿short_link,slug,name,type,opens,status,created_at,updated_at,paid_at,folder,tags\r\n"));
+  const csv = codesCsv([code, { ...code, slug: "x2", name: null, paidAt: null }]);
+  assert.ok(csv.startsWith("﻿short_link,slug,name,type,opens,status,created_at,updated_at,paid_at\r\n"));
   const lines = csv.trimEnd().split("\r\n");
   assert.equal(lines.length, 3);
   assert.equal(
     lines[1],
-    'https://ltqr.net/ABC123,abc123,"Menu, table 4",url,https://cafe.example/menu,active,2026-11-29T10:00:00.000Z,2026-11-29T11:00:00.000Z,2026-11-29T10:01:00.000Z,\'=Menus,"[""Lunch, special"",""Table 4""]"',
+    'https://ltqr.net/ABC123,abc123,"Menu, table 4",url,https://cafe.example/menu,active,2026-11-29T10:00:00.000Z,2026-11-29T11:00:00.000Z,2026-11-29T10:01:00.000Z',
   );
-  assert.ok(lines[2].endsWith("active,2026-11-29T10:00:00.000Z,2026-11-29T11:00:00.000Z,,,[]"));
+  assert.ok(lines[2].endsWith("active,2026-11-29T10:00:00.000Z,2026-11-29T11:00:00.000Z,"));
 });
 
 test("codesCsv with no codes still has the header", () => {
