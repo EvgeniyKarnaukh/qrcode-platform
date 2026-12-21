@@ -1,14 +1,11 @@
-import type { Metadata } from "next";
+import { seoMetadata } from "@/app/_lib/seo";
 import { Suspense } from "react";
-import { format } from "@/modules/i18n";
 import { getMessages } from "@/modules/i18n/server";
 import messages, { type AnalyticsMessages } from "@/messages/analytics";
 import { buttonPrimary, SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
-import { site } from "@/app/_lib/site";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const t = await getMessages(messages);
-  return { title: format(t.unsubscribeMetaTitle, { brand: site.brandName }), robots: { index: false } };
+export function generateMetadata() {
+  return seoMetadata("/digest/unsubscribe");
 }
 
 /** Link from the weekly email. Opening it changes nothing; the button does (see app/api/digest/unsubscribe). */

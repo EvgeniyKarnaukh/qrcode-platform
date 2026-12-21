@@ -1,16 +1,10 @@
-import type { Metadata } from "next";
-import { localizedAlternates } from "@/modules/i18n";
-import { getLocale } from "@/modules/i18n/server";
+import { seoMetadata, SeoJsonLd } from "@/app/_lib/seo";
 import Link from "next/link";
 import { formatLegalDate, LegalPage } from "@/app/_components/legal-page";
 import { site } from "@/app/_lib/site";
 
-export async function generateMetadata(): Promise<Metadata> {
-  return {
-  title: `Terms of service | ${site.brandName}`,
-  description: `The terms for using ${site.brandName}: free codes, permanent codes, packs, Business and Agency plans, the API and what we promise.`,
-  alternates: localizedAlternates(await getLocale(), "/terms"),
-  };
+export function generateMetadata() {
+  return seoMetadata("/terms");
 }
 
 export default function TermsPage() {
@@ -18,6 +12,7 @@ export default function TermsPage() {
   const email = <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a>;
   return (
     <LegalPage title="Terms of service" updated={formatLegalDate(site.termsVersion)}>
+      <SeoJsonLd path="/terms" />
       <p>
         These terms are an agreement between you and {legal.name} (&ldquo;we&rdquo;, &ldquo;us&rdquo;), a company
         registered in Ireland under number {legal.croNumber}, VAT {legal.vatNumber}, registered office{" "}

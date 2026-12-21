@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { seoMetadata } from "@/app/_lib/seo";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
@@ -10,9 +10,8 @@ import { listReceiptsForUser } from "@/modules/billing/server";
 import { formatMoney, formatReceiptDate, receiptItemLabel } from "@/modules/notifications";
 import { navLinkClass, SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const t = await getMessages(receiptCatalog);
-  return { title: t.listMetaTitle, robots: { index: false } };
+export function generateMetadata() {
+  return seoMetadata("/dashboard/receipts");
 }
 
 export default async function ReceiptsPage() {

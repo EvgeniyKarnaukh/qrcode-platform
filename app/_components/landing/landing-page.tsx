@@ -4,7 +4,8 @@ import landingCatalog, { type LandingContent, type LandingMessages, type Landing
 import generatorCatalog from "@/messages/generator";
 import codeStyle from "@/messages/code-style";
 import { getHref, getLocale, getMessages } from "@/modules/i18n/server";
-import { href, localizedAlternates } from "@/modules/i18n";
+import { href } from "@/modules/i18n";
+import { seoMetadata, SeoJsonLd } from "@/app/_lib/seo";
 import { site } from "../../_lib/site";
 import { FreeGenerator, ShieldIcon } from "../free-generator";
 import { isKind } from "../generator/kinds";
@@ -17,61 +18,8 @@ function page(landing: LandingMessages, slug: LandingSlug): LandingContent {
   return landing.pages[slug];
 }
 
-export async function landingMetadata(slug: LandingSlug): Promise<Metadata> {
-  const content = page(await getMessages(landingCatalog), slug);
-  const title = `${fill(content.title)} | ${site.brandName}`;
-  const description = fill(content.description);
-  return {
-    title,
-    description,
-    alternates: localizedAlternates(await getLocale(), landingPath(slug)),
-    openGraph: { title, description, url: landingPath(slug), siteName: site.brandName, type: "website" },
-    twitter: { card: "summary", title, description },
-  };
-}
-
-/** JSON in a script tag: escape < so text can never close the tag. */
-function JsonLd({ data }: { data: object }) {
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }}
-    />
-  );
-}
-
-function structuredData(landing: LandingMessages, slug: LandingSlug, content: LandingContent) {
-  const url = `${site.url}${landingPath(slug)}`;
-  return [
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: landing.breadcrumbHome, item: `${site.url}/` },
-        { "@type": "ListItem", position: 2, name: content.nav, item: url },
-      ],
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "WebApplication",
-      name: fill(content.h1),
-      url,
-      applicationCategory: "UtilitiesApplication",
-      operatingSystem: "Any",
-      isAccessibleForFree: true,
-      offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
-      provider: { "@type": "Organization", name: site.brandName, url: site.url },
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      mainEntity: content.faq.map((item) => ({
-        "@type": "Question",
-        name: fill(item.q),
-        acceptedAnswer: { "@type": "Answer", text: fill(item.a) },
-      })),
-    },
-  ];
+export function landingMetadata(slug: LandingSlug): Promise<Metadata> {
+  return seoMetadata(`/${slug}`);
 }
 
 /** Links to every landing page, grouped. Used on landing pages and the home page. */
@@ -119,9 +67,7 @@ export async function LandingPage({ slug }: { slug: LandingSlug }) {
 
   return (
     <div className="flex min-h-screen flex-col bg-ground">
-      {structuredData(landing, slug, content).map((data) => (
-        <JsonLd key={data["@type"]} data={data} />
-      ))}
+      <SeoJsonLd path={`/${slug}`} />
       <SiteHeader>
         <Link href={href(locale, "/")} className={navLinkClass}>
           {landing.breadcrumbHome}

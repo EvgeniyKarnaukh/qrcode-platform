@@ -1,21 +1,16 @@
-import type { Metadata } from "next";
-import { localizedAlternates } from "@/modules/i18n";
-import { getLocale } from "@/modules/i18n/server";
+import { seoMetadata, SeoJsonLd } from "@/app/_lib/seo";
 import Link from "next/link";
 import { formatLegalDate, LegalPage } from "@/app/_components/legal-page";
 import { site } from "@/app/_lib/site";
 
-export async function generateMetadata(): Promise<Metadata> {
-  return {
-  title: `Refund policy | ${site.brandName}`,
-  description: "If your code does not work because of us and we cannot fix it, you get your money back.",
-  alternates: localizedAlternates(await getLocale(), "/refund-policy"),
-  };
+export function generateMetadata() {
+  return seoMetadata("/refund-policy");
 }
 
 export default function RefundPolicyPage() {
   return (
     <LegalPage title="Refund policy" updated={formatLegalDate(site.termsVersion)}>
+      <SeoJsonLd path="/refund-policy" />
       <p>
         <strong>
           If your code does not work because of a fault on our side and we cannot fix it, you get your money back.

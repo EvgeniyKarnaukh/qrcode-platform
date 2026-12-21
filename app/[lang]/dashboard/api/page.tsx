@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { seoMetadata } from "@/app/_lib/seo";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
@@ -13,9 +13,8 @@ import messages, { type ApiMessages } from "@/messages/api";
 import { navLinkClass, SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
 import { CreateKeyForm, CreateWebhookForm, KeyActions, WebhookActions } from "./api-forms";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const t = await getMessages(messages);
-  return { title: t.dashboard.metaTitle, robots: { index: false } };
+export function generateMetadata() {
+  return seoMetadata("/dashboard/api");
 }
 
 export default async function ApiPage() {

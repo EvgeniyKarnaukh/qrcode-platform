@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { seoMetadata } from "@/app/_lib/seo";
 import Link from "next/link";
 import { Suspense } from "react";
 import { fulfillSubscriptionCheckout } from "@/modules/billing/server";
@@ -8,9 +8,8 @@ import messages, { type PricingMessages } from "@/messages/pricing";
 import { buttonPrimary, buttonSecondary, SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
 import { subscriptionDateKey, subscriptionStatusLabel } from "../plans";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const t = await getMessages(messages);
-  return { title: t.done.title, robots: { index: false } };
+export function generateMetadata() {
+  return seoMetadata("/pricing/done");
 }
 
 export default async function SubscriptionDonePage({ searchParams }: PageProps<"/[lang]/pricing/done">) {

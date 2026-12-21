@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { seoMetadata } from "@/app/_lib/seo";
 import Link from "next/link";
 import { Suspense } from "react";
 import { format } from "@/modules/i18n";
@@ -9,9 +9,8 @@ import messages, { type WorkspacesMessages } from "@/messages/workspaces";
 import { SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
 import { acceptTransferAction } from "./actions";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const t = await getMessages(messages);
-  return { title: t.transfer.metaTitle, robots: { index: false, follow: false }, referrer: "no-referrer" };
+export function generateMetadata() {
+  return seoMetadata("/transfer/[token]");
 }
 
 export default async function TransferPage({ params, searchParams }: PageProps<"/[lang]/transfer/[token]">) {

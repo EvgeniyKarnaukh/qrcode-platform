@@ -1,19 +1,14 @@
-import type { Metadata } from "next";
+import { seoMetadata, SeoJsonLd } from "@/app/_lib/seo";
 import Link from "next/link";
 import { DEFAULT_PLANS } from "@/modules/entitlements";
-import { format, formatNumber, localizedAlternates } from "@/modules/i18n";
+import { format, formatNumber } from "@/modules/i18n";
 import { getHref, getLocale, getMessages } from "@/modules/i18n/server";
 import messages from "@/messages/api";
 import { buttonPrimary, SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
 import { SAMPLES } from "./samples";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const [t, locale] = await Promise.all([getMessages(messages), getLocale()]);
-  return {
-    title: t.docs.metaTitle,
-    description: t.docs.metaDescription,
-    alternates: localizedAlternates(locale, "/developers"),
-  };
+export function generateMetadata() {
+  return seoMetadata("/developers");
 }
 
 const ENDPOINTS = [
@@ -39,6 +34,7 @@ export default async function DevelopersPage() {
   const h2 = "font-display text-2xl font-semibold";
   return (
     <div className="flex min-h-screen flex-col bg-ground">
+      <SeoJsonLd path="/developers" />
       <SiteHeader />
       <main className="mx-auto flex w-full max-w-[860px] flex-col gap-10 px-6 py-14">
         <header className="flex flex-col gap-4">

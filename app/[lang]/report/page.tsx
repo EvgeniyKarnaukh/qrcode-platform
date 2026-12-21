@@ -1,18 +1,12 @@
-import type { Metadata } from "next";
+import { seoMetadata } from "@/app/_lib/seo";
 import { Suspense } from "react";
-import { localizedAlternates } from "@/modules/i18n";
-import { getHref, getLocale, getMessages } from "@/modules/i18n/server";
+import { getHref, getMessages } from "@/modules/i18n/server";
 import messages, { type ReportMessages } from "@/messages/report";
 import { SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
 import { ReportForm } from "./report-form";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const t = await getMessages(messages);
-  return {
-    title: t.metaTitle,
-    description: t.metaDescription,
-    alternates: localizedAlternates(await getLocale(), "/report"),
-  };
+export function generateMetadata() {
+  return seoMetadata("/report");
 }
 
 export default async function ReportPage({ searchParams }: PageProps<"/[lang]/report">) {

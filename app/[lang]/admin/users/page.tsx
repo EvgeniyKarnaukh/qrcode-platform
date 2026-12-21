@@ -1,11 +1,12 @@
-import type { Metadata } from "next";
+import { seoMetadata } from "@/app/_lib/seo";
 import Link from "next/link";
 import { listUsersForAdmin } from "@/modules/auth/server";
 import { format } from "@/modules/i18n";
-import adminMessages from "@/messages/admin";
 import { AdminPage, fieldClass, formatWhen, Pager, pageNumber, searchValue, smallButton, tableClass } from "../_lib/frame";
 
-export const metadata: Metadata = { title: adminMessages.en.metaTitle, robots: { index: false, follow: false } };
+export function generateMetadata() {
+  return seoMetadata("/admin/users");
+}
 
 const PER_PAGE = 50;
 

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { seoMetadata } from "@/app/_lib/seo";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
@@ -30,10 +30,9 @@ import { manageSubscription } from "./billing-actions";
 import dashboardMessages from "@/messages/dashboard";
 import { CodeFilterBar, CodeOrganization, ManageLabels } from "./organization";
 
-export const metadata: Metadata = {
-  title: "My codes | Lifetime QR Code",
-  robots: { index: false },
-};
+export function generateMetadata() {
+  return seoMetadata("/dashboard");
+}
 
 export default async function DashboardPage({ searchParams }: PageProps<"/[lang]/dashboard">) {
   const [receiptMessages, copy, to] = await Promise.all([getMessages(receiptCatalog), getMessages(siteMessages), getHref()]);

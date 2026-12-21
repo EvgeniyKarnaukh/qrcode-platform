@@ -1,20 +1,18 @@
-import type { Metadata } from "next";
+import { seoMetadata } from "@/app/_lib/seo";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { getCurrentUser } from "@/modules/auth/server";
 import { creditBalance } from "@/modules/billing/server";
 import { finishCodesPaidWithCredits } from "@/modules/bulk/server";
-import { format, formatParts, plural, type Locale } from "@/modules/i18n";
+import { formatParts, plural, type Locale } from "@/modules/i18n";
 import { getHref, getLocale, getMessages } from "@/modules/i18n/server";
 import messages, { type PacksMessages } from "@/messages/packs";
 import { buttonPrimary, buttonSecondary, navLinkClass, SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
-import { site } from "@/app/_lib/site";
 import { BulkForm } from "./bulk-form";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const t = await getMessages(messages);
-  return { title: format(t.meta.bulkTitle, { brand: site.brandName }), robots: { index: false } };
+export function generateMetadata() {
+  return seoMetadata("/dashboard/bulk");
 }
 
 export default async function BulkPage({ searchParams }: PageProps<"/[lang]/dashboard/bulk">) {

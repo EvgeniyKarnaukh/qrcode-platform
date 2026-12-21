@@ -1,22 +1,17 @@
-import type { Metadata } from "next";
+import { seoMetadata, SeoJsonLd } from "@/app/_lib/seo";
 import Link from "next/link";
-import { localizedAlternates } from "@/modules/i18n";
-import { getLocale } from "@/modules/i18n/server";
 import { formatLegalDate, LegalPage } from "@/app/_components/legal-page";
 import { site } from "@/app/_lib/site";
 
-export async function generateMetadata(): Promise<Metadata> {
-  return {
-  title: `Privacy policy | ${site.brandName}`,
-  description: `What data ${site.brandName} keeps, why, for how long, and how to get it deleted.`,
-  alternates: localizedAlternates(await getLocale(), "/privacy"),
-  };
+export function generateMetadata() {
+  return seoMetadata("/privacy");
 }
 
 export default function PrivacyPage() {
   const { legal } = site;
   return (
     <LegalPage title="Privacy policy" updated={formatLegalDate(site.termsVersion)}>
+      <SeoJsonLd path="/privacy" />
       <p>
         {legal.name} (company number {legal.croNumber}, {legal.registeredOffice}) is the controller of the personal
         data described here. For any privacy question or request, email{" "}

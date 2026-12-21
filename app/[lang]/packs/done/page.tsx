@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { seoMetadata } from "@/app/_lib/seo";
 import Link from "next/link";
 import { after } from "next/server";
 import { Suspense } from "react";
@@ -11,11 +11,9 @@ import { getHref, getLocale, getMessages } from "@/modules/i18n/server";
 import messages, { type PacksMessages } from "@/messages/packs";
 import { buttonPrimary, buttonSecondary, SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
 import { requestOrigin } from "@/app/_lib/origin";
-import { site } from "@/app/_lib/site";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const t = await getMessages(messages);
-  return { title: format(t.meta.doneTitle, { brand: site.brandName }), robots: { index: false } };
+export function generateMetadata() {
+  return seoMetadata("/packs/done");
 }
 
 export default async function PackDonePage({ searchParams }: PageProps<"/[lang]/packs/done">) {
