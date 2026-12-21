@@ -68,7 +68,9 @@ export default function DpaPage() {
       <p>
         You allow us to use the sub-processors listed in our <Link href="/privacy#processors">privacy policy</Link>.
         We bind each of them to data protection terms at least as strict as these. We will announce a new
-        sub-processor on that page and by email at least 30 days before it starts. If you object for a good reason
+        sub-processor on that page and by email at least 30 days before it starts. If we must replace one at once
+        because it fails or stops its service, we tell you as soon as we can, within 7 days, and your right to
+        object below still applies. If you object for a good reason
         and we cannot solve it, you may end your plan and we refund the unused part of the period you paid for.
       </p>
 
@@ -85,7 +87,9 @@ export default function DpaPage() {
         </li>
         <li>
           <strong>Breaches.</strong> We tell you without undue delay, and within 48 hours of becoming aware, of a
-          personal data breach that affects your data, with what we know and what we are doing.
+          personal data breach that affects your data, with what we know and what we are doing. This leaves you time
+          for the 72-hour report to the data protection authority that the GDPR asks of you. If we do not yet know
+          everything, we send what we know and add the rest as we learn it.
         </li>
         <li>
           <strong>Assessments and authorities.</strong> We give you the information you reasonably need for an impact

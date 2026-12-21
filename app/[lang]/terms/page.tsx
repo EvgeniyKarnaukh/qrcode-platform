@@ -153,7 +153,8 @@ export default function TermsPage() {
         <li>
           Version 1 of the API stays stable. If we ever have to make a change that breaks working integrations, we
           will announce it at least 6 months in advance on the <Link href="/developers">developer page</Link> and by
-          email.
+          email. The only exception is a change needed to close a security hole: then we tell you as soon as we
+          can and keep the change as small as possible.
         </li>
         <li>
           Reselling API access or offering our codes under your own brand to third parties needs a separate partner
@@ -164,8 +165,9 @@ export default function TermsPage() {
       <h2 id="support">8. Support</h2>
       <p>
         A person reads every message to {email} and replies within 2 working days, Monday to Friday, Irish time.
-        Reports of harmful codes are checked within 24 hours, every day. Business and Agency customers are answered
-        first, within the same promise.
+        Reports of harmful codes are checked within 24 hours, every day. Every customer gets the same promise. Two
+        kinds of message always come first, whoever sends them: a report of a harmful code, and a paid code that
+        does not open. After those, Business and Agency customers are answered first.
       </p>
 
       <h2 id="acceptable-use">9. Acceptable use</h2>
