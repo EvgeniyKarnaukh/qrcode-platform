@@ -59,14 +59,14 @@ const fr = {
     "renewalReminder": {
       "title": "Un rappel avant chaque renouvellement",
       "text": "Un email avant chaque charge, pour les entreprises aussi.",
-      "now": "Les offres Business et Agency ne sont pas encore commercialisées, donc aucun abonnement ne se renouvelle. L’e-mail de rappel est prêt et sera envoyé quelques jours avant chaque prélèvement.",
-      "next": "Les rappels commenceront avec les premiers abonnements Business et Agency."
+      "now": "Les offres Business et Agency sont désormais en vente. Un e-mail de rappel est envoyé quelques jours avant chaque renouvellement, mensuel ou annuel.",
+      "next": ""
     },
     "easyCancel": {
       "title": "Annuler en deux clics",
       "text": "Pas d'appels téléphoniques, pas d'offres de chaîne de rétention.",
-      "now": "Les offres Business et Agency ne sont pas encore commercialisées, donc il n’y a pas encore d’abonnement à résilier.",
-      "next": "Un bouton d'annulation dans votre compte dès le premier jour des plans, sans appels et sans offre de rétention."
+      "now": "Dans « Mes codes », « Gérer ou résilier » ouvre la page de facturation où vous résiliez en deux clics. Aucun appel, aucune offre de rétention, et vos codes continuent de fonctionner.",
+      "next": ""
     },
     "yourCodes": {
       "title": "Vos codes vous appartiennent",

@@ -59,14 +59,14 @@ const de = {
     "renewalReminder": {
       "title": "Eine Erinnerung vor jeder Erneuerung",
       "text": "Eine E-Mail vor jeder Gebühr, auch für Unternehmen.",
-      "now": "Business und Agency sind noch nicht erhältlich, es gibt also noch keine Verlängerungen. Die Erinnerungs-E-Mail ist eingerichtet und wird einige Tage vor jeder Abbuchung versendet.",
-      "next": "Die Erinnerungen beginnen mit den ersten Business- und Agency-Abonnements."
+      "now": "Business und Agency sind jetzt erhältlich. Einige Tage vor jeder Verlängerung, monatlich wie jährlich, erhalten Sie eine Erinnerungs-E-Mail.",
+      "next": ""
     },
     "easyCancel": {
       "title": "In zwei Klicks abbrechen",
       "text": "Keine Telefonanrufe, keine Kette von Aufbewahrungsangeboten.",
-      "now": "Business und Agency sind noch nicht erhältlich, es gibt also noch nichts zu kündigen.",
-      "next": "Eine Schaltfläche zum Abbrechen in Ihrem Konto vom ersten Tag der Pläne, ohne Anrufe und ohne Aufbewahrungsangebote."
+      "now": "Unter „Meine Codes“ öffnet „Verwalten oder kündigen“ die Abrechnungsseite, auf der Sie mit zwei Klicks kündigen. Keine Anrufe, keine Halteangebote, und Ihre Codes funktionieren weiter.",
+      "next": ""
     },
     "yourCodes": {
       "title": "Ihre Codes gehören Ihnen",

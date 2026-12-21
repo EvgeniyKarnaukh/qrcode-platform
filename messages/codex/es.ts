@@ -59,14 +59,14 @@ const es = {
     "renewalReminder": {
       "title": "Un recordatorio antes de cada renovación",
       "text": "Un correo electrónico antes de cada cargo, para las empresas también.",
-      "now": "Los planes Business y Agency aún no están a la venta, por lo que todavía no hay renovaciones. El correo de recordatorio está preparado y se enviará unos días antes de cada cobro.",
-      "next": "Los recordatorios comenzarán con las primeras suscripciones Business y Agency."
+      "now": "Los planes Business y Agency ya están a la venta. Unos días antes de cada renovación, mensual o anual, se envía un correo de recordatorio.",
+      "next": ""
     },
     "easyCancel": {
       "title": "Cancelar en dos clics",
       "text": "Sin llamadas telefónicas, sin ofertas de cadena de retención.",
-      "now": "Los planes Business y Agency aún no están a la venta, por lo que todavía no hay nada que cancelar.",
-      "next": "Un botón de cancelación en tu cuenta desde el primer día de los planes, sin llamadas y sin ofertas de retención."
+      "now": "En «Mis códigos», «Gestionar o cancelar» abre la página de facturación, donde cancelas en dos clics. Sin llamadas ni ofertas de retención, y tus códigos siguen funcionando.",
+      "next": ""
     },
     "yourCodes": {
       "title": "Tus códigos te pertenecen",
