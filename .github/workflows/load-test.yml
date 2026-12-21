@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       requests:
-        description: Total requests (keep ≤ 5000 on the free Workers plan; the daily quota is shared with ltqr.net)
+        description: Total requests, 50 to 5000 (hard cap on the free Workers plan; the daily quota is shared with ltqr.net)
         required: true
         default: "5000"
 

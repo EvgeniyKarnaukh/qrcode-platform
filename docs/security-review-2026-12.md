@@ -21,7 +21,7 @@ redirect Worker capacity.
   hashed IP, auto-pause only when Google confirms the page unsafe), sign-in (Supabase OTP limits) and
   the waitlist.
 - Sign-in `next` paths: only same-site paths (`safeNextPath`), checked again in `/auth/callback`.
-- Cron routes need `Authorization: Bearer $CRON_SECRET` and answer 404 without it.
+- Cron routes need `Authorization: Bearer $CRON_SECRET` and refuse the call without it (401 or 404).
 - Stripe webhook verifies the signature; only events newer than 15 minutes alert ops.
 - API v1: hashed keys, per-account daily quota in the database, idempotency keys, webhook URLs
   limited to public HTTPS hosts.
@@ -39,7 +39,7 @@ redirect Worker capacity.
 ## Load test
 - `scripts/load/redirect.js` (k6) + Actions workflow "Load test (staging)", manual only, against the
   staging Worker. It needs the repository variable `STAGING_REDIRECT_URL`.
-- Capped at 5,000 requests by default: on the free Workers plan the 100,000 requests/day quota is
+- Hard-capped at 5,000 requests, with a user agent counted as a bot so no scan is queued: on the free Workers plan the 100,000 requests/day quota is
   shared with ltqr.net, so a big test could stop real redirects for the rest of the day. The full test
   (≥ 100,000 requests, p95 < 300 ms) runs after the switch to Workers Paid (planned 28–30 Dec).
 

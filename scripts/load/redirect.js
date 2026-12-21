@@ -7,11 +7,14 @@ import { check } from "k6";
 
 const BASE = __ENV.BASE_URL;
 const SLUG = __ENV.LOAD_TEST_SLUG || "";
-const TOTAL = Number(__ENV.LOAD_REQUESTS || 5000);
+// Hard cap until Workers Paid: the free daily quota is shared with ltqr.net.
+const MAX_REQUESTS = 5000;
+const asked = Math.floor(Number(__ENV.LOAD_REQUESTS));
+const TOTAL = Number.isFinite(asked) ? Math.min(Math.max(asked, 50), MAX_REQUESTS) : MAX_REQUESTS;
 
 export const options = {
   scenarios: {
-    burst: { executor: "shared-iterations", vus: 50, iterations: Math.min(TOTAL, 50000), maxDuration: "5m" },
+    burst: { executor: "shared-iterations", vus: 50, iterations: TOTAL, maxDuration: "5m" },
   },
   thresholds: {
     http_req_failed: ["rate<0.01"],
@@ -19,10 +22,11 @@ export const options = {
   },
 };
 
+// "monitor" in the user agent marks it as a bot, so no scan is counted or queued.
 export default function redirectRequest() {
   // A real slug in staging KV exercises the 302 path; without one, the edge health check
   // still reads KV on every request.
   const path = SLUG ? `/qr/${SLUG}` : "/__health";
-  const res = http.get(`${BASE}${path}`, { redirects: 0, headers: { "User-Agent": "ltqr-load-test (k6)" } });
+  const res = http.get(`${BASE}${path}`, { redirects: 0, headers: { "User-Agent": "ltqr-load-test monitor (k6)" } });
   check(res, { "status ok": (r) => (SLUG ? r.status === 302 : r.status === 200) });
 }
