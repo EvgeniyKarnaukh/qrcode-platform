@@ -19,8 +19,8 @@ How to read it:
 | --- | --- | --- | --- | --- | --- | --- |
 | C-01 | Cookie consent and ad conversion events | codex | done | — | 22 Dec | #24 |
 | C-02 | Languages, part 1: German, French, Spanish + language switcher | codex | done | — | 23 Dec | #25 |
-| C-03 | Dashboard search, folders and tags | codex | changes-requested | — | 23 Dec | #39 |
-| C-04 | Structured data and technical SEO | codex | queued | — | 24 Dec | |
+| C-03 | Dashboard search, folders and tags | codex | done | — | 23 Dec | #39 |
+| C-04 | Structured data and technical SEO | codex | ready | — | 24 Dec | |
 | C-05 | Languages, part 2: Italian, Portuguese, Dutch, Polish, Ukrainian, Turkish | codex | in-progress | C-02 | 24 Dec | |
 | C-06 | FAQ page and help center (20 articles) | codex | queued | — | 25 Dec | |
 | C-07 | Small fixes: branded digest email, framed codes on print sheet | codex | queued | — | 25 Dec | |
@@ -129,7 +129,7 @@ How to read it:
      bringing back the duplicate form (same-height fallback or reserved height).
 
 ### C-03 · Dashboard search, folders and tags
-- **Owner:** codex · **Status:** changes-requested (PR #39, see the review there) · **Plan:** Т06 · **Due:** 23 Dec
+- **Owner:** codex · **Status:** done (PR #39) · **Plan:** Т06 · **Due:** 23 Dec
 - **Goal:** Pack buyers (10 or 50 codes) and agencies need to find codes fast.
 - **May touch:** `app/[lang]/dashboard/` (list, code card, filters), `modules/codes` (new
   repository functions for folder/tag; no change to redirect fields or `syncEdge`), one new
@@ -147,7 +147,7 @@ How to read it:
   5. Works at 360 px wide and with keyboard; e2e test for search and tag filter.
 
 ### C-04 · Structured data and technical SEO
-- **Owner:** codex · **Status:** queued · **Plan:** Т32 · **Due:** 24 Dec
+- **Owner:** codex · **Status:** ready · **Plan:** Т32 · **Due:** 24 Dec
 - **Goal:** Organic traffic is the cheapest channel; Google must understand every page.
 - **May touch:** `app/[lang]/**/page.tsx` metadata and JSON-LD only, new `app/_lib/seo.ts`,
   `app/robots.ts`, `app/sitemap.ts`, `app/[lang]/not-found.tsx`, `messages/*` (titles and
