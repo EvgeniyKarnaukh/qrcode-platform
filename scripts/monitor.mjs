@@ -44,16 +44,17 @@ const checks = [
   },
 ];
 
-// The Cloudflare monitor Worker (workers/monitor) runs every 5 minutes; warn if it stopped.
+// The Cloudflare monitor Worker (workers/monitor) runs every 5 minutes and refreshes its
+// heartbeat every 15; warn if it stopped.
 const MONITOR_WORKER_URL = (process.env.MONITOR_WORKER_URL || "").replace(/\/+$/, "");
 if (MONITOR_WORKER_URL) {
   checks.push({
-    name: "Cloudflare monitor Worker ran in the last 20 minutes",
+    name: "Cloudflare monitor Worker ran in the last 30 minutes",
     run: async () => {
       const res = await get(`${MONITOR_WORKER_URL}/status`);
       const body = await res.json().catch(() => null);
       const age = body?.lastRun ? Date.now() - Date.parse(body.lastRun) : Infinity;
-      return res.status === 200 && age < 20 * 60_000 ? null : `HTTP ${res.status}, last run ${body?.lastRun ?? "never"}`;
+      return res.status === 200 && age < 30 * 60_000 ? null : `HTTP ${res.status}, last run ${body?.lastRun ?? "never"}`;
     },
   });
 }

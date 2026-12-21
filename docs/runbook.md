@@ -8,7 +8,7 @@ working** (ADR 0003). Fix the site second, everything else third.
 | Signal | Where it comes from | Reaches |
 | --- | --- | --- |
 | Uptime monitor fails (site, `/api/health`, `ltqr.net/__health`, canary code) | Cloudflare monitor Worker `workers/monitor`, Cron every 5 min, 3 tries 20 s apart; state in KV `qrcode-monitor-state`, `GET /status` on its workers.dev address | our email once on DOWN and once on RECOVERED (Worker secrets `RESEND_API_KEY`, `OPS_ALERT_EMAIL`) |
-| Same checks from outside Cloudflare, plus "monitor Worker ran in the last 20 min" | `.github/workflows/monitor.yml`, every 10 min, 3 tries 20 s apart | GitHub email on each failed run (to whoever last edited the workflow's schedule); our email once on DOWN and once on RECOVERED if `RESEND_API_KEY` + `OPS_ALERT_EMAIL` are GitHub secrets |
+| Same checks from outside Cloudflare, plus "monitor Worker ran in the last 30 min" | `.github/workflows/monitor.yml`, every 10 min, 3 tries 20 s apart | GitHub email on each failed run (to whoever last edited the workflow's schedule); our email once on DOWN and once on RECOVERED if `RESEND_API_KEY` + `OPS_ALERT_EMAIL` are GitHub secrets |
 | KV write failed, queue stuck, nightly reconcile drift | `modules/codes/server/edge-jobs.ts` → `alertOps` | `OPS_ALERT_EMAIL` (Vercel env) |
 | Stripe webhook handler failed | `app/api/stripe/webhook` → `alertOps`; Stripe also emails after repeated failures | `OPS_ALERT_EMAIL` |
 | Abuse report, auto-pause, daily safety digest | `modules/safety` | `SAFETY_ALERT_EMAIL` |

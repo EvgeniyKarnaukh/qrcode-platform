@@ -71,6 +71,8 @@ export function buildChecks(env: Env): Check[] {
   const short = trim(env.SHORT_URL);
   const status = (url: string, want: number) => async () => {
     const res = await get(url);
+    // Free the connection: a Worker may hold only 6 open at once.
+    await res.body?.cancel();
     return res.status === want ? null : `HTTP ${res.status}`;
   };
   const checks: Check[] = [
@@ -82,10 +84,12 @@ export function buildChecks(env: Env): Check[] {
   const slug = env.CANARY_SLUG;
   const location = env.CANARY_LOCATION;
   if (slug && location) {
+    // The slug stays out of the name: names are shown on the public /status.
     checks.push({
-      name: `Canary code ${short}/${slug} redirects`,
+      name: "Canary code redirects",
       run: async () => {
         const res = await get(`${short}/${slug}`);
+        await res.body?.cancel();
         const to = res.headers.get("location");
         return res.status === 302 && sameUrl(to, location) ? null : `HTTP ${res.status}, Location ${to}`;
       },
@@ -111,48 +115,76 @@ export async function withRetries(check: Check, attempts: number, pauseMs: numbe
 
 export type Alert = { subject: string; text: string } | null;
 
-/** Pure: the next state and the email to send (only on a change of state). */
+/** Heartbeat for `GET /status`: refresh `lastRun` at most this often when nothing changes. */
+export const HEARTBEAT_MS = 15 * 60_000;
+
+/**
+ * Pure: the next state, the email to send, and whether KV must be written. Emails go out when
+ * up/down changes, and while down when the set of failing checks changes. KV is written only on
+ * such a change or when the stored heartbeat is old: the free plan's 1,000 KV writes a day are
+ * shared with edge sync (ADR 0006), so this Worker stays near 100 a day.
+ */
 export function decide(
   previous: MonitorState | null,
   results: readonly { name: string; problem: string | null }[],
   now: string,
-): { state: MonitorState; alert: Alert } {
+): { state: MonitorState; alert: Alert; write: boolean } {
   const failures = results.filter((r) => r.problem);
   const status = failures.length > 0 ? "down" : "up";
-  const changed = (previous?.status ?? "up") !== status;
+  const failing = failures.map((f) => f.name);
+  const statusChanged = (previous?.status ?? "up") !== status;
+  const failingChanged = status === "down" && !statusChanged && previous?.failing.join("\n") !== failing.join("\n");
   const state: MonitorState = {
     status,
-    since: changed || !previous ? now : previous.since,
+    since: statusChanged || !previous ? now : previous.since,
     lastRun: now,
-    failing: failures.map((f) => f.name),
+    failing,
   };
-  if (!changed) return { state, alert: null };
-  if (status === "down") {
+  const stale = !previous || Date.parse(now) - Date.parse(previous.lastRun) >= HEARTBEAT_MS;
+  const write = statusChanged || failingChanged || stale;
+  const lines = failures.map((f) => `- ${f.name}: ${f.problem}`).join("\n");
+  if (statusChanged && status === "down") {
+    return { state, write, alert: { subject: `DOWN: ${failing.join(", ")}`, text: lines } };
+  }
+  if (failingChanged) {
     return {
       state,
+      write,
+      alert: { subject: `STILL DOWN, now failing: ${failing.join(", ")}`, text: `Down since ${state.since}.\n${lines}` },
+    };
+  }
+  if (statusChanged) {
+    return {
+      state,
+      write,
       alert: {
-        subject: `DOWN: ${failures.map((f) => f.name).join(", ")}`,
-        text: failures.map((f) => `- ${f.name}: ${f.problem}`).join("\n"),
+        subject: "RECOVERED: all checks pass",
+        text: `Down since ${previous?.since ?? "unknown"}.\n` + results.map((r) => `- ${r.name}: ok`).join("\n"),
       },
     };
   }
-  return {
-    state,
-    alert: {
-      subject: "RECOVERED: all checks pass",
-      text: `Down since ${previous?.since ?? "unknown"}.\n` + results.map((r) => `- ${r.name}: ok`).join("\n"),
-    },
-  };
+  return { state, write, alert: null };
 }
 
-async function sendEmail(env: Env, alert: NonNullable<Alert>): Promise<void> {
+async function idempotencyKey(state: MonitorState): Promise<string> {
+  const raw = `${state.status}|${state.since}|${state.failing.join("|")}`;
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(raw));
+  return `monitor-${[...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("")}`;
+}
+
+async function sendEmail(env: Env, alert: NonNullable<Alert>, key: string): Promise<void> {
   if (!env.RESEND_API_KEY || !env.OPS_ALERT_EMAIL) {
     console.error(`alert not emailed (RESEND_API_KEY or OPS_ALERT_EMAIL missing): ${alert.subject}`);
     return;
   }
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
-    headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
+    headers: {
+      Authorization: `Bearer ${env.RESEND_API_KEY}`,
+      "Content-Type": "application/json",
+      // A retry after a timeout must not send the same alert twice.
+      "Idempotency-Key": key,
+    },
     body: JSON.stringify({
       from: env.ALERT_FROM || "Lifetime QR alerts <alerts@lifetimeqrcode.com>",
       to: env.OPS_ALERT_EMAIL.split(",").map((s) => s.trim()),
@@ -179,18 +211,25 @@ export async function runChecks(env: Env, now: () => Date = () => new Date()): P
   for (const r of results) console.log(`${r.problem ? "FAIL" : "ok  "} ${r.name}${r.problem ? `: ${r.problem}` : ""}`);
 
   const previous = await readState(env);
-  const { state, alert } = decide(previous, results, now().toISOString());
+  const { state, alert, write } = decide(previous, results, now().toISOString());
+  if (!write) return state;
+  try {
+    // State first: if KV refuses (daily quota), send nothing rather than the same email every run.
+    await env.STATE.put(STATE_KEY, JSON.stringify(state));
+  } catch (error) {
+    console.error("monitor state not saved; alert skipped", alert?.subject, error);
+    return state;
+  }
   if (alert) {
     try {
-      await sendEmail(env, alert);
+      await sendEmail(env, alert, await idempotencyKey(state));
     } catch (error) {
-      // Keep the old status so the next run tries the email again.
+      // Put the old status back so the next run tries the email again (same idempotency key).
       console.error(error);
-      await env.STATE.put(STATE_KEY, JSON.stringify({ ...(previous ?? { status: "up", since: state.lastRun, failing: [] }), lastRun: state.lastRun }));
-      return state;
+      const old: MonitorState = previous ?? { status: "up", since: state.lastRun, lastRun: state.lastRun, failing: [] };
+      await env.STATE.put(STATE_KEY, JSON.stringify({ ...old, lastRun: state.lastRun })).catch(console.error);
     }
   }
-  await env.STATE.put(STATE_KEY, JSON.stringify(state));
   return state;
 }
 

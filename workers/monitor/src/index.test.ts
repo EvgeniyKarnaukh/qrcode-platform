@@ -37,9 +37,24 @@ test("RECOVERED email after down", () => {
   assert.equal(state.status, "up");
 });
 
+test("while down, a change in which checks fail is emailed", () => {
+  const down: MonitorState = { ...up, status: "down", since: "2026-12-21T10:00:00.000Z", lastRun: "2026-12-21T10:00:00.000Z", failing: ["Redirect Worker health (ltqr.net)"] };
+  const more = [...bad.slice(0, 1).map((r) => ({ ...r, problem: "HTTP 503" })), bad[1]];
+  const { alert, write } = decide(down, more, "2026-12-21T10:05:00.000Z");
+  assert.match(alert!.subject, /^STILL DOWN, now failing: Site home page, Redirect Worker health/);
+  assert.equal(write, true);
+});
+
+test("KV is written only on a change or a 15-minute heartbeat", () => {
+  assert.equal(decide(up, ok, "2026-12-21T10:00:00.000Z").write, false);
+  assert.equal(decide(up, ok, "2026-12-21T10:10:00.000Z").write, true);
+  assert.equal(decide(up, bad, "2026-12-21T09:56:00.000Z").write, true);
+  assert.equal(decide(null, ok, "2026-12-21T10:00:00.000Z").write, true);
+});
+
 test("first run: email only if something is down", () => {
-  assert.equal(decide(null, ok, "t").alert, null);
-  assert.match(decide(null, bad, "t").alert!.subject, /^DOWN/);
+  assert.equal(decide(null, ok, "2026-12-21T10:00:00.000Z").alert, null);
+  assert.match(decide(null, bad, "2026-12-21T10:00:00.000Z").alert!.subject, /^DOWN/);
 });
 
 test("canary check only with both slug and location; URLs compared normalised", () => {
@@ -64,9 +79,11 @@ function memoryKv() {
 test("a failing run stores DOWN and emails once through Resend", async () => {
   const { kv, data } = memoryKv();
   const sent: string[] = [];
+  const keys: (string | null)[] = [];
   globalThis.fetch = (async (url: string, init?: RequestInit) => {
     if (url === "https://api.resend.com/emails") {
       sent.push(JSON.parse(String(init!.body)).subject);
+      keys.push(new Headers(init!.headers).get("Idempotency-Key"));
       return new Response("{}", { status: 200 });
     }
     if (url.endsWith("/__health")) return new Response("{}", { status: 503 });
@@ -86,8 +103,33 @@ test("a failing run stores DOWN and emails once through Resend", async () => {
   assert.equal(state.status, "down");
   assert.deepEqual(sent, ["[lifetimeqrcode] DOWN: Redirect Worker health (ltqr.net)"]);
   assert.equal(JSON.parse(data.get("state")!).status, "down");
+  assert.match(keys[0]!, /^monitor-[0-9a-f]{64}$/);
   await runChecks(env, () => new Date("2026-12-21T10:05:00Z"));
   assert.equal(sent.length, 1);
+  assert.equal(JSON.parse(data.get("state")!).lastRun, "2026-12-21T10:00:00.000Z", "no KV write without a change");
+});
+
+test("if KV refuses the write, no email is sent (no repeat emails on quota)", async () => {
+  const sent: string[] = [];
+  globalThis.fetch = (async (url: string) => {
+    if (url === "https://api.resend.com/emails") {
+      sent.push(url);
+      return new Response("{}", { status: 200 });
+    }
+    return new Response("down", { status: 502 });
+  }) as typeof fetch;
+  const kv = {
+    get: async () => null,
+    put: async () => {
+      throw new Error("KV put() limit exceeded for the day.");
+    },
+  } as unknown as KVNamespace;
+  const env: Env = {
+    STATE: kv, SITE_URL: "https://s.test", SHORT_URL: "https://l.test",
+    RESEND_API_KEY: "re_x", OPS_ALERT_EMAIL: "ops@test", ATTEMPTS: "1", PAUSE_MS: "0",
+  };
+  await runChecks(env, () => new Date("2026-12-21T10:00:00Z"));
+  assert.deepEqual(sent, []);
 });
 
 test("if the alert email fails, the old status is kept so the next run retries", async () => {
