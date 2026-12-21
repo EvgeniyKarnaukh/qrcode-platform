@@ -19,12 +19,12 @@ How to read it:
 | --- | --- | --- | --- | --- | --- | --- |
 | C-01 | Cookie consent and ad conversion events | codex | done | — | 22 Dec | #24 |
 | C-02 | Languages, part 1: German, French, Spanish + language switcher | codex | done | — | 23 Dec | #25 |
-| C-03 | Dashboard search, folders and tags | codex | queued | — | 23 Dec | |
+| C-03 | Dashboard search, folders and tags | codex | ready | — | 23 Dec | |
 | C-04 | Structured data and technical SEO | codex | queued | — | 24 Dec | |
 | C-05 | Languages, part 2: Italian, Portuguese, Dutch, Polish, Ukrainian, Turkish | codex | in-progress | C-02 | 24 Dec | |
 | C-06 | FAQ page and help center (20 articles) | codex | queued | — | 25 Dec | |
 | C-07 | Small fixes: branded digest email, framed codes on print sheet | codex | queued | — | 25 Dec | |
-| C-08 | /pricing: live subscription checkout | codex | ready | L-02 (done) | 26 Dec | |
+| C-08 | /pricing: live subscription checkout | codex | done | L-02 (done) | 26 Dec | #36 |
 | C-09 | Business features UI (Brand Kit, advanced stats, full export) | codex | queued | L-01, L-02 | 27 Dec | |
 | C-10 | Agency UI: team, invites, clients, client reports | codex | queued | L-03 | 27 Dec | |
 | C-11 | Tender batch: 1,000 codes in one file + customer report | codex | queued | — | 27 Dec | |
@@ -129,7 +129,7 @@ How to read it:
      bringing back the duplicate form (same-height fallback or reserved height).
 
 ### C-03 · Dashboard search, folders and tags
-- **Owner:** codex · **Status:** queued · **Plan:** Т06 · **Due:** 23 Dec
+- **Owner:** codex · **Status:** ready · **Plan:** Т06 · **Due:** 23 Dec
 - **Goal:** Pack buyers (10 or 50 codes) and agencies need to find codes fast.
 - **May touch:** `app/[lang]/dashboard/` (list, code card, filters), `modules/codes` (new
   repository functions for folder/tag; no change to redirect fields or `syncEdge`), one new
@@ -193,7 +193,7 @@ How to read it:
      scale the framed code to the cell; test with 3 frame styles.
 
 ### C-08 · /pricing: live subscription checkout
-- **Owner:** codex · **Status:** ready · **Plan:** Т18 · **Due:** 26 Dec
+- **Owner:** codex · **Status:** done (PR #36) · **Plan:** Т18 · **Due:** 26 Dec
 - **Goal:** Business and Agency can be bought on /pricing in 3 clicks, honestly described.
 - **Read first:** `docs/adr/0009-subscriptions-and-entitlements.md`, `modules/billing/server/subscriptions.ts`,
   `modules/entitlements/domain/plans.ts`.
