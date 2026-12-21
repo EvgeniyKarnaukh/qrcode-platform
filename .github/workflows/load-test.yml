@@ -1,0 +1,29 @@
+name: Load test (staging)
+
+# Manual only. Hits the staging redirect Worker, never ltqr.net (L-11).
+on:
+  workflow_dispatch:
+    inputs:
+      requests:
+        description: Total requests, 50 to 5000 (hard cap on the free Workers plan; the daily quota is shared with ltqr.net)
+        required: true
+        default: "5000"
+
+permissions:
+  contents: read
+
+jobs:
+  k6:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: grafana/setup-k6-action@v1
+      - name: Run k6
+        run: |
+          if [ -z "$BASE_URL" ]; then echo "::error::Set the repository variable STAGING_REDIRECT_URL (the staging Worker's workers.dev URL)"; exit 1; fi
+          k6 run scripts/load/redirect.js
+        env:
+          BASE_URL: ${{ vars.STAGING_REDIRECT_URL }}
+          LOAD_TEST_SLUG: ${{ vars.LOAD_TEST_SLUG }}
+          LOAD_REQUESTS: ${{ inputs.requests }}
