@@ -23,7 +23,7 @@ const fr = {
     "pack50Note": "13,80 € par code, économisez 52%",
     "featuredBadge": "Idéal pour les petites entreprises",
     "buyPack": "Acheter {count} codes",
-    "comingSoon": "Bientôt. Dites-moi quand",
+    "comingSoon": "Pas encore disponible",
     "included": [
       "Modifier le lien à tout moment après l'impression",
       "Télécharger PNG et SVG",
@@ -33,7 +33,7 @@ const fr = {
   },
   "subs": {
     "title": "Pour les équipes et les agences",
-    "lead": "Outils mensuels en plus des codes permanents. Ouverture prochaine: rejoignez la liste d'attente et nous vous enverrons un courriel lorsqu'ils ouvriront. Si vous annulez plus tard, vos codes continuent de fonctionner. Seuls les outils s'arrêtent.",
+    "lead": "Choisissez une offre pour bénéficier d’outils et de codes QR permanents. Si vous résiliez, tous les codes créés continuent de fonctionner et vos crédits inutilisés vous restent acquis ; seules les fonctionnalités de l’offre cessent.",
     "periodGroup": "Âme de facturation",
     "monthly": "Mensuel",
     "yearly": "Annuel, 2 mois gratuit",
@@ -42,31 +42,14 @@ const fr = {
     "perYear": "par année",
     "orPerMonth": "ou {price} par mois",
     "orPerYear": "ou {price} par an",
-    "joinWaitlist": "Rejoignez la liste d'attente {plan}",
     "talkToUs": "Parlez-nous",
     "business": {
-      "name": "affaires",
-      "audience": "Pour une entreprise avec de nombreux codes",
-      "features": [
-        "Codes permanents inclus tous les mois",
-        "Statistiques complètes de scan",
-        "Votre propre domaine sur vos codes",
-        "Logo et couleurs de marque sauvegardés",
-        "Créer en vrac à partir d'une feuille de calcul",
-        "3 membres de l’équipe, soutien d’une personne"
-      ]
+      "name": "Business",
+      "audience": "Pour une entreprise avec de nombreux codes"
     },
     "agency": {
-      "name": "Agence",
-      "audience": "Pour les studios gérant les codes clients",
-      "features": [
-        "Tout dans les affaires",
-        "Espace de travail séparé par client",
-        "Domaine de marque blanche",
-        "Rapports d'analyse prêts pour le client",
-        "10 membres de l'équipe",
-        "API Accès"
-      ]
+      "name": "Agency",
+      "audience": "Pour les studios gérant les codes clients"
     },
     "partner": {
       "name": "Partenaire",
@@ -77,35 +60,53 @@ const fr = {
         "Accord de niveau de service",
         "Contrat et facturation"
       ]
+    },
+    "creditsNote": "Les crédits sont ajoutés lors du paiement d’une facture. En cas de facturation annuelle, vous recevez en une fois les crédits de toute l’année. Les crédits inutilisés n’expirent jamais. Une facture à 0 € ne donne aucun crédit.",
+    "features": {
+      "included": {
+        "one": "{count} nouveau code QR permanent par mois, qui vous reste acquis",
+        "other": "{count} nouveaux codes QR permanents par mois, qui vous restent acquis"
+      },
+      "bulk": "Création de codes en masse à partir d’un tableur",
+      "api": "{count} requêtes API par jour",
+      "teamSeats": "Jusqu’à {count} personnes, propriétaire compris",
+      "clients": "Jusqu’à {count} espaces clients",
+      "brandKits": "Jusqu’à {count} chartes graphiques enregistrées",
+      "stats": "Statistiques de scans avancées",
+      "fullExport": "Export complet des données de scans",
+      "clientReports": "Rapports de scans prêts à remettre aux clients",
+      "customDomain": "Votre propre domaine pour vos codes",
+      "whiteLabel": "Domaine en marque blanche",
+      "comingSoon": "{feature} — bientôt disponible",
+      "coming2027": "{feature} — prévu en 2027"
     }
   },
   "waitlist": {
-    "title": "Rejoignez la liste d'attente",
-    "lead": "Dites-nous quel plan vous avez besoin. Nous écrirons une fois qu'il ouvrira, et nous utilisons votre réponse pour décider quoi construire en premier. Pas d'autres courriels.",
+    "title": "Liste d’attente Partner",
+    "lead": "Laissez votre adresse e-mail professionnelle si un contrat Partner vous intéresse. Nous vous écrirons une seule fois à ce sujet. Aucun autre e-mail.",
     "plan": "Plan",
     "planLabels": {
       "pack_10": "Pack de 10 codes",
       "pack_50": "Pack de 50 codes",
-      "business": "affaires",
-      "agency": "Agence",
+      "business": "Business",
+      "agency": "Agency",
       "partner": "Partenaire"
     },
     "email": "Courriel de travail",
     "company": "société",
     "optional": "(facultatif)",
-    "privacyBefore": "Nous conservons votre email uniquement pour cela. Voir notre ",
     "privacyLink": "Avis de confidentialité",
-    "privacyAfter": ".",
     "submit": "Rejoignez la liste d'attente",
     "submitting": "Sauver...",
     "joinedTitle": "Vous êtes sur la liste",
-    "joinedText": "Nous enverrons un email {email} quand {plan} ouvrira. Vous pouvez nous demander de vous retirer à tout moment.",
+    "joinedText": "Nous écrirons à {email} au sujet de {plan}. Vous pouvez demander à être retiré de la liste à tout moment.",
     "errors": {
       "email": "Vérifiez l'adresse e-mail, comme anna@yourcafe.com",
       "plan": "Choisissez le plan qui vous intéresse.",
       "company-too-long": "Utilisez un nom d'entreprise plus court, jusqu'à 120 caractères.",
       "failed": "On n'a pas pu sauver ça maintenant. Veuillez réessayer dans une minute."
-    }
+    },
+    "privacy": "Nous conservons votre adresse e-mail uniquement à cette fin. Consultez notre {notice}."
   },
   "promise": {
     "title": "Votre code QR ne cessera jamais de fonctionner. Même si tu arrêtes de nous payer.",
@@ -125,13 +126,69 @@ const fr = {
       },
       {
         "q": "Que se passe-t-il lorsque j’annule un abonnement ?",
-        "a": "Chaque code continue de se rediriger et vous pouvez toujours changer de lien. Les outils d'équipe et les fonctionnalités en masse s'arrêtent."
+        "a": "Tous les codes continuent de fonctionner et vous pouvez toujours modifier leur contenu. Vos crédits inutilisés restent acquis. Seules les fonctionnalités de l’offre cessent."
       },
       {
-        "q": "Quand les entreprises et l'agence ouvrent-elles?",
-        "a": "Bientôt. Rejoignez la liste d'attente et nous vous enverrons un courriel une fois que votre plan ouvrira."
+        "q": "Comment fonctionnent les abonnements Business et Agency ?",
+        "a": "Choisissez la facturation mensuelle ou annuelle et abonnez-vous ci-dessus. Les crédits de codes permanents sont ajoutés lorsque vous payez. Résiliez ou changez d’offre dans votre tableau de bord ; vos codes et crédits inutilisés vous restent acquis."
       }
     ]
+  },
+  "checkout": {
+    "subscribe": "S’abonner",
+    "opening": "Ouverture du paiement sécurisé…",
+    "consent": "J’accepte les {terms} et la {refund}. Je demande le démarrage immédiat de mon offre ; si je me rétracte dans les 14 jours, je ne paierai que les jours utilisés.",
+    "terms": "conditions générales",
+    "refund": "politique de remboursement",
+    "canceled": "Le paiement a été annulé. Vous pouvez recommencer quand vous le souhaitez.",
+    "errors": {
+      "plan": "Choisissez une offre et une période de facturation valides.",
+      "consent": "Veuillez accepter les conditions et la politique de remboursement et demander le démarrage immédiat.",
+      "checkout-failed": "Impossible d’ouvrir le paiement sécurisé. Réessayez dans une minute."
+    }
+  },
+  "done": {
+    "title": "Détails de votre abonnement",
+    "processingTitle": "Votre abonnement est en cours de traitement",
+    "processingBody": "Actualisez la page dans une minute. Si vous n’avez pas terminé le paiement, revenez aux tarifs.",
+    "checkAgain": "Vérifier à nouveau",
+    "back": "Retour aux tarifs",
+    "goToCodes": "Accéder à mes codes",
+    "signInNote": "Connectez-vous avec l’adresse e-mail utilisée lors du paiement.",
+    "confirming": "Vérification de votre abonnement…"
+  },
+  "subscription": {
+    "title": "Abonnement",
+    "plan": "Offre",
+    "period": "Période de facturation",
+    "status": "Statut",
+    "periods": {
+      "monthly": "Mensuelle",
+      "yearly": "Annuelle"
+    },
+    "renews": "Prochain renouvellement",
+    "ends": "Prend fin le",
+    "periodEnd": "Fin de la période de facturation",
+    "dateUnavailable": "Pas encore disponible",
+    "manage": "Gérer ou résilier",
+    "opening": "Ouverture du portail de facturation…",
+    "pastDue": "Votre dernier paiement a échoué. Mettez votre carte de paiement à jour dans le portail de facturation.",
+    "promise": "La résiliation ne désactive aucun code. Vos crédits inutilisés vous restent acquis ; seules les fonctionnalités de l’offre cessent.",
+    "statuses": {
+      "active": "Actif",
+      "trialing": "Essai",
+      "past_due": "Paiement en retard",
+      "canceled": "Résilié",
+      "incomplete": "Paiement en attente",
+      "incomplete_expired": "Paiement expiré",
+      "unpaid": "Impayé",
+      "paused": "En pause",
+      "unknown": "Statut indisponible"
+    },
+    "errors": {
+      "sign-in": "Reconnectez-vous pour gérer votre abonnement.",
+      "failed": "Impossible d’ouvrir le portail de facturation. Veuillez réessayer."
+    }
   }
 };
 export default fr;

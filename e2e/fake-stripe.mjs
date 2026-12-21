@@ -6,6 +6,14 @@ import { createServer } from "node:http";
 const PORT = Number(process.env.FAKE_STRIPE_PORT ?? 12111);
 const BASE = `http://localhost:${PORT}`;
 const sessions = new Map();
+const subscriptions = new Map();
+const customers = new Map();
+const prices = new Map();
+const portals = new Map();
+const subscriptionAmounts = {
+  ltqr_business_monthly_eur: 2900, ltqr_business_yearly_eur: 29000,
+  ltqr_agency_monthly_eur: 9900, ltqr_agency_yearly_eur: 99000,
+};
 let counter = 0;
 
 /** Stripe-style form body (`metadata[code_id]=…`) into a nested object. */
@@ -39,17 +47,17 @@ const server = createServer(async (req, res) => {
   const path = url.pathname;
 
   if (req.method === "GET" && path === "/v1/prices") {
-    return json(res, 200, {
-      object: "list",
-      has_more: false,
-      url: "/v1/prices",
-      data: [{ id: "price_e2e", object: "price", active: true, currency: "eur", unit_amount: 2900, lookup_key: url.searchParams.get("lookup_keys[0]") }],
-    });
+    const lookupKey = url.searchParams.get("lookup_keys[0]");
+    const price = { id: `price_e2e_${lookupKey ?? "default"}`, object: "price", active: true, currency: "eur", unit_amount: subscriptionAmounts[lookupKey] ?? 2900, lookup_key: lookupKey };
+    prices.set(price.id, price);
+    return json(res, 200, { object: "list", has_more: false, url: "/v1/prices", data: [price] });
   }
 
   if (req.method === "POST" && path === "/v1/checkout/sessions") {
     const form = parseForm(await readBody(req));
     const id = `cs_test_e2e_${++counter}_${Date.now()}`;
+    const price = prices.get(form.line_items?.["0"]?.price);
+    // Keep the original one-time checkout behavior; subscription mode uses the selected price.
     const session = {
       id,
       object: "checkout.session",
@@ -62,7 +70,8 @@ const server = createServer(async (req, res) => {
       payment_status: "unpaid",
       status: "open",
       payment_intent: null,
-      amount_total: 2900 * Number(form.line_items?.["0"]?.quantity ?? 1),
+      amount_total: (form.mode === "subscription" ? price?.unit_amount ?? 0 : 2900) * Number(form.line_items?.["0"]?.quantity ?? 1),
+      ...(form.mode === "subscription" ? { test_price: price, test_subscription_metadata: form.subscription_data?.metadata ?? {}, customer: form.customer ?? null, subscription: null } : {}),
       currency: "eur",
       success_url: form.success_url,
       cancel_url: form.cancel_url,
@@ -92,6 +101,22 @@ const server = createServer(async (req, res) => {
       session.status = "complete";
       session.payment_intent = `pi_e2e_${counter}_${Date.now()}`;
       session.customer_details = { email: form.email || session.customer_email };
+      if (session.mode === "subscription" && !session.subscription) {
+        const id = `sub_e2e_${session.id}`;
+        const customer = session.customer ?? `cus_e2e_${session.id}`;
+        const start = Math.floor(Date.now() / 1000);
+        const end = new Date(start * 1000);
+        end.setUTCMonth(end.getUTCMonth() + (session.metadata.period === "yearly" ? 12 : 1));
+        customers.set(customer, { id: customer, object: "customer", email: session.customer_details.email });
+        subscriptions.set(id, {
+          id, object: "subscription", livemode: false, customer, currency: "eur",
+          status: "active", cancel_at_period_end: false, cancel_at: null,
+          canceled_at: null, ended_at: null, metadata: session.test_subscription_metadata,
+          items: { object: "list", data: [{ price: session.test_price, current_period_start: start, current_period_end: Math.floor(end.getTime() / 1000) }] },
+        });
+        session.customer = customer;
+        session.subscription = id;
+      }
       res.writeHead(303, { Location: session.success_url.replace("{CHECKOUT_SESSION_ID}", session.id) });
       res.end();
       return;
@@ -101,6 +126,36 @@ const server = createServer(async (req, res) => {
       <input name="email" data-testid="fake-email" value="${session.customer_email ?? ""}">
       <button data-testid="fake-pay">Pay</button></form>`);
     return;
+  }
+
+  const subscription = /^\/v1\/subscriptions\/([^/]+)$/.exec(path);
+  if (req.method === "GET" && subscription) {
+    const sub = subscriptions.get(decodeURIComponent(subscription[1]));
+    return json(res, sub ? 200 : 404, sub ?? { error: { type: "invalid_request_error", message: "No such subscription" } });
+  }
+  const customer = /^\/v1\/customers\/([^/]+)$/.exec(path);
+  if (req.method === "GET" && customer) {
+    const row = customers.get(decodeURIComponent(customer[1]));
+    return json(res, row ? 200 : 404, row ?? { error: { type: "invalid_request_error", message: "No such customer" } });
+  }
+  if (req.method === "POST" && path === "/v1/billing_portal/sessions") {
+    const form = parseForm(await readBody(req));
+    if (!customers.has(form.customer)) return json(res, 404, { error: { type: "invalid_request_error", message: "No such customer" } });
+    const id = `bps_e2e_${++counter}`;
+    const portal = { id, object: "billing_portal.session", customer: form.customer, return_url: form.return_url, url: `${BASE}/portal/${id}` };
+    portals.set(id, portal);
+    return json(res, 200, portal);
+  }
+  const portal = /^\/portal\/([^/]+)$/.exec(path);
+  if (req.method === "GET" && portal && portals.has(portal[1])) {
+    res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
+    res.end('<!doctype html><title>Fake billing portal</title><p data-testid="fake-portal">Manage subscription</p>');
+    return;
+  }
+  // Inspect the exact metadata and paths sent to the fake, never the real Stripe API.
+  if (req.method === "GET" && path === "/__sessions/by-id") {
+    const session = sessions.get(url.searchParams.get("id"));
+    return json(res, session ? 200 : 404, session ?? {});
   }
 
   // Test helper: the session a test just paid, to build webhook events for it.

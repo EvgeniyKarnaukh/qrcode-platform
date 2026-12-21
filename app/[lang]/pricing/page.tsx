@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
 import { SKUS } from "@/modules/billing";
 import { formatPrice, localizedAlternates } from "@/modules/i18n";
 import { getHref, getLocale, getMessages } from "@/modules/i18n/server";
@@ -8,6 +9,9 @@ import type { WaitlistPlan } from "@/modules/marketing";
 import { navLinkClass, SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
 import { ShieldIcon } from "@/app/_components/free-generator";
 import { PlanChooser } from "./plan-chooser";
+import { subscribeAction } from "./actions";
+import { planFeatures } from "./plans";
+import { site } from "@/app/_lib/site";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getMessages(messages);
@@ -31,7 +35,7 @@ function packLinks(to: (path: string) => string): Partial<Record<WaitlistPlan, s
   return links;
 }
 
-export default async function PricingPage() {
+export default async function PricingPage({ searchParams }: PageProps<"/[lang]/pricing">) {
   const [t, to, locale] = await Promise.all([getMessages(messages), getHref(), getLocale()]);
   return (
     <div className="flex min-h-screen flex-col bg-ground">
@@ -57,12 +61,17 @@ export default async function PricingPage() {
           </p>
         </div>
 
+        <Suspense>
+          <CanceledNotice searchParams={searchParams} label={t.checkout.canceled} />
+        </Suspense>
         <PlanChooser
           locale={locale}
           singlePrice={formatPrice(locale, single.amount, single.currency.toUpperCase())}
           packLinks={packLinks(to)}
-          hrefs={{ create: to("/create"), privacy: to("/privacy") }}
-          t={{ packs: t.packs, subs: t.subs, waitlist: t.waitlist }}
+          hrefs={{ create: to("/create"), privacy: to("/privacy"), terms: to("/terms"), refund: to("/refund-policy"), partner: `mailto:${site.supportEmail}` }}
+          t={{ packs: t.packs, subs: t.subs, waitlist: t.waitlist, checkout: t.checkout }}
+          features={{ business: planFeatures("business", locale, t.subs), agency: planFeatures("agency", locale, t.subs) }}
+          checkoutAction={subscribeAction.bind(null, { successPath: to("/pricing/done"), cancelPath: to("/pricing?canceled=1") })}
         />
 
         <section className="flex items-start gap-4 rounded-card bg-evergreen-soft p-7 sm:p-8">
@@ -98,4 +107,9 @@ export default async function PricingPage() {
       <SiteFooter />
     </div>
   );
+}
+
+async function CanceledNotice({ searchParams, label }: { searchParams: PageProps<"/[lang]/pricing">["searchParams"]; label: string }) {
+  const { canceled } = await searchParams;
+  return canceled === "1" ? <p role="status" className="rounded-control bg-alert-soft p-4 text-ink">{label}</p> : null;
 }

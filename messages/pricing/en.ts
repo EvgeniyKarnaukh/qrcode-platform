@@ -21,7 +21,7 @@ const en = {
     pack50Note: "€13.80 per code, save 52%",
     featuredBadge: "Best for small business",
     buyPack: "Buy {count} codes",
-    comingSoon: "Coming soon. Tell me when",
+    comingSoon: "Not available yet",
     included: [
       "Edit the link any time after printing",
       "Download PNG and SVG",
@@ -31,7 +31,7 @@ const en = {
   },
   subs: {
     title: "For teams and agencies",
-    lead: "Monthly tools on top of permanent codes. Opening soon: join the waitlist and we will email you when they open. If you cancel later, your codes keep working. Only the tools stop.",
+    lead: "Choose a plan for tools and permanent codes. If you cancel, every code you made keeps working and your unused credits stay yours; only the plan tools stop.",
     periodGroup: "Billing period",
     monthly: "Monthly",
     yearly: "Yearly, 2 months free",
@@ -40,31 +40,33 @@ const en = {
     perYear: "per year",
     orPerMonth: "or {price} per month",
     orPerYear: "or {price} per year",
-    joinWaitlist: "Join the {plan} waitlist",
     talkToUs: "Talk to us",
+    creditsNote: "Credits are added when an invoice is paid. With yearly billing, the full year’s credits arrive at once. Unused credits never expire. A zero-value invoice adds no credits.",
+    features: {
+      "included": {
+        "one": "{count} new permanent code every month, yours to keep",
+        "other": "{count} new permanent codes every month, yours to keep"
+      },
+      "bulk": "Create codes in bulk from a spreadsheet",
+      "api": "{count} API requests per day",
+      "teamSeats": "Up to {count} people, including the owner",
+      "clients": "Up to {count} client workspaces",
+      "brandKits": "Up to {count} saved brand kits",
+      "stats": "Advanced scan statistics",
+      "fullExport": "Full scan data export",
+      "clientReports": "Client-ready scan reports",
+      "customDomain": "Your own domain on your codes",
+      "whiteLabel": "White-label domain",
+      "comingSoon": "{feature} — Coming soon",
+      "coming2027": "{feature} — Coming in 2027"
+    },
     business: {
       name: "Business",
       audience: "For one company with many codes",
-      features: [
-        "Permanent codes included every month",
-        "Full scan statistics",
-        "Your own domain on your codes",
-        "Logo and brand colours saved",
-        "Bulk create from a spreadsheet",
-        "3 team members, support from a person",
-      ],
     },
     agency: {
       name: "Agency",
       audience: "For studios managing client codes",
-      features: [
-        "Everything in Business",
-        "Separate workspace per client",
-        "White-label domain",
-        "Client-ready scan reports",
-        "10 team members",
-        "API access",
-      ],
     },
     partner: {
       name: "Partner",
@@ -73,8 +75,8 @@ const en = {
     },
   },
   waitlist: {
-    title: "Join the waitlist",
-    lead: "Tell us which plan you need. We will write once when it opens, and we use your answer to decide what to build first. No other emails.",
+    title: "Partner waitlist",
+    lead: "Leave your work email if you are interested in a Partner contract. We will email you once about it. No other emails.",
     plan: "Plan",
     planLabels: {
       pack_10: "Pack of 10 codes",
@@ -86,19 +88,74 @@ const en = {
     email: "Work email",
     company: "Company",
     optional: "(optional)",
-    privacyBefore: "We keep your email only for this. See our ",
+    privacy: "We keep your email only for this. See our {notice}.",
     privacyLink: "privacy notice",
-    privacyAfter: ".",
     submit: "Join the waitlist",
     submitting: "Saving…",
     joinedTitle: "You are on the list",
-    joinedText: "We will email {email} when {plan} opens. You can ask us to remove you at any time.",
+    joinedText: "We will email {email} about {plan}. You can ask us to remove you at any time.",
     errors: {
       email: "Check the email address, like anna@yourcafe.com",
       plan: "Choose the plan you are interested in.",
       "company-too-long": "Use a shorter company name, up to 120 characters.",
       failed: "We could not save this right now. Please try again in a minute.",
     },
+  },
+  checkout: {
+    "subscribe": "Subscribe",
+    "opening": "Opening secure checkout…",
+    "consent": "I accept the {terms} and the {refund}. Start my plan now; if I withdraw within 14 days I pay only for the days used.",
+    "terms": "Terms",
+    "refund": "refund policy",
+    "canceled": "Checkout was cancelled. You can start again when you are ready.",
+    "errors": {
+      "plan": "Choose a valid plan and billing period.",
+      "consent": "Please accept the Terms and refund policy and request immediate start.",
+      "checkout-failed": "We could not open secure checkout. Please try again in a minute."
+    }
+  },
+  done: {
+    "title": "Your subscription details",
+    "processingTitle": "Your subscription is still processing",
+    "processingBody": "Refresh in a minute to check again. If you did not complete payment, return to pricing.",
+    "checkAgain": "Check again",
+    "back": "Back to pricing",
+    "goToCodes": "Go to my codes",
+    "signInNote": "Sign in with the email you used at checkout.",
+    "confirming": "Checking your subscription…"
+  },
+  subscription: {
+    "title": "Subscription",
+    "plan": "Plan",
+    "period": "Billing period",
+    "status": "Status",
+    "periods": {
+      "monthly": "Monthly",
+      "yearly": "Yearly"
+    },
+    "renews": "Next renewal",
+    "ends": "Ends on",
+    "periodEnd": "Billing period end",
+    "dateUnavailable": "Not available yet",
+    "manage": "Manage or cancel",
+    "opening": "Opening billing portal…",
+    "pastDue": "Your latest payment has not gone through. Update your payment card in the billing portal.",
+    "promise": "Cancelling never stops a code. Your unused credits stay yours; only plan tools stop.",
+    "statuses": {
+      "active": "Active",
+      "trialing": "Trial",
+      "past_due": "Payment past due",
+      "canceled": "Cancelled",
+      "incomplete": "Pending payment",
+      "incomplete_expired": "Checkout expired",
+      "unpaid": "Unpaid",
+      "paused": "Paused",
+      "unknown": "Status unavailable"
+    },
+    "errors": {
+      "sign-in": "Please sign in again to manage your subscription.",
+      "failed": "We could not open the billing portal. Please try again."
+    }
   },
   promise: {
     title: "Your QR code will never stop working. Even if you stop paying us.",
@@ -112,9 +169,9 @@ const en = {
       { q: "Can I get a VAT invoice?", a: "Yes. Add your company name and VAT number at checkout and the receipt shows them." },
       {
         q: "What happens when I cancel a subscription?",
-        a: "Every code keeps redirecting and you can still change links. Team tools and bulk features stop.",
+        a: "Every code keeps working and you can still change its content. Unused credits stay yours. Only subscription tools stop.",
       },
-      { q: "When do Business and Agency open?", a: "Soon. Join the waitlist and we will email you once when your plan opens." },
+      { q: "How do Business and Agency subscriptions work?", a: "Choose monthly or yearly billing and subscribe above. Included permanent-code credits are added when you pay. Cancel or change your plan in your dashboard; your codes and unused credits stay yours." },
     ],
   },
 };
