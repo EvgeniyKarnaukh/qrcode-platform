@@ -1,27 +1,60 @@
-import type { BillingPeriod, WaitlistPlan } from "@/modules/marketing";
+import { SUBSCRIPTION_PLANS, SUBSCRIPTION_PRICES, type BillingPeriod, type SubscriptionPlan } from "@/modules/billing";
+import { DEFAULT_PLANS } from "@/modules/entitlements";
+import { format, formatNumber, plural, type Locale } from "@/modules/i18n";
+import type { PricingMessages } from "@/messages/pricing";
 
-/** Plan prices incl. 23 % VAT, from the business plan. Display only: checkout prices live in Stripe. Texts live in messages/pricing. */
-export interface Pack {
-  plan: Extract<WaitlistPlan, "pack_10" | "pack_50">;
-  codes: number;
-  price: number;
-  noteKey: "pack10Note" | "pack50Note";
-  featured?: boolean;
+export const PACKS = [
+  { plan: "pack_10", codes: 10, price: 199, noteKey: "pack10Note", featured: true },
+  { plan: "pack_50", codes: 50, price: 690, noteKey: "pack50Note", featured: false },
+] as const;
+
+/** Public display uses the shared plan definitions and Stripe lookup-price amounts. */
+export const SUBSCRIPTIONS = SUBSCRIPTION_PLANS.map((plan) => ({
+  plan,
+  monthly: SUBSCRIPTION_PRICES[plan].monthly.amount,
+  yearly: SUBSCRIPTION_PRICES[plan].yearly.amount,
+}));
+
+export const PARTNER_MONTHLY = 29900;
+export const DEFAULT_PERIOD: BillingPeriod = "yearly";
+
+export interface PlanFeature {
+  text: string;
+  coming?: boolean;
 }
 
-export const PACKS: Pack[] = [
-  { plan: "pack_10", codes: 10, price: 199, noteKey: "pack10Note", featured: true },
-  { plan: "pack_50", codes: 50, price: 690, noteKey: "pack50Note" },
-];
+/** Plan entitlements, not marketing numbers. Incomplete UIs and custom domains are
+ *  explicitly marked as upcoming; do not sell them as available today. */
+export function planFeatures(plan: SubscriptionPlan, locale: Locale, t: PricingMessages["subs"]): PlanFeature[] {
+  const { limits, features } = DEFAULT_PLANS[plan];
+  const f = t.features;
+  const rows: PlanFeature[] = [];
+  if (limits.includedCodesPerMonth > 0) rows.push({ text: plural(locale, limits.includedCodesPerMonth, f.included) });
+  rows.push({ text: f.bulk });
+  const upcoming = (text: string) => rows.push({ text: format(f.comingSoon, { feature: text }), coming: true });
+  const in2027 = (text: string) => rows.push({ text: format(f.coming2027, { feature: text }), coming: true });
+  if (features.includes("api") && limits.apiRequestsPerDay > 0) {
+    rows.push({ text: format(f.api, { count: formatNumber(locale, limits.apiRequestsPerDay) }) });
+  }
+  if (features.includes("team") && limits.teamSeats > 0) upcoming(format(f.teamSeats, { count: formatNumber(locale, limits.teamSeats) }));
+  if (features.includes("client_workspaces") && limits.clientWorkspaces > 0) upcoming(format(f.clients, { count: formatNumber(locale, limits.clientWorkspaces) }));
+  if (features.includes("brand_kit") && limits.brandKits > 0) upcoming(format(f.brandKits, { count: formatNumber(locale, limits.brandKits) }));
+  if (features.includes("advanced_stats")) upcoming(f.stats);
+  if (features.includes("full_export")) upcoming(f.fullExport);
+  if (features.includes("client_reports")) upcoming(f.clientReports);
+  if (features.includes("custom_domain")) in2027(f.customDomain);
+  if (features.includes("white_label")) in2027(f.whiteLabel);
+  return rows;
+}
 
-export type SubscriptionPlan = Extract<WaitlistPlan, "business" | "agency" | "partner">;
+/** Label renewal only when Stripe is still renewing; avoid promising a charge after cancellation. */
+export function subscriptionDateKey(status: string, cancelAtPeriodEnd: boolean): "renews" | "ends" | "periodEnd" {
+  if (status === "active" || status === "trialing" || status === "past_due") {
+    return cancelAtPeriodEnd ? "ends" : "renews";
+  }
+  return "periodEnd";
+}
 
-export const SUBSCRIPTIONS: { plan: SubscriptionPlan; monthly: number; yearly: number | null }[] = [
-  { plan: "business", monthly: 29, yearly: 290 },
-  { plan: "agency", monthly: 99, yearly: 990 },
-  { plan: "partner", monthly: 299, yearly: null },
-];
-
-export const WAITLIST_PLAN_ORDER: WaitlistPlan[] = ["pack_10", "pack_50", "business", "agency", "partner"];
-
-export const DEFAULT_PERIOD: BillingPeriod = "yearly";
+export function subscriptionStatusLabel(status: string, t: PricingMessages["subscription"]["statuses"]): string {
+  return Object.hasOwn(t, status) ? t[status as keyof typeof t] : t.unknown;
+}

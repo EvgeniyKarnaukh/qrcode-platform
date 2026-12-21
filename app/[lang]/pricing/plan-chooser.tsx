@@ -1,15 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState, useRef, useState } from "react";
-import type { BillingPeriod, WaitlistPlan } from "@/modules/marketing";
+import { useActionState, useState } from "react";
+import type { BillingPeriod, SubscriptionPlan } from "@/modules/billing";
+import type { WaitlistPlan } from "@/modules/marketing";
 import { buttonPrimary, buttonSecondary, inputClass } from "@/app/_components/chrome-classes";
-import { format, formatPrice, type Locale } from "@/modules/i18n";
+import { format, formatParts, formatPrice, type Locale } from "@/modules/i18n";
 import type { PricingMessages } from "@/messages/pricing";
-import { joinWaitlistAction, type WaitlistState } from "./actions";
-import { DEFAULT_PERIOD, PACKS, SUBSCRIPTIONS, WAITLIST_PLAN_ORDER } from "./plans";
+import { joinWaitlistAction, type SubscriptionState, type WaitlistState } from "./actions";
+import { DEFAULT_PERIOD, PACKS, PARTNER_MONTHLY, SUBSCRIPTIONS, type PlanFeature } from "./plans";
 
-export type PlanChooserMessages = Pick<PricingMessages, "packs" | "subs" | "waitlist">;
+export type PlanChooserMessages = Pick<PricingMessages, "packs" | "subs" | "waitlist" | "checkout">;
 
 const priceText = "font-display font-semibold";
 const card = "flex flex-col gap-5 rounded-card border border-line bg-surface p-7 sm:p-8";
@@ -20,8 +21,12 @@ export function PlanChooser({
   packLinks,
   hrefs,
   t,
+  features,
+  checkoutAction,
 }: {
-  hrefs: { create: string; privacy: string };
+  hrefs: { create: string; privacy: string; terms: string; refund: string; partner: string };
+  features: Record<SubscriptionPlan, PlanFeature[]>;
+  checkoutAction: (prev: SubscriptionState, form: FormData) => Promise<SubscriptionState>;
   locale: Locale;
   singlePrice: string;
   /** Checkout links for packs that are on sale. A pack without a link shows the waitlist. */
@@ -29,16 +34,6 @@ export function PlanChooser({
   t: PlanChooserMessages;
 }) {
   const [period, setPeriod] = useState<BillingPeriod>(DEFAULT_PERIOD);
-  const [plan, setPlan] = useState<WaitlistPlan>("business");
-  const formRef = useRef<HTMLDivElement>(null);
-  const emailRef = useRef<HTMLInputElement>(null);
-
-  const choose = (next: WaitlistPlan) => {
-    setPlan(next);
-    formRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
-    emailRef.current?.focus({ preventScroll: true });
-  };
-
   return (
     <div className="flex flex-col gap-16">
       <section aria-labelledby="packs" className="flex flex-col gap-6">
@@ -84,9 +79,7 @@ export function PlanChooser({
                     {format(t.packs.buyPack, { count: pack.codes })}
                   </Link>
                 ) : (
-                  <button type="button" onClick={() => choose(pack.plan)} className={`${buttonSecondary} mt-auto`}>
-                    {t.packs.comingSoon}
-                  </button>
+                  <span className="mt-auto text-sm text-muted">{t.packs.comingSoon}</span>
                 )}
               </article>
             );
@@ -116,6 +109,7 @@ export function PlanChooser({
               <button
                 key={value}
                 type="button"
+                data-testid={`billing-period-${value}`}
                 aria-pressed={period === value}
                 onClick={() => setPeriod(value)}
                 className={`min-h-10 cursor-pointer rounded-lg px-4 text-[15px] font-medium ${
@@ -129,78 +123,101 @@ export function PlanChooser({
         </div>
         <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
           {SUBSCRIPTIONS.map((sub) => {
-            const dark = sub.plan === "partner";
             const text = t.subs[sub.plan];
-            const showYearly = period === "yearly" && sub.yearly !== null;
+            const showYearly = period === "yearly";
             return (
-              <article
-                key={sub.plan}
-                className={`flex flex-col gap-5 rounded-card p-7 sm:p-8 ${
-                  dark ? "bg-ink text-white" : "border border-line bg-surface"
-                }`}
-              >
+              <article key={sub.plan} className={card}>
                 <div className="flex flex-col gap-1">
                   <h3 className="text-xl font-semibold">{text.name}</h3>
-                  <span className={dark ? "text-[#C9CEDA]" : "text-muted"}>{text.audience}</span>
+                  <span className="text-muted">{text.audience}</span>
                 </div>
                 <div className="flex flex-col gap-0.5">
                   <div className="flex items-baseline gap-2">
-                    {sub.yearly === null && <span className="text-[#C9CEDA]">{t.subs.from}</span>}
-                    <span className={`${priceText} text-[40px]`}>{formatPrice(locale, (showYearly ? sub.yearly ?? sub.monthly : sub.monthly) * 100)}</span>
-                    <span className={dark ? "text-[#C9CEDA]" : "text-muted"}>
-                      {showYearly ? t.subs.perYear : t.subs.perMonth}
-                    </span>
+                    <span data-testid={`subscription-price-${sub.plan}`} className={`${priceText} text-[40px]`}>{formatPrice(locale, showYearly ? sub.yearly : sub.monthly)}</span>
+                    <span className="text-muted">{showYearly ? t.subs.perYear : t.subs.perMonth}</span>
                   </div>
-                  {sub.yearly !== null && (
-                    <span className="text-sm text-muted">
-                      {showYearly
-                        ? format(t.subs.orPerMonth, { price: formatPrice(locale, sub.monthly * 100) })
-                        : format(t.subs.orPerYear, { price: formatPrice(locale, (sub.yearly ?? 0) * 100) })}
-                    </span>
-                  )}
+                  <span className="text-sm text-muted">
+                    {showYearly
+                      ? format(t.subs.orPerMonth, { price: formatPrice(locale, sub.monthly) })
+                      : format(t.subs.orPerYear, { price: formatPrice(locale, sub.yearly) })}
+                  </span>
                 </div>
-                <ul className={`flex list-disc flex-col gap-2 pl-5 ${dark ? "text-[#E4E7EE]" : "text-ink-soft"}`}>
-                  {text.features.map((feature) => (
-                    <li key={feature}>{feature}</li>
+                <ul className="flex list-disc flex-col gap-2 pl-5 text-ink-soft">
+                  {features[sub.plan].map((feature) => (
+                    <li key={feature.text} className={feature.coming ? "text-muted" : undefined}>{feature.text}</li>
                   ))}
                 </ul>
-                <button
-                  type="button"
-                  onClick={() => choose(sub.plan)}
-                  className={`mt-auto inline-flex min-h-13 cursor-pointer items-center justify-center rounded-control px-6 font-semibold ${
-                    dark ? "bg-white text-ink hover:bg-ground" : "bg-ink text-white hover:bg-ink-soft"
-                  }`}
-                >
-                  {dark ? t.subs.talkToUs : format(t.subs.joinWaitlist, { plan: text.name })}
-                </button>
+                <SubscriptionForm
+                  plan={sub.plan}
+                  period={period}
+                  action={checkoutAction}
+                  t={t.checkout}
+                  termsHref={hrefs.terms}
+                  refundHref={hrefs.refund}
+                />
               </article>
             );
           })}
+          <article className="flex flex-col gap-5 rounded-card bg-ink p-7 text-white sm:p-8">
+            <div className="flex flex-col gap-1">
+              <h3 className="text-xl font-semibold">{t.subs.partner.name}</h3>
+              <span className="text-[#C9CEDA]">{t.subs.partner.audience}</span>
+            </div>
+            <div className="flex items-baseline gap-2">
+              <span className="text-[#C9CEDA]">{t.subs.from}</span>
+              <span className={`${priceText} text-[40px]`}>{formatPrice(locale, PARTNER_MONTHLY)}</span>
+              <span className="text-[#C9CEDA]">{t.subs.perMonth}</span>
+            </div>
+            <ul className="flex list-disc flex-col gap-2 pl-5 text-[#E4E7EE]">
+              {t.subs.partner.features.map((feature) => <li key={feature}>{feature}</li>)}
+            </ul>
+            <Link href={hrefs.partner} data-testid="partner-contact" className="mt-auto inline-flex min-h-13 items-center justify-center rounded-control bg-white px-6 font-semibold text-ink hover:bg-ground">
+              {t.subs.talkToUs}
+            </Link>
+          </article>
         </div>
+        <p className="text-sm text-muted">{t.subs.creditsNote}</p>
       </section>
 
-      <div ref={formRef} id="waitlist" className="scroll-mt-6">
-        <WaitlistForm plan={plan} onPlanChange={setPlan} period={period} emailRef={emailRef} t={t.waitlist} privacyHref={hrefs.privacy} />
+      <div id="waitlist" className="scroll-mt-6">
+        <WaitlistForm t={t.waitlist} privacyHref={hrefs.privacy} />
       </div>
     </div>
   );
 }
 
-function WaitlistForm({
-  plan,
-  onPlanChange,
-  period,
-  emailRef,
-  t,
-  privacyHref,
+function SubscriptionForm({
+  plan, period, action, t, termsHref, refundHref,
 }: {
-  t: PlanChooserMessages["waitlist"];
-  privacyHref: string;
-  plan: WaitlistPlan;
-  onPlanChange: (plan: WaitlistPlan) => void;
+  plan: SubscriptionPlan;
   period: BillingPeriod;
-  emailRef: React.RefObject<HTMLInputElement | null>;
+  action: (prev: SubscriptionState, form: FormData) => Promise<SubscriptionState>;
+  t: PlanChooserMessages["checkout"];
+  termsHref: string;
+  refundHref: string;
 }) {
+  const [state, submit, pending] = useActionState<SubscriptionState, FormData>(action, {});
+  return (
+    <form action={submit} className="mt-auto flex flex-col gap-3">
+      <input type="hidden" name="plan" value={plan} />
+      <input type="hidden" name="period" value={period} />
+      <label className="flex items-start gap-3 text-[15px] leading-snug text-ink-soft">
+        <input type="checkbox" name="consent" required data-testid={`subscription-consent-${plan}`}
+          aria-invalid={state.error === "consent"} className="mt-0.5 size-5 flex-none accent-evergreen" />
+        <span>{formatParts(t.consent, {
+          terms: <Link key="terms" href={termsHref} className="text-evergreen-deep underline underline-offset-4">{t.terms}</Link>,
+          refund: <Link key="refund" href={refundHref} className="text-evergreen-deep underline underline-offset-4">{t.refund}</Link>,
+        })}</span>
+      </label>
+      {state.error && <p role="alert" data-testid={`subscription-error-${plan}`} className="text-sm text-alert">{t.errors[state.error]}</p>}
+      <button type="submit" data-testid={`subscribe-${plan}`} disabled={pending} className={buttonPrimary}>
+        {pending ? t.opening : t.subscribe}
+      </button>
+    </form>
+  );
+}
+
+function WaitlistForm({ t, privacyHref }: { t: PlanChooserMessages["waitlist"]; privacyHref: string }) {
   const [state, action, pending] = useActionState<WaitlistState, FormData>(joinWaitlistAction, {});
 
   return (
@@ -224,7 +241,7 @@ function WaitlistForm({
         </div>
       ) : (
         <form action={action} className="flex flex-col gap-4" noValidate>
-          <input type="hidden" name="period" value={period} />
+          <input type="hidden" name="plan" value="partner" />
           <div aria-hidden="true" className="hidden">
             <label>
               Website
@@ -232,29 +249,12 @@ function WaitlistForm({
             </label>
           </div>
 
-          <label htmlFor="waitlist-plan" className="text-sm font-medium">
-            {t.plan}
-          </label>
-          <select
-            id="waitlist-plan"
-            name="plan"
-            value={plan}
-            onChange={(event) => onPlanChange(event.target.value as WaitlistPlan)}
-            className={inputClass}
-          >
-            {WAITLIST_PLAN_ORDER.map((value) => (
-              <option key={value} value={value}>
-                {t.planLabels[value]}
-              </option>
-            ))}
-          </select>
-
           <label htmlFor="waitlist-email" className="text-sm font-medium">
             {t.email}
           </label>
           <input
-            ref={emailRef}
             id="waitlist-email"
+            data-testid="partner-waitlist-email"
             name="email"
             type="email"
             autoComplete="email"
@@ -281,11 +281,7 @@ function WaitlistForm({
             {state.error ? (
               t.errors[state.error]
             ) : (
-              <>
-                {t.privacyBefore}
-                <Link href={privacyHref}>{t.privacyLink}</Link>
-                {t.privacyAfter}
-              </>
+              formatParts(t.privacy, { notice: <Link key="notice" href={privacyHref}>{t.privacyLink}</Link> })
             )}
           </span>
           <button type="submit" disabled={pending} className={buttonPrimary}>

@@ -23,6 +23,10 @@ import { requestOrigin } from "@/app/_lib/origin";
 import { CodeCard } from "./code-card";
 import { YourData } from "./your-data";
 import { CreditsBar, MakeManyLink } from "./credits-bar";
+import { currentSubscriptionFor } from "@/modules/billing/server";
+import pricingMessages from "@/messages/pricing";
+import { SubscriptionCard } from "./subscription-card";
+import { manageSubscription } from "./billing-actions";
 
 export const metadata: Metadata = {
   title: "My codes | Lifetime QR Code",
@@ -86,6 +90,7 @@ async function Codes() {
   if (codes.length === 0) {
     return (
       <>
+      <Suspense><SubscriptionBlock userId={user.id} /></Suspense>
       <CreditsBar userId={user.id} hasCodes={false} />
       <div className="flex flex-col items-start gap-4 rounded-card border border-line bg-surface p-8">
         <p className="text-muted">
@@ -121,6 +126,7 @@ async function Codes() {
 
   return (
     <>
+      <Suspense><SubscriptionBlock userId={user.id} /></Suspense>
       <CreditsBar userId={user.id} hasCodes />
       <p className="text-muted">{format(copy.signedIn, { email: user.email })}</p>
       {visible.map((c) => (
@@ -139,4 +145,20 @@ async function Codes() {
       <YourData />
     </>
   );
+}
+
+/** Billing is personal to the signed-in user, never the selected workspace.
+ *  A failure to load billing details does not prevent access to existing codes. */
+async function SubscriptionBlock({ userId }: { userId: string }) {
+  const [sub, t, locale, to] = await Promise.all([
+    currentSubscriptionFor(userId).catch((error) => {
+      console.error("[dashboard] subscription details failed", error);
+      return null;
+    }),
+    getMessages(pricingMessages), getLocale(), getHref(),
+  ]);
+  if (!sub) return null;
+  const { plan, period, status, currentPeriodEnd, cancelAtPeriodEnd } = sub;
+  return <SubscriptionCard sub={{ plan, period, status, currentPeriodEnd, cancelAtPeriodEnd }} name={t.subs[plan].name} t={t.subscription} locale={locale}
+    action={manageSubscription.bind(null, to("/dashboard"))} />;
 }
