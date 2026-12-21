@@ -39,7 +39,7 @@ export default async function Home() {
 
       <main>
         <section className="mx-auto max-w-[1200px] px-6 pt-14 pb-18">
-          <FreeGenerator m={generatorMessages} styleMessages={styleMessages} />
+          <FreeGenerator m={generatorMessages} styleMessages={styleMessages} createHref={to("/create")} />
         </section>
 
         <section id="permanent" aria-labelledby="how" className="scroll-mt-4 border-t border-line bg-surface">

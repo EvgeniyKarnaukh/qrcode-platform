@@ -5,7 +5,7 @@ import { getCurrentUser } from "@/modules/auth/server";
 import { startPermanentCodeCheckout } from "@/modules/billing/server";
 import { createCodesFromCredits } from "@/modules/bulk/server";
 import { getDestinationIssue, normalizeHttpUrl, normalizeName, type DestinationIssue } from "@/modules/codes";
-import { DEFAULT_LOCALE, href, isLocale } from "@/modules/i18n";
+import { DEFAULT_LOCALE, href, isLocale, type Locale } from "@/modules/i18n";
 import { screenDestination } from "@/modules/safety/server";
 import safetyMessages from "@/messages/safety";
 import { styleFromForm } from "@/app/_lib/style-form";
@@ -24,6 +24,12 @@ export interface CreateState {
   destination?: string;
   name?: string;
 }
+
+/** Page language from the hidden "lang" field; server actions cannot read the [lang] segment. */
+const formLocale = (form: FormData): Locale => {
+  const value = String(form.get("lang") ?? "");
+  return isLocale(value) ? value : DEFAULT_LOCALE;
+};
 
 export async function startCheckout(_prev: CreateState, form: FormData): Promise<CreateState> {
   const rawName = String(form.get("name") ?? "");
@@ -52,6 +58,7 @@ export async function startCheckout(_prev: CreateState, form: FormData): Promise
       name: normalizeName(rawName),
       style: styleFromForm(form.get("style")),
       siteOrigin: await requestOrigin(),
+      locale: formLocale(form),
       user: await getCurrentUser(),
       consent: { termsVersion: site.termsVersion, acceptedAt: new Date().toISOString() },
     });
@@ -80,6 +87,7 @@ async function startContentCheckout(content: Exclude<DynamicContent, { kind: "we
       name: normalizeName(rawName),
       style: styleFromForm(form.get("style")),
       siteOrigin: await requestOrigin(),
+      locale: formLocale(form),
       user: await getCurrentUser(),
       consent: { termsVersion: site.termsVersion, acceptedAt: new Date().toISOString() },
     });

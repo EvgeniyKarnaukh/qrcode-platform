@@ -26,7 +26,10 @@ export function FreeGenerator({
   initialKind = "website",
   heading,
   intro,
+  createHref = "/create",
 }: {
+  /** /create in the page language. */
+  createHref?: string;
   m: GeneratorMessages;
   styleMessages: CodeStyleMessages;
   initialKind?: Kind;
@@ -119,7 +122,7 @@ export function FreeGenerator({
             </div>
           </div>
           <Link
-            href="/create"
+            href={createHref}
             className="flex min-h-12 items-center justify-center rounded-control bg-evergreen px-4 font-semibold text-white no-underline hover:bg-evergreen-deep"
           >
             {m.upsell.cta.replace("{price}", site.permanentPrice)}

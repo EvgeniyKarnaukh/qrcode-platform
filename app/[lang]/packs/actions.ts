@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/modules/auth/server";
 import { isPackSku } from "@/modules/billing";
+import { DEFAULT_LOCALE, isLocale } from "@/modules/i18n";
 import { startPackCheckout } from "@/modules/billing/server";
 import { requestOrigin } from "@/app/_lib/origin";
 import { site } from "@/app/_lib/site";
@@ -18,11 +19,13 @@ export async function buyPack(_prev: PackState, form: FormData): Promise<PackSta
   const sku = form.get("sku");
   if (!isPackSku(sku)) return { error: "bad-sku" };
   if (form.get("consent") !== "on") return { error: "consent" };
+  const lang = String(form.get("lang") ?? "");
   let url: string;
   try {
     url = await startPackCheckout({
       sku,
       siteOrigin: await requestOrigin(),
+      locale: isLocale(lang) ? lang : DEFAULT_LOCALE,
       user: await getCurrentUser(),
       consent: { termsVersion: site.termsVersion, acceptedAt: new Date().toISOString() },
     });

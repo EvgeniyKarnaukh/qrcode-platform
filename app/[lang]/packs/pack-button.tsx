@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useActionState, useId } from "react";
-import { formatParts } from "@/modules/i18n";
+import { formatParts, type Locale } from "@/modules/i18n";
 import type { PackSku } from "@/modules/billing";
 import type { PacksMessages } from "@/messages/packs";
 import { buyPack, type PackState } from "./actions";
@@ -13,12 +13,15 @@ export function PackButton({
   label,
   t,
   links,
+  locale,
 }: {
   sku: PackSku;
   label: string;
   t: Pick<PacksMessages["packs"], "opening" | "errors" | "consent" | "terms" | "refund">;
   /** Links to /terms and /refund-policy in the page language. */
   links: { terms: string; refund: string };
+  /** Page language, so Stripe sends the buyer back to it. */
+  locale: Locale;
 }) {
   const [state, action, pending] = useActionState<PackState, FormData>(buyPack, {});
   const errorId = useId();
@@ -26,6 +29,7 @@ export function PackButton({
   return (
     <form action={action} className="flex flex-col gap-3" noValidate>
       <input type="hidden" name="sku" value={sku} />
+      <input type="hidden" name="lang" value={locale} />
       <label className="flex items-start gap-3 text-[15px] leading-snug text-ink-soft">
         <input
           type="checkbox"

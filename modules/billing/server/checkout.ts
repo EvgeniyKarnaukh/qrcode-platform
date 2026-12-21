@@ -9,6 +9,7 @@ import {
   isShortLinkBaseConfigured,
   type Code,
 } from "@/modules/codes/server";
+import { DEFAULT_LOCALE, href, type Locale } from "@/modules/i18n";
 import type { ContentType } from "@/modules/redirect";
 import { isPackSku, SKUS, type PackSku } from "../domain/catalog.ts";
 import { APP_TAG } from "./app-tag.ts";
@@ -28,6 +29,8 @@ export async function startPermanentCodeCheckout(input: {
   /** Non-link codes (vCard, Wi-Fi…) open a hosted page; content already validated (ADR 0012). */
   contentType?: ContentType;
   siteOrigin: string;
+  /** Page language: Stripe sends the buyer back to the same language, receipts use it too. */
+  locale?: Locale;
   user: { id: string; email: string } | null;
   /**
    * The buyer asked for immediate delivery and accepted these Terms (EU Consumer
@@ -41,6 +44,7 @@ export async function startPermanentCodeCheckout(input: {
   }
 
   const price = await priceFor("permanent_single");
+  const locale = input.locale ?? DEFAULT_LOCALE;
 
   const code = await createPendingCode({
     destination: input.destination,
@@ -74,11 +78,12 @@ export async function startPermanentCodeCheckout(input: {
           "You asked for your code to be delivered right away, so the statutory 14-day withdrawal right ends at delivery.",
       },
     },
-    success_url: `${input.siteOrigin}/create/done?session_id={CHECKOUT_SESSION_ID}`,
-    cancel_url: `${input.siteOrigin}/create?canceled=1`,
+    success_url: `${input.siteOrigin}${href(locale, "/create/done")}?session_id={CHECKOUT_SESSION_ID}`,
+    cancel_url: `${input.siteOrigin}${href(locale, "/create")}?canceled=1`,
   });
 
   const { error } = await serviceSupabase().from("orders").insert({
+    locale,
     code_id: code.id,
     user_id: input.user?.id ?? null,
     sku: "permanent_single",
@@ -99,6 +104,8 @@ export async function startPermanentCodeCheckout(input: {
 export async function startPackCheckout(input: {
   sku: PackSku;
   siteOrigin: string;
+  /** Page language for the return pages and the receipt. */
+  locale?: Locale;
   user: { id: string; email: string } | null;
   /** Same proof as for a single code: Terms version and consent to immediate delivery. */
   consent: { termsVersion: string; acceptedAt: string };
@@ -107,10 +114,11 @@ export async function startPackCheckout(input: {
     throw new Error("SHORT_LINK_BASE must be set before taking live payments");
   }
   const price = await priceFor(input.sku);
+  const locale = input.locale ?? DEFAULT_LOCALE;
 
   const { data: order, error } = await serviceSupabase()
     .from("orders")
-    .insert({ user_id: input.user?.id ?? null, sku: input.sku, quantity: SKUS[input.sku].codes, status: "open" })
+    .insert({ locale, user_id: input.user?.id ?? null, sku: input.sku, quantity: SKUS[input.sku].codes, status: "open" })
     .select("id")
     .single<{ id: string }>();
   if (error || !order) throw new Error(`create order failed: ${error?.message}`);
@@ -140,8 +148,8 @@ export async function startPackCheckout(input: {
           "You asked for codes to be delivered right away: the statutory 14-day withdrawal right for each code ends when you make it.",
       },
     },
-    success_url: `${input.siteOrigin}/packs/done?session_id={CHECKOUT_SESSION_ID}`,
-    cancel_url: `${input.siteOrigin}/packs?canceled=1`,
+    success_url: `${input.siteOrigin}${href(locale, "/packs/done")}?session_id={CHECKOUT_SESSION_ID}`,
+    cancel_url: `${input.siteOrigin}${href(locale, "/packs")}?canceled=1`,
   });
 
   const update = await serviceSupabase()

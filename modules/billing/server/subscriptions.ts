@@ -2,6 +2,7 @@ import "server-only";
 import type Stripe from "stripe";
 import { ensureAccountForEmail } from "@/modules/auth/server";
 import { optionalEnv, serviceSupabase } from "@/modules/core/server";
+import { DEFAULT_LOCALE, href, type Locale } from "@/modules/i18n";
 import { restoreDisputedCode, stopCodeForPayment } from "@/modules/codes/server";
 import {
   codesForInvoice,
@@ -98,16 +99,22 @@ export async function startSubscriptionCheckout(input: {
   guestEmail?: string | null;
   /** Terms version and the moment the customer accepted them, stored on the session as proof. */
   consent: { termsVersion: string; acceptedAt: string };
-  /** Where Stripe sends the customer back. Paths on siteOrigin; defaults keep today's pages. */
+  /**
+   * Where Stripe sends the customer back: paths on siteOrigin without a language prefix,
+   * like "/pricing/done". The prefix of `locale` is added here (server actions cannot read it).
+   */
   successPath?: string;
   cancelPath?: string;
+  /** Page language for the return pages. */
+  locale?: Locale;
 }): Promise<SubscriptionCheckoutResult> {
+  const at = (path: string) => `${input.siteOrigin}${href(input.locale ?? DEFAULT_LOCALE, path)}`;
   // A guest who types the email of an account that already subscribes goes to the portal too.
   const accountId = input.user?.id ?? (input.guestEmail ? await accountIdByEmail(input.guestEmail) : null);
   const rows = accountId ? await subscriptionRowsFor(accountId) : [];
   const open = rows.find((r) => isOpenSubscriptionStatus(r.status));
   if (open) {
-    return { kind: "portal", url: await portalUrl(open.stripe_customer_id, `${input.siteOrigin}/dashboard`) };
+    return { kind: "portal", url: await portalUrl(open.stripe_customer_id, at("/dashboard")) };
   }
 
   const { lookupKey } = SUBSCRIPTION_PRICES[input.plan][input.period];
@@ -146,10 +153,10 @@ export async function startSubscriptionCheckout(input: {
           "Your plan starts now, as you asked. If you withdraw within 14 days you pay only for the days used. Cancel any time: every code you made keeps working; only the tools stop.",
       },
     },
-    success_url: `${input.siteOrigin}${input.successPath ?? "/dashboard?subscription=started"}${
+    success_url: `${at(input.successPath ?? "/dashboard?subscription=started")}${
       (input.successPath ?? "?").includes("?") ? "&" : "?"
     }session_id={CHECKOUT_SESSION_ID}`,
-    cancel_url: `${input.siteOrigin}${input.cancelPath ?? "/pricing?canceled=1"}`,
+    cancel_url: at(input.cancelPath ?? "/pricing?canceled=1"),
   });
   if (!session.url) throw new Error("Stripe returned no checkout url");
   return { kind: "checkout", url: session.url };
