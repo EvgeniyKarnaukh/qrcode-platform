@@ -124,6 +124,9 @@ How to read it:
      `app/[lang]/dashboard/code-card.tsx` ("Change content").
   3. CI must be fully green (check, e2e, Lighthouse ≥ 0.95 and LCP ≤ 2500 ms on all 5 pages). Add the
      CI numbers to "Round 4" in the report.
+  4. Lighthouse on d70f821: `/login` passes now; `/create` fails with CLS 0.46 and performance 0.79
+     because the taller form streams in under `<Suspense fallback={null}>`. Remove the shift without
+     bringing back the duplicate form (same-height fallback or reserved height).
 
 ### C-03 · Dashboard search, folders and tags
 - **Owner:** codex · **Status:** queued · **Plan:** Т06 · **Due:** 23 Dec
