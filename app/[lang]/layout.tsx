@@ -8,8 +8,10 @@ import { ConsentPanel } from "@/app/_components/consent/consent-panel";
 import { site } from "@/app/_lib/site";
 import "./globals.css";
 
-const inter = Inter({ variable: "--font-inter", subsets: ["latin", "latin-ext", "cyrillic"] });
-const spaceGrotesk = Space_Grotesk({ variable: "--font-space-grotesk", subsets: ["latin", "latin-ext"] });
+// Preload only Latin: next/font still emits the other Unicode ranges and the
+// browser fetches them when the page actually uses those glyphs.
+const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
+const spaceGrotesk = Space_Grotesk({ variable: "--font-space-grotesk", subsets: ["latin"] });
 
 export function generateStaticParams() {
   return LOCALES.map((lang) => ({ lang }));

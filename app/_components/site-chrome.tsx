@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import chromeMessages from "@/messages/site-chrome";
 import consentMessages from "@/messages/consent";
 import reportMessages from "@/messages/report";
-import { format, href } from "@/modules/i18n";
+import { format, href, LOCALES, LOCALE_NAMES } from "@/modules/i18n";
 import { getLocale, getMessages } from "@/modules/i18n/server";
 import { LanguageSwitcher } from "./language-switcher";
 import { site } from "../_lib/site";
@@ -23,19 +23,26 @@ export function LogoMark() {
 
 export { navLinkClass } from "./chrome-classes";
 
+const languageOptions = LOCALES.map((lang) => ({
+  lang,
+  label: LOCALE_NAMES[lang],
+  href: href(lang, "/"),
+}));
+
 export async function SiteHeader({ children, legal = false }: { children?: ReactNode; legal?: boolean }) {
   const [locale, t] = await Promise.all([getLocale(), getMessages(chromeMessages)]);
   return (
     <header className="border-b border-line">
       <nav
         aria-label={t.main}
-        className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-4 px-6 py-4"
+        className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-x-2 gap-y-3 px-6 py-4"
       >
-        <Link href={href(locale, "/")} className="flex items-center gap-2.5 text-ink no-underline">
+        <Link href={href(locale, "/")} prefetch={false} className="flex items-center gap-2.5 text-ink no-underline">
           <LogoMark />
           <span className="font-display text-lg font-semibold">{site.brandName}</span>
         </Link>
-        <div className="flex flex-wrap items-center gap-2">{children}<LanguageSwitcher locale={locale} label={t.language} /></div>
+        {children ? <div className="order-last flex flex-wrap items-center gap-2 sm:order-none">{children}</div> : null}
+        <LanguageSwitcher locale={locale} label={t.language} options={languageOptions} />
       </nav>
       {legal && locale !== "en" ? <p className="mx-auto max-w-[1200px] px-6 pb-3 text-sm text-muted">{t.legalNotice}</p> : null}
     </header>
@@ -56,15 +63,14 @@ export async function SiteFooter({ tagline }: { tagline?: string }) {
         <div className="flex flex-wrap justify-between gap-x-6 gap-y-3">
           <span>{tagline ?? t.footer.tagline}</span>
           <nav aria-label={t.about} className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            <Link href={href(locale, "/codex")} className="text-muted underline-offset-4 hover:text-ink">{t.footer.codex}</Link>
-            <Link href={href(locale, "/support")} className="text-muted underline-offset-4 hover:text-ink">{t.footer.support}</Link>
+            <Link href={href(locale, "/codex")} prefetch={false} className="text-muted underline-offset-4 hover:text-ink">{t.footer.codex}</Link>
+            <Link href={href(locale, "/support")} prefetch={false} className="text-muted underline-offset-4 hover:text-ink">{t.footer.support}</Link>
             {links.map((link) => (
-              <Link key={link.path} href={href(locale, link.path)} className="text-muted underline-offset-4 hover:text-ink">{link.label}</Link>
+              <Link key={link.path} href={href(locale, link.path)} prefetch={false} className="text-muted underline-offset-4 hover:text-ink">{link.label}</Link>
             ))}
             <CookieSettingsButton label={consent.footer} />
             <a href={`mailto:${site.supportEmail}`} className="text-muted underline-offset-4 hover:text-ink">{t.footer.contact}</a>
-            <Link href={href(locale, "/report")} className="text-muted underline-offset-4 hover:text-ink">{report.footerLink}</Link>
-            <LanguageSwitcher locale={locale} label={t.language} />
+            <Link href={href(locale, "/report")} prefetch={false} className="text-muted underline-offset-4 hover:text-ink">{report.footerLink}</Link>
           </nav>
         </div>
         <p>{format(t.legal, { brand: site.brandName, company: legal.name, cro: legal.croNumber, vat: legal.vatNumber, office: legal.registeredOffice })}</p>

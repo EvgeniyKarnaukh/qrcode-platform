@@ -1,19 +1,40 @@
 "use client";
 
-import { href, isLocale, LOCALES, LOCALE_NAMES, splitLocale, type Locale } from "@/modules/i18n";
+// The server supplies the locale roots and labels. Do not import i18n or load
+// catalogs here: only the browser knows the current query string and fragment.
+type LanguageOption = { lang: string; label: string; href: string };
 
-export function LanguageSwitcher({ locale, label }: { locale: Locale; label: string }) {
+export function LanguageSwitcher({ locale, label, options }: {
+  locale: string;
+  label: string;
+  options: readonly LanguageOption[];
+}) {
   function changeLanguage(value: string) {
-    if (!isLocale(value)) return;
+    const current = options.find((option) => option.lang === locale);
+    const target = options.find((option) => option.lang === value);
+    if (!current || !target || current === target) return;
+
     const url = new URL(window.location.href);
-    url.pathname = href(value, splitLocale(url.pathname).path);
+    const path = current.href === "/" ? url.pathname
+      : url.pathname === current.href ? "/"
+      : url.pathname.startsWith(`${current.href}/`) ? url.pathname.slice(current.href.length)
+      : url.pathname;
+    url.pathname = target.href === "/" ? path
+      : path === "/" ? target.href : `${target.href}${path}`;
     window.location.assign(url.toString());
   }
-  return <label className="inline-flex items-center gap-2 text-sm text-muted">
-    <span>{label}</span>
-    <select data-testid="language-switcher" value={locale} onChange={(event) => changeLanguage(event.target.value)}
-      className="min-h-12 cursor-pointer rounded-control border border-line-strong bg-surface px-3 text-ink">
-      {LOCALES.map((lang) => <option key={lang} value={lang} lang={lang}>{LOCALE_NAMES[lang]}</option>)}
+
+  return (
+    <select
+      aria-label={label}
+      data-testid="language-switcher"
+      value={locale}
+      onChange={(event) => changeLanguage(event.target.value)}
+      className="h-12 w-28 shrink-0 cursor-pointer rounded-control border border-line-strong bg-surface px-2 text-sm text-ink"
+    >
+      {options.map((option) => (
+        <option key={option.lang} value={option.lang} lang={option.lang}>{option.label}</option>
+      ))}
     </select>
-  </label>;
+  );
 }
