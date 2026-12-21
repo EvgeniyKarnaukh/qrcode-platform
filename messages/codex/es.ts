@@ -29,7 +29,19 @@ const es = {
     "export": "Exportar mis datos",
     "navPricing": "Precios",
     "navGenerator": "Generador libre",
-    "navMyCodes": "Mis códigos"
+    "navMyCodes": "Mis códigos",
+    "continuity": {
+      "title": "Si alguna vez cerramos: nuestro plan de traspaso",
+      "lead": "Nuestra intención es mantener este servicio durante décadas. Pero una promesa sobre los códigos impresos debe contemplar también el peor escenario. Por eso tomaremos estas medidas, en este orden.",
+      "steps": [
+        "Avisaremos a todos los clientes por correo electrónico y en este sitio al menos 12 meses antes de cesar la actividad. Durante todo ese tiempo, cada código pagado seguirá redirigiendo a su último enlace.",
+        "Puede descargar en cualquier momento todos sus códigos y sus enlaces en formato CSV o JSON, para conservar siempre un registro completo.",
+        "Los enlaces cortos funcionan en su propio dominio, ltqr.net, y en la red de Cloudflare, independientemente de este sitio web y de su base de datos. Los códigos de enlace siguen redirigiendo incluso si este sitio no está disponible; los códigos que abren una página alojada (tarjeta de contacto, datos de Wi-Fi o texto) siguen necesitando este sitio.",
+        "Traspasaremos el dominio de enlaces cortos y la lista de redirecciones a una empresa u organización que se comprometa por escrito a mantener todos los códigos pagados en funcionamiento, e indicaremos su nombre en el aviso.",
+        "Si nadie se hace cargo, mantendremos cada código de enlace pagado con una redirección fija y prepagada a su último enlace durante todo el periodo en que el dominio esté pagado, y convertiremos cada página alojada en una página estática servida de la misma manera."
+      ],
+      "status": "Pendiente: pagar el dominio de enlaces cortos con 10 años de antelación. Actualizaremos esta página cuando esté hecho."
+    }
   },
   "rules": {
     "neverOff": {
@@ -47,13 +59,13 @@ const es = {
     "renewalReminder": {
       "title": "Un recordatorio antes de cada renovación",
       "text": "Un correo electrónico antes de cada cargo, para las empresas también.",
-      "now": "Todavía no tenemos suscripciones, así que nada se renueva.",
-      "next": "Los correos electrónicos de recordatorio antes de que cada cargo comience el primer día de los planes de negocios y agencia."
+      "now": "Los planes Business y Agency aún no están a la venta, por lo que todavía no hay renovaciones. El correo de recordatorio está preparado y se enviará unos días antes de cada cobro.",
+      "next": "Los recordatorios comenzarán con las primeras suscripciones Business y Agency."
     },
     "easyCancel": {
       "title": "Cancelar en dos clics",
       "text": "Sin llamadas telefónicas, sin ofertas de cadena de retención.",
-      "now": "Todavía no tenemos suscripciones, así que no hay nada que cancelar.",
+      "now": "Los planes Business y Agency aún no están a la venta, por lo que todavía no hay nada que cancelar.",
       "next": "Un botón de cancelación en tu cuenta desde el primer día de los planes, sin llamadas y sin ofertas de retención."
     },
     "yourCodes": {
@@ -65,20 +77,20 @@ const es = {
     "outliveUs": {
       "title": "Los códigos sobreviven a la empresa",
       "text": "Los dominios de enlace corto pagaron años por delante, y un plan escrito para entregar redirecciones si alguna vez cerramos.",
-      "now": "Los enlaces cortos se ejecutan en su propio dominio y red, separados de este sitio web.",
-      "next": "Prepague el dominio de enlace corto durante 10 años y publique un plan escrito para entregar redirecciones si alguna vez cerramos."
+      "now": "Los enlaces cortos funcionan en su propio dominio y red, independientemente de este sitio. Nuestro plan de traspaso por escrito está publicado más abajo.",
+      "next": "Pagar por adelantado el dominio de enlaces cortos durante 10 años."
     },
     "phishing": {
       "title": "Protección contra el phishing",
       "text": "Los enlaces se compararon con las listas de sitios dañinos y una respuesta a cada informe dentro de las 24 horas.",
-      "now": "Los enlaces se comprueban para una dirección web válida, y puede informar de un código dañino para el soporte.",
-      "next": "Comprobaciones automáticas contra listas de sitios dañinos, enlaces solo a través de https y un botón de informe en cada código."
+      "now": "Cada enlace que abre un código se comprueba en la lista de sitios dañinos de Google al configurarlo y después cada día. Los códigos dinámicos solo abren enlaces HTTPS, cada página alojada tiene un enlace para denunciarla y una persona revisa cada aviso en un plazo de 24 horas.",
+      "next": ""
     },
     "minimalData": {
       "title": "Datos mínimos sobre escaneos",
       "text": "Solo registramos el tiempo, el país y el dispositivo de un escaneo. Sin direcciones IP, sin cookies en las personas que escanean.",
-      "now": "Un escaneo nos envía solo su tiempo, país y tipo de navegador. Sin direcciones IP, sin cookies en las personas que escanean.",
-      "next": "Un interruptor para desactivar el recuento de escaneo para un código."
+      "now": "Al escanear un código solo recibimos la hora, el país y el tipo de navegador. No recogemos direcciones IP ni instalamos cookies en los dispositivos de quienes escanean. Puede desactivar el recuento de escaneos para cada código.",
+      "next": ""
     },
     "correctCodes": {
       "title": "Códigos técnicamente correctos",

@@ -14,7 +14,7 @@ const de = {
     "preheader": "Ihr Code ist live und bezahlt für das Leben. Kein Abonnement, keine Verlängerung.",
     "badge": "Bezahlt fürs Leben",
     "heading": "Ihr permanenter QR Code ist fertig",
-    "intro": "Vielen Dank für Ihren Kauf. Ihr Code funktioniert gerade und es funktioniert nie mehr: kein Abonnement, keine Verlängerung, kein Scan-Limit.",
+    "intro": "Vielen Dank für Ihren Kauf. Ihr Code funktioniert ab sofort und hört nie auf zu funktionieren: kein Abonnement, keine Verlängerung, kein Scan-Limit.",
     "qrAlt": "QR Code, der sich öffnet {link}",
     "nameLabel": "Name",
     "linkLabel": "Kurzer Link",
@@ -56,6 +56,25 @@ const de = {
     "paidNote": "Voll bezahlt am {date}. Die Preise beinhalten MwSt..",
     "view": "Diese Quittung ansehen oder ausdrucken",
     "refunded": "Diese Bestellung wurde zurückerstattet."
+  },
+  "renewal": {
+    "subject": "Ihr {plan}-Tarif verlängert sich am {date}: {amount}",
+    "preheader": "Eine Erinnerung vor der Abbuchung. Für Ihre Codes ändert sich in jedem Fall nichts.",
+    "heading": "Ihr Tarif verlängert sich bald",
+    "intro": "Am {date} buchen wir {amount} für Ihren {plan}-Tarif ({period}) ab. Wenn Sie ihn behalten möchten, müssen Sie nichts tun.",
+    "cancel": "Möchten Sie kündigen oder wechseln? Das können Sie vor dem {date} in Ihrem Dashboard tun. Alle erstellten Codes funktionieren in jedem Fall weiter; nur die Tarif-Funktionen entfallen.",
+    "planLabel": "Tarif",
+    "amountLabel": "Betrag",
+    "dateLabel": "Abbuchungsdatum",
+    "periods": {
+      "monthly": "monatlich",
+      "yearly": "jährlich"
+    },
+    "plans": {
+      "business": "Business",
+      "agency": "Agency"
+    },
+    "cta": "Verwalten oder kündigen"
   },
   "auth": {
     "magicLinkSubject": "Ihr Anmeldelink für Lifetime QR Code",

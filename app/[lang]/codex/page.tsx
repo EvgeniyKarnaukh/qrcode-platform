@@ -86,6 +86,19 @@ export default async function CodexPage() {
           })}
         </ol>
 
+        <section aria-labelledby="if-we-close" className="flex flex-col gap-3">
+          <h2 id="if-we-close" className="font-display text-2xl font-semibold">
+            {t.continuity.title}
+          </h2>
+          <p className="max-w-[720px] text-ink-soft">{t.continuity.lead}</p>
+          <ol className="flex max-w-[720px] list-decimal flex-col gap-2 pl-6 text-ink-soft">
+            {t.continuity.steps.map((step) => (
+              <li key={step}>{step}</li>
+            ))}
+          </ol>
+          <p className="max-w-[720px] text-sm text-muted">{t.continuity.status}</p>
+        </section>
+
         <section aria-labelledby="why" className="flex flex-col gap-3 rounded-card bg-evergreen-soft p-7 sm:p-9">
           <h2 id="why" className="font-display text-2xl font-semibold text-evergreen-deep">
             {t.whyTitle}

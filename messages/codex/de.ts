@@ -29,13 +29,25 @@ const de = {
     "export": "Exportieren Sie meine Daten",
     "navPricing": "Preise",
     "navGenerator": "Freier Generator",
-    "navMyCodes": "Meine Codes"
+    "navMyCodes": "Meine Codes",
+    "continuity": {
+      "title": "Falls wir unseren Dienst jemals einstellen: unser Übergabeplan",
+      "lead": "Wir wollen diesen Dienst noch jahrzehntelang betreiben. Ein Versprechen für gedruckte Codes muss aber auch den schlimmsten Fall abdecken. Deshalb gehen wir dann in dieser Reihenfolge vor.",
+      "steps": [
+        "Wir informieren alle Kunden mindestens 12 Monate vor der Einstellung per E-Mail und auf dieser Website. In dieser Zeit leitet jeder bezahlte Code weiterhin zu seinem zuletzt hinterlegten Link weiter.",
+        "Sie können jederzeit alle Codes und ihre Links als CSV oder JSON herunterladen, sodass Sie stets eine vollständige Übersicht haben.",
+        "Die Kurzlinks laufen über die eigene Domain ltqr.net und das Netzwerk von Cloudflare, unabhängig von dieser Website und ihrer Datenbank. Link-Codes leiten auch bei einem Ausfall dieser Website weiter; Codes, die eine gehostete Seite öffnen (Kontaktkarte, WLAN-Daten, Text), benötigen weiterhin diese Website.",
+        "Wir übergeben die Kurzlink-Domain und die Liste der Weiterleitungen an ein Unternehmen oder eine Organisation, das beziehungsweise die sich schriftlich verpflichtet, alle bezahlten Codes funktionsfähig zu halten. Den Namen nennen wir in unserer Mitteilung.",
+        "Falls niemand die Übergabe übernimmt, lassen wir jeden bezahlten Link-Code über eine feste, im Voraus bezahlte Weiterleitung zum letzten Link weiterlaufen, solange die Domain bezahlt ist. Jede gehostete Seite wandeln wir in eine statische Seite um, die auf dieselbe Weise bereitgestellt wird."
+      ],
+      "status": "Noch offen: die Kurzlink-Domain für 10 Jahre im Voraus bezahlen. Sobald dies erledigt ist, aktualisieren wir diese Seite."
+    }
   },
   "rules": {
     "neverOff": {
       "title": "Ein gedruckter Code schaltet sich nie aus",
-      "text": "Selbst wenn du aufhörst zu zahlen. Nachdem ein Plan beendet ist, öffnet der Code immer wieder Ihren letzten Link.",
-      "now": "Geschrieben in unsere Regeln und getestet auf jede Änderung. Nur Betrug, eine Rückerstattung oder eine Chargeback stoppt einen bezahlten Code.",
+      "text": "Auch wenn Sie nicht mehr zahlen. Nach Ende eines Tarifs öffnet der Code weiterhin Ihren zuletzt hinterlegten Link.",
+      "now": "In unseren Regeln festgeschrieben und bei jeder Änderung getestet. Nur Betrug, eine Rückerstattung oder eine Rückbuchung stoppt einen bezahlten Code.",
       "next": ""
     },
     "noHiddenTrials": {
@@ -47,13 +59,13 @@ const de = {
     "renewalReminder": {
       "title": "Eine Erinnerung vor jeder Erneuerung",
       "text": "Eine E-Mail vor jeder Gebühr, auch für Unternehmen.",
-      "now": "Wir haben noch keine Abonnements, also erneuert sich nichts.",
-      "next": "Erinnern Sie E-Mails, bevor jede Gebühr am ersten Tag der Business- und Agenturpläne beginnt."
+      "now": "Business und Agency sind noch nicht erhältlich, es gibt also noch keine Verlängerungen. Die Erinnerungs-E-Mail ist eingerichtet und wird einige Tage vor jeder Abbuchung versendet.",
+      "next": "Die Erinnerungen beginnen mit den ersten Business- und Agency-Abonnements."
     },
     "easyCancel": {
       "title": "In zwei Klicks abbrechen",
       "text": "Keine Telefonanrufe, keine Kette von Aufbewahrungsangeboten.",
-      "now": "Wir haben noch keine Abonnements, daher gibt es nichts zu kündigen.",
+      "now": "Business und Agency sind noch nicht erhältlich, es gibt also noch nichts zu kündigen.",
       "next": "Eine Schaltfläche zum Abbrechen in Ihrem Konto vom ersten Tag der Pläne, ohne Anrufe und ohne Aufbewahrungsangebote."
     },
     "yourCodes": {
@@ -65,20 +77,20 @@ const de = {
     "outliveUs": {
       "title": "Codes überleben das Unternehmen",
       "text": "Short-Link-Domains, die Jahre im Voraus bezahlt werden, und ein schriftlicher Plan zur Übergabe von Weiterleitungen, wenn wir jemals schließen.",
-      "now": "Kurze Links laufen auf ihrer eigenen Domain und Netzwerk, getrennt von dieser Website.",
-      "next": "Zahlen Sie die Short-Link-Domain 10 Jahre lang vor und veröffentlichen Sie einen schriftlichen Plan zur Übergabe von Weiterleitungen, wenn wir jemals schließen."
+      "now": "Kurzlinks laufen über eine eigene Domain und ein eigenes Netzwerk, unabhängig von dieser Website. Unser schriftlicher Übergabeplan steht weiter unten.",
+      "next": "Die Kurzlink-Domain für 10 Jahre im Voraus bezahlen."
     },
     "phishing": {
       "title": "Schutz vor Phishing",
       "text": "Links verglichen Listen von schädlichen Websites und eine Antwort auf jeden Bericht innerhalb von 24 Stunden.",
-      "now": "Links werden auf eine gültige Webadresse überprüft und Sie können einen schädlichen Code an die Unterstützung melden.",
-      "next": "Automatische Überprüfungen mit Listen schädlicher Websites, Links nur über https und einer Berichtsschaltfläche für jeden Code."
+      "now": "Jeder Link, den ein Code öffnet, wird beim Einrichten und danach täglich mit Googles Liste schädlicher Websites abgeglichen. Dynamische Codes öffnen nur HTTPS-Links, jede gehostete Seite hat einen Meldelink, und ein Mensch prüft jede Meldung innerhalb von 24 Stunden.",
+      "next": ""
     },
     "minimalData": {
       "title": "Minimale Daten über Scans",
       "text": "Wir erfassen nur die Zeit, das Land und das Gerät eines Scans. Keine IP-Adressen, keine Cookies bei Personen, die scannen.",
-      "now": "Ein Scan sendet uns nur seinen Zeit-, Länder- und Browsertyp. Keine IP-Adressen, keine Cookies bei Personen, die scannen.",
-      "next": "Ein Schalter zum Ausschalten der Scanzählung für einen Code."
+      "now": "Bei einem Scan erhalten wir nur den Zeitpunkt, das Land und den Browsertyp. Keine IP-Adressen und keine Cookies bei den Personen, die den Code scannen. Sie können die Scanzählung für jeden Code deaktivieren.",
+      "next": ""
     },
     "correctCodes": {
       "title": "Technisch korrekte Codes",

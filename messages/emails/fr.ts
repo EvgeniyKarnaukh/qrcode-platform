@@ -57,6 +57,25 @@ const fr = {
     "view": "Voir ou imprimer ce reçu",
     "refunded": "Cette commande a été remboursée."
   },
+  "renewal": {
+    "subject": "Votre offre {plan} se renouvelle le {date} : {amount}",
+    "preheader": "Un rappel avant le prélèvement. Dans tous les cas, rien ne change pour vos codes.",
+    "heading": "Votre offre se renouvelle bientôt",
+    "intro": "Le {date}, nous prélèverons {amount} pour votre offre {plan} ({period}). Si vous souhaitez la conserver, vous n’avez rien à faire.",
+    "cancel": "Vous souhaitez résilier ou changer d’offre ? Faites-le dans votre tableau de bord avant le {date}. Tous les codes que vous avez créés continuent de fonctionner dans tous les cas ; seules les fonctionnalités de l’offre cessent.",
+    "planLabel": "Offre",
+    "amountLabel": "Montant",
+    "dateLabel": "Date du prélèvement",
+    "periods": {
+      "monthly": "mensuel",
+      "yearly": "annuel"
+    },
+    "plans": {
+      "business": "Business",
+      "agency": "Agency"
+    },
+    "cta": "Gérer ou résilier"
+  },
   "auth": {
     "magicLinkSubject": "Votre lien de connexion pour Lifetime QR Code",
     "magicLinkPreheader": "Un clic et vous êtes dedans. Le lien fonctionne une fois.",

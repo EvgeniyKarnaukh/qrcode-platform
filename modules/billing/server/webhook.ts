@@ -6,6 +6,7 @@ import { isPackSku } from "../domain/catalog.ts";
 import { fulfillCheckoutSession } from "./checkout.ts";
 import { sendPurchaseConfirmation } from "./receipts.ts";
 import { codeIdsFromPack, restoreDisputedPackCredits, revokePackCredits } from "./credits.ts";
+import { sendRenewalReminder } from "./renewal.ts";
 import { stripe } from "./stripe.ts";
 import {
   fulfillSubscriptionCheckout,
@@ -56,6 +57,10 @@ export async function handleStripeEvent(
     case "customer.subscription.resumed":
       // Status only: tools on or off. Codes are never touched here.
       await syncSubscription(event.data.object.id);
+      return;
+    case "invoice.upcoming":
+      // A reminder email before every renewal charge (codex rule 3). Never touches a code.
+      await sendRenewalReminder(event.data.object, context.siteOrigin);
       return;
     case "invoice.paid":
       await recordPaidInvoice(event.data.object.id, context.includedCodesPerMonth);

@@ -29,7 +29,19 @@ const fr = {
     "export": "Exporter mes données",
     "navPricing": "Prix",
     "navGenerator": "Générateur libre",
-    "navMyCodes": "Mes codes"
+    "navMyCodes": "Mes codes",
+    "continuity": {
+      "title": "Si nous cessons un jour notre activité : notre plan de transfert",
+      "lead": "Nous avons l’intention d’exploiter ce service pendant des décennies. Mais notre promesse concernant les codes imprimés doit aussi couvrir le pire scénario. Voici donc les mesures que nous prendrons, dans cet ordre.",
+      "steps": [
+        "Nous informons chaque client par e-mail et sur ce site au moins 12 mois avant l’arrêt du service. Pendant toute cette période, chaque code payé continue de rediriger vers son dernier lien.",
+        "Vous pouvez télécharger à tout moment tous vos codes et leurs liens au format CSV ou JSON, afin de toujours conserver un relevé complet.",
+        "Les liens courts utilisent leur propre domaine, ltqr.net, et le réseau de Cloudflare, indépendamment de ce site et de sa base de données. Les codes qui ouvrent un lien continuent de rediriger même si ce site est indisponible ; ceux qui ouvrent une page hébergée (fiche de contact, informations Wi-Fi, texte) ont toujours besoin de ce site.",
+        "Nous transférons le domaine des liens courts et la liste des redirections à une entreprise ou à une organisation qui s’engage par écrit à maintenir tous les codes payés en service, et nous indiquons son nom dans notre avis.",
+        "Si personne ne reprend le service, nous conservons pour chaque code de lien payé une redirection fixe et prépayée vers son dernier lien tant que le domaine est payé, et nous convertissons chaque page hébergée en page statique diffusée de la même façon."
+      ],
+      "status": "Reste à faire : payer le domaine des liens courts 10 ans à l’avance. Nous actualiserons cette page lorsque ce sera fait."
+    }
   },
   "rules": {
     "neverOff": {
@@ -47,13 +59,13 @@ const fr = {
     "renewalReminder": {
       "title": "Un rappel avant chaque renouvellement",
       "text": "Un email avant chaque charge, pour les entreprises aussi.",
-      "now": "Nous n'avons pas encore d'abonnements, donc rien ne se renouvelle.",
-      "next": "Rappelez les courriels avant que chaque frais ne commence le premier jour des plans d'affaires et d'agence."
+      "now": "Les offres Business et Agency ne sont pas encore commercialisées, donc aucun abonnement ne se renouvelle. L’e-mail de rappel est prêt et sera envoyé quelques jours avant chaque prélèvement.",
+      "next": "Les rappels commenceront avec les premiers abonnements Business et Agency."
     },
     "easyCancel": {
       "title": "Annuler en deux clics",
       "text": "Pas d'appels téléphoniques, pas d'offres de chaîne de rétention.",
-      "now": "Nous n'avons pas encore d'abonnements, donc il n'y a rien à annuler.",
+      "now": "Les offres Business et Agency ne sont pas encore commercialisées, donc il n’y a pas encore d’abonnement à résilier.",
       "next": "Un bouton d'annulation dans votre compte dès le premier jour des plans, sans appels et sans offre de rétention."
     },
     "yourCodes": {
@@ -65,20 +77,20 @@ const fr = {
     "outliveUs": {
       "title": "Les codes survivent à l'entreprise",
       "text": "Les domaines de lien court ont payé des années à venir, et un plan écrit pour remettre des redirections si jamais nous fermons.",
-      "now": "Les liens courts s'exécutent sur leur propre domaine et réseau, distincts de ce site Web.",
-      "next": "Prépayez le domaine de lien court pendant 10 ans et publiez un plan écrit pour remettre les redirections si jamais nous fermons."
+      "now": "Les liens courts utilisent leur propre domaine et leur propre réseau, indépendamment de ce site. Notre plan de transfert écrit est publié ci-dessous.",
+      "next": "Payer le domaine des liens courts 10 ans à l’avance."
     },
     "phishing": {
       "title": "Protection contre le phishing",
       "text": "Liens vérifiés par rapport aux listes de sites nuisibles et réponse à chaque rapport dans les 24 heures.",
-      "now": "Les liens sont vérifiés pour une adresse Web valide, et vous pouvez signaler un code nuisible à la prise en charge.",
-      "next": "Contrôles automatiques des listes de sites nuisibles, liens uniquement sur https et un bouton de rapport sur chaque code."
+      "now": "Chaque lien ouvert par un code est vérifié dans la liste des sites dangereux de Google lors de sa définition, puis chaque jour. Les codes dynamiques ouvrent uniquement des liens HTTPS, chaque page hébergée comporte un lien de signalement et une personne examine chaque signalement dans les 24 heures.",
+      "next": ""
     },
     "minimalData": {
       "title": "Données minimales sur les scans",
       "text": "Nous enregistrons uniquement le temps, le pays et l'appareil d'un scan. Pas d'adresses IP, pas de cookies sur les personnes qui scannent.",
-      "now": "Un scan nous envoie seulement son temps, son pays et son type de navigateur. Pas d'adresses IP, pas de cookies sur les personnes qui scannent.",
-      "next": "Un commutateur pour activer le comptage de numérisation pour un code."
+      "now": "Lors d’un scan, nous recevons seulement l’heure, le pays et le type de navigateur. Aucune adresse IP, aucun cookie pour les personnes qui scannent. Vous pouvez désactiver le comptage des scans pour chaque code.",
+      "next": ""
     },
     "correctCodes": {
       "title": "Codes techniquement corrects",

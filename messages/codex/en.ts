@@ -31,6 +31,19 @@ const en = {
     navPricing: "Pricing",
     navGenerator: "Free generator",
     navMyCodes: "My codes",
+    /** Rule 6: the written plan for the day we can no longer run the service. */
+    continuity: {
+      title: "If we ever close: our handover plan",
+      lead: "We plan to run this service for decades. But a promise about printed codes has to cover the worst case too, so here is what we will do, in this order.",
+      steps: [
+        "We tell every customer by email and on this site at least 12 months before we stop. Every paid code keeps redirecting to its last link for all of that time.",
+        "You can download every code and its link as CSV or JSON at any time, so you always have a full record.",
+        "Short links run on their own domain, ltqr.net, and on Cloudflare's network, separate from this website and its database. Link codes keep redirecting even when this site is down; codes that open a hosted page (a contact card, Wi-Fi details, a text) still need this site.",
+        "We hand the short link domain and the list of redirects to a company or organisation that commits in writing to keep every paid code working, and we name it in our notice.",
+        "If no one takes it over, we leave every paid link code on a fixed, prepaid redirect to its last link for as long as the domain is paid, and turn every hosted page into a static page served the same way.",
+      ],
+      status: "Still to do: pay the short link domain 10 years ahead. We will update this page when it is done.",
+    },
   },
   rules: {
     neverOff: {
@@ -48,13 +61,13 @@ const en = {
     renewalReminder: {
       title: "A reminder before every renewal",
       text: "An email before each charge, for companies too.",
-      now: "We have no subscriptions yet, so nothing renews.",
-      next: "Reminder emails before each charge start on day one of the Business and Agency plans.",
+      now: "Business and Agency are not on sale yet, so nothing renews. The reminder email is built and goes out a few days before every charge.",
+      next: "Reminders start with the first Business and Agency subscriptions.",
     },
     easyCancel: {
       title: "Cancel in two clicks",
       text: "No phone calls, no chain of retention offers.",
-      now: "We have no subscriptions yet, so there is nothing to cancel.",
+      now: "Business and Agency are not on sale yet, so there is nothing to cancel.",
       next: "A cancel button in your account from day one of the plans, with no calls and no retention offers.",
     },
     yourCodes: {
@@ -66,20 +79,20 @@ const en = {
     outliveUs: {
       title: "Codes outlive the company",
       text: "Short link domains paid years ahead, and a written plan to hand over redirects if we ever close.",
-      now: "Short links run on their own domain and network, separate from this website.",
-      next: "Prepay the short link domain for 10 years and publish a written plan to hand over redirects if we ever close.",
+      now: "Short links run on their own domain and network, separate from this website, and our written handover plan is published below.",
+      next: "Prepay the short link domain for 10 years.",
     },
     phishing: {
       title: "Protection from phishing",
       text: "Links checked against lists of harmful sites, and a reply to every report within 24 hours.",
-      now: "Links are checked for a valid web address, and you can report a harmful code to support.",
-      next: "Automatic checks against lists of harmful sites, links only over https, and a report button on every code.",
+      now: "Every link a code opens is checked against Google's list of harmful sites when it is set and again every day. Dynamic codes open only https links, every hosted page has a report link, and a person checks every report within 24 hours.",
+      next: "",
     },
     minimalData: {
       title: "Minimum data about scans",
       text: "We record only the time, country and device of a scan. No IP addresses, no cookies on people who scan.",
-      now: "A scan sends us only its time, country and browser type. No IP addresses, no cookies on people who scan.",
-      next: "A switch to turn scan counting off for a code.",
+      now: "A scan sends us only its time, country and browser type. No IP addresses, no cookies on people who scan. You can turn scan counting off for any code.",
+      next: "",
     },
     correctCodes: {
       title: "Technically correct codes",

@@ -15,7 +15,7 @@ export const RULE_STATUS_CLASS: Record<RuleStatus, string> = {
 };
 
 /** Date the rules or a status last changed. Bump it with every change below. */
-export const CODEX_UPDATED = "2026-11-29";
+export const CODEX_UPDATED = "2026-12-20";
 
 export const CODEX_RULES: { id: RuleId; status: RuleStatus }[] = [
   { id: "neverOff", status: "live" },
@@ -23,8 +23,8 @@ export const CODEX_RULES: { id: RuleId; status: RuleStatus }[] = [
   { id: "renewalReminder", status: "with-plans" },
   { id: "easyCancel", status: "with-plans" },
   { id: "yourCodes", status: "partly" },
-  { id: "outliveUs", status: "building" },
-  { id: "phishing", status: "building" },
+  { id: "outliveUs", status: "partly" },
+  { id: "phishing", status: "live" },
   { id: "minimalData", status: "live" },
   { id: "correctCodes", status: "live" },
   { id: "humanSupport", status: "live" },

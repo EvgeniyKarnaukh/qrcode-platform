@@ -14,7 +14,7 @@ const es = {
     "preheader": "Tu código es vivo y pagado de por vida. Sin suscripción, sin renovación.",
     "badge": "Pagado por la vida",
     "heading": "Su código permanente QR está listo",
-    "intro": "Gracias por tu compra. Su código funciona ahora mismo y nunca deja de funcionar: sin suscripción, sin renovación, sin límite de escaneo.",
+    "intro": "Gracias por su compra. Su código funciona ahora mismo y nunca deja de funcionar: sin suscripción, sin renovación, sin límite de escaneo.",
     "qrAlt": "QR código que se abre {link}",
     "nameLabel": "Nombre",
     "linkLabel": "Enlace corto",
@@ -29,7 +29,7 @@ const es = {
     "preheader": "Cada crédito hace un código permanente QR. Los créditos nunca expiran.",
     "badge": "Pagado",
     "heading": "{count} los créditos de código están en su cuenta",
-    "intro": "Gracias por tu compra. Cada crédito hace un código permanente QR, y los créditos nunca expiran.",
+    "intro": "Gracias por su compra. Cada crédito hace un código permanente QR, y los créditos nunca expiran.",
     "stepsTitle": "Haz tus códigos en un minuto",
     "step1": "Pegue una lista de enlaces o cargue un archivo CSV con nombres y enlaces.",
     "step2": "Cada enlace se convierte en su propio código permanente.",
@@ -56,6 +56,25 @@ const es = {
     "paidNote": "Pagado en su totalidad en {date}. Los precios incluyen el IVA.",
     "view": "Ver o imprimir este recibo",
     "refunded": "Este pedido fue reembolsado."
+  },
+  "renewal": {
+    "subject": "Su plan {plan} se renueva el {date}: {amount}",
+    "preheader": "Un recordatorio antes del cobro. Sus códigos seguirán funcionando en cualquier caso.",
+    "heading": "Su plan se renueva pronto",
+    "intro": "El {date} cobraremos {amount} por su plan {plan} ({period}). Si desea mantenerlo, no tiene que hacer nada.",
+    "cancel": "¿Desea cancelar o cambiar de plan? Hágalo en su panel de control antes del {date}. Todos los códigos que haya creado seguirán funcionando en cualquier caso; solo dejarán de estar disponibles las funciones del plan.",
+    "planLabel": "Plan",
+    "amountLabel": "Importe",
+    "dateLabel": "Fecha de cobro",
+    "periods": {
+      "monthly": "mensual",
+      "yearly": "anual"
+    },
+    "plans": {
+      "business": "Business",
+      "agency": "Agency"
+    },
+    "cta": "Gestionar o cancelar"
   },
   "auth": {
     "magicLinkSubject": "Tu enlace de inicio de sesión para Lifetime QR Code",
