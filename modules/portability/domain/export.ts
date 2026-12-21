@@ -16,6 +16,8 @@ export interface ExportCode {
   createdAt: string;
   updatedAt: string;
   paidAt: string | null;
+  folder: string | null;
+  tags: string[];
 }
 
 export interface ExportOrder {
@@ -74,6 +76,8 @@ const CODE_COLUMNS = [
   "created_at",
   "updated_at",
   "paid_at",
+  "folder",
+  "tags",
 ] as const;
 
 /** One row per code. Column names are stable English keys, so scripts keep working in every language. */
@@ -90,6 +94,8 @@ export function codesCsv(codes: ExportCode[]): string {
       c.createdAt,
       c.updatedAt,
       c.paidAt ?? "",
+      c.folder ?? "",
+      JSON.stringify(c.tags),
     ];
     lines.push(cells.map(csvCell).join(","));
   }
