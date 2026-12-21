@@ -1,19 +1,18 @@
-import type { Metadata } from "next";
+import { seoMetadata, SeoJsonLd } from "@/app/_lib/seo";
 import Link from "next/link";
 import { formatLegalDate, LegalPage } from "@/app/_components/legal-page";
 import { site } from "@/app/_lib/site";
 
-export const metadata: Metadata = {
-  title: `Data processing agreement | ${site.brandName}`,
-  description: `How ${site.brandName} processes personal data for business customers under Article 28 GDPR.`,
-  alternates: { canonical: "/dpa" },
-};
+export function generateMetadata() {
+  return seoMetadata("/dpa");
+}
 
 export default function DpaPage() {
   const { legal } = site;
   const email = <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a>;
   return (
     <LegalPage title="Data processing agreement" updated={formatLegalDate(site.termsVersion)}>
+      <SeoJsonLd path="/dpa" />
       <p>
         This agreement is part of our <Link href="/terms">terms of service</Link>. It applies when you use{" "}
         {site.brandName} for a business and put other people&rsquo;s personal data into your account. For that data

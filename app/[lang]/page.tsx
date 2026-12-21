@@ -1,3 +1,4 @@
+import { seoMetadata, SeoJsonLd } from "@/app/_lib/seo";
 import Link from "next/link";
 import generatorCatalog from "@/messages/generator";
 import { FreeGenerator, ShieldIcon } from "@/app/_components/free-generator";
@@ -10,6 +11,10 @@ import siteMessages from "@/messages/site";
 import { format } from "@/modules/i18n";
 import codexMessages from "@/messages/codex";
 import codeStyle from "@/messages/code-style";
+
+export function generateMetadata() {
+  return seoMetadata("/");
+}
 
 export default async function Home() {
   const [codex, generatorMessages, styleMessages, to, copy] = await Promise.all([
@@ -29,6 +34,7 @@ export default async function Home() {
   const faq = [{ q: h.freeQ, a: h.freeA }, { q: h.subQ, a: h.subA }, { q: h.moveQ, a: h.moveA }];
   return (
     <div className="min-h-screen bg-ground">
+      <SeoJsonLd path="/" />
       <SiteHeader>
         <Link href={to("/pricing")} className={navLinkClass}>{h.pricing}</Link>
         <a href="#promise" className={navLinkClass}>{h.promise}</a>

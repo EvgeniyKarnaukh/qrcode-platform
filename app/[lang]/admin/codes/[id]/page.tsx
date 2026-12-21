@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { seoMetadata } from "@/app/_lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getUserEmails } from "@/modules/auth/server";
@@ -7,12 +7,13 @@ import { getCodeForModeration, shortLinkFor } from "@/modules/codes/server";
 import { format, formatPrice } from "@/modules/i18n";
 import { threatLabel } from "@/modules/safety";
 import { latestPauses, listActionsForCode, listChecksForCode, listReports } from "@/modules/safety/server";
-import adminMessages from "@/messages/admin";
 import { requestOrigin } from "@/app/_lib/origin";
 import { checkLinkNowAction, pauseCodeAction, restoreCodeAction } from "../../actions";
 import { AdminPage, cardClass, dangerButton, fieldClass, formatWhen, Notice, smallButton } from "../../_lib/frame";
 
-export const metadata: Metadata = { title: adminMessages.en.metaTitle, robots: { index: false, follow: false } };
+export function generateMetadata() {
+  return seoMetadata("/admin/codes/[id]");
+}
 
 export default function AdminCodePage({ params, searchParams }: PageProps<"/[lang]/admin/codes/[id]">) {
   return (

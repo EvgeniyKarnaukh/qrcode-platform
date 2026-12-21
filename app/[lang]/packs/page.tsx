@@ -1,26 +1,20 @@
-import type { Metadata } from "next";
+import { seoMetadata, SeoJsonLd } from "@/app/_lib/seo";
 import Link from "next/link";
 import { Suspense } from "react";
 import { getCurrentUser } from "@/modules/auth/server";
 import { PACK_SKUS, packSavingPercent, pricePerCode, SKUS } from "@/modules/billing";
 import { creditBalance } from "@/modules/billing/server";
-import { format, formatPrice, localizedAlternates, plural, type Locale } from "@/modules/i18n";
+import { format, formatPrice, plural, type Locale } from "@/modules/i18n";
 import { getHref, getLocale, getMessages } from "@/modules/i18n/server";
 import messages, { type PacksMessages } from "@/messages/packs";
 import { ShieldIcon } from "@/app/_components/free-generator";
 import { navLinkClass, SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
-import { site } from "@/app/_lib/site";
 import { PackButton } from "./pack-button";
 
 const price = (locale: Locale, sku: keyof typeof SKUS) => formatPrice(locale, SKUS[sku].amount, SKUS[sku].currency.toUpperCase());
 
-export async function generateMetadata(): Promise<Metadata> {
-  const [t, locale] = await Promise.all([getMessages(messages), getLocale()]);
-  return {
-    title: format(t.meta.title, { brand: site.brandName, price10: price(locale, "pack_10"), price50: price(locale, "pack_50") }),
-    description: t.meta.description,
-    alternates: localizedAlternates(await getLocale(), "/packs"),
-  };
+export function generateMetadata() {
+  return seoMetadata("/packs");
 }
 
 export default async function PacksPage({ searchParams }: PageProps<"/[lang]/packs">) {
@@ -28,6 +22,7 @@ export default async function PacksPage({ searchParams }: PageProps<"/[lang]/pac
   const single = price(locale, "permanent_single");
   return (
     <div className="flex min-h-screen flex-col bg-ground">
+      <SeoJsonLd path="/packs" />
       <SiteHeader>
         <Link href={to("/create")} className={navLinkClass}>
           {t.nav.oneCode}

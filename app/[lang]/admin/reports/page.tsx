@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { seoMetadata } from "@/app/_lib/seo";
 import Link from "next/link";
 import { getCodeForModeration } from "@/modules/codes/server";
 import { format } from "@/modules/i18n";
@@ -8,7 +8,9 @@ import adminMessages from "@/messages/admin";
 import { decideReportAction } from "../actions";
 import { AdminPage, cardClass, dangerButton, fieldClass, formatWhen, Notice, smallButton } from "../_lib/frame";
 
-export const metadata: Metadata = { title: adminMessages.en.metaTitle, robots: { index: false, follow: false } };
+export function generateMetadata() {
+  return seoMetadata("/admin/reports");
+}
 
 const FILTERS = ["open", "actioned", "dismissed", "all"] as const;
 

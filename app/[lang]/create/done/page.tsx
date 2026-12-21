@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { seoMetadata } from "@/app/_lib/seo";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { after } from "next/server";
@@ -15,9 +15,8 @@ import { CodePicture } from "@/app/_components/code-picture";
 import { buttonPrimary, buttonSecondary, SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
 import { requestOrigin } from "@/app/_lib/origin";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const copy = await getMessages(siteMessages);
-  return { title: copy.doneUi.ready, robots: { index: false } };
+export function generateMetadata() {
+  return seoMetadata("/create/done");
 }
 
 export default async function DonePage({ searchParams }: PageProps<"/[lang]/create/done">) {

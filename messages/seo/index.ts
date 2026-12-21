@@ -1,0 +1,6 @@
+import { defineMessages, type Messages } from "@/modules/i18n";
+import en from "./en.ts";
+
+export type SeoMessages = Messages<typeof en>;
+export type SeoPath = keyof SeoMessages;
+export default defineMessages(en, { de: () => import("./de.ts"), fr: () => import("./fr.ts"), es: () => import("./es.ts") });

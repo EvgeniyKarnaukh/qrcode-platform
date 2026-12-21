@@ -1,8 +1,8 @@
-import type { Metadata } from "next";
+import { seoMetadata, SeoJsonLd } from "@/app/_lib/seo";
 import Link from "next/link";
 import { Suspense } from "react";
 import { SKUS } from "@/modules/billing";
-import { formatPrice, localizedAlternates } from "@/modules/i18n";
+import { formatPrice } from "@/modules/i18n";
 import { getHref, getLocale, getMessages } from "@/modules/i18n/server";
 import messages from "@/messages/pricing";
 import type { WaitlistPlan } from "@/modules/marketing";
@@ -13,13 +13,8 @@ import { subscribeAction } from "./actions";
 import { planFeatures } from "./plans";
 import { site } from "@/app/_lib/site";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const t = await getMessages(messages);
-  return {
-    title: t.meta.title,
-    description: t.meta.description,
-    alternates: localizedAlternates(await getLocale(), "/pricing"),
-  };
+export function generateMetadata() {
+  return seoMetadata("/pricing");
 }
 
 const single = SKUS.permanent_single;
@@ -39,6 +34,7 @@ export default async function PricingPage({ searchParams }: PageProps<"/[lang]/p
   const [t, to, locale] = await Promise.all([getMessages(messages), getHref(), getLocale()]);
   return (
     <div className="flex min-h-screen flex-col bg-ground">
+      <SeoJsonLd path="/pricing" />
       <SiteHeader>
         <Link href={to("/pricing")} aria-current="page" className={`${navLinkClass} font-semibold underline underline-offset-6`}>
           {t.nav.pricing}

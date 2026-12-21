@@ -1,19 +1,14 @@
-import type { Metadata } from "next";
+import { seoMetadata, SeoJsonLd } from "@/app/_lib/seo";
 import Link from "next/link";
-import { format, localizedAlternates } from "@/modules/i18n";
-import { getHref, getLocale, getMessages } from "@/modules/i18n/server";
+import { format } from "@/modules/i18n";
+import { getHref, getMessages } from "@/modules/i18n/server";
 import messages from "@/messages/support";
 import codexMessages from "@/messages/codex";
 import { buttonPrimary, buttonSecondary, navLinkClass, SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
 import { site } from "@/app/_lib/site";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const t = await getMessages(messages);
-  return {
-    title: t.meta.title,
-    description: t.meta.description,
-    alternates: localizedAlternates(await getLocale(), "/support"),
-  };
+export function generateMetadata() {
+  return seoMetadata("/support");
 }
 
 const mailto = (subject: string) => `mailto:${site.supportEmail}?subject=${encodeURIComponent(subject)}`;
@@ -22,6 +17,7 @@ export default async function SupportPage() {
   const [t, codex, to] = await Promise.all([getMessages(messages), getMessages(codexMessages), getHref()]);
   return (
     <div className="flex min-h-screen flex-col bg-ground">
+      <SeoJsonLd path="/support" />
       <SiteHeader>
         <Link href={to("/pricing")} className={navLinkClass}>
           {codex.page.navPricing}

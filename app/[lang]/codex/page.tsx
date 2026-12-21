@@ -1,19 +1,14 @@
-import type { Metadata } from "next";
+import { seoMetadata, SeoJsonLd } from "@/app/_lib/seo";
 import Link from "next/link";
-import { format, formatDate, localizedAlternates } from "@/modules/i18n";
+import { format, formatDate } from "@/modules/i18n";
 import { getHref, getLocale, getMessages } from "@/modules/i18n/server";
 import messages from "@/messages/codex";
 import { buttonPrimary, buttonSecondary, navLinkClass, SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
 import { ShieldIcon } from "@/app/_components/free-generator";
 import { CODEX_RULES, CODEX_UPDATED, RULE_STATUS_CLASS } from "@/app/_lib/codex";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const { page } = await getMessages(messages);
-  return {
-    title: page.metaTitle,
-    description: page.metaDescription,
-    alternates: localizedAlternates(await getLocale(), "/codex"),
-  };
+export function generateMetadata() {
+  return seoMetadata("/codex");
 }
 
 export default async function CodexPage() {
@@ -24,6 +19,7 @@ export default async function CodexPage() {
 
   return (
     <div className="flex min-h-screen flex-col bg-ground">
+      <SeoJsonLd path="/codex" />
       <SiteHeader>
         <Link href={to("/pricing")} className={navLinkClass}>
           {t.navPricing}

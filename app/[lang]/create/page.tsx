@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { seoMetadata, SeoJsonLd } from "@/app/_lib/seo";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
@@ -6,7 +6,7 @@ import { getCurrentUser } from "@/modules/auth/server";
 import { isPackSku, SKUS } from "@/modules/billing";
 import { creditBalance } from "@/modules/billing/server";
 import { shortLinkQrText, shortLinkUrl } from "@/modules/codes";
-import { format, formatParts, localizedAlternates, formatPrice as formatLocalPrice } from "@/modules/i18n";
+import { format, formatParts, formatPrice as formatLocalPrice } from "@/modules/i18n";
 import { getHref, getLocale, getMessages } from "@/modules/i18n/server";
 import siteMessages from "@/messages/site";
 import packsMessages from "@/messages/packs";
@@ -16,13 +16,8 @@ import { navLinkClass, SiteFooter, SiteHeader } from "@/app/_components/site-chr
 import { ShieldIcon } from "@/app/_components/free-generator";
 import { CreateForm } from "./create-form";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const [copy, locale] = await Promise.all([getMessages(siteMessages), getLocale()]);
-  return {
-    title: format(copy.create.createTitle, { price: codePrice(locale) }),
-    description: copy.create.createPromise,
-    alternates: localizedAlternates(locale, "/create"),
-  };
+export function generateMetadata() {
+  return seoMetadata("/create");
 }
 
 const codePrice = (locale: Awaited<ReturnType<typeof getLocale>>) => formatLocalPrice(locale, SKUS.permanent_single.amount, "EUR");
@@ -37,6 +32,7 @@ export default async function CreatePage({ searchParams }: PageProps<"/[lang]/cr
   const locale = await getLocale();
   return (
     <div className="flex min-h-screen flex-col bg-ground">
+      <SeoJsonLd path="/create" />
       <SiteHeader>
         <Link href={to("/")} className={navLinkClass}>
           {c.free}

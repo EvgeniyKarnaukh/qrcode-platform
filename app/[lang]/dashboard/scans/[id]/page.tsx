@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { seoMetadata } from "@/app/_lib/seo";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
@@ -10,12 +10,10 @@ import { format, formatDate, formatNumber, plural, type Locale } from "@/modules
 import { getHref, getLocale, getMessages } from "@/modules/i18n/server";
 import messages, { type AnalyticsMessages } from "@/messages/analytics";
 import { buttonSecondary, navLinkClass, SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
-import { site } from "@/app/_lib/site";
 import { setCounting, setWeeklyDigest } from "./actions";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const t = await getMessages(messages);
-  return { title: format(t.metaTitle, { brand: site.brandName }), robots: { index: false } };
+export function generateMetadata() {
+  return seoMetadata("/dashboard/scans/[id]");
 }
 
 export default async function ScansPage({ params, searchParams }: PageProps<"/[lang]/dashboard/scans/[id]">) {

@@ -1,15 +1,12 @@
-import type { Metadata } from "next";
+import { seoMetadata } from "@/app/_lib/seo";
 import { Suspense } from "react";
-import { format } from "@/modules/i18n";
 import { getMessages } from "@/modules/i18n/server";
 import messages, { type LoginMessages } from "@/messages/login";
 import { SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
-import { site } from "@/app/_lib/site";
 import { LoginForm } from "./login-form";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const t = await getMessages(messages);
-  return { title: format(t.meta.title, { brand: site.brandName }), robots: { index: false } };
+export function generateMetadata() {
+  return seoMetadata("/login");
 }
 
 export default async function LoginPage({ searchParams }: PageProps<"/[lang]/login">) {
