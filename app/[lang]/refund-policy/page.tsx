@@ -1,13 +1,17 @@
 import type { Metadata } from "next";
+import { localizedAlternates } from "@/modules/i18n";
+import { getLocale } from "@/modules/i18n/server";
 import Link from "next/link";
 import { formatLegalDate, LegalPage } from "@/app/_components/legal-page";
 import { site } from "@/app/_lib/site";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  return {
   title: `Refund policy | ${site.brandName}`,
   description: "If your code does not work because of us and we cannot fix it, you get your money back.",
-  alternates: { canonical: "/refund-policy" },
-};
+  alternates: localizedAlternates(await getLocale(), "/refund-policy"),
+  };
+}
 
 export default function RefundPolicyPage() {
   return (

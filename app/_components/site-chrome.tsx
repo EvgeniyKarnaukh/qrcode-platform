@@ -1,10 +1,12 @@
 import Link from "next/link";
-import consentMessages from "@/messages/consent";
 import { CookieSettingsButton } from "./consent/settings-button";
 import type { ReactNode } from "react";
-// Footer is shared with client components, so it cannot read the page language yet: English for now.
-import chrome from "@/messages/site-chrome/en";
+import chromeMessages from "@/messages/site-chrome";
+import consentMessages from "@/messages/consent";
 import reportMessages from "@/messages/report";
+import { format, href, LOCALES, LOCALE_NAMES } from "@/modules/i18n";
+import { getLocale, getMessages } from "@/modules/i18n/server";
+import { LanguageSwitcher } from "./language-switcher";
 import { site } from "../_lib/site";
 
 export function LogoMark() {
@@ -19,71 +21,62 @@ export function LogoMark() {
   );
 }
 
-export const navLinkClass = "px-3 py-2.5 font-medium text-ink no-underline hover:text-evergreen";
+export { navLinkClass } from "./chrome-classes";
 
-export function SiteHeader({ children }: { children?: ReactNode }) {
+const languageOptions = LOCALES.map((lang) => ({
+  lang,
+  label: LOCALE_NAMES[lang],
+  href: href(lang, "/"),
+}));
+
+export async function SiteHeader({ children, legal = false }: { children?: ReactNode; legal?: boolean }) {
+  const [locale, t] = await Promise.all([getLocale(), getMessages(chromeMessages)]);
   return (
     <header className="border-b border-line">
       <nav
-        aria-label="Main"
-        className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-4 px-6 py-4"
+        aria-label={t.main}
+        className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-x-2 gap-y-3 px-6 py-4"
       >
-        <Link href="/" className="flex items-center gap-2.5 text-ink no-underline">
+        <Link href={href(locale, "/")} prefetch={false} className="flex items-center gap-2.5 text-ink no-underline">
           <LogoMark />
           <span className="font-display text-lg font-semibold">{site.brandName}</span>
         </Link>
-        <div className="flex flex-wrap items-center gap-2">{children}</div>
+        {children ? <div className="order-last flex flex-wrap items-center gap-2 sm:order-none">{children}</div> : null}
+        <LanguageSwitcher locale={locale} label={t.language} options={languageOptions} />
       </nav>
+      {legal && locale !== "en" ? <p className="mx-auto max-w-[1200px] px-6 pb-3 text-sm text-muted">{t.legalNotice}</p> : null}
     </header>
   );
 }
 
-export const LEGAL_LINKS = [
-  { href: "/terms", label: "Terms" },
-  { href: "/refund-policy", label: "Refund policy" },
-  { href: "/privacy", label: "Privacy" },
-] as const;
-
-export function SiteFooter({ tagline = "Paid codes keep working even if you stop paying us." }: { tagline?: string }) {
+export async function SiteFooter({ tagline }: { tagline?: string }) {
+  const [locale, t, report, consent] = await Promise.all([getLocale(), getMessages(chromeMessages), getMessages(reportMessages), getMessages(consentMessages)]);
   const { legal } = site;
+  const links = [
+    { path: "/terms", label: t.footer.terms },
+    { path: "/refund-policy", label: t.footer.refund },
+    { path: "/privacy", label: t.footer.privacy },
+  ];
   return (
     <footer className="mt-auto border-t border-line">
       <div className="mx-auto flex max-w-[1200px] flex-col gap-4 px-6 py-8 text-sm text-muted">
         <div className="flex flex-wrap justify-between gap-x-6 gap-y-3">
-          <span>{tagline}</span>
-          <nav aria-label="About us" className="flex flex-wrap gap-x-5 gap-y-2">
-            <Link href="/codex" className="text-muted underline-offset-4 hover:text-ink">
-              {chrome.footer.codex}
-            </Link>
-            <Link href="/support" className="text-muted underline-offset-4 hover:text-ink">
-              {chrome.footer.support}
-            </Link>
-            {LEGAL_LINKS.map((link) => (
-              <Link key={link.href} href={link.href} className="text-muted underline-offset-4 hover:text-ink">
-                {link.label}
-              </Link>
+          <span>{tagline ?? t.footer.tagline}</span>
+          <nav aria-label={t.about} className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <Link href={href(locale, "/codex")} prefetch={false} className="text-muted underline-offset-4 hover:text-ink">{t.footer.codex}</Link>
+            <Link href={href(locale, "/support")} prefetch={false} className="text-muted underline-offset-4 hover:text-ink">{t.footer.support}</Link>
+            {links.map((link) => (
+              <Link key={link.path} href={href(locale, link.path)} prefetch={false} className="text-muted underline-offset-4 hover:text-ink">{link.label}</Link>
             ))}
-            <CookieSettingsButton label={consentMessages.en.footer} />
-            <a href={`mailto:${site.supportEmail}`} className="text-muted underline-offset-4 hover:text-ink">
-              Contact
-            </a>
-            <Link href="/report" className="text-muted underline-offset-4 hover:text-ink">
-              {reportMessages.en.footerLink}
-            </Link>
+            <CookieSettingsButton label={consent.footer} />
+            <a href={`mailto:${site.supportEmail}`} className="text-muted underline-offset-4 hover:text-ink">{t.footer.contact}</a>
+            <Link href={href(locale, "/report")} prefetch={false} className="text-muted underline-offset-4 hover:text-ink">{report.footerLink}</Link>
           </nav>
         </div>
-        <p>
-          {site.brandName} is operated by {legal.name}, registered in Ireland, company number {legal.croNumber}, VAT{" "}
-          {legal.vatNumber}. Registered office: {legal.registeredOffice}.
-        </p>
+        <p>{format(t.legal, { brand: site.brandName, company: legal.name, cro: legal.croNumber, vat: legal.vatNumber, office: legal.registeredOffice })}</p>
       </div>
     </footer>
   );
 }
 
-export const buttonPrimary =
-  "inline-flex min-h-13 cursor-pointer items-center justify-center rounded-control bg-evergreen px-6 font-semibold text-white no-underline hover:bg-evergreen-deep disabled:cursor-not-allowed disabled:opacity-50";
-export const buttonSecondary =
-  "inline-flex min-h-12 cursor-pointer items-center justify-center rounded-control border border-line-strong bg-surface px-5 font-medium text-ink no-underline hover:border-ink disabled:cursor-not-allowed disabled:opacity-50";
-export const inputClass =
-  "min-h-14 w-full rounded-control border border-line-strong bg-surface px-4 text-[17px] text-ink placeholder:text-muted aria-[invalid=true]:border-2 aria-[invalid=true]:border-alert";
+export { buttonPrimary, buttonSecondary, inputClass } from "./chrome-classes";

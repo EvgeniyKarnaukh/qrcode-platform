@@ -1,6 +1,6 @@
 "use client";
 
-import { buttonSecondary } from "@/app/_components/site-chrome";
+import { buttonSecondary } from "@/app/_components/chrome-classes";
 
 export function PrintButton({ label }: { label: string }) {
   return (

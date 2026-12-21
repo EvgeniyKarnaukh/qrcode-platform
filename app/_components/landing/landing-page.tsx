@@ -3,8 +3,8 @@ import Link from "next/link";
 import landingCatalog, { type LandingContent, type LandingMessages, type LandingSlug } from "@/messages/landing";
 import generatorCatalog from "@/messages/generator";
 import codeStyle from "@/messages/code-style";
-import { getMessages } from "@/modules/i18n/server";
-import { languageAlternates } from "@/modules/i18n";
+import { getHref, getLocale, getMessages } from "@/modules/i18n/server";
+import { href, localizedAlternates } from "@/modules/i18n";
 import { site } from "../../_lib/site";
 import { FreeGenerator, ShieldIcon } from "../free-generator";
 import { isKind } from "../generator/kinds";
@@ -17,11 +17,6 @@ function page(landing: LandingMessages, slug: LandingSlug): LandingContent {
   return landing.pages[slug];
 }
 
-/** Language versions of a landing page (hreflang), from the languages the site speaks. */
-function languages(slug: LandingSlug): Record<string, string> {
-  return languageAlternates(landingPath(slug));
-}
-
 export async function landingMetadata(slug: LandingSlug): Promise<Metadata> {
   const content = page(await getMessages(landingCatalog), slug);
   const title = `${fill(content.title)} | ${site.brandName}`;
@@ -29,7 +24,7 @@ export async function landingMetadata(slug: LandingSlug): Promise<Metadata> {
   return {
     title,
     description,
-    alternates: { canonical: landingPath(slug), languages: languages(slug) },
+    alternates: localizedAlternates(await getLocale(), landingPath(slug)),
     openGraph: { title, description, url: landingPath(slug), siteName: site.brandName, type: "website" },
     twitter: { card: "summary", title, description },
   };
@@ -81,7 +76,7 @@ function structuredData(landing: LandingMessages, slug: LandingSlug, content: La
 
 /** Links to every landing page, grouped. Used on landing pages and the home page. */
 export async function LandingDirectory({ current }: { current?: LandingSlug }) {
-  const landing = await getMessages(landingCatalog);
+  const [landing, to] = await Promise.all([getMessages(landingCatalog), getHref()]);
   const groups: { heading: string; slugs: LandingSlug[] }[] = [
     { heading: landing.typesHeading, slugs: LANDING_SLUGS.filter((slug) => page(landing, slug).group === "type") },
     { heading: landing.usesHeading, slugs: LANDING_SLUGS.filter((slug) => page(landing, slug).group === "use") },
@@ -96,7 +91,7 @@ export async function LandingDirectory({ current }: { current?: LandingSlug }) {
             {group.slugs.map((slug) => (
               <li key={slug}>
                 <Link
-                  href={landingPath(slug)}
+                  href={to(landingPath(slug))}
                   aria-current={slug === current ? "page" : undefined}
                   className="flex min-h-12 items-center rounded-control border border-line bg-surface px-4 font-medium text-ink no-underline hover:border-ink aria-[current=page]:border-ink aria-[current=page]:bg-ground"
                 >
@@ -112,10 +107,11 @@ export async function LandingDirectory({ current }: { current?: LandingSlug }) {
 }
 
 export async function LandingPage({ slug }: { slug: LandingSlug }) {
-  const [landing, generator, styleMessages] = await Promise.all([
+  const [landing, generator, styleMessages, locale] = await Promise.all([
     getMessages(landingCatalog),
     getMessages(generatorCatalog),
     getMessages(codeStyle),
+    getLocale(),
   ]);
   const content = page(landing, slug);
   const kind = isKind(content.kind) ? content.kind : "website";
@@ -126,10 +122,10 @@ export async function LandingPage({ slug }: { slug: LandingSlug }) {
         <JsonLd key={data["@type"]} data={data} />
       ))}
       <SiteHeader>
-        <Link href="/" className={navLinkClass}>
+        <Link href={href(locale, "/")} className={navLinkClass}>
           {landing.breadcrumbHome}
         </Link>
-        <Link href="/dashboard" className={navLinkClass}>
+        <Link href={href(locale, "/dashboard")} className={navLinkClass}>
           {landing.myCodes}
         </Link>
       </SiteHeader>
@@ -177,7 +173,7 @@ export async function LandingPage({ slug }: { slug: LandingSlug }) {
                 </div>
               </div>
               <Link
-                href="/create"
+                href={href(locale, "/create")}
                 className="inline-flex min-h-12 flex-none items-center justify-center rounded-control bg-evergreen px-5 font-semibold text-white no-underline hover:bg-evergreen-deep"
               >
                 {fill(landing.permanent.cta)}

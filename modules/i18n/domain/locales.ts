@@ -3,12 +3,12 @@
  * English is the default and has no prefix (/create); every other language does (/de/create).
  * To add a language: put it in LOCALES, add its files under messages/<namespace>/, and it goes live.
  */
-export const LOCALES = ["en"] as const;
+export const LOCALES = ["en", "de", "fr", "es"] as const;
 export type Locale = (typeof LOCALES)[number];
 export const DEFAULT_LOCALE: Locale = "en";
 
 /** Names shown in the language switcher, in their own language. */
-export const LOCALE_NAMES: Record<Locale, string> = { en: "English" };
+export const LOCALE_NAMES: Record<Locale, string> = { en: "English", de: "Deutsch", fr: "Français", es: "Español" };
 
 export function isLocale(value: string | undefined | null): value is Locale {
   return typeof value === "string" && (LOCALES as readonly string[]).includes(value);
@@ -37,4 +37,9 @@ export function languageAlternates(path: string): Record<string, string> {
   for (const locale of LOCALES) map[locale] = href(locale, path);
   map["x-default"] = href(DEFAULT_LOCALE, path);
   return map;
+}
+
+/** Canonical and language links for a page in the current locale. */
+export function localizedAlternates(locale: Locale, path: string) {
+  return { canonical: href(locale, path), languages: languageAlternates(path) };
 }

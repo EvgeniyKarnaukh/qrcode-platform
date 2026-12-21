@@ -1,13 +1,17 @@
 import type { Metadata } from "next";
+import { localizedAlternates } from "@/modules/i18n";
+import { getLocale } from "@/modules/i18n/server";
 import Link from "next/link";
 import { formatLegalDate, LegalPage } from "@/app/_components/legal-page";
 import { site } from "@/app/_lib/site";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  return {
   title: `Terms of service | ${site.brandName}`,
   description: `The terms for using ${site.brandName}: free codes, permanent codes, packs, Business and Agency plans, the API and what we promise.`,
-  alternates: { canonical: "/terms" },
-};
+  alternates: localizedAlternates(await getLocale(), "/terms"),
+  };
+}
 
 export default function TermsPage() {
   const { legal } = site;

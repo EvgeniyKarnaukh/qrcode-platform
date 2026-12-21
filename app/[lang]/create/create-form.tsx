@@ -2,10 +2,13 @@
 
 import Link from "next/link";
 import { useActionState, useState } from "react";
-import { plural, type Locale } from "@/modules/i18n";
+import { format, formatParts, href, plural, type Locale } from "@/modules/i18n";
+import type en from "@/messages/site/en";
+import type { Messages } from "@/modules/i18n";
+type SiteMessages = Messages<typeof en>;
 import type { PacksMessages } from "@/messages/packs";
 import { createWithCredit, startCheckout, type CreateState, type CreditState } from "./actions";
-import { buttonPrimary, buttonSecondary, inputClass } from "@/app/_components/site-chrome";
+import { buttonPrimary, buttonSecondary, inputClass } from "@/app/_components/chrome-classes";
 import { CodeStyleField } from "@/app/_components/style/code-style-field";
 import type { CodeStyleMessages } from "@/messages/code-style";
 import type { GeneratorMessages } from "@/messages/generator";
@@ -16,11 +19,11 @@ import type { ContentIssue } from "./actions";
 /** Fields of one kind only, so the server never gets the others. */
 const contentJson = (kind: Kind, input: GeneratorInput) => JSON.stringify(kind === "website" ? {} : { [kind]: input[kind] });
 
-function contentIssueText(issue: ContentIssue | undefined, m: GeneratorMessages): string | undefined {
+function contentIssueText(issue: ContentIssue | undefined, m: GeneratorMessages, copy: SiteMessages["formUi"]["contentErrors"]): string | undefined {
   if (!issue) return undefined;
-  if (issue === "empty") return "Fill in what the code should show.";
-  if (issue === "too-long") return "This is too long for one code. Shorten the text.";
-  if (issue === "unsafe") return "Google lists this website as unsafe, so we cannot put it on a code.";
+  if (issue === "empty") return copy.empty;
+  if (issue === "too-long") return copy["too-long"];
+  if (issue === "unsafe") return copy.unsafe;
   return issueText(issue, m);
 }
 
@@ -33,12 +36,16 @@ export interface CreditOption {
 
 export function CreateForm({
   price,
+  copy,
+  locale,
   styleMessages,
   sampleText,
   credits,
   generator,
 }: {
   price: string;
+  copy: SiteMessages["formUi"];
+  locale: Locale;
   styleMessages: CodeStyleMessages;
   sampleText: string;
   credits?: CreditOption;
@@ -53,7 +60,7 @@ export function CreateForm({
   const creditError = credit.issue ? credits?.t.destination[credit.issue] : credit.error ? credits?.t.errors[credit.error] : undefined;
   // Show whichever form action ran last with a problem.
   const state = creditError ? { error: creditError, destination: credit.destination, name: credit.name } : paid;
-  const contentIssue = contentIssueText(credit.contentIssue ?? paid.contentIssue, generator);
+  const contentIssue = contentIssueText(credit.contentIssue ?? paid.contentIssue, generator, copy.contentErrors);
   return (
     <form action={action} className="flex flex-col gap-5" noValidate>
       <fieldset className="flex flex-col gap-2.5">
@@ -77,20 +84,20 @@ export function CreateForm({
       <input type="hidden" name="content" value={contentJson(kind, input)} />
       {kind !== "website" ? (
         <div className="flex flex-col gap-4">
-          <TypeForm kind={kind} input={input} onChange={setInput} issue={outcome && "issue" in outcome ? outcome.issue : null} m={generator} />
+          <TypeForm kind={kind} input={input} onChange={setInput} issue={outcome && "issue" in outcome ? outcome.issue : null} m={kind === "text" ? { ...generator, fields: { ...generator.fields, text: { ...generator.fields.text, hint: generator.paidTextHint } } } : generator} />
           {contentIssue ? (
             <span className="text-sm text-alert" role="status">
               {contentIssue}
             </span>
           ) : null}
-          <span className="text-sm text-muted">
-            The code opens a simple page with this content. You can change it any time after printing.
+          <span data-testid="paid-content-help" className="text-sm text-muted">
+            {copy.contentHelp}
           </span>
         </div>
       ) : (
       <div className="flex flex-col gap-2">
         <label htmlFor="destination" className="text-sm font-medium">
-          Link the code opens
+          {copy.link}
         </label>
         <input
           id="destination"
@@ -106,7 +113,7 @@ export function CreateForm({
           className={inputClass}
         />
         <span id="destination-help" className={`text-sm ${state.error ? "text-alert" : "text-muted"}`} role="status">
-          {state.error ?? "You can change it any time after printing."}
+          {state.error ?? copy.linkHelp}
         </span>
       </div>
       )}
@@ -117,17 +124,17 @@ export function CreateForm({
       ) : null}
       <div className="flex flex-col gap-2">
         <label htmlFor="name" className="text-sm font-medium">
-          Name (optional)
+          {copy.name}
         </label>
         <input
           id="name"
           name="name"
           maxLength={120}
-          placeholder="Table cards, Dublin"
+          placeholder={copy.example}
           defaultValue={state.name}
           className={inputClass}
         />
-        <span className="text-sm text-muted">Only you see it, in your dashboard.</span>
+        <span className="text-sm text-muted">{copy.private}</span>
       </div>
       <div className="border-t border-line pt-5">
         <CodeStyleField name="style" sampleText={sampleText} t={styleMessages} note={styleMessages.sampleNote} />
@@ -143,16 +150,10 @@ export function CreateForm({
             className="mt-0.5 size-5 flex-none accent-evergreen"
           />
           <span>
-            Deliver my code right away. I understand the 14-day statutory withdrawal right ends once it is delivered.
-            I accept the{" "}
-            <Link href="/terms" className="text-evergreen-deep underline underline-offset-4">
-              Terms
-            </Link>{" "}
-            and the{" "}
-            <Link href="/refund-policy" className="text-evergreen-deep underline underline-offset-4">
-              refund policy
-            </Link>
-            .
+            {formatParts(copy.consent, {
+              terms: <Link key="terms" href={href(locale, "/terms")} className="text-evergreen-deep underline underline-offset-4">{copy.terms}</Link>,
+              refund: <Link key="refund" href={href(locale, "/refund-policy")} className="text-evergreen-deep underline underline-offset-4">{copy.refund}</Link>,
+            })}
           </span>
         </label>
         {state.consentError && (
@@ -174,10 +175,10 @@ export function CreateForm({
         disabled={pending || creditPending}
         className={credits && credits.count > 0 ? buttonSecondary : buttonPrimary}
       >
-        {pending ? "Opening secure payment…" : `Pay ${price} and get my code`}
+        {pending ? copy.opening : format(copy.pay, { price })}
       </button>
       <p className="text-sm text-muted">
-        One-time payment, VAT included. Card, Apple Pay or Google Pay through Stripe. No subscription.
+        {copy.payment}
       </p>
     </form>
   );

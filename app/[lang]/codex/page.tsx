@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { format, formatDate, languageAlternates } from "@/modules/i18n";
+import { format, formatDate, localizedAlternates } from "@/modules/i18n";
 import { getHref, getLocale, getMessages } from "@/modules/i18n/server";
 import messages from "@/messages/codex";
 import { buttonPrimary, buttonSecondary, navLinkClass, SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
@@ -12,7 +12,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: page.metaTitle,
     description: page.metaDescription,
-    alternates: { canonical: "/codex", languages: languageAlternates("/codex") },
+    alternates: localizedAlternates(await getLocale(), "/codex"),
   };
 }
 

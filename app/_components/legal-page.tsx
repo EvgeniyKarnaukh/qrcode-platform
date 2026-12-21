@@ -1,17 +1,20 @@
 import Link from "next/link";
+import { getHref, getMessages } from "@/modules/i18n/server";
+import siteMessages from "@/messages/site";
 import type { ReactNode } from "react";
 import { navLinkClass, SiteFooter, SiteHeader } from "./site-chrome";
 
 /** Shared frame for Terms, Refund policy and Privacy: readable column, last-updated date. */
-export function LegalPage({ title, updated, children }: { title: string; updated: string; children: ReactNode }) {
+export async function LegalPage({ title, updated, children }: { title: string; updated: string; children: ReactNode }) {
+  const [to, copy] = await Promise.all([getHref(), getMessages(siteMessages)]);
   return (
     <div className="flex min-h-screen flex-col bg-ground">
-      <SiteHeader>
-        <Link href="/" className={navLinkClass}>
-          Free generator
+      <SiteHeader legal>
+        <Link href={to("/")} className={navLinkClass}>
+          {copy.create.free}
         </Link>
-        <Link href="/dashboard" className={navLinkClass}>
-          My codes
+        <Link href={to("/dashboard")} className={navLinkClass}>
+          {copy.create.codes}
         </Link>
       </SiteHeader>
       <main className="mx-auto w-full max-w-[760px] px-6 py-14">

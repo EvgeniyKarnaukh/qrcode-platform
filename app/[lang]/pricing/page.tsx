@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SKUS } from "@/modules/billing";
-import { formatPrice, languageAlternates } from "@/modules/i18n";
+import { formatPrice, localizedAlternates } from "@/modules/i18n";
 import { getHref, getLocale, getMessages } from "@/modules/i18n/server";
 import messages from "@/messages/pricing";
 import type { WaitlistPlan } from "@/modules/marketing";
@@ -14,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: t.meta.title,
     description: t.meta.description,
-    alternates: { canonical: "/pricing", languages: languageAlternates("/pricing") },
+    alternates: localizedAlternates(await getLocale(), "/pricing"),
   };
 }
 
@@ -58,6 +58,7 @@ export default async function PricingPage() {
         </div>
 
         <PlanChooser
+          locale={locale}
           singlePrice={formatPrice(locale, single.amount, single.currency.toUpperCase())}
           packLinks={packLinks(to)}
           hrefs={{ create: to("/create"), privacy: to("/privacy") }}

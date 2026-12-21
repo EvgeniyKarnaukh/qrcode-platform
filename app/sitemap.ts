@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { languageAlternates } from "@/modules/i18n";
+import { href, languageAlternates, LOCALES } from "@/modules/i18n";
 import { site } from "./_lib/site";
 import { landingPath, LANDING_SLUGS } from "./_components/landing/slugs";
 
@@ -29,11 +29,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
     })),
   ];
-  return entries.map(({ path, priority, changeFrequency }) => {
-    const url = `${site.url}${path === "/" ? "/" : path}`;
+  return entries.flatMap(({ path, priority, changeFrequency }) => {
     const languages = Object.fromEntries(
       Object.entries(languageAlternates(path)).map(([lang, href]) => [lang, `${site.url}${href}`]),
     );
-    return { url, priority, changeFrequency, alternates: { languages } };
+    return LOCALES.map((locale) => ({ url: `${site.url}${href(locale, path)}`, priority, changeFrequency, alternates: { languages } }));
   });
 }

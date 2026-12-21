@@ -2,7 +2,7 @@
 
 import { useActionState, useState, useTransition } from "react";
 import type { ApiMessages } from "@/messages/api";
-import { buttonPrimary, buttonSecondary, inputClass } from "@/app/_components/site-chrome";
+import { buttonPrimary, buttonSecondary, inputClass } from "@/app/_components/chrome-classes";
 import {
   createKeyAction,
   createWebhookAction,
