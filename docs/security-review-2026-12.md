@@ -31,7 +31,7 @@ redirect Worker capacity.
 - `pnpm audit --prod`: no known vulnerabilities.
 
 ## Fixed in this change
-- Baseline security headers on every response: HSTS (2 years), `X-Content-Type-Options: nosniff`,
+- Baseline security headers on every response: HSTS (1 year, this host only), `X-Content-Type-Options: nosniff`,
   `Referrer-Policy: strict-origin-when-cross-origin`, `X-Frame-Options: DENY` with
   `frame-ancestors 'none'`, and a Permissions-Policy that turns off camera, microphone, geolocation
   and payment APIs. Before this, any page could be framed (clickjacking on dashboard buttons).
