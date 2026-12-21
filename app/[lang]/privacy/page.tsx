@@ -140,6 +140,13 @@ export default function PrivacyPage() {
         storage with the payment session reference, so the same purchase is not reported to Google twice.
       </p>
 
+      <h2 id="breaches">If something goes wrong</h2>
+      <p>
+        If a security incident puts your personal data at risk, we report it to the Irish Data Protection Commission
+        within 72 hours of becoming aware, as the GDPR requires. If the risk to you is high, we also tell you
+        directly by email without undue delay, with what happened, what it means for you and what we are doing.
+      </p>
+
       <h2>Your rights</h2>
       <p>
         You can ask for a copy of your data, correct it, delete it, restrict or object to its use, or get it in a
