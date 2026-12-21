@@ -1,4 +1,5 @@
 import "server-only";
+import { connection } from "next/server";
 import type Stripe from "stripe";
 import { ensureAccountForEmail } from "@/modules/auth/server";
 import { optionalEnv, serviceSupabase } from "@/modules/core/server";
@@ -184,6 +185,8 @@ async function portalUrl(customer: string, returnUrl: string): Promise<string> {
  * Returns the subscription once Stripe has created it.
  */
 export async function fulfillSubscriptionCheckout(sessionId: string): Promise<CustomerSubscription | null> {
+  // Request-time only: Stripe and the subscription rows read the clock (L-14).
+  await connection();
   let session: Stripe.Checkout.Session;
   try {
     session = await stripe().checkout.sessions.retrieve(sessionId);
