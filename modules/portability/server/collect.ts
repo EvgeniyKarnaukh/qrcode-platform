@@ -1,6 +1,6 @@
 import "server-only";
 import { listOrdersForUser } from "@/modules/billing/server";
-import { listCodesForOwner, shortLinkFor } from "@/modules/codes/server";
+import { searchDashboardCodes, shortLinkFor } from "@/modules/codes/server";
 import { buildAccountExport, type AccountExport } from "../domain/export.ts";
 
 /** Every code (archived too, oldest first) and every order of one account. */
@@ -9,7 +9,7 @@ export async function collectAccountExport(
   siteOrigin: string,
   now = new Date(),
 ): Promise<AccountExport> {
-  const [codes, orders] = await Promise.all([listCodesForOwner(user.id), listOrdersForUser(user.id)]);
+  const [codes, orders] = await Promise.all([searchDashboardCodes(user.id, { q: "", folder: "", tag: "", status: "all" }), listOrdersForUser(user.id)]);
   return buildAccountExport({
     email: user.email,
     now,
@@ -23,6 +23,8 @@ export async function collectAccountExport(
       createdAt: c.createdAt,
       updatedAt: c.updatedAt,
       paidAt: c.paidAt,
+      folder: c.folderName,
+      tags: c.tagNames,
     })),
     orders,
   });

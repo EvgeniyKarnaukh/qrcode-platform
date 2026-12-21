@@ -31,3 +31,5 @@ export {
   pauseCodeForAbuse,
   restorePausedCode,
 } from "./server/moderation.ts";
+export type { OrganizedCode, LabelResult } from "./server/organization.ts";
+export { searchDashboardCodes, accountHasCodes, listCodeLabels, changeCodeLabel, setCodeLabels } from "./server/organization.ts";
