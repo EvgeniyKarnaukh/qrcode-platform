@@ -28,6 +28,11 @@ import { syncSubscription } from "./subscriptions.ts";
  * A failed send throws, so the webhook is retried; Resend drops repeats by key.
  */
 export async function sendRenewalReminder(invoice: Stripe.Invoice, siteOrigin: string): Promise<"sent" | "skipped"> {
+  if (!(invoice.amount_due > 0)) return "skipped";
+  if (!invoice.customer_email) {
+    console.warn("[billing] renewal reminder skipped: upcoming invoice has no customer email");
+    return "skipped";
+  }
   const details = invoice.parent?.subscription_details;
   const subscriptionId = typeof details?.subscription === "string" ? details.subscription : details?.subscription?.id;
   if (!subscriptionId) return "skipped";

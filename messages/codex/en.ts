@@ -38,9 +38,9 @@ const en = {
       steps: [
         "We tell every customer by email and on this site at least 12 months before we stop. Every paid code keeps redirecting to its last link for all of that time.",
         "You can download every code and its link as CSV or JSON at any time, so you always have a full record.",
-        "Short links run on their own domain, ltqr.net, and on Cloudflare's network, separate from this website and its database. They keep working even when this site is down.",
+        "Short links run on their own domain, ltqr.net, and on Cloudflare's network, separate from this website and its database. Link codes keep redirecting even when this site is down; codes that open a hosted page (a contact card, Wi-Fi details, a text) still need this site.",
         "We hand the short link domain and the list of redirects to a company or organisation that commits in writing to keep every paid code working, and we name it in our notice.",
-        "If no one takes it over, we leave every paid code on a fixed, prepaid redirect to its last link for as long as the domain is paid.",
+        "If no one takes it over, we leave every paid link code on a fixed, prepaid redirect to its last link for as long as the domain is paid, and turn every hosted page into a static page served the same way.",
       ],
       status: "Still to do: pay the short link domain 10 years ahead. We will update this page when it is done.",
     },
@@ -61,13 +61,13 @@ const en = {
     renewalReminder: {
       title: "A reminder before every renewal",
       text: "An email before each charge, for companies too.",
-      now: "We have no subscriptions yet, so nothing renews.",
-      next: "Reminder emails before each charge start on day one of the Business and Agency plans.",
+      now: "Business and Agency are not on sale yet, so nothing renews. The reminder email is built and goes out a few days before every charge.",
+      next: "Reminders start with the first Business and Agency subscriptions.",
     },
     easyCancel: {
       title: "Cancel in two clicks",
       text: "No phone calls, no chain of retention offers.",
-      now: "We have no subscriptions yet, so there is nothing to cancel.",
+      now: "Business and Agency are not on sale yet, so there is nothing to cancel.",
       next: "A cancel button in your account from day one of the plans, with no calls and no retention offers.",
     },
     yourCodes: {
@@ -85,7 +85,7 @@ const en = {
     phishing: {
       title: "Protection from phishing",
       text: "Links checked against lists of harmful sites, and a reply to every report within 24 hours.",
-      now: "Every link is checked against Google's list of harmful sites when it is set and again every day. Dynamic codes open only https links, every hosted page has a report link, and a person checks every report within 24 hours.",
+      now: "Every link a code opens is checked against Google's list of harmful sites when it is set and again every day. Dynamic codes open only https links, every hosted page has a report link, and a person checks every report within 24 hours.",
       next: "",
     },
     minimalData: {
