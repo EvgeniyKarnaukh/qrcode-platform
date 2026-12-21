@@ -1,0 +1,23 @@
+{
+  // Uptime monitor: every 5 minutes checks the live site, ltqr.net and a canary code from
+  // Cloudflare, independent of Vercel and of GitHub's best-effort schedule. Emails only when the
+  // state changes (DOWN / RECOVERED). Separate Worker: it can never touch redirects.
+  // The GitHub workflow .github/workflows/monitor.yml stays as the outside backup and also checks
+  // that this Worker ran in the last 30 minutes (GET /status).
+  // Secrets (set by .github/workflows/deploy-monitor.yml): RESEND_API_KEY, OPS_ALERT_EMAIL,
+  // CANARY_SLUG, CANARY_LOCATION. Runbook: docs/runbook.md.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "qrcode-monitor",
+  "account_id": "cdf3567f0ffad0ba625c4c50fb814836",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  // Check the sites over the public internet, the same way customers reach them.
+  "compatibility_flags": ["global_fetch_strictly_public"],
+  "observability": { "enabled": true },
+  "workers_dev": true,
+  "vars": { "SITE_URL": "https://lifetimeqrcode.com", "SHORT_URL": "https://ltqr.net" },
+  "triggers": { "crons": ["*/5 * * * *"] },
+  // Free plan: 1,000 KV writes a day for the whole account (shared with edge sync). This Worker
+  // writes only on a change of state or a 15-minute heartbeat: about 100 a day.
+  "kv_namespaces": [{ "binding": "STATE", "id": "9b75e4c51d2d4783b3bd3930e99249a7" }]
+}

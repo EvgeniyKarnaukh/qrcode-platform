@@ -7,7 +7,8 @@ working** (ADR 0003). Fix the site second, everything else third.
 
 | Signal | Where it comes from | Reaches |
 | --- | --- | --- |
-| Uptime monitor fails (site, `/api/health`, `ltqr.net/__health`, canary code) | `.github/workflows/monitor.yml`, every 10 min, 3 tries 20 s apart | GitHub email on each failed run (to whoever last edited the workflow's schedule); our email once on DOWN and once on RECOVERED if `RESEND_API_KEY` + `OPS_ALERT_EMAIL` are GitHub secrets |
+| Uptime monitor fails (site, `/api/health`, `ltqr.net/__health`, canary code) | Cloudflare monitor Worker `workers/monitor`, Cron every 5 min, 3 tries 20 s apart; state in KV `qrcode-monitor-state`, `GET /status` on its workers.dev address | our email once on DOWN and once on RECOVERED (Worker secrets `RESEND_API_KEY`, `OPS_ALERT_EMAIL`) |
+| Same checks from outside Cloudflare, plus "monitor Worker ran in the last 30 min" | `.github/workflows/monitor.yml`, every 10 min, 3 tries 20 s apart | GitHub email on each failed run (to whoever last edited the workflow's schedule); our email once on DOWN and once on RECOVERED if `RESEND_API_KEY` + `OPS_ALERT_EMAIL` are GitHub secrets |
 | KV write failed, queue stuck, nightly reconcile drift | `modules/codes/server/edge-jobs.ts` → `alertOps` | `OPS_ALERT_EMAIL` (Vercel env) |
 | Stripe webhook handler failed | `app/api/stripe/webhook` → `alertOps`; Stripe also emails after repeated failures | `OPS_ALERT_EMAIL` |
 | Abuse report, auto-pause, daily safety digest | `modules/safety` | `SAFETY_ALERT_EMAIL` |
@@ -15,7 +16,10 @@ working** (ADR 0003). Fix the site second, everything else third.
 
 Set up once: repo variables `MONITOR_CANARY_SLUG` (a real paid code kept for monitoring) and
 `MONITOR_CANARY_LOCATION` (copy the `Location` from `curl -sI https://ltqr.net/<slug>`), and repo secrets
-`RESEND_API_KEY`, `OPS_ALERT_EMAIL`. Limits: GitHub may start scheduled runs a few minutes late, and
+`RESEND_API_KEY`, `OPS_ALERT_EMAIL`. The workflow "Deploy monitor worker" copies them into the
+monitor Worker on every change to `workers/monitor/**` (or run it by hand). A real outage usually
+brings two emails (Worker and GitHub); only the GitHub one means Cloudflare itself may be the problem.
+Limits: GitHub may start scheduled runs a few minutes late, and
 pauses schedules after 60 days without commits; `/api/health` also fails when the nightly reconcile
 is over 26 h old (a real problem, not an outage of codes).
 A Stripe webhook failure alerts once per event (attempts in its first 15 minutes), not per retry.

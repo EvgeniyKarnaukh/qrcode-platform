@@ -1,0 +1,75 @@
+name: Deploy monitor worker
+
+# Uptime monitor on Cloudflare (workers/monitor): a Cron every 5 minutes, independent of Vercel.
+# A separate Worker with no route, so a deploy here can never touch redirects on ltqr.net.
+# Runbook: docs/runbook.md
+on:
+  push:
+    branches: [main]
+    paths:
+      - "workers/monitor/**"
+      - ".github/workflows/deploy-monitor.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-monitor
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: node --test "workers/monitor/src/**/*.test.ts"
+      - run: pnpm --filter ./workers/monitor typecheck
+      # Logs of this public repository are public: keep the workers.dev address out of them.
+      - name: Deploy
+        id: deploy
+        shell: bash
+        working-directory: workers/monitor
+        run: |
+          set -o pipefail
+          if ! pnpm exec wrangler deploy > deploy.log 2>&1; then
+            sed -E 's#https://[a-z0-9.-]+\.workers\.dev#https://***.workers.dev#g' deploy.log
+            exit 1
+          fi
+          url=$(grep -oE 'https://[a-z0-9.-]+\.workers\.dev' deploy.log | head -1 || true)
+          if [ -n "$url" ]; then echo "::add-mask::$url"; fi
+          echo "Deployed qrcode-monitor"
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      - name: Secrets
+        working-directory: workers/monitor
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          OPS_ALERT_EMAIL: ${{ secrets.OPS_ALERT_EMAIL }}
+          CANARY_SLUG: ${{ vars.MONITOR_CANARY_SLUG }}
+          CANARY_LOCATION: ${{ vars.MONITOR_CANARY_LOCATION }}
+        run: |
+          for name in RESEND_API_KEY OPS_ALERT_EMAIL CANARY_SLUG CANARY_LOCATION; do
+            value="${!name}"
+            if [ -z "$value" ]; then echo "::warning::$name is empty; not set on the monitor Worker"; continue; fi
+            printf '%s' "$value" | pnpm exec wrangler secret put "$name"
+          done
+      - name: Status endpoint answers
+        run: |
+          base="${{ steps.deploy.outputs.url }}"
+          if [ -z "$base" ]; then echo "No workers.dev URL in deploy output; skipping"; exit 0; fi
+          for i in 1 2 3 4 5 6; do
+            if curl -fsS -o /dev/null "$base/status"; then echo "/status answers 200"; exit 0; fi
+            sleep 10
+          done
+          echo "::error::the monitor's /status did not answer 200"
+          exit 1
