@@ -5,6 +5,7 @@ import {
   isOpenSubscriptionStatus,
   monthsInPeriod,
   planFromLookupKey,
+  renewalReminder,
   SUBSCRIPTION_PLANS,
   SUBSCRIPTION_PRICES,
 } from "./subscriptions.ts";
@@ -64,4 +65,20 @@ test("a broken limit adds no codes instead of throwing", () => {
 test("a second checkout is blocked while a subscription is still open", () => {
   for (const s of ["active", "trialing", "past_due", "incomplete", "unpaid", "paused"]) assert.ok(isOpenSubscriptionStatus(s));
   for (const s of ["canceled", "incomplete_expired"]) assert.ok(!isOpenSubscriptionStatus(s));
+});
+
+test("a renewal reminder goes out once per planned charge, only when money will be taken", () => {
+  const base = { subscriptionId: "sub_1", status: "active", cancelAtPeriodEnd: false, amountDue: 2900, currency: "eur", chargeAt: 1798761600 };
+  assert.deepEqual(renewalReminder(base), {
+    key: "renewal-sub_1-1798761600",
+    chargeAt: "2027-01-01T00:00:00.000Z",
+    amount: 2900,
+    currency: "eur",
+  });
+  assert.equal(renewalReminder({ ...base, cancelAtPeriodEnd: true }), null);
+  assert.equal(renewalReminder({ ...base, status: "canceled" }), null);
+  assert.equal(renewalReminder({ ...base, status: "paused" }), null);
+  assert.equal(renewalReminder({ ...base, amountDue: 0 }), null);
+  assert.equal(renewalReminder({ ...base, chargeAt: null }), null);
+  assert.ok(renewalReminder({ ...base, status: "past_due" }));
 });
