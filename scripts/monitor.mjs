@@ -6,7 +6,8 @@
  *
  * Each check retries 3 times, 20 s apart, so one slow answer never wakes anyone.
  * Env: SITE_URL (default https://lifetimeqrcode.com), SHORT_URL (default https://ltqr.net),
- * MONITOR_CANARY_SLUG + MONITOR_CANARY_LOCATION (optional: a real code that must redirect there).
+ * MONITOR_CANARY_SLUG + MONITOR_CANARY_LOCATION (optional: a real code that must redirect there),
+ * MONITOR_WORKER_URL (optional: the Cloudflare monitor Worker, checked for a recent run).
  */
 const SITE = (process.env.SITE_URL || "https://lifetimeqrcode.com").replace(/\/+$/, "");
 const SHORT = (process.env.SHORT_URL || "https://ltqr.net").replace(/\/+$/, "");
@@ -42,6 +43,20 @@ const checks = [
     },
   },
 ];
+
+// The Cloudflare monitor Worker (workers/monitor) runs every 5 minutes; warn if it stopped.
+const MONITOR_WORKER_URL = (process.env.MONITOR_WORKER_URL || "").replace(/\/+$/, "");
+if (MONITOR_WORKER_URL) {
+  checks.push({
+    name: "Cloudflare monitor Worker ran in the last 20 minutes",
+    run: async () => {
+      const res = await get(`${MONITOR_WORKER_URL}/status`);
+      const body = await res.json().catch(() => null);
+      const age = body?.lastRun ? Date.now() - Date.parse(body.lastRun) : Infinity;
+      return res.status === 200 && age < 20 * 60_000 ? null : `HTTP ${res.status}, last run ${body?.lastRun ?? "never"}`;
+    },
+  });
+}
 
 if (SLUG && LOCATION) {
   checks.push({

@@ -1,0 +1,14 @@
+{
+  "name": "@qrcode-platform/monitor-worker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20251101.0",
+    "typescript": "^5",
+    "wrangler": "^4"
+  }
+}

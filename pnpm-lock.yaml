@@ -64,6 +64,18 @@ importers:
         specifier: ^5
         version: 5.9.3
 
+  workers/monitor:
+    devDependencies:
+      '@cloudflare/workers-types':
+        specifier: ^4.20251101.0
+        version: 4.20260702.1
+      typescript:
+        specifier: ^5
+        version: 5.9.3
+      wrangler:
+        specifier: ^4
+        version: 4.169.0(@cloudflare/workers-types@4.20260702.1)(@types/node@20.19.43)
+
   workers/redirect:
     devDependencies:
       '@cloudflare/workers-types':
