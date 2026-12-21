@@ -33,12 +33,12 @@ How to read it:
 | L-02 | Stripe subscriptions Business/Agency, portal, webhooks, multi-currency | claude | done | L-01 | 23 Dec | |
 | L-03 | Workspaces (agencies): teams, roles, clients, code transfer | claude | done | L-01 | 25 Dec | #27 |
 | L-04 | Public API v1: keys, limits, docs, scan webhooks | claude | done | L-01, L-03 | 26 Dec | #28 |
-| L-05 | Paid dynamic codes of every type (vCard, text, etc. via hosted page) | claude | in-review | — | 24 Dec | #29 |
+| L-05 | Paid dynamic codes of every type (vCard, text, etc. via hosted page) | claude | done | — | 24 Dec | #29 |
 | L-06 | Language prefix in Stripe return URLs and dashboard links | claude | queued | C-02 | 23 Dec | |
 | L-07 | Logos and print files in Cloudflare R2 | claude | queued | founder: R2 bucket | 24 Dec | |
-| L-08 | Monitoring, alerts, incident runbook | claude | in-review | — | 24 Dec | #30 |
+| L-08 | Monitoring, alerts, incident runbook | claude | done | — | 24 Dec | #30 |
 | L-09 | Codex rules: honest statuses, analytics switch, ltqr.net handover plan | claude | queued | — | 26 Dec | |
-| L-10 | Legal texts for subscriptions, cookies, DPA; one support promise | claude | in-review | founder: wording | 26 Dec | #31 |
+| L-10 | Legal texts for subscriptions, cookies, DPA; one support promise | claude | done | founder: wording | 26 Dec | #31 |
 | L-11 | Security review and load test on staging | claude | queued | L-04 | 27 Dec | |
 | L-12 | Production: Supabase Pro, live Stripe, regression, go/no-go | claude | queued | founder: spend 28–30 Dec | 30 Dec | |
 | L-13 | Custom domain for customers (stretch) | claude | queued | L-03 | 28 Dec | |
@@ -112,6 +112,18 @@ How to read it:
   `language-switcher.tsx` pulls `@/modules/i18n` into the client bundle (pass ready-made URLs from the
   server, keep the client part minimal); the switcher renders twice (header and footer). Add CI
   Lighthouse numbers for all 5 pages to "Round 3".
+- **Review (round 3):** the branch had conflicts with `main` (L-03, L-04, L-05, L-10 landed), so CI
+  never ran on 1f6178b. Claude merged `main` into the branch (commit d70f821): your localized chrome
+  and catalogs are kept, `main`'s content types, workspaces and legal text are kept. Pull the branch
+  first (`git pull`), do not rebase. Still to do on the same branch:
+  1. `pnpm test` fails: `catalogs.test.ts` needs de, fr, es for the new namespaces `messages/api`,
+     `messages/hosted`, `messages/workspaces` (same quality bar as round 2).
+  2. Move the English strings that came with L-05 into catalogs and translate them:
+     `app/[lang]/create/create-form.tsx` (`contentIssueText` texts, "The code opens a simple page…"),
+     `app/[lang]/create/done/page.tsx` (text for non-link codes, "Paid. Thank you!", "Sign in"),
+     `app/[lang]/dashboard/code-card.tsx` ("Change content").
+  3. CI must be fully green (check, e2e, Lighthouse ≥ 0.95 and LCP ≤ 2500 ms on all 5 pages). Add the
+     CI numbers to "Round 4" in the report.
 
 ### C-03 · Dashboard search, folders and tags
 - **Owner:** codex · **Status:** queued · **Plan:** Т06 · **Due:** 23 Dec
