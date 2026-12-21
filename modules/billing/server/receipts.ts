@@ -2,6 +2,7 @@ import "server-only";
 import emailMessages from "@/messages/emails/en";
 import { getCodeById, shortLinkPartsFor } from "@/modules/codes/server";
 import { serviceSupabase } from "@/modules/core/server";
+import { DEFAULT_LOCALE, href, isLocale } from "@/modules/i18n";
 import { renderPurchaseEmail } from "@/modules/notifications";
 import { encodeMonochromePng, sendEmail } from "@/modules/notifications/server";
 import { createMatrix, matrixToSvg, QUIET_ZONE } from "@/modules/qr-render";
@@ -49,8 +50,11 @@ export async function issueReceipt(orderId: string): Promise<string | null> {
   return (data as string | null) ?? null;
 }
 
-const signInUrl = (origin: string, email: string, next: string) =>
-  `${origin}/login?email=${encodeURIComponent(email)}&next=${encodeURIComponent(next)}`;
+/** Sign-in link that lands on `next`, both in the language the buyer used at checkout. */
+const signInUrl = (origin: string, email: string, next: string, lang: string) => {
+  const locale = isLocale(lang) ? lang : DEFAULT_LOCALE;
+  return `${origin}${href(locale, "/login")}?email=${encodeURIComponent(email)}&next=${encodeURIComponent(href(locale, next))}`;
+};
 
 export type PurchaseEmailResult = "sent" | "already-sent" | "not-paid" | "busy" | "skipped";
 
@@ -98,12 +102,13 @@ export async function sendPurchaseConfirmation(sessionId: string, siteOrigin: st
 async function buildPurchaseEmail(order: OrderRow, receipt: Receipt, origin: string) {
   const common = {
     messages: emailMessages,
-    locale: order.locale || "en",
+    // Email texts are English until they are translated, so numbers and dates match them.
+    locale: "en",
     siteUrl: origin,
     supportEmail: SELLER.email,
     seller: SELLER,
     receipt,
-    receiptUrl: signInUrl(origin, receipt.buyer.email, `/dashboard/receipts/${order.id}`),
+    receiptUrl: signInUrl(origin, receipt.buyer.email, `/dashboard/receipts/${order.id}`, order.locale),
   };
 
   if (isPackSku(order.sku)) {
@@ -111,7 +116,7 @@ async function buildPurchaseEmail(order: OrderRow, receipt: Receipt, origin: str
       ...common,
       kind: "pack",
       credits: SKUS[order.sku].codes,
-      actionUrl: signInUrl(origin, receipt.buyer.email, "/dashboard/bulk"),
+      actionUrl: signInUrl(origin, receipt.buyer.email, "/dashboard/bulk", order.locale),
     });
     return { ...rendered, attachments: [] };
   }
@@ -133,7 +138,7 @@ async function buildPurchaseEmail(order: OrderRow, receipt: Receipt, origin: str
     // A hosted-page code (ADR 0012) stores Wi-Fi passwords, vCards…: name its kind instead.
     code: { name: code.name, link, destination: code.contentType === "url" ? (code.destination ?? "") : HOSTED_LABEL[code.contentType] ?? "Page" },
     imageSrc: `cid:${file}`,
-    actionUrl: signInUrl(origin, receipt.buyer.email, "/dashboard"),
+    actionUrl: signInUrl(origin, receipt.buyer.email, "/dashboard", order.locale),
   });
   return {
     ...rendered,

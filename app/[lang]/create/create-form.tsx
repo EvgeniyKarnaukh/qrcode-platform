@@ -63,6 +63,7 @@ export function CreateForm({
   const contentIssue = contentIssueText(credit.contentIssue ?? paid.contentIssue, generator, copy.contentErrors);
   return (
     <form action={action} className="flex flex-col gap-5" noValidate>
+      <input type="hidden" name="lang" value={locale} />
       <fieldset className="flex flex-col gap-2.5">
         <legend className="mb-2.5 text-sm font-medium">{generator.kindLegend}</legend>
         <div className="flex flex-wrap gap-2" data-testid="create-kinds">
@@ -164,7 +165,6 @@ export function CreateForm({
       </div>
       {credits && credits.count > 0 ? (
         <>
-          <input type="hidden" name="lang" value={credits.locale} />
           <button type="submit" formAction={creditAction} disabled={pending || creditPending} className={buttonPrimary}>
             {creditPending ? credits.t.making : plural(credits.locale, credits.count, credits.t.useCredit)}
           </button>

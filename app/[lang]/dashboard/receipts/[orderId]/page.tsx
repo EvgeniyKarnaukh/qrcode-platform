@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import emailCatalog from "@/messages/emails";
 import receiptCatalog from "@/messages/receipts";
-import { getLocale, getMessages } from "@/modules/i18n/server";
+import { getHref, getLocale, getMessages } from "@/modules/i18n/server";
 import { getCurrentUser } from "@/modules/auth/server";
 import { getReceiptForUser } from "@/modules/billing/server";
 import { navLinkClass, SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
@@ -17,12 +17,12 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function ReceiptPage({ params }: PageProps<"/[lang]/dashboard/receipts/[orderId]">) {
-  const t = await getMessages(receiptCatalog);
+  const [t, to] = await Promise.all([getMessages(receiptCatalog), getHref()]);
   return (
     <div className="flex min-h-screen flex-col bg-ground print:bg-white">
       <div className="print:hidden">
         <SiteHeader>
-          <Link href="/dashboard/receipts" className={navLinkClass}>
+          <Link href={to("/dashboard/receipts")} className={navLinkClass}>
             {t.backToList}
           </Link>
         </SiteHeader>
@@ -41,9 +41,14 @@ export default async function ReceiptPage({ params }: PageProps<"/[lang]/dashboa
 
 async function Receipt({ params }: { params: PageProps<"/[lang]/dashboard/receipts/[orderId]">["params"] }) {
   const { orderId } = await params;
-  const [t, emailMessages, locale] = await Promise.all([getMessages(receiptCatalog), getMessages(emailCatalog), getLocale()]);
+  const [t, emailMessages, locale, to] = await Promise.all([
+    getMessages(receiptCatalog),
+    getMessages(emailCatalog),
+    getLocale(),
+    getHref(),
+  ]);
   const user = await getCurrentUser();
-  if (!user) redirect(`/login?next=${encodeURIComponent(`/dashboard/receipts/${orderId}`)}`);
+  if (!user) redirect(`${to("/login")}?next=${encodeURIComponent(to(`/dashboard/receipts/${orderId}`))}`);
   const receipt = await getReceiptForUser(orderId, user.id);
   if (!receipt) return <p className="text-muted">{t.notFound}</p>;
   return (

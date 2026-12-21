@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import emailCatalog from "@/messages/emails";
 import receiptCatalog from "@/messages/receipts";
-import { getLocale, getMessages } from "@/modules/i18n/server";
+import { getHref, getLocale, getMessages } from "@/modules/i18n/server";
 import { getCurrentUser } from "@/modules/auth/server";
 import { listReceiptsForUser } from "@/modules/billing/server";
 import { formatMoney, formatReceiptDate, receiptItemLabel } from "@/modules/notifications";
@@ -16,11 +16,11 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function ReceiptsPage() {
-  const t = await getMessages(receiptCatalog);
+  const [t, to] = await Promise.all([getMessages(receiptCatalog), getHref()]);
   return (
     <div className="flex min-h-screen flex-col bg-ground">
       <SiteHeader>
-        <Link href="/dashboard" className={navLinkClass}>
+        <Link href={to("/dashboard")} className={navLinkClass}>
           {t.backToCodes}
         </Link>
       </SiteHeader>
@@ -37,9 +37,14 @@ export default async function ReceiptsPage() {
 }
 
 async function List() {
-  const [t, emailMessages, locale] = await Promise.all([getMessages(receiptCatalog), getMessages(emailCatalog), getLocale()]);
+  const [t, emailMessages, locale, to] = await Promise.all([
+    getMessages(receiptCatalog),
+    getMessages(emailCatalog),
+    getLocale(),
+    getHref(),
+  ]);
   const user = await getCurrentUser();
-  if (!user) redirect("/login?next=/dashboard/receipts");
+  if (!user) redirect(`${to("/login")}?next=${encodeURIComponent(to("/dashboard/receipts"))}`);
   const receipts = await listReceiptsForUser(user.id);
   if (receipts.length === 0) return <p className="text-muted">{t.empty}</p>;
   return (
@@ -55,7 +60,7 @@ async function List() {
           </div>
           <div className="flex items-center gap-4">
             <span className="tabular-nums">{formatMoney(receipt.total, receipt.currency, locale)}</span>
-            <Link href={`/dashboard/receipts/${orderId}`} className={navLinkClass}>
+            <Link href={to(`/dashboard/receipts/${orderId}`)} className={navLinkClass}>
               {t.open}
             </Link>
           </div>

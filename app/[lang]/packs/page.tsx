@@ -71,6 +71,7 @@ export default async function PacksPage({ searchParams }: PageProps<"/[lang]/pac
               </p>
               <PackButton
                 sku={sku}
+                locale={locale}
                 label={format(t.packs.buy, { count: SKUS[sku].codes })}
                 t={{
                   opening: t.packs.opening,

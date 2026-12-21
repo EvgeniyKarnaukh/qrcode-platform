@@ -34,7 +34,7 @@ How to read it:
 | L-03 | Workspaces (agencies): teams, roles, clients, code transfer | claude | done | L-01 | 25 Dec | #27 |
 | L-04 | Public API v1: keys, limits, docs, scan webhooks | claude | done | L-01, L-03 | 26 Dec | #28 |
 | L-05 | Paid dynamic codes of every type (vCard, text, etc. via hosted page) | claude | done | — | 24 Dec | #29 |
-| L-06 | Language prefix in Stripe return URLs and dashboard links | claude | queued | C-02 | 23 Dec | |
+| L-06 | Language prefix in Stripe return URLs and dashboard links | claude | in-review | C-02 | 23 Dec | #35 |
 | L-07 | Logos and print files in Cloudflare R2 | claude | queued (after launch: logos are ≤200 KB PNGs in the database, fine for launch) | founder: R2 bucket | Jan | |
 | L-08 | Monitoring, alerts, incident runbook | claude | done | — | 24 Dec | #30 |
 | L-09 | Codex rules: honest statuses, analytics switch, ltqr.net handover plan | claude | done | — | 26 Dec | #32 |
@@ -206,8 +206,9 @@ How to read it:
   1. Business and Agency cards: "Subscribe" button per card, monthly/yearly toggle (yearly default),
      a required Terms checkbox (same wording pattern as /packs) that also asks to start the plan at once: "I accept the {terms} and the {refund}. Start my plan now; if I withdraw within 14 days I pay only for the days used." (Terms §5; `subscriptions.ts` stores it as `immediate_start_consent_at`). A server action calls
      `startSubscriptionCheckout({ plan, period, siteOrigin, user, consent: { termsVersion: site.termsVersion,
-     acceptedAt }, successPath: "/pricing/done", cancelPath: "/pricing?canceled=1" })` and redirects to the
-     returned `url` (it is the billing portal when the user already has a subscription). Use `getHref()` paths.
+     acceptedAt }, successPath: "/pricing/done", cancelPath: "/pricing?canceled=1", locale })` and redirects to the
+     returned `url` (it is the billing portal when the user already has a subscription). Paths stay without a
+     language prefix; pass `locale` from a hidden `lang` form field (checked with `isLocale`), billing adds the prefix (L-06).
   2. `/pricing/done?session_id=…` calls `fulfillSubscriptionCheckout(sessionId)`: shows plan, period, next
      renewal date and "Go to my codes"; shows a "still processing, refresh in a minute" state when it
      returns null. `noindex`.

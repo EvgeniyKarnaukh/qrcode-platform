@@ -107,11 +107,12 @@ export async function LandingDirectory({ current }: { current?: LandingSlug }) {
 }
 
 export async function LandingPage({ slug }: { slug: LandingSlug }) {
-  const [landing, generator, styleMessages, locale] = await Promise.all([
+  const [landing, generator, styleMessages, locale, to] = await Promise.all([
     getMessages(landingCatalog),
     getMessages(generatorCatalog),
     getMessages(codeStyle),
     getLocale(),
+    getHref(),
   ]);
   const content = page(landing, slug);
   const kind = isKind(content.kind) ? content.kind : "website";
@@ -132,7 +133,7 @@ export async function LandingPage({ slug }: { slug: LandingSlug }) {
 
       <main>
         <section className="mx-auto max-w-[1200px] px-6 pt-14 pb-18">
-          <FreeGenerator m={generator} styleMessages={styleMessages} initialKind={kind} heading={fill(content.h1)} intro={fill(content.intro)} />
+          <FreeGenerator m={generator} styleMessages={styleMessages} createHref={to("/create")} initialKind={kind} heading={fill(content.h1)} intro={fill(content.intro)} />
         </section>
 
         <section aria-labelledby="steps" className="border-t border-line bg-surface">
