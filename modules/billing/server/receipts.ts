@@ -102,7 +102,8 @@ export async function sendPurchaseConfirmation(sessionId: string, siteOrigin: st
 async function buildPurchaseEmail(order: OrderRow, receipt: Receipt, origin: string) {
   const common = {
     messages: emailMessages,
-    locale: order.locale || "en",
+    // Email texts are English until they are translated, so numbers and dates match them.
+    locale: "en",
     siteUrl: origin,
     supportEmail: SELLER.email,
     seller: SELLER,
