@@ -29,7 +29,7 @@ How to read it:
 | C-10 | Agency UI: team, invites, clients, client reports | codex | done | L-03 | 27 Dec | #54 |
 | C-11 | Tender batch: 1,000 codes in one file + customer report | claude | in-progress | — | 27 Dec | |
 | C-12 | GS1 Digital Link generator (stretch) | claude | in-review | #59 | 28 Dec | |
-| C-13 | Rewrite de, fr, es catalogs to native quality | claude | queued | C-05 | 29 Dec | |
+| C-13 | Rewrite de, fr, es catalogs to native quality | claude | in-progress | C-05 | 29 Dec | #55 de, #56 fr, #57 es (left: honest "never paused" line) |
 | C-14 | Credits paid by bank transfer (tender customers) | claude | queued | — | 30 Dec | |
 | L-01 | `entitlements` module and plan table | claude | done | founder: plan limits | 22 Dec | |
 | L-02 | Stripe subscriptions Business/Agency, portal, webhooks, multi-currency | claude | done | L-01 | 23 Dec | |
