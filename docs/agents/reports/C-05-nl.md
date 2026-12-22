@@ -1,7 +1,7 @@
 # C-05-nl: Dutch
 
 Status: in-review
-PR: #PRNUM
+PR: #50
 Branch: codex/C-05-nl
 
 Done by Claude at Yevhen's request (C-05 moved from codex to claude on 22 Dec).
