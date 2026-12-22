@@ -38,7 +38,7 @@ const common = {
   messages,
   locale: "en",
   siteUrl: "https://lifetimeqrcode.com",
-  supportEmail: "admin@axo.ie",
+  supportEmail: "help@example.com",
   seller,
   receipt,
   receiptUrl: "https://lifetimeqrcode.com/login?next=/dashboard/receipts/1",
@@ -97,10 +97,10 @@ test("sign-in templates keep Supabase's link placeholder and match the committed
     const { html: rendered } = renderAuthTemplate(kind, {
       messages,
       company: seller,
-      supportEmail: "admin@axo.ie",
       siteUrl: "https://lifetimeqrcode.com",
     });
     assert.equal(rendered.split("{{ .ConfirmationURL }}").length - 1, 3, "button, text and link label");
+    assert.ok(!rendered.includes("mailto:"), "templates are public: link to the support page, not the address");
     const committed = readFileSync(new URL(`../../../supabase/templates/${kind}.html`, import.meta.url), "utf8");
     assert.equal(committed, rendered + "\n", `run pnpm emails to refresh supabase/templates/${kind}.html`);
   }

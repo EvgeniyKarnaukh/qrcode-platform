@@ -11,7 +11,6 @@ import { ShieldIcon } from "@/app/_components/free-generator";
 import { PlanChooser } from "./plan-chooser";
 import { subscribeAction } from "./actions";
 import { planFeatures } from "./plans";
-import { site } from "@/app/_lib/site";
 
 export function generateMetadata() {
   return seoMetadata("/pricing");
@@ -64,7 +63,7 @@ export default async function PricingPage({ searchParams }: PageProps<"/[lang]/p
           locale={locale}
           singlePrice={formatPrice(locale, single.amount, single.currency.toUpperCase())}
           packLinks={packLinks(to)}
-          hrefs={{ create: to("/create"), privacy: to("/privacy"), terms: to("/terms"), refund: to("/refund-policy"), partner: `mailto:${site.supportEmail}` }}
+          hrefs={{ create: to("/create"), privacy: to("/privacy"), terms: to("/terms"), refund: to("/refund-policy"), partner: to("/support#write") }}
           t={{ packs: t.packs, subs: t.subs, waitlist: t.waitlist, checkout: t.checkout }}
           features={{ business: planFeatures("business", locale, t.subs), agency: planFeatures("agency", locale, t.subs) }}
           checkoutAction={subscribeAction.bind(null, { successPath: to("/pricing/done"), cancelPath: to("/pricing?canceled=1") })}

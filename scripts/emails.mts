@@ -21,7 +21,7 @@ const root = process.cwd();
 const templates = join(root, "supabase", "templates");
 mkdirSync(templates, { recursive: true });
 for (const kind of ["magic-link", "confirm-signup"] as const) {
-  const { subject, html } = renderAuthTemplate(kind, { messages, company: SELLER, supportEmail: SELLER.email, siteUrl });
+  const { subject, html } = renderAuthTemplate(kind, { messages, company: SELLER, siteUrl });
   writeFileSync(join(templates, `${kind}.html`), html + "\n");
   writeFileSync(join(templates, `${kind}.subject.txt`), subject + "\n");
 }
@@ -57,7 +57,7 @@ const pixels = Array.from({ length: side }, (_, y) =>
   Array.from({ length: side }, (_, x) => Boolean(matrix.modules[y - QUIET_ZONE]?.[x - QUIET_ZONE])),
 );
 const png = encodeMonochromePng(pixels, 8).toString("base64");
-const common = { messages, locale: "en", siteUrl, supportEmail: SELLER.email, seller: SELLER, receiptUrl: `${siteUrl}/login?next=/dashboard/receipts/1` };
+const common = { messages, locale: "en", siteUrl, supportEmail: "help@example.com", seller: SELLER, receiptUrl: `${siteUrl}/login?next=/dashboard/receipts/1` };
 
 const samples = {
   "purchase-code": renderPurchaseEmail({
@@ -81,7 +81,7 @@ for (const [name, email] of Object.entries(samples)) {
   writeFileSync(join(out, `${name}.txt`), `Subject: ${email.subject}\n\n${email.text}`);
 }
 for (const kind of ["magic-link", "confirm-signup"]) {
-  const { html } = renderAuthTemplate(kind as "magic-link", { messages, company: SELLER, supportEmail: SELLER.email, siteUrl });
+  const { html } = renderAuthTemplate(kind as "magic-link", { messages, company: SELLER, siteUrl });
   writeFileSync(join(out, `${kind}.html`), html.replaceAll("{{ .ConfirmationURL }}", `${siteUrl}/auth/callback?code=example`));
 }
 console.log(`Wrote templates to ${templates} and previews to ${out}`);

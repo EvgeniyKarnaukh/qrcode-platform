@@ -1,7 +1,7 @@
 # C-05-pl: Polish
 
 Status: in-review
-PR: #PRNUM
+PR: #52
 Branch: codex/C-05-pl
 
 Done by Claude at Yevhen's request (C-05 moved from codex to claude on 22 Dec).

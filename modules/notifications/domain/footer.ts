@@ -10,7 +10,8 @@ export interface FooterInput {
     terms: string;
   };
   company: { name: string; croNumber: string; vatNumber: string; address: readonly string[] };
-  supportEmail: string;
+  /** Left out of the sign-in templates, which are committed to a public repository: they link to the support page. */
+  supportEmail?: string;
   /** Public site origin, like https://lifetimeqrcode.com */
   siteUrl: string;
   /** Show the refund rule (purchase emails) or not (sign-in emails). */
@@ -25,7 +26,9 @@ export function emailFooter(input: FooterInput): SafeHtml {
   return html(
     raw('<p style="margin:0 0 10px">'),
     helpBefore,
-    link(input.supportEmail, `mailto:${input.supportEmail}`),
+    input.supportEmail
+      ? link(input.supportEmail, `mailto:${input.supportEmail}`)
+      : link(`${host}/support`, `${input.siteUrl}/support`),
     helpAfter,
     raw("</p>"),
     input.withRefund
@@ -58,7 +61,7 @@ export function emailFooterText(input: FooterInput): string {
   const m = input.messages;
   const host = input.siteUrl.replace(/^https?:\/\//, "");
   return [
-    fill(m.help, { email: input.supportEmail }),
+    fill(m.help, { email: input.supportEmail ?? `${input.siteUrl}/support` }),
     input.withRefund ? `${m.footerRefund} ${m.refundPolicy}: ${input.siteUrl}/refund-policy` : null,
     fill(m.footerCompany, { name: input.company.name, cro: input.company.croNumber, vat: input.company.vatNumber }),
     input.company.address.join(", "),

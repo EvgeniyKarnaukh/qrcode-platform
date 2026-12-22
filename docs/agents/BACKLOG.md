@@ -21,11 +21,11 @@ How to read it:
 | C-02 | Languages, part 1: German, French, Spanish + language switcher | codex | done | — | 23 Dec | #25 |
 | C-03 | Dashboard search, folders and tags | codex | done | — | 23 Dec | #39 |
 | C-04 | Structured data and technical SEO | codex | done | — | 24 Dec | #41 |
-| C-05 | Languages, part 2: Italian, Portuguese, Dutch, Polish, Ukrainian, Turkish | claude | in-progress | C-02 | 27 Dec | #46 it, #48 pt |
+| C-05 | Languages, part 2: Italian, Portuguese, Dutch, Polish, Ukrainian, Turkish | claude | in-progress | C-02 | 27 Dec | #46 it, #48 pt, #50 nl |
 | C-06 | FAQ page and help center (20 articles) | codex | done | — | 25 Dec | #42 |
 | C-07 | Small fixes: branded digest email, framed codes on print sheet | codex | done | — | 25 Dec | #45 |
 | C-08 | /pricing: live subscription checkout | codex | done | L-02 (done) | 26 Dec | #36 |
-| C-09 | Business features UI (Brand Kit, advanced stats, full export) | codex | ready | L-01, L-02 | 27 Dec | |
+| C-09 | Business features UI (Brand Kit, advanced stats, full export) | codex | changes-requested | L-01, L-02 | 27 Dec | |
 | C-10 | Agency UI: team, invites, clients, client reports | codex | ready | L-03 | 27 Dec | |
 | C-11 | Tender batch: 1,000 codes in one file + customer report | codex | queued | — | 27 Dec | |
 | C-12 | GS1 Digital Link generator (stretch) | codex | queued | — | 28 Dec | |
@@ -243,7 +243,7 @@ How to read it:
 - **Needs from Yevhen:** none (Stripe test prices and webhook events are set up by Claude/Yevhen in L-02).
 
 ### C-09 · Business features UI
-- **Owner:** codex · **Status:** ready · **Plan:** Т17 · **Due:** 27 Dec
+- **Owner:** codex · **Status:** changes-requested (#49, see review) · **Plan:** Т17 · **Due:** 27 Dec
 - **Goal:** A Business or Agency subscriber gets three things a code buyer does not: saved brand kits,
   longer stats with comparison, and a full export with scan history. Code buyers lose nothing.
 - **Read first:** `docs/adr/0009-*.md` (entitlements), `modules/entitlements/index.ts`,
