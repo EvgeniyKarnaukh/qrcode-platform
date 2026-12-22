@@ -40,7 +40,7 @@ const de = {
       "consent": "Bitte kreuzen Sie das Kästchen an, um zu bestätigen. Wir brauchen Ihre Zustimmung, um Codes sofort zu liefern.",
       "checkout-failed": "Wir konnten die Zahlungsseite nicht öffnen. Bitte versuchen Sie es in einer Minute noch einmal."
     },
-    "promise": "Jeder Code aus einem Paket funktioniert nie. Auch wenn Sie aufhören, uns zu bezahlen.",
+    "promise": "Jeder Code aus einem Paket funktioniert für immer. Auch wenn Sie aufhören, uns zu bezahlen.",
     "points": [
       "Ändern Sie den Link eines beliebigen Codes nach dem Drucken, so oft Sie möchten",
       "Machen Sie viele Codes auf einmal und laden Sie sie als eine ZIP von druckfertigen SVG Dateien herunter",
