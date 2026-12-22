@@ -1,7 +1,7 @@
 # C-13-de: rewrite the German catalogs
 
 Status: in-review
-PR: #PRNUM
+PR: #55
 Branch: codex/C-13-de
 
 Part 1 of 3 of C-13 (French and Spanish follow as separate PRs). Done by Claude, from the English
@@ -9,7 +9,7 @@ source, with no machine-translation engine.
 
 ## What I did
 
-- Rewrote 21 catalogs: admin, analytics, code-style, codex, dashboard, data-export, emails,
+- Rewrote 19 catalogs: admin, analytics, code-style, codex, dashboard, data-export, emails,
   emails-safety, generator, help, landing, login, packs, pricing, receipts, report, safety, seo,
   support (whole files), and corrected site, site-chrome, consent, faq line by line.
   `api`, `hosted`, `workspaces` and `support-email` were already good and are unchanged.
