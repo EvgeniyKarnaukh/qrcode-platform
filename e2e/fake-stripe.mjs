@@ -10,6 +10,7 @@ const subscriptions = new Map();
 const customers = new Map();
 const prices = new Map();
 const portals = new Map();
+const emails = [];
 const subscriptionAmounts = {
   ltqr_business_monthly_eur: 2900, ltqr_business_yearly_eur: 29000,
   ltqr_agency_monthly_eur: 9900, ltqr_agency_yearly_eur: 99000,
@@ -45,6 +46,22 @@ function json(res, status, body) {
 const server = createServer(async (req, res) => {
   const url = new URL(req.url, BASE);
   const path = url.pathname;
+
+  // Test-only capture of branded transactional email, from the app's local preload.
+  if (req.method === "POST" && path === "/__emails") {
+    const email = JSON.parse(await readBody(req));
+    if (!Array.isArray(email.to) || email.to.some(to => !String(to).endsWith("@example.com"))) {
+      return json(res, 400, { message: "Only local test recipients are allowed" });
+    }
+    const id = `email_e2e_${++counter}`;
+    emails.push({ ...email, id });
+    return json(res, 200, { id });
+  }
+  if (req.method === "GET" && path === "/__emails/latest") {
+    const email = emails.findLast(row => row.to.includes(url.searchParams.get("to")) &&
+      row.tags?.some(tag => tag.name === "kind" && tag.value === url.searchParams.get("kind")));
+    return json(res, email ? 200 : 404, email ?? {});
+  }
 
   if (req.method === "GET" && path === "/v1/prices") {
     const lookupKey = url.searchParams.get("lookup_keys[0]");
