@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 // e2e runs without SUPPORT_EMAIL or with a test value, so match any address of ours, not one.
 const ADDRESS = /mailto:(?!\?)|admin@axo\.ie|support@/i;
-const PAGES = ["/", "/support", "/pricing", "/terms", "/privacy", "/refund-policy", "/dpa", "/de/support", "/it/support"];
+const PAGES = ["/", "/support", "/pricing", "/terms", "/privacy", "/refund-policy", "/dpa", "/de/support", "/it/support", "/pt/support"];
 
 test("the support address is in no page source, structured data or script", async ({ request }) => {
   const scripts = new Set<string>();
