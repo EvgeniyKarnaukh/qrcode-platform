@@ -12,7 +12,7 @@ export function stripe(): Stripe {
 
 export const isLiveMode = () => (process.env.STRIPE_SECRET_KEY ?? "").startsWith("sk_live_");
 
-/** Sell new card purchases and plans through Stripe Managed Payments (ADR 0013). Off by default. */
+/** Sell new card purchases and plans through Stripe Managed Payments (ADR 0014). Off by default. */
 export const isManagedPayments = () => isManagedValue(optionalEnv("STRIPE_MANAGED_PAYMENTS"));
 
 /** Stripe says the object is not there: never existed, or erased with the customer's data. */

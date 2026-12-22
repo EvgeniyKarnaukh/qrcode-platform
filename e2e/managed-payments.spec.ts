@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import { page$, scan, sendStripeEvent, signInBuyer, uniqueEmail } from "./helpers";
 
 /**
- * Purchases sold by Link through Stripe Managed Payments (ADR 0013). The fake Stripe turns an open
+ * Purchases sold by Link through Stripe Managed Payments (ADR 0014). The fake Stripe turns an open
  * session into a managed one, as the real one is when STRIPE_MANAGED_PAYMENTS is on.
  */
 const FAKE_STRIPE = "http://localhost:12111";

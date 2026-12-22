@@ -1,4 +1,4 @@
--- billing: who sold an order (ADR 0013). With Stripe Managed Payments the seller is Link, a Stripe
+-- billing: who sold an order (ADR 0014). With Stripe Managed Payments the seller is Link, a Stripe
 -- service, which sends its own receipt and tax invoice. Such an order must never get one of our
 -- VAT receipt numbers, or the same sale would be invoiced twice.
 

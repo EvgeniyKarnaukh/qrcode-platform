@@ -11,7 +11,7 @@ const copy = {
   "privacy": "Privacy policy",
   "pricing": "Pricing",
   "support": "Contact support",
-  /** Shown with the payment questions while Stripe Managed Payments are on (ADR 0013). */
+  /** Shown with the payment questions while Stripe Managed Payments are on (ADR 0014). */
   "managedItems": [
     {
       "q": "Why does my payment say Link?",

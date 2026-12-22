@@ -129,6 +129,8 @@ export async function startSubscriptionCheckout(input: {
     kind: "subscription",
     plan: input.plan,
     period: input.period,
+    // The renewal reminder is written in the language the plan was bought in.
+    locale: input.locale ?? DEFAULT_LOCALE,
     user_id: input.user?.id ?? "",
     terms_version: input.consent.termsVersion,
     terms_accepted_at: input.consent.acceptedAt,

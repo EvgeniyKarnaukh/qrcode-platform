@@ -1,4 +1,4 @@
-# ADR 0013: Link sells card purchases, through Stripe Managed Payments
+# ADR 0014: Link sells card purchases, through Stripe Managed Payments
 
 Status: accepted (founder, 2026-12-22), test mode. Switching it on in live mode needs the founder's explicit yes.
 

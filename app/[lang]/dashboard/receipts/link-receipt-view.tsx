@@ -4,7 +4,7 @@ import type { ReceiptMessages } from "@/messages/receipts";
 import type { LinkPurchase } from "@/modules/billing/server";
 import { formatMoney, formatReceiptDate, itemLabel } from "@/modules/notifications";
 
-/** A purchase sold by Link (ADR 0013): what was bought, and the way to Link's own invoice. */
+/** A purchase sold by Link (ADR 0014): what was bought, and the way to Link's own invoice. */
 export function LinkReceiptView({
   purchase,
   invoiceUrl,

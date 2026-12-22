@@ -61,6 +61,10 @@ A Stripe webhook failure alerts once per event (attempts in its first 15 minutes
 
 ## S3: degraded
 
+- **Logo storage:** `/api/health` shows `"files": "database"` when R2 does not answer. Logos keep working from
+  the database copy (ADR 0013). Check that the bucket in `R2_BUCKET` exists and that `CLOUDFLARE_API_TOKEN` has
+  *Workers R2 Storage: Edit*. To stop using R2, empty `R2_BUCKET` in Vercel and redeploy. To copy everything
+  again: `curl -H "Authorization: Bearer $CRON_SECRET" https://lifetimeqrcode.com/api/cron/files`.
 - **Scan counts missing:** Cloudflare Queue `qrcode-scans` backlog and the `qrcode-scans` Worker logs.
   Over ~3,300 scans a day the free queue limit drops events (ADR 0008): move to Workers Paid.
 - **API errors:** Vercel logs `[api]`; a customer over the daily limit gets 429 by design.
@@ -83,7 +87,7 @@ fix, what prevents a repeat. If a paid code failed for over 5 working days, the 
 - **Fault refund of a plan period (refund policy):** partial refund that leaves the price of the codes
   made from that invoice, so they keep working. Never a full refund in that case.
 
-## Stripe Managed Payments (ADR 0013)
+## Stripe Managed Payments (ADR 0014)
 
 - **Switch:** Vercel env `STRIPE_MANAGED_PAYMENTS=on`, then redeploy. To go back to the ordinary checkout,
   remove it and redeploy. Orders and plans already sold keep their seller; both kinds work side by side.

@@ -1,7 +1,7 @@
 import type { Locale } from "@/modules/i18n";
 
 /**
- * Stripe Managed Payments (ADR 0013): Stripe's service Link is the seller of record. It adds the
+ * Stripe Managed Payments (ADR 0014): Stripe's service Link is the seller of record. It adds the
  * right tax for the buyer's country, pays it, and sends the receipt and the invoice.
  * Bank transfer invoices always stay ours.
  */

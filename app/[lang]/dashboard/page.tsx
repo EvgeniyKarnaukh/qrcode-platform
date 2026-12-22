@@ -7,6 +7,7 @@ import receiptCatalog from "@/messages/receipts";
 import { getScanTotals } from "@/modules/analytics/server";
 import { getCurrentUser } from "@/modules/auth/server";
 import { finishCodesPaidWithCredits } from "@/modules/bulk/server";
+import { loadDesigns } from "@/modules/files/server";
 import { format, formatDate, formatParts, plural } from "@/modules/i18n";
 import { getHref, getLocale } from "@/modules/i18n/server";
 import analyticsMessages from "@/messages/analytics";
@@ -143,6 +144,9 @@ async function Codes({ searchParams }: { searchParams: Promise<Record<string, st
     );
   }
 
+  const designs = await loadDesigns(codes.map((c) => c.style));
+  const styles = new Map(codes.map((c, i) => [c.id, parseQrStyle(designs[i])]));
+
   const toCard = (c: (typeof codes)[number]) => {
     const hosted = c.contentType === "url" ? null : hostedContentFor(c.contentType, c.destination);
     return {
@@ -153,7 +157,7 @@ async function Codes({ searchParams }: { searchParams: Promise<Record<string, st
     destination: c.destination,
     status: c.status,
     ...shortLinkPartsFor(origin, c.slug),
-    style: parseQrStyle(c.style),
+    style: styles.get(c.id)!,
     createdAt: c.createdAt,
     scans: {
       label: c.analyticsEnabled ? plural(locale, scans.get(c.id) ?? 0, ta.cardScans) : ta.cardCountingOff,

@@ -12,7 +12,7 @@ export function generateMetadata() {
 export default async function FaqPage() {
   const [t, to] = await Promise.all([getMessages(faqCatalog), getHref()]);
   const { payments } = t.groups;
-  // Questions about Link make sense only while Link is the seller (ADR 0013).
+  // Questions about Link make sense only while Link is the seller (ADR 0014).
   const groups = isManagedPayments()
     ? { ...t.groups, payments: { ...payments, items: [...payments.items, ...t.managedItems] } }
     : t.groups;

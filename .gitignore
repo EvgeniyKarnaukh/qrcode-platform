@@ -51,6 +51,6 @@ next-env.d.ts
 # email previews (pnpm emails)
 /.email-preview/
 
-# Supabase CLI local state
+# Supabase CLI (local e2e)
 supabase/.branches
 supabase/.temp
