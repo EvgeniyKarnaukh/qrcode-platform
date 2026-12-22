@@ -1,17 +1,14 @@
 import { seoMetadata, SeoJsonLd } from "@/app/_lib/seo";
 import Link from "next/link";
-import { format } from "@/modules/i18n";
 import { getHref, getMessages } from "@/modules/i18n/server";
 import messages from "@/messages/support";
 import codexMessages from "@/messages/codex";
-import { buttonPrimary, buttonSecondary, navLinkClass, SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
-import { site } from "@/app/_lib/site";
+import { SupportEmail } from "@/app/_components/support-email";
+import { navLinkClass, SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
 
 export function generateMetadata() {
   return seoMetadata("/support");
 }
-
-const mailto = (subject: string) => `mailto:${site.supportEmail}?subject=${encodeURIComponent(subject)}`;
 
 export default async function SupportPage() {
   const [t, codex, to] = await Promise.all([getMessages(messages), getMessages(codexMessages), getHref()]);
@@ -39,22 +36,16 @@ export default async function SupportPage() {
               {t.write.title}
             </h2>
             <p className="text-muted">{t.write.text}</p>
-            <a href={mailto(t.write.subject)} className={`${buttonPrimary} mt-auto w-fit`}>
-              {t.write.button}
-            </a>
+            <SupportEmail testId="write-email" label={t.write.button} subject={t.write.subject} primary />
           </section>
           <section aria-labelledby="report" className="flex flex-col gap-3 rounded-card border border-line bg-surface p-7">
             <h2 id="report" className="text-xl font-semibold">
               {t.report.title}
             </h2>
             <p className="text-muted">{t.report.text}</p>
-            <a href={mailto(t.report.subject)} className={`${buttonSecondary} mt-auto w-fit`}>
-              {t.report.button}
-            </a>
+            <SupportEmail testId="report-email" label={t.report.button} subject={t.report.subject} />
           </section>
         </div>
-
-        <p className="text-ink-soft">{format(t.addressLabel, { email: site.supportEmail })}</p>
 
         <section aria-labelledby="self" className="flex flex-col gap-3">
           <h2 id="self" className="font-display text-2xl font-semibold">

@@ -41,7 +41,7 @@ for (const flow of [
     const pricing = `${flow.locale}/pricing`;
     await page.goto(pricing);
     await expect(page.getByTestId("billing-period-yearly")).toHaveAttribute("aria-pressed", "true");
-    await expect(page.getByTestId("partner-contact")).toHaveAttribute("href", /^mailto:/);
+    await expect(page.getByTestId("partner-contact")).toHaveAttribute("href", /\/support#write$/);
     await expect(page.getByTestId("partner-waitlist-email")).toBeVisible();
     if (flow.period === "monthly") await page.getByTestId("billing-period-monthly").click();
     await expect(page.getByTestId(`billing-period-${flow.period}`)).toHaveAttribute("aria-pressed", "true");

@@ -19,7 +19,7 @@ export default function RefundPolicyPage() {
 
       <h2>When we refund</h2>
       <p>
-        Tell us about the problem at <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a>, with the email
+        Tell us about the problem at <a href="#contact">our support address</a>, with the email
         you paid with and the short link of the code. If the code does not open because of a fault on our side and we
         cannot fix it within 5 working days of your report, we refund the full amount, at any time after purchase.
       </p>
