@@ -46,7 +46,7 @@ const nl = {
     sellerLabel: "Van",
     buyerLabel: "Gefactureerd aan",
     buyerTaxIdLabel: "Btw-nummer",
-    buyerReferenceLabel: "Uw referentie",
+    buyerReferenceLabel: "Je referentie",
     issuedLabel: "Factuurdatum",
     itemLabel: "Artikel",
     amountLabel: "Bedrag",

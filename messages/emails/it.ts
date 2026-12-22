@@ -46,7 +46,7 @@ const it = {
     sellerLabel: "Da",
     buyerLabel: "Intestata a",
     buyerTaxIdLabel: "Partita IVA",
-    buyerReferenceLabel: "Vostro riferimento",
+    buyerReferenceLabel: "Il tuo riferimento",
     issuedLabel: "Data di emissione",
     itemLabel: "Articolo",
     amountLabel: "Importo",

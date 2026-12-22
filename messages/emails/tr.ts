@@ -47,7 +47,7 @@ const tr = {
     buyerLabel: "Alıcı",
     buyerTaxIdLabel: "KDV numarası",
     buyerReferenceLabel: "Referansınız",
-    issuedLabel: "Düzenlenme tarihi",
+    issuedLabel: "Düzenleme tarihi",
     itemLabel: "Ürün",
     amountLabel: "Tutar",
     itemSingle: "Kalıcı QR kod, bir kez ödenir, ömür boyu geçerlidir",
