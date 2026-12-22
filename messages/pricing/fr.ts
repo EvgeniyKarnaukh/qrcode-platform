@@ -25,7 +25,7 @@ const fr = {
       "Changez le lien à tout moment après l’impression",
       "Téléchargez en PNG et SVG",
       "Jamais de frais mensuels",
-      "N’expire jamais, n’est jamais mis en pause",
+      "N’expire jamais. Seuls un abus, un remboursement ou une contestation du paiement peuvent l’arrêter",
     ],
   },
   subs: {

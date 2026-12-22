@@ -25,7 +25,7 @@ const it = {
       "Modifica il link in qualsiasi momento dopo la stampa",
       "Scarica PNG e SVG",
       "Nessun costo mensile, mai",
-      "Non scade mai, non va mai in pausa",
+      "Non scade mai. Solo un abuso, un rimborso o una contestazione del pagamento possono fermarlo",
     ],
   },
   subs: {

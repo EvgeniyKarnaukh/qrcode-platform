@@ -25,7 +25,7 @@ const nl = {
       "Wijzig de link na het drukken wanneer je wilt",
       "Download PNG en SVG",
       "Nooit een maandbedrag",
-      "Verloopt nooit, wordt nooit gepauzeerd",
+      "Verloopt nooit. Alleen misbruik, een terugbetaling of een betwiste betaling kan hem stoppen",
     ],
   },
   subs: {

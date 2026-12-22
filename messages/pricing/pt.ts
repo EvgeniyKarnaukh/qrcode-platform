@@ -25,7 +25,7 @@ const pt = {
       "Edite o link em qualquer altura depois de imprimir",
       "Descarregue PNG e SVG",
       "Sem mensalidade, nunca",
-      "Nunca expira, nunca fica em pausa",
+      "Nunca expira. Só um abuso, um reembolso ou uma contestação do pagamento o podem parar",
     ],
   },
   subs: {
