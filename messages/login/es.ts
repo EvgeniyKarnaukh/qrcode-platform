@@ -1,20 +1,18 @@
 const es = {
-  "meta": {
-    "title": "Iniciar sesión | {brand}"
+  meta: { title: "Iniciar sesión | {brand}" },
+  title: "Acceda a sus códigos",
+  linkExpired: "Ese enlace de acceso ha caducado o ya se ha utilizado. Solicite uno nuevo a continuación.",
+  form: {
+    email: "Correo electrónico",
+    help: "Use el correo con el que realizó el pago. Sin contraseña.",
+    submit: "Recibir un enlace de acceso",
+    sending: "Enviando…",
+    sentTitle: "Revise su bandeja de entrada",
+    sentBody: "Hemos enviado un enlace de acceso a {email}. Ábralo en este dispositivo. Funciona una sola vez y caduca en una hora.",
+    errors: {
+      "invalid-email": "Revise la dirección de correo, por ejemplo anna@yourcafe.com",
+      "send-failed": "No hemos podido enviar el enlace en este momento. Inténtelo de nuevo en un minuto.",
+    },
   },
-  "title": "Inicie sesión en tus códigos",
-  "linkExpired": "Ese enlace de inicio de sesión ha expirado o ya se ha utilizado. Solicite un enlace nuevo a continuación.",
-  "form": {
-    "email": "Email",
-    "help": "Utilice el correo electrónico con el que realizó el pago. No se necesita contraseña.",
-    "submit": "Envíenme un enlace de inicio de sesión",
-    "sending": "Enviando...",
-    "sentTitle": "Revise su bandeja de entrada",
-    "sentBody": "Enviamos un enlace de inicio de sesión a {email}. Ábralo en este dispositivo. Funciona una vez y expira en una hora.",
-    "errors": {
-      "invalid-email": "Revise la dirección de correo electrónico, como anna@yourcafe.com",
-      "send-failed": "No pudimos enviar el enlace ahora mismo. Por favor, inténtalo de nuevo en un minuto."
-    }
-  }
 };
 export default es;

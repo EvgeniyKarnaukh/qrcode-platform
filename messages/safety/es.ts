@@ -1,4 +1,5 @@
 const es = {
-  "unsafeLink": "Google enumera esta página como peligrosa (phishing o malware), por lo que un código no puede abrirla. Si es su sitio, compruébelo Google Search Console, luego inténtelo de nuevo."
+  unsafeLink:
+    "Google considera peligrosa esta página (phishing o software malicioso), así que un código no puede abrirla. Si es su sitio, revíselo en Google Search Console y vuelva a intentarlo.",
 };
 export default es;

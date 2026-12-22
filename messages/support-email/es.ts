@@ -1,6 +1,6 @@
 const es = {
   show: "Mostrar la dirección de correo",
-  failed: "No se pudo cargar la dirección. Inténtelo de nuevo.",
+  failed: "No se ha podido cargar la dirección. Inténtelo de nuevo.",
 };
 
 export default es;

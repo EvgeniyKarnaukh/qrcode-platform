@@ -12,7 +12,7 @@ const fr = {
   clear: "Effacer les filtres",
   searching: "Recherche des codes…",
   noResults: "Aucun code ne correspond à vos filtres.",
-  results: "Codes correspondants : {count}",
+  results: "Codes correspondants : {count}",
   unavailable: "Étiquette indisponible",
   manage: "Gérer les dossiers et les étiquettes",
   folders: "Dossiers",

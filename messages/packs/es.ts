@@ -1,154 +1,133 @@
 const es = {
-  "meta": {
-    "title": "QR paquetes de código: 10 por {price10}, 50 por {price50} | {brand}",
-    "description": "Compre códigos dinámicos permanentes QR en paquetes y conviértalos uno por uno, de una lista o de un archivo CSV. Un pago, sin suscripción, los códigos nunca dejan de funcionar.",
-    "doneTitle": "Su paquete de códigos | {brand}",
-    "bulkTitle": "Hacer muchos códigos | {brand}"
+  meta: {
+    title: "Paquetes de códigos QR: 10 por {price10}, 50 por {price50} | {brand}",
+    description:
+      "Compre códigos QR dinámicos permanentes en paquetes y créelos de uno en uno, desde una lista o desde un archivo CSV. Un solo pago, sin suscripción, y los códigos nunca dejan de funcionar.",
+    doneTitle: "Su paquete de códigos | {brand}",
+    bulkTitle: "Crear códigos en lote | {brand}",
   },
-  "nav": {
-    "oneCode": "Un código",
-    "myCodes": "Mis códigos",
-    "buyPack": "Comprar un paquete"
+  nav: { oneCode: "Un código", myCodes: "Mis códigos", buyPack: "Comprar un paquete" },
+
+  packs: {
+    title: "Más códigos, menor precio por código",
+    lead: "Un paquete añade créditos a su cuenta. Cada crédito sirve para crear un código QR permanente cuando lo necesite: de uno en uno, desde una lista pegada o desde un archivo CSV. Los créditos no caducan.",
+    canceled: "El pago se ha cancelado y no se ha cobrado nada.",
+    balance: { one: "Le queda {count} crédito.", other: "Le quedan {count} créditos." },
+    makeNow: "Crear códigos ahora",
+    save: "Ahorre un {percent} %",
+    once: "una sola vez, IVA incluido",
+    perCode: "{perCode} por código en lugar de {single}.",
+    pack_10: { title: "10 códigos permanentes", fit: "Para mesas, habitaciones, una tienda pequeña o unos cuantos anuncios." },
+    pack_50: { title: "50 códigos permanentes", fit: "Para locales, inmobiliarias, productos y eventos." },
+    buy: "Comprar {count} códigos",
+    opening: "Abriendo el pago seguro…",
+    consent:
+      "Acepto los {terms} y la {refund}. Cada código se entrega en el momento en que lo creo, y en ese momento termina el derecho de desistimiento de 14 días para ese código.",
+    terms: "Términos",
+    refund: "política de reembolso",
+    errors: {
+      "bad-sku": "Elija un paquete.",
+      consent: "Marque la casilla para confirmar. Necesitamos su consentimiento para entregar los códigos de inmediato.",
+      "checkout-failed": "No hemos podido abrir la página de pago. Inténtelo de nuevo en un minuto.",
+    },
+    promise: "Los códigos de un paquete nunca dejan de funcionar. Aunque deje de pagarnos.",
+    points: [
+      "Cambie el enlace de cualquier código después de imprimirlo, tantas veces como quiera",
+      "Cree muchos códigos a la vez y descárguelos en un solo ZIP con archivos SVG listos para imprimir",
+      "Sin suscripción, sin renovación y sin fecha de caducidad, ni para los códigos ni para los créditos",
+    ],
   },
-  "packs": {
-    "title": "Más códigos, precio más bajo por código",
-    "lead": "Un paquete añade créditos a tu cuenta. Cada crédito hace un código permanente QR, siempre que lo necesite: uno por uno, de una lista pegada o de un archivo CSV. Los créditos no caducan.",
-    "canceled": "El pago fue cancelado, no se cobró nada.",
-    "balance": {
-      "one": "Le queda el crédito {count}.",
-      "other": "Le quedan créditos {count}."
-    },
-    "makeNow": "Haga códigos ahora",
-    "save": "Ahorre {percent}%",
-    "once": "Una vez, IVA incluido",
-    "perCode": "{perCode} por código en lugar de {single}.",
-    "pack_10": {
-      "title": "10 códigos permanentes",
-      "fit": "Mesas, habitaciones, una pequeña tienda o algunos anuncios."
-    },
-    "pack_50": {
-      "title": "50 códigos permanentes",
-      "fit": "Lugares, agentes inmobiliarios, productos, eventos."
-    },
-    "buy": "Comprar códigos {count}",
-    "opening": "Apertura de pago seguro...",
-    "consent": "Acepto el {terms} y el {refund}. Cada código se entrega en el momento en que lo hago, y el derecho de desistimiento de 14 días para ese código termina entonces.",
-    "terms": "Términos",
-    "refund": "Política de reembolso",
-    "errors": {
-      "bad-sku": "Elige un pack.",
-      "consent": "Por favor, marque la casilla para confirmar. Necesitamos su acuerdo para entregar los códigos de inmediato.",
-      "checkout-failed": "No se puede abrir la página de pago. Por favor, inténtalo de nuevo en un minuto."
-    },
-    "promise": "Cada código de un paquete nunca deja de funcionar. Incluso si dejas de pagarnos.",
-    "points": [
-      "Cambiar el enlace de cualquier código después de la impresión, tantas veces como desee",
-      "Haga muchos códigos a la vez y descárguelos como uno ZIP de archivos listos para impresión SVG",
-      "Sin suscripción, sin renovación, sin fecha de caducidad, para los códigos o los créditos"
-    ]
+
+  done: {
+    confirming: "Confirmando su pago…",
+    processingTitle: "Pago en proceso",
+    processingBody: "Su banco aún está confirmando el pago. Los créditos aparecerán en su cuenta en cuanto se confirme.",
+    checkAgain: "Comprobar de nuevo",
+    notFoundTitle: "No hemos encontrado este pago",
+    notFoundBody: "Si ha pagado, sus créditos están a salvo. Inicie sesión con el correo que utilizó al pagar para verlos.",
+    signIn: "Iniciar sesión",
+    paid: "Pagado. ¡Gracias!",
+    title: "Créditos añadidos: {count}",
+    body: "Cada crédito sirve para crear un código QR permanente. Pegue una lista de enlaces o suba un archivo CSV para crearlos todos a la vez, o créelos de uno en uno cuando los necesite. Los créditos no caducan.",
+    balance: { one: "Ahora tiene {count} crédito.", other: "Ahora tiene {count} créditos." },
+    makeCodes: "Crear mis códigos",
+    otherEmail: "Los créditos están en la cuenta {email}. Inicie sesión con ese correo para usarlos. Le enviamos un enlace de un solo uso, sin contraseña.",
+    signInAndMake: "Iniciar sesión y crear mis códigos",
   },
-  "done": {
-    "confirming": "Confirmando su pago...",
-    "processingTitle": "El pago es el procesamiento",
-    "processingBody": "Su banco sigue confirmando el pago. Los créditos aparecen en su cuenta tan pronto como se borra.",
-    "checkAgain": "Verifique de nuevo",
-    "notFoundTitle": "No pudimos encontrar este pago",
-    "notFoundBody": "Si pagas, tus créditos son seguros. Inicie sesión con el correo electrónico que pagaste para verlos.",
-    "signIn": "Inicie sesión",
-    "paid": "Pagado. ¡Gracias!",
-    "title": "{count} créditos de código añadidos",
-    "body": "Cada crédito hace un código permanente QR. Pegue una lista de enlaces o cargue un archivo CSV para hacerlos todos a la vez, o haga que los haga uno por uno cuando los necesite. Los créditos no caducan.",
-    "balance": {
-      "one": "Ahora tienes {count} crédito.",
-      "other": "Ahora tienes créditos {count}."
+
+  bulk: {
+    title: "Crear códigos en lote",
+    loading: "Cargando sus créditos…",
+    readyTitle: { one: "{count} código permanente está listo", other: "{count} códigos permanentes están listos" },
+    readyTitleUnknown: "Sus códigos están listos",
+    readyBody: "Descárguelos en un solo ZIP: un SVG listo para imprimir por cada código y una hoja de cálculo que indica qué archivo abre cada enlace. Puede cambiar cualquier enlace más adelante en «Mis códigos».",
+    downloadZip: "Descargar ZIP",
+    goToCodes: "Ir a mis códigos",
+    balance: {
+      one: "Tiene {count} crédito: suficiente para {count} código.",
+      other: "Tiene {count} créditos: suficientes para {count} códigos.",
     },
-    "makeCodes": "Haz mis códigos",
-    "otherEmail": "Los créditos están en {email}. Inicie sesión con ese correo electrónico para usarlos. Enviamos un enlace único, no se necesita contraseña.",
-    "signInAndMake": "Inicie sesión y haz mis códigos"
-  },
-  "bulk": {
-    "title": "Hacer muchos códigos",
-    "loading": "Cargando tus créditos...",
-    "readyTitle": {
-      "one": "{count} el código permanente está listo",
-      "other": "{count} los códigos permanentes están listos"
-    },
-    "readyTitleUnknown": "Tus códigos están listos",
-    "readyBody": "Descargue como uno ZIP: un SVG listo para imprimir para cada código y una hoja de cálculo que dice qué archivo abre qué enlace. Puede cambiar cualquier enlace más adelante en Mis códigos.",
-    "downloadZip": "Descargar ZIP",
-    "goToCodes": "Ir a mis códigos",
-    "balance": {
-      "one": "Usted tiene {count} crédito: suficiente para el código {count}.",
-      "other": "Usted tiene créditos {count}: suficiente para los códigos {count}."
-    },
-    "noCredits": "No te quedan créditos. {link} para hacer códigos a granel.",
-    "buyLink": "Comprar 10 o 50 códigos",
-    "form": {
-      "listLabel": "Enlaces, uno por línea",
-      "placeholder": "https://yourcafe.com/menu\nTabla 2, https://yourcafe.com/table-2",
-      "listHelp": "Agregue un nombre antes del enlace con una coma o una pestaña, o pegue dos columnas de una hoja de cálculo.",
-      "lines": {
-        "one": "{count} línea.",
-        "other": "{count} Líneas."
-      },
-      "fileLabel": "O subir un archivo CSV",
-      "fileHelp": "Una columna llamada url o enlace, y una columna de nombre opcional. Excel y Google Hojas de trabajo de exportación. Hasta 500 filas.",
-      "fileChosen": "{file} se utiliza en lugar de la lista anterior.",
-      "submit": "Hacer códigos",
-      "making": "Hacer tus códigos...",
-      "note": "Un crédito por código. Si alguna fila tiene un problema, no se hace nada y no se toma crédito.",
-      "rowProblem": "Línea {line}: “{value}”. {problem}",
-      "rowProblemEmpty": "Línea {line}: {problem}",
-      "errors": {
-        "signed-out": "Tu sesión terminó. Inicie sesión de nuevo.",
-        "file-too-big": "Este archivo es demasiado grande. Sube como máximo 500 filas.",
-        "failed": "No pudimos hacer los códigos. No se tomaron créditos. Por favor, inténtalo de nuevo.",
-        "empty": "Agregue al menos un enlace, uno por línea o cargue un archivo CSV.",
-        "too-many-rows": "Eso es más de 500 códigos. Divida la lista y consúltelas en partes.",
-        "no-link-column": "No hemos encontrado una columna de enlace. Nombrarlo url o enlace, o poner un enlace por línea.",
-        "not-enough-credits": "Esta lista necesita créditos {needed} y tienes {balance}. Compra un paquete o acorta la lista.",
+    noCredits: "No le quedan créditos. {link} para crear códigos en lote.",
+    buyLink: "Compre 10 o 50 códigos",
+    form: {
+      listLabel: "Enlaces, uno por línea",
+      placeholder: "https://yourcafe.com/menu\nMesa 2, https://yourcafe.com/table-2",
+      listHelp: "Añada un nombre antes del enlace, separado por una coma o un tabulador, o pegue dos columnas de una hoja de cálculo.",
+      lines: { one: "{count} línea.", other: "{count} líneas." },
+      fileLabel: "O suba un archivo CSV",
+      fileHelp: "Una columna llamada url o link y, si quiere, otra llamada name. Sirven los archivos exportados de Excel y de Hojas de cálculo de Google. Hasta 500 filas.",
+      fileChosen: "Se usará {file} en lugar de la lista de arriba.",
+      submit: "Crear códigos",
+      making: "Creando sus códigos…",
+      note: "Un crédito por código. Si alguna fila tiene un problema, no se crea nada y no se descuenta ningún crédito.",
+      rowProblem: "Línea {line}: «{value}». {problem}",
+      rowProblemEmpty: "Línea {line}: {problem}",
+      errors: {
+        "signed-out": "Su sesión ha caducado. Inicie sesión de nuevo.",
+        "file-too-big": "Este archivo es demasiado grande. Suba 500 filas como máximo.",
+        failed: "No hemos podido crear los códigos. No se ha descontado ningún crédito. Inténtelo de nuevo.",
+        empty: "Añada al menos un enlace, uno por línea, o suba un archivo CSV.",
+        "too-many-rows": "Son más de 500 códigos. Divida la lista y créelos por partes.",
+        "no-link-column": "No hemos encontrado ninguna columna de enlaces. Llámela url o link, o ponga un enlace por línea.",
+        "not-enough-credits": "Esta lista necesita {needed} créditos y usted tiene {balance}. Compre un paquete o acorte la lista.",
         "invalid-rows": {
-          "one": "{count} fila necesita una solución. Todavía no se ha hecho ningún código.",
-          "other": "{count} Las filas necesitan una solución. Todavía no se ha hecho ningún código."
-        }
+          one: "Hay {count} fila que corregir. Todavía no se ha creado ningún código.",
+          other: "Hay {count} filas que corregir. Todavía no se ha creado ningún código.",
+        },
       },
-      "destination": {
-        "empty": "Ingrese el enlace que este código debería abrir.",
-        "too-long": "Este enlace es demasiado largo. Utilice una dirección más corta.",
-        "control-characters": "El enlace tiene personajes ocultos. Pégalo de nuevo o escríbelo.",
-        "not-http": "Utilice una dirección web que comience con https://",
-        "not-https": "Utilice una dirección segura que comience con https://. Códigos permanentes abiertos solo sitios cifrados, para mantener a las personas que los escanean a salvo.",
-        "credentials": "Quite el nombre y @ antes de la dirección. Enlaces como este se utilizan para falsificar sitios de confianza.",
-        "incomplete-host": "Agregue la dirección completa, como https://yourcafe.com",
-        "invalid": "Esto no parece una dirección web. Prueba https://yourcafe.com",
-        "unsafe": "Google enumera esta página como peligrosa (phishing o malware), por lo que un código no puede abrirla."
-      }
-    }
+      destination: {
+        empty: "Introduzca el enlace que debe abrir este código.",
+        "too-long": "Este enlace es demasiado largo. Use una dirección más corta.",
+        "control-characters": "El enlace contiene caracteres ocultos. Péguelo de nuevo o escríbalo.",
+        "not-http": "Use una dirección web que empiece por https://",
+        "not-https": "Use una dirección segura que empiece por https://. Los códigos permanentes solo abren sitios cifrados, para proteger a quienes los escanean.",
+        credentials: "Quite el nombre y la @ que hay antes de la dirección. Los enlaces así se usan para imitar sitios de confianza.",
+        "incomplete-host": "Escriba la dirección completa, por ejemplo https://yourcafe.com",
+        invalid: "Esto no parece una dirección web. Pruebe con https://yourcafe.com",
+        unsafe: "Google considera peligrosa esta página (phishing o software malicioso), así que un código no puede abrirla.",
+      },
+    },
   },
-  "credits": {
-    "dashboardNote": {
-      "one": "Usted tiene {count} crédito de código de su paquete.",
-      "other": "Tiene {count} créditos de código de su paquete."
+
+  credits: {
+    dashboardNote: { one: "Tiene {count} crédito de su paquete.", other: "Tiene {count} créditos de su paquete." },
+    makeCodes: "Crear códigos",
+    makeMany: "Crear en lote",
+    downloadAll: "Descargar todo en ZIP",
+    packsLink: "Paquetes de 10 y 50",
+    createMore: "¿Necesita más? {link}",
+    createMoreLink: "10 códigos por {price10}, 50 por {price50}",
+    useCredit: { one: "Usar 1 crédito (queda {count})", other: "Usar 1 crédito (quedan {count})" },
+    making: "Creando su código…",
+    errors: {
+      "signed-out": "Su sesión ha caducado. Inicie sesión de nuevo para usar sus créditos.",
+      "no-credits": "No le quedan créditos. Pague este código o compre un paquete.",
+      unsafe:
+        "Google considera peligrosa esta página (phishing o software malicioso), así que un código no puede abrirla. Si es su sitio, revíselo en Google Search Console y vuelva a intentarlo.",
+      failed: "No hemos podido crear el código. No se ha descontado ningún crédito. Inténtelo de nuevo.",
     },
-    "makeCodes": "Hacer códigos",
-    "makeMany": "Haz muchos",
-    "downloadAll": "Descargar todo como ZIP",
-    "packsLink": "Packs de 10 y 50",
-    "createMore": "¿Necesitas más? {link}",
-    "createMoreLink": "10 códigos para {price10}, 50 para {price50}",
-    "useCredit": {
-      "one": "Utilice 1 crédito ({count} izquierda)",
-      "other": "Utilice 1 crédito ({count} izquierda)"
-    },
-    "making": "Hacer tu código...",
-    "errors": {
-      "signed-out": "Tu sesión terminó. Inicie sesión de nuevo para usar tus créditos.",
-      "no-credits": "No te quedan créditos. Pague por este código o compre un paquete.",
-      "unsafe": "Google enumera esta página como peligrosa (phishing o malware), por lo que un código no puede abrirla. Si es su sitio, compruébelo Google Search Console, luego inténtelo de nuevo.",
-      "failed": "No pudimos hacer el código. No se tomó crédito. Por favor, inténtalo de nuevo."
-    },
-    "packPaidTitle": "Tu mochila es pagada",
-    "packPaidBody": "{count} los créditos de código están en {email}."
-  }
+    packPaidTitle: "Su paquete está pagado",
+    packPaidBody: "Hay {count} créditos en la cuenta {email}.",
+  },
 };
 export default es;
