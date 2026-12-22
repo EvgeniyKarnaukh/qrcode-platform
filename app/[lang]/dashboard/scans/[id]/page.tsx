@@ -4,7 +4,7 @@ import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
 import { PERIODS, parsePeriod, percent, type CodeStats, type Share } from "@/modules/analytics";
 import { getCodeStats, getDigestEnabled } from "@/modules/analytics/server";
-import { getAccountContext } from "@/modules/workspaces/server";
+import { getAccountContext, hasPermission } from "@/modules/workspaces/server";
 import { getCurrentUser } from "@/modules/auth/server";
 import { format, formatDate, formatNumber, intlLocale, plural, type Locale } from "@/modules/i18n";
 import { getHref, getLocale, getMessages } from "@/modules/i18n/server";
@@ -94,11 +94,11 @@ async function Stats({
         <div className="flex flex-col items-start gap-3 rounded-card border border-line bg-surface p-6">
           <h2 className="text-lg font-semibold">{code.analyticsEnabled ? t.countingOn : t.countingOff}</h2>
           <p className="text-muted">{code.analyticsEnabled ? t.privacyText : t.countingOffHint}</p>
-          <form action={setCounting.bind(null, code.id, !code.analyticsEnabled)}>
-            <button type="submit" className={buttonSecondary}>
+          {hasPermission(account, "codes.edit") ? <form action={setCounting.bind(null, code.id, !code.analyticsEnabled)}>
+            <button data-testid="toggle-counting" type="submit" className={buttonSecondary}>
               {code.analyticsEnabled ? t.turnOff : t.turnOn}
             </button>
-          </form>
+          </form> : null}
         </div>
         <div className="flex flex-col items-start gap-3 rounded-card border border-line bg-surface p-6">
           <h2 className="text-lg font-semibold">{t.digestTitle}</h2>

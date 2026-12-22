@@ -283,6 +283,9 @@ const nl = {
     title: "Pagina niet gevonden | Lifetime QR Code",
     description: "De gevraagde pagina is niet gevonden. Ga terug naar de gratis QR-codegenerator.",
   },
+  "/dashboard/team": {"title": "Team | Lifetime QR Code", "description": "Beheer de teamleden van je account."},
+  "/dashboard/clients": {"title": "Klanten | Lifetime QR Code", "description": "Beheer de klantomgevingen van je account."},
+  "/dashboard/clients/[id]": {"title": "Klantrapport | Lifetime QR Code", "description": "Bekijk codes en scans van een klantomgeving."},
 };
 
 export default nl;

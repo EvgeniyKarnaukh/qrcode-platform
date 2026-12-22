@@ -10,7 +10,7 @@ export function LoginForm({ t, email, next }: { t: LoginMessages["form"]; email?
   const [state, action, pending] = useActionState<LoginState, FormData>(requestSignInLink, {});
   if (state.sentTo) {
     return (
-      <div role="status" className="flex flex-col gap-2">
+      <div data-testid="login-sent" role="status" className="flex flex-col gap-2">
         <strong className="text-lg">{t.sentTitle}</strong>
         <p className="text-muted">
           {formatParts(t.sentBody, {
@@ -33,6 +33,7 @@ export function LoginForm({ t, email, next }: { t: LoginMessages["form"]; email?
       </label>
       <input
         id="email"
+        data-testid="login-email"
         name="email"
         type="email"
         autoComplete="email"
@@ -45,7 +46,7 @@ export function LoginForm({ t, email, next }: { t: LoginMessages["form"]; email?
       <span id="email-help" role="status" className={`text-sm ${error ? "text-alert" : "text-muted"}`}>
         {error ?? t.help}
       </span>
-      <button type="submit" disabled={pending} className={buttonPrimary}>
+      <button data-testid="login-submit" type="submit" disabled={pending} className={buttonPrimary}>
         {pending ? t.sending : t.submit}
       </button>
     </form>

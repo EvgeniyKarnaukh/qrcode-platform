@@ -114,11 +114,11 @@ test("plan presentation uses entitlement limits and honest availability", () => 
     const limits = DEFAULT_PLANS[plan].limits;
     const features = planFeatures(plan, "en", en.subs);
     expect(features[0].text).toBe(`${limits.includedCodesPerMonth} new permanent codes every month, yours to keep`);
-    expect(features).toContainEqual({ text: `Up to ${limits.teamSeats} people, including the owner — Coming soon`, coming: true });
+    expect(features).toContainEqual({ text: `Up to ${limits.teamSeats} people, including the owner` });
     expect(features).toContainEqual({ text: "Your own domain on your codes — Coming in 2027", coming: true });
     if (plan === "agency") {
       expect(features).toContainEqual({ text: `${new Intl.NumberFormat("en").format(limits.apiRequestsPerDay)} API requests per day` });
-      expect(features).toContainEqual({ text: `Up to ${limits.clientWorkspaces} client workspaces — Coming soon`, coming: true });
+      expect(features).toContainEqual({ text: `Up to ${limits.clientWorkspaces} client workspaces` });
       expect(features).toContainEqual({ text: "White-label domain — Coming in 2027", coming: true });
     }
   }

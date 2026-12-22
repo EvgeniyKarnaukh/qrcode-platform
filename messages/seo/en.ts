@@ -283,7 +283,10 @@ const en = {
   "/[...missing]": {
     "title": "Page not found | Lifetime QR Code",
     "description": "The requested page could not be found. Return to the free QR code generator."
-  }
+  },
+  "/dashboard/team": {"title": "Team | Lifetime QR Code", "description": "Manage team members in your account."},
+  "/dashboard/clients": {"title": "Clients | Lifetime QR Code", "description": "Manage client workspaces in your account."},
+  "/dashboard/clients/[id]": {"title": "Client report | Lifetime QR Code", "description": "View codes and scans in a client workspace."},
 };
 
 export default en;

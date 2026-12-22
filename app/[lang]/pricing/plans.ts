@@ -36,12 +36,12 @@ export function planFeatures(plan: SubscriptionPlan, locale: Locale, t: PricingM
   if (features.includes("api") && limits.apiRequestsPerDay > 0) {
     rows.push({ text: format(f.api, { count: formatNumber(locale, limits.apiRequestsPerDay) }) });
   }
-  if (features.includes("team") && limits.teamSeats > 0) upcoming(format(f.teamSeats, { count: formatNumber(locale, limits.teamSeats) }));
-  if (features.includes("client_workspaces") && limits.clientWorkspaces > 0) upcoming(format(f.clients, { count: formatNumber(locale, limits.clientWorkspaces) }));
+  if (features.includes("team") && limits.teamSeats > 0) rows.push({ text: format(f.teamSeats, { count: formatNumber(locale, limits.teamSeats) }) });
+  if (features.includes("client_workspaces") && limits.clientWorkspaces > 0) rows.push({ text: format(f.clients, { count: formatNumber(locale, limits.clientWorkspaces) }) });
   if (features.includes("brand_kit") && limits.brandKits > 0) upcoming(format(f.brandKits, { count: formatNumber(locale, limits.brandKits) }));
   if (features.includes("advanced_stats")) upcoming(f.stats);
   if (features.includes("full_export")) upcoming(f.fullExport);
-  if (features.includes("client_reports")) upcoming(f.clientReports);
+  if (features.includes("client_reports")) rows.push({ text: f.clientReports });
   if (features.includes("custom_domain")) in2027(f.customDomain);
   if (features.includes("white_label")) in2027(f.whiteLabel);
   return rows;
