@@ -1,5 +1,5 @@
 import type { AdminInvoiceMessages } from "@/messages/admin-invoices";
-import { SELLER } from "@/modules/billing";
+import { namesAccount, SELLER } from "@/modules/billing";
 import type { BankInvoice } from "@/modules/billing/server";
 import { format } from "@/modules/i18n";
 import { countryName, formatMoney, formatReceiptDate } from "@/modules/notifications";
@@ -105,7 +105,7 @@ export function InvoiceDocument({
       {waiting ? (
         <section className="flex flex-col gap-1 rounded-control border border-line p-5" data-testid="invoice-bank">
           <h3 className="mb-1 font-semibold">{t.payTitle}</h3>
-          <p>{format(t.accountName, { name: SELLER.name })}</p>
+          {namesAccount(bank) ? null : <p>{format(t.accountName, { name: SELLER.name })}</p>}
           {bank.map((line) => (
             <p key={line}>{line}</p>
           ))}

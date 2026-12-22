@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { bankDetailLines, dublinDate, isDate, parseEuros, parseInvoice } from "./invoice.ts";
+import { bankDetailLines, dublinDate, isDate, namesAccount, parseEuros, parseInvoice } from "./invoice.ts";
 import { receiptFromOrder } from "./receipt.ts";
 
 const now = new Date("2026-12-22T20:00:00Z");
@@ -62,6 +62,8 @@ test("dates are real and follow Irish time", () => {
 test("bank details come from the setting, one per line", () => {
   assert.deepEqual(bankDetailLines("Bank: Example; IBAN: XX00;\nBIC: YYYY"), ["Bank: Example", "IBAN: XX00", "BIC: YYYY"]);
   assert.deepEqual(bankDetailLines(undefined), []);
+  assert.equal(namesAccount(bankDetailLines("Account name: Example Ltd; IBAN: XX00")), true);
+  assert.equal(namesAccount(bankDetailLines("Bank: Example; IBAN: XX00")), false);
 });
 
 const row = {

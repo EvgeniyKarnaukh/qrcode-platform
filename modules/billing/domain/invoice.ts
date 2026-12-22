@@ -88,6 +88,9 @@ export function parseInvoice(
   };
 }
 
+/** True when the setting already names the account, so the invoice must not print the name twice. */
+export const namesAccount = (lines: string[]) => lines.some((line) => /^account (name|holder)\b/i.test(line));
+
 /** Bank details from the INVOICE_BANK_DETAILS setting: one per line, or separated by ";". */
 export const bankDetailLines = (setting: string | undefined): string[] =>
   (setting ?? "")
