@@ -41,6 +41,11 @@ const tr = {
   unsubscribeButton: "Haftalık e-postaları durdur",
   unsubscribeDone: "Tamam. Artık haftalık tarama e-postaları almayacaksınız. Panelinizden yeniden açabilirsiniz.",
   unsubscribeInvalid: "Bu bağlantı geçerli değil. E-posta ayarlarınızı değiştirmek için giriş yapın.",
+  advancedNote: "Daha uzun dönemler, karşılaştırmalar ve günlük tarama indirmeleri Business ve Agency planlarına dahildir.",
+  seePlans: "Planları görün",
+  dailyCsv: "Günlük taramaları indir (CSV)",
+  previousPeriod: "Önceki dönem: {total}",
+  changePercent: "Değişim: %{change}",
 };
 
 export default tr;

@@ -283,6 +283,10 @@ const tr = {
     title: "Sayfa bulunamadı | Lifetime QR Code",
     description: "İstenen sayfa bulunamadı. Ücretsiz QR kod oluşturucuya dönün.",
   },
+  "/dashboard/brand-kits": {
+    title: "Marka stilleri | Lifetime QR Code",
+    description: "Hesabınızda kayıtlı QR kod marka stillerini yönetin.",
+  },
 };
 
 export default tr;
