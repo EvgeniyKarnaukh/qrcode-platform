@@ -1,7 +1,7 @@
 # C-05-tr: Turkish
 
 Status: in-review
-PR: #PRNUM
+PR: #60
 Branch: codex/C-05-tr
 
 Done by Claude at Yevhen's request (C-05 moved from codex to claude on 22 Dec).
