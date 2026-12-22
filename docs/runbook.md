@@ -93,6 +93,10 @@ fix, what prevents a repeat. If a paid code failed for over 5 working days, the 
   remove it and redeploy. Orders and plans already sold keep their seller; both kinds work side by side.
 - **Before switching on in live mode:** Stripe has approved Managed Payments, and every live product has the
   tax code `txcd_10103001` (SaaS, business use). A product without an eligible code makes checkout fail.
+- **The live account** is the separate Stripe account "Lifetime QR Code". Its products, prices (same `ltqr_*` lookup
+  keys) and default billing portal exist since 2026-12-22. For live mode set in Vercel `STRIPE_SECRET_KEY` and
+  `STRIPE_WEBHOOK_SECRET` from that account, and remove `STRIPE_PORTAL_CONFIGURATION_ID`: the old value belongs to
+  the sandbox. The webhook endpoint is made on the day of the switch.
 - **Refund question from Stripe by email:** answer within 48 hours, or Stripe may refund without us. A full
   refund stops the codes of that purchase, so first offer the customer a fix.
 - **Customer data deleted by Link:** the plan ends, codes and credits stay. The buyer signs in as before.
