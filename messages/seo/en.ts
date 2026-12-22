@@ -283,7 +283,8 @@ const en = {
   "/[...missing]": {
     "title": "Page not found | Lifetime QR Code",
     "description": "The requested page could not be found. Return to the free QR code generator."
-  }
+  },
+  "/dashboard/brand-kits": {"title": "Brand kits | Lifetime QR Code", "description": "Manage saved QR code brand kits in your account."},
 };
 
 export default en;

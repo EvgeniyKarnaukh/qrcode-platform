@@ -2,9 +2,11 @@ import { seoMetadata } from "@/app/_lib/seo";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
-import { PERIODS, parsePeriod, percent, type CodeStats, type Share } from "@/modules/analytics";
-import { getCodeStats, getDigestEnabled } from "@/modules/analytics/server";
-import { getAccountContext } from "@/modules/workspaces/server";
+import { ADVANCED_PERIODS, PERIODS, parseAdvancedPeriod, parsePeriod, percent, type CodeStats, type Share } from "@/modules/analytics";
+import { getAdvancedCodeStats, getCodeStats, getDigestEnabled } from "@/modules/analytics/server";
+import { can } from "@/modules/entitlements";
+import { getEntitlements } from "@/modules/entitlements/server";
+import { getAccountContext, hasPermission } from "@/modules/workspaces/server";
 import { getCurrentUser } from "@/modules/auth/server";
 import { format, formatDate, formatNumber, plural, type Locale } from "@/modules/i18n";
 import { getHref, getLocale, getMessages } from "@/modules/i18n/server";
@@ -43,9 +45,14 @@ async function Stats({
   const [{ id }, query, user, locale, to] = await Promise.all([params, searchParams, getCurrentUser(), getLocale(), getHref()]);
   if (!user) redirect(`${to("/login")}?next=${encodeURIComponent(to(`/dashboard/scans/${id}`))}`);
   if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
-  const period = parsePeriod(query.days);
   const account = await getAccountContext(user.id, user.email);
-  const [result, digestOn] = await Promise.all([getCodeStats(account.accountId, id, period), getDigestEnabled(user.id)]);
+  if (!hasPermission(account, "codes.read")) notFound();
+  const advanced = can(await getEntitlements(account.accountId), "advanced_stats");
+  const period = advanced ? parseAdvancedPeriod(query.days) : parsePeriod(query.days);
+  const [result, digestOn] = await Promise.all([
+    advanced ? getAdvancedCodeStats(account.accountId, id, parseAdvancedPeriod(query.days)) : getCodeStats(account.accountId, id, parsePeriod(query.days)).then(r => r ? { ...r, comparison: null } : null),
+    getDigestEnabled(user.id),
+  ]);
   if (!result) notFound();
   const { code, stats } = result;
   const name = code.name ?? code.slug;
@@ -56,7 +63,7 @@ async function Stats({
       <div className="flex flex-col gap-3">
         <h1 className="font-display text-4xl font-semibold break-words">{format(t.heading, { name })}</h1>
         <nav aria-label={t.periodLabel} className="flex flex-wrap gap-2">
-          {PERIODS.map((p) => (
+          {(advanced ? ADVANCED_PERIODS : PERIODS).map((p) => (
             <Link
               key={p}
               href={`${to(`/dashboard/scans/${id}`)}?days=${p}`}
@@ -69,11 +76,17 @@ async function Stats({
             </Link>
           ))}
         </nav>
+        {advanced ? <a data-testid="scans-daily-csv" href={to(`/dashboard/scans/${id}/daily-csv?days=${period}`)} download className={`${buttonSecondary} self-start`}>{t.dailyCsv}</a>
+          : <p data-testid="advanced-stats-note" className="text-sm text-muted">{t.advancedNote} <Link href={to("/pricing")} className="underline">{t.seePlans}</Link></p>}
       </div>
 
       <section className="flex flex-col gap-1 rounded-card border border-line bg-surface p-6">
         <p className="font-display text-5xl font-semibold">{plural(locale, stats.total, t.total)}</p>
         <p className="text-muted">{format(t.totalHint, { from: day(stats.from), to: day(stats.to) })}</p>
+        {result.comparison ? <p data-testid="scans-comparison" className="text-muted">
+          {format(t.previousPeriod, { total: plural(locale, result.comparison.previous, t.total) })}
+          {result.comparison.change !== null ? <> · {format(t.changePercent, { change: new Intl.NumberFormat(locale, { signDisplay: "exceptZero" }).format(result.comparison.change) })}</> : null}
+        </p> : null}
         {!code.analyticsEnabled ? <p className="mt-2 text-alert">{t.countingOffHint}</p> : null}
       </section>
 
@@ -94,11 +107,11 @@ async function Stats({
         <div className="flex flex-col items-start gap-3 rounded-card border border-line bg-surface p-6">
           <h2 className="text-lg font-semibold">{code.analyticsEnabled ? t.countingOn : t.countingOff}</h2>
           <p className="text-muted">{code.analyticsEnabled ? t.privacyText : t.countingOffHint}</p>
-          <form action={setCounting.bind(null, code.id, !code.analyticsEnabled)}>
+          {hasPermission(account, "codes.edit") ? <form action={setCounting.bind(null, code.id, !code.analyticsEnabled)}>
             <button type="submit" className={buttonSecondary}>
               {code.analyticsEnabled ? t.turnOff : t.turnOn}
             </button>
-          </form>
+          </form> : null}
         </div>
         <div className="flex flex-col items-start gap-3 rounded-card border border-line bg-surface p-6">
           <h2 className="text-lg font-semibold">{t.digestTitle}</h2>
@@ -126,12 +139,12 @@ function DayChart({ stats, t, locale }: { stats: CodeStats; t: AnalyticsMessages
   return (
     <section className="flex flex-col gap-4 rounded-card border border-line bg-surface p-6">
       <h2 className="text-lg font-semibold">{t.byDay}</h2>
-      <div aria-hidden="true" className="flex h-40 items-end gap-[2px]">
+      <div aria-hidden="true" className={`flex h-40 items-end ${stats.byDay.length > 90 ? "gap-0" : "gap-[2px]"}`}>
         {stats.byDay.map((d) => (
           <div
             key={d.day}
             title={`${day(d.day)}: ${formatNumber(locale, d.scans)}`}
-            className={`flex-1 rounded-t-[3px] ${d.scans > 0 ? "bg-evergreen" : "bg-line"}`}
+            className={`min-w-0 flex-1 rounded-t-[3px] ${d.scans > 0 ? "bg-evergreen" : "bg-line"}`}
             style={{ height: `${d.scans > 0 ? Math.max(4, (d.scans / max) * 100) : 2}%` }}
           />
         ))}

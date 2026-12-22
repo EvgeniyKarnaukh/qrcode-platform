@@ -113,3 +113,20 @@ export function parseExportFormat(value: string | null): ExportFormat | null {
 export function exportFileName(format: ExportFormat, now: Date): string {
   return `lifetimeqrcode-export-${now.toISOString().slice(0, 10)}.${format}`;
 }
+
+export interface ExportScan {
+  code: string;
+  shortLink: string;
+  day: string;
+  scans: number;
+}
+
+/** Omit the scans property altogether for a free export, preserving the existing bytes. */
+export function withScanHistory(data: AccountExport, scans?: ExportScan[]): AccountExport & { scans?: ExportScan[] } {
+  return scans === undefined ? data : { ...data, scans };
+}
+
+export function scansCsv(scans: readonly ExportScan[]): string {
+  return "\uFEFFcode,short_link,day,scans\r\n" + scans.map(s =>
+    [s.code, s.shortLink, s.day, String(s.scans)].map(csvCell).join(",") + "\r\n").join("");
+}

@@ -7,6 +7,13 @@ const en = {
   csvHint: "CSV opens in Excel or Google Sheets. JSON includes your orders too.",
   signIn: "Sign in first",
   unknownFormat: "Unknown format. Use csv or json.",
+  "fullNote": "Scan history export is included in Business and Agency.",
+  "seePlans": "See plans",
+  "fullHint": "JSON also includes all recorded daily scan history.",
+  "scansCsv": "Download scan history (CSV)",
+  "teamTitle": "Account data",
+  "teamText": "Download the codes in this account. Only the account owner can export its orders.",
+  "teamHint": "CSV opens in Excel or Google Sheets.",
 };
 
 export default en;
