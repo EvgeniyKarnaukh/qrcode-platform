@@ -52,12 +52,14 @@ export function CodeCard({
   copy,
   generator,
   children,
+  canEdit,
 }: {
   code: CardCode;
   styleMessages: CodeStyleMessages;
   copy: DashboardCopy;
   generator: GeneratorMessages;
   children?: ReactNode;
+  canEdit: boolean;
 }) {
   const statusText: Record<string, string> = {
     active: copy.working, archived: copy.archivedStatus, blocked: copy.blocked, refunded: copy.refunded, disputed: copy.disputed,
@@ -65,8 +67,8 @@ export function CodeCard({
   const [editing, setEditing] = useState(false);
   const [designing, setDesigning] = useState(false);
   const [state, action, pending] = useActionState<EditState, FormData>(saveCode.bind(null, code.id), {});
-  const editable = code.status === "active" || code.status === "archived";
-  const working = editable;
+  const working = code.status === "active" || code.status === "archived";
+  const editable = canEdit && working;
 
   return (
     <article
@@ -121,6 +123,7 @@ export function CodeCard({
                 </label>
                 <input
                   id={`d-${code.id}`}
+                  data-testid="code-destination"
                   name="destination"
                   type="url"
                   inputMode="url"
@@ -133,7 +136,7 @@ export function CodeCard({
             <label htmlFor={`n-${code.id}`} className="text-sm font-medium">
               {copy.name}
             </label>
-            <input id={`n-${code.id}`} name="name" maxLength={120} defaultValue={code.name ?? ""} className={inputClass} />
+            <input data-testid="code-name" id={`n-${code.id}`} name="name" maxLength={120} defaultValue={code.name ?? ""} className={inputClass} />
             <span
               role="status"
               data-testid="save-status"
@@ -142,7 +145,7 @@ export function CodeCard({
               {state.error ?? (state.saved ? copy.saved : copy.same)}
             </span>
             <div className="flex flex-wrap gap-3">
-              <button type="submit" disabled={pending} className={buttonPrimary}>
+              <button data-testid="save-code" type="submit" disabled={pending} className={buttonPrimary}>
                 {pending ? copy.saving : copy.save}
               </button>
               <button type="button" data-testid="close-edit" onClick={() => setEditing(false)} className={buttonSecondary}>
@@ -155,7 +158,7 @@ export function CodeCard({
             <button type="button" data-testid="edit-code" onClick={() => setEditing(true)} className={buttonSecondary}>
               {code.content ? copy.changeContent : copy.change}
             </button>
-            <button type="button" onClick={() => setDesigning(true)} className={buttonSecondary}>
+            <button type="button" data-testid="design-code" onClick={() => setDesigning(true)} className={buttonSecondary}>
               {styleMessages.changeDesign}
             </button>
             <button
