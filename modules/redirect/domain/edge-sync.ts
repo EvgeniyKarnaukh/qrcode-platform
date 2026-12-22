@@ -24,6 +24,12 @@ export function isRetryableStatus(status: number): boolean {
   return status === 0 || status === 408 || status === 429 || status >= 500;
 }
 
+/** Keys a bulk write names as not stored (`result.unsuccessful_keys`); none when the answer has no list. */
+export function unsuccessfulKeys(body: unknown): Set<string> {
+  const keys = (body as { result?: { unsuccessful_keys?: unknown } } | null)?.result?.unsuccessful_keys;
+  return new Set(Array.isArray(keys) ? keys.filter((k): k is string => typeof k === "string") : []);
+}
+
 /** Pause before inline attempt `attempt` (1-based; the first try has no pause). */
 export function inlineBackoffMs(attempt: number): number {
   return attempt <= 1 ? 0 : 250 * 4 ** (attempt - 2); // 0, 250, 1000

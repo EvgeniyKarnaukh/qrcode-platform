@@ -2,7 +2,7 @@
 export type { CheckContext, LinkCheckRow } from "./server/link-check.ts";
 export { checkDestination, isLinkCheckConfigured, listChecksForCode } from "./server/link-check.ts";
 export type { ScreenResult } from "./server/screen.ts";
-export { screenDestination } from "./server/screen.ts";
+export { screenDestination, unsafeDestinations } from "./server/screen.ts";
 export type { ModerationAction, PauseReason, PauseResult } from "./server/moderation.ts";
 export { latestPauses, listActionsForCode, pauseCode, restoreCode } from "./server/moderation.ts";
 export type { AbuseReport, SubmitReportResult } from "./server/reports.ts";

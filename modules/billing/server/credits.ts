@@ -35,16 +35,22 @@ export async function spendCreditsForCodes(userId: string, codeIds: string[]): P
   return data === true;
 }
 
-/** Codes of this account that were paid with a credit. Used to finish a half-done bulk create. */
-export async function codeIdsPaidWithCredits(userId: string): Promise<string[]> {
-  const { data, error } = await serviceSupabase()
-    .from("credit_ledger")
-    .select("code_id")
-    .eq("user_id", userId)
-    .eq("reason", "code_created")
-    .returns<{ code_id: string | null }[]>();
-  if (error) throw new Error(`list credit codes failed: ${error.message}`);
-  return (data ?? []).flatMap((r) => (r.code_id ? [r.code_id] : []));
+/** Which of these codes this account paid for with a credit. Used to finish a half-done bulk create. */
+export async function codeIdsPaidWithCredits(userId: string, among: string[]): Promise<string[]> {
+  const paid: string[] = [];
+  // 100 ids at a time: they travel in the request address, which has a size limit.
+  for (let i = 0; i < among.length; i += 100) {
+    const { data, error } = await serviceSupabase()
+      .from("credit_ledger")
+      .select("code_id")
+      .eq("user_id", userId)
+      .eq("reason", "code_created")
+      .in("code_id", among.slice(i, i + 100))
+      .returns<{ code_id: string | null }[]>();
+    if (error) throw new Error(`list credit codes failed: ${error.message}`);
+    paid.push(...(data ?? []).flatMap((r) => (r.code_id ? [r.code_id] : [])));
+  }
+  return paid;
 }
 
 /** Codes made from the credits of one pack order. */

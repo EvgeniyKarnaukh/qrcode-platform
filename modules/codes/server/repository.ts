@@ -1,7 +1,8 @@
 import "server-only";
 import { serviceSupabase } from "@/modules/core/server";
 import type { CodeStatus, ContentType, RedirectRecord } from "@/modules/redirect";
-import { syncEdge } from "./edge-jobs.ts";
+import { syncEdge, syncEdgeMany } from "./edge-jobs.ts";
+import { inChunks } from "../domain/chunks.ts";
 import { createRandomSlug } from "../domain/slug.ts";
 
 /** A code row as the app uses it. `pending_payment` exists only in the database. */
@@ -144,48 +145,122 @@ export async function createPendingCodes(
  * left as they are. Returns the codes that are now working, in no particular order.
  */
 export async function activatePaidCodes(codeIds: string[], ownerId: string): Promise<Code[]> {
-  if (codeIds.length === 0) return [];
-  const { data, error } = await serviceSupabase()
-    .from("codes")
-    .update({ status: "active", owner_id: ownerId, paid_at: new Date().toISOString() })
-    .in("id", codeIds)
-    .eq("status", "pending_payment")
-    .select(COLUMNS)
-    .returns<CodeRow[]>();
-  if (error) throw new Error(`activate codes failed: ${error.message}`);
-  const codes = (data ?? []).map(fromRow);
-  // KV writes in small groups: a big batch must not open 500 connections at once.
-  for (let i = 0; i < codes.length; i += 10) {
-    await Promise.all(codes.slice(i, i + 10).map(syncEdge));
+  const codes: Code[] = [];
+  const paidAt = new Date().toISOString();
+  try {
+    await inChunks(codeIds, async (ids) => {
+      const { data, error } = await serviceSupabase()
+        .from("codes")
+        .update({ status: "active", owner_id: ownerId, paid_at: paidAt })
+        .in("id", ids)
+        .eq("status", "pending_payment")
+        .select(COLUMNS)
+        .returns<CodeRow[]>();
+      if (error) throw new Error(`activate codes failed: ${error.message}`);
+      codes.push(...(data ?? []).map(fromRow));
+      return [];
+    });
+  } finally {
+    // Whatever was turned on reaches the edge, even if a later part failed.
+    await syncEdgeMany(codes);
   }
   return codes;
 }
 
-/** The owner's codes from one bulk create, in the order they were made. */
-export async function listCodesInBatch(ownerId: string, batchId: string): Promise<Code[]> {
-  const { data, error } = await serviceSupabase()
-    .from("codes")
-    .select(COLUMNS)
-    .eq("owner_id", ownerId)
-    .eq("batch_id", batchId)
-    .neq("status", "pending_payment")
-    .order("batch_position", { ascending: true })
-    .returns<CodeRow[]>();
-  if (error) throw new Error(`list batch failed: ${error.message}`);
-  return (data ?? []).map(fromRow);
+/** The database returns at most this many rows per request (max_rows in supabase/config.toml). */
+const PAGE = 1000;
+
+/** Reads every page of a query, so accounts with more than 1,000 codes never get a cut-off list. */
+async function readAllPages(
+  what: string,
+  page: (from: number, to: number) => PromiseLike<{ data: CodeRow[] | null; error: { message: string } | null }>,
+): Promise<Code[]> {
+  const rows: CodeRow[] = [];
+  for (let from = 0; ; from += PAGE) {
+    const { data, error } = await page(from, from + PAGE - 1);
+    if (error) throw new Error(`${what} failed: ${error.message}`);
+    rows.push(...(data ?? []));
+    if (!data || data.length < PAGE) return rows.map(fromRow);
+  }
 }
 
-/** Owned codes still waiting for payment, among the given ids. */
-export async function pendingCodeIds(codeIds: string[]): Promise<string[]> {
-  if (codeIds.length === 0) return [];
-  const { data, error } = await serviceSupabase()
+/** The owner's codes from one bulk create, in the order they were made. */
+export async function listCodesInBatch(ownerId: string, batchId: string): Promise<Code[]> {
+  return readAllPages("list batch", (from, to) =>
+    serviceSupabase()
+      .from("codes")
+      .select(COLUMNS)
+      .eq("owner_id", ownerId)
+      .eq("batch_id", batchId)
+      .neq("status", "pending_payment")
+      .order("batch_position", { ascending: true })
+      .order("id")
+      .range(from, to)
+      .returns<CodeRow[]>(),
+  );
+}
+
+export interface CodeBatch {
+  batchId: string;
+  createdAt: string;
+  count: number;
+}
+
+/** The account's latest lists of two or more codes, newest first, to download them again. */
+export async function listRecentBatches(ownerId: string, limit = 10): Promise<CodeBatch[]> {
+  const db = serviceSupabase();
+  // Every list of two or more codes has exactly one code in position 2.
+  const { data, error } = await db
     .from("codes")
-    .select("id")
-    .in("id", codeIds)
-    .eq("status", "pending_payment")
-    .returns<{ id: string }[]>();
-  if (error) throw new Error(`read pending codes failed: ${error.message}`);
-  return (data ?? []).map((r) => r.id);
+    .select("batch_id, created_at")
+    .eq("owner_id", ownerId)
+    .not("batch_id", "is", null)
+    .eq("batch_position", 2)
+    .neq("status", "pending_payment")
+    .order("created_at", { ascending: false })
+    .limit(limit)
+    .returns<{ batch_id: string; created_at: string }[]>();
+  if (error) throw new Error(`list batches failed: ${error.message}`);
+  return Promise.all(
+    (data ?? []).map(async (row) => ({
+      batchId: row.batch_id,
+      createdAt: row.created_at,
+      count: await countCodesInBatch(ownerId, row.batch_id),
+    })),
+  );
+}
+
+export async function countCodesInBatch(ownerId: string, batchId: string): Promise<number> {
+  const { count, error } = await serviceSupabase()
+    .from("codes")
+    .select("id", { count: "exact", head: true })
+    .eq("owner_id", ownerId)
+    .eq("batch_id", batchId)
+    .neq("status", "pending_payment");
+  if (error) throw new Error(`count batch failed: ${error.message}`);
+  return count ?? 0;
+}
+
+/**
+ * Codes reserved for credits that were never turned on, of any account: normally none.
+ * The caller asks billing which of them were paid (a request cut off midway).
+ */
+export async function unfinishedBatchCodeIds(): Promise<string[]> {
+  const ids: string[] = [];
+  for (let from = 0; ; from += PAGE) {
+    const { data, error } = await serviceSupabase()
+      .from("codes")
+      .select("id")
+      .is("owner_id", null)
+      .not("batch_id", "is", null)
+      .eq("status", "pending_payment")
+      .order("id")
+      .range(from, from + PAGE - 1)
+      .returns<{ id: string }[]>();
+    if (error) throw new Error(`read pending codes failed: ${error.message}`);
+    ids.push(...(data ?? []).map((r) => r.id));
+    if (!data || data.length < PAGE) return ids;
+  }
 }
 
 export async function getCodeById(id: string): Promise<Code | null> {
@@ -205,16 +280,22 @@ export async function getCodeBySlug(slug: string): Promise<Code | null> {
  * client (`null` = codes without a client).
  */
 export async function listCodesForOwner(ownerId: string, filter: { clientId?: string | null } = {}): Promise<Code[]> {
-  let query = serviceSupabase()
-    .from("codes")
-    .select(COLUMNS)
-    .eq("owner_id", ownerId)
-    .neq("status", "pending_payment");
-  if (filter.clientId === null) query = query.is("client_id", null);
-  else if (filter.clientId) query = query.eq("client_id", filter.clientId);
-  const { data, error } = await query.order("created_at", { ascending: false }).returns<CodeRow[]>();
-  if (error) throw new Error(`list codes failed: ${error.message}`);
-  return (data ?? []).map(fromRow);
+  return readAllPages("list codes", (from, to) => {
+    let query = serviceSupabase()
+      .from("codes")
+      .select(COLUMNS)
+      .eq("owner_id", ownerId)
+      .neq("status", "pending_payment");
+    if (filter.clientId === null) query = query.is("client_id", null);
+    else if (filter.clientId) query = query.eq("client_id", filter.clientId);
+    // Codes of one list share a creation time; their position keeps the list order.
+    return query
+      .order("created_at", { ascending: false })
+      .order("batch_position", { ascending: false })
+      .order("id")
+      .range(from, to)
+      .returns<CodeRow[]>();
+  });
 }
 
 /** Turns a paid code on. Safe to call twice: the second call changes nothing. */

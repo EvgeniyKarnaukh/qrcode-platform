@@ -1,9 +1,9 @@
 import "server-only";
 import { codeIdsPaidWithCredits, creditBalance, spendCreditsForCodes } from "@/modules/billing/server";
 import { getDestinationIssue, normalizeHttpUrl, normalizeName, type DestinationIssue } from "@/modules/codes";
-import { activatePaidCodes, createPendingCodes, pendingCodeIds } from "@/modules/codes/server";
+import { activatePaidCodes, createPendingCodes, unfinishedBatchCodeIds } from "@/modules/codes/server";
 import type { ContentType } from "@/modules/redirect";
-import { screenDestination } from "@/modules/safety/server";
+import { unsafeDestinations } from "@/modules/safety/server";
 import { parseCodeList, type ListIssue } from "../domain/csv.ts";
 
 export interface RowProblem {
@@ -35,7 +35,7 @@ export async function createCodesFromList(userId: string, text: string): Promise
   });
   if (problems.length > 0) return { ok: false, reason: "invalid-rows", problems };
 
-  const unsafe = await unsafeDestinations(items.map((item) => item.destination));
+  const unsafe = await unsafeDestinations(items.map((item) => item.destination), "bulk");
   if (unsafe.size > 0) {
     const flagged = parsed.rows
       .map((row, i) => ({ line: row.line, value: row.destination, issue: "unsafe" as const, url: items[i].destination }))
@@ -44,21 +44,6 @@ export async function createCodesFromList(userId: string, text: string): Promise
     return { ok: false, reason: "invalid-rows", problems: flagged };
   }
   return createCodesFromCredits(userId, items);
-}
-
-/** Google check for every distinct link, a few at a time (a list may hold 500 rows). */
-async function unsafeDestinations(urls: string[]): Promise<Set<string>> {
-  const unique = [...new Set(urls)];
-  const unsafe = new Set<string>();
-  const CONCURRENCY = 8;
-  for (let i = 0; i < unique.length; i += CONCURRENCY) {
-    const slice = unique.slice(i, i + CONCURRENCY);
-    const results = await Promise.all(slice.map((url) => screenDestination(url, "bulk")));
-    results.forEach((result, j) => {
-      if (!result.allowed) unsafe.add(slice[j]);
-    });
-  }
-  return unsafe;
 }
 
 /** Same as createCodesFromList for rows that are already checked. */
@@ -79,14 +64,20 @@ export async function createCodesFromCredits(
     const now = await creditBalance(userId);
     return { ok: false, reason: "not-enough-credits", balance: now, needed: items.length };
   }
-  await activatePaidCodes(ids, userId);
+  try {
+    await activatePaidCodes(ids, userId);
+  } catch (error) {
+    // The credits are taken, so the codes are the customer's: never answer "nothing was made" here,
+    // or they would pay for the list twice. One more try now, then the next page view finishes it.
+    console.error("[bulk] activation failed, trying again", error);
+    await activatePaidCodes(ids, userId).catch((again) => console.error("[bulk] activation still incomplete", again));
+  }
   return { ok: true, batchId, created: ids.length };
 }
 
 /** Turns on any code that took a credit but was not activated (a request cut off midway). */
 export async function finishCodesPaidWithCredits(userId: string): Promise<number> {
-  const paidIds = await codeIdsPaidWithCredits(userId);
-  const stuck = await pendingCodeIds(paidIds);
+  const stuck = await codeIdsPaidWithCredits(userId, await unfinishedBatchCodeIds());
   if (stuck.length === 0) return 0;
   const done = await activatePaidCodes(stuck, userId);
   return done.length;

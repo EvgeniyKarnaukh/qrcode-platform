@@ -1,6 +1,7 @@
 /**
- * A minimal ZIP writer (store, no compression): enough for SVG files and a CSV,
- * which every system unzips. Pure, no dependencies.
+ * A minimal ZIP writer (store, no compression): enough for pictures, a CSV and a PDF,
+ * which every system unzips. Pure, no dependencies. zipParts makes the file piece by piece,
+ * so 1,000 codes can be sent while they are still being drawn.
  */
 
 export interface ZipEntry {
@@ -32,10 +33,9 @@ function dosDateTime(date: Date): { time: number; date: number } {
   };
 }
 
-export function createZip(entries: ZipEntry[], modified = new Date()): Uint8Array {
+export function* zipParts(entries: Iterable<ZipEntry>, modified = new Date()): Generator<Uint8Array, void> {
   const encoder = new TextEncoder();
   const stamp = dosDateTime(modified);
-  const locals: Uint8Array[] = [];
   const centrals: Uint8Array[] = [];
   let offset = 0;
 
@@ -74,7 +74,8 @@ export function createZip(entries: ZipEntry[], modified = new Date()): Uint8Arra
     cv.setUint32(42, offset, true);
     central.set(name, 46);
 
-    locals.push(local, entry.data);
+    yield local;
+    yield entry.data;
     centrals.push(central);
     offset += local.length + size;
   }
@@ -83,14 +84,21 @@ export function createZip(entries: ZipEntry[], modified = new Date()): Uint8Arra
   const end = new Uint8Array(22);
   const ev = new DataView(end.buffer);
   ev.setUint32(0, 0x06054b50, true);
-  ev.setUint16(8, entries.length, true);
-  ev.setUint16(10, entries.length, true);
+  ev.setUint16(8, centrals.length, true);
+  ev.setUint16(10, centrals.length, true);
   ev.setUint32(12, centralSize, true);
   ev.setUint32(16, offset, true);
 
-  const out = new Uint8Array(offset + centralSize + end.length);
+  yield* centrals;
+  yield end;
+}
+
+/** The whole ZIP in memory, for small exports and tests. */
+export function createZip(entries: Iterable<ZipEntry>, modified = new Date()): Uint8Array {
+  const parts = [...zipParts(entries, modified)];
+  const out = new Uint8Array(parts.reduce((sum, part) => sum + part.length, 0));
   let at = 0;
-  for (const part of [...locals, ...centrals, end]) {
+  for (const part of parts) {
     out.set(part, at);
     at += part.length;
   }
