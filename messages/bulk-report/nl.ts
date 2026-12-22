@@ -27,7 +27,7 @@ const nl = {
     promiseTitle: "Zo werken deze codes",
     promise: [
       "Elke code opent een korte link die naar het adres in de lijst leidt. Dat adres kan later worden gewijzigd zonder de code opnieuw te printen.",
-      "De codes worden één keer betaald en hebben geen vervaldatum. Ze blijven werken, ook als het account waarmee ze zijn gemaakt niet meer voor een abonnement betaalt.",
+      "De codes hebben geen vervaldatum en geen jaarlijkse kosten. Ze blijven werken, ook als het account waarmee ze zijn gemaakt niet meer voor een abonnement betaalt.",
       "Een code stopt alleen als hij wordt gebruikt voor fraude of misbruik, als de betaling ervan wordt terugbetaald of als de betaling ervan wordt betwist.",
     ],
     listTitle: "Alle codes",

@@ -27,7 +27,7 @@ const es = {
     promiseTitle: "Cómo funcionan estos códigos",
     promise: [
       "Cada código abre un enlace corto que lleva a la dirección indicada en la lista. La dirección se puede cambiar más adelante sin volver a imprimir el código.",
-      "Los códigos se pagan una sola vez y no tienen fecha de caducidad. Siguen funcionando aunque la cuenta que los creó deje de pagar una suscripción.",
+      "Los códigos no tienen fecha de caducidad ni cuota anual. Siguen funcionando aunque la cuenta que los creó deje de pagar una suscripción.",
       "Un código solo se detiene si se usa para un fraude o un abuso, si se reembolsa su pago o si se disputa su pago.",
     ],
     listTitle: "Todos los códigos",

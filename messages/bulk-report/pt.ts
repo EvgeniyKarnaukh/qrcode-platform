@@ -27,7 +27,7 @@ const pt = {
     promiseTitle: "Como funcionam estes códigos",
     promise: [
       "Cada código abre um link curto que leva ao endereço indicado na lista. O endereço pode ser alterado mais tarde sem voltar a imprimir o código.",
-      "Os códigos são pagos uma única vez e não têm data de validade. Continuam a funcionar mesmo que a conta que os criou deixe de pagar uma subscrição.",
+      "Os códigos não têm data de validade nem taxa anual. Continuam a funcionar mesmo que a conta que os criou deixe de pagar uma subscrição.",
       "Um código só deixa de funcionar se for usado para fraude ou abuso, se o seu pagamento for reembolsado ou se o seu pagamento for contestado.",
     ],
     listTitle: "Todos os códigos",

@@ -27,7 +27,7 @@ const de = {
     promiseTitle: "So funktionieren diese Codes",
     promise: [
       "Jeder Code öffnet einen Kurzlink, der zu der Adresse in der Liste führt. Die Adresse lässt sich später ändern, ohne den Code neu zu drucken.",
-      "Die Codes werden einmal bezahlt und haben kein Ablaufdatum. Sie funktionieren weiter, auch wenn für das Konto, in dem sie erstellt wurden, kein Abonnement mehr bezahlt wird.",
+      "Die Codes haben kein Ablaufdatum und keine Jahresgebühr. Sie funktionieren weiter, auch wenn für das Konto, in dem sie erstellt wurden, kein Abonnement mehr bezahlt wird.",
       "Ein Code wird nur dann abgeschaltet, wenn er für Betrug oder Missbrauch verwendet wird, wenn seine Zahlung erstattet wird oder wenn seine Zahlung angefochten wird.",
     ],
     listTitle: "Alle Codes",

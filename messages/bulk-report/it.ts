@@ -27,7 +27,7 @@ const it = {
     promiseTitle: "Come funzionano questi codici",
     promise: [
       "Ogni codice apre un link breve che porta all’indirizzo riportato nell’elenco. L’indirizzo può essere cambiato in seguito senza ristampare il codice.",
-      "I codici si pagano una sola volta e non hanno scadenza. Continuano a funzionare anche se l’account che li ha creati smette di pagare un abbonamento.",
+      "I codici non hanno scadenza né costi annuali. Continuano a funzionare anche se l’account che li ha creati smette di pagare un abbonamento.",
       "Un codice si ferma solo se viene usato per frodi o abusi, se il suo pagamento viene rimborsato o se il suo pagamento viene contestato.",
     ],
     listTitle: "Tutti i codici",

@@ -27,7 +27,7 @@ const fr = {
     promiseTitle: "Comment fonctionnent ces codes",
     promise: [
       "Chaque code ouvre un lien court qui mène à l’adresse indiquée dans la liste. Cette adresse peut être changée plus tard sans réimprimer le code.",
-      "Les codes sont payés une seule fois et n’ont pas de date d’expiration. Ils continuent de fonctionner même si le compte qui les a créés cesse de payer un abonnement.",
+      "Les codes n’ont ni date d’expiration ni frais annuels. Ils continuent de fonctionner même si le compte qui les a créés cesse de payer un abonnement.",
       "Un code ne s’arrête que s’il sert à une fraude ou à un abus, si son paiement est remboursé ou si son paiement est contesté.",
     ],
     listTitle: "Tous les codes",

@@ -27,7 +27,7 @@ const pl = {
     promiseTitle: "Jak działają te kody",
     promise: [
       "Każdy kod otwiera krótki link prowadzący do adresu podanego na liście. Ten adres można później zmienić bez ponownego drukowania kodu.",
-      "Za kody płaci się raz i nie mają one daty ważności. Działają dalej, nawet jeśli konto, na którym powstały, przestanie opłacać abonament.",
+      "Kody nie mają daty ważności ani opłaty rocznej. Działają dalej, nawet jeśli konto, na którym powstały, przestanie opłacać abonament.",
       "Kod przestaje działać tylko wtedy, gdy służy do oszustwa lub nadużycia, gdy płatność za niego została zwrócona albo gdy płatność za niego została zakwestionowana.",
     ],
     listTitle: "Wszystkie kody",
