@@ -186,7 +186,7 @@ test("Agency manages clients, invites a viewer and enforces the selected account
       data: ownerAction.postDataBuffer()!,
       headers: { "next-action": headers["next-action"], "content-type": headers["content-type"], origin: "http://localhost:3000", accept: "text/x-component" },
     });
-    expect(await replay.text()).toContain("Your role in this account does not allow changes.");
+    expect(await replay.text()).toContain("Your role in this account does not allow this.");
     expect((await admin.from("codes").select("name,owner_id,status,destination").eq("id", codeId).single()).data)
       .toMatchObject({ name: "Final menu", owner_id: ownerId, status: "active", destination: "https://example.com/menu" });
 

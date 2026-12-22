@@ -146,6 +146,7 @@ export function CreateForm({
             type="checkbox"
             name="consent"
             required
+            defaultChecked={paid.consent}
             aria-invalid={Boolean(state.consentError)}
             aria-describedby="consent-error"
             className="mt-0.5 size-5 flex-none accent-evergreen"
