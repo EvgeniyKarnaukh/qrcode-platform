@@ -179,7 +179,7 @@ How to read it:
   4. Self-check before opening each PR: placeholders, numbers, prices, refund and withdrawal
      wording, the paid-code promise and its three exceptions, help steps match the real UI labels.
      List any string you are unsure of in the report under "Questions for Claude".
-  5. Founder proofreads `uk` (native speaker); Claude reviews each PR by sampling the risky strings.
+  5. Claude reviews each PR by sampling the risky strings; a fluent human reviewer is asked for `uk` if available.
 - Draft #43 is closed; its report stays in the branch history.
 
 ### C-06 · FAQ page and help center
