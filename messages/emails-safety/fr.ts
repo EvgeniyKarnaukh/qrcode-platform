@@ -1,17 +1,21 @@
 const fr = {
-  "ownerPausedSubject": "Votre code QR {slug} est mis en pause pour un examen de sécurité",
-  "ownerPausedBody": "Bonjour,\n\nVotre code permanent QR {link} est mis en pause car {reason}.\n\nPendant qu'il est mis en pause, les personnes qui le scannent voient un avis de sécurité au lieu de votre page. Nous passons en revue chaque pause dans les 24 heures. Si le lien est sûr, répondez à cet e-mail et dites-le-nous; s'il a été piraté ou modifié, corrigez la page et répondez, et nous rallumerons le code.\n\nVotre code, vos autocollants imprimés et votre lien court restent les vôtres. Rien n'est supprimé.\n\n{brand}",
-  "ownerRestoredSubject": "Votre code QR {slug} fonctionne à nouveau",
-  "ownerRestoredBody": "Bonjour,\n\nL'examen de sécurité de votre code QR {link} est terminé. Il ouvre à nouveau votre page.\n\n{brand}",
-  "reasonLinkCheck": "Google a signalé la page qu'il ouvre comme dangereux ({threats})",
-  "reasonReport": "quelqu'un l'a signalé et nous vérifions la page qu'il ouvre",
-  "reasonManual": "Notre équipe vérifie la page qu’elle ouvre",
-  "adminReportSubject": "[Sauvetage] {slug} · {category} · réponse par {due}",
-  "adminReportBody": "Un nouveau rapport d'abus.\n\nCode: {slug}\nOuverture: {destination}\nCatégorie: {category}\nDétails: {details}\nJournaliste: {reporter}\nVérification automatique: {check}\nStatut du code maintenant: {status}\n\nDécidez dans le panneau d'administration: {adminUrl}",
-  "adminPausedSubject": "[Auto-pause] {slug} signalé en danger par Google",
-  "adminPausedBody": "Code {slug} a été mis en pause automatiquement.\n\nOuverture: {destination}\nMenaces: {threats}\nPropriétaire: {owner}\n\nCommentaire dans les 24 heures: {adminUrl}",
-  "adminDigestSubject": "[Sécurité] {open} rapports ouverts, {overdue} dernières 24 heures",
-  "adminDigestBody": "Résumé de sécurité quotidien.\n\nRapports ouverts: {open}\nPassé la promesse de 24 heures: {overdue}\nLiens vérifiés aujourd'hui: {checked}\nNouvellement signalé et mis en pause: {paused}\nContrôles qui ont échoué (réessayer demain): {errors}\n\n{adminUrl}",
-  "none": "none"
+  ownerPausedSubject: "Votre QR code {slug} est suspendu pour une vérification de sécurité",
+  ownerPausedBody:
+    "Bonjour,\n\nVotre QR code permanent {link} est suspendu. Motif : {reason}.\n\nPendant la suspension, les personnes qui le scannent voient un avis de sécurité à la place de votre page. Nous examinons chaque suspension sous 24 heures. Si le lien est sûr, répondez à cet e-mail pour nous le dire ; si la page a été piratée ou modifiée, corrigez-la et répondez-nous, et nous réactiverons le code.\n\nVotre code, vos autocollants imprimés et votre lien court restent à vous. Rien n’est supprimé.\n\n{brand}",
+  ownerRestoredSubject: "Votre QR code {slug} fonctionne de nouveau",
+  ownerRestoredBody: "Bonjour,\n\nLa vérification de sécurité de votre QR code {link} est terminée. Il ouvre de nouveau votre page.\n\n{brand}",
+  reasonLinkCheck: "Google a signalé la page ouverte comme dangereuse ({threats})",
+  reasonReport: "quelqu’un a signalé le code et nous vérifions la page ouverte",
+  reasonManual: "notre équipe vérifie la page ouverte",
+  adminReportSubject: "[Signalement d’abus] {slug} · {category} · répondre avant {due}",
+  adminReportBody:
+    "Nouveau signalement d’abus.\n\nCode : {slug}\nOuvre : {destination}\nCatégorie : {category}\nDétails : {details}\nSignalé par : {reporter}\nVérification automatique : {check}\nÉtat actuel du code : {status}\n\nDécider dans l’administration : {adminUrl}",
+  adminPausedSubject: "[Suspension automatique] {slug} signalé comme dangereux par Google",
+  adminPausedBody:
+    "Le code {slug} a été suspendu automatiquement.\n\nOuvre : {destination}\nMenaces : {threats}\nPropriétaire : {owner}\n\nÀ examiner sous 24 heures : {adminUrl}",
+  adminDigestSubject: "[Sécurité] {open} signalements ouverts, {overdue} au-delà de 24 heures",
+  adminDigestBody:
+    "Bilan de sécurité quotidien.\n\nSignalements ouverts : {open}\nAu-delà des 24 heures promises : {overdue}\nLiens vérifiés aujourd’hui : {checked}\nNouvellement signalés et suspendus : {paused}\nVérifications échouées (nouvel essai demain) : {errors}\n\n{adminUrl}",
+  none: "aucun",
 };
 export default fr;
