@@ -1,7 +1,7 @@
 const pl = {
   styleLegend: "Styl",
   presets: {
-    classic: "Klasyczny",
+    classic: "Prosty",
     rounded: "Miękki",
     dots: "Kropki",
     logo: "Z logo",
@@ -56,7 +56,7 @@ const pl = {
     checking: "Sprawdzanie, czy kod się skanuje…",
     ok: "Test skanowania zaliczony: nasz skaner odczytał ten kod.",
     weak: "Skanuje się z bliska, ale nie z daleka. Wydrukuj większy kod lub użyj mniej efektów.",
-    fail: "Nasz skaner nie odczytał tego kodu. Spróbuj ciemniejszych kolorów, stylu Klasyczny lub usuń logo.",
+    fail: "Nasz skaner nie odczytał tego kodu. Spróbuj ciemniejszych kolorów, stylu Prosty lub usuń logo.",
     tip: "Przed drukiem zawsze zeskanuj kod telefonem na próbę.",
   },
   previewLabel: "Podgląd twojego kodu QR",
