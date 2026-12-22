@@ -9,7 +9,7 @@ export function generateMetadata() {
 
 export default function TermsPage() {
   const { legal } = site;
-  const email = <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a>;
+  const email = <a href="#contact">our support address</a>;
   return (
     <LegalPage title="Terms of service" updated={formatLegalDate(site.termsVersion)}>
       <SeoJsonLd path="/terms" />

@@ -11,7 +11,7 @@ export type AuthTemplateKind = "magic-link" | "confirm-signup";
  */
 export function renderAuthTemplate(
   kind: AuthTemplateKind,
-  input: { messages: EmailMessages; company: FooterInput["company"]; supportEmail: string; siteUrl: string },
+  input: { messages: EmailMessages; company: FooterInput["company"]; siteUrl: string },
 ): { subject: string; html: string } {
   const a = input.messages.auth;
   const url = "{{ .ConfirmationURL }}";
@@ -38,7 +38,6 @@ export function renderAuthTemplate(
       footer: emailFooter({
         messages: input.messages.common,
         company: input.company,
-        supportEmail: input.supportEmail,
         siteUrl: input.siteUrl,
       }),
     }),
