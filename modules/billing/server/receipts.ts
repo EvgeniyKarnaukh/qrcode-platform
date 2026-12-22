@@ -37,10 +37,13 @@ const ORDER_COLUMNS =
 type OrderKey = { column: "id" | "stripe_checkout_session_id"; value: string };
 
 async function loadOrder(key: OrderKey): Promise<OrderRow | null> {
+  // While a page renders, React answers a repeated GET with the first response. This row is read
+  // again right after its receipt number is written, and a signal is the documented way to opt out.
   const { data, error } = await serviceSupabase()
     .from("orders")
     .select(ORDER_COLUMNS)
     .eq(key.column, key.value)
+    .abortSignal(new AbortController().signal)
     .maybeSingle<OrderRow>();
   if (error) throw new Error(`load order failed: ${error.message}`);
   return data;

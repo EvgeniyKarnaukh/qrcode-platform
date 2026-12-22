@@ -1,5 +1,8 @@
 import { expect, test } from "@playwright/test";
+import { createClient } from "@supabase/supabase-js";
 import { signInLinkFor, uniqueEmail } from "./helpers";
+
+const db = () => createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SECRET_KEY!, { auth: { persistSession: false } });
 
 /** A buyer who chose a language keeps it: errors, payment, sign-in, dashboard, sign-out. */
 test("a Ukrainian buyer stays in Ukrainian from the first error to sign-out", async ({ page, request }, info) => {
@@ -20,6 +23,10 @@ test("a Ukrainian buyer stays in Ukrainian from the first error to sign-out", as
   await page.getByTestId("fake-email").fill(email);
   await page.getByTestId("fake-pay").click();
   await expect(page.getByTestId("code-ready")).toBeVisible();
+  // No webhook here: the success page alone must send the purchase email.
+  await expect
+    .poll(async () => (await db().from("orders").select("purchase_email_sent_at").eq("email", email).single()).data?.purchase_email_sent_at)
+    .toBeTruthy();
   await expect(page.getByTestId("download-png")).toHaveText("Завантажити PNG");
   await page.getByTestId("open-dashboard").click();
   await expect(page.getByTestId("login-email")).toHaveCount(1);
