@@ -21,7 +21,7 @@ How to read it:
 | C-02 | Languages, part 1: German, French, Spanish + language switcher | codex | done | — | 23 Dec | #25 |
 | C-03 | Dashboard search, folders and tags | codex | done | — | 23 Dec | #39 |
 | C-04 | Structured data and technical SEO | codex | done | — | 24 Dec | #41 |
-| C-05 | Languages, part 2: Italian, Portuguese, Dutch, Polish, Ukrainian, Turkish | claude | in-progress | C-02 | 27 Dec | #46 it, #48 pt, #50 nl, #52 pl, #58 uk |
+| C-05 | Languages, part 2: Italian, Portuguese, Dutch, Polish, Ukrainian, Turkish | claude | done | C-02 | 27 Dec | #46 it, #48 pt, #50 nl, #52 pl, #58 uk, #60 tr |
 | C-06 | FAQ page and help center (20 articles) | codex | done | — | 25 Dec | #42 |
 | C-07 | Small fixes: branded digest email, framed codes on print sheet | codex | done | — | 25 Dec | #45 |
 | C-08 | /pricing: live subscription checkout | codex | done | L-02 (done) | 26 Dec | #36 |
@@ -29,7 +29,7 @@ How to read it:
 | C-10 | Agency UI: team, invites, clients, client reports | codex | done | L-03 | 27 Dec | #54 |
 | C-11 | Tender batch: 1,000 codes in one file + customer report | claude | in-progress | — | 27 Dec | |
 | C-12 | GS1 Digital Link generator (stretch) | claude | in-review | #59 | 28 Dec | |
-| C-13 | Rewrite de, fr, es catalogs to native quality | claude | in-progress | C-05 | 29 Dec | #55 de, #56 fr, #57 es (left: honest "never paused" line) |
+| C-13 | Rewrite de, fr, es catalogs to native quality | claude | done | C-05 | 29 Dec | #55 de, #56 fr, #57 es + honest pricing line in #60 |
 | C-14 | Credits paid by bank transfer (tender customers) | claude | in-progress | — | 30 Dec | |
 | L-01 | `entitlements` module and plan table | claude | done | founder: plan limits | 22 Dec | |
 | L-02 | Stripe subscriptions Business/Agency, portal, webhooks, multi-currency | claude | done | L-01 | 23 Dec | |
