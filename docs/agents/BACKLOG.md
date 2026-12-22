@@ -21,7 +21,7 @@ How to read it:
 | C-02 | Languages, part 1: German, French, Spanish + language switcher | codex | done | — | 23 Dec | #25 |
 | C-03 | Dashboard search, folders and tags | codex | done | — | 23 Dec | #39 |
 | C-04 | Structured data and technical SEO | codex | done | — | 24 Dec | #41 |
-| C-05 | Languages, part 2: Italian, Portuguese, Dutch, Polish, Ukrainian, Turkish | codex | ready | C-02 | 24 Dec | |
+| C-05 | Languages, part 2: Italian, Portuguese, Dutch, Polish, Ukrainian, Turkish | claude | in-progress | C-02 | 24 Dec | |
 | C-06 | FAQ page and help center (20 articles) | codex | done | — | 25 Dec | #42 |
 | C-07 | Small fixes: branded digest email, framed codes on print sheet | codex | ready | — | 25 Dec | |
 | C-08 | /pricing: live subscription checkout | codex | done | L-02 (done) | 26 Dec | #36 |
@@ -163,7 +163,7 @@ How to read it:
   5. Report lists the URL set to check in Google's Rich Results Test after deploy.
 
 ### C-05 · Languages, part 2
-- **Owner:** codex · **Status:** ready · **Plan:** Т21 · **Due:** 27 Dec (moved from 24 Dec)
+- **Owner:** claude (founder decision 22 Dec; Codex does not take it) · **Status:** in-progress · **Plan:** Т21 · **Due:** 27 Dec (moved from 24 Dec)
 - Same rules and criteria as C-02 for Italian, Portuguese, Dutch, Polish, Ukrainian, Turkish.
   `LOCALES` ends as the 10 approved languages.
 - **Review of draft #43 (Claude):** right call not to ship the M2M100 drafts. New plan:
