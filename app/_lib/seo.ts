@@ -25,6 +25,7 @@ export function isIndexable(path: SeoPath): boolean {
 const PRIVATE_CANONICAL: Partial<Record<SeoPath, string>> = {
   "/dashboard/receipts/[orderId]": "/dashboard/receipts",
   "/dashboard/scans/[id]": "/dashboard",
+  "/dashboard/clients/[id]": "/dashboard/clients",
   "/admin/codes/[id]": "/admin/codes",
   // Never publish invitation/transfer secrets in metadata or alternate links.
   "/invite/[token]": "/login",

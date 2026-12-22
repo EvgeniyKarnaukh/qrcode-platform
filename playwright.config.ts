@@ -33,8 +33,13 @@ export default defineConfig({
     {
       command: process.env.E2E_SKIP_BUILD ? "pnpm start" : "pnpm build && pnpm start",
       url: `http://localhost:${PORT}/`,
+      env: {
+        NODE_OPTIONS: [process.env.NODE_OPTIONS, "--import=./e2e/fake-resend.mjs"].filter(Boolean).join(" "),
+        RESEND_API_KEY: "re_e2e_fake",
+        SITE_URL: `http://localhost:${PORT}`,
+      },
       timeout: 240_000,
-      reuseExistingServer: !process.env.CI,
+      reuseExistingServer: false,
     },
   ],
 });
