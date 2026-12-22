@@ -86,10 +86,12 @@ export async function LandingPage({
       </SiteHeader>
 
       <main>
-        <section className="mx-auto max-w-[1200px] px-6 pt-14 pb-18">
-          {ownGenerator ?? (
-            <FreeGenerator m={generator} styleMessages={styleMessages} createHref={to("/create")} price={price} initialKind={kind} heading={fill(content.h1)} intro={fill(content.intro)} />
-          )}
+        <section className="bg-aqua-soft">
+          <div className="mx-auto max-w-[1200px] px-6 pt-14 pb-18">
+            {ownGenerator ?? (
+              <FreeGenerator m={generator} styleMessages={styleMessages} createHref={to("/create")} price={price} initialKind={kind} heading={fill(content.h1)} intro={fill(content.intro)} />
+            )}
+          </div>
         </section>
 
         <section aria-labelledby="steps" className="border-t border-line bg-surface">

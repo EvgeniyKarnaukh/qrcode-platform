@@ -5,6 +5,7 @@ import { FreeGenerator, ShieldIcon } from "@/app/_components/free-generator";
 import { LandingDirectory } from "@/app/_components/landing/landing-page";
 import { singlePrice } from "@/app/_lib/price";
 import { navLinkClass, SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
+import { UseIcon } from "@/app/_components/use-icons";
 import { CODEX_RULES, RULE_STATUS_CLASS } from "@/app/_lib/codex";
 import { getHref, getLocale, getMessages } from "@/modules/i18n/server";
 import siteMessages from "@/messages/site";
@@ -30,10 +31,10 @@ export default async function Home() {
   const h = copy.home;
   const price = singlePrice(locale);
   const uses = [
-    { title: h.restaurants, text: h.restaurantText },
-    { title: h.packaging, text: h.packagingText },
-    { title: h.agencies, text: h.agencyText },
-    { title: h.events, text: h.eventText },
+    { icon: "menu" as const, title: h.restaurants, text: h.restaurantText },
+    { icon: "box" as const, title: h.packaging, text: h.packagingText },
+    { icon: "team" as const, title: h.agencies, text: h.agencyText },
+    { icon: "sign" as const, title: h.events, text: h.eventText },
   ];
   const faq = [{ q: h.freeQ, a: h.freeA }, { q: h.subQ, a: h.subA }, { q: h.moveQ, a: h.moveA }];
   return (
@@ -48,8 +49,10 @@ export default async function Home() {
       </SiteHeader>
 
       <main>
-        <section className="mx-auto max-w-[1200px] px-6 pt-14 pb-18">
-          <FreeGenerator m={generatorMessages} styleMessages={styleMessages} createHref={to("/create")} price={price} />
+        <section className="bg-aqua-soft">
+          <div className="mx-auto max-w-[1200px] px-6 pt-14 pb-18">
+            <FreeGenerator m={generatorMessages} styleMessages={styleMessages} createHref={to("/create")} price={price} />
+          </div>
         </section>
 
         <section id="permanent" aria-labelledby="how" className="scroll-mt-4 border-t border-line bg-surface">
@@ -137,6 +140,7 @@ export default async function Home() {
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {uses.map((use) => (
                 <div key={use.title} className="flex flex-col gap-2 rounded-card border border-line bg-surface p-6">
+                  <UseIcon name={use.icon} />
                   <strong className="font-semibold">{use.title}</strong>
                   <span className="text-muted">{use.text}</span>
                 </div>

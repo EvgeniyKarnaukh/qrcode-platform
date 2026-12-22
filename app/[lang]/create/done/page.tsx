@@ -99,7 +99,7 @@ async function Result({ searchParams }: { searchParams: PageProps<"/[lang]/creat
         )}
       </div>
       <div className="grid grid-cols-1 gap-8 rounded-card border border-line bg-surface p-6 sm:grid-cols-[280px_1fr] sm:p-8">
-        <CodePicture text={qrText} filename={`qr-${code.slug}`} style={parseQrStyle(code.style)} />
+        <CodePicture text={qrText} filename={`qr-${code.slug}`} style={parseQrStyle(code.style)} celebrate />
         <div className="flex flex-col gap-4">
           <div>
             <span className="text-sm text-muted">{t.short}</span>

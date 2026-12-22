@@ -12,12 +12,21 @@ import { site } from "../_lib/site";
 
 export function LogoMark() {
   return (
-    <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" className="flex-none">
-      <rect width="32" height="32" rx="6" fill="#141B2B" />
+    <svg viewBox="0 0 32 32" aria-hidden="true" className="size-8 flex-none sm:size-10">
+      <g fill="#35C2B2">
+        <ellipse cx="5" cy="13" rx="4.6" ry="2.9" transform="rotate(40 5 13)" />
+        <ellipse cx="27" cy="13" rx="4.6" ry="2.9" transform="rotate(-40 27 13)" />
+        <ellipse cx="5.5" cy="28" rx="4.6" ry="2.9" transform="rotate(-40 5.5 28)" />
+        <ellipse cx="26.5" cy="28" rx="4.6" ry="2.9" transform="rotate(40 26.5 28)" />
+        <rect x="11" y="1" width="10" height="11" rx="5" />
+      </g>
+      <path fill="#0B2A3B" d="M12.8 3.6h2V6h-2zm4.4 0h2V6h-2z" />
+      <rect x="5" y="8.5" width="22" height="22" rx="5" fill="#0B2A3B" />
       <path
         fill="#FFFFFF"
-        d="M6 6h8v8H6zm2 2v4h4V8zM18 6h8v8h-8zm2 2v4h4V8zM6 18h8v8H6zm2 2v4h4v-4zM18 18h3v3h-3zm5 0h3v3h-3zm-5 5h3v3h-3zm5 0h3v3h-3z"
+        d="M8 11.5h7v7H8zM9.5 13v4h4v-4zM17 11.5h7v7h-7zm1.5 1.5v4h4v-4zM8 20.5h7v7H8zM9.5 22v4h4v-4zM17.6 21h2.6v2.6h-2.6zm4 0h2.6v2.6h-2.6zm-4 4h2.6v2.6h-2.6zm4 0h2.6v2.6h-2.6z"
       />
+      <path fill="#FF7A59" d="M10.5 14h2v2h-2zm9 0h2v2h-2zm-9 9h2v2h-2z" />
     </svg>
   );
 }
