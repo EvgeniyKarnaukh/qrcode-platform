@@ -1,5 +1,93 @@
 // Metadata only; route keys are kept in sync with app/[lang]/ pages.
 const fr = {
+  "/faq": {
+    "title": "Questions fréquentes | Lifetime QR Code",
+    "description": "Des réponses claires sur les QR codes gratuits et permanents, les prix, la confidentialité et leur utilisation après impression."
+  },
+  "/help": {
+    "title": "Centre d’aide | Lifetime QR Code",
+    "description": "Des guides pratiques pour créer, imprimer et gérer vos QR codes."
+  },
+  "/help/create-free": {
+    "title": "Créer un QR code gratuit",
+    "description": "Créez un code statique sans compte ni paiement."
+  },
+  "/help/create-permanent": {
+    "title": "Créer un QR code permanent",
+    "description": "Payez une seule fois pour un code modifiable après impression."
+  },
+  "/help/sign-in": {
+    "title": "Se connecter à son compte",
+    "description": "Utilisez un lien à usage unique envoyé par e-mail, sans mot de passe."
+  },
+  "/help/edit-destination": {
+    "title": "Modifier le lien d’un code imprimé",
+    "description": "Changez la destination sans remplacer le QR code imprimé."
+  },
+  "/help/edit-content": {
+    "title": "Modifier le contenu d’un code hébergé",
+    "description": "Actualisez les détails d’un code permanent de contact, de texte ou autre contenu hébergé."
+  },
+  "/help/style-qr-code": {
+    "title": "Personnaliser un QR code",
+    "description": "Changez les couleurs, formes, logos et cadres sans modifier la destination."
+  },
+  "/help/download-qr-code": {
+    "title": "Télécharger les images d’un QR code",
+    "description": "Choisissez le format d’image ou de document adapté à votre usage."
+  },
+  "/help/print-qr-code": {
+    "title": "Imprimer un QR code",
+    "description": "Préparez un code pour une affiche, un chevalet de table ou des autocollants."
+  },
+  "/help/test-qr-code": {
+    "title": "Tester un QR code",
+    "description": "Vérifiez la lisibilité avec un vrai téléphone avant impression."
+  },
+  "/help/buy-pack": {
+    "title": "Acheter un lot de codes",
+    "description": "Ajoutez des crédits de codes permanents à votre compte en un seul paiement."
+  },
+  "/help/use-credits": {
+    "title": "Créer un code avec des crédits",
+    "description": "Utilisez un crédit au lieu de payer un nouveau code."
+  },
+  "/help/bulk-csv": {
+    "title": "Créer des codes en série à partir d’un CSV",
+    "description": "Créez plusieurs codes permanents de sites web avec vos crédits."
+  },
+  "/help/find-codes": {
+    "title": "Retrouver un code dans le tableau de bord",
+    "description": "Recherchez et filtrez rapidement vos codes permanents, même archivés."
+  },
+  "/help/organize-codes": {
+    "title": "Organiser les codes avec dossiers et étiquettes",
+    "description": "Regroupez les codes sans affecter les liens imprimés."
+  },
+  "/help/archive-code": {
+    "title": "Archiver ou restaurer un code",
+    "description": "Masquez un code de la liste active sans l’arrêter."
+  },
+  "/help/export-data": {
+    "title": "Exporter vos codes et vos données",
+    "description": "Conservez votre propre copie des liens courts, destinations et commandes."
+  },
+  "/help/receipts": {
+    "title": "Obtenir un reçu ou une facture avec TVA",
+    "description": "Retrouvez et imprimez le reçu d’un achat."
+  },
+  "/help/scan-statistics": {
+    "title": "Consulter ou désactiver les statistiques de scan",
+    "description": "Consultez les scans quotidiens ou désactivez le comptage d’un code."
+  },
+  "/help/manage-subscription": {
+    "title": "Gérer ou résilier un abonnement",
+    "description": "Modifiez Business ou Agency sans perdre vos codes."
+  },
+  "/help/report-abuse": {
+    "title": "Comment signaler un QR code dangereux",
+    "description": "Signalez un code de notre service qui mène à un contenu nuisible."
+  },
   "/": {
     "title": "Générateur de QR codes gratuit | Lifetime QR Code",
     "description": "Créez des QR codes statiques gratuits pour liens, Wi-Fi et contacts. Téléchargez PNG, SVG ou PDF, ou achetez un code modifiable."

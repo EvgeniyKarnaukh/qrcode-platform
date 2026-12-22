@@ -1,5 +1,93 @@
 // Metadata only; route keys are kept in sync with app/[lang]/ pages.
 const en = {
+  "/faq": {
+    "title": "Frequently asked questions | Lifetime QR Code",
+    "description": "Straight answers about free and permanent QR codes, pricing, privacy and what happens after you print."
+  },
+  "/help": {
+    "title": "Help center | Lifetime QR Code",
+    "description": "Find practical instructions for making, printing and managing your QR codes."
+  },
+  "/help/create-free": {
+    "title": "Create a free QR code",
+    "description": "Make a static code with no account or payment."
+  },
+  "/help/create-permanent": {
+    "title": "Create a permanent QR code",
+    "description": "Pay once for a code you can edit after printing."
+  },
+  "/help/sign-in": {
+    "title": "Sign in to your account",
+    "description": "Use a one-time email link instead of a password."
+  },
+  "/help/edit-destination": {
+    "title": "Change a printed code’s link",
+    "description": "Update the destination without replacing the printed QR code."
+  },
+  "/help/edit-content": {
+    "title": "Change hosted QR code content",
+    "description": "Update the details on a permanent contact, text or other hosted code."
+  },
+  "/help/style-qr-code": {
+    "title": "Style a QR code",
+    "description": "Customize colours, shapes, logos and frames without changing the destination."
+  },
+  "/help/download-qr-code": {
+    "title": "Download QR code images",
+    "description": "Choose the image or document format that suits your use."
+  },
+  "/help/print-qr-code": {
+    "title": "Print a QR code",
+    "description": "Prepare a QR code for a poster, table card or sticker sheet."
+  },
+  "/help/test-qr-code": {
+    "title": "Test a QR code",
+    "description": "Check readability with a real phone before printing."
+  },
+  "/help/buy-pack": {
+    "title": "Buy a pack of codes",
+    "description": "Add permanent-code credits to your account with one payment."
+  },
+  "/help/use-credits": {
+    "title": "Create a code with credits",
+    "description": "Spend a single credit rather than paying for another code."
+  },
+  "/help/bulk-csv": {
+    "title": "Create codes in bulk from CSV",
+    "description": "Create multiple permanent website codes from account credits."
+  },
+  "/help/find-codes": {
+    "title": "Find a code in the dashboard",
+    "description": "Search and filter permanent codes quickly, including archived codes."
+  },
+  "/help/organize-codes": {
+    "title": "Organize codes with folders and tags",
+    "description": "Group codes without affecting the printed links."
+  },
+  "/help/archive-code": {
+    "title": "Archive or restore a code",
+    "description": "Hide a code from the active list without stopping it."
+  },
+  "/help/export-data": {
+    "title": "Export your codes and data",
+    "description": "Keep your own copy of short links, destinations and orders."
+  },
+  "/help/receipts": {
+    "title": "Get a receipt or VAT invoice",
+    "description": "Find and print the receipt for a purchase."
+  },
+  "/help/scan-statistics": {
+    "title": "View or disable scan statistics",
+    "description": "See daily scan counts or turn counting off for one code."
+  },
+  "/help/manage-subscription": {
+    "title": "Manage or cancel a subscription",
+    "description": "Change your Business or Agency plan without losing your codes."
+  },
+  "/help/report-abuse": {
+    "title": "How to report an unsafe QR code",
+    "description": "Send us a report if one of our codes leads to harmful content."
+  },
   "/": {
     "title": "Free QR code generator | Lifetime QR Code",
     "description": "Create free static QR codes for links, Wi-Fi, contacts and more. Download PNG, SVG or PDF, or buy a permanent editable code."

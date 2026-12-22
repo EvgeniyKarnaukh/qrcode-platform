@@ -1,0 +1,196 @@
+const copy = {
+  "title": "Help center",
+  "lead": "Find practical instructions for making, printing and managing your QR codes.",
+  "gettingStarted": "Getting started",
+  "design": "Design and print",
+  "organization": "Packs and organization",
+  "account": "Account and safety",
+  "allGuides": "All guides",
+  "openTool": "Open the tool",
+  "moreHelp": "Need more help?",
+  "faq": "Frequently asked questions",
+  "support": "Contact support",
+  "articles": {
+    "create-free": {
+      "title": "Create a free QR code",
+      "summary": "Make a static code with no account or payment.",
+      "steps": [
+        "Open the free generator and choose what the code should open.",
+        "Fill in the requested fields. The preview updates as you type.",
+        "Test the code with your phone and choose PNG, SVG, PDF or Print. A static code cannot be edited after printing."
+      ]
+    },
+    "create-permanent": {
+      "title": "Create a permanent QR code",
+      "summary": "Pay once for a code you can edit after printing.",
+      "steps": [
+        "Open the permanent code form and select the content type. For a website, enter a secure HTTPS link.",
+        "Add an optional name and choose a design. Read and accept the terms and delivery consent.",
+        "Pay securely or use a credit if you have one. Download the finished code, then sign in with the purchase email to manage it."
+      ]
+    },
+    "sign-in": {
+      "title": "Sign in to your account",
+      "summary": "Use a one-time email link instead of a password.",
+      "steps": [
+        "Open Sign in and enter the email address you used to buy your codes.",
+        "Choose Email me a sign-in link and open the email on this device. Check spam if it does not arrive.",
+        "Open the link once within one hour. If it expires or has been used, request another."
+      ]
+    },
+    "edit-destination": {
+      "title": "Change a printed code’s link",
+      "summary": "Update the destination without replacing the printed QR code.",
+      "steps": [
+        "Sign in and find the permanent website code in My codes.",
+        "Choose Change link, enter the new HTTPS address and select Save.",
+        "Give the update about a minute, then scan the printed code to verify the new destination."
+      ]
+    },
+    "edit-content": {
+      "title": "Change hosted QR code content",
+      "summary": "Update the details on a permanent contact, text or other hosted code.",
+      "steps": [
+        "In My codes find the permanent code with hosted content.",
+        "Choose Change content and edit the fields shown for its existing type.",
+        "Save and test the original code. The picture stays the same; anyone who scans can see the updated content."
+      ]
+    },
+    "style-qr-code": {
+      "title": "Style a QR code",
+      "summary": "Customize colours, shapes, logos and frames without changing the destination.",
+      "steps": [
+        "In the generator choose a style preset, or open More settings for individual options.",
+        "Keep the code dark on a light background. Add a logo or frame only if the preview remains readable.",
+        "For an existing permanent code, choose Change design in My codes, edit and save the design, then download the new picture."
+      ]
+    },
+    "download-qr-code": {
+      "title": "Download QR code images",
+      "summary": "Choose the image or document format that suits your use.",
+      "steps": [
+        "Complete the generator form, or open a purchased code in My codes.",
+        "Choose Download PNG for an image or SVG for scalable artwork.",
+        "For a free code, PDF or Print is also available. PDF retains colours only; for shapes, logo and frame use SVG or Print."
+      ]
+    },
+    "print-qr-code": {
+      "title": "Print a QR code",
+      "summary": "Prepare a QR code for a poster, table card or sticker sheet.",
+      "steps": [
+        "In the free generator choose a print size (A4, A5, business card or stickers), then select Print.",
+        "For a purchased code, download the SVG or PNG and place it in your print layout.",
+        "Keep the clear margin around the code, print a sample at the intended size and scan it before producing copies."
+      ]
+    },
+    "test-qr-code": {
+      "title": "Test a QR code",
+      "summary": "Check readability with a real phone before printing.",
+      "steps": [
+        "Complete the code and look at the preview and contrast or scan-check feedback.",
+        "Use your phone’s camera to scan the on-screen preview and verify the link or content.",
+        "Print one sample at the intended size and test under typical lighting. If it fails, enlarge the code, use darker colours or remove decorative effects."
+      ]
+    },
+    "buy-pack": {
+      "title": "Buy a pack of codes",
+      "summary": "Add permanent-code credits to your account with one payment.",
+      "steps": [
+        "Open Packs and select the pack of 10 or 50 codes.",
+        "Read the price and the terms, accept the delivery consent and choose the purchase button.",
+        "Complete checkout. Sign in with the payment email to see your credits in My codes. They do not expire."
+      ]
+    },
+    "use-credits": {
+      "title": "Create a code with credits",
+      "summary": "Spend a single credit rather than paying for another code.",
+      "steps": [
+        "Sign in with the email linked to your available credits.",
+        "From My codes choose New permanent code and fill in the content fields.",
+        "Choose Use 1 credit rather than the payment button. Download the finished code and manage it in My codes."
+      ]
+    },
+    "bulk-csv": {
+      "title": "Create codes in bulk from CSV",
+      "summary": "Create multiple permanent website codes from account credits.",
+      "steps": [
+        "Sign in and choose Make many in My codes.",
+        "Upload a CSV with a url or link column and an optional name column, up to 500 rows; or paste one link per line. Each link must be HTTPS.",
+        "Check that you have one credit per row and choose Make codes. Correct any reported rows and submit again. Download the ZIP containing SVGs and the link spreadsheet."
+      ]
+    },
+    "find-codes": {
+      "title": "Find a code in the dashboard",
+      "summary": "Search and filter permanent codes quickly, including archived codes.",
+      "steps": [
+        "Sign in and open My codes.",
+        "Enter a name, short code or destination in Search codes. Results update as you type.",
+        "Filter by folder, tag or status; choose Clear filters to return to the full list. Expand Archived when needed."
+      ]
+    },
+    "organize-codes": {
+      "title": "Organize codes with folders and tags",
+      "summary": "Group codes without affecting the printed links.",
+      "steps": [
+        "Open My codes and expand Manage folders and tags.",
+        "Create a folder or tag. Use Rename or Delete to manage existing labels.",
+        "On a code choose Organize code, select at most one folder and any tags, then Save organization. Deleting a label does not delete codes."
+      ]
+    },
+    "archive-code": {
+      "title": "Archive or restore a code",
+      "summary": "Hide a code from the active list without stopping it.",
+      "steps": [
+        "Find the code in My codes and choose Archive.",
+        "The code keeps redirecting. Find it in the Archived section or select the archived status filter.",
+        "Choose Move back to active to return it to the active list."
+      ]
+    },
+    "export-data": {
+      "title": "Export your codes and data",
+      "summary": "Keep your own copy of short links, destinations and orders.",
+      "steps": [
+        "Sign in and open My codes. Scroll to Your data.",
+        "Choose Download CSV for spreadsheet use or Download JSON for codes and orders.",
+        "Use Download all as ZIP if you also want the code images and link spreadsheet."
+      ]
+    },
+    "receipts": {
+      "title": "Get a receipt or VAT invoice",
+      "summary": "Find and print the receipt for a purchase.",
+      "steps": [
+        "At checkout add your company and VAT number if applicable.",
+        "Sign in using the email you paid with and choose Receipts in My codes.",
+        "Select Open on the matching purchase, then Print or save as PDF."
+      ]
+    },
+    "scan-statistics": {
+      "title": "View or disable scan statistics",
+      "summary": "See daily scan counts or turn counting off for one code.",
+      "steps": [
+        "In My codes, locate a permanent code and open Scans.",
+        "Select the available period and review counts by day, country, device and system. Days are UTC.",
+        "Choose Turn off counting to stop new scan counts without stopping the code. Use Turn on counting to resume; manage weekly emails on the same page."
+      ]
+    },
+    "manage-subscription": {
+      "title": "Manage or cancel a subscription",
+      "summary": "Change your Business or Agency plan without losing your codes.",
+      "steps": [
+        "Sign in and find Subscription in My codes.",
+        "Choose Manage or cancel to open the billing portal. Review the change or cancellation and confirm there.",
+        "If you cancel, plan tools remain available through the paid period. Your existing codes and unused credits stay yours."
+      ]
+    },
+    "report-abuse": {
+      "title": "How to report an unsafe QR code",
+      "summary": "Send us a report if one of our codes leads to harmful content.",
+      "steps": [
+        "Open Report a QR code from the site footer. Enter the short link printed under the code.",
+        "Select the reason and optionally describe what happened and enter an email for a reply.",
+        "Choose Send report. A person reviews reports within 24 hours. If you shared credentials on the harmful site, change the password; if you entered payment details, contact your bank."
+      ]
+    }
+  }
+};
+export default copy;

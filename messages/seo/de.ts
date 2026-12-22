@@ -1,5 +1,93 @@
 // Metadata only; route keys are kept in sync with app/[lang]/ pages.
 const de = {
+  "/faq": {
+    "title": "Häufig gestellte Fragen | Lifetime QR Code",
+    "description": "Klare Antworten zu kostenlosen und dauerhaften QR-Codes, Preisen, Datenschutz und der Nutzung nach dem Druck."
+  },
+  "/help": {
+    "title": "Hilfe-Center | Lifetime QR Code",
+    "description": "Praktische Anleitungen zum Erstellen, Drucken und Verwalten Ihrer QR-Codes."
+  },
+  "/help/create-free": {
+    "title": "Kostenlosen QR-Code erstellen",
+    "description": "Erstellen Sie einen statischen Code ohne Konto oder Zahlung."
+  },
+  "/help/create-permanent": {
+    "title": "Dauerhaften QR-Code erstellen",
+    "description": "Zahlen Sie einmal für einen nach dem Druck bearbeitbaren Code."
+  },
+  "/help/sign-in": {
+    "title": "Beim Konto anmelden",
+    "description": "Nutzen Sie einen einmaligen E-Mail-Link statt eines Passworts."
+  },
+  "/help/edit-destination": {
+    "title": "Link eines gedruckten Codes ändern",
+    "description": "Ändern Sie das Ziel, ohne den gedruckten QR-Code auszutauschen."
+  },
+  "/help/edit-content": {
+    "title": "Gehostete QR-Code-Inhalte ändern",
+    "description": "Aktualisieren Sie die Angaben eines dauerhaften Kontakt-, Text- oder anderen gehosteten Codes."
+  },
+  "/help/style-qr-code": {
+    "title": "QR-Code gestalten",
+    "description": "Passen Sie Farben, Formen, Logos und Rahmen an, ohne das Ziel zu ändern."
+  },
+  "/help/download-qr-code": {
+    "title": "QR-Code-Bilder herunterladen",
+    "description": "Wählen Sie das passende Bild- oder Dokumentformat."
+  },
+  "/help/print-qr-code": {
+    "title": "QR-Code drucken",
+    "description": "Bereiten Sie den Code für ein Poster, eine Tischkarte oder einen Aufkleberbogen vor."
+  },
+  "/help/test-qr-code": {
+    "title": "QR-Code testen",
+    "description": "Prüfen Sie die Lesbarkeit vor dem Druck mit einem echten Smartphone."
+  },
+  "/help/buy-pack": {
+    "title": "Code-Paket kaufen",
+    "description": "Fügen Sie Ihrem Konto mit einer Zahlung Guthaben für dauerhafte Codes hinzu."
+  },
+  "/help/use-credits": {
+    "title": "Code mit Guthaben erstellen",
+    "description": "Nutzen Sie einen Guthabenpunkt statt einer weiteren Zahlung."
+  },
+  "/help/bulk-csv": {
+    "title": "Codes gesammelt aus CSV erstellen",
+    "description": "Erstellen Sie mehrere dauerhafte Website-Codes aus Ihrem Guthaben."
+  },
+  "/help/find-codes": {
+    "title": "Code in der Übersicht finden",
+    "description": "Suchen und filtern Sie dauerhafte Codes, auch archivierte."
+  },
+  "/help/organize-codes": {
+    "title": "Codes mit Ordnern und Tags organisieren",
+    "description": "Gruppieren Sie Codes, ohne gedruckte Links zu beeinflussen."
+  },
+  "/help/archive-code": {
+    "title": "Code archivieren oder wiederherstellen",
+    "description": "Blenden Sie einen Code aus der aktiven Liste aus, ohne ihn zu stoppen."
+  },
+  "/help/export-data": {
+    "title": "Codes und Daten exportieren",
+    "description": "Sichern Sie Ihre Kurzlinks, Ziele und Bestellungen als eigene Kopie."
+  },
+  "/help/receipts": {
+    "title": "Beleg oder MwSt.-Rechnung erhalten",
+    "description": "Finden und drucken Sie den Beleg für einen Kauf."
+  },
+  "/help/scan-statistics": {
+    "title": "Scan-Statistik ansehen oder abschalten",
+    "description": "Sehen Sie tägliche Scanzahlen oder deaktivieren Sie die Zählung für einen Code."
+  },
+  "/help/manage-subscription": {
+    "title": "Abonnement verwalten oder kündigen",
+    "description": "Ändern Sie Business oder Agency, ohne Ihre Codes zu verlieren."
+  },
+  "/help/report-abuse": {
+    "title": "So melden Sie einen unsicheren QR-Code",
+    "description": "Melden Sie einen unserer Codes, wenn er auf schädliche Inhalte führt."
+  },
   "/": {
     "title": "Kostenloser QR-Code-Generator | Lifetime QR Code",
     "description": "Erstelle kostenlose statische QR-Codes für Links, WLAN und Kontakte. Lade PNG, SVG oder PDF herunter oder kaufe einen dauerhaft editierbaren Code."

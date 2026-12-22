@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import chromeMessages from "@/messages/site-chrome";
 import consentMessages from "@/messages/consent";
 import reportMessages from "@/messages/report";
+import faqCatalog from "@/messages/faq";
 import { format, href, LOCALES, LOCALE_NAMES } from "@/modules/i18n";
 import { getLocale, getMessages } from "@/modules/i18n/server";
 import { LanguageSwitcher } from "./language-switcher";
@@ -50,7 +51,7 @@ export async function SiteHeader({ children, legal = false }: { children?: React
 }
 
 export async function SiteFooter({ tagline }: { tagline?: string }) {
-  const [locale, t, report, consent] = await Promise.all([getLocale(), getMessages(chromeMessages), getMessages(reportMessages), getMessages(consentMessages)]);
+  const [locale, t, report, consent, faq] = await Promise.all([getLocale(), getMessages(chromeMessages), getMessages(reportMessages), getMessages(consentMessages), getMessages(faqCatalog)]);
   const { legal } = site;
   const links = [
     { path: "/terms", label: t.footer.terms },
@@ -65,6 +66,8 @@ export async function SiteFooter({ tagline }: { tagline?: string }) {
           <nav aria-label={t.about} className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <Link href={href(locale, "/codex")} prefetch={false} className="text-muted underline-offset-4 hover:text-ink">{t.footer.codex}</Link>
             <Link href={href(locale, "/support")} prefetch={false} className="text-muted underline-offset-4 hover:text-ink">{t.footer.support}</Link>
+            <Link data-testid="footer-faq" href={href(locale, "/faq")} prefetch={false} className="text-muted underline-offset-4 hover:text-ink">{faq.faqLink}</Link>
+            <Link data-testid="footer-help" href={href(locale, "/help")} prefetch={false} className="text-muted underline-offset-4 hover:text-ink">{faq.helpLink}</Link>
             {links.map((link) => (
               <Link key={link.path} href={href(locale, link.path)} prefetch={false} className="text-muted underline-offset-4 hover:text-ink">{link.label}</Link>
             ))}

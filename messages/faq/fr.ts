@@ -1,0 +1,104 @@
+const copy = {
+  "title": "Questions fréquentes",
+  "lead": "Des réponses claires sur les QR codes gratuits et permanents, les prix, la confidentialité et leur utilisation après impression.",
+  "faqLink": "FAQ",
+  "helpLink": "Centre d’aide",
+  "allQuestions": "Voir toutes les questions",
+  "moreHelp": "Besoin d’aide supplémentaire ?",
+  "guides": "Guides pas à pas",
+  "promise": "Notre promesse",
+  "refund": "Politique de remboursement",
+  "privacy": "Politique de confidentialité",
+  "pricing": "Tarifs",
+  "support": "Contacter l’assistance",
+  "groups": {
+    "promise": {
+      "title": "Codes et notre promesse",
+      "items": [
+        {
+          "q": "Le QR code gratuit est-il vraiment gratuit ?",
+          "a": "Oui. Le générateur statique ne nécessite aucun compte, n’ajoute aucun filigrane et ne limite pas les téléchargements. Le contenu est stocké dans le code lui-même, pas sur notre service."
+        },
+        {
+          "q": "Que signifie « à vie » ?",
+          "a": "Un code permanent n’a ni date d’expiration ni frais de renouvellement. Il continue à ouvrir sa dernière destination même après la fin d’un abonnement ou son archivage. Seuls un abus, un remboursement ou une contestation de paiement peuvent l’arrêter."
+        },
+        {
+          "q": "Pourquoi puis-je faire confiance à cette promesse ?",
+          "a": "Les codes de lien utilisent ltqr.net sur le réseau Cloudflare, indépendamment du site et de la base de données. La promesse figure dans nos conditions et les règles de redirection sont testées à chaque modification. Les pages de contenu hébergées nécessitent toujours notre site."
+        },
+        {
+          "q": "Que se passe-t-il si Lifetime QR Code ferme ?",
+          "a": "Notre plan public prévoit un préavis d’au moins 12 mois, le maintien des redirections pendant cette période et le transfert de ltqr.net et des redirections à un repreneur qui s’engage à les maintenir. À défaut, le plan prévoit des redirections fixes prépayées et des pages statiques tant que le domaine est payé. Le prépaiement du domaine pour dix ans reste à réaliser."
+        },
+        {
+          "q": "Quelle différence entre un code statique et un code permanent ?",
+          "a": "Un code statique contient directement son contenu, non modifiable après impression. Un code permanent contient notre lien court ; vous pouvez changer ce qu’il ouvre sans réimprimer."
+        },
+        {
+          "q": "Puis-je rendre modifiable un code statique déjà imprimé ?",
+          "a": "Non. Le code statique contient déjà sa destination ou son contenu. Créez plutôt un code permanent et imprimez la nouvelle image."
+        }
+      ]
+    },
+    "payments": {
+      "title": "Paiements et abonnements",
+      "items": [
+        {
+          "q": "Combien coûte un code permanent ?",
+          "a": "Un code coûte 29 € en une fois, TVA incluse, sans frais mensuels. Les lots de 10 et 50 codes coûtent respectivement 199 € et 690 €, TVA incluse."
+        },
+        {
+          "q": "Comment fonctionnent les lots ?",
+          "a": "Un lot ajoute des crédits à votre compte. Un crédit permet de créer un code permanent. Utilisez-les un par un ou en série ; ils n’expirent jamais."
+        },
+        {
+          "q": "Ai-je besoin d’un abonnement ?",
+          "a": "Non. Vous pouvez acheter des codes permanents ou des lots sans abonnement. Business et Agency sont des abonnements facultatifs avec des outils supplémentaires et des crédits inclus. Consultez Tarifs pour les fonctions et limites actuelles."
+        },
+        {
+          "q": "Que se passe-t-il si je résilie Business ou Agency ?",
+          "a": "Votre abonnement prend fin après la période payée. Seuls ses outils sont désactivés ; les codes créés fonctionnent toujours et restent modifiables. Vous conservez les crédits inutilisés."
+        },
+        {
+          "q": "Puis-je être remboursé ?",
+          "a": "Si une défaillance de notre service arrête votre code et que nous ne pouvons pas la corriger sous cinq jours ouvrés après votre signalement, nous vous remboursons intégralement. Un code livré n’est pas remboursé en cas de changement d’avis. Les consommateurs peuvent se rétracter pour les crédits de lot inutilisés sous 14 jours. Les abonnements suivent des règles distinctes. Consultez la politique de remboursement et vos droits légaux."
+        },
+        {
+          "q": "Puis-je obtenir une facture avec TVA ?",
+          "a": "Oui. Saisissez, le cas échéant, le nom de votre entreprise et votre numéro de TVA au paiement. Ensuite, ouvrez les reçus dans Mes codes pour imprimer votre reçu ou l’enregistrer en PDF."
+        }
+      ]
+    },
+    "usage": {
+      "title": "Utiliser vos codes",
+      "items": [
+        {
+          "q": "Comment modifier une destination après impression ?",
+          "a": "Connectez-vous avec l’adresse e-mail utilisée à l’achat. Dans Mes codes, choisissez de modifier le lien, saisissez une adresse HTTPS sécurisée et enregistrez. Comptez environ une minute pour la diffusion de la modification ; le code imprimé reste le même."
+        },
+        {
+          "q": "Puis-je compter les scans ?",
+          "a": "Les codes permanents disposent de statistiques par jour, pays et appareil, sans décompte de visiteurs uniques. Retrouvez-les dans Mes codes. Vous pouvez désactiver le comptage pour chaque code sans l’arrêter."
+        },
+        {
+          "q": "Quelles données enregistrez-vous sur les personnes qui scannent ?",
+          "a": "Nous stockons des compteurs journaliers agrégés par pays, appareil et système, sans adresse IP individuelle ni cookie de suivi. Les robots et aperçus de liens sont exclus. Consultez la politique de confidentialité."
+        },
+        {
+          "q": "Puis-je exporter mes codes et liens ?",
+          "a": "Oui. Dans Mes codes, la rubrique Vos données propose des exports CSV et JSON ; le JSON contient aussi les commandes. Vous pouvez également télécharger un ZIP des images et un tableau des liens."
+        },
+        {
+          "q": "Que se passe-t-il si j’archive un code ?",
+          "a": "L’archivage le masque seulement dans la liste active. Il continue de fonctionner. Vous pouvez retrouver les codes archivés dans Mes codes et les réactiver."
+        },
+        {
+          "q": "Comment signaler un QR code dangereux ?",
+          "a": "Utilisez le lien de signalement d’un QR code en bas de page et saisissez le lien court. Une personne examine chaque signalement sous 24 heures ; un code reconnu dangereux est suspendu."
+        }
+      ]
+    }
+  }
+};
+export default copy;
