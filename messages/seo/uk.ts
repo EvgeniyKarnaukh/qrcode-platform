@@ -287,6 +287,9 @@ const uk = {
     title: "Стилі бренду | Lifetime QR Code",
     description: "Керуйте збереженими стилями бренду для QR-кодів у своєму обліковому записі.",
   },
+  "/dashboard/team": { title: "Команда | Lifetime QR Code", description: "Керуйте учасниками команди у своєму обліковому записі." },
+  "/dashboard/clients": { title: "Клієнти | Lifetime QR Code", description: "Керуйте робочими просторами клієнтів у своєму обліковому записі." },
+  "/dashboard/clients/[id]": { title: "Звіт для клієнта | Lifetime QR Code", description: "Переглядайте коди та сканування в робочому просторі клієнта." },
 };
 
 export default uk;
