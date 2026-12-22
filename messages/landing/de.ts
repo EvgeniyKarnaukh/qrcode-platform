@@ -257,7 +257,7 @@ const de = {
       title: "QR-Code für Telefonnummern: Anruf mit einem Scan",
       description:
         "Kostenloser QR-Code, der die Telefon-App mit Ihrer Nummer öffnet. Für Schilder, Fahrzeuge, Flyer und Ladentüren. Ohne Anmeldung und Wasserzeichen.",
-      h1: "Kostenloser Telefonnummern-QR-Code-Generator",
+      h1: "Kostenloser QR-Code-Generator für Telefonnummern",
       intro: "Scannen, und das Handy ist bereit, Sie anzurufen. Kein Tippen, keine falschen Ziffern.",
       steps: [
         "Geben Sie die Nummer mit Ländervorwahl ein, damit sie auch für Gäste aus dem Ausland funktioniert.",
@@ -590,7 +590,7 @@ const de = {
       title: "QR-Code für Immobilienschilder und Exposés",
       description:
         "Ein QR-Code auf dem Schild „Zu verkaufen“ oder „Zu vermieten“ öffnet das Exposé. Nach dem Verkauf führt er zum nächsten Objekt. Einmal zahlen, kein Abo.",
-      h1: "QR-Codes für Immobilienschilder",
+      h1: "QR-Codes für Makler-Schilder",
       intro: "Wer vorbeigeht, scannt das Schild und sieht sofort Exposé, Fotos und Preis.",
       steps: [
         "Fügen Sie den Link zum Exposé ein.",

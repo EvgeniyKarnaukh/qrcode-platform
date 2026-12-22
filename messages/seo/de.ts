@@ -156,7 +156,7 @@ const de = {
     description: "Erstellen Sie einen kostenlosen QR-Code, der eine neue E-Mail mit Empfänger, Betreff und Nachricht öffnet.",
   },
   "/phone-qr-code-generator": {
-    title: "Kostenloser Telefonnummern-QR-Code-Generator",
+    title: "QR-Code-Generator für Telefonnummern, gratis",
     description: "Erstellen Sie einen kostenlosen QR-Code, der eine Nummer in der Telefon-App öffnet. Vor dem Druck herunterladen und testen.",
   },
   "/sms-qr-code-generator": {
