@@ -21,7 +21,7 @@ How to read it:
 | C-02 | Languages, part 1: German, French, Spanish + language switcher | codex | done | — | 23 Dec | #25 |
 | C-03 | Dashboard search, folders and tags | codex | done | — | 23 Dec | #39 |
 | C-04 | Structured data and technical SEO | codex | done | — | 24 Dec | #41 |
-| C-05 | Languages, part 2: Italian, Portuguese, Dutch, Polish, Ukrainian, Turkish | claude | in-progress | C-02 | 24 Dec | |
+| C-05 | Languages, part 2: Italian, Portuguese, Dutch, Polish, Ukrainian, Turkish | claude | in-progress | C-02 | 27 Dec | #46 it |
 | C-06 | FAQ page and help center (20 articles) | codex | done | — | 25 Dec | #42 |
 | C-07 | Small fixes: branded digest email, framed codes on print sheet | codex | done | — | 25 Dec | #45 |
 | C-08 | /pricing: live subscription checkout | codex | done | L-02 (done) | 26 Dec | #36 |
@@ -332,6 +332,9 @@ How to read it:
   `docs/i18n/glossary.md`: credits not "Kredit" (loan) in de, es breadcrumbHome not "Hogar",
   one consistent formal address (Sie / vous / usted). Hotfix PR #44 already fixed the inverted
   German pack promise and untranslated once/from. Must land before ads start on 1 Jan.
+- Also (from C-05-it report): "€29" is hard-coded on home and landing pages in every language (read it
+  from the price source instead); English pricing line "Never expires, never paused" ignores abuse
+  pauses: reword honestly (e.g. "Never expires. Paused only for abuse.") in all languages.
 
 ## Claude tasks (Codex: do not touch these areas while in progress)
 
