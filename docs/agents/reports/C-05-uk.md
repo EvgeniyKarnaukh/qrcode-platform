@@ -1,7 +1,7 @@
 # C-05-uk: Ukrainian
 
 Status: in-review
-PR: #PRNUM
+PR: #58
 Branch: codex/C-05-uk
 
 Done by Claude at Yevhen's request (C-05 moved from codex to claude on 22 Dec).
