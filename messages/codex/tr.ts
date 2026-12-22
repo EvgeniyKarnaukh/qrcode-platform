@@ -94,8 +94,8 @@ const tr = {
     correctCodes: {
       title: "Teknik olarak doğru kodlar",
       text: "ISO/IEC 18004 standardına göre, güçlü hata düzeltme ve indirmeden önce kontrast kontrolüyle oluşturulur.",
-      now: "Kodlar Q düzeyinde hata düzeltme ve tam boş kenar alanıyla ISO/IEC 18004 standardına uyar, oluşturucu da zayıf kontrast konusunda uyarır.",
-      next: "Özel tasarımlı kodlar için okunabilirlik kontrolü ve ürünler için GS1 Digital Link.",
+      now: "Kodlar Q düzeyinde hata düzeltme ve tam boş kenar alanıyla ISO/IEC 18004 standardına uyar. Oluşturucu zayıf kontrast konusunda uyarır ve özel tasarımlı kodun hâlâ okunduğunu kontrol eder. Ücretsiz bir araç, ürünler için GS1 Digital Link kodları oluşturur.",
+      next: "",
     },
     humanSupport: {
       title: "Bir insandan destek",

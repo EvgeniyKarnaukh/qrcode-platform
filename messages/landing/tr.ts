@@ -548,6 +548,54 @@ const tr = {
         },
       ],
     },
+    "gs1-digital-link-generator": {
+      kind: "gs1",
+      group: "use",
+      nav: "GS1 Digital Link",
+      title: "GS1 Digital Link oluşturucu, ücretsiz ve üyeliksiz",
+      description:
+        "Ürününüz için ücretsiz GS1 Digital Link QR kodu oluşturun. GTIN’i ve web sitenizi girin, ambalaj için SVG, PNG veya PDF indirin.",
+      h1: "Ücretsiz GS1 Digital Link QR kod oluşturucu",
+      intro: "Ürün numaranızı, telefonların web sayfası olarak açtığı ve buna hazır kasaların barkod gibi okuduğu bir QR koda yerleştirin.",
+      steps: [
+        "Ürününüzün barkodunun altındaki numarayı (GTIN) ve web sitenizi yazın.",
+        "Bağlantıyı açıp web sitenizin doğru sayfayı gösterdiğini kontrol edin.",
+        "Ambalaj tasarımcınız için SVG veya PDF indirin ve basılı bir örneği test edin.",
+      ],
+      sections: [
+        {
+          heading: "Müşteriler ve kasalar için tek kod",
+          paragraphs: [
+            "GS1 Digital Link, ürün numarasının standart bir biçimde yazıldığı normal bir web adresidir. Telefon sayfayı açar. Buna hazır bir kasa ise numarayı okur.",
+            "GS1 ve iş ortakları, dünya genelindeki mağazaların bu kodları 2027 sonuna kadar okuyabilmesini istiyor. Birçok kasa bunu henüz yapamıyor. Bu yüzden ambalajda alışılmış barkodu bırakın ve kaldırmadan önce satış yaptığınız mağazalara sorun.",
+          ],
+        },
+        {
+          heading: "Sizin alan adınız, sizin bağlantınız",
+          paragraphs: [
+            "Bağlantı kendi web sitenizi kullanır, yani kod bize bağlı değildir. Sayfada ne gösterileceğine siteniz karar verir ve bu sayfayı baskıdan sonra da değiştirebilirsiniz. Adresin kendisi değiştirilemez, bu yüzden alan adını elinizde tutun.",
+          ],
+        },
+      ],
+      faq: [
+        {
+          q: "GTIN’i nereden alabilirim?",
+          a: "Ülkenizdeki GS1 kuruluşundan. Ürününüzün zaten bir barkodu varsa GTIN, barkodun altındaki numaradır. Biz numara vermiyor ve satmıyoruz.",
+        },
+        {
+          q: "Web sitem yoksa ne yapmalıyım?",
+          a: "Bağlantıyı açacak bir alan adına ihtiyacınız var. GS1’in de böyle bir adresi var: id.gs1.org. Baskıdan önce ülkenizdeki GS1 kuruluşuna ürününüzün orada açılıp açılamayacağını sorun.",
+        },
+        {
+          q: "Sizden alınan kalıcı kod bir GS1 Digital Link midir?",
+          a: "Şu anda değil. Kalıcı kod, ürün numarasını değil, kısa bağlantımızı içerir. Müşteriler kodu tarayabilir ama kasa ürünü bu koddan okuyamaz.",
+        },
+        {
+          q: "Bağlantıyı nasıl kontrol ediyorsunuz?",
+          a: "Numaranın son rakamını kontrol eder ve bağlantıyı GS1 standardına göre oluştururuz. Testlerimizde bağlantılar, GS1’in yayımladığı açık kaynaklı doğrulayıcıdan geçirilir. GS1 ile bir bağımız yoktur.",
+        },
+      ],
+    },
     "qr-code-for-events": {
       kind: "website",
       group: "use",
