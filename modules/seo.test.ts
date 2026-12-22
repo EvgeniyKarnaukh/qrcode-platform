@@ -198,3 +198,16 @@ test("FAQ and help directory cover all locales and every article resolves to a r
     }
   }
 });
+
+test("every catalog loader returns its own translation, not the English fallback", async () => {
+  const messages = new URL("../messages/", import.meta.url);
+  for (const namespace of readdirSync(messages)) {
+    // emails-safety is read from en.ts directly and has no index.
+    if (!existsSync(new URL(`${namespace}/index.ts`, messages))) continue;
+    const { default: loaded } = await import(new URL(`${namespace}/index.ts`, messages).href);
+    for (const locale of LOCALES) {
+      const { default: file } = await import(new URL(`${namespace}/${locale}.ts`, messages).href);
+      assert.deepEqual(await loaded.load(locale), file, `${namespace}.${locale}`);
+    }
+  }
+});
