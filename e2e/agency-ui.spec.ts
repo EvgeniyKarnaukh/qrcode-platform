@@ -11,6 +11,8 @@ function localAdmin() {
 }
 
 async function signIn(page: Page, email: string, request: APIRequestContext) {
+  // /login streams the real form over its Suspense fallback; wait until only one is left.
+  await expect(page.getByTestId("login-email")).toHaveCount(1);
   await page.getByTestId("login-email").fill(email);
   await page.getByTestId("login-submit").click();
   await expect(page.getByTestId("login-sent")).toBeVisible();

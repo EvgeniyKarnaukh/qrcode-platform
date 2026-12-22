@@ -53,7 +53,7 @@ test("buy → download → scan → sign in → edit → archive → refund", as
   // 6. Change the link: the same printed code now opens the new one.
   await card.getByTestId("edit-code").click();
   await card.locator('input[name="destination"]').fill(second);
-  await card.locator('button[type="submit"]').click();
+  await card.getByTestId("save-code").click();
   await expect(card.getByTestId("save-status")).toHaveAttribute("data-state", "saved");
   expect(await scan(request, scanUrl)).toEqual({ status: 302, location: second });
 
