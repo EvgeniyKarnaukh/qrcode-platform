@@ -1,4 +1,4 @@
 import { defineMessages, type Messages } from "@/modules/i18n";
 import en from "./en.ts";
 export type ConsentMessages = Messages<typeof en>;
-export default defineMessages(en, { de: () => import("./de.ts"), fr: () => import("./fr.ts"), es: () => import("./es.ts"), it: () => import("./it.ts") });
+export default defineMessages(en, { de: () => import("./de.ts"), fr: () => import("./fr.ts"), es: () => import("./es.ts"), it: () => import("./it.ts"), pt: () => import("./pt.ts") });
