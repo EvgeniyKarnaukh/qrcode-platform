@@ -3,14 +3,13 @@
 import { useState } from "react";
 import {
   PRINT_LAYOUTS,
-  renderStyledSvg,
   type PrintLayoutId,
   type QrMatrix,
   type QrStyle,
 } from "@/modules/qr-render";
 import type { GeneratorMessages } from "@/messages/generator";
-import { downloadPdf, printSvg } from "../../_lib/qr-download";
-import { downloadStyledPng, downloadStyledSvg } from "../../_lib/styled-download";
+import { downloadPdf } from "../../_lib/qr-download";
+import { downloadStyledPng, downloadStyledSvg, printStyledQr } from "../../_lib/styled-download";
 
 /** The vector PDF draws square modules in the chosen colours; shapes, logo and frame need SVG or print. */
 function plainShapes(style: QrStyle): boolean {
@@ -84,7 +83,7 @@ export function DownloadBar({
         <button
           type="button"
           disabled={!ready}
-          onClick={() => matrix && printSvg(renderStyledSvg(matrix, style), layout, m.printTitle)}
+          onClick={() => matrix && printStyledQr(matrix, style, layout, m.printTitle)}
           className={secondary}
         >
           {m.print}

@@ -1,15 +1,12 @@
 import "server-only";
 import { listCodesForOwner, shortLinkFor } from "@/modules/codes/server";
 import { serviceSupabase } from "@/modules/core/server";
-import { escapeHtml } from "@/modules/notifications";
+import { SELLER } from "@/modules/billing";
 import { isEmailConfigured, sendEmail } from "@/modules/notifications/server";
-import copy from "@/messages/emails/weekly-digest.en.ts";
-import { buildDigest, lastFullWeek, weekChange, type DigestContent, type DigestWeek } from "../domain/digest.ts";
-import { format, plural } from "@/modules/i18n";
+import { buildDigest, lastFullWeek, type DigestContent, type DigestWeek } from "../domain/digest.ts";
+import { renderDigest } from "../domain/digest-email.ts";
 import { dailyRows } from "./stats.ts";
 import { markDigestSent, unsubscribeToken } from "./settings.ts";
-
-const LOCALE = "en";
 
 export interface DigestRunResult {
   week: string;
@@ -46,8 +43,8 @@ export async function sendWeeklyDigests(siteOrigin: string, now = new Date()): P
         result.skipped++;
         continue;
       }
-      const email = renderDigest(content, week, siteOrigin, r.user_id);
-      const sent = await sendEmail({ to: r.email, ...email, idempotencyKey: `digest-${week.week}-${r.user_id}` });
+      const email = renderDigest(content, week, siteOrigin, r.user_id, unsubscribeToken(r.user_id));
+      const sent = await sendEmail({ to: r.email, ...email, replyTo: SELLER.email, idempotencyKey: `digest-${week.week}-${r.user_id}` });
       // sendEmail throws when Resend rejects the email (caught below).
       if (sent.state === "sent") {
         await markDigestSent(r.user_id, week.week);
@@ -81,82 +78,4 @@ async function digestFor(userId: string, week: DigestWeek, siteOrigin: string): 
       previous: previous.get(c.id) ?? 0,
     })),
   );
-}
-
-const dayFormat = new Intl.DateTimeFormat(LOCALE, { day: "numeric", month: "short", timeZone: "UTC" });
-const fmtDay = (day: string) => dayFormat.format(new Date(`${day}T00:00:00Z`));
-const fmtNumber = (n: number) => new Intl.NumberFormat(LOCALE).format(n);
-
-function changeText(current: number, previous: number): string {
-  const change = weekChange(current, previous);
-  if (change === null) return copy.changeNew;
-  if (change === 0) return copy.changeSame;
-  return format(change > 0 ? copy.changeUp : copy.changeDown, { percent: Math.abs(change) });
-}
-
-/** Plain, light HTML that renders in every mail client; the text part says the same. */
-export function renderDigest(content: DigestContent, week: DigestWeek, siteOrigin: string, userId: string) {
-  const origin = siteOrigin.replace(/\/+$/, "");
-  const from = fmtDay(week.from);
-  const to = fmtDay(week.to);
-  const token = unsubscribeToken(userId);
-  const unsubscribe = `${origin}/digest/unsubscribe?u=${userId}&t=${token}`;
-  const oneClick = `${origin}/api/digest/unsubscribe?u=${userId}&t=${token}`;
-  const dashboard = `${origin}/dashboard`;
-  const subject = plural(LOCALE, content.total, copy.subject);
-  const total = plural(LOCALE, content.total, copy.total);
-  const change = changeText(content.total, content.previousTotal);
-  const more = content.more > 0 ? plural(LOCALE, content.more, copy.more) : "";
-
-  const rows = content.codes
-    .map(
-      (c) =>
-        `<tr><td style="padding:8px 0;border-top:1px solid #e6e3dc">${escapeHtml(c.name)}<br><span style="color:#5b6272;font-size:13px">${escapeHtml(c.link)}</span></td>` +
-        `<td style="padding:8px 0;border-top:1px solid #e6e3dc;text-align:right;font-weight:600">${fmtNumber(c.scans)}</td>` +
-        `<td style="padding:8px 0 8px 16px;border-top:1px solid #e6e3dc;text-align:right;color:#5b6272">${fmtNumber(c.previous)}</td></tr>`,
-    )
-    .join("");
-
-  const html = `<!doctype html><html lang="${LOCALE}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(subject)}</title></head>
-<body style="margin:0;background:#fbfaf7;color:#141b2b;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;font-size:16px;line-height:1.5">
-<span style="display:none;max-height:0;overflow:hidden">${escapeHtml(format(copy.preheader, { from, to }))}</span>
-<div style="max-width:560px;margin:0 auto;padding:32px 20px">
-<h1 style="font-size:24px;margin:0 0 4px">${escapeHtml(copy.heading)}</h1>
-<p style="margin:0 0 24px;color:#5b6272">${escapeHtml(format(copy.period, { from, to }))}</p>
-<p style="margin:0;font-size:32px;font-weight:700">${escapeHtml(total)}</p>
-<p style="margin:0 0 24px;color:#0a5c47">${escapeHtml(change)}</p>
-<table role="presentation" style="width:100%;border-collapse:collapse;font-size:15px">
-<tr><th style="text-align:left;font-weight:500;color:#5b6272;padding-bottom:4px">${escapeHtml(copy.colCode)}</th><th style="text-align:right;font-weight:500;color:#5b6272">${escapeHtml(copy.colScans)}</th><th style="text-align:right;font-weight:500;color:#5b6272;padding-left:16px">${escapeHtml(copy.colBefore)}</th></tr>
-${rows}
-</table>
-${more ? `<p style="color:#5b6272;font-size:14px">${escapeHtml(more)}</p>` : ""}
-<p style="margin:28px 0"><a href="${dashboard}" style="display:inline-block;background:#0f7b5f;color:#ffffff;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:12px">${escapeHtml(copy.openStats)}</a></p>
-<p style="color:#5b6272;font-size:13px;margin:0 0 8px">${escapeHtml(copy.privacy)}</p>
-<p style="color:#5b6272;font-size:13px;margin:0">${escapeHtml(copy.why)} <a href="${unsubscribe}" style="color:#5b6272">${escapeHtml(copy.unsubscribe)}</a></p>
-</div></body></html>`;
-
-  const text = [
-    copy.heading,
-    format(copy.period, { from, to }),
-    "",
-    `${total}. ${change}.`,
-    "",
-    ...content.codes.map((c) => `${c.name} (${c.link}): ${fmtNumber(c.scans)} / ${fmtNumber(c.previous)}`),
-    ...(more ? [more] : []),
-    "",
-    `${copy.openStats}: ${dashboard}`,
-    "",
-    copy.privacy,
-    `${copy.why} ${copy.unsubscribe}: ${unsubscribe}`,
-  ].join("\n");
-
-  return {
-    subject,
-    html,
-    text,
-    headers: {
-      "List-Unsubscribe": `<${oneClick}>`,
-      "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
-    },
-  };
 }

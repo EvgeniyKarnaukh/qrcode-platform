@@ -1,6 +1,5 @@
 import {
   DEFAULT_COLORS,
-  layoutPositions,
   matrixToPdf,
   matrixToSvg,
   QUIET_ZONE,
@@ -47,10 +46,10 @@ export function downloadPdf(matrix: QrMatrix, colors: typeof DEFAULT_COLORS, lay
 }
 
 /**
- * Prints the code at its real size in millimetres through a hidden frame, so the
- * page around it never shows up on paper. Takes any SVG, styled codes included.
+ * Prints an already laid-out document through a hidden frame, so the page
+ * around it never shows up on paper.
  */
-export function printSvg(svg: string, layout: PrintLayout, title: string) {
+export function printDocument(documentHtml: string) {
   const frame = document.createElement("iframe");
   frame.setAttribute("aria-hidden", "true");
   frame.style.cssText = "position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden";
@@ -61,23 +60,8 @@ export function printSvg(svg: string, layout: PrintLayout, title: string) {
     frame.remove();
     return;
   }
-  const image = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
-  const codes = layoutPositions(layout)
-    .map(
-      ({ left, top }) =>
-        `<img src="${image}" alt="" style="position:absolute;left:${left}mm;top:${top}mm;width:${layout.codeSize}mm;height:auto">`,
-    )
-    .join("");
-  const safeTitle = title.replace(/[<>&"]/g, "");
   doc.open();
-  doc.write(
-    `<!doctype html><html><head><meta charset="utf-8"><title>${safeTitle}</title><style>` +
-      `@page{size:${layout.pageWidth}mm ${layout.pageHeight}mm;margin:0}` +
-      `html,body{margin:0;padding:0}` +
-      `.page{position:relative;width:${layout.pageWidth}mm;height:${layout.pageHeight}mm;overflow:hidden}` +
-      `img{image-rendering:pixelated}` +
-      `</style></head><body><div class="page">${codes}</div></body></html>`,
-  );
+  doc.write(documentHtml);
   doc.close();
   const images = Array.from(doc.images);
   Promise.all(images.map((img) => (img.complete ? Promise.resolve() : img.decode().catch(() => undefined)))).then(() => {
