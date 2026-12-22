@@ -51,6 +51,7 @@ export function CodeCard({
   styleMessages,
   copy,
   generator,
+  pictureAlt,
   children,
   canEdit,
 }: {
@@ -58,6 +59,7 @@ export function CodeCard({
   styleMessages: CodeStyleMessages;
   copy: DashboardCopy;
   generator: GeneratorMessages;
+  pictureAlt: string;
   children?: ReactNode;
   canEdit: boolean;
 }) {
@@ -77,7 +79,7 @@ export function CodeCard({
       data-code-id={code.id}
       data-status={code.status}
       className="grid grid-cols-1 gap-6 rounded-card border border-line bg-surface p-6 sm:grid-cols-[180px_1fr]">
-      <CodePicture text={code.qrText} filename={`qr-${code.slug}`} size={180} style={code.style} />
+      <CodePicture text={code.qrText} filename={`qr-${code.slug}`} size={180} style={code.style} alt={pictureAlt} downloadLabel={generator.download.png} />
       <div data-testid={`code-details-${code.id}`} className="flex min-w-0 flex-col gap-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-lg font-semibold">{code.name ?? code.slug}</h2>

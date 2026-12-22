@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { format, formatParts, formatPrice, plural } from "./format.ts";
-import { href, isLocale, languageAlternates, splitLocale } from "./locales.ts";
+import { format, formatDate, formatParts, formatPrice, plural } from "./format.ts";
+import { href, isLocale, languageAlternates, relocalize, splitLocale } from "./locales.ts";
 import { defineMessages, mergeFallback } from "./messages.ts";
 
 test("English paths have no prefix", () => {
@@ -66,4 +66,14 @@ test("a translation may add plural forms English does not have", () => {
   assert.deepEqual(merged.list, en.list);
   const words = [1, 2, 5, 12, 21, 22].map((n) => plural("pl", n, merged.scans));
   assert.deepEqual(words, ["1 skan", "2 skany", "5 skanów", "12 skanów", "21 skanów", "22 skany"]);
+});
+
+test("a sign-in target moves to the page's language and keeps its query", () => {
+  assert.equal(relocalize("uk", "/dashboard"), "/uk/dashboard");
+  assert.equal(relocalize("de", "/uk/dashboard/bulk?batch=1"), "/de/dashboard/bulk?batch=1");
+  assert.equal(relocalize("en", "/fr/invite/abc#x"), "/invite/abc#x");
+});
+
+test("Ukrainian dates have no abbreviation full stop, so sentences end with one", () => {
+  assert.equal(formatDate("uk", "2026-12-22T00:00:00Z"), "22 грудня 2026");
 });

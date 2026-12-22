@@ -1,5 +1,6 @@
 import { seoMetadata, SeoJsonLd } from "@/app/_lib/seo";
 import Link from "next/link";
+import { getHref } from "@/modules/i18n/server";
 import { formatLegalDate, LegalPage } from "@/app/_components/legal-page";
 import { site } from "@/app/_lib/site";
 
@@ -7,14 +8,15 @@ export function generateMetadata() {
   return seoMetadata("/dpa");
 }
 
-export default function DpaPage() {
+export default async function DpaPage() {
+  const to = await getHref();
   const { legal } = site;
   const email = <a href="#contact">our support address</a>;
   return (
     <LegalPage title="Data processing agreement" updated={formatLegalDate(site.termsVersion)}>
       <SeoJsonLd path="/dpa" />
       <p>
-        This agreement is part of our <Link href="/terms">terms of service</Link>. It applies when you use{" "}
+        This agreement is part of our <Link href={to("/terms")}>terms of service</Link>. It applies when you use{" "}
         {site.brandName} for a business and put other people&rsquo;s personal data into your account. For that data
         you (&ldquo;the customer&rdquo;) are the controller and {legal.name}, company number {legal.croNumber},{" "}
         {legal.registeredOffice} (&ldquo;we&rdquo;) is the processor, as Article 28 of the GDPR requires. You accept
@@ -65,7 +67,7 @@ export default function DpaPage() {
 
       <h2>4. Sub-processors</h2>
       <p>
-        You allow us to use the sub-processors listed in our <Link href="/privacy#processors">privacy policy</Link>.
+        You allow us to use the sub-processors listed in our <Link href={to("/privacy#processors")}>privacy policy</Link>.
         We bind each of them to data protection terms at least as strict as these. We will announce a new
         sub-processor on that page and by email at least 30 days before it starts. If we must replace one at once
         because it fails or stops its service, we tell you as soon as we can, within 7 days, and your right to

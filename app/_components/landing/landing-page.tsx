@@ -134,7 +134,7 @@ export async function LandingPage({
                 </div>
                 <Link
                   href={href(locale, "/create")}
-                  className="inline-flex min-h-12 flex-none items-center justify-center rounded-control bg-evergreen px-5 font-semibold text-white no-underline hover:bg-evergreen-deep"
+                  className="inline-flex min-h-12 flex-none items-center justify-center rounded-control bg-evergreen px-5 py-2 text-center font-semibold text-white no-underline hover:bg-evergreen-deep"
                 >
                   {fill(landing.permanent.cta)}
                 </Link>

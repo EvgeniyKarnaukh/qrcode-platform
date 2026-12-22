@@ -8,10 +8,10 @@ import { getDestinationIssue, normalizeHttpUrl, normalizeName, type DestinationI
 import { DEFAULT_LOCALE, href, isLocale, type Locale } from "@/modules/i18n";
 import { screenDestination } from "@/modules/safety/server";
 import safetyMessages from "@/messages/safety";
+import packsMessages from "@/messages/packs";
 import { styleFromForm } from "@/app/_lib/style-form";
 import { requestOrigin } from "@/app/_lib/origin";
 import { site } from "@/app/_lib/site";
-import { destinationMessage } from "@/app/_lib/messages";
 import { dynamicContentFromForm, type DynamicContent } from "@/app/_lib/dynamic-content";
 
 /** Problems with non-link content; the form shows them with the generator's texts. */
@@ -23,6 +23,8 @@ export interface CreateState {
   contentIssue?: ContentIssue;
   destination?: string;
   name?: string;
+  /** Keeps the ticked box when another field needs a fix. */
+  consent?: boolean;
 }
 
 /** Page language from the hidden "lang" field; server actions cannot read the [lang] segment. */
@@ -33,23 +35,19 @@ const formLocale = (form: FormData): Locale => {
 
 export async function startCheckout(_prev: CreateState, form: FormData): Promise<CreateState> {
   const rawName = String(form.get("name") ?? "");
+  const locale = formLocale(form);
+  const [t, safety] = await Promise.all([packsMessages.load(locale), safetyMessages.load(locale)]);
   const content = await dynamicContentFromForm(form, "create");
   if (content.kind !== "website") return startContentCheckout(content, rawName, form);
   const rawDestination = String(form.get("destination") ?? "");
+  const consent = form.get("consent") === "on";
+  const keep = { destination: rawDestination, name: rawName, consent };
   const issue = getDestinationIssue(rawDestination);
-  if (issue) {
-    return { error: destinationMessage(issue) || "Enter the link your code should open.", destination: rawDestination, name: rawName };
-  }
-  if (form.get("consent") !== "on") {
-    return {
-      consentError: "Please tick the box to confirm. We can only deliver the code right away with your agreement.",
-      destination: rawDestination,
-      name: rawName,
-    };
-  }
+  if (issue) return { error: t.bulk.form.destination[issue], ...keep };
+  if (!consent) return { consentError: t.packs.errors.consent, ...keep };
 
   const screen = await screenDestination(normalizeHttpUrl(rawDestination), "create");
-  if (!screen.allowed) return { error: safetyMessages.en.unsafeLink, destination: rawDestination, name: rawName };
+  if (!screen.allowed) return { error: safety.unsafeLink, ...keep };
 
   let url: string;
   try {
@@ -58,27 +56,23 @@ export async function startCheckout(_prev: CreateState, form: FormData): Promise
       name: normalizeName(rawName),
       style: styleFromForm(form.get("style")),
       siteOrigin: await requestOrigin(),
-      locale: formLocale(form),
+      locale,
       user: await getCurrentUser(),
       consent: { termsVersion: site.termsVersion, acceptedAt: new Date().toISOString() },
     });
   } catch (error) {
     console.error("[create] checkout failed", error);
-    return {
-      error: "We could not open the payment page. Please try again in a minute.",
-      destination: rawDestination,
-      name: rawName,
-    };
+    return { error: t.packs.errors["checkout-failed"], ...keep };
   }
   redirect(url);
 }
 
 /** Checkout for a paid non-link code (vCard, Wi-Fi, text…) that opens a hosted page (ADR 0012). */
 async function startContentCheckout(content: Exclude<DynamicContent, { kind: "website" }>, rawName: string, form: FormData): Promise<CreateState> {
-  if (!content.ok) return { contentIssue: content.issue, name: rawName };
-  if (form.get("consent") !== "on") {
-    return { consentError: "Please tick the box to confirm. We can only deliver the code right away with your agreement.", name: rawName };
-  }
+  const t = (await packsMessages.load(formLocale(form))).packs;
+  const consent = form.get("consent") === "on";
+  if (!content.ok) return { contentIssue: content.issue, name: rawName, consent };
+  if (!consent) return { consentError: t.errors.consent, name: rawName };
   let url: string;
   try {
     url = await startPermanentCodeCheckout({
@@ -93,7 +87,7 @@ async function startContentCheckout(content: Exclude<DynamicContent, { kind: "we
     });
   } catch (error) {
     console.error("[create] checkout failed", error);
-    return { error: "We could not open the payment page. Please try again in a minute.", name: rawName };
+    return { error: t.errors["checkout-failed"], name: rawName, consent };
   }
   redirect(url);
 }

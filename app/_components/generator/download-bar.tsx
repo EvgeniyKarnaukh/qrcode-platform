@@ -44,7 +44,7 @@ export function DownloadBar({
           type="button"
           disabled={!ready}
           onClick={() => matrix && void downloadStyledPng(matrix, style, `${filename}.png`)}
-          className="min-h-13 flex-[1_1_160px] cursor-pointer rounded-control bg-ink px-6 font-semibold text-white disabled:cursor-not-allowed disabled:opacity-40"
+          className="min-h-13 flex-[1_1_180px] cursor-pointer rounded-control bg-ink px-4 py-2 font-semibold text-white disabled:cursor-not-allowed disabled:opacity-40"
         >
           {m.png}
         </button>

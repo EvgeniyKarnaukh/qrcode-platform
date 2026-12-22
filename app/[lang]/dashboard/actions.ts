@@ -7,7 +7,12 @@ import { getCodeById, updateOwnedCode } from "@/modules/codes/server";
 import { dynamicContentFromForm } from "@/app/_lib/dynamic-content";
 import { screenDestination } from "@/modules/safety/server";
 import safetyMessages from "@/messages/safety";
-import { destinationMessage } from "@/app/_lib/messages";
+import siteMessages from "@/messages/site";
+import packsMessages from "@/messages/packs";
+import generatorMessages, { type GeneratorMessages } from "@/messages/generator";
+import workspaceMessages from "@/messages/workspaces";
+import type { DynamicContent } from "@/app/_lib/dynamic-content";
+import { actionLocale } from "@/app/_lib/action-locale";
 import { styleFromForm } from "@/app/_lib/style-form";
 import { createBrandKit, deleteBrandKit, getBrandKit, listBrandKits, renameBrandKit } from "@/modules/brand-kits/server";
 import type { KitError, KitView } from "@/modules/brand-kits";
@@ -24,22 +29,15 @@ async function editingAccount(): Promise<string | null> {
   return hasPermission(account, "codes.edit") ? account.accountId : null;
 }
 
-/** Short English texts for content problems (the edit form is English-only for now). */
-const CONTENT_ERRORS: Record<string, string> = {
-  empty: "Fill in what the code should show.",
-  "too-long": "This is too long for one code. Shorten the text.",
-  unsafe: "Google lists this website as unsafe, so we cannot put it on a code.",
-  "ssid-empty": "Enter the network name.",
-  "password-empty": "Enter the Wi-Fi password.",
-  "password-too-short": "A WPA password has at least 8 characters.",
-  "contact-empty": "Fill in at least a name, company, phone or email.",
-  "email-invalid": "Check the email address.",
-  "phone-invalid": "Check the phone number, with the country code.",
-  "text-empty": "Enter the text.",
-  "email-empty": "Enter the email address.",
-  "latitude-invalid": "Check the latitude.",
-  "longitude-invalid": "Check the longitude.",
-};
+type ContentIssue = Extract<DynamicContent, { ok: false }>["issue"];
+
+/** Text for a content problem in the page language; the form itself shows which field it is. */
+function contentError(issue: ContentIssue, m: GeneratorMessages, copy: { empty: string; "too-long": string; unsafe: string }): string {
+  if (issue === "empty" || issue === "too-long" || issue === "unsafe") return copy[issue];
+  if (issue in m.issues.url) return m.issues.url[issue as keyof GeneratorMessages["issues"]["url"]];
+  const text = m.issues[issue as keyof GeneratorMessages["issues"]];
+  return typeof text === "string" ? text : copy.empty;
+}
 
 export interface EditState {
   error?: string;
@@ -47,46 +45,48 @@ export interface EditState {
 }
 
 export async function saveCode(codeId: string, _prev: EditState, form: FormData): Promise<EditState> {
+  const locale = await actionLocale();
+  const [site, workspace] = await Promise.all([siteMessages.load(locale), workspaceMessages.load(locale)]);
   const user = await getCurrentUser();
-  if (!user) return { error: "Your session ended. Sign in again." };
+  if (!user) return { error: workspace.errors.signedOut };
   const accountId = await editingAccount();
-  if (!accountId) return { error: "Your role in this account does not allow changes." };
+  if (!accountId) return { error: workspace.errors.notAllowed };
 
   // A code keeps its kind: a link stays a link, a hosted-page code (vCard, Wi-Fi…) keeps its page.
   const existing = await getCodeById(codeId);
-  if (!existing || existing.ownerId !== accountId) return { error: "This code cannot be changed. Contact support if this is unexpected." };
+  if (!existing || existing.ownerId !== accountId) return { error: site.dashboardUi.notEditable };
   const content = await dynamicContentFromForm(form, "edit", codeId);
   if (
     (existing.contentType === "url") !== (content.kind === "website") ||
     (content.kind !== "website" && content.ok && content.contentType !== existing.contentType)
   ) {
-    return { error: "This code cannot be changed. Contact support if this is unexpected." };
+    return { error: site.dashboardUi.notEditable };
   }
   if (content.kind !== "website") {
-    if (!content.ok) return { error: CONTENT_ERRORS[content.issue] ?? "Check the fields and try again." };
+    if (!content.ok) return { error: contentError(content.issue, await generatorMessages.load(locale), site.formUi.contentErrors) };
     const saved = await updateOwnedCode(accountId, codeId, {
       destination: content.destination,
       name: normalizeName(String(form.get("name") ?? "")),
       content_type: content.contentType,
     });
-    if (!saved) return { error: "This code cannot be changed. Contact support if this is unexpected." };
+    if (!saved) return { error: site.dashboardUi.notEditable };
     revalidatePath("/[lang]/dashboard", "page");
     return { saved: true };
   }
 
   const rawDestination = String(form.get("destination") ?? "");
   const issue = getDestinationIssue(rawDestination);
-  if (issue) return { error: destinationMessage(issue) };
+  if (issue) return { error: (await packsMessages.load(locale)).bulk.form.destination[issue] };
 
   const destination = normalizeHttpUrl(rawDestination);
   const screen = await screenDestination(destination, "edit", codeId);
-  if (!screen.allowed) return { error: safetyMessages.en.unsafeLink };
+  if (!screen.allowed) return { error: (await safetyMessages.load(locale)).unsafeLink };
 
   const updated = await updateOwnedCode(accountId, codeId, {
     destination,
     name: normalizeName(String(form.get("name") ?? "")),
   });
-  if (!updated) return { error: "This code cannot be changed. Contact support if this is unexpected." };
+  if (!updated) return { error: site.dashboardUi.notEditable };
   revalidatePath("/[lang]/dashboard", "page");
   return { saved: true };
 }

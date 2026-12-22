@@ -44,6 +44,7 @@ const it = {
     footerTag: "I codici statici gratuiti funzionano anche senza di noi. Nessuna registrazione.",
   },
   create: {
+    "canceled": "Pagamento annullato, non è stato addebitato nulla. Il tuo link non è ancora salvato: inseriscilo di nuovo quando vuoi.",
     free: "Generatore gratuito",
     codes: "I miei codici",
     createTitle: "Un codice QR permanente, {price} una volta sola",
@@ -90,6 +91,8 @@ const it = {
     dashboard: "Apri il mio pannello",
   },
   dashboardUi: {
+    "notEditable": "Questo codice non può essere modificato. Se non te lo aspettavi, contatta l’assistenza.",
+    "codeAlt": "Codice QR per {link}",
     changeContent: "Cambia contenuto",
     new: "Nuovo codice permanente",
     signOut: "Esci",

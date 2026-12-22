@@ -101,20 +101,22 @@ export function CodeStylePanel({
     <div className="flex flex-col gap-4">
       <fieldset>
         <legend className="mb-2.5 text-sm font-medium">{t.styleLegend}</legend>
-        <div className="grid grid-cols-4 gap-2">
-          {STYLE_PRESETS.map((p) => (
-            <button
-              key={p}
-              type="button"
-              aria-pressed={preset === p}
-              onClick={() => onChange(applyPreset(style, p))}
-              className="flex cursor-pointer flex-col items-center gap-1.5 rounded-control border border-line-strong bg-surface p-2 text-[13px] font-medium text-ink aria-pressed:border-2 aria-pressed:border-ink sm:text-sm"
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element -- generated SVG, nothing to optimise */}
-              <img src={thumbs[p]} alt="" width={44} height={44} className="size-11" />
-              {t.presets[p]}
-            </button>
-          ))}
+        <div className="@container">
+          <div className="grid grid-cols-2 gap-1.5 @min-[280px]:grid-cols-4 sm:gap-2">
+            {STYLE_PRESETS.map((p) => (
+              <button
+                key={p}
+                type="button"
+                aria-pressed={preset === p}
+                onClick={() => onChange(applyPreset(style, p))}
+                className="flex cursor-pointer flex-col items-center gap-1.5 rounded-control border border-line-strong bg-surface px-0.5 py-2 text-center text-xs font-medium text-ink aria-pressed:border-2 aria-pressed:border-ink sm:text-[13px]"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element -- generated SVG, nothing to optimise */}
+                <img src={thumbs[p]} alt="" width={44} height={44} className="size-11" />
+                {t.presets[p]}
+              </button>
+            ))}
+          </div>
         </div>
       </fieldset>
 

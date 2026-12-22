@@ -78,7 +78,7 @@ export default async function Home() {
                 </ul>
                 <Link
                   href={to("/create")}
-                  className="mt-auto inline-flex min-h-12 w-fit items-center justify-center rounded-control bg-evergreen px-5 font-semibold text-white no-underline hover:bg-evergreen-deep"
+                  className="mt-auto inline-flex min-h-12 w-fit items-center justify-center rounded-control bg-evergreen px-5 py-2 text-center font-semibold text-white no-underline hover:bg-evergreen-deep"
                 >
                   {format(h.make, { price: price })}
                 </Link>

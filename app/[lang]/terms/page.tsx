@@ -1,5 +1,6 @@
 import { seoMetadata, SeoJsonLd } from "@/app/_lib/seo";
 import Link from "next/link";
+import { getHref } from "@/modules/i18n/server";
 import { formatLegalDate, LegalPage } from "@/app/_components/legal-page";
 import { site } from "@/app/_lib/site";
 
@@ -7,7 +8,8 @@ export function generateMetadata() {
   return seoMetadata("/terms");
 }
 
-export default function TermsPage() {
+export default async function TermsPage() {
+  const to = await getHref();
   const { legal } = site;
   const email = <a href="#contact">our support address</a>;
   return (
@@ -41,7 +43,7 @@ export default function TermsPage() {
         <li>
           <strong>Business and Agency plans.</strong> Subscriptions that add tools on top of permanent codes: included
           codes every month, team members, client workspaces, advanced statistics and, on Agency, the API. The
-          current tools and limits of each plan are listed on the <Link href="/pricing">pricing page</Link>.
+          current tools and limits of each plan are listed on the <Link href={to("/pricing")}>pricing page</Link>.
         </li>
       </ul>
 
@@ -122,7 +124,7 @@ export default function TermsPage() {
         and keep working; included codes you have not used are removed.
       </p>
       <p>
-        If a code does not work because of a fault on our side, the <Link href="/refund-policy">refund policy</Link>{" "}
+        If a code does not work because of a fault on our side, the <Link href={to("/refund-policy")}>refund policy</Link>{" "}
         applies. Nothing in these terms limits your rights as a consumer under the law of the country where you live.
       </p>
 
@@ -151,7 +153,7 @@ export default function TermsPage() {
         </li>
         <li>
           Version 1 of the API stays stable. If we ever have to make a change that breaks working integrations, we
-          will announce it at least 6 months in advance on the <Link href="/developers">developer page</Link> and by
+          will announce it at least 6 months in advance on the <Link href={to("/developers")}>developer page</Link> and by
           email. The only exception is a change needed to close a security hole: then we tell you as soon as we
           can and keep the change as small as possible.
         </li>
@@ -199,8 +201,8 @@ export default function TermsPage() {
       <p>
         If you use the service for a business and put other people&rsquo;s personal data into it, for example team
         members&rsquo; emails or a contact card of an employee, we process that data for you under our{" "}
-        <Link href="/dpa">data processing agreement</Link>, which is part of these terms. How we handle our own
-        customers&rsquo; data is described in the <Link href="/privacy">privacy policy</Link>.
+        <Link href={to("/dpa")}>data processing agreement</Link>, which is part of these terms. How we handle our own
+        customers&rsquo; data is described in the <Link href={to("/privacy")}>privacy policy</Link>.
       </p>
 
       <h2 id="liability">12. Availability and liability</h2>

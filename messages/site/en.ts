@@ -44,6 +44,7 @@ const en = {
     "footerTag": "Free static codes work without us. Nothing to sign up for."
   },
   "create": {
+    "canceled": "Payment was cancelled, nothing was charged. Your link is not saved yet, so enter it again when you are ready.",
     "free": "Free generator",
     "codes": "My codes",
     "createTitle": "A permanent QR code, {price} once",
@@ -90,6 +91,8 @@ const en = {
     "dashboard": "Open my dashboard"
   },
   "dashboardUi": {
+    "notEditable": "This code cannot be changed. Contact support if this is unexpected.",
+    "codeAlt": "QR code for {link}",
     "changeContent": "Change content",
     "new": "New permanent code",
     "signOut": "Sign out",

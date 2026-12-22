@@ -18,6 +18,8 @@ export function CodePicture({
   ecc = "Q",
   style = DEFAULT_STYLE,
   celebrate = false,
+  alt,
+  downloadLabel,
 }: {
   text: string;
   filename: string;
@@ -26,10 +28,13 @@ export function CodePicture({
   style?: QrStyle;
   /** Right after purchase: the code is the shell of a happy tortoise. */
   celebrate?: boolean;
+  /** Texts in the page language, from the server parent. */
+  alt: string;
+  downloadLabel: string;
 }) {
   const level = styleEcc(style, ecc);
   const matrix = useMemo(() => createMatrix(text, level), [text, level]);
-  const picture = <StyledPicture matrix={matrix} style={style} label={`QR code for ${text}`} maxWidth={size} className="rounded-lg" />;
+  const picture = <StyledPicture matrix={matrix} style={style} label={alt} maxWidth={size} className="rounded-lg" />;
   return (
     <div className="flex flex-col items-center gap-4">
       {celebrate ? <Turtle mood="happy">{picture}</Turtle> : picture}
@@ -38,9 +43,9 @@ export function CodePicture({
           type="button"
           data-testid="download-png"
           onClick={() => void downloadStyledPng(matrix, style, `${filename}.png`)}
-          className="min-h-12 flex-[1_1_140px] cursor-pointer rounded-control bg-ink px-5 font-semibold text-white"
+          className="min-h-12 flex-[1_1_180px] cursor-pointer rounded-control bg-ink px-4 py-2 font-semibold text-white"
         >
-          Download PNG
+          {downloadLabel}
         </button>
         <button
           type="button"

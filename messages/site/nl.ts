@@ -44,6 +44,7 @@ const nl = {
     footerTag: "Gratis statische codes werken ook zonder ons. Registreren is niet nodig.",
   },
   create: {
+    "canceled": "De betaling is geannuleerd, er is niets afgeschreven. Je link is nog niet opgeslagen. Vul hem opnieuw in wanneer je wilt.",
     free: "Gratis generator",
     codes: "Mijn codes",
     createTitle: "Een permanente QR-code, eenmalig {price}",
@@ -90,6 +91,8 @@ const nl = {
     dashboard: "Mijn dashboard openen",
   },
   dashboardUi: {
+    "notEditable": "Deze code kan niet worden gewijzigd. Had je dit niet verwacht? Neem contact op met support.",
+    "codeAlt": "QR-code voor {link}",
     changeContent: "Inhoud wijzigen",
     new: "Nieuwe permanente code",
     signOut: "Uitloggen",

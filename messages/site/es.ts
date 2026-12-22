@@ -44,6 +44,7 @@ const es = {
     "footerTag": "Los códigos estáticos gratis funcionan sin nosotros. No hace falta registrarse."
   },
   "create": {
+    "canceled": "El pago se ha cancelado y no se ha cobrado nada. Su enlace todavía no está guardado; introdúzcalo de nuevo cuando quiera.",
     "free": "Generador gratis",
     "codes": "Mis códigos",
     "createTitle": "Un código QR permanente, {price} una sola vez",
@@ -90,6 +91,8 @@ const es = {
     "dashboard": "Abrir mi panel"
   },
   "dashboardUi": {
+    "notEditable": "Este código no se puede cambiar. Si no lo esperaba, contacte con soporte.",
+    "codeAlt": "Código QR de {link}",
     "changeContent": "Cambiar contenido",
     "new": "Nuevo código permanente",
     "signOut": "Cerrar sesión",

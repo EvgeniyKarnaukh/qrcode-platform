@@ -44,6 +44,7 @@ const tr = {
     footerTag: "Ücretsiz statik kodlar biz olmadan da çalışır. Üyelik gerekmez.",
   },
   create: {
+    "canceled": "Ödeme iptal edildi, hiçbir tahsilat yapılmadı. Bağlantınız henüz kaydedilmedi; hazır olduğunuzda yeniden girin.",
     free: "Ücretsiz oluşturucu",
     codes: "Kodlarım",
     createTitle: "Kalıcı QR kod, tek seferlik {price}",
@@ -90,6 +91,8 @@ const tr = {
     dashboard: "Panelimi aç",
   },
   dashboardUi: {
+    "notEditable": "Bu kod değiştirilemez. Bunu beklemiyorsanız destekle iletişime geçin.",
+    "codeAlt": "{link} için QR kodu",
     changeContent: "İçeriği değiştir",
     new: "Yeni kalıcı kod",
     signOut: "Çıkış yap",
