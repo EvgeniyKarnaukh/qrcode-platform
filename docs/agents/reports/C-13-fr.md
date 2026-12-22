@@ -1,7 +1,7 @@
 # C-13-fr: rewrite the French catalogs
 
 Status: in-review
-PR: #PRNUM
+PR: #56
 Branch: codex/C-13-fr
 
 Part 2 of 3 of C-13 (German is #55, Spanish follows). Done by Claude, from the English source, with
