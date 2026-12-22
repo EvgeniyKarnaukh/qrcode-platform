@@ -1,196 +1,196 @@
 const copy = {
-  "title": "Hilfe-Center",
-  "lead": "Praktische Anleitungen zum Erstellen, Drucken und Verwalten Ihrer QR-Codes.",
-  "gettingStarted": "Erste Schritte",
-  "design": "Gestaltung und Druck",
-  "organization": "Pakete und Organisation",
-  "account": "Konto und Sicherheit",
-  "allGuides": "Alle Anleitungen",
-  "openTool": "Funktion öffnen",
-  "moreHelp": "Benötigen Sie weitere Hilfe?",
-  "faq": "Häufig gestellte Fragen",
-  "support": "Support kontaktieren",
-  "articles": {
+  title: "Hilfe-Center",
+  lead: "Praktische Anleitungen zum Erstellen, Drucken und Verwalten Ihrer QR-Codes.",
+  gettingStarted: "Erste Schritte",
+  design: "Gestaltung und Druck",
+  organization: "Pakete und Organisation",
+  account: "Konto und Sicherheit",
+  allGuides: "Alle Anleitungen",
+  openTool: "Funktion öffnen",
+  moreHelp: "Benötigen Sie weitere Hilfe?",
+  faq: "Häufig gestellte Fragen",
+  support: "Support kontaktieren",
+  articles: {
     "create-free": {
-      "title": "Kostenlosen QR-Code erstellen",
-      "summary": "Erstellen Sie einen statischen Code ohne Konto oder Zahlung.",
-      "steps": [
+      title: "Kostenlosen QR-Code erstellen",
+      summary: "Erstellen Sie einen statischen Code ohne Konto und ohne Zahlung.",
+      steps: [
         "Öffnen Sie den kostenlosen Generator und wählen Sie, was der Code öffnen soll.",
-        "Füllen Sie die angezeigten Felder aus. Die Vorschau wird während der Eingabe aktualisiert.",
-        "Testen Sie den Code mit Ihrem Handy und wählen Sie PNG, SVG, PDF oder Drucken. Ein statischer Code ist nach dem Druck nicht änderbar."
-      ]
+        "Füllen Sie die Pflichtfelder aus. Die Vorschau aktualisiert sich beim Tippen.",
+        "Testen Sie den Code mit Ihrem Handy und wählen Sie dann PNG, SVG, PDF oder „Drucken“. Ein statischer Code lässt sich nach dem Druck nicht mehr ändern.",
+      ],
     },
     "create-permanent": {
-      "title": "Dauerhaften QR-Code erstellen",
-      "summary": "Zahlen Sie einmal für einen nach dem Druck bearbeitbaren Code.",
-      "steps": [
-        "Öffnen Sie das Formular für dauerhafte Codes und wählen Sie den Inhaltstyp. Geben Sie für eine Website eine sichere HTTPS-Adresse ein.",
-        "Vergeben Sie optional einen Namen und wählen Sie ein Design. Lesen und bestätigen Sie die Bedingungen und die sofortige Bereitstellung.",
-        "Bezahlen Sie sicher oder verwenden Sie vorhandenes Guthaben. Laden Sie den fertigen Code herunter und melden Sie sich mit der Kauf-E-Mail-Adresse an, um ihn zu verwalten."
-      ]
+      title: "Dauerhaften QR-Code erstellen",
+      summary: "Zahlen Sie einmal für einen Code, den Sie nach dem Druck ändern können.",
+      steps: [
+        "Öffnen Sie das Formular für dauerhafte Codes und wählen Sie den Inhaltstyp. Geben Sie für eine Website einen sicheren HTTPS-Link ein.",
+        "Vergeben Sie auf Wunsch einen Namen und ein Design. Lesen und bestätigen Sie die AGB und die sofortige Lieferung.",
+        "Bezahlen Sie sicher oder lösen Sie vorhandenes Guthaben ein. Laden Sie den Code herunter und melden Sie sich mit der E-Mail-Adresse vom Kauf an, um ihn zu verwalten.",
+      ],
     },
     "sign-in": {
-      "title": "Beim Konto anmelden",
-      "summary": "Nutzen Sie einen einmaligen E-Mail-Link statt eines Passworts.",
-      "steps": [
-        "Öffnen Sie die Anmeldung und geben Sie die E-Mail-Adresse ein, mit der Sie die Codes gekauft haben.",
-        "Lassen Sie sich einen Anmeldelink zusenden. Öffnen Sie die E-Mail auf diesem Gerät; prüfen Sie ggf. den Spamordner.",
-        "Öffnen Sie den Link einmal innerhalb einer Stunde. Ist er abgelaufen oder bereits genutzt, fordern Sie einen neuen an."
-      ]
+      title: "Bei Ihrem Konto anmelden",
+      summary: "Nutzen Sie einen einmaligen E-Mail-Link statt eines Passworts.",
+      steps: [
+        "Öffnen Sie die Anmeldeseite und geben Sie die E-Mail-Adresse ein, mit der Sie Ihre Codes gekauft haben.",
+        "Wählen Sie „Anmeldelink senden“ und öffnen Sie die E-Mail auf diesem Gerät. Kommt sie nicht an, sehen Sie im Spam-Ordner nach.",
+        "Öffnen Sie den Link einmal innerhalb einer Stunde. Ist er abgelaufen oder schon benutzt, fordern Sie einen neuen an.",
+      ],
     },
     "edit-destination": {
-      "title": "Link eines gedruckten Codes ändern",
-      "summary": "Ändern Sie das Ziel, ohne den gedruckten QR-Code auszutauschen.",
-      "steps": [
-        "Melden Sie sich an und suchen Sie den dauerhaften Website-Code unter Meine Codes.",
-        "Wählen Sie die Funktion zum Ändern des Links, geben Sie die neue HTTPS-Adresse ein und speichern Sie.",
-        "Warten Sie etwa eine Minute und scannen Sie den gedruckten Code, um das neue Ziel zu prüfen."
-      ]
+      title: "Link eines gedruckten Codes ändern",
+      summary: "Ändern Sie das Ziel, ohne den gedruckten QR-Code auszutauschen.",
+      steps: [
+        "Melden Sie sich an und suchen Sie den dauerhaften Website-Code unter „Meine Codes“.",
+        "Wählen Sie „Link ändern“, geben Sie die neue HTTPS-Adresse ein und wählen Sie „Speichern“.",
+        "Warten Sie etwa eine Minute und scannen Sie dann den gedruckten Code, um das neue Ziel zu prüfen.",
+      ],
     },
     "edit-content": {
-      "title": "Gehostete QR-Code-Inhalte ändern",
-      "summary": "Aktualisieren Sie die Angaben eines dauerhaften Kontakt-, Text- oder anderen gehosteten Codes.",
-      "steps": [
-        "Suchen Sie unter Meine Codes den dauerhaften Code mit gehostetem Inhalt.",
-        "Wählen Sie die Funktion zum Ändern des Inhalts und bearbeiten Sie die Felder des vorhandenen Inhaltstyps.",
-        "Speichern und testen Sie den ursprünglichen Code. Das Bild bleibt gleich; alle Personen, die ihn scannen, sehen den aktualisierten Inhalt."
-      ]
+      title: "Gehostete QR-Code-Inhalte ändern",
+      summary: "Aktualisieren Sie die Angaben eines dauerhaften Codes, der einen Kontakt, einen Text oder andere gehostete Inhalte öffnet.",
+      steps: [
+        "Suchen Sie unter „Meine Codes“ den dauerhaften Code, der gehostete Inhalte öffnet.",
+        "Wählen Sie „Inhalt ändern“ und aktualisieren Sie die Felder für diesen Typ.",
+        "Speichern Sie und testen Sie den ursprünglichen Code. Das Bild bleibt gleich, und wer scannt, sieht den aktualisierten Inhalt.",
+      ],
     },
     "style-qr-code": {
-      "title": "QR-Code gestalten",
-      "summary": "Passen Sie Farben, Formen, Logos und Rahmen an, ohne das Ziel zu ändern.",
-      "steps": [
-        "Wählen Sie im Generator eine Stilvorlage oder öffnen Sie die weiteren Einstellungen für einzelne Optionen.",
-        "Verwenden Sie einen dunklen Code auf hellem Hintergrund. Ergänzen Sie Logo oder Rahmen nur, wenn der Code gut lesbar bleibt.",
-        "Für einen bestehenden dauerhaften Code wählen Sie unter Meine Codes die Designänderung, speichern das neue Design und laden das Bild herunter."
-      ]
+      title: "QR-Code gestalten",
+      summary: "Passen Sie Farben, Formen, Logo und Rahmen an, ohne das Ziel zu ändern.",
+      steps: [
+        "Wählen Sie im Generator einen fertigen Stil oder öffnen Sie „Weitere Einstellungen“ für einzelne Optionen.",
+        "Halten Sie den Code dunkel auf hellem Hintergrund. Fügen Sie Logo oder Rahmen nur hinzu, wenn die Vorschau lesbar bleibt.",
+        "Für einen bestehenden dauerhaften Code wählen Sie unter „Meine Codes“ die Schaltfläche „Design ändern“, passen das Design an, speichern es und laden das neue Bild herunter.",
+      ],
     },
     "download-qr-code": {
-      "title": "QR-Code-Bilder herunterladen",
-      "summary": "Wählen Sie das passende Bild- oder Dokumentformat.",
-      "steps": [
-        "Füllen Sie das Generatorformular aus oder öffnen Sie einen gekauften Code unter Meine Codes.",
-        "Wählen Sie PNG für ein Bild oder SVG für eine skalierbare Grafik.",
-        "Für kostenlose Codes stehen auch PDF und Drucken zur Verfügung. PDF übernimmt nur die Farben; für Formen, Logo und Rahmen verwenden Sie SVG oder Drucken."
-      ]
+      title: "QR-Code-Bilder herunterladen",
+      summary: "Wählen Sie das passende Bild- oder Dokumentformat.",
+      steps: [
+        "Füllen Sie das Generatorformular aus oder öffnen Sie einen gekauften Code unter „Meine Codes“.",
+        "Wählen Sie „PNG herunterladen“ für ein Bild oder SVG für eine frei skalierbare Grafik.",
+        "Für kostenlose Codes gibt es auch PDF und „Drucken“. Das PDF übernimmt nur die Farben. Für Formen, Logo und Rahmen nutzen Sie SVG oder „Drucken“.",
+      ],
     },
     "print-qr-code": {
-      "title": "QR-Code drucken",
-      "summary": "Bereiten Sie den Code für ein Poster, eine Tischkarte oder einen Aufkleberbogen vor.",
-      "steps": [
-        "Wählen Sie im kostenlosen Generator die Druckgröße (A4, A5, Visitenkarte oder Aufkleber) und anschließend Drucken.",
-        "Laden Sie bei einem gekauften Code SVG oder PNG herunter und fügen Sie die Datei in Ihre Druckvorlage ein.",
-        "Lassen Sie den freien Rand um den Code, drucken Sie ein Muster in der gewünschten Größe und scannen Sie es vor der Auflage."
-      ]
+      title: "QR-Code drucken",
+      summary: "Bereiten Sie einen Code für ein Plakat, eine Tischkarte oder einen Aufkleberbogen vor.",
+      steps: [
+        "Wählen Sie im kostenlosen Generator unter „Druckgröße“ A4, A5, Visitenkarte oder Aufkleber und dann „Drucken“.",
+        "Laden Sie einen gekauften Code als SVG oder PNG herunter und setzen Sie ihn in Ihre Druckvorlage ein.",
+        "Lassen Sie den freien Rand um den Code stehen, drucken Sie ein Muster in Originalgröße und scannen Sie es vor der Auflage.",
+      ],
     },
     "test-qr-code": {
-      "title": "QR-Code testen",
-      "summary": "Prüfen Sie die Lesbarkeit vor dem Druck mit einem echten Smartphone.",
-      "steps": [
-        "Erstellen Sie den Code und beachten Sie die Vorschau sowie Hinweise zu Kontrast und Scanprüfung.",
-        "Scannen Sie die Bildschirmvorschau mit Ihrer Handykamera und prüfen Sie Link oder Inhalt.",
-        "Drucken Sie ein Muster in Originalgröße und testen Sie es bei typischer Beleuchtung. Vergrößern Sie bei Problemen den Code, nutzen Sie dunklere Farben oder entfernen Sie Effekte."
-      ]
+      title: "QR-Code testen",
+      summary: "Prüfen Sie die Lesbarkeit vor dem Druck mit einem echten Handy.",
+      steps: [
+        "Stellen Sie den Code fertig und achten Sie auf die Vorschau und auf Hinweise zu Kontrast und Scanbarkeit.",
+        "Scannen Sie die Vorschau am Bildschirm mit der Handykamera und prüfen Sie den Link oder Inhalt.",
+        "Drucken Sie ein Muster in Originalgröße und testen Sie es bei normalem Licht. Lässt es sich nicht scannen, machen Sie den Code größer, nehmen Sie dunklere Farben oder verzichten Sie auf Verzierungen.",
+      ],
     },
     "buy-pack": {
-      "title": "Code-Paket kaufen",
-      "summary": "Fügen Sie Ihrem Konto mit einer Zahlung Guthaben für dauerhafte Codes hinzu.",
-      "steps": [
-        "Öffnen Sie die Pakete und wählen Sie 10 oder 50 Codes.",
-        "Lesen Sie Preis und Bedingungen, stimmen Sie der sofortigen Bereitstellung zu und wählen Sie die Kaufschaltfläche.",
-        "Schließen Sie die Zahlung ab. Melden Sie sich mit der Kauf-E-Mail-Adresse an; Ihr Guthaben finden Sie unter Meine Codes. Es verfällt nicht."
-      ]
+      title: "Code-Paket kaufen",
+      summary: "Laden Sie Ihr Konto mit einer Zahlung mit Guthaben für dauerhafte Codes auf.",
+      steps: [
+        "Öffnen Sie die Seite mit den Paketen und wählen Sie 10 oder 50 Codes.",
+        "Lesen Sie Preis und AGB, stimmen Sie der Lieferung zu und wählen Sie die Kaufschaltfläche.",
+        "Schließen Sie die Zahlung ab. Melden Sie sich mit der E-Mail-Adresse vom Kauf an, um das Guthaben unter „Meine Codes“ zu sehen. Guthaben verfällt nicht.",
+      ],
     },
     "use-credits": {
-      "title": "Code mit Guthaben erstellen",
-      "summary": "Nutzen Sie einen Guthabenpunkt statt einer weiteren Zahlung.",
-      "steps": [
-        "Melden Sie sich mit der E-Mail-Adresse an, mit der das Guthaben verbunden ist.",
-        "Wählen Sie unter Meine Codes einen neuen dauerhaften Code und füllen Sie die Inhaltsfelder aus.",
-        "Wählen Sie die Verwendung eines Guthabenpunkts statt der Zahlung. Laden Sie den fertigen Code herunter und verwalten Sie ihn unter Meine Codes."
-      ]
+      title: "Code mit Guthaben erstellen",
+      summary: "Lösen Sie ein Guthaben ein, statt einen weiteren Code zu bezahlen.",
+      steps: [
+        "Melden Sie sich mit der E-Mail-Adresse an, zu der das Guthaben gehört.",
+        "Wählen Sie unter „Meine Codes“ die Schaltfläche „Neuer dauerhafter Code“ und füllen Sie die Felder aus.",
+        "Wählen Sie „1 Guthaben einlösen“ statt der Zahlung. Laden Sie den Code herunter und verwalten Sie ihn unter „Meine Codes“.",
+      ],
     },
     "bulk-csv": {
-      "title": "Codes gesammelt aus CSV erstellen",
-      "summary": "Erstellen Sie mehrere dauerhafte Website-Codes aus Ihrem Guthaben.",
-      "steps": [
-        "Melden Sie sich an und wählen Sie unter Meine Codes die Sammelerstellung.",
-        "Laden Sie eine CSV mit der Spalte url oder link und optional name mit maximal 500 Zeilen hoch. Oder fügen Sie pro Zeile einen HTTPS-Link ein.",
-        "Prüfen Sie, ob für jede Zeile ein Guthabenpunkt verfügbar ist, und erstellen Sie die Codes. Korrigieren Sie ggf. gemeldete Zeilen und senden Sie erneut ab. Laden Sie das ZIP mit SVGs und Link-Tabelle herunter."
-      ]
+      title: "Viele Codes aus einer CSV-Datei erstellen",
+      summary: "Erstellen Sie mehrere dauerhafte Website-Codes mit Ihrem Guthaben.",
+      steps: [
+        "Melden Sie sich an und wählen Sie unter „Meine Codes“ die Schaltfläche „Viele erstellen“.",
+        "Laden Sie eine CSV-Datei mit höchstens 500 Zeilen hoch, mit einer Spalte url oder link und optional name, oder fügen Sie einen Link pro Zeile ein. Jeder Link muss mit HTTPS beginnen.",
+        "Prüfen Sie, ob Sie ein Guthaben pro Zeile haben, und wählen Sie „Codes erstellen“. Korrigieren Sie gemeldete Zeilen und senden Sie erneut ab. Laden Sie das ZIP mit den SVG-Dateien und der Link-Tabelle herunter.",
+      ],
     },
     "find-codes": {
-      "title": "Code in der Übersicht finden",
-      "summary": "Suchen und filtern Sie dauerhafte Codes, auch archivierte.",
-      "steps": [
-        "Melden Sie sich an und öffnen Sie Meine Codes.",
-        "Geben Sie bei der Codesuche einen Namen, Kurzcode oder ein Ziel ein. Die Ergebnisse aktualisieren sich während der Eingabe.",
-        "Filtern Sie nach Ordner, Tag oder Status. Setzen Sie die Filter zurück, um alle Codes zu sehen. Klappen Sie bei Bedarf das Archiv auf."
-      ]
+      title: "Codes im Dashboard finden",
+      summary: "Suchen und filtern Sie dauerhafte Codes, auch archivierte.",
+      steps: [
+        "Melden Sie sich an und öffnen Sie „Meine Codes“.",
+        "Geben Sie unter „Codes suchen“ einen Namen, einen Kurzcode oder ein Ziel ein. Die Ergebnisse aktualisieren sich beim Tippen.",
+        "Filtern Sie nach Ordner, Tag oder Status. Mit „Filter zurücksetzen“ sehen Sie wieder alle Codes. Klappen Sie bei Bedarf den Bereich „Archiviert“ auf.",
+      ],
     },
     "organize-codes": {
-      "title": "Codes mit Ordnern und Tags organisieren",
-      "summary": "Gruppieren Sie Codes, ohne gedruckte Links zu beeinflussen.",
-      "steps": [
-        "Öffnen Sie Meine Codes und klappen Sie die Verwaltung von Ordnern und Tags auf.",
-        "Erstellen Sie einen Ordner oder Tag. Benennen Sie vorhandene Einträge um oder löschen Sie sie.",
-        "Ordnen Sie am jeweiligen Code höchstens einen Ordner und beliebige Tags zu und speichern Sie die Zuordnung. Das Löschen eines Labels löscht keine Codes."
-      ]
+      title: "Codes mit Ordnern und Tags organisieren",
+      summary: "Gruppieren Sie Codes, ohne gedruckte Links zu verändern.",
+      steps: [
+        "Öffnen Sie „Meine Codes“ und klappen Sie „Ordner und Tags verwalten“ auf.",
+        "Erstellen Sie einen Ordner oder Tag. Vorhandene ändern Sie mit „Umbenennen“ oder „Löschen“.",
+        "Wählen Sie bei einem Code „Code organisieren“, dann höchstens einen Ordner und beliebig viele Tags und zuletzt „Zuordnung speichern“. Wenn Sie einen Ordner oder Tag löschen, bleiben die Codes erhalten.",
+      ],
     },
     "archive-code": {
-      "title": "Code archivieren oder wiederherstellen",
-      "summary": "Blenden Sie einen Code aus der aktiven Liste aus, ohne ihn zu stoppen.",
-      "steps": [
-        "Suchen Sie den Code unter Meine Codes und wählen Sie Archivieren.",
-        "Der Code leitet weiterhin weiter. Finden Sie ihn im Archiv oder über den Statusfilter für archivierte Codes.",
-        "Verschieben Sie ihn zurück in die aktive Liste, wenn Sie ihn wieder dort sehen möchten."
-      ]
+      title: "Code archivieren oder zurückholen",
+      summary: "Blenden Sie einen Code aus der aktiven Liste aus, ohne ihn zu stoppen.",
+      steps: [
+        "Suchen Sie den Code unter „Meine Codes“ und wählen Sie „Archivieren“.",
+        "Der Code leitet weiterhin weiter. Sie finden ihn im Bereich „Archiviert“ oder über den Statusfilter „Archiviert“.",
+        "Mit „Wieder aktivieren“ kehrt er in die Liste der aktiven Codes zurück.",
+      ],
     },
     "export-data": {
-      "title": "Codes und Daten exportieren",
-      "summary": "Sichern Sie Ihre Kurzlinks, Ziele und Bestellungen als eigene Kopie.",
-      "steps": [
-        "Melden Sie sich an und öffnen Sie Meine Codes. Gehen Sie zum Bereich Ihre Daten.",
-        "Laden Sie CSV für Tabellen oder JSON für Codes und Bestellungen herunter.",
-        "Wählen Sie den ZIP-Download aller Codes, wenn Sie auch Bilder und Link-Tabelle benötigen."
-      ]
+      title: "Codes und Daten exportieren",
+      summary: "Sichern Sie Kurzlinks, Ziele und Bestellungen als eigene Kopie.",
+      steps: [
+        "Melden Sie sich an und öffnen Sie „Meine Codes“. Scrollen Sie zu „Ihre Daten“.",
+        "Wählen Sie „CSV herunterladen“ für eine Tabelle oder „JSON herunterladen“ für Codes und Bestellungen.",
+        "Wenn Sie auch die Code-Bilder und die Link-Tabelle möchten, nutzen Sie „Alle als ZIP herunterladen“.",
+      ],
     },
-    "receipts": {
-      "title": "Beleg oder MwSt.-Rechnung erhalten",
-      "summary": "Finden und drucken Sie den Beleg für einen Kauf.",
-      "steps": [
-        "Geben Sie beim Bezahlen ggf. Firma und USt-IdNr. an.",
-        "Melden Sie sich mit der Kauf-E-Mail-Adresse an und öffnen Sie die Belege unter Meine Codes.",
-        "Öffnen Sie den passenden Kauf und wählen Sie Drucken oder als PDF speichern."
-      ]
+    receipts: {
+      title: "Beleg oder Rechnung mit MwSt. erhalten",
+      summary: "Finden und drucken Sie den Beleg für einen Kauf.",
+      steps: [
+        "Geben Sie beim Bezahlen bei Bedarf Ihre Firma und Ihre USt-IdNr. an.",
+        "Melden Sie sich mit der E-Mail-Adresse vom Kauf an und wählen Sie unter „Meine Codes“ den Punkt „Belege“.",
+        "Wählen Sie beim passenden Kauf „Öffnen“ und dann „Drucken oder als PDF speichern“.",
+      ],
     },
     "scan-statistics": {
-      "title": "Scan-Statistik ansehen oder abschalten",
-      "summary": "Sehen Sie tägliche Scanzahlen oder deaktivieren Sie die Zählung für einen Code.",
-      "steps": [
-        "Suchen Sie unter Meine Codes einen dauerhaften Code und öffnen Sie dessen Scans.",
-        "Wählen Sie den angebotenen Zeitraum und prüfen Sie die Zahlen nach Tag, Land, Gerät und System. Tage sind in UTC angegeben.",
-        "Schalten Sie die Zählung aus, um neue Scans nicht mehr zu zählen, ohne den Code zu stoppen. Sie können sie wieder einschalten und auf derselben Seite wöchentliche E-Mails verwalten."
-      ]
+      title: "Scan-Statistik ansehen oder abschalten",
+      summary: "Sehen Sie tägliche Scan-Zahlen oder schalten Sie die Zählung für einen Code aus.",
+      steps: [
+        "Suchen Sie unter „Meine Codes“ einen dauerhaften Code und öffnen Sie „Scans“.",
+        "Wählen Sie einen Zeitraum und sehen Sie sich die Summen nach Tag, Land, Gerät und System an. Die Tage richten sich nach UTC.",
+        "Mit „Zählung ausschalten“ werden neue Scans nicht mehr gezählt, der Code funktioniert weiter. Mit „Zählung einschalten“ geht es weiter. Auf derselben Seite verwalten Sie auch die wöchentlichen E-Mails.",
+      ],
     },
     "manage-subscription": {
-      "title": "Abonnement verwalten oder kündigen",
-      "summary": "Ändern Sie Business oder Agency, ohne Ihre Codes zu verlieren.",
-      "steps": [
-        "Melden Sie sich an und suchen Sie den Abonnementbereich unter Meine Codes.",
-        "Wählen Sie die Verwaltung oder Kündigung, um das Abrechnungsportal zu öffnen. Prüfen und bestätigen Sie dort die Änderung oder Kündigung.",
-        "Bei einer Kündigung stehen die Tarifwerkzeuge bis zum Ende des bezahlten Zeitraums zur Verfügung. Codes und ungenutztes Guthaben bleiben erhalten."
-      ]
+      title: "Abonnement verwalten oder kündigen",
+      summary: "Ändern Sie Business oder Agency, ohne Ihre Codes zu verlieren.",
+      steps: [
+        "Melden Sie sich an und gehen Sie unter „Meine Codes“ zum Bereich „Abonnement“.",
+        "Wählen Sie „Verwalten oder kündigen“, um das Abrechnungsportal zu öffnen. Prüfen und bestätigen Sie dort die Änderung oder Kündigung.",
+        "Nach einer Kündigung bleiben die Werkzeuge des Tarifs bis zum Ende des bezahlten Zeitraums verfügbar. Ihre Codes und Ihr ungenutztes Guthaben behalten Sie.",
+      ],
     },
     "report-abuse": {
-      "title": "So melden Sie einen unsicheren QR-Code",
-      "summary": "Melden Sie einen unserer Codes, wenn er auf schädliche Inhalte führt.",
-      "steps": [
-        "Öffnen Sie QR-Code melden über die Fußzeile. Geben Sie den Kurzlink unter dem Code ein.",
-        "Wählen Sie den Grund und beschreiben Sie ggf. den Vorfall. Geben Sie optional eine E-Mail-Adresse für die Antwort an.",
-        "Senden Sie die Meldung. Ein Mensch prüft sie innerhalb von 24 Stunden. Falls Sie Zugangsdaten eingegeben haben, ändern Sie das Passwort; bei Zahlungsdaten kontaktieren Sie Ihre Bank."
-      ]
-    }
-  }
+      title: "Unsicheren QR-Code melden",
+      summary: "Sagen Sie uns Bescheid, wenn einer unserer Codes auf schädliche Inhalte führt.",
+      steps: [
+        "Öffnen Sie „QR-Code melden“ in der Fußzeile. Geben Sie den Kurzlink ein, der unter dem Code steht.",
+        "Wählen Sie einen Grund und beschreiben Sie auf Wunsch, was passiert ist. Geben Sie eine E-Mail-Adresse an, wenn Sie eine Antwort möchten.",
+        "Wählen Sie „Meldung senden“. Ein Mensch prüft jede Meldung innerhalb von 24 Stunden. Haben Sie auf der schädlichen Seite Anmeldedaten eingegeben, ändern Sie Ihr Passwort. Bei Kartendaten rufen Sie Ihre Bank an.",
+      ],
+    },
+  },
 };
 export default copy;
