@@ -9,6 +9,7 @@ const locales = [
   { prefix: "/pt", lang: "pt", faq: "Perguntas frequentes", help: "Centro de ajuda", article: "Criar um código QR gratuito" },
   { prefix: "/nl", lang: "nl", faq: "Veelgestelde vragen", help: "Helpcentrum", article: "Een gratis QR-code maken" },
   { prefix: "/pl", lang: "pl", faq: "Najczęstsze pytania", help: "Centrum pomocy", article: "Jak utworzyć darmowy kod QR" },
+  { prefix: "/uk", lang: "uk", faq: "Поширені питання", help: "Центр допомоги", article: "Як створити безкоштовний QR-код" },
 ];
 
 for (const { prefix, lang, faq, help, article } of locales) {
