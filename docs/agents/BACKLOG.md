@@ -29,6 +29,7 @@ How to read it:
 | C-10 | Agency UI: team, invites, clients, client reports | codex | queued | L-03 | 27 Dec | |
 | C-11 | Tender batch: 1,000 codes in one file + customer report | codex | queued | — | 27 Dec | |
 | C-12 | GS1 Digital Link generator (stretch) | codex | queued | — | 28 Dec | |
+| C-13 | Rewrite de, fr, es catalogs to native quality | claude | queued | C-05 | 29 Dec | |
 | L-01 | `entitlements` module and plan table | claude | done | founder: plan limits | 22 Dec | |
 | L-02 | Stripe subscriptions Business/Agency, portal, webhooks, multi-currency | claude | done | L-01 | 23 Dec | |
 | L-03 | Workspaces (agencies): teams, roles, clients, code transfer | claude | done | L-01 | 25 Dec | #27 |
@@ -291,6 +292,13 @@ How to read it:
 - Details written before it becomes `ready`: new `modules/gs1`, links pass the GS1 validator.
 
 ---
+
+### C-13 · Rewrite de, fr, es catalogs to native quality
+- **Owner:** claude (same thread as C-05, after the six C-05 languages) · **Status:** queued · **Due:** 29 Dec
+- C-02 catalogs are largely raw machine translation. Rewrite every namespace in de, fr, es using
+  `docs/i18n/glossary.md`: credits not "Kredit" (loan) in de, es breadcrumbHome not "Hogar",
+  one consistent formal address (Sie / vous / usted). Hotfix PR #44 already fixed the inverted
+  German pack promise and untranslated once/from. Must land before ads start on 1 Jan.
 
 ## Claude tasks (Codex: do not touch these areas while in progress)
 
