@@ -27,7 +27,7 @@ How to read it:
 | C-08 | /pricing: live subscription checkout | codex | done | L-02 (done) | 26 Dec | #36 |
 | C-09 | Business features UI (Brand Kit, advanced stats, full export) | codex | done | L-01, L-02 | 27 Dec | #49 |
 | C-10 | Agency UI: team, invites, clients, client reports | codex | done | L-03 | 27 Dec | #54 |
-| C-11 | Tender batch: 1,000 codes in one file + customer report | claude | in-progress | — | 27 Dec | |
+| C-11 | Tender batch: 1,000 codes in one file + customer report | claude | done | #61 | 27 Dec | |
 | C-12 | GS1 Digital Link generator (stretch) | claude | done | #59 | 28 Dec | |
 | C-13 | Rewrite de, fr, es catalogs to native quality | claude | done | C-05 | 29 Dec | #55 de, #56 fr, #57 es + honest pricing line in #60 |
 | C-14 | Credits paid by bank transfer (tender customers) | claude | in-progress | — | 30 Dec | |
