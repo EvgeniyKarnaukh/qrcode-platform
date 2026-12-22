@@ -11,7 +11,6 @@ import {
 } from "@/modules/qr-render";
 import type { CodeStyleMessages } from "@/messages/code-style";
 import type { GeneratorMessages } from "@/messages/generator";
-import { site } from "../_lib/site";
 import { DownloadBar } from "./generator/download-bar";
 import { EMPTY_INPUT, getOutcome, KINDS, type GeneratorInput, type Kind } from "./generator/kinds";
 import { TypeForm } from "./generator/type-forms";
@@ -27,7 +26,10 @@ export function FreeGenerator({
   heading,
   intro,
   createHref = "/create",
+  price,
 }: {
+  /** Price of one permanent code, formatted for the page language. */
+  price: string;
   /** /create in the page language. */
   createHref?: string;
   m: GeneratorMessages;
@@ -125,7 +127,7 @@ export function FreeGenerator({
             href={createHref}
             className="flex min-h-12 items-center justify-center rounded-control bg-evergreen px-4 font-semibold text-white no-underline hover:bg-evergreen-deep"
           >
-            {m.upsell.cta.replace("{price}", site.permanentPrice)}
+            {m.upsell.cta.replace("{price}", price)}
           </Link>
         </div>
       </div>

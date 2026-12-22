@@ -1,29 +1,30 @@
 const de = {
-  "meta": {
-    "title": "Unterstützung: eine Person antwortet innerhalb von 2 Werktagen | Lifetime QR Code",
-    "description": "Schreiben Sie auf Lifetime QR Code Unterstützung. Eine echte Person antwortet innerhalb von 2 Werktagen. Melden Sie auch hier einen schädlichen QR Code."
+  meta: {
+    title: "Support: Antwort von einem Menschen in 2 Werktagen | Lifetime QR Code",
+    description: "Schreiben Sie dem Support von Lifetime QR Code. Ein echter Mensch antwortet innerhalb von 2 Werktagen. Auch schädliche QR-Codes können Sie hier melden.",
   },
-  "title": "Sprechen Sie mit einer Person",
-  "lead": "Eine echte Person liest jede Nachricht und antwortet innerhalb von 2 Werktagen, Montag bis Freitag, irische Zeit. Wir können Software verwenden, um eine Antwort zu entwerfen, aber eine Person überprüft und sendet jede Antwort.",
-  "write": {
-    "title": "Schreiben Sie uns",
-    "text": "Nennen Sie uns den kurzen Link des Codes (er sieht aus wie ltqr.net/ABC123) und die E-Mail, mit der Sie ihn gekauft haben. Das spart eine Runde Fragen.",
-    "button": "E-Mail-Unterstützung",
-    "subject": "Support-Anfrage"
+  title: "Sprechen Sie mit einem Menschen",
+  lead: "Ein echter Mensch liest jede Nachricht und antwortet innerhalb von 2 Werktagen, Montag bis Freitag, irische Zeit. Beim Entwurf einer Antwort kann uns Software helfen, aber ein Mensch prüft und sendet jede Antwort.",
+  write: {
+    title: "Schreiben Sie uns",
+    text: "Nennen Sie uns den Kurzlink des Codes (er sieht so aus: ltqr.net/ABC123) und die E-Mail-Adresse, mit der Sie ihn gekauft haben. Das erspart Rückfragen.",
+    button: "E-Mail an den Support",
+    subject: "Support-Anfrage",
   },
-  "report": {
-    "title": "Melden Sie einen schädlichen Code",
-    "text": "Wenn ein mit unserem Dienst erstellter Code zu Betrug, Schadsoftware oder einer gefälschten Anmeldeseite führt, informieren Sie uns. Senden Sie den Kurzlink und, wenn möglich, ein Foto des Fundorts. Eine Person prüft jede Meldung innerhalb von 24 Stunden.",
-    "button": "Einen Code melden",
-    "subject": "Melden Sie einen schädlichen Code"
+  report: {
+    title: "Schädlichen Code melden",
+    text: "Führt ein mit unserem Dienst erstellter Code zu Betrug, Schadsoftware oder einer gefälschten Anmeldeseite? Sagen Sie es uns. Senden Sie den Kurzlink und, wenn möglich, ein Foto vom Fundort. Ein Mensch prüft jede Meldung innerhalb von 24 Stunden.",
+    button: "Code melden",
+    subject: "Meldung eines schädlichen Codes",
   },
-  "self": {
-    "title": "Dinge, die Sie jetzt tun können",
-    "edit": "Ändern, wohin ein Code führt, von Meine Codes",
-    "export": "Laden Sie alle Ihre Codes und Bestellungen als CSV oder JSON herunter",
-    "codex": "Lesen Sie unsere 10 Regeln der ehrlichen QR Codes"
+  self: {
+    title: "Das können Sie sofort selbst erledigen",
+    edit: "Unter „Meine Codes“ ändern, wohin ein Code führt",
+    export: "Alle Codes und Bestellungen als CSV oder JSON herunterladen",
+    codex: "Unsere 10 Regeln für ehrliche QR-Codes lesen",
   },
-  "addressLabel": "Unsere Adresse: {email}",
-  "codexNote": "Dies ist Regel 10 unserer 10 Regeln der ehrlichen QR Codes."
+  addressLabel: "Unsere Adresse: {email}",
+  codexNote: "Das ist Regel 10 unserer 10 Regeln für ehrliche QR-Codes.",
 };
+
 export default de;

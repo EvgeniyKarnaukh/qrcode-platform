@@ -1,11 +1,13 @@
 import assert from "node:assert/strict";
 import { readdirSync } from "node:fs";
 import { test } from "node:test";
-import { DEFAULT_LOCALE, LOCALES } from "./locales.ts";
+import { intlLocale } from "./format.ts";
+import { DEFAULT_LOCALE, LOCALES, type Locale } from "./locales.ts";
+import { isPluralForms } from "./messages.ts";
 
 const messages = new URL("../../../messages/", import.meta.url);
 
-function compare(base: unknown, translated: unknown, path: string): void {
+function compare(base: unknown, translated: unknown, path: string, locale: Locale): void {
   if (typeof base === "string") {
     assert.equal(typeof translated, "string", path);
     const placeholders = (s: string) => (s.match(/\{\w+\}/g) ?? []).sort();
@@ -19,10 +21,27 @@ function compare(base: unknown, translated: unknown, path: string): void {
   }
   assert.ok(translated && typeof translated === "object", path);
   assert.equal(Array.isArray(translated), Array.isArray(base), path);
+  if (isPluralForms(base)) {
+    comparePlural(base, translated as Record<string, unknown>, path, locale);
+    return;
+  }
   assert.deepEqual(Object.keys(translated).sort(), Object.keys(base).sort(), path);
   for (const [key, value] of Object.entries(base)) {
-    compare(value, (translated as Record<string, unknown>)[key], `${path}.${key}`);
+    compare(value, (translated as Record<string, unknown>)[key], `${path}.${key}`, locale);
   }
+}
+
+/** Categories that whole numbers up to 200 need: one/other in most languages, plus few/many in Slavic ones. */
+function neededCategories(locale: Locale): string[] {
+  const rules = new Intl.PluralRules(intlLocale(locale));
+  return [...new Set(Array.from({ length: 200 }, (_, n) => rules.select(n)))];
+}
+
+/** A translation has every English form, plus every form its own language needs, and nothing else. */
+function comparePlural(base: Record<string, string>, translated: Record<string, unknown>, path: string, locale: Locale): void {
+  const expected = [...new Set([...Object.keys(base), ...neededCategories(locale)])].sort();
+  assert.deepEqual(Object.keys(translated).sort(), expected, path);
+  for (const key of expected) compare(base[key] ?? base.other, translated[key], `${path}.${key}`, locale);
 }
 
 for (const namespace of readdirSync(messages)) {
@@ -31,7 +50,7 @@ for (const namespace of readdirSync(messages)) {
     for (const locale of LOCALES) {
       if (locale === DEFAULT_LOCALE) continue;
       const translation = (await import(new URL(`${namespace}/${locale}.ts`, messages).href)).default;
-      compare(base, translation, `${namespace}.${locale}`);
+      compare(base, translation, `${namespace}.${locale}`, locale);
     }
   });
 }

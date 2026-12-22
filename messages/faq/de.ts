@@ -7,7 +7,7 @@ const copy = {
   "moreHelp": "Benötigen Sie weitere Hilfe?",
   "guides": "Schritt-für-Schritt-Anleitungen",
   "promise": "Unser Versprechen",
-  "refund": "Erstattungsrichtlinie",
+  "refund": "Rückerstattungsrichtlinie",
   "privacy": "Datenschutzerklärung",
   "pricing": "Preise",
   "support": "Support kontaktieren",
@@ -21,11 +21,11 @@ const copy = {
         },
         {
           "q": "Was bedeutet „lebenslang“?",
-          "a": "Ein dauerhafter Code hat kein Ablaufdatum und keine Verlängerungsgebühr. Er öffnet weiterhin sein letztes Ziel, auch wenn ein Abo endet oder Sie ihn archivieren. Nur Missbrauch, eine Erstattung oder ein Zahlungsstreit können ihn stoppen."
+          "a": "Ein dauerhafter Code hat kein Ablaufdatum und keine Verlängerungsgebühr. Er öffnet weiterhin sein letztes Ziel, auch wenn ein Abo endet oder Sie ihn archivieren. Nur Missbrauch, eine Rückerstattung oder eine Zahlungsanfechtung können ihn stoppen."
         },
         {
           "q": "Warum kann ich dem Versprechen vertrauen?",
-          "a": "Link-Codes nutzen ltqr.net im Cloudflare-Netzwerk, unabhängig von Website und Datenbank. Das Versprechen steht in unseren Geschäftsbedingungen; die Weiterleitungsregeln werden bei jeder Änderung getestet. Gehostete Inhaltsseiten benötigen weiterhin unsere Website."
+          "a": "Link-Codes nutzen ltqr.net im Cloudflare-Netzwerk, unabhängig von Website und Datenbank. Das Versprechen steht in unseren AGB; die Weiterleitungsregeln werden bei jeder Änderung getestet. Gehostete Inhaltsseiten benötigen weiterhin unsere Website."
         },
         {
           "q": "Was passiert, wenn Lifetime QR Code den Betrieb einstellt?",
@@ -50,7 +50,7 @@ const copy = {
         },
         {
           "q": "Wie funktionieren die Pakete?",
-          "a": "Ein Paket fügt Ihrem Konto Guthaben hinzu. Ein Guthabenpunkt ergibt einen dauerhaften Code. Sie können das Guthaben einzeln oder gesammelt verwenden; es verfällt nicht."
+          "a": "Ein Paket fügt Ihrem Konto Guthaben hinzu. Ein Guthaben ergibt einen dauerhaften Code. Sie können das Guthaben einzeln oder gesammelt verwenden; es verfällt nicht."
         },
         {
           "q": "Brauche ich ein Abonnement?",
@@ -61,12 +61,12 @@ const copy = {
           "a": "Ihr Tarif endet nach dem bezahlten Zeitraum. Nur die Tarifwerkzeuge entfallen; bereits erstellte Codes funktionieren weiter und bleiben bearbeitbar. Unverbrauchtes Guthaben bleibt erhalten."
         },
         {
-          "q": "Kann ich eine Erstattung erhalten?",
-          "a": "Wenn ein Fehler unsererseits Ihren Code stoppt und wir ihn nicht innerhalb von fünf Werktagen nach Ihrer Meldung beheben können, erstatten wir den vollen Betrag. Bei bloßer Meinungsänderung werden ausgelieferte Codes nicht erstattet. Verbraucher können ungenutztes Paketguthaben innerhalb von 14 Tagen widerrufen. Für Abos gelten eigene Regeln. Einzelheiten und gesetzliche Rechte stehen in der Erstattungsrichtlinie."
+          "q": "Bekomme ich mein Geld zurück?",
+          "a": "Wenn ein Fehler unsererseits Ihren Code stoppt und wir ihn nicht innerhalb von fünf Werktagen nach Ihrer Meldung beheben können, erstatten wir den vollen Betrag. Gelieferte Codes erstatten wir nicht, nur weil Sie es sich anders überlegt haben. Verbraucher können ungenutztes Paketguthaben innerhalb von 14 Tagen widerrufen. Für Abos gelten eigene Regeln. Einzelheiten und gesetzliche Rechte stehen in der Rückerstattungsrichtlinie."
         },
         {
           "q": "Erhalte ich eine Rechnung mit MwSt.?",
-          "a": "Ja. Geben Sie beim Bezahlen ggf. Ihren Firmennamen und Ihre USt-IdNr. ein. Öffnen Sie danach unter Meine Codes die Belege, um den Beleg zu drucken oder als PDF zu speichern."
+          "a": "Ja. Geben Sie beim Bezahlen Ihren Firmennamen und Ihre USt-IdNr. ein. Öffnen Sie danach unter „Meine Codes“ „Belege“, um den Beleg zu drucken oder als PDF zu speichern."
         }
       ]
     },
@@ -75,11 +75,11 @@ const copy = {
       "items": [
         {
           "q": "Wie ändere ich das Ziel nach dem Druck?",
-          "a": "Melden Sie sich mit der beim Kauf verwendeten E-Mail-Adresse an. Wählen Sie unter Meine Codes den Link zum Ändern, geben Sie eine sichere HTTPS-Adresse ein und speichern Sie. Warten Sie etwa eine Minute auf die Verteilung der Änderung; der gedruckte Code bleibt gleich."
+          "a": "Melden Sie sich mit der beim Kauf verwendeten E-Mail-Adresse an. Wählen Sie unter „Meine Codes“ die Schaltfläche „Link ändern“, geben Sie eine sichere HTTPS-Adresse ein und speichern Sie. Warten Sie etwa eine Minute auf die Verteilung der Änderung; der gedruckte Code bleibt gleich."
         },
         {
           "q": "Kann ich Scans zählen?",
-          "a": "Dauerhafte Codes bieten Scan-Zählungen nach Tag, Land und Gerät, jedoch keine Zahl eindeutiger Besucher. Die Statistik finden Sie unter Meine Codes. Sie können die Zählung pro Code abschalten, ohne ihn zu stoppen."
+          "a": "Dauerhafte Codes bieten Scan-Zählungen nach Tag, Land und Gerät, jedoch keine Zahl eindeutiger Besucher. Die Statistik finden Sie unter „Meine Codes“. Sie können die Zählung pro Code abschalten, ohne ihn zu stoppen."
         },
         {
           "q": "Welche Daten speichern Sie über Personen, die scannen?",
@@ -87,15 +87,15 @@ const copy = {
         },
         {
           "q": "Kann ich meine Codes und Links exportieren?",
-          "a": "Ja. Unter Meine Codes bietet der Bereich Ihre Daten CSV- und JSON-Exporte; JSON enthält auch Bestellungen. Zusätzlich gibt es ein ZIP mit Codebildern und einer Link-Tabelle."
+          "a": "Ja. Unter „Meine Codes“ bietet der Bereich „Ihre Daten“ CSV- und JSON-Exporte; JSON enthält auch Bestellungen. Zusätzlich gibt es ein ZIP mit Codebildern und einer Link-Tabelle."
         },
         {
           "q": "Was passiert, wenn ich einen Code archiviere?",
-          "a": "Die Archivierung blendet ihn nur in der aktiven Liste aus. Er funktioniert weiter. Sie können archivierte Codes unter Meine Codes finden und wieder aktivieren."
+          "a": "Die Archivierung blendet ihn nur in der aktiven Liste aus. Er funktioniert weiter. Sie können archivierte Codes unter „Meine Codes“ finden und wieder aktivieren."
         },
         {
           "q": "Wie melde ich einen schädlichen QR-Code?",
-          "a": "Wählen Sie in der Fußzeile QR-Code melden und geben Sie den Kurzlink ein. Jede Meldung wird innerhalb von 24 Stunden von einem Menschen geprüft; nachweislich gefährliche Codes werden pausiert."
+          "a": "Wählen Sie in der Fußzeile „QR-Code melden“ und geben Sie den Kurzlink ein. Jede Meldung wird innerhalb von 24 Stunden von einem Menschen geprüft; nachweislich gefährliche Codes werden pausiert."
         }
       ]
     }
