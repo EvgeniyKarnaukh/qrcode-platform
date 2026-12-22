@@ -1,196 +1,196 @@
 const copy = {
-  "title": "Centro de ayuda",
-  "lead": "Encuentre guías prácticas para crear, imprimir y gestionar sus códigos QR.",
-  "gettingStarted": "Primeros pasos",
-  "design": "Diseño e impresión",
-  "organization": "Paquetes y organización",
-  "account": "Cuenta y seguridad",
-  "allGuides": "Todas las guías",
-  "openTool": "Abrir la herramienta",
-  "moreHelp": "¿Necesita más ayuda?",
-  "faq": "Preguntas frecuentes",
-  "support": "Contactar con soporte",
-  "articles": {
+  title: "Centro de ayuda",
+  lead: "Guías prácticas para crear, imprimir y gestionar sus códigos QR.",
+  gettingStarted: "Primeros pasos",
+  design: "Diseño e impresión",
+  organization: "Paquetes y organización",
+  account: "Cuenta y seguridad",
+  allGuides: "Todas las guías",
+  openTool: "Abrir la herramienta",
+  moreHelp: "¿Necesita más ayuda?",
+  faq: "Preguntas frecuentes",
+  support: "Contactar con soporte",
+  articles: {
     "create-free": {
-      "title": "Crear un código QR gratuito",
-      "summary": "Cree un código estático sin cuenta ni pago.",
-      "steps": [
-        "Abra el generador gratuito y elija qué debe abrir el código.",
-        "Rellene los campos solicitados. La vista previa se actualiza mientras escribe.",
-        "Pruebe el código con su teléfono y elija PNG, SVG, PDF o Imprimir. Un código estático no se puede editar después de imprimirlo."
-      ]
+      title: "Crear un código QR gratis",
+      summary: "Cree un código estático sin cuenta ni pago.",
+      steps: [
+        "Abra el generador gratis y elija qué debe abrir el código.",
+        "Rellene los campos necesarios. La vista previa se actualiza mientras escribe.",
+        "Pruebe el código con su teléfono y elija PNG, SVG, PDF o «Imprimir». Un código estático no se puede cambiar después de imprimirlo.",
+      ],
     },
     "create-permanent": {
-      "title": "Crear un código QR permanente",
-      "summary": "Pague una sola vez por un código editable después de imprimir.",
-      "steps": [
-        "Abra el formulario de código permanente y seleccione el tipo de contenido. Para un sitio web, introduzca una dirección HTTPS segura.",
-        "Añada un nombre opcional, elija el diseño y lea y acepte las condiciones y la entrega inmediata.",
-        "Pague de forma segura o use un crédito disponible. Descargue el código terminado e inicie sesión con el correo de compra para gestionarlo."
-      ]
+      title: "Crear un código QR permanente",
+      summary: "Pague una sola vez por un código que puede cambiar después de imprimirlo.",
+      steps: [
+        "Abra el formulario del código permanente y elija el tipo de contenido. Para un sitio web, introduzca un enlace HTTPS seguro.",
+        "Añada un nombre y un diseño si quiere. Lea y acepte los Términos y la entrega inmediata.",
+        "Pague de forma segura o use un crédito disponible. Descargue el código e inicie sesión con el correo de la compra para gestionarlo.",
+      ],
     },
     "sign-in": {
-      "title": "Iniciar sesión en su cuenta",
-      "summary": "Use un enlace de un solo uso por correo, sin contraseña.",
-      "steps": [
-        "Abra la página de inicio de sesión e introduzca el correo que usó para comprar los códigos.",
-        "Solicite un enlace de acceso y abra el correo en este dispositivo. Revise el correo no deseado si no llega.",
-        "Abra el enlace una vez en el plazo de una hora. Si caducó o ya se utilizó, solicite otro."
-      ]
+      title: "Iniciar sesión en su cuenta",
+      summary: "Use un enlace de un solo uso por correo en lugar de una contraseña.",
+      steps: [
+        "Abra la página de inicio de sesión e introduzca el correo con el que compró sus códigos.",
+        "Elija «Recibir un enlace de acceso» y abra el correo en este dispositivo. Si no llega, revise la carpeta de correo no deseado.",
+        "Abra el enlace una sola vez, antes de una hora. Si ha caducado o ya se ha usado, solicite otro.",
+      ],
     },
     "edit-destination": {
-      "title": "Cambiar el enlace de un código impreso",
-      "summary": "Actualice el destino sin reemplazar el código QR impreso.",
-      "steps": [
-        "Inicie sesión y localice el código permanente de sitio web en Mis códigos.",
-        "Elija cambiar el enlace, introduzca la nueva dirección HTTPS y guarde.",
-        "Espere aproximadamente un minuto y escanee el código impreso para comprobar el nuevo destino."
-      ]
+      title: "Cambiar el enlace de un código impreso",
+      summary: "Cambie el destino sin sustituir el código QR impreso.",
+      steps: [
+        "Inicie sesión y busque el código permanente de sitio web en «Mis códigos».",
+        "Elija «Cambiar enlace», introduzca la nueva dirección HTTPS y elija «Guardar».",
+        "Espere alrededor de un minuto y escanee el código impreso para comprobar el nuevo destino.",
+      ],
     },
     "edit-content": {
-      "title": "Cambiar el contenido de un código alojado",
-      "summary": "Actualice los datos de un código permanente de contacto, texto u otro contenido alojado.",
-      "steps": [
-        "En Mis códigos, encuentre el código permanente con contenido alojado.",
-        "Elija cambiar el contenido y edite los campos de su tipo actual.",
-        "Guarde y pruebe el código original. La imagen no cambia; cualquiera que lo escanee verá el contenido actualizado."
-      ]
+      title: "Cambiar el contenido alojado de un código QR",
+      summary: "Actualice un código permanente que abre un contacto, un texto u otro contenido alojado.",
+      steps: [
+        "Busque en «Mis códigos» el código permanente que abre contenido alojado.",
+        "Elija «Cambiar contenido» y actualice los campos de ese tipo.",
+        "Guarde y pruebe el código original. La imagen no cambia y quienes lo escanean ven el contenido actualizado.",
+      ],
     },
     "style-qr-code": {
-      "title": "Personalizar un código QR",
-      "summary": "Ajuste colores, formas, logotipos y marcos sin cambiar el destino.",
-      "steps": [
-        "En el generador seleccione un estilo predefinido o abra los ajustes adicionales.",
-        "Mantenga el código oscuro sobre fondo claro. Añada un logotipo o marco solo si el código sigue siendo legible.",
-        "Para un código permanente existente, elija cambiar el diseño en Mis códigos, guarde los cambios y descargue la nueva imagen."
-      ]
+      title: "Personalizar el aspecto de un código QR",
+      summary: "Ajuste los colores, las formas, el logotipo y el marco sin cambiar el destino.",
+      steps: [
+        "En el generador, elija un estilo ya preparado o abra «Más ajustes» para ver todas las opciones.",
+        "Mantenga el código oscuro sobre un fondo claro. Añada un logotipo o un marco solo si la vista previa sigue siendo legible.",
+        "Para un código permanente que ya tiene, elija «Cambiar diseño» en «Mis códigos», haga los ajustes, guarde y descargue la nueva imagen.",
+      ],
     },
     "download-qr-code": {
-      "title": "Descargar imágenes de un código QR",
-      "summary": "Elija el formato de imagen o documento adecuado para su uso.",
-      "steps": [
-        "Complete el formulario del generador o abra un código comprado en Mis códigos.",
-        "Elija Descargar PNG para una imagen o SVG para un gráfico escalable.",
-        "Para un código gratuito, también puede usar PDF o Imprimir. El PDF solo conserva los colores; para formas, logotipo y marco use SVG o Imprimir."
-      ]
+      title: "Descargar la imagen de un código QR",
+      summary: "Elija el formato de imagen o documento que necesita.",
+      steps: [
+        "Rellene el formulario del generador o abra un código comprado en «Mis códigos».",
+        "Elija «Descargar PNG» para una imagen o SVG para un gráfico que se puede ampliar.",
+        "Los códigos gratis también ofrecen PDF e «Imprimir». El PDF solo conserva los colores. Para las formas, el logotipo y el marco, use SVG o «Imprimir».",
+      ],
     },
     "print-qr-code": {
-      "title": "Imprimir un código QR",
-      "summary": "Prepare un código para un cartel, una tarjeta de mesa o pegatinas.",
-      "steps": [
-        "En el generador gratuito, elija el tamaño de impresión (A4, A5, tarjeta de visita o pegatinas) y después Imprimir.",
-        "Para un código comprado, descargue el SVG o PNG e insértelo en el diseño de impresión.",
-        "Conserve el margen libre alrededor del código, imprima una muestra al tamaño previsto y escanéela antes de imprimir más copias."
-      ]
+      title: "Imprimir un código QR",
+      summary: "Prepare un código QR para un cartel, una tarjeta de mesa o una hoja de pegatinas.",
+      steps: [
+        "En el generador gratis, elija el «Tamaño de impresión» (A4, A5, tarjeta de visita o pegatinas) y después «Imprimir».",
+        "Para un código comprado, descargue el SVG o el PNG y colóquelo en su diseño.",
+        "Conserve el margen vacío alrededor del código, imprima una prueba a tamaño real y escanéela antes de imprimir la tirada.",
+      ],
     },
     "test-qr-code": {
-      "title": "Probar un código QR",
-      "summary": "Compruebe la legibilidad con un teléfono real antes de imprimir.",
-      "steps": [
-        "Complete el código y observe la vista previa y los avisos de contraste o comprobación de escaneo.",
-        "Escanee la vista previa en pantalla con la cámara del teléfono y verifique el enlace o contenido.",
-        "Imprima una muestra al tamaño previsto y pruébela con una iluminación habitual. Si falla, agrande el código, use colores más oscuros o retire los efectos."
-      ]
+      title: "Probar un código QR",
+      summary: "Compruebe que se lee bien con un teléfono real antes de imprimir.",
+      steps: [
+        "Termine su código y fíjese en la vista previa y en los avisos sobre el contraste o el escaneo.",
+        "Escanee la vista previa en la pantalla con la cámara de un teléfono y compruebe el enlace o el contenido.",
+        "Imprima una copia a tamaño real y pruébela con una luz normal. Si no se escanea, amplíe el código, elija colores más oscuros o quite los adornos.",
+      ],
     },
     "buy-pack": {
-      "title": "Comprar un paquete de códigos",
-      "summary": "Añada créditos para códigos permanentes a su cuenta en un solo pago.",
-      "steps": [
-        "Abra la página de paquetes y seleccione 10 o 50 códigos.",
-        "Lea el precio y las condiciones, acepte la entrega inmediata y seleccione el botón de compra.",
-        "Complete el pago. Inicie sesión con el correo del pago para ver sus créditos en Mis códigos. No caducan."
-      ]
+      title: "Comprar un paquete de códigos",
+      summary: "Añada a su cuenta créditos para códigos permanentes con un solo pago.",
+      steps: [
+        "Abra la página de paquetes y elija 10 o 50 códigos.",
+        "Lea el precio y los Términos, acepte la entrega y elija el botón de compra.",
+        "Complete el pago. Inicie sesión con el correo del pago para ver sus créditos en «Mis códigos». Los créditos no caducan.",
+      ],
     },
     "use-credits": {
-      "title": "Crear un código con créditos",
-      "summary": "Gaste un crédito en vez de pagar otro código.",
-      "steps": [
-        "Inicie sesión con el correo vinculado a sus créditos disponibles.",
-        "En Mis códigos, elija un nuevo código permanente y rellene los campos de contenido.",
-        "Elija usar un crédito en lugar del botón de pago. Descargue el código terminado y gestiónelo en Mis códigos."
-      ]
+      title: "Crear un código con un crédito",
+      summary: "Use un crédito en lugar de pagar un código nuevo.",
+      steps: [
+        "Inicie sesión con el correo asociado a los créditos.",
+        "En «Mis códigos», elija «Nuevo código permanente» y rellene los campos.",
+        "Elija «Usar 1 crédito» en lugar del botón de pago. Descargue el código y gestiónelo en «Mis códigos».",
+      ],
     },
     "bulk-csv": {
-      "title": "Crear códigos en lote desde CSV",
-      "summary": "Cree varios códigos permanentes de sitios web con sus créditos.",
-      "steps": [
-        "Inicie sesión y elija la creación en lote en Mis códigos.",
-        "Suba un CSV con una columna url o link y otra opcional name, con hasta 500 filas; o pegue un enlace HTTPS por línea.",
-        "Compruebe que dispone de un crédito por fila y cree los códigos. Corrija las filas señaladas y vuelva a enviar. Descargue el ZIP con los SVG y la tabla de enlaces."
-      ]
+      title: "Crear códigos en lote con un CSV",
+      summary: "Cree varios códigos permanentes de sitio web con sus créditos.",
+      steps: [
+        "Inicie sesión y elija «Crear en lote» en «Mis códigos».",
+        "Suba un CSV de hasta 500 filas con una columna url o link y, si quiere, una columna name, o pegue un enlace por línea. Todos los enlaces deben ser HTTPS.",
+        "Compruebe que tiene un crédito por fila y elija «Crear códigos». Corrija las filas señaladas y envíe la lista de nuevo. Descargue el ZIP con los archivos SVG y la tabla de enlaces.",
+      ],
     },
     "find-codes": {
-      "title": "Encontrar un código en el panel",
-      "summary": "Busque y filtre rápidamente sus códigos permanentes, incluidos los archivados.",
-      "steps": [
-        "Inicie sesión y abra Mis códigos.",
-        "Introduzca un nombre, código corto o destino en la búsqueda de códigos. Los resultados se actualizan mientras escribe.",
-        "Filtre por carpeta, etiqueta o estado. Borre los filtros para volver a la lista completa y despliegue el archivo si lo necesita."
-      ]
+      title: "Encontrar códigos en el panel",
+      summary: "Busque y filtre rápidamente sus códigos permanentes, también los archivados.",
+      steps: [
+        "Inicie sesión y abra «Mis códigos».",
+        "Escriba un nombre, un código corto o un destino en «Buscar códigos». Los resultados se actualizan mientras escribe.",
+        "Filtre por carpeta, etiqueta o estado. Elija «Borrar filtros» para volver a ver toda la lista. Despliegue la sección «Archivados» si la necesita.",
+      ],
     },
     "organize-codes": {
-      "title": "Organizar códigos con carpetas y etiquetas",
-      "summary": "Agrupe sus códigos sin afectar a los enlaces impresos.",
-      "steps": [
-        "Abra Mis códigos y despliegue la gestión de carpetas y etiquetas.",
-        "Cree una carpeta o etiqueta. Cambie el nombre o elimine las existentes si lo necesita.",
-        "En el código, abra la organización, seleccione como máximo una carpeta y las etiquetas que desee, y guarde. Eliminar una etiqueta no elimina los códigos."
-      ]
+      title: "Organizar códigos con carpetas y etiquetas",
+      summary: "Agrupe sus códigos sin afectar a los enlaces impresos.",
+      steps: [
+        "Abra «Mis códigos» y despliegue «Gestionar carpetas y etiquetas».",
+        "Cree una carpeta o una etiqueta. Use «Cambiar nombre» o «Eliminar» para gestionar las que ya tiene.",
+        "En un código, elija «Organizar código», seleccione una carpeta como máximo y todas las etiquetas que quiera, y después «Guardar organización». Eliminar una carpeta o una etiqueta no elimina ningún código.",
+      ],
     },
     "archive-code": {
-      "title": "Archivar o restaurar un código",
-      "summary": "Oculte un código de la lista activa sin detenerlo.",
-      "steps": [
-        "Encuentre el código en Mis códigos y elija archivarlo.",
-        "El código sigue redirigiendo. Encuéntrelo en la sección archivada o con el filtro de estado archivado.",
-        "Elija volver a la lista activa para que aparezca allí de nuevo."
-      ]
+      title: "Archivar o reactivar un código",
+      summary: "Oculte un código de la lista activa sin detenerlo.",
+      steps: [
+        "Busque el código en «Mis códigos» y elija «Archivar».",
+        "El código sigue redirigiendo. Lo encontrará en la sección «Archivados» o con el filtro de estado «Archivados».",
+        "Elija «Reactivar» para devolverlo a la lista de códigos activos.",
+      ],
     },
     "export-data": {
-      "title": "Exportar sus códigos y datos",
-      "summary": "Guarde una copia propia de los enlaces cortos, destinos y pedidos.",
-      "steps": [
-        "Inicie sesión y abra Mis códigos. Desplácese hasta Sus datos.",
-        "Elija Descargar CSV para hojas de cálculo o Descargar JSON para códigos y pedidos.",
-        "Descargue todos los códigos en ZIP si también quiere las imágenes y la tabla de enlaces."
-      ]
+      title: "Exportar sus códigos y sus datos",
+      summary: "Guarde su propia copia de los enlaces cortos, los destinos y los pedidos.",
+      steps: [
+        "Inicie sesión y abra «Mis códigos». Baje hasta «Sus datos».",
+        "Elija «Descargar CSV» para una hoja de cálculo o «Descargar JSON» para los códigos y los pedidos.",
+        "Si también quiere las imágenes de los códigos y la tabla de enlaces, use «Descargar todo en ZIP».",
+      ],
     },
-    "receipts": {
-      "title": "Obtener un recibo o factura con IVA",
-      "summary": "Encuentre e imprima el recibo de una compra.",
-      "steps": [
-        "Al pagar, añada los datos de empresa y número de IVA si corresponde.",
-        "Inicie sesión con el correo usado en el pago y abra los recibos en Mis códigos.",
-        "Abra la compra correspondiente y elija imprimir o guardar como PDF."
-      ]
+    receipts: {
+      title: "Obtener un recibo o una factura con IVA",
+      summary: "Encuentre e imprima el recibo de una compra.",
+      steps: [
+        "Si lo necesita, indique su empresa y su número de IVA al pagar.",
+        "Inicie sesión con el correo del pago y elija «Recibos» en «Mis códigos».",
+        "Elija «Abrir» en la compra correspondiente y después «Imprimir o guardar como PDF».",
+      ],
     },
     "scan-statistics": {
-      "title": "Consultar o desactivar las estadísticas de escaneo",
-      "summary": "Vea los recuentos diarios o desactive el recuento en un código.",
-      "steps": [
-        "En Mis códigos, localice un código permanente y abra sus estadísticas de escaneos.",
-        "Seleccione el periodo disponible y consulte los recuentos por día, país, dispositivo y sistema. Los días se expresan en UTC.",
-        "Desactive el recuento para dejar de contar nuevos escaneos sin detener el código. Vuelva a activarlo cuando quiera y gestione los correos semanales en la misma página."
-      ]
+      title: "Ver o desactivar las estadísticas de escaneos",
+      summary: "Consulte los escaneos de cada día o desactive el recuento de un código.",
+      steps: [
+        "Busque un código permanente en «Mis códigos» y abra «Escaneos».",
+        "Elija un periodo y consulte los totales por día, país, dispositivo y sistema. Los días están en UTC.",
+        "Elija «Desactivar el recuento» para dejar de contar los escaneos nuevos sin detener el código. Reanúdelo con «Activar el recuento». En la misma página puede gestionar los correos semanales.",
+      ],
     },
     "manage-subscription": {
-      "title": "Gestionar o cancelar una suscripción",
-      "summary": "Cambie su plan Business o Agency sin perder sus códigos.",
-      "steps": [
-        "Inicie sesión y busque la sección de suscripción en Mis códigos.",
-        "Elija gestionar o cancelar para abrir el portal de facturación. Revise el cambio o la cancelación y confirme allí.",
-        "Si cancela, las herramientas seguirán disponibles hasta el final del periodo pagado. Conserva los códigos y los créditos sin usar."
-      ]
+      title: "Gestionar o cancelar una suscripción",
+      summary: "Cambie de plan Business o Agency sin perder sus códigos.",
+      steps: [
+        "Inicie sesión y vaya a la sección «Suscripción» en «Mis códigos».",
+        "Elija «Gestionar o cancelar» para abrir el portal de facturación. Revise allí el cambio o la cancelación y confirme.",
+        "Si cancela, las herramientas del plan siguen disponibles hasta el final del periodo pagado. Sus códigos y los créditos sin usar siguen siendo suyos.",
+      ],
     },
     "report-abuse": {
-      "title": "Cómo denunciar un código QR peligroso",
-      "summary": "Envíenos un aviso si uno de nuestros códigos lleva a contenido dañino.",
-      "steps": [
-        "Abra el enlace para denunciar un código QR en el pie de página. Introduzca el enlace corto impreso debajo del código.",
-        "Seleccione el motivo, describa lo ocurrido si lo desea y añada un correo si quiere recibir respuesta.",
-        "Envíe el aviso. Una persona lo revisa en 24 horas. Si introdujo credenciales, cambie la contraseña; si introdujo datos de pago, contacte con su banco."
-      ]
-    }
-  }
+      title: "Denunciar un código QR peligroso",
+      summary: "Avísenos si uno de nuestros códigos lleva a contenido peligroso.",
+      steps: [
+        "Abra «Denunciar un código QR» en el pie de página. Introduzca el enlace corto impreso debajo del código.",
+        "Elija un motivo y, si quiere, describa lo ocurrido. Añada su correo si desea una respuesta.",
+        "Elija «Enviar denuncia». Una persona revisa las denuncias en 24 horas. Si introdujo sus datos de acceso en el sitio peligroso, cambie la contraseña. Si introdujo datos de una tarjeta, llame a su banco.",
+      ],
+    },
+  },
 };
 export default copy;

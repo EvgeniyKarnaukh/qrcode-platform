@@ -1,290 +1,292 @@
-// Metadata only; route keys are kept in sync with app/[lang]/ pages.
 const es = {
   "/faq": {
-    "title": "Preguntas frecuentes | Lifetime QR Code",
-    "description": "Respuestas claras sobre códigos QR gratuitos y permanentes, precios, privacidad y uso después de imprimir."
+    title: "Preguntas frecuentes | Lifetime QR Code",
+    description: "Respuestas claras sobre códigos QR gratis y permanentes, precios, privacidad y lo que pasa con un código después de imprimirlo.",
   },
   "/help": {
-    "title": "Centro de ayuda | Lifetime QR Code",
-    "description": "Encuentre guías prácticas para crear, imprimir y gestionar sus códigos QR."
+    title: "Centro de ayuda | Lifetime QR Code",
+    description: "Guías prácticas para crear, imprimir y gestionar sus códigos QR.",
   },
   "/help/create-free": {
-    "title": "Crear un código QR gratuito",
-    "description": "Cree un código estático sin cuenta ni pago."
+    title: "Crear un código QR gratis",
+    description: "Cree un código estático sin cuenta ni pago.",
   },
   "/help/create-permanent": {
-    "title": "Crear un código QR permanente",
-    "description": "Pague una sola vez por un código editable después de imprimir."
+    title: "Crear un código QR permanente",
+    description: "Pague una sola vez por un código que puede cambiar después de imprimirlo.",
   },
   "/help/sign-in": {
-    "title": "Iniciar sesión en su cuenta",
-    "description": "Use un enlace de un solo uso por correo, sin contraseña."
+    title: "Iniciar sesión en su cuenta",
+    description: "Use un enlace de un solo uso por correo en lugar de una contraseña.",
   },
   "/help/edit-destination": {
-    "title": "Cambiar el enlace de un código impreso",
-    "description": "Actualice el destino sin reemplazar el código QR impreso."
+    title: "Cambiar el enlace de un código impreso",
+    description: "Cambie el destino sin sustituir el código QR impreso.",
   },
   "/help/edit-content": {
-    "title": "Cambiar el contenido de un código alojado",
-    "description": "Actualice los datos de un código permanente de contacto, texto u otro contenido alojado."
+    title: "Cambiar el contenido alojado de un código QR",
+    description: "Actualice un código permanente que abre un contacto, un texto u otro contenido alojado.",
   },
   "/help/style-qr-code": {
-    "title": "Personalizar un código QR",
-    "description": "Ajuste colores, formas, logotipos y marcos sin cambiar el destino."
+    title: "Personalizar el aspecto de un código QR",
+    description: "Ajuste los colores, las formas, el logotipo y el marco sin cambiar el destino.",
   },
   "/help/download-qr-code": {
-    "title": "Descargar imágenes de un código QR",
-    "description": "Elija el formato de imagen o documento adecuado para su uso."
+    title: "Descargar la imagen de un código QR",
+    description: "Elija el formato de imagen o documento que necesita.",
   },
   "/help/print-qr-code": {
-    "title": "Imprimir un código QR",
-    "description": "Prepare un código para un cartel, una tarjeta de mesa o pegatinas."
+    title: "Imprimir un código QR",
+    description: "Prepare un código QR para un cartel, una tarjeta de mesa o una hoja de pegatinas.",
   },
   "/help/test-qr-code": {
-    "title": "Probar un código QR",
-    "description": "Compruebe la legibilidad con un teléfono real antes de imprimir."
+    title: "Probar un código QR",
+    description: "Compruebe que se lee bien con un teléfono real antes de imprimir.",
   },
   "/help/buy-pack": {
-    "title": "Comprar un paquete de códigos",
-    "description": "Añada créditos para códigos permanentes a su cuenta en un solo pago."
+    title: "Comprar un paquete de códigos",
+    description: "Añada a su cuenta créditos para códigos permanentes con un solo pago.",
   },
   "/help/use-credits": {
-    "title": "Crear un código con créditos",
-    "description": "Gaste un crédito en vez de pagar otro código."
+    title: "Crear un código con un crédito",
+    description: "Use un crédito en lugar de pagar un código nuevo.",
   },
   "/help/bulk-csv": {
-    "title": "Crear códigos en lote desde CSV",
-    "description": "Cree varios códigos permanentes de sitios web con sus créditos."
+    title: "Crear códigos en lote con un CSV",
+    description: "Cree varios códigos permanentes de sitio web con sus créditos.",
   },
   "/help/find-codes": {
-    "title": "Encontrar un código en el panel",
-    "description": "Busque y filtre rápidamente sus códigos permanentes, incluidos los archivados."
+    title: "Encontrar códigos en el panel",
+    description: "Busque y filtre rápidamente sus códigos permanentes, también los archivados.",
   },
   "/help/organize-codes": {
-    "title": "Organizar códigos con carpetas y etiquetas",
-    "description": "Agrupe sus códigos sin afectar a los enlaces impresos."
+    title: "Organizar códigos con carpetas y etiquetas",
+    description: "Agrupe sus códigos sin afectar a los enlaces impresos.",
   },
   "/help/archive-code": {
-    "title": "Archivar o restaurar un código",
-    "description": "Oculte un código de la lista activa sin detenerlo."
+    title: "Archivar o reactivar un código",
+    description: "Oculte un código de la lista activa sin detenerlo.",
   },
   "/help/export-data": {
-    "title": "Exportar sus códigos y datos",
-    "description": "Guarde una copia propia de los enlaces cortos, destinos y pedidos."
+    title: "Exportar sus códigos y sus datos",
+    description: "Guarde su propia copia de los enlaces cortos, los destinos y los pedidos.",
   },
   "/help/receipts": {
-    "title": "Obtener un recibo o factura con IVA",
-    "description": "Encuentre e imprima el recibo de una compra."
+    title: "Obtener un recibo o una factura con IVA",
+    description: "Encuentre e imprima el recibo de una compra.",
   },
   "/help/scan-statistics": {
-    "title": "Consultar o desactivar las estadísticas de escaneo",
-    "description": "Vea los recuentos diarios o desactive el recuento en un código."
+    title: "Ver o desactivar las estadísticas de escaneos",
+    description: "Consulte los escaneos de cada día o desactive el recuento de un código.",
   },
   "/help/manage-subscription": {
-    "title": "Gestionar o cancelar una suscripción",
-    "description": "Cambie su plan Business o Agency sin perder sus códigos."
+    title: "Gestionar o cancelar una suscripción",
+    description: "Cambie de plan Business o Agency sin perder sus códigos.",
   },
   "/help/report-abuse": {
-    "title": "Cómo denunciar un código QR peligroso",
-    "description": "Envíenos un aviso si uno de nuestros códigos lleva a contenido dañino."
+    title: "Denunciar un código QR peligroso",
+    description: "Avísenos si uno de nuestros códigos lleva a contenido peligroso.",
   },
   "/": {
-    "title": "Generador de códigos QR gratis | Lifetime QR Code",
-    "description": "Crea códigos QR estáticos gratis para enlaces, Wi-Fi y contactos. Descarga PNG, SVG o PDF, o compra un código permanente editable."
+    title: "Generador de códigos QR gratis | Lifetime QR Code",
+    description: "Cree códigos QR estáticos gratis: enlaces, Wi-Fi, contactos y más. En PNG, SVG o PDF, o como código permanente que puede cambiar.",
   },
   "/create": {
-    "title": "Crear un código QR permanente | Lifetime QR Code",
-    "description": "Crea un código QR editable por 29 € en un solo pago, IVA incluido. Cambia su destino después de imprimirlo y gestiónalo en tu cuenta."
+    title: "Crear un código QR permanente | Lifetime QR Code",
+    description: "Un código QR que puede cambiar, por 29 € con IVA y un solo pago. Cambie el destino después de imprimir y gestiónelo en su panel.",
   },
   "/pricing": {
-    "title": "Precios de códigos QR | Lifetime QR Code",
-    "description": "Un código permanente por 29 €, 10 por 199 € o 50 por 690 €, IVA incluido. Compara compras únicas y planes Business y Agency."
+    title: "Precios de los códigos QR | Lifetime QR Code",
+    description: "Un código permanente por 29 €, 10 por 199 € o 50 por 690 €, IVA incluido. Compare el pago único con los planes Business y Agency.",
   },
   "/packs": {
-    "title": "Paquetes de códigos QR permanentes | Lifetime QR Code",
-    "description": "Compra 10 o 50 códigos QR permanentes como créditos y créalos cuando los necesites. Un solo pago, sin suscripción obligatoria."
+    title: "Paquetes de códigos QR permanentes | Lifetime QR Code",
+    description: "Compre 10 o 50 códigos QR permanentes como créditos y créelos cuando los necesite. Un solo pago, sin suscripción.",
   },
   "/codex": {
-    "title": "Nuestra promesa QR | Lifetime QR Code",
-    "description": "Conoce las diez reglas de nuestros códigos QR permanentes, la promesa sobre códigos pagados y las causas de suspensión."
+    title: "Nuestra promesa sobre los códigos QR | Lifetime QR Code",
+    description: "Las diez reglas de nuestros códigos QR permanentes: qué mantiene en marcha un código pagado y cuándo se puede pausar.",
   },
   "/developers": {
-    "title": "API de códigos QR para desarrolladores | Lifetime QR Code",
-    "description": "Consulta la documentación de la API para crear y gestionar códigos QR permanentes, consultar escaneos y usar webhooks."
+    title: "API de códigos QR para desarrolladores | Lifetime QR Code",
+    description: "Documentación de la API: cree y gestione códigos QR permanentes, consulte los escaneos y use webhooks.",
   },
   "/support": {
-    "title": "Ayuda y asistencia QR | Lifetime QR Code",
-    "description": "Obtén ayuda con códigos QR gratis y de pago, el inicio de sesión, las compras, la facturación y los problemas técnicos."
+    title: "Ayuda y soporte para códigos QR | Lifetime QR Code",
+    description: "Ayuda con códigos QR gratis y de pago, inicio de sesión, compras, facturación y problemas técnicos.",
   },
   "/terms": {
-    "title": "Condiciones de uso | Lifetime QR Code",
-    "description": "Lee las condiciones vinculantes en inglés para códigos QR gratis y permanentes, paquetes, planes y API."
+    title: "Términos del servicio | Lifetime QR Code",
+    description: "Los términos en inglés, que son los vinculantes, para códigos QR, paquetes, planes y API, con nuestra promesa sobre los códigos pagados.",
   },
   "/refund-policy": {
-    "title": "Política de reembolso | Lifetime QR Code",
-    "description": "Consulta la política de reembolso en inglés para códigos QR permanentes, paquetes, suscripciones y códigos que no funcionan."
+    title: "Política de reembolso | Lifetime QR Code",
+    description: "La política de reembolso en inglés para códigos QR permanentes, paquetes y suscripciones, y qué hacer si un código no funciona.",
   },
   "/privacy": {
-    "title": "Política de privacidad | Lifetime QR Code",
-    "description": "La política en inglés explica los datos de cuenta y escaneo, las cookies y tus derechos de privacidad."
+    title: "Política de privacidad | Lifetime QR Code",
+    description: "Qué datos de cuenta y de escaneos guardamos, las cookies y sus derechos. El texto está en inglés.",
   },
   "/dpa": {
-    "title": "Acuerdo de tratamiento de datos | Lifetime QR Code",
-    "description": "Lee el acuerdo en inglés sobre cómo Axion Web Studio Limited trata datos personales para clientes empresariales."
+    title: "Acuerdo de tratamiento de datos | Lifetime QR Code",
+    description: "El acuerdo en inglés explica cómo Axion Web Studio Limited trata los datos personales por encargo de sus clientes empresariales.",
   },
   "/url-qr-code-generator": {
-    "title": "Generador de códigos QR de URL gratis",
-    "description": "Convierte un enlace web en un código QR gratis sin cuenta. Descarga PNG, SVG o PDF y prueba el código antes de imprimirlo."
+    title: "Generador de códigos QR para URL gratis",
+    description: "Convierta un enlace en un código QR gratis, sin cuenta. Descárguelo en PNG, SVG o PDF y pruébelo antes de imprimir.",
   },
   "/wifi-qr-code-generator": {
-    "title": "Generador de códigos QR Wi-Fi gratis",
-    "description": "Crea un código QR para que tus invitados se conecten a tu Wi-Fi sin introducir la contraseña. Descárgalo e imprímelo gratis."
+    title: "Generador de códigos QR para Wi-Fi gratis",
+    description: "Cree un código QR para que sus invitados se conecten al Wi-Fi sin escribir la contraseña. Descárguelo e imprímalo gratis.",
   },
   "/vcard-qr-code-generator": {
-    "title": "Generador de códigos QR vCard gratis",
-    "description": "Comparte tus datos de contacto con un código QR. Crea una vCard gratis que abra un contacto en un teléfono compatible."
+    title: "Generador de códigos QR vCard gratis",
+    description: "Comparta sus datos con un código QR. La vCard gratis abre una ficha de contacto en los teléfonos compatibles.",
   },
   "/whatsapp-qr-code-generator": {
-    "title": "Generador de códigos QR WhatsApp gratis",
-    "description": "Crea un código QR para abrir una conversación de WhatsApp. Añade un número y un mensaje opcional y descárgalo gratis."
+    title: "Generador de códigos QR de WhatsApp gratis",
+    description: "Cree un código QR que abre un chat de WhatsApp. Añada un número y un mensaje opcional, y descárguelo gratis.",
   },
   "/text-qr-code-generator": {
-    "title": "Generador de códigos QR de texto gratis",
-    "description": "Guarda un texto breve en un código QR gratis. Descarga la imagen y compártela sin iniciar sesión."
+    title: "Generador de códigos QR de texto gratis",
+    description: "Guarde un texto breve en un código QR gratis. Descargue la imagen y compártala sin iniciar sesión.",
   },
   "/email-qr-code-generator": {
-    "title": "Generador de códigos QR de correo gratis",
-    "description": "Crea un código QR gratis que abra un correo nuevo con el destinatario, el asunto y el mensaje ya escritos."
+    title: "Generador de códigos QR de correo gratis",
+    description: "Cree un código QR gratis que abre un correo nuevo con el destinatario, el asunto y el mensaje ya escritos.",
   },
   "/phone-qr-code-generator": {
-    "title": "Generador de códigos QR de teléfono gratis",
-    "description": "Crea un código QR gratis que abra un número en el marcador. Descárgalo y pruébalo antes de imprimirlo."
+    title: "Generador de códigos QR de teléfono gratis",
+    description: "Cree un código QR gratis que abre un número en la aplicación Teléfono. Descárguelo y pruébelo antes de imprimir.",
   },
   "/sms-qr-code-generator": {
-    "title": "Generador de códigos QR de SMS gratis",
-    "description": "Crea un código QR gratis que abra un SMS a un número elegido con un mensaje opcional predefinido."
+    title: "Generador de códigos QR para SMS gratis",
+    description: "Cree un código QR gratis que abre un SMS para el número elegido, con un mensaje opcional ya escrito.",
   },
   "/location-qr-code-generator": {
-    "title": "Generador de códigos QR de ubicación gratis",
-    "description": "Comparte un lugar con un código QR gratis que abra coordenadas en un mapa. Descarga PNG, SVG o PDF para imprimir."
+    title: "Generador de códigos QR de ubicación gratis",
+    description: "Comparta un lugar con un código QR gratis que abre unas coordenadas en el mapa. En PNG, SVG o PDF para imprimir.",
   },
   "/dynamic-qr-code": {
-    "title": "Códigos QR dinámicos editables",
-    "description": "Descubre cómo cambiar el destino de un código QR dinámico sin volver a imprimirlo. Compra un código permanente con un solo pago."
+    title: "Códigos QR dinámicos que puede cambiar",
+    description: "Descubra cómo cambiar el destino de un código QR dinámico sin volver a imprimirlo. Un código permanente se paga una sola vez.",
   },
   "/qr-code-for-restaurant-menu": {
-    "title": "Códigos QR para menús de restaurante",
-    "description": "Comparte tu menú con un código QR en tarjetas de mesa o carteles. Elige un código estático gratis o uno permanente editable."
+    title: "Códigos QR para menús de restaurante",
+    description: "Comparta su menú con un código QR en tarjetas de mesa o carteles. Enlace estático gratis o código permanente que puede cambiar.",
   },
   "/qr-code-for-business-cards": {
-    "title": "Códigos QR para tarjetas de presentación",
-    "description": "Comparte tus datos desde una tarjeta impresa. Usa un código QR de contacto gratis o elige uno permanente editable."
+    title: "Códigos QR para tarjetas de visita",
+    description: "Comparta sus datos desde una tarjeta de visita impresa, con un código de contacto gratis o uno permanente que puede cambiar.",
   },
   "/qr-code-for-google-reviews": {
-    "title": "Códigos QR para reseñas de Google",
-    "description": "Ayuda a tus clientes a encontrar tu enlace de reseñas de Google con un código QR en recibos, carteles o tarjetas. Créalo gratis."
+    title: "Códigos QR para reseñas de Google",
+    description: "Lleve a sus clientes a su enlace de reseñas de Google con un código QR en tiques, carteles o tarjetas. Cree y pruebe gratis.",
   },
   "/qr-code-for-events": {
-    "title": "Códigos QR para eventos",
-    "description": "Comparte información u horarios de eventos mediante un código QR en entradas y carteles. Elige uno estático o permanente editable."
+    title: "Códigos QR para eventos",
+    description: "Comparta la información o el programa de un evento en entradas y carteles. Código estático o permanente que puede cambiar.",
   },
   "/qr-code-for-packaging": {
-    "title": "Códigos QR para envases de productos",
-    "description": "Enlaza los envases impresos a instrucciones, información de productos o sitios web. Elige un código estático o permanente editable."
+    title: "Códigos QR para envases",
+    description: "Enlace sus envases con un manual, una ficha de producto o un sitio web. Código estático gratis o permanente que puede cambiar.",
   },
   "/qr-code-for-real-estate": {
-    "title": "Códigos QR para inmobiliarias",
-    "description": "Comparte anuncios de inmuebles con códigos QR en carteles y folletos. Elige un código permanente si el enlace puede cambiar."
+    title: "Códigos QR para inmobiliarias",
+    description: "Comparta sus anuncios en carteles y folletos. Elija un código permanente si el enlace puede cambiar.",
   },
   "/login": {
-    "title": "Iniciar sesión | Lifetime QR Code",
-    "description": "Inicia sesión con tu correo para gestionar tus códigos QR permanentes y tu cuenta."
+    title: "Iniciar sesión | Lifetime QR Code",
+    description: "Inicie sesión con su correo para gestionar sus códigos QR permanentes y su cuenta.",
   },
   "/report": {
-    "title": "Denunciar un código QR peligroso",
-    "description": "Denuncia un código QR impreso que lleve a un destino peligroso o abusivo."
+    title: "Denunciar un código QR peligroso | Lifetime QR Code",
+    description: "Denuncie un código QR impreso que lleva a un destino peligroso o abusivo.",
   },
   "/create/done": {
-    "title": "Resultado del pago del código QR",
-    "description": "Consulta el resultado de la compra y accede a tu código QR permanente cuando esté listo."
+    title: "Resultado de la compra del código QR",
+    description: "Compruebe el resultado de su compra y abra su código QR permanente en cuanto esté listo.",
   },
   "/packs/done": {
-    "title": "Resultado del pago del paquete QR",
-    "description": "Consulta el resultado de la compra de tu paquete y accede a tus créditos."
+    title: "Resultado de la compra del paquete",
+    description: "Compruebe el resultado de la compra de su paquete de códigos QR y acceda a sus créditos.",
   },
   "/pricing/done": {
-    "title": "Resultado del pago de la suscripción",
-    "description": "Consulta el resultado del pago de tu suscripción Business o Agency."
+    title: "Resultado del pago de la suscripción",
+    description: "Compruebe el resultado del pago de su plan Business o Agency.",
   },
   "/dashboard": {
-    "title": "Mis códigos QR | Lifetime QR Code",
-    "description": "Gestiona tus códigos QR permanentes, destinos, carpetas, etiquetas y tu cuenta."
+    title: "Mis códigos QR | Lifetime QR Code",
+    description: "Gestione sus códigos QR permanentes, sus destinos, carpetas, etiquetas y su cuenta.",
   },
   "/dashboard/api": {
-    "title": "Configuración de la API de QR",
-    "description": "Gestiona las claves API y la configuración de tu cuenta de códigos QR."
+    title: "Ajustes de la API de códigos QR",
+    description: "Gestione las claves y los ajustes de la API de su cuenta.",
   },
   "/dashboard/bulk": {
-    "title": "Creación masiva de códigos QR",
-    "description": "Crea varios códigos QR permanentes con los créditos de tu cuenta."
+    title: "Crear códigos QR en lote",
+    description: "Cree varios códigos QR permanentes a la vez con sus créditos.",
   },
   "/dashboard/receipts": {
-    "title": "Recibos de compra | Lifetime QR Code",
-    "description": "Consulta los recibos de las compras realizadas con tu cuenta."
+    title: "Recibos de sus compras | Lifetime QR Code",
+    description: "Consulte los recibos de las compras hechas con su cuenta.",
   },
   "/dashboard/receipts/[orderId]": {
-    "title": "Recibo de compra | Lifetime QR Code",
-    "description": "Consulta el recibo de una compra seleccionada en tu cuenta."
+    title: "Recibo de compra | Lifetime QR Code",
+    description: "Consulte el recibo de una compra de su cuenta.",
   },
   "/dashboard/scans/[id]": {
-    "title": "Estadísticas de escaneos QR",
-    "description": "Consulta las estadísticas de escaneos de un código QR permanente seleccionado."
+    title: "Estadísticas de escaneos de un código QR",
+    description: "Consulte las estadísticas de escaneos de un código QR permanente.",
   },
   "/admin": {
-    "title": "Administración general de códigos QR",
-    "description": "Vista administrativa restringida del servicio Lifetime QR Code."
+    title: "Administración de códigos QR: resumen",
+    description: "Resumen reservado a la administración del servicio Lifetime QR Code.",
   },
   "/admin/codes": {
-    "title": "Lista administrativa de códigos QR",
-    "description": "Lista administrativa restringida de los códigos QR."
+    title: "Administración de códigos QR: lista",
+    description: "Lista de códigos QR reservada a la administración.",
   },
   "/admin/codes/[id]": {
-    "title": "Detalles de moderación de códigos QR",
-    "description": "Detalles administrativos restringidos de un código QR seleccionado."
+    title: "Administración de códigos QR: moderación",
+    description: "Detalles de un código QR reservados a la administración.",
   },
   "/admin/orders": {
-    "title": "Administración de pedidos QR",
-    "description": "Vista administrativa restringida de los pedidos."
+    title: "Administración de códigos QR: pedidos",
+    description: "Lista de pedidos reservada a la administración.",
   },
   "/admin/reports": {
-    "title": "Denuncias de abuso de códigos QR",
-    "description": "Lista administrativa restringida de denuncias sobre códigos QR peligrosos."
+    title: "Administración de códigos QR: denuncias",
+    description: "Lista de denuncias de códigos QR peligrosos, reservada a la administración.",
   },
   "/admin/users": {
-    "title": "Administración de usuarios QR",
-    "description": "Vista administrativa restringida de las cuentas de usuario."
+    title: "Administración de códigos QR: usuarios",
+    description: "Lista de cuentas reservada a la administración.",
   },
   "/admin/waitlist": {
-    "title": "Administración de lista de espera QR",
-    "description": "Vista administrativa restringida de las inscripciones en la lista de espera."
+    title: "Administración de códigos QR: lista de espera",
+    description: "Lista de espera reservada a la administración.",
   },
   "/digest/unsubscribe": {
-    "title": "Cancelar resúmenes de escaneos",
-    "description": "Gestiona tu preferencia de correo para los resúmenes semanales de escaneos QR."
+    title: "Darse de baja de los resúmenes de escaneos",
+    description: "Gestione sus preferencias para los correos semanales sobre escaneos.",
   },
   "/invite/[token]": {
-    "title": "Aceptar una invitación de equipo",
-    "description": "Consulta una invitación para unirte a una cuenta de Lifetime QR Code."
+    title: "Aceptar una invitación a un equipo",
+    description: "Consulte una invitación para unirse a una cuenta de Lifetime QR Code.",
   },
   "/transfer/[token]": {
-    "title": "Aceptar una transferencia de QR",
-    "description": "Consulta una oferta para transferir un código QR permanente a tu cuenta."
+    title: "Aceptar la transferencia de un código QR",
+    description: "Consulte una oferta para transferir un código QR permanente a su cuenta.",
   },
   "/[...missing]": {
-    "title": "Página no encontrada | Lifetime QR Code",
-    "description": "No se encontró la página solicitada. Vuelve al generador de códigos QR gratis."
+    title: "Página no encontrada | Lifetime QR Code",
+    description: "La página solicitada no existe. Vuelva al generador de códigos QR gratis.",
   },
-  "/dashboard/brand-kits": {"title": "Conjuntos de marca | Lifetime QR Code", "description": "Gestiona los conjuntos de marca de códigos QR guardados en tu cuenta."},
+  "/dashboard/brand-kits": {
+    title: "Estilos de marca | Lifetime QR Code",
+    description: "Gestione los estilos de marca guardados para los códigos QR de su cuenta.",
+  },
 };
 
 export default es;
