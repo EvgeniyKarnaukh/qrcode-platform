@@ -36,7 +36,7 @@ async function Offer({
   searchParams,
   t,
 }: Pick<PageProps<"/[lang]/transfer/[token]">, "params" | "searchParams"> & { t: WorkspacesMessages }) {
-  const [{ token }, { error }, to] = await Promise.all([params, searchParams, getHref()]);
+  const [{ token, lang }, { error }, to] = await Promise.all([params, searchParams, getHref()]);
   const offer = await getTransferOffer(token);
   if (offer.state === "invalid" || error === "invalid") {
     return <p data-testid="transfer-invalid">{t.transfer.invalid}</p>;
@@ -66,7 +66,7 @@ async function Offer({
     );
   }
   return (
-    <form action={acceptTransferAction.bind(null, token)} className="flex flex-col gap-5">
+    <form action={acceptTransferAction.bind(null, token, lang)} className="flex flex-col gap-5">
       <p>{lead}</p>
       <p className="text-sm text-muted">{t.transfer.note}</p>
       {error === "failed" ? <p role="alert">{t.errors.failed}</p> : null}

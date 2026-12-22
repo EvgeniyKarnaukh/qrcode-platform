@@ -284,6 +284,9 @@ const en = {
     "title": "Page not found | Lifetime QR Code",
     "description": "The requested page could not be found. Return to the free QR code generator."
   },
+  "/dashboard/team": {"title": "Team | Lifetime QR Code", "description": "Manage team members in your account."},
+  "/dashboard/clients": {"title": "Clients | Lifetime QR Code", "description": "Manage client workspaces in your account."},
+  "/dashboard/clients/[id]": {"title": "Client report | Lifetime QR Code", "description": "View codes and scans in a client workspace."},
   "/dashboard/brand-kits": {"title": "Brand kits | Lifetime QR Code", "description": "Manage saved QR code brand kits in your account."},
 };
 

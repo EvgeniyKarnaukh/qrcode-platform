@@ -287,6 +287,9 @@ const pt = {
     title: "Página não encontrada | Lifetime QR Code",
     description: "A página pedida não foi encontrada. Volte ao gerador gratuito de códigos QR.",
   },
+  "/dashboard/team": {"title": "Equipa | Lifetime QR Code", "description": "Faça a gestão dos membros da equipa da sua conta."},
+  "/dashboard/clients": {"title": "Clientes | Lifetime QR Code", "description": "Faça a gestão dos espaços dos clientes da sua conta."},
+  "/dashboard/clients/[id]": {"title": "Relatório do cliente | Lifetime QR Code", "description": "Veja os códigos e as leituras de um espaço de cliente."},
 };
 
 export default pt;
