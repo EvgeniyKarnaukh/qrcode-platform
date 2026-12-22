@@ -1,7 +1,7 @@
 # C-13-es: rewrite the Spanish catalogs
 
 Status: in-review
-PR: #PRNUM
+PR: #57
 Branch: codex/C-13-es
 
 Part 3 of 3 of C-13 (German is #55, French is #56). Done by Claude, from the English source, with
