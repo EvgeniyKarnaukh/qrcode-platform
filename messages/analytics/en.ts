@@ -42,6 +42,11 @@ const analytics = {
   unsubscribeButton: "Stop weekly emails",
   unsubscribeDone: "Done. You will not get weekly scan emails any more. You can turn them back on in your dashboard.",
   unsubscribeInvalid: "This link is not valid. Sign in to change your email settings.",
+  "advancedNote": "Longer periods, comparisons and daily scan downloads are included in Business and Agency.",
+  "seePlans": "See plans",
+  "dailyCsv": "Download daily scans (CSV)",
+  "previousPeriod": "Previous period: {total}",
+  "changePercent": "{change}% change",
 };
 
 export default analytics;

@@ -66,3 +66,16 @@ test("format and file name", () => {
   assert.equal(parseExportFormat(null), null);
   assert.equal(exportFileName("json", new Date("2026-11-29T23:59:00Z")), "lifetimeqrcode-export-2026-11-29.json");
 });
+
+test("full export adds daily scan history without changing free JSON or codes CSV", async () => {
+  const { withScanHistory, scansCsv } = await import("./export.ts");
+  const now = new Date("2026-11-29T12:00:00Z");
+  const data = buildAccountExport({ email: "a@b.ie", codes: [code], orders: [], now });
+  const scans = [{ code: code.slug, shortLink: code.shortLink, day: "2026-11-28", scans: 12 }];
+  assert.equal(exportJson(withScanHistory(data)), exportJson(data));
+  assert.equal(Object.hasOwn(withScanHistory(data), "scans"), false);
+  assert.deepEqual(JSON.parse(exportJson(withScanHistory(data, scans))).scans, scans);
+  assert.deepEqual(JSON.parse(exportJson(withScanHistory(data, []))).scans, []);
+  assert.equal(codesCsv(withScanHistory(data, scans).codes), codesCsv(data.codes));
+  assert.equal(scansCsv(scans), "\uFEFFcode,short_link,day,scans\r\nabc123,https://ltqr.net/ABC123,2026-11-28,12\r\n");
+});

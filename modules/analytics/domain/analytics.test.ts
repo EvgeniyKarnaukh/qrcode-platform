@@ -107,3 +107,20 @@ test("digest lists busiest codes first and leaves out codes with no scans", () =
   assert.equal(weekChange(12, 5), 140);
   assert.equal(weekChange(3, 0), null);
 });
+
+test("advanced windows are consecutive, equal-length and UTC; free periods remain unchanged", async () => {
+  const { comparisonPeriods, compareScanPeriods, parseAdvancedPeriod, dailyScansCsv, daysBetween } = await import("./stats.ts");
+  const now = new Date("2026-03-01T04:30:00Z");
+  const periods = comparisonPeriods(365, now);
+  assert.equal(daysBetween(periods.from, periods.to).length, 365);
+  assert.equal(daysBetween(periods.previousFrom, periods.previousTo).length, 365);
+  assert.equal(Date.parse(periods.from) - Date.parse(periods.previousTo), 86_400_000);
+  assert.equal(parsePeriod("180"), 30);
+  assert.equal(parseAdvancedPeriod("180"), 180);
+  assert.equal(parseAdvancedPeriod("365"), 365);
+  assert.equal(parseAdvancedPeriod("500"), 30);
+  assert.deepEqual(compareScanPeriods(150, 100), { previous: 100, change: 50 });
+  assert.deepEqual(compareScanPeriods(0, 100), { previous: 100, change: -100 });
+  assert.deepEqual(compareScanPeriods(12, 0), { previous: 0, change: null });
+  assert.equal(dailyScansCsv([{ day: "2026-03-01", scans: 0 }]), "\uFEFFday,scans\r\n2026-03-01,0\r\n");
+});

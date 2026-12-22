@@ -1,0 +1,36 @@
+const copy = {
+  "heading": "Markenkits",
+  "intro": "Speichere Logo, Farben und QR-Code-Stil zur Wiederverwendung.",
+  "back": "Zurück zu meinen Codes",
+  "loading": "Markenkits werden geladen…",
+  "upgrade": "Gespeicherte Markenkits sind in Business und Agency enthalten. Du kannst weiterhin jeden Code gestalten.",
+  "plans": "Tarife ansehen",
+  "used": "{used} von {limit} Markenkits verwendet",
+  "name": "Name des Kits",
+  "create": "Markenkit erstellen",
+  "save": "Als Markenkit speichern",
+  "apply": "Markenkit anwenden",
+  "select": "Markenkit auswählen",
+  "manage": "Markenkits verwalten",
+  "rename": "Umbenennen",
+  "delete": "Löschen",
+  "empty": "Noch keine Markenkits gespeichert.",
+  "saved": "Markenkit gespeichert.",
+  "renamed": "Markenkit umbenannt.",
+  "deleted": "Markenkit gelöscht. Codes mit diesem Stil behalten ihr Design.",
+  "applied": "Markenkit angewendet. Bereits gedruckte Codes funktionieren weiter.",
+  "full": "Das Limit für Markenkits ist erreicht. Lösche ein Kit, um Platz zu schaffen.",
+  "readOnly": "Mit deiner Rolle kannst du Markenkits ansehen, aber nicht ändern.",
+  "saving": "Wird gespeichert…",
+  "errors": {
+    "signedOut": "Melde dich erneut an.",
+    "notAllowed": "Deine Rolle erlaubt diese Aktion nicht.",
+    "notIncluded": "Gespeicherte Markenkits sind in Business und Agency enthalten. Du kannst weiterhin jeden Code gestalten.",
+    "badName": "Gib einen Namen mit 1–60 Zeichen ein.",
+    "badStyle": "Prüfe den Stil und versuche es erneut.",
+    "limit": "Das Limit für Markenkits ist erreicht. Lösche ein Kit, um Platz zu schaffen.",
+    "notFound": "Dieses Set oder dieser Code ist nicht mehr verfügbar.",
+    "failed": "Die Aktion konnte nicht abgeschlossen werden. Bitte versuche es erneut."
+  }
+};
+export default copy;
