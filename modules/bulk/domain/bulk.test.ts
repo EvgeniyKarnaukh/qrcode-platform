@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { MAX_ROWS_PER_IMPORT, looksLikeLink, parseCodeList } from "./csv.ts";
 import { crc32, createZip } from "./zip.ts";
-import { exportCsv, svgFileName } from "./export.ts";
+import { exportCsv, codeFileName } from "./export.ts";
 
 test("one link per line, blank lines skipped, line numbers kept", () => {
   const { rows, issue } = parseCodeList("https://a.com/1\n\nb.com/2\r\n  https://c.com  \n");
@@ -94,13 +94,13 @@ test("createZip makes a file that unzip reads back", (t) => {
 
 test("export CSV escapes cells and blocks spreadsheet formulas", () => {
   const csv = exportCsv([
-    { position: 1, name: "=HYPERLINK(1)", shortLink: "https://ltqr.net/abc", destination: "https://a.com/?x=1,2", file: "01-abc.svg" },
+    { position: 1, name: "=HYPERLINK(1)", shortLink: "https://ltqr.net/abc", destination: "https://a.com/?x=1,2", svg: "svg/01-abc.svg", png: "png/01-abc.png" },
   ]);
-  assert.ok(csv.startsWith("﻿number,name,short_link,opens,file\r\n"));
-  assert.ok(csv.includes("1,'=HYPERLINK(1),https://ltqr.net/abc,\"https://a.com/?x=1,2\",01-abc.svg"));
+  assert.ok(csv.startsWith("﻿number,name,short_link,opens,svg,png\r\n"));
+  assert.ok(csv.includes("1,'=HYPERLINK(1),https://ltqr.net/abc,\"https://a.com/?x=1,2\",svg/01-abc.svg,png/01-abc.png"));
 });
 
-test("svg file names keep list order", () => {
-  assert.equal(svgFileName(3, "abc", 9), "03-abc.svg");
-  assert.equal(svgFileName(3, "abc", 120), "003-abc.svg");
+test("file names keep list order", () => {
+  assert.equal(codeFileName(3, "abc", 9), "03-abc");
+  assert.equal(codeFileName(3, "abc", 120), "003-abc");
 });

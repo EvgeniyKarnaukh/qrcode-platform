@@ -2,30 +2,67 @@ import { getCurrentUser } from "@/modules/auth/server";
 import { getAccountContext, hasPermission } from "@/modules/workspaces/server";
 import { DEFAULT_LOCALE, isLocale } from "@/modules/i18n";
 import workspaceCopy from "@/messages/workspaces";
-import { buildCodesZip } from "@/modules/bulk/server";
+import reportCopy from "@/messages/bulk-report";
+import { batchReport, codesZip } from "@/modules/bulk/server";
 import { requestOrigin } from "@/app/_lib/origin";
+import { reportName, reportWriter } from "@/app/_lib/bulk-report";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-/** ZIP of the owner's codes: ?batch=<id> for one bulk create, nothing for every code. */
+/**
+ * ?batch=<id>: ZIP of one bulk create with the customer's PDF report, or only that report with
+ * &file=report. `project` and `customer` are printed on the report. No batch: ZIP of every code.
+ */
 export async function GET(request: Request, ctx: RouteContext<"/[lang]/dashboard/export">) {
   const user = await getCurrentUser();
   const { lang } = await ctx.params;
-  const t = await workspaceCopy.load(isLocale(lang) ? lang : DEFAULT_LOCALE);
+  const locale = isLocale(lang) ? lang : DEFAULT_LOCALE;
+  const t = await workspaceCopy.load(locale);
   if (!user) return new Response(t.errors.signedOut, { status: 401 });
   const account = await getAccountContext(user.id, user.email);
   if (!hasPermission(account, "codes.read")) return new Response(t.errors.notAllowed, { status: 403 });
 
-  const batch = new URL(request.url).searchParams.get("batch");
-  if (batch && !UUID.test(batch)) return new Response("Unknown batch", { status: 404 });
+  const query = new URL(request.url).searchParams;
+  const batch = query.get("batch");
+  if (batch !== null && !UUID.test(batch)) return new Response("Unknown batch", { status: 404 });
 
-  const zip = await buildCodesZip(account.accountId, batch, await requestOrigin());
+  const origin = await requestOrigin();
+  const { report } = await reportCopy.load(locale);
+  const writer = reportWriter(report, locale, {
+    project: reportName(query.get("project")),
+    customer: reportName(query.get("customer")),
+  });
+
+  if (batch && query.get("file") === "report") {
+    const pdf = await batchReport(account.accountId, batch, origin, writer);
+    if (!pdf) return new Response("No codes to download", { status: 404 });
+    return download(oneChunk(pdf), "application/pdf", `qr-codes-report-${batch.slice(0, 8)}.pdf`);
+  }
+
+  const zip = await codesZip(account.accountId, batch, origin, batch ? writer : null);
   if (!zip) return new Response("No codes to download", { status: 404 });
+  return download(zip, "application/zip", batch ? `qr-codes-${batch.slice(0, 8)}.zip` : "qr-codes-all.zip");
+}
 
-  const name = batch ? `qr-codes-${batch.slice(0, 8)}.zip` : "qr-codes-all.zip";
-  return new Response(zip as Uint8Array<ArrayBuffer>, {
+function* oneChunk(data: Uint8Array) {
+  yield data;
+}
+
+/** Sends the file in pieces: a function may answer at most 4.5 MB at once, but a stream has no such limit. */
+function download(parts: Iterator<Uint8Array>, type: string, name: string): Response {
+  const body = new ReadableStream<Uint8Array>({
+    pull(controller) {
+      const { done, value } = parts.next();
+      if (done) controller.close();
+      else controller.enqueue(value);
+    },
+    cancel() {
+      parts.return?.();
+    },
+  });
+  return new Response(body, {
     headers: {
-      "Content-Type": "application/zip",
+      "Content-Type": type,
       "Content-Disposition": `attachment; filename="${name}"`,
       "Cache-Control": "private, no-store",
     },

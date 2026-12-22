@@ -4,7 +4,7 @@
  * Google Sheets with `,`, copy-paste from a sheet gives tabs: all three work.
  */
 
-export const MAX_ROWS_PER_IMPORT = 500;
+export const MAX_ROWS_PER_IMPORT = 1000;
 
 export interface ListRow {
   /** Line in the file where the row starts, 1-based, for error messages. */

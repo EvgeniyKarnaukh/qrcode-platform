@@ -28,7 +28,7 @@ export interface BulkState {
   text?: string;
 }
 
-/** Biggest CSV we read. 500 rows of long links fit easily. */
+/** Biggest CSV we read. 1,000 rows of long links fit easily. */
 const MAX_FILE_BYTES = 1_000_000;
 
 export async function createBulk(_prev: BulkState, form: FormData): Promise<BulkState> {
@@ -57,7 +57,7 @@ export async function createBulk(_prev: BulkState, form: FormData): Promise<Bulk
   if (result.ok) {
     // Back to this page in the visitor's language, where the result and the ZIP link are shown.
     const page = href(isLocale(lang) ? lang : DEFAULT_LOCALE, "/dashboard/bulk");
-    redirect(`${page}?batch=${result.batchId}&made=${result.created}`);
+    redirect(`${page}?batch=${result.batchId}`);
   }
 
   switch (result.reason) {

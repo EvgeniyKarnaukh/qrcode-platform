@@ -92,7 +92,7 @@ const pl = {
       listHelp: "Dodaj nazwę przed linkiem, oddzieloną przecinkiem lub tabulatorem, albo wklej dwie kolumny z arkusza.",
       lines: { one: "{count} wiersz.", few: "{count} wiersze.", many: "{count} wierszy.", other: "{count} wiersza." },
       fileLabel: "Lub prześlij plik CSV",
-      fileHelp: "Kolumna o nazwie url lub link i opcjonalna kolumna name. Działają eksporty z Excela i Arkuszy Google. Do 500 wierszy.",
+      fileHelp: "Kolumna o nazwie url lub link i opcjonalna kolumna name. Działają eksporty z Excela i Arkuszy Google. Do 1000 wierszy.",
       fileChosen: "Zamiast listy powyżej użyjemy pliku {file}.",
       submit: "Utwórz kody",
       making: "Tworzenie kodów…",
@@ -101,10 +101,10 @@ const pl = {
       rowProblemEmpty: "Wiersz {line}: {problem}",
       errors: {
         "signed-out": "Sesja wygasła. Zaloguj się ponownie.",
-        "file-too-big": "Ten plik jest za duży. Prześlij do 500 wierszy.",
+        "file-too-big": "Ten plik jest za duży. Prześlij do 1000 wierszy.",
         failed: "Nie udało się utworzyć kodów. Nie zużyto żadnych kredytów. Spróbuj ponownie.",
         empty: "Dodaj co najmniej jeden link, po jednym w wierszu, lub prześlij plik CSV.",
-        "too-many-rows": "To więcej niż 500 kodów. Podziel listę i utwórz je partiami.",
+        "too-many-rows": "To więcej niż 1000 kodów. Podziel listę i utwórz je partiami.",
         "no-link-column": "Nie udało się znaleźć kolumny z linkami. Nazwij ją url lub link albo wpisz po jednym linku w wierszu.",
         "not-enough-credits": "Kredyty potrzebne na tę listę: {needed}, a masz: {balance}. Kup pakiet lub skróć listę.",
         "invalid-rows": {

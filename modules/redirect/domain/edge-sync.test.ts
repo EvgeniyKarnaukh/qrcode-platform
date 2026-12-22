@@ -6,6 +6,7 @@ import {
   isRetryableStatus,
   planReconcile,
   queueBackoffMinutes,
+  unsuccessfulKeys,
   type EdgeMetadata,
 } from "./edge-sync.ts";
 
@@ -42,4 +43,9 @@ test("reconcile rewrites missing, stale, changed-status and metadata-less record
 test("reconcile reports keys unknown to Supabase and never plans to delete them", () => {
   const plan = planReconcile(new Map([rec("a")]), new Map([["a", { updatedAt: "2026-11-29T10:00:00.000Z", status: "active" as const }], ["ghost", null]]));
   assert.deepEqual(plan, { write: [], orphans: ["ghost"] });
+});
+
+test("a bulk write that stored most keys names the ones to try again", () => {
+  assert.deepEqual([...unsuccessfulKeys({ result: { successful_key_count: 1, unsuccessful_keys: ["code:abc"] } })], ["code:abc"]);
+  for (const body of [null, {}, { result: null }, { result: { unsuccessful_keys: [] } }]) assert.equal(unsuccessfulKeys(body).size, 0);
 });

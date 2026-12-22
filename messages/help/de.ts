@@ -115,8 +115,8 @@ const copy = {
       summary: "Erstellen Sie mehrere dauerhafte Website-Codes mit Ihrem Guthaben.",
       steps: [
         "Melden Sie sich an und wählen Sie unter „Meine Codes“ die Schaltfläche „Viele erstellen“.",
-        "Laden Sie eine CSV-Datei mit höchstens 500 Zeilen hoch, mit einer Spalte url oder link und optional name, oder fügen Sie einen Link pro Zeile ein. Jeder Link muss mit HTTPS beginnen.",
-        "Prüfen Sie, ob Sie ein Guthaben pro Zeile haben, und wählen Sie „Codes erstellen“. Korrigieren Sie gemeldete Zeilen und senden Sie erneut ab. Laden Sie das ZIP mit den SVG-Dateien und der Link-Tabelle herunter.",
+        "Laden Sie eine CSV-Datei mit höchstens 1.000 Zeilen hoch, mit einer Spalte url oder link und optional name, oder fügen Sie einen Link pro Zeile ein. Jeder Link muss mit HTTPS beginnen.",
+        "Prüfen Sie, ob Sie ein Guthaben pro Zeile haben, und wählen Sie „Codes erstellen“. Korrigieren Sie gemeldete Zeilen und senden Sie erneut ab. Laden Sie das ZIP mit SVG- und PNG-Bildern, der Link-Tabelle und einem PDF-Bericht herunter.",
       ],
     },
     "find-codes": {

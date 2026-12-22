@@ -75,7 +75,7 @@ const fr = {
       listHelp: "Vous pouvez ajouter un nom avant le lien, séparé par une virgule ou une tabulation, ou coller deux colonnes d’un tableur.",
       lines: { one: "{count} ligne.", other: "{count} lignes." },
       fileLabel: "Ou importez un fichier CSV",
-      fileHelp: "Une colonne nommée url ou link et, si vous le souhaitez, une colonne name. Les exports d’Excel et de Google Sheets conviennent. 500 lignes maximum.",
+      fileHelp: "Une colonne nommée url ou link et, si vous le souhaitez, une colonne name. Les exports d’Excel et de Google Sheets conviennent. 1 000 lignes maximum.",
       fileChosen: "Le fichier {file} est utilisé à la place de la liste ci-dessus.",
       submit: "Créer les codes",
       making: "Création de vos codes…",
@@ -84,10 +84,10 @@ const fr = {
       rowProblemEmpty: "Ligne {line} : {problem}",
       errors: {
         "signed-out": "Votre session a expiré. Connectez-vous de nouveau.",
-        "file-too-big": "Ce fichier est trop volumineux. Importez 500 lignes au maximum.",
+        "file-too-big": "Ce fichier est trop volumineux. Importez 1 000 lignes au maximum.",
         failed: "Impossible de créer les codes. Aucun crédit n’a été utilisé. Veuillez réessayer.",
         empty: "Ajoutez au moins un lien, un par ligne, ou importez un fichier CSV.",
-        "too-many-rows": "Cela fait plus de 500 codes. Divisez la liste et créez-les en plusieurs fois.",
+        "too-many-rows": "Cela fait plus de 1 000 codes. Divisez la liste et créez-les en plusieurs fois.",
         "no-link-column": "Nous n’avons pas trouvé la colonne des liens. Nommez-la url ou link, ou indiquez un lien par ligne.",
         "not-enough-credits": "Cette liste demande {needed} crédits et vous en avez {balance}. Achetez un pack ou raccourcissez la liste.",
         "invalid-rows": {

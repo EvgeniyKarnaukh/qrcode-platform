@@ -115,8 +115,8 @@ const copy = {
       summary: "Cree varios códigos permanentes de sitio web con sus créditos.",
       steps: [
         "Inicie sesión y elija «Crear en lote» en «Mis códigos».",
-        "Suba un CSV de hasta 500 filas con una columna url o link y, si quiere, una columna name, o pegue un enlace por línea. Todos los enlaces deben ser HTTPS.",
-        "Compruebe que tiene un crédito por fila y elija «Crear códigos». Corrija las filas señaladas y envíe la lista de nuevo. Descargue el ZIP con los archivos SVG y la tabla de enlaces.",
+        "Suba un CSV de hasta 1000 filas con una columna url o link y, si quiere, una columna name, o pegue un enlace por línea. Todos los enlaces deben ser HTTPS.",
+        "Compruebe que tiene un crédito por fila y elija «Crear códigos». Corrija las filas señaladas y envíe la lista de nuevo. Descargue el ZIP con las imágenes SVG y PNG, la tabla de enlaces y un informe en PDF.",
       ],
     },
     "find-codes": {
