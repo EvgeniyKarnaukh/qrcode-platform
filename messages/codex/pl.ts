@@ -94,8 +94,8 @@ const pl = {
     correctCodes: {
       title: "Kody poprawne technicznie",
       text: "Zgodne z normą ISO/IEC 18004, z silną korekcją błędów i kontrolą kontrastu przed pobraniem.",
-      now: "Kody są zgodne z ISO/IEC 18004, mają poziom korekcji błędów Q i pełny margines, a generator ostrzega przed słabym kontrastem.",
-      next: "Kontrola czytelności kodów z własnym wyglądem oraz GS1 Digital Link dla produktów.",
+      now: "Kody są zgodne z ISO/IEC 18004, mają poziom korekcji błędów Q i pełny margines. Generator ostrzega przed słabym kontrastem i sprawdza, czy kod z własnym wyglądem nadal da się odczytać. Darmowe narzędzie tworzy kody GS1 Digital Link dla produktów.",
+      next: "",
     },
     humanSupport: {
       title: "Pomoc od człowieka",

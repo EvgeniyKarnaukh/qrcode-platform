@@ -94,8 +94,8 @@ const pt = {
     correctCodes: {
       title: "Códigos tecnicamente corretos",
       text: "Feitos segundo a norma ISO/IEC 18004, com forte correção de erros e verificação do contraste antes de descarregar.",
-      now: "Os códigos seguem a norma ISO/IEC 18004 com nível de correção de erros Q e margem branca completa, e o gerador avisa quando o contraste é fraco.",
-      next: "Uma verificação de legibilidade para códigos personalizados e GS1 Digital Link para produtos.",
+      now: "Os códigos seguem a norma ISO/IEC 18004 com nível de correção de erros Q e margem branca completa. O gerador avisa quando o contraste é fraco e verifica se um código personalizado continua legível. Uma ferramenta gratuita cria códigos GS1 Digital Link para produtos.",
+      next: "",
     },
     humanSupport: {
       title: "Apoio dado por uma pessoa",
