@@ -1,7 +1,7 @@
 # C-05-it: Italian
 
 Status: in-review
-PR: #PRNUM
+PR: #46
 Branch: codex/C-05-it
 
 Done by Claude at Yevhen's request (C-05 moved from codex to claude on 22 Dec).
