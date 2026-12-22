@@ -21,7 +21,7 @@ How to read it:
 | C-02 | Languages, part 1: German, French, Spanish + language switcher | codex | done | — | 23 Dec | #25 |
 | C-03 | Dashboard search, folders and tags | codex | done | — | 23 Dec | #39 |
 | C-04 | Structured data and technical SEO | codex | done | — | 24 Dec | #41 |
-| C-05 | Languages, part 2: Italian, Portuguese, Dutch, Polish, Ukrainian, Turkish | codex | in-progress | C-02 | 24 Dec | |
+| C-05 | Languages, part 2: Italian, Portuguese, Dutch, Polish, Ukrainian, Turkish | codex | ready | C-02 | 24 Dec | |
 | C-06 | FAQ page and help center (20 articles) | codex | done | — | 25 Dec | #42 |
 | C-07 | Small fixes: branded digest email, framed codes on print sheet | codex | ready | — | 25 Dec | |
 | C-08 | /pricing: live subscription checkout | codex | done | L-02 (done) | 26 Dec | #36 |
@@ -34,12 +34,12 @@ How to read it:
 | L-03 | Workspaces (agencies): teams, roles, clients, code transfer | claude | done | L-01 | 25 Dec | #27 |
 | L-04 | Public API v1: keys, limits, docs, scan webhooks | claude | done | L-01, L-03 | 26 Dec | #28 |
 | L-05 | Paid dynamic codes of every type (vCard, text, etc. via hosted page) | claude | done | — | 24 Dec | #29 |
-| L-06 | Language prefix in Stripe return URLs and dashboard links | claude | in-review | C-02 | 23 Dec | #35 |
+| L-06 | Language prefix in Stripe return URLs and dashboard links | claude | done | C-02 | 23 Dec | #35 |
 | L-07 | Logos and print files in Cloudflare R2 | claude | queued (after launch: logos are ≤200 KB PNGs in the database, fine for launch) | founder: R2 bucket | Jan | |
 | L-08 | Monitoring, alerts, incident runbook | claude | done | — | 24 Dec | #30 |
 | L-09 | Codex rules: honest statuses, analytics switch, ltqr.net handover plan | claude | done | — | 26 Dec | #32 |
 | L-10 | Legal texts for subscriptions, cookies, DPA; one support promise | claude | done | founder: wording | 26 Dec | #31 |
-| L-11 | Security review and load test on staging | claude | in-review | L-04 | 27 Dec | #33 |
+| L-11 | Security review and load test on staging | claude | done | L-04 | 27 Dec | #33 |
 | L-12 | Production: Supabase Pro, live Stripe, regression, go/no-go | claude | queued | founder: spend 28–30 Dec | 30 Dec | |
 | L-13 | Custom domain for customers (stretch) | claude | queued | L-03 | 28 Dec | |
 | L-14 | HIGH: Date.now() during prerender of signed-in pages (Supabase session) | claude | done | — | 20 Dec | #23, #26 |
@@ -163,7 +163,7 @@ How to read it:
   5. Report lists the URL set to check in Google's Rich Results Test after deploy.
 
 ### C-05 · Languages, part 2
-- **Owner:** codex · **Status:** in-progress · **Plan:** Т21 · **Due:** 24 Dec
+- **Owner:** codex · **Status:** ready · **Plan:** Т21 · **Due:** 24 Dec
 - Same rules and criteria as C-02 for Italian, Portuguese, Dutch, Polish, Ukrainian, Turkish.
   `LOCALES` ends as the 10 approved languages.
 
