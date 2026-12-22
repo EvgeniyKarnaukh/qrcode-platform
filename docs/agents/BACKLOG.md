@@ -26,7 +26,7 @@ How to read it:
 | C-07 | Small fixes: branded digest email, framed codes on print sheet | codex | done | — | 25 Dec | #45 |
 | C-08 | /pricing: live subscription checkout | codex | done | L-02 (done) | 26 Dec | #36 |
 | C-09 | Business features UI (Brand Kit, advanced stats, full export) | codex | done | L-01, L-02 | 27 Dec | #49 |
-| C-10 | Agency UI: team, invites, clients, client reports | codex | in-review | L-03 | 27 Dec | |
+| C-10 | Agency UI: team, invites, clients, client reports | codex | done | L-03 | 27 Dec | #54 |
 | C-11 | Tender batch: 1,000 codes in one file + customer report | codex | queued | — | 27 Dec | |
 | C-12 | GS1 Digital Link generator (stretch) | codex | queued | — | 28 Dec | |
 | C-13 | Rewrite de, fr, es catalogs to native quality | claude | queued | C-05 | 29 Dec | |
@@ -283,7 +283,7 @@ How to read it:
 - **Needs from Yevhen:** none.
 
 ### C-10 · Agency UI
-- **Owner:** codex · **Status:** ready (take after C-09) · **Plan:** Т19 · **Due:** 27 Dec
+- **Owner:** codex · **Status:** done (#54; round 2 by Claude) · **Plan:** Т19 · **Due:** 27 Dec
 - **Goal:** An agency runs its team and its clients' codes from the dashboard, and hands a code to a
   client in two clicks.
 - **Read first:** `docs/adr/0010-workspaces.md`, `modules/workspaces/server.ts`,

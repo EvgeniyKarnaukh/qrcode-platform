@@ -36,7 +36,7 @@ async function Invite({
   searchParams,
   t,
 }: Pick<PageProps<"/[lang]/invite/[token]">, "params" | "searchParams"> & { t: WorkspacesMessages }) {
-  const [{ token }, { error }, to] = await Promise.all([params, searchParams, getHref()]);
+  const [{ token, lang }, { error }, to] = await Promise.all([params, searchParams, getHref()]);
   const invite = await getInvite(token);
   if (invite.state === "invalid" || error === "invalid") {
     return <p data-testid="invite-invalid">{t.invite.invalid}</p>;
@@ -65,7 +65,7 @@ async function Invite({
     );
   }
   return (
-    <form action={acceptInviteAction.bind(null, token)} className="flex flex-col gap-5">
+    <form action={acceptInviteAction.bind(null, token, lang)} className="flex flex-col gap-5">
       <p>{lead}</p>
       {error === "failed" ? <p role="alert">{t.errors.failed}</p> : null}
       {error === "seatsFull" ? <p role="alert">{t.invite.seatsFull}</p> : null}
