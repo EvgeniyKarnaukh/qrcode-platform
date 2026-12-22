@@ -25,7 +25,7 @@ const de = {
       "Link nach dem Druck jederzeit ändern",
       "PNG und SVG herunterladen",
       "Nie eine monatliche Gebühr",
-      "Läuft nie ab, wird nie pausiert",
+      "Läuft nie ab. Nur Missbrauch, Rückerstattung oder Zahlungsanfechtung können ihn stoppen",
     ],
   },
   subs: {

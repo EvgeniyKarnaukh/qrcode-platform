@@ -25,7 +25,7 @@ const tr = {
       "Baskıdan sonra bağlantıyı istediğiniz zaman değiştirin",
       "PNG ve SVG indirin",
       "Aylık ücret hiçbir zaman yok",
-      "Süresi asla dolmaz, asla duraklatılmaz",
+      "Süresi asla dolmaz. Yalnızca kötüye kullanım, para iadesi veya ödeme itirazı durdurabilir",
     ],
   },
   subs: {

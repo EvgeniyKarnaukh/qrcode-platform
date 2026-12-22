@@ -33,6 +33,9 @@ Done by Claude at Yevhen's request (C-05 moved from codex to claude on 22 Dec).
 - `messages/*/tr.ts`, `messages/*/index.ts` — Turkish catalogs and loaders.
 - `modules/i18n/` — register `tr`, hreflang test.
 - `e2e/help.spec.ts`, `e2e/languages.spec.ts` — Turkish cases.
+- `messages/pricing/*.ts` (all ten languages) — the pricing list said "Never expires, never paused",
+  which is not true. It now names the three exceptions: abuse, a refund, a payment dispute. This was
+  the last open item of the C-13 card; it is here because Turkish needed the same fix.
 
 ## Tests and checks
 
