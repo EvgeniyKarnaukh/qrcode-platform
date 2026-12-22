@@ -283,7 +283,8 @@ const de = {
   "/[...missing]": {
     "title": "Seite nicht gefunden | Lifetime QR Code",
     "description": "Die gewünschte Seite wurde nicht gefunden. Kehre zum kostenlosen QR-Code-Generator zurück."
-  }
+  },
+  "/dashboard/brand-kits": {"title": "Markenkits | Lifetime QR Code", "description": "Verwalte gespeicherte QR-Code-Markenkits in deinem Konto."},
 };
 
 export default de;

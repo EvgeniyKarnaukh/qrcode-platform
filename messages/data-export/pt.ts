@@ -6,6 +6,13 @@ const pt = {
   csvHint: "O CSV abre no Excel ou no Google Sheets. O JSON inclui também as suas encomendas.",
   signIn: "Inicie sessão primeiro",
   unknownFormat: "Formato desconhecido. Use csv ou json.",
+  fullNote: "A exportação do histórico de leituras está incluída nos planos Business e Agency.",
+  seePlans: "Ver planos",
+  fullHint: "O JSON inclui também todo o histórico de leituras registadas por dia.",
+  scansCsv: "Descarregar histórico de leituras (CSV)",
+  teamTitle: "Dados da conta",
+  teamText: "Descarregue os códigos desta conta. Apenas o titular da conta pode exportar as encomendas.",
+  teamHint: "O CSV abre no Excel ou no Google Sheets.",
 };
 
 export default pt;

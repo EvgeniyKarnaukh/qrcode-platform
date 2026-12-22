@@ -1,0 +1,36 @@
+const copy = {
+  "heading": "Conjuntos de marca",
+  "intro": "Guarda un logotipo, colores y un estilo de código QR para reutilizarlos.",
+  "back": "Volver a mis códigos",
+  "loading": "Cargando conjuntos de marca…",
+  "upgrade": "Los conjuntos de marca guardados están incluidos en Business y Agency. Puedes seguir personalizando cada código.",
+  "plans": "Ver planes",
+  "used": "{used} de {limit} conjuntos de marca utilizados",
+  "name": "Nombre del conjunto",
+  "create": "Crear conjunto de marca",
+  "save": "Guardar como conjunto de marca",
+  "apply": "Aplicar conjunto de marca",
+  "select": "Elige un conjunto de marca",
+  "manage": "Gestionar conjuntos de marca",
+  "rename": "Cambiar nombre",
+  "delete": "Eliminar",
+  "empty": "Todavía no hay conjuntos de marca guardados.",
+  "saved": "Conjunto de marca guardado.",
+  "renamed": "Se ha cambiado el nombre del conjunto.",
+  "deleted": "Conjunto de marca eliminado. Los códigos que usan su estilo conservan el diseño.",
+  "applied": "Conjunto de marca aplicado. Los códigos ya impresos siguen funcionando.",
+  "full": "Has alcanzado el límite de conjuntos de marca. Elimina uno para liberar espacio.",
+  "readOnly": "Tu rol permite ver los conjuntos de marca, pero no modificarlos.",
+  "saving": "Guardando…",
+  "errors": {
+    "signedOut": "Vuelve a iniciar sesión.",
+    "notAllowed": "Tu rol no permite esta acción.",
+    "notIncluded": "Los conjuntos de marca guardados están incluidos en Business y Agency. Puedes seguir personalizando cada código.",
+    "badName": "Introduce un nombre de 1 a 60 caracteres.",
+    "badStyle": "Comprueba el estilo e inténtalo de nuevo.",
+    "limit": "Has alcanzado el límite de conjuntos de marca. Elimina uno para liberar espacio.",
+    "notFound": "Este conjunto o código ya no está disponible.",
+    "failed": "No se ha podido completar la acción. Inténtalo de nuevo."
+  }
+};
+export default copy;

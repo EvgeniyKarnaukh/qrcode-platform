@@ -41,6 +41,11 @@ const analytics = {
   unsubscribeButton: "Stop de wekelijkse e-mails",
   unsubscribeDone: "Klaar. Je krijgt geen wekelijkse e-mails over scans meer. Je kunt ze in je dashboard weer aanzetten.",
   unsubscribeInvalid: "Deze link is niet geldig. Log in om je e-mailinstellingen te wijzigen.",
+  advancedNote: "Langere periodes, vergelijkingen en downloads van scans per dag zijn inbegrepen in Business en Agency.",
+  seePlans: "Abonnementen bekijken",
+  dailyCsv: "Scans per dag downloaden (CSV)",
+  previousPeriod: "Vorige periode: {total}",
+  changePercent: "{change}% verschil",
 };
 
 export default analytics;

@@ -81,3 +81,25 @@ export function percent(part: number, total: number): number {
   if (total <= 0 || part <= 0) return 0;
   return Math.max(1, Math.round((part / total) * 100));
 }
+
+export const ADVANCED_PERIODS = [7, 30, 90, 180, 365] as const;
+export type AdvancedPeriod = (typeof ADVANCED_PERIODS)[number];
+export function parseAdvancedPeriod(value: unknown): AdvancedPeriod {
+  const n = Number(value);
+  return (ADVANCED_PERIODS as readonly number[]).includes(n) ? n as AdvancedPeriod : 30;
+}
+
+/** Two consecutive equal-length UTC windows, including today in the latest one. */
+export function comparisonPeriods(days: AdvancedPeriod, now: Date) {
+  const previousEnd = new Date(`${periodStart(days + 1, now)}T00:00:00Z`);
+  return {
+    from: periodStart(days, now), to: utcDay(now),
+    previousFrom: periodStart(days, previousEnd), previousTo: utcDay(previousEnd),
+  };
+}
+export function compareScanPeriods(current: number, previous: number) {
+  return { previous, change: previous === 0 ? null : Math.round((current - previous) / previous * 100) };
+}
+export function dailyScansCsv(rows: readonly { day: string; scans: number }[]): string {
+  return "\uFEFFday,scans\r\n" + rows.map(r => `${r.day},${r.scans}\r\n`).join("");
+}
