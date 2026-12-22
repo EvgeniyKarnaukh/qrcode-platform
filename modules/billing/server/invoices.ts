@@ -1,8 +1,10 @@
 import "server-only";
 import { ensureAccountForEmail } from "@/modules/auth/server";
+import { stopCodeForPayment } from "@/modules/codes/server";
 import { optionalEnv, serviceSupabase } from "@/modules/core/server";
 import { bankDetailLines, INVOICE_SKU, type InvoiceInput } from "../domain/invoice.ts";
 import { addressLines, splitVat, VAT_RATE_PERCENT, type StoredAddress } from "../domain/receipt.ts";
+import { codeIdsFromPack } from "./credits.ts";
 import { isLiveMode } from "./stripe.ts";
 
 /**
@@ -29,6 +31,7 @@ export interface BankInvoice {
   createdBy: string | null;
   paid: { by: string | null; at: string; receivedOn: string; bankReference: string; emailSentAt: string | null } | null;
   canceled: { by: string | null; at: string; note: string } | null;
+  refunded: { by: string | null; at: string; note: string } | null;
 }
 
 interface Row {
@@ -42,6 +45,9 @@ interface Row {
   canceled_by: string | null;
   canceled_at: string | null;
   cancel_note: string | null;
+  refunded_by: string | null;
+  refunded_at: string | null;
+  refund_note: string | null;
   orders: {
     status: "open" | "paid" | "refunded" | "disputed" | "expired";
     receipt_number: string;
@@ -62,6 +68,7 @@ interface Row {
 
 const COLUMNS =
   "order_id, due_on, created_by, marked_paid_by, marked_paid_at, received_on, bank_reference, canceled_by, canceled_at, cancel_note, " +
+  "refunded_by, refunded_at, refund_note, " +
   "orders!inner(status, receipt_number, receipt_issued_at, livemode, quantity, amount_total, currency, email, buyer_name, " +
   "buyer_address, buyer_country, buyer_tax_id, buyer_reference, purchase_email_sent_at)";
 
@@ -99,6 +106,7 @@ function toInvoice(row: Row, today: string): BankInvoice {
         }
       : null,
     canceled: row.canceled_at ? { by: row.canceled_by, at: row.canceled_at, note: row.cancel_note ?? "" } : null,
+    refunded: row.refunded_at ? { by: row.refunded_by, at: row.refunded_at, note: row.refund_note ?? "" } : null,
   };
 }
 
@@ -186,6 +194,27 @@ export async function cancelInvoice(orderId: string, adminId: string, note: stri
   });
   if (error) throw new Error(`cancel invoice failed: ${error.message}`);
   return data === true;
+}
+
+/**
+ * The full amount went back by bank transfer. Same rule as a card refund (ADR 0003): unused credits
+ * go away and only the codes made from this invoice stop. Safe to call again: a repeat finishes
+ * codes an interrupted call left working. False when the invoice was never paid.
+ */
+export async function refundInvoice(orderId: string, adminId: string, note: string): Promise<boolean> {
+  const db = serviceSupabase();
+  const { data: refundedNow, error } = await db.rpc("billing_refund_invoice", { p_order: orderId, p_admin: adminId, p_note: note });
+  if (error) throw new Error(`refund invoice failed: ${error.message}`);
+  if (refundedNow !== true) {
+    const { data, error: readError } = await db.from("orders").select("status").eq("id", orderId).eq("sku", INVOICE_SKU).maybeSingle<{ status: string }>();
+    if (readError) throw new Error(`load invoice failed: ${readError.message}`);
+    if (data?.status !== "refunded") return false;
+  }
+  const codeIds = await codeIdsFromPack(orderId);
+  for (let i = 0; i < codeIds.length; i += 10) {
+    await Promise.all(codeIds.slice(i, i + 10).map((id) => stopCodeForPayment(id, "refunded")));
+  }
+  return true;
 }
 
 /** Where customers send the money. Kept in the environment: this repository is public. */

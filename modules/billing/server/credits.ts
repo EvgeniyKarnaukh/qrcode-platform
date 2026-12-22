@@ -47,16 +47,25 @@ export async function codeIdsPaidWithCredits(userId: string): Promise<string[]> 
   return (data ?? []).flatMap((r) => (r.code_id ? [r.code_id] : []));
 }
 
-/** Codes made from the credits of one pack order. */
+const PAGE = 1000;
+
+/** Codes made from the credits of one pack order or invoice. */
 export async function codeIdsFromPack(orderId: string): Promise<string[]> {
-  const { data, error } = await serviceSupabase()
-    .from("credit_ledger")
-    .select("code_id")
-    .eq("order_id", orderId)
-    .eq("reason", "code_created")
-    .returns<{ code_id: string | null }[]>();
-  if (error) throw new Error(`list pack codes failed: ${error.message}`);
-  return (data ?? []).flatMap((r) => (r.code_id ? [r.code_id] : []));
+  const ids: string[] = [];
+  // The API returns at most 1,000 rows at a time, and an invoice can cover more codes than that.
+  for (let from = 0; ; from += PAGE) {
+    const { data, error } = await serviceSupabase()
+      .from("credit_ledger")
+      .select("code_id")
+      .eq("order_id", orderId)
+      .eq("reason", "code_created")
+      .order("id")
+      .range(from, from + PAGE - 1)
+      .returns<{ code_id: string | null }[]>();
+    if (error) throw new Error(`list pack codes failed: ${error.message}`);
+    ids.push(...(data ?? []).flatMap((r) => (r.code_id ? [r.code_id] : [])));
+    if ((data ?? []).length < PAGE) return ids;
+  }
 }
 
 /** Full refund or chargeback of a pack: the unused credits go away. */

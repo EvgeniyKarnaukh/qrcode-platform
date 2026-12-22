@@ -135,3 +135,48 @@ test("database: parallel payments of one invoice credit once, and one form makes
   expect(paid.filter((r) => r.data === "already-paid")).toHaveLength(7);
   expect(await balance(admin)).toBe(10);
 });
+
+test("a refund removes unused credits and stops only the codes of that invoice", async ({ page, context }, info) => {
+  const admin = uniqueEmail(`invoice-refund-${info.project.name}`);
+  await signInBuyer(context, admin);
+  const user = await userId(admin);
+  expect((await db().from("admin_members").insert({ user_id: user })).error).toBeNull();
+
+  const codeIds: string[] = [];
+  const orders = [randomUUID(), randomUUID()];
+  for (const id of orders) {
+    await db().rpc("billing_create_invoice", {
+      p_id: id, p_admin: user, p_email: admin, p_name: "Refund Ltd", p_address: {}, p_country: "IE", p_tax_id: null,
+      p_reference: null, p_codes: 2, p_total: 5800, p_due: "2027-01-31", p_livemode: false,
+    });
+    const paid = await db().rpc("billing_mark_invoice_paid", {
+      p_order: id, p_admin: user, p_user: user, p_received_on: "2026-12-22", p_bank_reference: "x",
+    });
+    expect(paid.data).toBe("paid");
+  }
+  // Credits are spent oldest first: two codes from the first invoice, one from the second.
+  for (let i = 0; i < 3; i++) {
+    const slug = `inv-${randomUUID().slice(0, 8)}`;
+    const code = await db().from("codes")
+      .insert({ owner_id: user, slug, destination: "https://example.com/", status: "active", paid_at: new Date().toISOString() })
+      .select("id").single<{ id: string }>();
+    expect(code.error).toBeNull();
+    codeIds.push(code.data!.id);
+    expect((await db().rpc("billing_spend_credits", { p_user: user, p_code_ids: [code.data!.id] })).data).toBe(true);
+  }
+  expect(await balance(admin)).toBe(1);
+
+  await page.goto(`/admin/invoices/${orders[1]}`);
+  const refund = page.getByTestId("invoice-refund");
+  await refund.locator("summary").click();
+  await refund.locator('[name="note"]').fill("Returned 23 Dec");
+  await refund.locator('[name="confirm"]').check();
+  await refund.getByRole("button").click();
+  await expect(page.getByTestId("invoice-notice")).toHaveAttribute("data-notice", "refunded");
+  await expect(page.getByTestId("invoice-history")).toContainText("Returned 23 Dec");
+
+  expect(await balance(admin)).toBe(0);
+  const { data } = await db().from("codes").select("id, status").in("id", codeIds);
+  const status = new Map(data!.map((c) => [c.id, c.status]));
+  expect(codeIds.map((id) => status.get(id))).toEqual(["active", "active", "refunded"]);
+});

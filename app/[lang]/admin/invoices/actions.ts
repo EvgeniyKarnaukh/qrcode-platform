@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { requestOrigin } from "@/app/_lib/origin";
 import { dublinDate, isDate, parseInvoice, type InvoiceField } from "@/modules/billing";
-import { cancelInvoice, createInvoice, markInvoicePaid, sendOrderConfirmation } from "@/modules/billing/server";
+import { cancelInvoice, createInvoice, markInvoicePaid, refundInvoice, sendOrderConfirmation } from "@/modules/billing/server";
 import type { AdminInvoiceMessages } from "@/messages/admin-invoices";
 import { requireAdminAction } from "../_lib/guard";
 
@@ -65,6 +65,22 @@ export async function cancelInvoiceAction(form: FormData) {
   if (!UUID.test(id)) back("", "failed");
   if (!note) back(id, "note-required");
   back(id, (await cancelInvoice(id, admin.id, note)) ? "canceled" : "failed");
+}
+
+export async function refundInvoiceAction(form: FormData) {
+  const admin = await requireAdminAction();
+  const id = text(form, "id");
+  const note = text(form, "note");
+  if (!UUID.test(id)) back("", "failed");
+  if (!note || form.get("confirm") !== "yes") back(id, "check-refund");
+  let done: boolean;
+  try {
+    done = await refundInvoice(id, admin.id, note);
+  } catch (error) {
+    console.error("[invoice] refund failed", error);
+    back(id, "refund-incomplete");
+  }
+  back(id, done ? "refunded" : "failed");
 }
 
 async function emailReceipt(orderId: string): Promise<boolean> {

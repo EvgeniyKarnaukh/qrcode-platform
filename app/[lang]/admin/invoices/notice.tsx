@@ -1,6 +1,6 @@
 import type { AdminInvoiceMessages } from "@/messages/admin-invoices";
 
-const BAD = ["email-failed", "check-payment", "note-required", "failed"];
+const BAD = ["email-failed", "check-payment", "note-required", "check-refund", "refund-incomplete", "failed"];
 
 export function InvoiceNotice({ value, t }: { value: string | string[] | undefined; t: AdminInvoiceMessages["notices"] }) {
   if (typeof value !== "string" || !Object.hasOwn(t, value)) return null;

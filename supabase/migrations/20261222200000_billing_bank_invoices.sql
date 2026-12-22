@@ -4,7 +4,7 @@
 -- An invoice is an order with sku 'invoice', so receipts, the credit ledger, refunds and
 -- the admin order list work on it unchanged. Its number comes from the same LQ-/TEST-
 -- sequence as card receipts and stays the same after payment: one sale, one VAT document.
--- Rollback: drop the three functions, table public.bank_invoices and orders.buyer_reference.
+-- Rollback: drop the four functions, table public.bank_invoices and orders.buyer_reference.
 
 -- The customer's own reference (purchase order number), printed on the invoice and the receipt.
 alter table public.orders add column buyer_reference text;
@@ -22,6 +22,10 @@ create table public.bank_invoices (
   canceled_by uuid references auth.users (id) on delete set null,
   canceled_at timestamptz,
   cancel_note text,
+  -- The money went back by bank transfer, or the invoice was marked paid by mistake.
+  refunded_by uuid references auth.users (id) on delete set null,
+  refunded_at timestamptz,
+  refund_note text,
   constraint bank_invoices_paid_has_proof check (
     marked_paid_at is null or (received_on is not null and bank_reference is not null)
   ),
@@ -102,9 +106,25 @@ begin
 end;
 $$;
 
+-- A full refund, with the same rule as a card refund of a pack: the unused credits go away.
+-- The caller then stops the codes made from this invoice through modules/codes (ADR 0003).
+create function public.billing_refund_invoice(p_order uuid, p_admin uuid, p_note text) returns boolean
+language plpgsql security definer set search_path = '' as $$
+begin
+  update public.orders set status = 'refunded' where id = p_order and sku = 'invoice' and status = 'paid';
+  if not found then return false; end if;
+  perform public.billing_revoke_pack_credits(p_order, 'pack_refunded');
+  update public.bank_invoices set refunded_by = p_admin, refunded_at = now(), refund_note = p_note
+  where order_id = p_order;
+  return true;
+end;
+$$;
+
 revoke all on function public.billing_create_invoice(uuid, uuid, text, text, jsonb, text, text, text, integer, integer, date, boolean) from public, anon, authenticated;
 revoke all on function public.billing_mark_invoice_paid(uuid, uuid, uuid, date, text) from public, anon, authenticated;
 revoke all on function public.billing_cancel_invoice(uuid, uuid, text) from public, anon, authenticated;
+revoke all on function public.billing_refund_invoice(uuid, uuid, text) from public, anon, authenticated;
 grant execute on function public.billing_create_invoice(uuid, uuid, text, text, jsonb, text, text, text, integer, integer, date, boolean) to service_role;
 grant execute on function public.billing_mark_invoice_paid(uuid, uuid, uuid, date, text) to service_role;
 grant execute on function public.billing_cancel_invoice(uuid, uuid, text) to service_role;
+grant execute on function public.billing_refund_invoice(uuid, uuid, text) to service_role;

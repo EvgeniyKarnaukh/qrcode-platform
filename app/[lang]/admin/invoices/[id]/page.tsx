@@ -9,7 +9,7 @@ import { format, formatPrice } from "@/modules/i18n";
 import { getMessages } from "@/modules/i18n/server";
 import invoiceMessages from "@/messages/admin-invoices";
 import { AdminPage, cardClass, dangerButton, fieldClass, formatWhen, smallButton } from "../../_lib/frame";
-import { cancelInvoiceAction, markPaidAction, sendReceiptAction } from "../actions";
+import { cancelInvoiceAction, markPaidAction, refundInvoiceAction, sendReceiptAction } from "../actions";
 import { InvoiceNotice } from "../notice";
 import { InvoiceDocument } from "./invoice-document";
 
@@ -26,8 +26,8 @@ export default function AdminInvoicePage({ params, searchParams }: PageProps<"/[
         const today = dublinDate(new Date());
         const invoice = await getInvoice(id, today);
         if (!invoice) notFound();
-        const { paid, canceled } = invoice;
-        const emails = await getUserEmails([invoice.createdBy, paid?.by, canceled?.by].filter((v): v is string => Boolean(v)));
+        const { paid, canceled, refunded } = invoice;
+        const emails = await getUserEmails([invoice.createdBy, paid?.by, canceled?.by, refunded?.by].filter((v): v is string => Boolean(v)));
         const who = (userId: string | null) => (userId ? emails.get(userId) : null) ?? t.detail.unknown;
         const d = t.detail;
         const bank = invoiceBankDetails();
@@ -107,6 +107,37 @@ export default function AdminInvoicePage({ params, searchParams }: PageProps<"/[
                 </form>
               </div>
             ) : null}
+            {invoice.status === "paid" ? (
+              <details className={`${cardClass} print:hidden`} data-testid="invoice-refund">
+                <summary className="cursor-pointer font-semibold">{d.refundTitle}</summary>
+                <form action={refundInvoiceAction} className="mt-3 flex flex-col gap-3">
+                  <p className="text-sm text-muted">{d.refundHelp}</p>
+                  <input type="hidden" name="id" value={id} />
+                  <label className="flex flex-col gap-1 text-sm font-medium">
+                    {d.refundNote}
+                    <input name="note" required maxLength={500} className={fieldClass} />
+                  </label>
+                  <label className="flex items-center gap-2">
+                    <input type="checkbox" name="confirm" value="yes" required className="size-5" />
+                    {d.refundConfirm}
+                  </label>
+                  <button type="submit" className={`${dangerButton} self-start`}>
+                    {d.refund}
+                  </button>
+                </form>
+              </details>
+            ) : null}
+            {refunded ? (
+              <form action={refundInvoiceAction} className={`${cardClass} flex flex-wrap items-center gap-3 print:hidden`}>
+                <input type="hidden" name="id" value={id} />
+                <input type="hidden" name="note" value={refunded.note} />
+                <input type="hidden" name="confirm" value="yes" />
+                <span className="text-sm text-muted">{d.refundAgain}</span>
+                <button type="submit" className={smallButton}>
+                  {d.refundRetry}
+                </button>
+              </form>
+            ) : null}
             <InvoiceDocument invoice={invoice} bank={bank} t={t.document} />
             <section className={`${cardClass} flex flex-col gap-2 print:hidden`}>
               <h2 className="text-lg font-semibold">{d.history}</h2>
@@ -122,6 +153,11 @@ export default function AdminInvoicePage({ params, searchParams }: PageProps<"/[
                 {paid?.emailSentAt ? (
                   <li>
                     {formatWhen(paid.emailSentAt)} · {d.emailSent}
+                  </li>
+                ) : null}
+                {refunded ? (
+                  <li>
+                    {formatWhen(refunded.at)} · {format(d.refundedBy, { who: who(refunded.by), note: refunded.note })}
                   </li>
                 ) : null}
                 {canceled ? (
