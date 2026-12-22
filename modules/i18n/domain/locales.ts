@@ -16,6 +16,20 @@ export function isLocale(value: string | undefined | null): value is Locale {
   return typeof value === "string" && (LOCALES as readonly string[]).includes(value);
 }
 
+/** The visitor's best language from an Accept-Language header ("uk-UA,uk;q=0.9,en;q=0.8"), else English. */
+export function localeFromAcceptLanguage(header: string | null | undefined): Locale {
+  const wanted = (header ?? "")
+    .split(",")
+    .map((part) => {
+      const [tag, ...params] = part.trim().toLowerCase().split(";");
+      const q = params.map((p) => /^\s*q=([\d.]+)\s*$/.exec(p)?.[1]).find(Boolean);
+      return { locale: tag.split("-")[0], q: q === undefined ? 1 : Number(q) };
+    })
+    .filter((part) => part.q > 0)
+    .sort((a, b) => b.q - a.q);
+  return wanted.map((part) => part.locale).find(isLocale) ?? DEFAULT_LOCALE;
+}
+
 /** A site path for this language: href("de", "/create") is "/de/create", English stays "/create". */
 export function href(locale: Locale, path: string): string {
   const clean = path.startsWith("/") ? path : `/${path}`;

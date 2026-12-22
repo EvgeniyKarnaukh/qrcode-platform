@@ -136,6 +136,11 @@ export default async function PrivacyPage() {
         Only with advertising consent, after a purchase we store one small note in your browser&rsquo;s local
         storage with the payment session reference, so the same purchase is not reported to Google twice.
       </p>
+      <p>
+        When you go to payment for a code, your browser keeps a copy of what you typed in that tab&rsquo;s session
+        storage, so that canceling the payment does not lose it. The copy stays in your browser and is deleted after
+        the purchase or when you close the tab.
+      </p>
 
       <h2 id="breaches">If something goes wrong</h2>
       <p>

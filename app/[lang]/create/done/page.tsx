@@ -15,6 +15,7 @@ import { parseQrStyle } from "@/modules/qr-render";
 import { CodePicture } from "@/app/_components/code-picture";
 import { buttonPrimary, buttonSecondary, SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
 import { requestOrigin } from "@/app/_lib/origin";
+import { ClearDraft } from "../clear-draft";
 
 export function generateMetadata() {
   return seoMetadata("/create/done");
@@ -83,6 +84,7 @@ async function Result({ searchParams }: { searchParams: PageProps<"/[lang]/creat
   const { link, qrText } = shortLinkPartsFor(await requestOrigin(), code.slug);
   return (
     <div className="flex flex-col gap-8" data-testid="code-ready" data-slug={code.slug}>
+      <ClearDraft />
       {value !== null && <PurchaseConversion sessionId={sessionId} value={value} />}
       <div className="flex flex-col gap-3">
         <p className="w-fit rounded-full bg-evergreen-soft px-3 py-1 text-sm font-semibold text-evergreen-deep">

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState, useState } from "react";
+import { useActionState, useMemo, useState, useSyncExternalStore } from "react";
 import { format, formatParts, href, plural, type Locale } from "@/modules/i18n";
 import type en from "@/messages/site/en";
 import type { Messages } from "@/modules/i18n";
@@ -15,6 +15,7 @@ import type { GeneratorMessages } from "@/messages/generator";
 import { EMPTY_INPUT, getOutcome, KINDS, type GeneratorInput, type Kind } from "@/app/_components/generator/kinds";
 import { issueText, TypeForm } from "@/app/_components/generator/type-forms";
 import type { ContentIssue } from "./actions";
+import { parseDraft, readDraft, saveDraft, type CreateDraft } from "./draft";
 
 /** Fields of one kind only, so the server never gets the others. */
 const contentJson = (kind: Kind, input: GeneratorInput) => JSON.stringify(kind === "website" ? {} : { [kind]: input[kind] });
@@ -34,15 +35,7 @@ export interface CreditOption {
   t: Pick<PacksMessages["credits"], "useCredit" | "making" | "errors"> & { destination: PacksMessages["bulk"]["form"]["destination"] };
 }
 
-export function CreateForm({
-  price,
-  copy,
-  locale,
-  styleMessages,
-  sampleText,
-  credits,
-  generator,
-}: {
+interface CreateFormProps {
   price: string;
   copy: SiteMessages["formUi"];
   locale: Locale;
@@ -51,9 +44,29 @@ export function CreateForm({
   credits?: CreditOption;
   /** Kinds and fields of the free generator, reused for paid non-link codes (ADR 0012). */
   generator: GeneratorMessages;
-}) {
-  const [kind, setKind] = useState<Kind>("website");
-  const [input, setInput] = useState<GeneratorInput>(EMPTY_INPUT);
+}
+
+const noSubscription = () => () => {};
+
+/** Back from a canceled payment, the form opens with everything the buyer had typed. */
+export function CreateForm(props: CreateFormProps) {
+  const raw = useSyncExternalStore(noSubscription, readDraft, () => null);
+  const draft = useMemo(() => parseDraft(raw), [raw]);
+  return <Fields key={draft ? "draft" : "empty"} {...props} draft={draft} />;
+}
+
+function Fields({
+  price,
+  copy,
+  locale,
+  styleMessages,
+  sampleText,
+  credits,
+  generator,
+  draft,
+}: CreateFormProps & { draft: CreateDraft | null }) {
+  const [kind, setKind] = useState<Kind>(draft?.kind ?? "website");
+  const [input, setInput] = useState<GeneratorInput>(draft?.input ?? EMPTY_INPUT);
   const outcome = kind === "website" ? null : getOutcome(kind, input);
   const [paid, action, pending] = useActionState<CreateState, FormData>(startCheckout, {});
   const [credit, creditAction, creditPending] = useActionState<CreditState, FormData>(createWithCredit, {});
@@ -62,7 +75,7 @@ export function CreateForm({
   const state = creditError ? { error: creditError, destination: credit.destination, name: credit.name } : paid;
   const contentIssue = contentIssueText(credit.contentIssue ?? paid.contentIssue, generator, copy.contentErrors);
   return (
-    <form action={action} className="flex flex-col gap-5" noValidate>
+    <form action={action} onSubmit={(event) => saveDraft(new FormData(event.currentTarget), input)} className="flex flex-col gap-5" noValidate>
       <input type="hidden" name="lang" value={locale} />
       <fieldset className="flex flex-col gap-2.5">
         <legend className="mb-2.5 text-sm font-medium">{generator.kindLegend}</legend>
@@ -108,7 +121,7 @@ export function CreateForm({
           autoComplete="url"
           required
           placeholder="https://yourcafe.com/menu"
-          defaultValue={state.destination}
+          defaultValue={state.destination ?? draft?.destination}
           aria-invalid={Boolean(state.error)}
           aria-describedby="destination-help"
           className={inputClass}
@@ -132,13 +145,13 @@ export function CreateForm({
           name="name"
           maxLength={120}
           placeholder={copy.example}
-          defaultValue={state.name}
+          defaultValue={state.name ?? draft?.name}
           className={inputClass}
         />
         <span className="text-sm text-muted">{copy.private}</span>
       </div>
       <div className="border-t border-line pt-5">
-        <CodeStyleField name="style" sampleText={sampleText} t={styleMessages} note={styleMessages.sampleNote} />
+        <CodeStyleField name="style" sampleText={sampleText} t={styleMessages} initial={draft?.style} note={styleMessages.sampleNote} />
       </div>
       <div className="flex flex-col gap-2">
         <label className="flex items-start gap-3 text-[15px] leading-snug text-ink-soft">

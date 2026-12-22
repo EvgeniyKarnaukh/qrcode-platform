@@ -51,7 +51,7 @@ export async function switchAccountAction(accountId: string): Promise<WorkspaceA
 export async function inviteMemberAction(_prev: WorkspaceActionState, form: FormData): Promise<WorkspaceActionState> {
   const context = await account();
   if (!context) return signedOut();
-  return done(await inviteMember(context, { email: form.get("email"), role: form.get("role") }));
+  return done(await inviteMember(context, { email: form.get("email"), role: form.get("role"), locale: await actionLocale() }));
 }
 
 export async function changeMemberRoleAction(memberId: string, role: string): Promise<WorkspaceActionState> {
@@ -98,7 +98,7 @@ export async function assignCodeToClientAction(codeId: string, clientId: string 
 export async function startTransferAction(codeId: string, _prev: WorkspaceActionState, form: FormData): Promise<WorkspaceActionState> {
   const context = await account();
   if (!context) return signedOut();
-  return done(await startTransfer(context, { codeId, toEmail: form.get("email") }));
+  return done(await startTransfer(context, { codeId, toEmail: form.get("email"), locale: await actionLocale() }));
 }
 
 export async function cancelTransferAction(transferId: string): Promise<WorkspaceActionState> {
