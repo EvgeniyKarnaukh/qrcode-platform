@@ -163,9 +163,24 @@ How to read it:
   5. Report lists the URL set to check in Google's Rich Results Test after deploy.
 
 ### C-05 · Languages, part 2
-- **Owner:** codex · **Status:** ready · **Plan:** Т21 · **Due:** 24 Dec
+- **Owner:** codex · **Status:** ready · **Plan:** Т21 · **Due:** 27 Dec (moved from 24 Dec)
 - Same rules and criteria as C-02 for Italian, Portuguese, Dutch, Polish, Ukrainian, Turkish.
   `LOCALES` ends as the 10 approved languages.
+- **Review of draft #43 (Claude):** right call not to ship the M2M100 drafts. New plan:
+  1. **Translate the catalogs yourself**, as you did for de/fr/es in C-02. Do not use an offline or
+     online machine-translation engine. Legal page bodies stay English (ADR 0005); only the
+     binding-English notice is translated.
+  2. **One language per PR, in this order: it, pt, nl, pl, uk, tr.** Branch `codex/C-05-<lang>`,
+     PR title `C-05-<lang>: <Language>`. Each PR adds all namespaces for that one language and
+     registers only that locale. Start the next language only after the previous PR is merged.
+  3. In the `it` PR first add `docs/i18n/glossary.md`: one row per key term (permanent code, pack,
+     credit, short link, archive, refund, withdrawal, VAT, Business, Agency, scan, dashboard "My
+     codes") with the chosen word in each of the 9 languages, and reuse it in every later PR.
+  4. Self-check before opening each PR: placeholders, numbers, prices, refund and withdrawal
+     wording, the paid-code promise and its three exceptions, help steps match the real UI labels.
+     List any string you are unsure of in the report under "Questions for Claude".
+  5. Founder proofreads `uk` (native speaker); Claude reviews each PR by sampling the risky strings.
+- Draft #43 is closed; its report stays in the branch history.
 
 ### C-06 · FAQ page and help center
 - **Owner:** codex · **Status:** done (PR #42) · **Plan:** Т13 · **Due:** 25 Dec
