@@ -298,6 +298,10 @@ const tr = {
   "/dashboard/team": { title: "Ekip | Lifetime QR Code", description: "Hesabınızdaki ekip üyelerini yönetin." },
   "/dashboard/clients": { title: "Müşteriler | Lifetime QR Code", description: "Hesabınızdaki müşteri çalışma alanlarını yönetin." },
   "/dashboard/clients/[id]": { title: "Müşteri raporu | Lifetime QR Code", description: "Bir müşteri çalışma alanındaki kodları ve taramaları görün." },
+  "/gs1-digital-link-generator": {
+    "title": "Ücretsiz GS1 Digital Link QR kod oluşturucu",
+    "description": "Ambalaj için GS1 Digital Link QR kodu oluşturmak üzere GTIN’i ve web sitenizi girin. Ücretsiz, üyeliksiz. SVG, PNG veya PDF indirin."
+  },
 };
 
 export default tr;

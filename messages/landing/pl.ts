@@ -548,6 +548,54 @@ const pl = {
         },
       ],
     },
+    "gs1-digital-link-generator": {
+      kind: "gs1",
+      group: "use",
+      nav: "GS1 Digital Link",
+      title: "Generator GS1 Digital Link, za darmo i bez rejestracji",
+      description:
+        "Utwórz za darmo kod QR z GS1 Digital Link dla swojego produktu. Wpisz GTIN i adres strony, a potem pobierz SVG, PNG lub PDF na opakowanie.",
+      h1: "Darmowy generator kodów QR GS1 Digital Link",
+      intro: "Umieść numer produktu w kodzie QR, który telefony otwierają jako stronę internetową, a przystosowane kasy odczytują jak kod kreskowy.",
+      steps: [
+        "Wpisz numer spod kodu kreskowego produktu (GTIN) i adres swojej strony.",
+        "Otwórz link i sprawdź, czy Twoja strona pokazuje właściwą treść.",
+        "Pobierz SVG lub PDF dla projektanta opakowań i sprawdź wydrukowaną próbkę.",
+      ],
+      sections: [
+        {
+          heading: "Jeden kod dla klientów i dla kasy",
+          paragraphs: [
+            "GS1 Digital Link to zwykły adres internetowy, w którym numer produktu jest zapisany w ustalony, standardowy sposób. Telefon otwiera stronę. Przystosowana do tego kasa odczytuje numer.",
+            "GS1 i partnerzy tej organizacji chcą, aby sklepy na całym świecie odczytywały te kody do końca 2027 roku. Wiele kas jeszcze tego nie potrafi, dlatego zostaw na opakowaniu zwykły kod kreskowy i zapytaj sklepy, w których sprzedajesz, zanim go usuniesz.",
+          ],
+        },
+        {
+          heading: "Twoja domena, Twój link",
+          paragraphs: [
+            "Link korzysta z Twojej strony, więc kod nie zależy od nas. To Twoja strona decyduje, co się wyświetla, i tę treść możesz zmienić także po wydruku. Samego adresu zmienić się nie da, dlatego zachowaj domenę.",
+          ],
+        },
+      ],
+      faq: [
+        {
+          q: "Skąd wziąć GTIN?",
+          a: "Z organizacji GS1 w swoim kraju. Jeśli produkt ma już kod kreskowy, GTIN to numer pod nim. My nie nadajemy ani nie sprzedajemy numerów.",
+        },
+        {
+          q: "Co, jeśli nie mam strony internetowej?",
+          a: "Potrzebna jest domena, która otworzy link. GS1 też taką prowadzi: id.gs1.org. Przed drukiem zapytaj organizację GS1 w swoim kraju, czy Twój produkt może się tam otwierać.",
+        },
+        {
+          q: "Czy Wasz stały kod to GS1 Digital Link?",
+          a: "Obecnie nie. Stały kod zawiera nasz krótki link, bez numeru produktu. Klienci mogą go zeskanować, ale kasa nie odczyta z niego produktu.",
+        },
+        {
+          q: "Jak sprawdzacie link?",
+          a: "Sprawdzamy ostatnią cyfrę numeru i tworzymy link zgodnie ze standardem GS1. W naszych testach linki przechodzą przez walidator open source opublikowany przez GS1. Nie jesteśmy powiązani z GS1.",
+        },
+      ],
+    },
     "qr-code-for-events": {
       kind: "website",
       group: "use",

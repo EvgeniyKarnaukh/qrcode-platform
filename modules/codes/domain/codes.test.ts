@@ -1,5 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { IDS_PER_REQUEST, inChunks } from "./chunks.ts";
 import { createRandomSlug, getSlugIssue, normalizeSlug } from "./slug.ts";
 import { getDestinationIssue, normalizeHttpUrl } from "./destination.ts";
 import { normalizeName } from "./name.ts";
@@ -58,4 +59,13 @@ test("dynamic codes open only https and never hide the real host behind user@", 
   assert.equal(getDestinationIssue("https://example.com/menu"), null);
   assert.equal(getDestinationIssue("https://bank.ie@evil.example/login"), "credentials");
   assert.equal(getDestinationIssue("https://user:pass@example.com"), "credentials");
+});
+
+test("long id lists are sent in parts, results stay in order, and an error is not swallowed", async () => {
+  const ids = Array.from({ length: 1000 }, (_, i) => i);
+  const sizes: number[] = [];
+  const back = await inChunks(ids, async (part) => (sizes.push(part.length), part));
+  assert.deepEqual(back, ids);
+  assert.deepEqual(sizes, Array(10).fill(IDS_PER_REQUEST));
+  await assert.rejects(inChunks(ids, async (part) => (part.includes(450) ? Promise.reject(new Error("part 5")) : part)), /part 5/);
 });

@@ -94,8 +94,8 @@ const nl = {
     correctCodes: {
       title: "Technisch correcte codes",
       text: "Gemaakt volgens de norm ISO/IEC 18004 met sterke foutcorrectie, en een contrastcontrole voordat je downloadt.",
-      now: "Codes volgen ISO/IEC 18004 met foutcorrectieniveau Q en een volledige witte rand, en de generator waarschuwt bij zwak contrast.",
-      next: "Een leesbaarheidscontrole voor codes met een eigen stijl, en GS1 Digital Link voor producten.",
+      now: "Codes volgen ISO/IEC 18004 met foutcorrectieniveau Q en een volledige witte rand. De generator waarschuwt bij zwak contrast en controleert of een code met een eigen stijl nog leesbaar is. Een gratis tool maakt codes met GS1 Digital Link voor producten.",
+      next: "",
     },
     humanSupport: {
       title: "Ondersteuning door een mens",

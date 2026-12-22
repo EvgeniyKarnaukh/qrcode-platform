@@ -1,6 +1,7 @@
 import "server-only";
 import { optionalEnv, serviceSupabase } from "@/modules/core/server";
 import {
+  lookupEach,
   parseSafeBrowsingResponse,
   parseWebRiskResponse,
   safeBrowsingRequestBody,
@@ -26,7 +27,10 @@ export const isLinkCheckConfigured = () => provider() !== null;
  * customer from saving a code, so failures come back as `error` and the daily
  * recheck tries again.
  */
-export async function lookupLinks(urls: string[]): Promise<Map<string, LinkVerdict>> {
+export async function lookupLinks(
+  urls: string[],
+  { concurrency = 10, budgetMs }: { concurrency?: number; budgetMs?: number } = {},
+): Promise<Map<string, LinkVerdict>> {
   const p = provider();
   const result = new Map<string, LinkVerdict>();
   if (!p) {
@@ -35,12 +39,7 @@ export async function lookupLinks(urls: string[]): Promise<Map<string, LinkVerdi
   }
   if (p.name === "web-risk") {
     // uris:search takes one url per call; run a few at a time.
-    for (let i = 0; i < urls.length; i += 10) {
-      const chunk = urls.slice(i, i + 10);
-      const verdicts = await Promise.all(chunk.map((u) => webRiskLookup(u, p.key)));
-      chunk.forEach((u, j) => result.set(u, verdicts[j]));
-    }
-    return result;
+    return lookupEach(urls, (u) => webRiskLookup(u, p.key), { concurrency, budgetMs });
   }
   for (let i = 0; i < urls.length; i += 500) {
     const chunk = urls.slice(i, i + 500);
@@ -85,6 +84,13 @@ export async function checkDestination(
   const verdict = (await lookupLinks([url])).get(url) ?? { verdict: "skipped" };
   await recordChecks([{ url, codeId, verdict }], context);
   return verdict;
+}
+
+/** checkDestination for a whole list: the same question per link, and one database write for all answers. */
+export async function checkDestinations(urls: string[], context: CheckContext): Promise<Map<string, LinkVerdict>> {
+  const verdicts = await lookupLinks([...new Set(urls)], { concurrency: 25, budgetMs: 20_000 });
+  await recordChecks([...verdicts].map(([url, verdict]) => ({ url, codeId: null, verdict })), context);
+  return verdicts;
 }
 
 export async function recordChecks(

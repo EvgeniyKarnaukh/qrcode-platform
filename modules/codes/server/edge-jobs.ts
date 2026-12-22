@@ -2,6 +2,7 @@ import "server-only";
 import { alertOps, serviceSupabase } from "@/modules/core/server";
 import { QUEUE_ALERT_ATTEMPTS, planReconcile, queueBackoffMinutes, type RedirectRecord } from "@/modules/redirect";
 import { isEdgeConfigured, listEdgeRecords, stampEdgeHealth, writeRedirectRecords } from "@/modules/redirect/server";
+import { inChunks } from "../domain/chunks.ts";
 import { COLUMNS, fromRow, toRedirectRecord, type Code, type CodeRow } from "./repository.ts";
 
 /**
@@ -41,23 +42,61 @@ export async function syncEdge(code: Code): Promise<boolean> {
   return true;
 }
 
+/**
+ * syncEdge for many codes made together (a tender batch of 1,000): one bulk KV write instead of
+ * one request per code, which would take minutes and hit Cloudflare's API rate limit. Same
+ * guarantees: what fails goes to the retry queue, and a code edited meanwhile is written again.
+ */
+export async function syncEdgeMany(codes: Code[]): Promise<void> {
+  if (!isEdgeConfigured()) return;
+  for (let i = 0; i < codes.length; i += 1000) {
+    const chunk = codes.slice(i, i + 1000);
+    const entries = chunk.flatMap((code) => {
+      const record = toRedirectRecord(code);
+      return record ? [{ slug: code.slug, record }] : [];
+    });
+    try {
+      const result = await writeRedirectRecords(entries);
+      if (!result.ok) await enqueueMany(result.failedSlugs, result.error);
+      const written = new Map(chunk.map((code) => [code.id, code.updatedAt]));
+      for (const latest of await readByIds([...written.keys()])) {
+        if (latest.updatedAt !== written.get(latest.id)) await syncEdge(latest);
+      }
+    } catch (error) {
+      await enqueueMany(entries.map((e) => e.slug), error instanceof Error ? error.message : String(error));
+    }
+  }
+}
+
+async function readByIds(ids: string[]): Promise<Code[]> {
+  const rows = await inChunks(ids, async (chunk) => {
+    const { data, error } = await db().from("codes").select(COLUMNS).in("id", chunk).returns<CodeRow[]>();
+    if (error) throw new Error(error.message);
+    return data ?? [];
+  });
+  return rows.map(fromRow);
+}
+
 async function readBySlug(slug: string): Promise<Code | null> {
   const { data, error } = await db().from("codes").select(COLUMNS).eq("slug", slug).maybeSingle<CodeRow>();
   if (error) throw new Error(error.message);
   return data ? fromRow(data) : null;
 }
 
-async function enqueue(slug: string, error: string) {
+const enqueue = (slug: string, error: string) => enqueueMany([slug], error);
+
+async function enqueueMany(slugs: string[], error: string) {
+  if (slugs.length === 0) return;
   const { error: dbError } = await db()
     .from("code_edge_sync_queue")
     .upsert(
-      { slug, last_error: error.slice(0, 500), next_attempt_at: minutesFromNow(1) },
+      slugs.map((slug) => ({ slug, last_error: error.slice(0, 500), next_attempt_at: minutesFromNow(1) })),
       { onConflict: "slug", ignoreDuplicates: false },
     );
   if (dbError) {
     await alertOps(
       "Edge sync: could not queue a failed KV write",
-      `Code ${slug}: KV write failed (${error}) and the retry queue is unreachable (${dbError.message}). The daily reconciliation will repair it.`,
+      `${slugs.length === 1 ? "Code" : `${slugs.length} codes, from`} ${slugs[0]}: KV write failed (${error}) and the retry queue is unreachable (${dbError.message}). The daily reconciliation will repair it.`,
     );
   }
 }

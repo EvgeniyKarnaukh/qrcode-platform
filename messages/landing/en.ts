@@ -12,7 +12,7 @@ export interface LandingSection {
 
 export interface LandingContent {
   /** Generator kind the page opens with. */
-  kind: "website" | "wifi" | "contact" | "whatsapp" | "text" | "email" | "phone" | "sms" | "location";
+  kind: "website" | "wifi" | "contact" | "whatsapp" | "text" | "email" | "phone" | "sms" | "location" | "gs1";
   group: "type" | "use";
   /** Short name for links and breadcrumbs. */
   nav: string;
@@ -574,6 +574,54 @@ const en = {
         {
           q: "We have many products. Is there a volume price?",
           a: "Yes. Packs of 10 and 50 permanent codes, with bulk creation and CSV import.",
+        },
+      ],
+    },
+    "gs1-digital-link-generator": {
+      kind: "gs1",
+      group: "use",
+      nav: "GS1 Digital Link",
+      title: "GS1 Digital Link generator, free, no sign-up",
+      description:
+        "Make a QR code with a GS1 Digital Link for your product, free. Enter the GTIN and your website, check the digits, and download SVG, PNG or PDF for packaging.",
+      h1: "Free GS1 Digital Link QR code generator",
+      intro: "Put your product number in a QR code that phones open as a web page and prepared checkouts read as a barcode.",
+      steps: [
+        "Type the number under your product's barcode (the GTIN) and your website.",
+        "Open the link to check that your website shows the right page.",
+        "Download SVG or PDF for your packaging designer, and test a printed sample.",
+      ],
+      sections: [
+        {
+          heading: "One code for shoppers and checkouts",
+          paragraphs: [
+            "A GS1 Digital Link is a normal web address with the product number written in it in a standard way. A phone opens the page. A checkout prepared for it reads the number.",
+            "GS1 and its partners want shops around the world to read these codes by the end of 2027. Many checkouts cannot do it yet, so keep the usual barcode on the pack, and ask the shops you sell in before you remove it.",
+          ],
+        },
+        {
+          heading: "Your domain, your link",
+          paragraphs: [
+            "The link uses your own website, so the code does not depend on us. Your site decides what the page shows, and you can change that page after printing. The address itself cannot change, so keep the domain.",
+          ],
+        },
+      ],
+      faq: [
+        {
+          q: "Where do I get a GTIN?",
+          a: "From the GS1 organisation in your country. If your product already has a barcode, the GTIN is the number under it. We do not issue or sell numbers.",
+        },
+        {
+          q: "What if I do not have a website?",
+          a: "You need a domain that opens the link. GS1 runs one too, id.gs1.org. Ask your local GS1 organisation whether your product can be opened there before you print.",
+        },
+        {
+          q: "Is a permanent code from you a GS1 Digital Link?",
+          a: "Not today. A permanent code holds our short link, without the product number. Shoppers can scan it, but a checkout cannot read the product from it.",
+        },
+        {
+          q: "How do you check the link?",
+          a: "We check the last digit of the number and build the link by the GS1 standard. Our tests run the links through the open-source validator published by GS1. We are not affiliated with GS1.",
         },
       ],
     },

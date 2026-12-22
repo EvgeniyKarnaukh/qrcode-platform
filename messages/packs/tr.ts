@@ -75,7 +75,7 @@ const tr = {
       listHelp: "Bağlantıdan önce virgül veya sekmeyle ayrılmış bir ad ekleyin ya da bir tablodan iki sütun yapıştırın.",
       lines: { one: "{count} satır.", other: "{count} satır." },
       fileLabel: "Veya bir CSV dosyası yükleyin",
-      fileHelp: "url veya link adlı bir sütun ve isteğe bağlı name sütunu. Excel ve Google E-Tablolar dışa aktarımları çalışır. En fazla 500 satır.",
+      fileHelp: "url veya link adlı bir sütun ve isteğe bağlı name sütunu. Excel ve Google E-Tablolar dışa aktarımları çalışır. En fazla 1000 satır.",
       fileChosen: "Yukarıdaki liste yerine {file} kullanılacak.",
       submit: "Kodları oluştur",
       making: "Kodlarınız oluşturuluyor…",
@@ -84,10 +84,10 @@ const tr = {
       rowProblemEmpty: "{line}. satır: {problem}",
       errors: {
         "signed-out": "Oturumunuz sona erdi. Tekrar giriş yapın.",
-        "file-too-big": "Bu dosya çok büyük. En fazla 500 satır yükleyin.",
+        "file-too-big": "Bu dosya çok büyük. En fazla 1000 satır yükleyin.",
         failed: "Kodları oluşturamadık. Kredi kullanılmadı. Lütfen tekrar deneyin.",
         empty: "Her satırda bir tane olacak şekilde en az bir bağlantı ekleyin veya CSV dosyası yükleyin.",
-        "too-many-rows": "Bu 500 koddan fazla. Listeyi bölün ve parçalar halinde oluşturun.",
+        "too-many-rows": "Bu 1000 koddan fazla. Listeyi bölün ve parçalar halinde oluşturun.",
         "no-link-column": "Bağlantı sütununu bulamadık. Adını url veya link yapın ya da her satıra bir bağlantı koyun.",
         "not-enough-credits": "Bu liste için {needed} kredi gerekiyor, sizde {balance} var. Paket satın alın veya listeyi kısaltın.",
         "invalid-rows": {

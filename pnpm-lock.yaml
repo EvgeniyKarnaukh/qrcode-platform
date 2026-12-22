@@ -57,6 +57,9 @@ importers:
       eslint-config-next:
         specifier: 16.4.6
         version: 16.4.6(@typescript-eslint/parser@8.74.0(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3)
+      gs1encoder:
+        specifier: 1.4.1
+        version: 1.4.1
       tailwindcss:
         specifier: 4.3.3
         version: 4.3.3
@@ -1737,6 +1740,10 @@ packages:
 
   graceful-fs@4.2.12:
     resolution: {integrity: sha512-iuyGF2E4oafQfPsRrG2wtY2ILupMhvtdrhzrxB+0VcjsPpSPttpfYdjnGFGsTi5MaJFjI1jOKHPQ6UTbTj9TAw==}
+
+  gs1encoder@1.4.1:
+    resolution: {integrity: sha512-wiLHo41Jg5o3gPFOoNgv0zy6DVzMeTLq2x/9ue+0PRt6GoDqgfbSIMFpxzq8GcfVOyGRU9b7czhGK2GP4V58vQ==}
+    engines: {node: '>= 14', npm: '>= 6'}
 
   has-bigints@1.1.0:
     resolution: {integrity: sha512-R3pbpkcIqv2Pm3dUwgjclDRVmWpTJW2DcMzcIhEXEx1oh/CEMObMm3KLmRJOdvhM7o4uQBnwr8pzRK2sJWIqfg==}
@@ -4301,6 +4308,8 @@ snapshots:
   gopd@1.2.0: {}
 
   graceful-fs@4.2.12: {}
+
+  gs1encoder@1.4.1: {}
 
   has-bigints@1.1.0: {}
 

@@ -115,8 +115,8 @@ const copy = {
       summary: "Hesap kredileriyle birden çok kalıcı web sitesi kodu oluşturun.",
       steps: [
         "Giriş yapın ve Kodlarım bölümünde Toplu oluştur’u seçin.",
-        "url veya link sütunu ve isteğe bağlı name sütunu olan, en fazla 500 satırlık bir CSV yükleyin ya da her satıra bir bağlantı yapıştırın. Her bağlantı HTTPS olmalıdır.",
-        "Satır başına bir krediniz olduğunu kontrol edin ve Kodları oluştur’u seçin. Bildirilen satırları düzeltip yeniden gönderin. SVG dosyalarını ve bağlantı tablosunu içeren ZIP’i indirin.",
+        "url veya link sütunu ve isteğe bağlı name sütunu olan, en fazla 1000 satırlık bir CSV yükleyin ya da her satıra bir bağlantı yapıştırın. Her bağlantı HTTPS olmalıdır.",
+        "Satır başına bir krediniz olduğunu kontrol edin ve Kodları oluştur’u seçin. Bildirilen satırları düzeltip yeniden gönderin. SVG ve PNG görsellerini, bağlantı tablosunu ve PDF raporunu içeren ZIP’i indirin.",
       ],
     },
     "find-codes": {

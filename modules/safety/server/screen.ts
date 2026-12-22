@@ -1,5 +1,5 @@
 import "server-only";
-import { checkDestination, type CheckContext } from "./link-check.ts";
+import { checkDestination, checkDestinations, type CheckContext } from "./link-check.ts";
 
 export type ScreenResult = { allowed: true } | { allowed: false; threats: string[] };
 
@@ -11,4 +11,10 @@ export type ScreenResult = { allowed: true } | { allowed: false; threats: string
 export async function screenDestination(url: string, context: CheckContext, codeId: string | null = null): Promise<ScreenResult> {
   const verdict = await checkDestination(url, context, codeId);
   return verdict.verdict === "unsafe" ? { allowed: false, threats: verdict.threats } : { allowed: true };
+}
+
+/** The same gate for a list of links. Returns the ones Google confirms as dangerous. */
+export async function unsafeDestinations(urls: string[], context: CheckContext): Promise<Set<string>> {
+  const verdicts = await checkDestinations(urls, context);
+  return new Set([...verdicts].filter(([, v]) => v.verdict === "unsafe").map(([url]) => url));
 }

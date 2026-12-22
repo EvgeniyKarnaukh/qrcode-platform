@@ -298,6 +298,10 @@ const nl = {
     title: "Merkstijlen | Lifetime QR Code",
     description: "Beheer opgeslagen merkstijlen voor QR-codes in je account.",
   },
+  "/gs1-digital-link-generator": {
+    "title": "Gratis QR-codegenerator voor GS1 Digital Link",
+    "description": "Vul een GTIN en je website in en maak een QR-code met GS1 Digital Link voor verpakkingen. Gratis, zonder account. Download SVG, PNG of PDF."
+  },
 };
 
 export default nl;

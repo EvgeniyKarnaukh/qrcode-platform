@@ -7,6 +7,7 @@ import {
   edgeMetadataFor,
   inlineBackoffMs,
   isRetryableStatus,
+  unsuccessfulKeys,
   type EdgeMetadata,
 } from "../domain/edge-sync.ts";
 
@@ -16,7 +17,10 @@ import {
  * queues what still fails, and the daily reconciliation repairs anything left.
  */
 
-export type EdgeWriteResult = { ok: true } | { ok: false; error: string; retryable: boolean };
+export type EdgeWriteResult =
+  | { ok: true }
+  /** `failedSlugs`: the records that were not written. The others are in KV. */
+  | { ok: false; error: string; retryable: boolean; failedSlugs: string[] };
 
 interface KvConfig {
   base: string;
@@ -54,29 +58,34 @@ export async function writeRedirectRecords(
   entries: ReadonlyArray<{ slug: string; record: RedirectRecord }>,
 ): Promise<EdgeWriteResult> {
   const cfg = kvConfig();
-  if (!cfg) return { ok: false, error: "edge not configured", retryable: false };
-  if (entries.length === 0) return { ok: true };
+  if (!cfg) return { ok: false, error: "edge not configured", retryable: false, failedSlugs: entries.map((e) => e.slug) };
 
-  const body = JSON.stringify(
-    entries.map(({ slug, record }) => ({
-      key: kvKeyForSlug(slug),
-      value: JSON.stringify(record),
-      metadata: edgeMetadataFor(record),
-    })),
-  );
-
-  let last: EdgeWriteResult = { ok: false, error: "not tried", retryable: true };
-  for (let attempt = 1; attempt <= KV_WRITE_ATTEMPTS; attempt++) {
+  let left = entries;
+  let error = "not tried";
+  let retryable = true;
+  for (let attempt = 1; attempt <= KV_WRITE_ATTEMPTS && left.length > 0 && retryable; attempt++) {
     await sleep(inlineBackoffMs(attempt));
+    const body = JSON.stringify(
+      left.map(({ slug, record }) => ({
+        key: kvKeyForSlug(slug),
+        value: JSON.stringify(record),
+        metadata: edgeMetadataFor(record),
+      })),
+    );
     const res = await kvFetch(cfg, "/bulk", { method: "PUT", body });
-    if (res instanceof Response && res.ok) return { ok: true };
-    const status = res.status;
-    const error = res instanceof Response ? `HTTP ${status}` : res.error;
-    last = { ok: false, error, retryable: isRetryableStatus(status) };
-    if (!last.retryable) break;
+    if (res instanceof Response && res.ok) {
+      // A bulk write can succeed for most keys and name the ones it could not store.
+      const failed = unsuccessfulKeys(await res.json().catch(() => null));
+      left = left.filter(({ slug }) => failed.has(kvKeyForSlug(slug)));
+      error = `${left.length} key(s) not stored`;
+    } else {
+      error = res instanceof Response ? `HTTP ${res.status}` : res.error;
+      retryable = isRetryableStatus(res.status);
+    }
   }
-  console.error(`[redirect] KV write of ${entries.length} record(s) failed: ${last.ok ? "" : last.error}`);
-  return last;
+  if (left.length === 0) return { ok: true };
+  console.error(`[redirect] KV write of ${left.length} record(s) failed: ${error}`);
+  return { ok: false, error, retryable, failedSlugs: left.map((e) => e.slug) };
 }
 
 export const publishRedirectRecord = (slug: string, record: RedirectRecord) =>

@@ -7,9 +7,13 @@ import { getAccountContext, hasPermission } from "@/modules/workspaces/server";
 import teamCopy from "@/messages/dashboard-team";
 import { creditBalance } from "@/modules/billing/server";
 import { finishCodesPaidWithCredits } from "@/modules/bulk/server";
-import { formatParts, plural, type Locale } from "@/modules/i18n";
+import { countCodesInBatch, listRecentBatches } from "@/modules/codes/server";
+import { formatDate, formatParts, plural, type Locale } from "@/modules/i18n";
 import { getHref, getLocale, getMessages } from "@/modules/i18n/server";
 import messages, { type PacksMessages } from "@/messages/packs";
+import reportCopy from "@/messages/bulk-report";
+import { REPORT_NAME_MAX } from "@/app/_lib/bulk-report";
+import { inputClass } from "@/app/_components/chrome-classes";
 import { buttonPrimary, buttonSecondary, navLinkClass, SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
 import { BulkForm } from "./bulk-form";
 
@@ -63,28 +67,49 @@ async function Content({
   const account = await getAccountContext(user.id, user.email);
   const team = await getMessages(teamCopy);
   if (!hasPermission(account, "codes.create")) return <p data-testid="bulk-not-allowed" role="alert">{team.notAllowed}</p>;
-  const { batch, made } = await searchParams;
+  const { batch } = await searchParams;
   await finishCodesPaidWithCredits(account.accountId);
   const balance = await creditBalance(account.accountId);
   const batchId = typeof batch === "string" && UUID.test(batch) ? batch : null;
-  const madeCount = Number(typeof made === "string" ? made : 0) || 0;
+  const [{ download: d }, batchCount, batches] = await Promise.all([
+    getMessages(reportCopy),
+    batchId ? countCodesInBatch(account.accountId, batchId) : 0,
+    listRecentBatches(account.accountId),
+  ]);
+  const earlier = batches.filter((b) => b.batchId !== batchId);
 
   return (
     <>
-      {batchId ? (
-        <section className="flex flex-col gap-4 rounded-card border-2 border-evergreen bg-surface p-6">
-          <h2 className="text-xl font-semibold text-evergreen-deep">
-            {madeCount > 0 ? plural(locale, madeCount, t.readyTitle) : t.readyTitleUnknown}
-          </h2>
-          <p className="text-ink-soft">{t.readyBody}</p>
-          <div className="flex flex-wrap gap-3">
-            <a href={`${to("/dashboard/export")}?batch=${batchId}`} className={buttonPrimary} download>
-              {t.downloadZip}
-            </a>
-            <Link href={to("/dashboard")} className={buttonSecondary}>
-              {t.goToCodes}
-            </Link>
-          </div>
+      {batchId && batchCount > 0 ? (
+        <section data-testid="bulk-ready" data-count={batchCount} className="flex flex-col gap-4 rounded-card border-2 border-evergreen bg-surface p-6">
+          <h2 className="text-xl font-semibold text-evergreen-deep">{plural(locale, batchCount, t.readyTitle)}</h2>
+          <p className="text-ink-soft">{d.readyBody}</p>
+          <form action={to("/dashboard/export")} method="get" className="flex flex-col gap-4">
+            <input type="hidden" name="batch" value={batchId} />
+            <fieldset className="grid gap-4 sm:grid-cols-2" aria-describedby="report-help">
+              <legend className="mb-2 text-sm font-medium">{d.reportTitle}</legend>
+              <label className="flex flex-col gap-2 text-sm">
+                {d.project}
+                <input name="project" data-testid="report-project" maxLength={REPORT_NAME_MAX} autoComplete="off" className={inputClass} />
+              </label>
+              <label className="flex flex-col gap-2 text-sm">
+                {d.customer}
+                <input name="customer" data-testid="report-customer" maxLength={REPORT_NAME_MAX} autoComplete="off" className={inputClass} />
+              </label>
+              <p id="report-help" className="text-sm text-muted sm:col-span-2">{d.reportHelp}</p>
+            </fieldset>
+            <div className="flex flex-wrap gap-3">
+              <button type="submit" data-testid="download-batch-zip" className={buttonPrimary}>
+                {t.downloadZip}
+              </button>
+              <button type="submit" name="file" value="report" data-testid="download-batch-report" className={buttonSecondary}>
+                {d.reportOnly}
+              </button>
+              <Link href={to("/dashboard")} className={buttonSecondary}>
+                {t.goToCodes}
+              </Link>
+            </div>
+          </form>
         </section>
       ) : null}
 
@@ -103,6 +128,22 @@ async function Content({
       <div className="rounded-card border border-line bg-surface p-6 sm:p-8">
         <BulkForm balance={balance} locale={locale} t={t.form} notAllowed={team.notAllowed} />
       </div>
+
+      {earlier.length > 0 ? (
+        <section className="flex flex-col gap-3">
+          <h2 className="text-xl font-semibold">{d.earlier}</h2>
+          <p className="text-ink-soft">{d.earlierHelp}</p>
+          <ul data-testid="earlier-lists" className="flex flex-col gap-1">
+            {earlier.map((b) => (
+              <li key={b.batchId}>
+                <Link href={`${to("/dashboard/bulk")}?batch=${b.batchId}`} className="inline-flex min-h-11 items-center font-medium underline underline-offset-4">
+                  {plural(locale, b.count, d.list, { date: formatDate(locale, b.createdAt) })}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
     </>
   );
 }

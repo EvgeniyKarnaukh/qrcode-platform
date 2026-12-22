@@ -1,5 +1,5 @@
 /** codes (server only): storage of dynamic codes. Every write also updates the edge (KV). */
-export type { Code } from "./server/repository.ts";
+export type { Code, CodeBatch } from "./server/repository.ts";
 export {
   activatePaidCode,
   activatePaidCodes,
@@ -9,7 +9,9 @@ export {
   getCodeBySlug,
   listCodesForOwner,
   listCodesInBatch,
-  pendingCodeIds,
+  listRecentBatches,
+  countCodesInBatch,
+  unfinishedBatchCodeIds,
   restoreDisputedCode,
   stopCodeForPayment,
   toRedirectRecord,

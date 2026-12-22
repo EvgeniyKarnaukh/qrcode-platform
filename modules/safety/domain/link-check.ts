@@ -24,6 +24,31 @@ export const SAFE_BROWSING_THREAT_TYPES = [
   "POTENTIALLY_HARMFUL_APPLICATION",
 ] as const;
 
+/**
+ * Asks about each distinct url once, `concurrency` at a time, with the same `lookup` a single link
+ * gets, so a list and a single link always get the same verdict. Once `budgetMs` has passed, no new
+ * question is asked: the rest come back as `error`, like any Google outage (ADR 0007), and the daily
+ * recheck covers them. A slow Google can then never hang a customer's list for minutes.
+ */
+export async function lookupEach(
+  urls: string[],
+  lookup: (url: string) => Promise<LinkVerdict>,
+  { concurrency, budgetMs = Infinity }: { concurrency: number; budgetMs?: number },
+): Promise<Map<string, LinkVerdict>> {
+  const unique = [...new Set(urls)];
+  const result = new Map<string, LinkVerdict>();
+  const started = Date.now();
+  let next = 0;
+  async function worker() {
+    while (next < unique.length) {
+      const url = unique[next++];
+      result.set(url, Date.now() - started > budgetMs ? { verdict: "error", detail: "out of time" } : await lookup(url));
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(concurrency, unique.length) }, worker));
+  return result;
+}
+
 export function webRiskSearchUrl(uri: string, key: string): string {
   const params = new URLSearchParams();
   for (const t of WEB_RISK_THREAT_TYPES) params.append("threatTypes", t);

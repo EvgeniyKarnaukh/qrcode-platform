@@ -75,7 +75,7 @@ const es = {
       listHelp: "Añada un nombre antes del enlace, separado por una coma o un tabulador, o pegue dos columnas de una hoja de cálculo.",
       lines: { one: "{count} línea.", other: "{count} líneas." },
       fileLabel: "O suba un archivo CSV",
-      fileHelp: "Una columna llamada url o link y, si quiere, otra llamada name. Sirven los archivos exportados de Excel y de Hojas de cálculo de Google. Hasta 500 filas.",
+      fileHelp: "Una columna llamada url o link y, si quiere, otra llamada name. Sirven los archivos exportados de Excel y de Hojas de cálculo de Google. Hasta 1000 filas.",
       fileChosen: "Se usará {file} en lugar de la lista de arriba.",
       submit: "Crear códigos",
       making: "Creando sus códigos…",
@@ -84,10 +84,10 @@ const es = {
       rowProblemEmpty: "Línea {line}: {problem}",
       errors: {
         "signed-out": "Su sesión ha caducado. Inicie sesión de nuevo.",
-        "file-too-big": "Este archivo es demasiado grande. Suba 500 filas como máximo.",
+        "file-too-big": "Este archivo es demasiado grande. Suba 1000 filas como máximo.",
         failed: "No hemos podido crear los códigos. No se ha descontado ningún crédito. Inténtelo de nuevo.",
         empty: "Añada al menos un enlace, uno por línea, o suba un archivo CSV.",
-        "too-many-rows": "Son más de 500 códigos. Divida la lista y créelos por partes.",
+        "too-many-rows": "Son más de 1000 códigos. Divida la lista y créelos por partes.",
         "no-link-column": "No hemos encontrado ninguna columna de enlaces. Llámela url o link, o ponga un enlace por línea.",
         "not-enough-credits": "Esta lista necesita {needed} créditos y usted tiene {balance}. Compre un paquete o acorte la lista.",
         "invalid-rows": {

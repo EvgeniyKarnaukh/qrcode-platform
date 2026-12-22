@@ -115,8 +115,8 @@ const copy = {
       summary: "Maak meerdere permanente websitecodes met de credits op je account.",
       steps: [
         "Log in en kies In bulk maken in Mijn codes.",
-        "Upload een CSV met een kolom url of link en eventueel een kolom name, tot 500 rijen, of plak één link per regel. Elke link moet HTTPS zijn.",
-        "Controleer of je één credit per rij hebt en kies Codes maken. Verbeter gemelde rijen en verstuur opnieuw. Download de ZIP met SVG-bestanden en de spreadsheet met links.",
+        "Upload een CSV met een kolom url of link en eventueel een kolom name, tot 1000 rijen, of plak één link per regel. Elke link moet HTTPS zijn.",
+        "Controleer of je één credit per rij hebt en kies Codes maken. Verbeter gemelde rijen en verstuur opnieuw. Download de ZIP met SVG- en PNG-afbeeldingen, de spreadsheet met links en een PDF-rapport.",
       ],
     },
     "find-codes": {
