@@ -39,6 +39,7 @@ test("new paid content and API pages render translated copy", async ({ page }) =
     { lang: "es", help: "Al escanearlo, el código abre este contenido.", signIn: "Iniciar sesión", auth: "Autenticación" },
     { lang: "it", help: "Quando viene scansionato, il codice apre questo contenuto.", signIn: "Accedi", auth: "Autenticazione" },
     { lang: "pt", help: "Quando é lido, o código abre este conteúdo.", signIn: "Iniciar sessão", auth: "Autenticação" },
+    { lang: "nl", help: "Bij het scannen opent de code deze inhoud.", signIn: "Inloggen", auth: "Authenticatie" },
   ];
   for (const { lang, help, signIn, auth } of cases) {
     await page.goto(`/${lang}/create`);

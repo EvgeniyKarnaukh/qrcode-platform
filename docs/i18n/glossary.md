@@ -14,7 +14,7 @@ ZIP, CSV, JSON, API, Wi-Fi, vCard, Stripe, and prices in euros (€29 is never c
 | permanent code | dauerhafter Code | code permanent | código permanente | codice permanente | código permanente | permanente code | stały kod | постійний код | kalıcı kod |
 | static code | statischer Code | code statique | código estático | codice statico | código estático | statische code | kod statyczny | статичний код | statik kod |
 | pack | Paket | pack | paquete | pacchetto | pacote | pakket | pakiet | пакет | paket |
-| credit | Guthaben (1 Guthaben = 1 Code) | crédit | crédito | credito | crédito | tegoed | kredyt | кредит | kredi |
+| credit | Guthaben (1 Guthaben = 1 Code) | crédit | crédito | credito | crédito | credit | kredyt | кредит | kredi |
 | short link | Kurzlink | lien court | enlace corto | link breve | link curto | korte link | krótki link | коротке посилання | kısa bağlantı |
 | archive (verb) | archivieren | archiver | archivar | archiviare | arquivar | archiveren | archiwizować | архівувати | arşivlemek |
 | refund | Rückerstattung | remboursement | reembolso | rimborso | reembolso | terugbetaling | zwrot pieniędzy | повернення коштів | para iadesi |
