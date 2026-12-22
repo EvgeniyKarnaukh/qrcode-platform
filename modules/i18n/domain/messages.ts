@@ -4,6 +4,7 @@
  *   index.ts  export default defineMessages(en, { de: () => import("./de.ts") })
  * A translation may be partial: any missing key falls back to English, key by key.
  */
+import type { PluralForms } from "./format.ts";
 import { DEFAULT_LOCALE, type Locale } from "./locales.ts";
 
 /** Same shape as T, every key optional: what a translation file may contain. */
@@ -43,7 +44,17 @@ export function defineMessages<const T extends object>(
   };
 }
 
-/** Deep merge: objects merge key by key, strings and arrays from the translation replace English. */
+const PLURAL_CATEGORIES = new Set(["zero", "one", "two", "few", "many", "other"]);
+
+/** True for { one, other } style messages: every key is a CLDR plural category and "other" is there. */
+export function isPluralForms(value: object): value is PluralForms {
+  return "other" in value && Object.keys(value).every((key) => PLURAL_CATEGORIES.has(key));
+}
+
+/**
+ * Deep merge: objects merge key by key, strings and arrays from the translation replace English.
+ * Plural forms may have more categories than English (few and many in Polish), so those are kept.
+ */
 export function mergeFallback(base: unknown, override: unknown): unknown {
   if (override === undefined || override === null) return base;
   if (typeof base !== "object" || base === null || Array.isArray(base)) {
@@ -53,6 +64,9 @@ export function mergeFallback(base: unknown, override: unknown): unknown {
   const out: Record<string, unknown> = {};
   for (const [key, value] of Object.entries(base)) {
     out[key] = mergeFallback(value, (override as Record<string, unknown>)[key]);
+  }
+  if (isPluralForms(base) && isPluralForms(override)) {
+    for (const [key, value] of Object.entries(override)) out[key] ??= value;
   }
   return out;
 }
