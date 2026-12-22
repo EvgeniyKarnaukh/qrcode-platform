@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import Link from "next/link";
 import landingCatalog, { type LandingContent, type LandingMessages, type LandingSlug } from "@/messages/landing";
 import generatorCatalog from "@/messages/generator";
@@ -54,7 +55,14 @@ export async function LandingDirectory({ current }: { current?: LandingSlug }) {
   );
 }
 
-export async function LandingPage({ slug }: { slug: LandingSlug }) {
+export async function LandingPage({
+  slug,
+  generator: ownGenerator,
+}: {
+  slug: LandingSlug;
+  /** A page with its own tool. The paid code offer is left out: it would not produce this kind of code. */
+  generator?: ReactNode;
+}) {
   const [landing, generator, styleMessages, locale, to] = await Promise.all([
     getMessages(landingCatalog),
     getMessages(generatorCatalog),
@@ -79,7 +87,9 @@ export async function LandingPage({ slug }: { slug: LandingSlug }) {
 
       <main>
         <section className="mx-auto max-w-[1200px] px-6 pt-14 pb-18">
-          <FreeGenerator m={generator} styleMessages={styleMessages} createHref={to("/create")} initialKind={kind} heading={fill(content.h1)} intro={fill(content.intro)} />
+          {ownGenerator ?? (
+            <FreeGenerator m={generator} styleMessages={styleMessages} createHref={to("/create")} initialKind={kind} heading={fill(content.h1)} intro={fill(content.intro)} />
+          )}
         </section>
 
         <section aria-labelledby="steps" className="border-t border-line bg-surface">
@@ -109,25 +119,27 @@ export async function LandingPage({ slug }: { slug: LandingSlug }) {
           </div>
         </section>
 
-        <section className="border-t border-line">
-          <div className="mx-auto max-w-[1200px] px-6 py-14">
-            <div className="flex flex-col gap-4 rounded-card border-2 border-evergreen bg-surface p-7 sm:flex-row sm:items-center sm:justify-between">
-              <div className="flex items-start gap-3">
-                <ShieldIcon />
-                <div className="flex flex-col gap-1">
-                  <strong className="text-lg font-semibold">{landing.permanent.title}</strong>
-                  <span className="max-w-[640px] text-muted">{landing.permanent.text}</span>
+        {ownGenerator ? null : (
+          <section className="border-t border-line">
+            <div className="mx-auto max-w-[1200px] px-6 py-14">
+              <div className="flex flex-col gap-4 rounded-card border-2 border-evergreen bg-surface p-7 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex items-start gap-3">
+                  <ShieldIcon />
+                  <div className="flex flex-col gap-1">
+                    <strong className="text-lg font-semibold">{landing.permanent.title}</strong>
+                    <span className="max-w-[640px] text-muted">{landing.permanent.text}</span>
+                  </div>
                 </div>
+                <Link
+                  href={href(locale, "/create")}
+                  className="inline-flex min-h-12 flex-none items-center justify-center rounded-control bg-evergreen px-5 font-semibold text-white no-underline hover:bg-evergreen-deep"
+                >
+                  {fill(landing.permanent.cta)}
+                </Link>
               </div>
-              <Link
-                href={href(locale, "/create")}
-                className="inline-flex min-h-12 flex-none items-center justify-center rounded-control bg-evergreen px-5 font-semibold text-white no-underline hover:bg-evergreen-deep"
-              >
-                {fill(landing.permanent.cta)}
-              </Link>
             </div>
-          </div>
-        </section>
+          </section>
+        )}
 
         <section aria-labelledby="faq-title" className="border-t border-line bg-surface">
           <div className="mx-auto flex max-w-[800px] flex-col gap-4 px-6 py-18">

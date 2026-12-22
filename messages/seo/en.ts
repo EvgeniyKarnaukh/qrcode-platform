@@ -192,6 +192,10 @@ const en = {
     "title": "QR codes for product packaging",
     "description": "Link printed packaging to instructions, product information or a website. Choose a free static code or an editable permanent code."
   },
+  "/gs1-digital-link-generator": {
+    "title": "Free GS1 Digital Link QR code generator",
+    "description": "Enter a GTIN and your website to make a GS1 Digital Link QR code for packaging. Free, no sign-up. Download SVG, PNG or PDF."
+  },
   "/qr-code-for-real-estate": {
     "title": "QR codes for real estate",
     "description": "Share property listings from signs and flyers using QR codes. Choose a permanent code if the listing link may change."

@@ -11,7 +11,7 @@ const labelClass = "text-sm font-medium";
 
 type FieldProps = { id: string; "aria-invalid": boolean; "aria-describedby"?: string };
 
-function Field({
+export function Field({
   label,
   hint,
   error,

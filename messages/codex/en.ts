@@ -97,8 +97,8 @@ const en = {
     correctCodes: {
       title: "Technically correct codes",
       text: "Made to the ISO/IEC 18004 standard with strong error correction, and a contrast check before you download.",
-      now: "Codes follow ISO/IEC 18004 with error correction level Q and a full quiet zone, and the generator warns about weak contrast.",
-      next: "A readability check for styled codes, and GS1 Digital Link for products.",
+      now: "Codes follow ISO/IEC 18004 with error correction level Q and a full quiet zone. The generator warns about weak contrast and checks that a styled code still reads. A free tool makes GS1 Digital Link codes for products.",
+      next: "",
     },
     humanSupport: {
       title: "Support from a person",
