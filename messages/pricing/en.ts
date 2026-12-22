@@ -26,7 +26,7 @@ const en = {
       "Edit the link any time after printing",
       "Download PNG and SVG",
       "No monthly fee, ever",
-      "Never expires, never paused",
+      "Never expires. Only abuse, a refund or a payment dispute can stop it",
     ],
   },
   subs: {

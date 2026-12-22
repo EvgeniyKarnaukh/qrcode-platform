@@ -25,7 +25,7 @@ const es = {
       "Cambie el enlace en cualquier momento después de imprimir",
       "Descargue en PNG y SVG",
       "Sin cuota mensual, nunca",
-      "Nunca caduca, nunca se pausa",
+      "Nunca caduca. Solo un abuso, un reembolso o una disputa del pago pueden detenerlo",
     ],
   },
   subs: {

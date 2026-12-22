@@ -25,7 +25,7 @@ const pl = {
       "Zmiana linku po wydruku w każdej chwili",
       "Pobieranie PNG i SVG",
       "Nigdy żadnych opłat miesięcznych",
-      "Nigdy nie wygasa, nigdy nie jest wstrzymywany",
+      "Nigdy nie wygasa. Zatrzymać go może tylko nadużycie, zwrot pieniędzy lub spór o płatność",
     ],
   },
   subs: {
