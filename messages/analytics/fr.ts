@@ -57,6 +57,11 @@ const fr = {
   "unsubscribeConfirm": "Arrêter les courriels hebdomadaires de numérisation pour ce compte?",
   "unsubscribeButton": "Arrêtez les courriels hebdomadaires",
   "unsubscribeDone": "Fait. Vous n'obtiendrez plus d'e-mails de numérisation hebdomadaire. Vous pouvez les retourner dans votre tableau de bord.",
-  "unsubscribeInvalid": "Ce lien n'est pas valide. Connectez-vous pour modifier vos paramètres d'email."
+  "unsubscribeInvalid": "Ce lien n'est pas valide. Connectez-vous pour modifier vos paramètres d'email.",
+  "advancedNote": "Les périodes plus longues, les comparaisons et les téléchargements de scans quotidiens sont inclus dans Business et Agency.",
+  "seePlans": "Voir les offres",
+  "dailyCsv": "Télécharger les scans quotidiens (CSV)",
+  "previousPeriod": "Période précédente : {total}",
+  "changePercent": "{change} % de variation",
 };
 export default fr;

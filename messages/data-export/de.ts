@@ -6,6 +6,13 @@ const de = {
   csvHint: "CSV lässt sich in Excel oder Google Tabellen öffnen. JSON enthält auch Ihre Bestellungen.",
   signIn: "Melden Sie sich zuerst an",
   unknownFormat: "Unbekanntes Format. Verwenden Sie csv oder json.",
+  fullNote: "Der Export des Scan-Verlaufs ist in Business und Agency enthalten.",
+  seePlans: "Tarife ansehen",
+  fullHint: "JSON enthält auch den gesamten erfassten täglichen Scan-Verlauf.",
+  scansCsv: "Scan-Verlauf herunterladen (CSV)",
+  teamTitle: "Kontodaten",
+  teamText: "Laden Sie die Codes dieses Kontos herunter. Bestellungen kann nur der Kontoinhaber exportieren.",
+  teamHint: "CSV lässt sich in Excel oder Google Tabellen öffnen.",
 };
 
 export default de;

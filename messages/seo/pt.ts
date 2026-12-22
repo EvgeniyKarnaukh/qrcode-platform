@@ -235,6 +235,10 @@ const pt = {
     title: "Recibo de compra | Lifetime QR Code",
     description: "Veja o recibo de uma compra da sua conta.",
   },
+  "/dashboard/brand-kits": {
+    title: "Kits de marca | Lifetime QR Code",
+    description: "Guarde e reutilize estilos dos seus códigos QR.",
+  },
   "/dashboard/scans/[id]": {
     title: "Estatísticas de leituras do código QR",
     description: "Veja as estatísticas de leituras de um código QR permanente.",

@@ -1,0 +1,36 @@
+const copy = {
+  "heading": "Chartes graphiques",
+  "intro": "Enregistrez un logo, des couleurs et un style de QR code pour les réutiliser.",
+  "back": "Retour à mes codes",
+  "loading": "Chargement des chartes graphiques…",
+  "upgrade": "Les chartes graphiques sont incluses dans Business et Agency. Vous pouvez toujours personnaliser chaque code.",
+  "plans": "Voir les offres",
+  "used": "{used} chartes graphiques sur {limit} utilisées",
+  "name": "Nom de la charte",
+  "create": "Créer une charte graphique",
+  "save": "Enregistrer comme charte graphique",
+  "apply": "Appliquer la charte graphique",
+  "select": "Choisir une charte graphique",
+  "manage": "Gérer les chartes graphiques",
+  "rename": "Renommer",
+  "delete": "Supprimer",
+  "empty": "Aucune charte graphique enregistrée.",
+  "saved": "Charte graphique enregistrée.",
+  "renamed": "Charte graphique renommée.",
+  "deleted": "Charte graphique supprimée. Les codes qui utilisent ce style conservent leur design.",
+  "applied": "Charte graphique appliquée. Les codes déjà imprimés continuent de fonctionner.",
+  "full": "Vous avez atteint la limite de chartes graphiques. Supprimez une charte pour libérer une place.",
+  "readOnly": "Votre rôle permet de consulter les chartes graphiques, mais pas de les modifier.",
+  "saving": "Enregistrement…",
+  "errors": {
+    "signedOut": "Reconnectez-vous.",
+    "notAllowed": "Votre rôle ne permet pas cette action.",
+    "notIncluded": "Les chartes graphiques sont incluses dans Business et Agency. Vous pouvez toujours personnaliser chaque code.",
+    "badName": "Saisissez un nom de 1 à 60 caractères.",
+    "badStyle": "Vérifiez le style et réessayez.",
+    "limit": "Vous avez atteint la limite de chartes graphiques. Supprimez une charte pour libérer une place.",
+    "notFound": "Cette charte ou ce code n’est plus disponible.",
+    "failed": "Impossible de terminer cette action. Veuillez réessayer."
+  }
+};
+export default copy;

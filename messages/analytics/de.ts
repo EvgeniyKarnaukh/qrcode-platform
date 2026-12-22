@@ -41,6 +41,11 @@ const de = {
   unsubscribeButton: "Wöchentliche E-Mails abbestellen",
   unsubscribeDone: "Erledigt. Sie erhalten keine wöchentlichen Scan-E-Mails mehr. Im Dashboard können Sie sie wieder einschalten.",
   unsubscribeInvalid: "Dieser Link ist ungültig. Melden Sie sich an, um Ihre E-Mail-Einstellungen zu ändern.",
+  advancedNote: "Längere Zeiträume, Vergleiche und der Download täglicher Scans sind in Business und Agency enthalten.",
+  seePlans: "Tarife ansehen",
+  dailyCsv: "Tägliche Scans herunterladen (CSV)",
+  previousPeriod: "Vorheriger Zeitraum: {total}",
+  changePercent: "Veränderung: {change} %",
 };
 
 export default de;

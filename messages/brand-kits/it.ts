@@ -1,0 +1,36 @@
+const copy = {
+  "heading": "Kit del marchio",
+  "intro": "Salva logo, colori e stile del codice QR per riutilizzarli nei tuoi codici.",
+  "back": "Torna ai miei codici",
+  "loading": "Caricamento dei kit del marchio…",
+  "upgrade": "I kit del marchio salvati sono inclusi in Business e Agency. Puoi comunque personalizzare ogni codice.",
+  "plans": "Vedi i piani",
+  "used": "{used} kit del marchio utilizzati su {limit}",
+  "name": "Nome del kit",
+  "create": "Crea kit del marchio",
+  "save": "Salva come kit del marchio",
+  "apply": "Applica kit del marchio",
+  "select": "Scegli un kit del marchio",
+  "manage": "Gestisci i kit del marchio",
+  "rename": "Rinomina",
+  "delete": "Elimina",
+  "empty": "Non hai ancora salvato kit del marchio.",
+  "saved": "Kit del marchio salvato.",
+  "renamed": "Kit del marchio rinominato.",
+  "deleted": "Kit del marchio eliminato. I codici che usano il suo stile mantengono il proprio design.",
+  "applied": "Kit del marchio applicato. I codici già stampati continuano a funzionare.",
+  "full": "Hai raggiunto il limite di kit del marchio. Elimina un kit per liberare spazio.",
+  "readOnly": "Il tuo ruolo ti consente di visualizzare i kit, ma non di modificarli.",
+  "saving": "Salvataggio…",
+  "errors": {
+    "signedOut": "Accedi di nuovo.",
+    "notAllowed": "Il tuo ruolo non consente questa azione.",
+    "notIncluded": "I kit del marchio salvati sono inclusi in Business e Agency. Puoi comunque personalizzare ogni codice.",
+    "badName": "Inserisci un nome da 1 a 60 caratteri.",
+    "badStyle": "Controlla lo stile e riprova.",
+    "limit": "Hai raggiunto il limite di kit del marchio. Elimina un kit per liberare spazio.",
+    "notFound": "Questo kit o codice non è più disponibile.",
+    "failed": "Non è stato possibile completare l’azione. Riprova."
+  }
+};
+export default copy;

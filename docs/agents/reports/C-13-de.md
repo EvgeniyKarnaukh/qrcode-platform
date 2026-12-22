@@ -17,6 +17,7 @@ source, with no machine-translation engine.
   dauerhafter Code (not "permanenter"), Guthaben (not "Credits"/"Kredit"), Rückerstattungsrichtlinie,
   AGB, Zahlungsanfechtung. Wi-Fi is "WLAN" in German; the glossary is updated.
 - Help steps now quote the German buttons exactly as they appear.
+- `brand-kits` and the C-09 strings merged from main now use "Sie" and the same term (Markenstil) as the pricing page.
 - Price on the home page and landing pages was the fixed text "€29" in every language. It now comes
   from the price catalog in the page's own format: 29 € in German, € 29 in Dutch, €29 in English
   (`app/_lib/price.ts`; `site.permanentPrice` removed).
