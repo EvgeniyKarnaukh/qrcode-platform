@@ -4,6 +4,11 @@
  */
 import type { Locale } from "./locales.ts";
 
+/** Locale for Intl. Our Portuguese is European; plain "pt" means Brazil to Intl ("€ 29", not "29 €"). */
+export function intlLocale(locale: Locale): string {
+  return locale === "pt" ? "pt-PT" : locale;
+}
+
 /** Fills {name} placeholders. Unknown placeholders are left as they are, so a typo is visible. */
 export function format(message: string, values: Record<string, string | number>): string {
   return message.replace(/\{(\w+)\}/g, (match, key: string) => (key in values ? String(values[key]) : match));
@@ -25,19 +30,19 @@ export type PluralForms = { other: string } & Partial<Record<Intl.LDMLPluralRule
 
 /** Picks the right plural form and fills {count}: plural("en", 3, { one: "{count} code", other: "{count} codes" }). */
 export function plural(locale: Locale, count: number, forms: PluralForms, values: Record<string, string | number> = {}): string {
-  const rule = new Intl.PluralRules(locale).select(count);
+  const rule = new Intl.PluralRules(intlLocale(locale)).select(count);
   const message = (count === 0 ? forms.zero : undefined) ?? forms[rule] ?? forms.other;
   return format(message, { count: formatNumber(locale, count), ...values });
 }
 
 export function formatNumber(locale: Locale, value: number): string {
-  return new Intl.NumberFormat(locale).format(value);
+  return new Intl.NumberFormat(intlLocale(locale)).format(value);
 }
 
 /** €29 rather than €29.00; cents only when there are any. Amount is in minor units (cents). */
 export function formatPrice(locale: Locale, amountMinor: number, currency = "EUR"): string {
   const value = amountMinor / 100;
-  return new Intl.NumberFormat(locale, {
+  return new Intl.NumberFormat(intlLocale(locale), {
     style: "currency",
     currency,
     minimumFractionDigits: Number.isInteger(value) ? 0 : 2,
@@ -48,5 +53,5 @@ export function formatPrice(locale: Locale, amountMinor: number, currency = "EUR
 /** "29 November 2026" style; pass Intl options for another style. Always UTC so server and browser agree. */
 export function formatDate(locale: Locale, date: Date | string, options: Intl.DateTimeFormatOptions = {}): string {
   const value = typeof date === "string" ? new Date(date) : date;
-  return value.toLocaleDateString(locale, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC", ...options });
+  return value.toLocaleDateString(intlLocale(locale), { day: "numeric", month: "long", year: "numeric", timeZone: "UTC", ...options });
 }

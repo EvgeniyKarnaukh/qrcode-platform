@@ -6,7 +6,7 @@ import { PERIODS, parsePeriod, percent, type CodeStats, type Share } from "@/mod
 import { getCodeStats, getDigestEnabled } from "@/modules/analytics/server";
 import { getAccountContext } from "@/modules/workspaces/server";
 import { getCurrentUser } from "@/modules/auth/server";
-import { format, formatDate, formatNumber, plural, type Locale } from "@/modules/i18n";
+import { format, formatDate, formatNumber, intlLocale, plural, type Locale } from "@/modules/i18n";
 import { getHref, getLocale, getMessages } from "@/modules/i18n/server";
 import messages, { type AnalyticsMessages } from "@/messages/analytics";
 import { buttonSecondary, navLinkClass, SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
@@ -115,7 +115,7 @@ async function Stats({
 }
 
 function countryLabel(locale: Locale, t: AnalyticsMessages) {
-  const names = new Intl.DisplayNames([locale], { type: "region", fallback: "code" });
+  const names = new Intl.DisplayNames([intlLocale(locale)], { type: "region", fallback: "code" });
   return (code: string) => (code === "XX" ? t.unknownCountry : (names.of(code) ?? code));
 }
 
