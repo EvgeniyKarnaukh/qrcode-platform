@@ -294,6 +294,7 @@ const nl = {
   "/dashboard/team": {"title": "Team | Lifetime QR Code", "description": "Beheer de teamleden van je account."},
   "/dashboard/clients": {"title": "Klanten | Lifetime QR Code", "description": "Beheer de klantomgevingen van je account."},
   "/dashboard/clients/[id]": {"title": "Klantrapport | Lifetime QR Code", "description": "Bekijk codes en scans van een klantomgeving."},
+  "/dashboard/domains": {"title": "Eigen domein | Lifetime QR Code", "description": "Koppel je eigen domein aan de QR-codes in je account."},
   "/dashboard/brand-kits": {
     title: "Merkstijlen | Lifetime QR Code",
     description: "Beheer opgeslagen merkstijlen voor QR-codes in je account.",

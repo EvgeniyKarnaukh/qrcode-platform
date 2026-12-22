@@ -1,0 +1,77 @@
+const copy = {
+  "nav": "Eigene Domain",
+  "heading": "Ihre eigene Domain",
+  "intro": "Codes können unter Ihrer Adresse geöffnet werden, zum Beispiel go.brand.com, statt unter ltqr.net.",
+  "promise": "Codes mit Ihrer Domain öffnen sich nur, solange die Domain Ihnen gehört und der Eintrag unten besteht. Läuft die Domain ab oder wird der Eintrag gelöscht, öffnen sich damit gedruckte Codes nicht mehr, und wir können das nicht beheben. Die Adresse jedes Codes auf ltqr.net funktioniert immer.",
+  "back": "Zurück zu meinen Codes",
+  "loading": "Domains werden geladen…",
+  "upgrade": "Eine eigene Domain ist in Business und Agency enthalten.",
+  "plans": "Tarife ansehen",
+  "used": "{used} von {limit} Domains hinzugefügt",
+  "full": "Das Domain-Limit Ihres Tarifs ist erreicht.",
+  "readOnly": "Mit Ihrer Rolle können Sie Domains ansehen, aber nicht ändern.",
+  "label": "Subdomain",
+  "hint": "Verwenden Sie eine Subdomain, zum Beispiel go.brand.com. Ihre Website bleibt unverändert.",
+  "add": "Domain hinzufügen",
+  "adding": "Wird hinzugefügt…",
+  "recordTitle": "Legen Sie diesen Eintrag dort an, wo Sie Ihre Domain verwalten",
+  "recordType": "Typ",
+  "recordName": "Name",
+  "recordValue": "Wert",
+  "recordNameHint": "Manche Anbieter erwarten als Namen nur den ersten Teil, zum Beispiel „go“.",
+  "proxyNote": "Liegt Ihre Domain bei Cloudflare, stellen Sie den Eintrag auf „DNS only“.",
+  "autoCheck": "Wir prüfen auch automatisch alle 10 Minuten. Ein neuer Eintrag kann bis zu einem Tag brauchen.",
+  "copy": "Kopieren",
+  "copied": "Kopiert",
+  "check": "Jetzt prüfen",
+  "checking": "Wird geprüft…",
+  "status": {
+    "waiting_dns": "Wartet auf den Eintrag",
+    "issuing": "Zertifikat wird erstellt",
+    "active": "Funktioniert",
+    "broken": "Antwortet nicht"
+  },
+  "notYet": "Wir sehen den Eintrag noch nicht. Prüfen Sie Name und Wert und versuchen Sie es später noch einmal.",
+  "issuingHelp": "Wir sehen den Eintrag. Das Zertifikat ist meist innerhalb einer Stunde fertig.",
+  "brokenHelp": "Diese Adresse antwortet nicht. Damit gedruckte Codes öffnen sich möglicherweise nicht. Prüfen Sie, ob die Domain bezahlt ist und der Eintrag noch besteht.",
+  "useAll": "Diese Domain für alle meine Codes verwenden",
+  "useOwn": "ltqr.net für alle meine Codes verwenden",
+  "changed": {
+    "one": "{count} Code geändert. Laden Sie das Bild neu herunter, um die neue Adresse zu drucken.",
+    "other": "{count} Codes geändert. Laden Sie die Bilder neu herunter, um die neue Adresse zu drucken."
+  },
+  "codesUsing": {
+    "one": "{count} Code verwendet diese Adresse",
+    "other": "{count} Codes verwenden diese Adresse"
+  },
+  "remove": "Trennen",
+  "removeConfirm": "Mir ist klar, dass sich Codes, die bereits mit dieser Adresse gedruckt sind, darüber nicht mehr öffnen.",
+  "addressLabel": "Adresse im QR-Code",
+  "addressHelp": "Ändert nur Bilder, die Sie ab jetzt herunterladen. Gedruckte Codes funktionieren weiter.",
+  "addressSave": "Adresse speichern",
+  "addressSaved": "Adresse gespeichert. Laden Sie das Bild neu herunter, um sie zu drucken.",
+  "errors": {
+    "signedOut": "Melden Sie sich erneut an.",
+    "notAllowed": "Ihre Rolle erlaubt diese Aktion nicht.",
+    "notIncluded": "Eine eigene Domain ist in Business und Agency enthalten.",
+    "badHostname": "Geben Sie eine Domain wie go.brand.com ein, höchstens 60 Zeichen.",
+    "needsSubdomain": "Setzen Sie einen ersten Teil davor, zum Beispiel go.brand.com. Die Hauptdomain ist nicht möglich.",
+    "ourDomain": "Verwenden Sie eine Domain, die Ihnen gehört.",
+    "limit": "Das Domain-Limit Ihres Tarifs ist erreicht.",
+    "exists": "Sie haben diese Domain bereits hinzugefügt.",
+    "taken": "Diese Domain ist mit einem anderen Konto verbunden. Wenn sie Ihnen gehört, schreiben Sie dem Support.",
+    "notFound": "Diese Domain ist nicht mehr in Ihrem Konto.",
+    "notActive": "Diese Domain funktioniert noch nicht.",
+    "inUse": "Codes verwenden diese Adresse noch. Geben Sie ihnen zuerst eine andere Adresse.",
+    "failed": "Das hat nicht geklappt. Bitte versuchen Sie es noch einmal."
+  },
+  "email": {
+    "subject": "{hostname} antwortet nicht mehr",
+    "heading": "Ihre Domain antwortet nicht mehr",
+    "what": "Wir haben {hostname} dreimal geprüft und keine Antwort erhalten. Mit dieser Adresse gedruckte Codes öffnen sich möglicherweise nicht.",
+    "fix": "Prüfen Sie, ob die Domain bezahlt ist und dieser Eintrag noch besteht: CNAME, {hostname}, {target}.",
+    "still": "Die Adresse jedes Codes auf ltqr.net funktioniert weiter. Sie können Codes wieder darauf umstellen, bevor Sie weitere drucken.",
+    "cta": "Meine Domains öffnen"
+  }
+};
+export default copy;

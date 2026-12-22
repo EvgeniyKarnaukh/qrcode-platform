@@ -1,10 +1,12 @@
 import { timingSafeEqual } from "node:crypto";
 import { drainEdgeQueue, reconcileEdge } from "@/modules/codes/server";
+import { advanceDomains, recheckActiveDomains } from "@/modules/domains/server";
 
 /**
  * Scheduled jobs that keep Cloudflare KV equal to Supabase (ADR 0006).
  * - ?job=retry      every 10 minutes, from the redirect Worker's cron
  * - ?job=reconcile  daily, from Vercel Cron (vercel.json) and the Worker as a backup
+ * Customer domains (ADR 0015) are checked on the same schedule; they never change the result.
  * Both send `Authorization: Bearer $CRON_SECRET`.
  */
 export const maxDuration = 300;
@@ -16,6 +18,11 @@ export async function GET(request: Request) {
 
   try {
     const result = job === "retry" ? await drainEdgeQueue() : await reconcileEdge();
+    try {
+      await (job === "retry" ? advanceDomains() : recheckActiveDomains());
+    } catch (error) {
+      console.error("[cron] domain checks failed", error);
+    }
     return Response.json(result, { status: result.ok ? 200 : 500 });
   } catch (error) {
     console.error(`[cron] edge-sync ${job} failed`, error);

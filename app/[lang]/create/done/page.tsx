@@ -79,7 +79,7 @@ async function Result({ searchParams }: { searchParams: PageProps<"/[lang]/creat
 
   const { code, email } = result;
   const value = conversionValue(result.paid);
-  const { link, qrText } = shortLinkPartsFor(await requestOrigin(), code.slug);
+  const { link, qrText } = shortLinkPartsFor(await requestOrigin(), code);
   return (
     <div className="flex flex-col gap-8" data-testid="code-ready" data-slug={code.slug}>
       {value !== null && <PurchaseConversion sessionId={sessionId} value={value} />}

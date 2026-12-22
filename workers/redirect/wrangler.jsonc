@@ -16,8 +16,12 @@
     },
     "production": {
       "name": "qrcode-redirect",
-      "vars": { "ORIGIN_URL": "https://lifetimeqrcode.com", "SHORT_HOSTS": "ltqr.net" },
-      "routes": [{ "pattern": "ltqr.net", "custom_domain": true }],
+      "vars": { "ORIGIN_URL": "https://lifetimeqrcode.com", "SHORT_HOSTS": "ltqr.net", "CUSTOM_DOMAINS": "on" },
+      "routes": [
+        { "pattern": "ltqr.net", "custom_domain": true },
+        // Customers' own domains (ADR 0015): Cloudflare for SaaS brings them into this zone.
+        { "pattern": "*/*", "zone_name": "ltqr.net" }
+      ],
       // Edge sync jobs (ADR 0006): retry queue every 10 minutes, reconciliation daily as a backup to Vercel Cron.
       // Needs: wrangler secret put CRON_SECRET --env production (same value as CRON_SECRET in Vercel).
       "triggers": { "crons": ["*/10 * * * *", "47 3 * * *"] },

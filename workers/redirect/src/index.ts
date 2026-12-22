@@ -1,7 +1,11 @@
 import { scanEventFrom, type ScanEvent } from "../../../modules/analytics/index.ts";
 import {
   EDGE_HEALTH_KEY,
+  LINK_HOST_HEADER,
+  kvKeyForHost,
   kvKeyForSlug,
+  opensOnHost,
+  parseLinkHostRecord,
   parseRedirectRecord,
   resolveRedirect,
   type RedirectRecord,
@@ -17,6 +21,11 @@ export interface Env {
   ORIGIN_URL: string;
   /** Comma-separated short-link hosts that serve `/<slug>`, e.g. "ltqr.net". */
   SHORT_HOSTS?: string;
+  /**
+   * "on" serves customers' own domains (ADR 0015). They reach this Worker through Cloudflare for
+   * SaaS and the route on the ltqr.net zone. Never affects SHORT_HOSTS.
+   */
+  CUSTOM_DOMAINS?: string;
   /** Secret shared with the app's /api/cron/edge-sync (wrangler secret put CRON_SECRET). */
   CRON_SECRET?: string;
 }
@@ -36,21 +45,38 @@ export async function handleRequest(
   const url = new URL(request.url);
   const path = url.pathname.toLowerCase();
   if (path === "/__health") return edgeHealth(env);
+  const customHost = customHostOf(url.hostname, env);
+  if (customHost) return handleCustomHost(request, env, ctx, customHost, path);
   // Root slugs only on the short domain, so site pages like /pricing are never treated as codes.
   const match = QR_PATH.exec(path) ?? (isShortHost(url.hostname, env) ? SHORT_PATH.exec(path) : null);
   if (request.method !== "GET" && request.method !== "HEAD") return passToOrigin(request, env);
   if (!match) return passToOrigin(request, env);
 
-  let record: RedirectRecord | null = null;
-  try {
-    record = parseRedirectRecord(await env.CODES.get(kvKeyForSlug(match[1]), "json"));
-  } catch {
-    record = null;
-  }
+  const record = await readRecord(env, match[1]);
 
   // KV miss or unreadable record: the app reads Supabase and refills KV.
   if (!record) return passToOrigin(request, env, `/qr/${match[1]}`);
 
+  return answer(request, env, ctx, match[1], record);
+}
+
+async function readRecord(env: Env, slug: string): Promise<RedirectRecord | null> {
+  try {
+    return parseRedirectRecord(await env.CODES.get(kvKeyForSlug(slug), "json"));
+  } catch {
+    return null;
+  }
+}
+
+/** The one answer for a known code, the same on every address it opens on. */
+function answer(
+  request: Request,
+  env: Env,
+  ctx: ExecutionContext,
+  slug: string,
+  record: RedirectRecord,
+  customHost?: string,
+): Response | Promise<Response> {
   const decision = resolveRedirect(record);
   switch (decision.kind) {
     case "redirect":
@@ -61,13 +87,44 @@ export async function handleRequest(
       });
     case "content":
       // "Save contact" (?download=vcf) on a hosted page is not a new scan (ADR 0012).
-      if (!url.searchParams.has("download")) ctx.waitUntil(recordScan(env, record, request));
-      return passToOrigin(request, env, `/qr/${match[1]}`);
+      if (!new URL(request.url).searchParams.has("download")) ctx.waitUntil(recordScan(env, record, request));
+      return passToOrigin(request, env, `/qr/${slug}`, customHost);
     case "unavailable":
       return unavailablePage();
     case "not-found":
-      return passToOrigin(request, env, `/qr/${match[1]}`);
+      return passToOrigin(request, env, `/qr/${slug}`, customHost);
   }
+}
+
+/** The customer domain a request came in on, or null for our own addresses. */
+function customHostOf(hostname: string, env: Env): string | null {
+  if (env.CUSTOM_DOMAINS !== "on") return null;
+  const host = hostname.toLowerCase();
+  if (isShortHost(host, env) || host.endsWith(".workers.dev") || host === new URL(env.ORIGIN_URL).hostname) return null;
+  return host;
+}
+
+/**
+ * A scan on a customer's own domain (ADR 0015). Only codes that belong on this domain open. The
+ * Worker never refuses a code itself: when KV does not say yes, the app decides from the database,
+ * so an out-of-date copy cannot stop a printed code.
+ */
+async function handleCustomHost(
+  request: Request,
+  env: Env,
+  ctx: ExecutionContext,
+  host: string,
+  path: string,
+): Promise<Response> {
+  const match = SHORT_PATH.exec(path) ?? QR_PATH.exec(path);
+  // The customer's domain never shows our website.
+  if (!match || (request.method !== "GET" && request.method !== "HEAD")) return nothingHerePage();
+  const [record, domain] = await Promise.all([
+    readRecord(env, match[1]),
+    env.CODES.get(kvKeyForHost(host), "json").then(parseLinkHostRecord, () => null),
+  ]);
+  if (!record || !opensOnHost(record, host, domain)) return passToOrigin(request, env, `/qr/${match[1]}`, host);
+  return answer(request, env, ctx, match[1], record, host);
 }
 
 function isShortHost(hostname: string, env: Env): boolean {
@@ -98,10 +155,22 @@ async function recordScan(env: Env, record: RedirectRecord, request: Request) {
   }
 }
 
-function passToOrigin(request: Request, env: Env, path?: string): Promise<Response> {
+function passToOrigin(request: Request, env: Env, path?: string, customHost?: string): Promise<Response> {
   const url = new URL(request.url);
   const target = new URL((path ?? url.pathname) + url.search, env.ORIGIN_URL);
-  return fetch(new Request(target, request));
+  const forwarded = new Request(target, request);
+  // Only this Worker says which customer domain was scanned; a visitor's own header is dropped.
+  forwarded.headers.delete(LINK_HOST_HEADER);
+  if (customHost) forwarded.headers.set(LINK_HOST_HEADER, customHost);
+  return fetch(forwarded);
+}
+
+function nothingHerePage(): Response {
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Nothing here</title></head><body style="font-family:system-ui,sans-serif;max-width:36rem;margin:15vh auto;padding:0 1rem;line-height:1.5"><h1>Nothing here</h1><p>This address only opens QR codes. Please scan the code again.</p></body></html>`;
+  return new Response(html, {
+    status: 404,
+    headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" },
+  });
 }
 
 function unavailablePage(): Response {

@@ -31,6 +31,9 @@ import dashboardMessages from "@/messages/dashboard";
 import { CodeFilterBar, CodeOrganization, ManageLabels } from "./organization";
 import teamCopy from "@/messages/dashboard-team";
 import workspaceCopy from "@/messages/workspaces";
+import domainCopy from "@/messages/domains";
+import { customDomainsEnabled, listActiveHosts } from "@/modules/domains/server";
+import { CodeAddress } from "./domains/domain-forms";
 import { AccountSwitcher, AssignClient, CancelTransfer, TransferForm } from "./team/workspace-controls";
 
 export function generateMetadata() {
@@ -86,7 +89,7 @@ async function Codes({ searchParams }: { searchParams: Promise<Record<string, st
   const filters: CodeFilters = parseCodeFilters(params);
   const clientFilter = isLabelId(params.client) ? params.client : "";
   const filtered = filtersActive(filters) || Boolean(clientFilter);
-  const [allCodes, labels, organizationCopy, origin, styleMessages, scans, ta, locale, to, generator, accounts, clientResult, transfers, team, workspace] = await Promise.all([
+  const [allCodes, labels, organizationCopy, origin, styleMessages, scans, ta, locale, to, generator, accounts, clientResult, transfers, team, workspace, hosts, domainText] = await Promise.all([
     searchDashboardCodes(account.accountId, filters),
     listCodeLabels(account.accountId),
     getMessages(dashboardMessages),
@@ -102,6 +105,8 @@ async function Codes({ searchParams }: { searchParams: Promise<Record<string, st
     listOpenTransfers(account),
     getMessages(teamCopy),
     getMessages(workspaceCopy),
+    listActiveHosts(account.accountId),
+    getMessages(domainCopy),
   ]);
   const copy = (await getMessages(siteMessages)).dashboardUi;
   if (!hasPermission(account, "codes.read")) return <p role="alert">{team.notAllowed}</p>;
@@ -117,6 +122,7 @@ async function Codes({ searchParams }: { searchParams: Promise<Record<string, st
     <nav className="flex flex-wrap gap-3">
       <Link data-testid="dashboard-team-link" className={navLinkClass} href={to("/dashboard/team")}>{team.team}</Link>
       <Link data-testid="dashboard-clients-link" className={navLinkClass} href={to("/dashboard/clients")}>{team.clients}</Link>
+      {customDomainsEnabled() && <Link data-testid="dashboard-domains-link" className={navLinkClass} href={to("/dashboard/domains")}>{domainText.nav}</Link>}
     </nav>
   </header>;
   const visible = codes.filter((c) => c.status !== "archived");
@@ -152,7 +158,7 @@ async function Codes({ searchParams }: { searchParams: Promise<Record<string, st
     name: c.name,
     destination: c.destination,
     status: c.status,
-    ...shortLinkPartsFor(origin, c.slug),
+    ...shortLinkPartsFor(origin, c),
     style: parseQrStyle(c.style),
     createdAt: c.createdAt,
     scans: {
@@ -173,6 +179,8 @@ async function Codes({ searchParams }: { searchParams: Promise<Record<string, st
         {canEdit && (c.status === "active" || c.status === "archived") && (clientsIncluded || c.clientId) &&
           <AssignClient key={`${c.id}:${c.clientId}`} codeId={c.id} current={c.clientId} clients={clientOptions} included={clientsIncluded} t={team} />}
       </div>}
+      {canEdit && (hosts.length > 0 || c.linkHost) && (c.status === "active" || c.status === "archived") &&
+        <CodeAddress codeId={c.id} current={c.linkHost} hosts={hosts} t={domainText} />}
       {hasPermission(account, "codes.transfer") && (c.status === "active" || c.status === "archived") &&
         !transfers.some(transfer => transfer.codeId === c.id) && <TransferForm codeId={c.id} t={team} />}
     </CodeCard>

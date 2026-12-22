@@ -18,7 +18,7 @@ export async function collectAccountExport(
     now,
     codes: codes.reverse().map((c) => ({
       slug: c.slug,
-      shortLink: shortLinkFor(siteOrigin, c.slug),
+      shortLink: shortLinkFor(siteOrigin, c),
       name: c.name,
       contentType: c.contentType,
       destination: c.destination,
@@ -43,12 +43,12 @@ export async function collectWorkspaceExport(account: AccountContext, siteOrigin
     hasPermission(account, "billing.manage") ? listOrdersForUser(account.accountId) : [],
     account.isOwner ? new Map([[account.accountId, account.email]]) : getUserEmails([account.accountId]),
   ]);
-  const links = new Map(codes.map(c => [c.id, { code: c.slug, shortLink: shortLinkFor(siteOrigin, c.slug) }]));
+  const links = new Map(codes.map(c => [c.id, { code: c.slug, shortLink: shortLinkFor(siteOrigin, c) }]));
   const data = buildAccountExport({
     email: emails.get(account.accountId) ?? "",
     now, orders,
     codes: codes.reverse().map(c => ({
-      slug: c.slug, shortLink: shortLinkFor(siteOrigin, c.slug), name: c.name,
+      slug: c.slug, shortLink: shortLinkFor(siteOrigin, c), name: c.name,
       contentType: c.contentType, destination: c.destination, status: c.status,
       createdAt: c.createdAt, updatedAt: c.updatedAt, paidAt: c.paidAt,
       folder: c.folderName, tags: c.tagNames,

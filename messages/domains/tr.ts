@@ -1,0 +1,77 @@
+const copy = {
+  "nav": "Kendi alan adınız",
+  "heading": "Kendi alan adınız",
+  "intro": "Kodlar ltqr.net yerine sizin adresinizde açılabilir, örneğin go.brand.com.",
+  "promise": "Alan adınızı taşıyan kodlar, yalnızca alan adı size ait olduğu ve aşağıdaki kayıt durduğu sürece açılır. Alan adının süresi dolarsa veya kayıt silinirse, bu adresle basılmış kodlar artık açılmaz ve bunu düzeltemeyiz. Her kodun ltqr.net adresi her zaman çalışır.",
+  "back": "Kodlarıma dön",
+  "loading": "Alan adları yükleniyor…",
+  "upgrade": "Kendi alan adınız Business ve Agency ile kullanılabilir.",
+  "plans": "Planları görün",
+  "used": "{limit} alan adından {used} tanesi eklendi",
+  "full": "Planınızın alan adı sınırına ulaştınız.",
+  "readOnly": "Rolünüz alan adlarını görmenize izin verir, ancak değiştirmenize izin vermez.",
+  "label": "Alt alan adı",
+  "hint": "Bir alt alan adı kullanın, örneğin go.brand.com. Web siteniz olduğu gibi kalır.",
+  "add": "Alan adı ekle",
+  "adding": "Ekleniyor…",
+  "recordTitle": "Bu kaydı alan adınızı yönettiğiniz yere ekleyin",
+  "recordType": "Tür",
+  "recordName": "Ad",
+  "recordValue": "Değer",
+  "recordNameHint": "Bazı sağlayıcılar adın yalnızca ilk bölümünü ister, örneğin “go”.",
+  "proxyNote": "Alan adınız Cloudflare’deyse kaydı “DNS only” olarak ayarlayın.",
+  "autoCheck": "Ayrıca her 10 dakikada bir kontrol ederiz. Yeni bir kaydın görünmesi bir günü bulabilir.",
+  "copy": "Kopyala",
+  "copied": "Kopyalandı",
+  "check": "Şimdi kontrol et",
+  "checking": "Kontrol ediliyor…",
+  "status": {
+    "waiting_dns": "Kayıt bekleniyor",
+    "issuing": "Sertifika hazırlanıyor",
+    "active": "Çalışıyor",
+    "broken": "Yanıt vermiyor"
+  },
+  "notYet": "Kaydı henüz görmüyoruz. Adı ve değeri kontrol edip daha sonra yeniden deneyin.",
+  "issuingHelp": "Kaydı görüyoruz. Sertifika genellikle bir saat içinde hazır olur.",
+  "brokenHelp": "Bu adres yanıt vermiyor, bu yüzden bu adresle basılmış kodlar açılmayabilir. Alan adının ödendiğini ve kaydın hâlâ durduğunu kontrol edin.",
+  "useAll": "Bu alan adını tüm kodlarımda kullan",
+  "useOwn": "Tüm kodlarımda ltqr.net kullan",
+  "changed": {
+    "one": "{count} kod değiştirildi. Yeni adresi basmak için görseli yeniden indirin.",
+    "other": "{count} kod değiştirildi. Yeni adresi basmak için görselleri yeniden indirin."
+  },
+  "codesUsing": {
+    "one": "{count} kod bu adresi kullanıyor",
+    "other": "{count} kod bu adresi kullanıyor"
+  },
+  "remove": "Bağlantıyı kes",
+  "removeConfirm": "Bu adresle daha önce basılmış kodların artık bu adreste açılmayacağını anlıyorum.",
+  "addressLabel": "QR koddaki adres",
+  "addressHelp": "Yalnızca bundan sonra indireceğiniz görselleri değiştirir. Basılı kodlar çalışmaya devam eder.",
+  "addressSave": "Adresi kaydet",
+  "addressSaved": "Adres kaydedildi. Basmak için görseli yeniden indirin.",
+  "errors": {
+    "signedOut": "Yeniden giriş yapın.",
+    "notAllowed": "Rolünüz bu işleme izin vermiyor.",
+    "notIncluded": "Kendi alan adınız Business ve Agency ile kullanılabilir.",
+    "badHostname": "go.brand.com gibi, en fazla 60 karakterlik bir alan adı girin.",
+    "needsSubdomain": "Başına bir bölüm ekleyin, örneğin go.brand.com. Ana alan adı kullanılamaz.",
+    "ourDomain": "Size ait bir alan adı kullanın.",
+    "limit": "Planınızın alan adı sınırına ulaştınız.",
+    "exists": "Bu alan adını zaten eklediniz.",
+    "taken": "Bu alan adı başka bir hesaba bağlı. Size aitse destek ekibine yazın.",
+    "notFound": "Bu alan adı artık hesabınızda değil.",
+    "notActive": "Bu alan adı henüz çalışmıyor.",
+    "inUse": "Bazı kodlar hâlâ bu adresi kullanıyor. Önce onlara başka bir adres verin.",
+    "failed": "İşlem tamamlanamadı. Lütfen yeniden deneyin."
+  },
+  "email": {
+    "subject": "{hostname} artık yanıt vermiyor",
+    "heading": "Alan adınız artık yanıt vermiyor",
+    "what": "{hostname} adresini üç kez kontrol ettik ve yanıt alamadık. Bu adresle basılmış kodlar açılmayabilir.",
+    "fix": "Alan adının ödendiğini ve bu kaydın hâlâ durduğunu kontrol edin: CNAME, {hostname}, {target}.",
+    "still": "Her kodun ltqr.net adresi çalışmaya devam ediyor. Yeni baskıdan önce kodları bu adrese döndürebilirsiniz.",
+    "cta": "Alan adlarımı aç"
+  }
+};
+export default copy;

@@ -133,7 +133,7 @@ async function buildPurchaseEmail(order: OrderRow, receipt: Receipt, origin: str
 
   const code = order.code_id ? await getCodeById(order.code_id) : null;
   if (!code) throw new Error(`order ${order.id} has no code`);
-  const { link, qrText } = shortLinkPartsFor(origin, code.slug);
+  const { link, qrText } = shortLinkPartsFor(origin, code);
   const matrix = createMatrix(qrText, "Q");
   // Quiet zone included; whole pixels per module keep edges sharp (~1200 px, fine for A4 print).
   const side = matrix.size + QUIET_ZONE * 2;

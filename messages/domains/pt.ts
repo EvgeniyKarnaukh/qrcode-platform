@@ -1,0 +1,77 @@
+const copy = {
+  "nav": "Domínio próprio",
+  "heading": "O seu próprio domínio",
+  "intro": "Os códigos podem abrir no seu endereço, por exemplo go.brand.com, em vez de ltqr.net.",
+  "promise": "Os códigos com o seu domínio só abrem enquanto o domínio for seu e o registo abaixo existir. Se o domínio expirar ou o registo for apagado, os códigos impressos com esse endereço deixam de abrir e não podemos resolver isso. O endereço ltqr.net de cada código funciona sempre.",
+  "back": "Voltar aos meus códigos",
+  "loading": "A carregar domínios…",
+  "upgrade": "O domínio próprio está disponível com Business e Agency.",
+  "plans": "Ver planos",
+  "used": "{used} de {limit} domínios adicionados",
+  "full": "Atingiu o limite de domínios do seu plano.",
+  "readOnly": "A sua função permite ver os domínios, mas não alterá-los.",
+  "label": "Subdomínio",
+  "hint": "Use um subdomínio, por exemplo go.brand.com. O seu site fica como está.",
+  "add": "Adicionar domínio",
+  "adding": "A adicionar…",
+  "recordTitle": "Adicione este registo onde gere o seu domínio",
+  "recordType": "Tipo",
+  "recordName": "Nome",
+  "recordValue": "Valor",
+  "recordNameHint": "Alguns fornecedores querem só a primeira parte do nome, por exemplo “go”.",
+  "proxyNote": "Se o seu domínio está na Cloudflare, defina o registo como “DNS only”.",
+  "autoCheck": "Também verificamos a cada 10 minutos. Um registo novo pode demorar até um dia a aparecer.",
+  "copy": "Copiar",
+  "copied": "Copiado",
+  "check": "Verificar agora",
+  "checking": "A verificar…",
+  "status": {
+    "waiting_dns": "À espera do registo",
+    "issuing": "A criar o certificado",
+    "active": "Funciona",
+    "broken": "Não responde"
+  },
+  "notYet": "Ainda não vemos o registo. Confirme o nome e o valor e tente mais tarde.",
+  "issuingHelp": "Vemos o registo. O certificado costuma ficar pronto em menos de uma hora.",
+  "brokenHelp": "Este endereço não responde e os códigos impressos com ele podem não abrir. Confirme que o domínio está pago e que o registo ainda existe.",
+  "useAll": "Usar este domínio em todos os meus códigos",
+  "useOwn": "Usar ltqr.net em todos os meus códigos",
+  "changed": {
+    "one": "{count} código alterado. Descarregue de novo a imagem para imprimir o novo endereço.",
+    "other": "{count} códigos alterados. Descarregue de novo as imagens para imprimir o novo endereço."
+  },
+  "codesUsing": {
+    "one": "{count} código usa este endereço",
+    "other": "{count} códigos usam este endereço"
+  },
+  "remove": "Desligar",
+  "removeConfirm": "Compreendo que os códigos já impressos com este endereço deixarão de abrir nele.",
+  "addressLabel": "Endereço no código QR",
+  "addressHelp": "Altera só as imagens que descarregar a partir de agora. Os códigos impressos continuam a funcionar.",
+  "addressSave": "Guardar endereço",
+  "addressSaved": "Endereço guardado. Descarregue de novo a imagem para o imprimir.",
+  "errors": {
+    "signedOut": "Inicie sessão novamente.",
+    "notAllowed": "A sua função não permite esta ação.",
+    "notIncluded": "O domínio próprio está disponível com Business e Agency.",
+    "badHostname": "Introduza um domínio como go.brand.com, até 60 caracteres.",
+    "needsSubdomain": "Acrescente uma primeira parte, por exemplo go.brand.com. O domínio principal não pode ser usado.",
+    "ourDomain": "Use um domínio que lhe pertença.",
+    "limit": "Atingiu o limite de domínios do seu plano.",
+    "exists": "Já adicionou este domínio.",
+    "taken": "Este domínio está ligado a outra conta. Se for seu, contacte o suporte.",
+    "notFound": "Este domínio já não está na sua conta.",
+    "notActive": "Este domínio ainda não funciona.",
+    "inUse": "Há códigos que ainda usam este endereço. Dê-lhes primeiro outro endereço.",
+    "failed": "Não foi possível concluir a ação. Tente novamente."
+  },
+  "email": {
+    "subject": "{hostname} deixou de responder",
+    "heading": "O seu domínio deixou de responder",
+    "what": "Verificámos {hostname} três vezes e não responde. Os códigos impressos com este endereço podem não abrir.",
+    "fix": "Confirme que o domínio está pago e que este registo ainda existe: CNAME, {hostname}, {target}.",
+    "still": "O endereço ltqr.net de cada código continua a funcionar. Pode voltar a usá-lo antes de imprimir mais.",
+    "cta": "Abrir os meus domínios"
+  }
+};
+export default copy;

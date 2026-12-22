@@ -31,12 +31,22 @@ export default defineConfig({
       reuseExistingServer: !process.env.CI,
     },
     {
+      command: "node e2e/fake-domains.mjs",
+      url: "http://localhost:12112/health",
+      reuseExistingServer: !process.env.CI,
+    },
+    {
       command: process.env.E2E_SKIP_BUILD ? "pnpm start" : "pnpm build && pnpm start",
       url: `http://localhost:${PORT}/`,
       env: {
         NODE_OPTIONS: [process.env.NODE_OPTIONS, "--import=./e2e/fake-resend.mjs"].filter(Boolean).join(" "),
         RESEND_API_KEY: "re_e2e_fake",
         SITE_URL: `http://localhost:${PORT}`,
+        // Own domains (ADR 0015) against e2e/fake-domains.mjs. No KV settings, so scans use the app route.
+        CUSTOM_DOMAINS_TARGET: "customers.ltqr.net",
+        CUSTOM_DOMAINS_TEST_BASE: "http://localhost:12112",
+        CLOUDFLARE_API_BASE: "http://localhost:12112/client/v4",
+        CLOUDFLARE_API_TOKEN: "e2e-fake",
       },
       timeout: 240_000,
       reuseExistingServer: false,

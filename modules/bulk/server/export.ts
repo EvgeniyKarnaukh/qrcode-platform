@@ -52,7 +52,7 @@ export async function batchReport(ownerId: string, batchId: string, siteOrigin: 
 }
 
 function exportItem(code: Code, index: number, siteOrigin: string): ExportItem {
-  const { link, qrText } = shortLinkPartsFor(siteOrigin, code.slug);
+  const { link, qrText } = shortLinkPartsFor(siteOrigin, code);
   // Level Q like the dashboard picture (ADR 0004): the same printed code everywhere.
   return { code, position: index + 1, link, matrix: createMatrix(qrText, "Q") };
 }

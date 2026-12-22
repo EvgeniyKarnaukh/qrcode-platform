@@ -291,6 +291,7 @@ const pl = {
     title: "Nie znaleziono strony | Lifetime QR Code",
     description: "Nie znaleziono żądanej strony. Wróć do darmowego generatora kodów QR.",
   },
+  "/dashboard/domains": {"title": "Własna domena | Lifetime QR Code", "description": "Połącz własną domenę z kodami QR na swoim koncie."},
   "/dashboard/brand-kits": {
     title: "Style marki | Lifetime QR Code",
     description: "Zarządzaj zapisanymi stylami marki dla kodów QR na swoim koncie.",

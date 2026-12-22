@@ -291,6 +291,7 @@ const fr = {
     title: "Page introuvable | Lifetime QR Code",
     description: "La page demandée est introuvable. Revenez au générateur de QR codes gratuit.",
   },
+  "/dashboard/domains": {"title": "Votre propre domaine | Lifetime QR Code", "description": "Connectez votre propre domaine aux QR codes de votre compte."},
   "/dashboard/brand-kits": {
     title: "Chartes graphiques | Lifetime QR Code",
     description: "Gérez les chartes graphiques enregistrées pour les QR codes de votre compte.",

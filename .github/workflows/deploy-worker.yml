@@ -75,6 +75,13 @@ jobs:
           done
           echo "::error::$base/__health did not answer 200"
           exit 1
+      # Customers' own domains (ADR 0015). Runs again safely; a failure here never touches ltqr.net links.
+      - name: Prepare own domains for customers
+        if: env.TARGET == 'production'
+        continue-on-error: true
+        run: node scripts/custom-domains-setup.mjs
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       # Scan counter (ADR 0008). Separate Worker, so it can never affect redirects.
       # Needs the repository (or environment) secret SUPABASE_SECRET_KEY; without it this step
       # fails after the redirect Worker is already deployed, and scans wait in the queue (24 h).

@@ -1,0 +1,77 @@
+const copy = {
+  "nav": "Dominio tuo",
+  "heading": "Il tuo dominio",
+  "intro": "I codici possono aprirsi al tuo indirizzo, per esempio go.brand.com, invece che su ltqr.net.",
+  "promise": "I codici con il tuo dominio si aprono solo finché il dominio è tuo e il record qui sotto esiste. Se il dominio scade o il record viene eliminato, i codici stampati con quell’indirizzo smettono di aprirsi e non possiamo rimediare. L’indirizzo ltqr.net di ogni codice funziona sempre.",
+  "back": "Torna ai miei codici",
+  "loading": "Caricamento dei domini…",
+  "upgrade": "Il dominio tuo è disponibile con Business e Agency.",
+  "plans": "Vedi i piani",
+  "used": "{used} di {limit} domini aggiunti",
+  "full": "Hai raggiunto il limite di domini del tuo piano.",
+  "readOnly": "Il tuo ruolo permette di vedere i domini, ma non di modificarli.",
+  "label": "Sottodominio",
+  "hint": "Usa un sottodominio, per esempio go.brand.com. Il tuo sito resta com’è.",
+  "add": "Aggiungi dominio",
+  "adding": "Aggiunta…",
+  "recordTitle": "Aggiungi questo record dove gestisci il tuo dominio",
+  "recordType": "Tipo",
+  "recordName": "Nome",
+  "recordValue": "Valore",
+  "recordNameHint": "Alcuni provider vogliono solo la prima parte del nome, per esempio “go”.",
+  "proxyNote": "Se il tuo dominio è su Cloudflare, imposta il record su “DNS only”.",
+  "autoCheck": "Controlliamo anche ogni 10 minuti. Un nuovo record può impiegare fino a un giorno per comparire.",
+  "copy": "Copia",
+  "copied": "Copiato",
+  "check": "Controlla ora",
+  "checking": "Controllo…",
+  "status": {
+    "waiting_dns": "In attesa del record",
+    "issuing": "Creazione del certificato",
+    "active": "Funziona",
+    "broken": "Non risponde"
+  },
+  "notYet": "Non vediamo ancora il record. Controlla nome e valore e riprova più tardi.",
+  "issuingHelp": "Vediamo il record. Di solito il certificato è pronto entro un’ora.",
+  "brokenHelp": "Questo indirizzo non risponde e i codici stampati con esso potrebbero non aprirsi. Controlla che il dominio sia pagato e che il record ci sia ancora.",
+  "useAll": "Usa questo dominio per tutti i miei codici",
+  "useOwn": "Usa ltqr.net per tutti i miei codici",
+  "changed": {
+    "one": "{count} codice modificato. Scarica di nuovo l’immagine per stampare il nuovo indirizzo.",
+    "other": "{count} codici modificati. Scarica di nuovo le immagini per stampare il nuovo indirizzo."
+  },
+  "codesUsing": {
+    "one": "{count} codice usa questo indirizzo",
+    "other": "{count} codici usano questo indirizzo"
+  },
+  "remove": "Scollega",
+  "removeConfirm": "Ho capito che i codici già stampati con questo indirizzo non si apriranno più da lì.",
+  "addressLabel": "Indirizzo nel codice QR",
+  "addressHelp": "Cambia solo le immagini che scarichi da adesso. I codici stampati continuano a funzionare.",
+  "addressSave": "Salva indirizzo",
+  "addressSaved": "Indirizzo salvato. Scarica di nuovo l’immagine per stamparlo.",
+  "errors": {
+    "signedOut": "Accedi di nuovo.",
+    "notAllowed": "Il tuo ruolo non permette questa azione.",
+    "notIncluded": "Il dominio tuo è disponibile con Business e Agency.",
+    "badHostname": "Inserisci un dominio come go.brand.com, massimo 60 caratteri.",
+    "needsSubdomain": "Aggiungi una prima parte, per esempio go.brand.com. Il dominio principale non si può usare.",
+    "ourDomain": "Usa un dominio che ti appartiene.",
+    "limit": "Hai raggiunto il limite di domini del tuo piano.",
+    "exists": "Hai già aggiunto questo dominio.",
+    "taken": "Questo dominio è collegato a un altro account. Se è tuo, contatta il supporto.",
+    "notFound": "Questo dominio non è più nel tuo account.",
+    "notActive": "Questo dominio non funziona ancora.",
+    "inUse": "Alcuni codici usano ancora questo indirizzo. Assegna loro prima un altro indirizzo.",
+    "failed": "Non siamo riusciti a completare l’azione. Riprova."
+  },
+  "email": {
+    "subject": "{hostname} non risponde più",
+    "heading": "Il tuo dominio non risponde più",
+    "what": "Abbiamo controllato {hostname} tre volte e non risponde. I codici stampati con questo indirizzo potrebbero non aprirsi.",
+    "fix": "Controlla che il dominio sia pagato e che questo record esista ancora: CNAME, {hostname}, {target}.",
+    "still": "L’indirizzo ltqr.net di ogni codice funziona ancora. Puoi tornare a usarlo prima di stampare altri codici.",
+    "cta": "Apri i miei domini"
+  }
+};
+export default copy;

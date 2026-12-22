@@ -4,7 +4,9 @@ import { scanEventFrom } from "@/modules/analytics";
 import { recordScans } from "@/modules/analytics/server";
 import { hostedContentFor } from "@/modules/codes";
 import { getCodeBySlug, syncEdge, toRedirectRecord } from "@/modules/codes/server";
-import { resolveRedirect } from "@/modules/redirect";
+import { resolveLinkHost } from "@/modules/domains/server";
+import { LINK_HOST_HEADER, opensOnHost, resolveRedirect } from "@/modules/redirect";
+import { publishLinkHost } from "@/modules/redirect/server";
 import { hostedPage, vcardFile } from "./hosted";
 
 /**
@@ -28,6 +30,21 @@ export async function GET(request: Request, { params }: RouteContext<"/qr/[slug]
   }
   const record = code ? toRedirectRecord(code) : null;
   const decision = resolveRedirect(record);
+
+  // Scanned on a customer's own domain (ADR 0015): the code must belong there.
+  const host = request.headers.get(LINK_HOST_HEADER);
+  if (host && record) {
+    try {
+      const domain = await resolveLinkHost(host);
+      if (domain) after(() => publishLinkHost(host, domain.accountId));
+      if (!opensOnHost(record, host, domain)) {
+        return page(404, "QR code not found", "This code does not open on this address. Check the link and try again.");
+      }
+    } catch (error) {
+      console.error(`[qr] ${slug} on ${host}: database unavailable`, error);
+      return page(503, "One moment, please", "We could not open this QR code this second. Please scan again.", { "Retry-After": "5" });
+    }
+  }
 
   // The Worker sent this scan here because KV had no copy: refill it.
   if (code && record) after(() => syncEdge(code));

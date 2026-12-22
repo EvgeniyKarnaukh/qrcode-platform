@@ -235,6 +235,7 @@ const pt = {
     title: "Recibo de compra | Lifetime QR Code",
     description: "Veja o recibo de uma compra da sua conta.",
   },
+  "/dashboard/domains": {"title": "Domínio próprio | Lifetime QR Code", "description": "Ligue o seu próprio domínio aos códigos QR da sua conta."},
   "/dashboard/brand-kits": {
     title: "Kits de marca | Lifetime QR Code",
     description: "Guarde e reutilize estilos dos seus códigos QR.",

@@ -1,6 +1,7 @@
 import "server-only";
 import { optionalEnv } from "@/modules/core/server";
 import { kvKeyForSlug, type RedirectRecord } from "../domain/record.ts";
+import { kvKeyForHost, type LinkHostRecord } from "../domain/link-host.ts";
 import {
   EDGE_HEALTH_KEY,
   KV_WRITE_ATTEMPTS,
@@ -129,4 +130,26 @@ export async function stampEdgeHealth(at: string): Promise<boolean> {
     body: JSON.stringify({ reconciledAt: at }),
   });
   return res instanceof Response && res.ok;
+}
+
+/**
+ * Lets the Worker answer for a customer's domain without the app (ADR 0015). A failed write is
+ * safe: the Worker asks the app instead, and the app publishes again.
+ */
+export async function publishLinkHost(host: string, accountId: string): Promise<boolean> {
+  const cfg = kvConfig();
+  if (!cfg) return false;
+  const record: LinkHostRecord = { v: 1, accountId };
+  const res = await kvFetch(cfg, `/values/${encodeURIComponent(kvKeyForHost(host))}`, {
+    method: "PUT",
+    body: JSON.stringify(record),
+  });
+  return res instanceof Response && res.ok;
+}
+
+export async function removeLinkHost(host: string): Promise<boolean> {
+  const cfg = kvConfig();
+  if (!cfg) return true;
+  const res = await kvFetch(cfg, `/values/${encodeURIComponent(kvKeyForHost(host))}`, { method: "DELETE" });
+  return res instanceof Response && (res.ok || res.status === 404);
 }

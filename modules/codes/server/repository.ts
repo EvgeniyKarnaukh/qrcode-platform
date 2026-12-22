@@ -25,6 +25,10 @@ export interface Code {
   batchId: string | null;
   /** Agency client this code is grouped under (ADR 0010). A label only: never affects the redirect. */
   clientId: string | null;
+  /** Customer domain in the printed address (ADR 0015); null = ltqr.net, which always works too. */
+  linkHost: string | null;
+  /** Customer domains it was given before: printed pictures may still carry them. */
+  pastLinkHosts: string[];
 }
 
 export interface CodeRow {
@@ -42,10 +46,12 @@ export interface CodeRow {
   updated_at: string;
   batch_id: string | null;
   client_id?: string | null;
+  link_host?: string | null;
+  past_link_hosts?: string[] | null;
 }
 
 export const COLUMNS =
-  "id, slug, owner_id, name, content_type, destination, status, paid_at, style, analytics_enabled, created_at, updated_at, batch_id, client_id";
+  "id, slug, owner_id, name, content_type, destination, status, paid_at, style, analytics_enabled, created_at, updated_at, batch_id, client_id, link_host, past_link_hosts";
 
 export function fromRow(row: CodeRow): Code {
   return {
@@ -63,12 +69,15 @@ export function fromRow(row: CodeRow): Code {
     updatedAt: row.updated_at,
     batchId: row.batch_id,
     clientId: row.client_id ?? null,
+    linkHost: row.link_host ?? null,
+    pastLinkHosts: row.past_link_hosts ?? [],
   };
 }
 
 /** What the edge redirect layer needs. Unpaid codes never get a record, so they never resolve. */
 export function toRedirectRecord(code: Code): RedirectRecord | null {
   if (code.status === "pending_payment" || !code.ownerId) return null;
+  const hosts = [...new Set([...(code.linkHost ? [code.linkHost] : []), ...code.pastLinkHosts])];
   return {
     v: 1,
     codeId: code.id,
@@ -79,6 +88,7 @@ export function toRedirectRecord(code: Code): RedirectRecord | null {
     updatedAt: code.updatedAt,
     // Only written when off, so records of codes that count scans stay as before.
     ...(code.analyticsEnabled === false ? { analytics: false as const } : {}),
+    ...(hosts.length ? { hosts } : {}),
   };
 }
 
@@ -325,7 +335,9 @@ type OwnerChange =
   /** Link, name and archive state at once (public API PATCH, ADR 0011). */
   | { destination: string; name: string | null; status: "active" | "archived" }
   /** Agency client label (ADR 0010); the caller checks the client belongs to the account. */
-  | { client_id: string | null };
+  | { client_id: string | null }
+  /** Address in the picture (ADR 0015); the caller checks the domain belongs to the account. */
+  | { link_host: string | null };
 
 /**
  * Changes made by the owner in the dashboard. Archive and unarchive only switch

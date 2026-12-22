@@ -49,7 +49,7 @@ export async function pauseCode(input: {
     note: input.note ?? null,
   });
 
-  const link = shortLinkFor(siteOrigin(), paused.code.slug);
+  const link = shortLinkFor(siteOrigin(), paused.code);
   const reasonText =
     input.reason === "link_check"
       ? fill("reasonLinkCheck", { threats: (input.threats ?? []).join(", ") || "unsafe" })
@@ -95,7 +95,7 @@ export async function restoreCode(input: { codeId: string; actorId: string; note
   await sendEmail(
     owner,
     fill("ownerRestoredSubject", { slug: code.slug }),
-    fill("ownerRestoredBody", { link: shortLinkFor(siteOrigin(), code.slug), brand: "Lifetime QR Code" }),
+    fill("ownerRestoredBody", { link: shortLinkFor(siteOrigin(), code), brand: "Lifetime QR Code" }),
   );
   return code;
 }

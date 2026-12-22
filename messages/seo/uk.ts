@@ -291,6 +291,7 @@ const uk = {
     title: "Сторінку не знайдено | Lifetime QR Code",
     description: "Потрібну сторінку не знайдено. Поверніться до безкоштовного генератора QR-кодів.",
   },
+  "/dashboard/domains": {"title": "Власний домен | Lifetime QR Code", "description": "Під’єднайте власний домен до QR-кодів у вашому акаунті."},
   "/dashboard/brand-kits": {
     title: "Стилі бренду | Lifetime QR Code",
     description: "Керуйте збереженими стилями бренду для QR-кодів у своєму обліковому записі.",
