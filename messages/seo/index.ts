@@ -3,4 +3,4 @@ import en from "./en.ts";
 
 export type SeoMessages = Messages<typeof en>;
 export type SeoPath = keyof SeoMessages;
-export default defineMessages(en, { de: () => import("./de.ts"), fr: () => import("./fr.ts"), es: () => import("./es.ts"), it: () => import("./it.ts") });
+export default defineMessages(en, { de: () => import("./de.ts"), fr: () => import("./fr.ts"), es: () => import("./es.ts"), it: () => import("./it.ts"), pt: () => import("./pt.ts") });

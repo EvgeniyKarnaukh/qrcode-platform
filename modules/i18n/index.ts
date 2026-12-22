@@ -8,4 +8,4 @@ export { DEFAULT_LOCALE, href, isLocale, languageAlternates, localizedAlternates
 export type { Catalog, Messages, Translation } from "./domain/messages.ts";
 export { defineMessages } from "./domain/messages.ts";
 export type { PluralForms } from "./domain/format.ts";
-export { format, formatDate, formatParts, formatNumber, formatPrice, plural } from "./domain/format.ts";
+export { format, formatDate, formatParts, formatNumber, formatPrice, intlLocale, plural } from "./domain/format.ts";
