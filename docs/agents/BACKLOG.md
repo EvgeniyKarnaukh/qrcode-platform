@@ -21,15 +21,16 @@ How to read it:
 | C-02 | Languages, part 1: German, French, Spanish + language switcher | codex | done | — | 23 Dec | #25 |
 | C-03 | Dashboard search, folders and tags | codex | done | — | 23 Dec | #39 |
 | C-04 | Structured data and technical SEO | codex | done | — | 24 Dec | #41 |
-| C-05 | Languages, part 2: Italian, Portuguese, Dutch, Polish, Ukrainian, Turkish | claude | in-progress | C-02 | 27 Dec | #46 it, #48 pt, #50 nl, #52 pl |
+| C-05 | Languages, part 2: Italian, Portuguese, Dutch, Polish, Ukrainian, Turkish | claude | in-progress | C-02 | 27 Dec | #46 it, #48 pt, #50 nl, #52 pl, #58 uk |
 | C-06 | FAQ page and help center (20 articles) | codex | done | — | 25 Dec | #42 |
 | C-07 | Small fixes: branded digest email, framed codes on print sheet | codex | done | — | 25 Dec | #45 |
 | C-08 | /pricing: live subscription checkout | codex | done | L-02 (done) | 26 Dec | #36 |
 | C-09 | Business features UI (Brand Kit, advanced stats, full export) | codex | done | L-01, L-02 | 27 Dec | #49 |
 | C-10 | Agency UI: team, invites, clients, client reports | codex | done | L-03 | 27 Dec | #54 |
 | C-11 | Tender batch: 1,000 codes in one file + customer report | claude | in-progress | — | 27 Dec | |
-| C-12 | GS1 Digital Link generator (stretch) | claude | in-progress | — | 28 Dec | |
+| C-12 | GS1 Digital Link generator (stretch) | claude | in-review | #59 | 28 Dec | |
 | C-13 | Rewrite de, fr, es catalogs to native quality | claude | queued | C-05 | 29 Dec | |
+| C-14 | Credits paid by bank transfer (tender customers) | claude | queued | — | 30 Dec | |
 | L-01 | `entitlements` module and plan table | claude | done | founder: plan limits | 22 Dec | |
 | L-02 | Stripe subscriptions Business/Agency, portal, webhooks, multi-currency | claude | done | L-01 | 23 Dec | |
 | L-03 | Workspaces (agencies): teams, roles, clients, code transfer | claude | done | L-01 | 25 Dec | #27 |
@@ -325,6 +326,12 @@ How to read it:
 - Scope: new `modules/gs1`, links pass the GS1 validator.
 
 ---
+
+### C-14 · Credits paid by bank transfer (tender customers)
+- **Owner:** claude · **Status:** queued · **Due:** 30 Dec (or January, if Yevhen prefers)
+- Why: public bodies in tenders often pay by bank transfer against an invoice, but today credits come only from card packs and subscriptions (found in C-11).
+- Likely shape: a Stripe invoice with bank transfer (customer balance), and credits added on `invoice.paid`, through `modules/billing` like the packs. Stripe test mode only.
+- **Needs from Yevhen:** whether to accept bank transfers before launch.
 
 ### C-13 · Rewrite de, fr, es catalogs to native quality
 - **Owner:** claude (same thread as C-05, after the six C-05 languages) · **Status:** queued · **Due:** 29 Dec

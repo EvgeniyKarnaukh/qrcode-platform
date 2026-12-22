@@ -1,538 +1,552 @@
 const fr = {
-  "breadcrumbHome": "Home",
-  "myCodes": "Mes codes",
-  "stepsHeading": "Comment le faire",
-  "faqHeading": "Questions",
-  "typesHeading": "Tous les types de code gratuits QR",
-  "usesHeading": "QR codes pour votre entreprise",
-  "directoryIntro": "Chaque type est gratuit, sans inscription et sans filigrane. Télécharger PNG, SVG ou un imprimé prêt à l'emploi PDF.",
-  "permanent": {
-    "title": "L'imprimer sur quelque chose qui dure ?",
-    "text": "Un code libre ne peut jamais changer après l'impression. Un code permanent peut: changer le lien à tout moment, voir les scans, et il continue à fonctionner même si vous arrêtez de nous payer.",
-    "cta": "Faire un code permanent, {price} une fois"
+  breadcrumbHome: "Accueil",
+  myCodes: "Mes codes",
+  stepsHeading: "Comment faire",
+  faqHeading: "Questions",
+  typesHeading: "Tous les types de QR codes gratuits",
+  usesHeading: "Des QR codes pour votre entreprise",
+  directoryIntro: "Chaque type est gratuit, sans inscription ni filigrane. Téléchargez en PNG, SVG ou PDF prêt à imprimer.",
+  permanent: {
+    title: "Vous imprimez sur un support qui dure ?",
+    text: "Un code gratuit ne peut plus changer après l’impression. Un code permanent, si : changez le lien à tout moment et voyez les scans. Il continue de fonctionner même si vous cessez de nous payer.",
+    cta: "Créer un code permanent, {price} une seule fois",
   },
-  "pages": {
+  pages: {
     "url-qr-code-generator": {
-      "kind": "website",
-      "group": "type",
-      "nav": "Site web / URL",
-      "title": "URL QR générateur de code, gratuit, sans inscription",
-      "description": "Transformez n'importe quel lien en un code QR gratuitement. Pas d'inscription, pas de filigrane, pas d'expiration. Télécharger PNG, SVG ou un imprimé prêt à l'emploi PDF et le tester avant l'imprimer.",
-      "h1": "Gratuit URL QR générateur de code",
-      "intro": "Collez un lien, obtenez un code QR qui l'ouvre. Gratuit, pas de compte, et il n'expire jamais.",
-      "steps": [
-        "Collez l'adresse Web complète, en commençant par https://",
-        "Scannez l'aperçu avec votre appareil photo pour vérifier qu'il ouvre la bonne page.",
-        "Téléchargement PNG pour les écrans, SVG pour les designers, ou PDF à imprimer."
+      kind: "website",
+      group: "type",
+      nav: "Site web / URL",
+      title: "Créer un QR code pour un lien, gratuit, sans inscription",
+      description:
+        "Transformez n’importe quel lien en QR code gratuitement. Sans inscription, sans filigrane, sans expiration. En PNG, SVG ou PDF prêt à imprimer.",
+      h1: "Générateur de QR code URL gratuit",
+      intro: "Collez un lien et obtenez un QR code qui l’ouvre. Gratuit, sans compte, et il n’expire jamais.",
+      steps: [
+        "Collez l’adresse web complète, qui commence par https://",
+        "Scannez l’aperçu avec l’appareil photo de votre téléphone pour vérifier que la bonne page s’ouvre.",
+        "Téléchargez en PNG pour les écrans, en SVG pour les graphistes ou en PDF pour l’impression.",
       ],
-      "sections": [
+      sections: [
         {
-          "heading": "Statique ou permanent: choisissez avant d'imprimer",
-          "paragraphs": [
-            "Un code gratuit URL stocke le lien à l'intérieur de l'image. Cela fonctionne sans nous, pour toujours, mais il ne peut jamais pointer ailleurs. Si la page se déplace, le code est mort.",
-            "Un code permanent stocke un court lien à la nôtre à la place. Vous pouvez changer là où cela va à tout moment, voir à quelle fréquence il est scanné, et nous promettons dans nos termes qu'il continue à fonctionner même si vous arrêtez de payer."
-          ]
+          heading: "Statique ou permanent : choisissez avant d’imprimer",
+          paragraphs: [
+            "Un code URL gratuit enregistre le lien dans l’image. Il fonctionne sans nous, pour toujours, mais ne pourra jamais mener ailleurs. Si la page change d’adresse, le code ne sert plus à rien.",
+            "Un code permanent contient à la place un lien court à nous. Vous pouvez changer sa destination à tout moment et voir combien de fois il est scanné. Nos conditions garantissent qu’il continue de fonctionner même si vous cessez de payer.",
+          ],
         },
         {
-          "heading": "Les liens plus courts font de meilleurs codes",
-          "paragraphs": [
-            "Chaque personnage ajoute des carrés. Un lien long avec des paramètres de suivi fait un code dense qui est plus difficile à scanner à distance. Supprimer ce dont vous n'avez pas besoin avant d'imprimer, ou utiliser un code permanent: son lien court garde l'image simple quelle que soit la destination."
-          ]
-        }
+          heading: "Un lien plus court donne un meilleur code",
+          paragraphs: [
+            "Chaque caractère ajoute des carrés. Un long lien avec des paramètres de suivi donne un code dense, plus difficile à scanner de loin. Retirez l’inutile avant d’imprimer ou utilisez un code permanent : son lien court garde une image simple, quelle que soit la destination.",
+          ],
+        },
       ],
-      "faq": [
+      faq: [
         {
-          "q": "Un code gratuit URL QR expire-t-il ?",
-          "a": "Non. Le lien est écrit dans l'image elle-même, de sorte qu'il n'y a rien de notre côté qui pourrait expirer ou être éteint."
+          q: "Un QR code URL gratuit expire-t-il ?",
+          a: "Non. Le lien est écrit dans l’image elle-même. Rien, de notre côté, ne peut expirer ou être désactivé.",
         },
         {
-          "q": "Puis-je changer le lien après l'impression?",
-          "a": "Pas avec un code libre. Choisissez un code permanent si l'adresse peut changer: vous pouvez le modifier à tout moment."
+          q: "Puis-je changer le lien après l’impression ?",
+          a: "Pas avec un code gratuit. Si l’adresse risque de changer, choisissez un code permanent : vous pourrez le modifier à tout moment.",
         },
         {
-          "q": "Suivez-vous les gens qui scannent mon code libre?",
-          "a": "Non. Un code gratuit ouvre directement votre lien, sans passer par nos serveurs."
-        }
-      ]
+          q: "Suivez-vous les personnes qui scannent mon code gratuit ?",
+          a: "Non. Un code gratuit ouvre votre lien directement, sans passer par nos serveurs.",
+        },
+      ],
     },
     "wifi-qr-code-generator": {
-      "kind": "wifi",
-      "group": "type",
-      "nav": "Wi-Fi",
-      "title": "Wi-Fi QR générateur de code: les invités se rejoignent à un seul scan",
-      "description": "Faites un code gratuit Wi-Fi QR afin que les invités rejoignent votre réseau sans taper le mot de passe. Fonctionne sur iPhone et Android. Pas d'inscription, prêt à imprimer PDF.",
-      "h1": "Gratuit Wi-Fi QR générateur de code",
-      "intro": "Les clients pointent leur caméra, appuyez sur Join, et ils sont en ligne. Pas de mots de passe longs de frappe.",
-      "steps": [
-        "Tapez le nom du réseau exactement tel qu'il apparaît sur votre téléphone, les majuscules inclus.",
-        "Choisissez le type de sécurité (la plupart des routeurs utilisent WPA2 ou WPA3) et tapez le mot de passe.",
-        "Scanner l'aperçu pour le joindre, puis l'imprimer pour le comptoir, la pièce ou la porte du réfrigérateur."
+      kind: "wifi",
+      group: "type",
+      nav: "Wi-Fi",
+      title: "QR code Wi-Fi gratuit : vos invités connectés en un scan",
+      description:
+        "Créez un QR code Wi-Fi gratuit : vos invités se connectent sans taper le mot de passe. Pour iPhone et Android. Sans inscription, PDF prêt à imprimer.",
+      h1: "Générateur de QR code Wi-Fi gratuit",
+      intro: "Vos invités visent le code, touchent Se connecter et sont en ligne. Fini les longs mots de passe à taper.",
+      steps: [
+        "Saisissez le nom du réseau exactement comme sur votre téléphone, majuscules comprises.",
+        "Choisissez le type de sécurité (la plupart des box utilisent WPA2 ou WPA3) et saisissez le mot de passe.",
+        "Scannez l’aperçu pour vous connecter, puis imprimez le code pour le comptoir, la chambre ou la porte du frigo.",
       ],
-      "sections": [
+      sections: [
         {
-          "heading": "Fonctionne sur iPhone et Android",
-          "paragraphs": [
-            "Le code utilise le format Wi-Fi que les caméras iPhone (iOS 11 et ultérieures) et Android lisent de manière native. Aucune application n'est nécessaire.",
-            "Votre mot de passe est stocké uniquement sur l'image. Nous ne le voyons jamais: le code est fait dans votre navigateur."
-          ]
+          heading: "Compatible avec iPhone et Android",
+          paragraphs: [
+            "Le code utilise le format Wi-Fi que les appareils photo de l’iPhone (iOS 11 et versions suivantes) et d’Android lisent directement. Aucune application n’est nécessaire.",
+            "Votre mot de passe n’est enregistré que dans l’image. Nous ne le voyons jamais : le code est créé dans votre navigateur.",
+          ],
         },
         {
-          "heading": "Vous avez changé votre mot de passe ?",
-          "paragraphs": [
-            "Un code Wi-Fi contient le mot de passe lui-même, donc après un changement de mot de passe, vous en imprimez un nouveau. Gardez le réseau d'invités séparé de celui que vos tills et caméras utilisent."
-          ]
-        }
+          heading: "Vous avez changé de mot de passe ?",
+          paragraphs: [
+            "Un code Wi-Fi contient le mot de passe lui-même. Après un changement, il faut donc en imprimer un nouveau. Séparez le réseau des invités de celui de vos caisses et de vos caméras.",
+          ],
+        },
       ],
-      "faq": [
+      faq: [
         {
-          "q": "Est-il sécuritaire de mettre mon mot de passe Wi-Fi dans un code QR?",
-          "a": "Toute personne qui le scanne peut se joindre, exactement comme toute personne qui lit un mot de passe sur une carte. Utilisez un réseau invité pour les codes affichés au public."
+          q: "Est-il sûr de mettre mon mot de passe Wi-Fi dans un QR code ?",
+          a: "Toute personne qui le scanne peut se connecter, exactement comme si elle lisait le mot de passe sur une carte. Pour un code affiché en public, utilisez un réseau invité.",
         },
         {
-          "q": "Pourquoi mon téléphone ne propose-t-il pas d'y adhérer ?",
-          "a": "Vérifiez le nom du réseau et le type de sécurité. Les noms sont sensibles à la casse, et un mot de passe WPA doit être d'au moins 8 caractères."
+          q: "Pourquoi mon téléphone ne propose-t-il pas de se connecter ?",
+          a: "Vérifiez le nom du réseau et le type de sécurité. Les majuscules comptent, et un mot de passe WPA doit comporter au moins 8 caractères.",
         },
         {
-          "q": "Est-ce que cela fonctionne pour les réseaux cachés?",
-          "a": "Oui. Tick Réseau caché pour que les téléphones sachent le chercher."
-        }
-      ]
+          q: "Est-ce que cela fonctionne avec un réseau masqué ?",
+          a: "Oui. Cochez « Réseau masqué » pour que les téléphones le recherchent.",
+        },
+      ],
     },
     "vcard-qr-code-generator": {
-      "kind": "contact",
-      "group": "type",
-      "nav": "Carte de contact (vCard)",
-      "title": "VCard QR générateur de code pour les cartes de visite, gratuit",
-      "description": "Mettez vos coordonnées dans un code vCard gratuit QR. Un scan enregistre votre nom, votre téléphone, votre courriel et votre site Web aux contacts du téléphone. Pas d'inscription, PDF pour l'impression.",
-      "h1": "Gratuit vCard QR générateur de code",
-      "intro": "Un scan enregistre votre nom, votre numéro, votre e-mail et votre site Web directement dans les contacts du téléphone.",
-      "steps": [
-        "Remplissez les détails que vous voulez que les gens économisent. Laisse le reste vide.",
-        "Scanner l'aperçu: votre téléphone devrait offrir de créer un nouveau contact.",
-        "Téléchargez la carte de visite PDF ou SVG pour votre imprimante ou concepteur."
+      kind: "contact",
+      group: "type",
+      nav: "Contact (vCard)",
+      title: "QR code vCard pour carte de visite, gratuit",
+      description:
+        "Mettez vos coordonnées dans un QR code vCard gratuit. Un scan enregistre nom, téléphone, e-mail et site web dans les contacts. Sans inscription, PDF.",
+      h1: "Générateur de QR code vCard gratuit",
+      intro: "Un scan enregistre votre nom, votre numéro, votre e-mail et votre site web dans les contacts du téléphone.",
+      steps: [
+        "Remplissez les informations à enregistrer. Laissez le reste vide.",
+        "Scannez l’aperçu : votre téléphone devrait proposer de créer un contact.",
+        "Téléchargez le PDF carte de visite ou le SVG pour votre imprimeur ou votre graphiste.",
       ],
-      "sections": [
+      sections: [
         {
-          "heading": "Moins de champs, plus facile de scan",
-          "paragraphs": [
-            "Un code vCard se développe à chaque champ. Nom, mobile, email et site web s'adaptent confortablement sur une carte de visite à 2 à 3 cm. Ajoutez l'entreprise uniquement si elle aide les gens à vous trouver."
-          ]
+          heading: "Moins de champs, un scan plus facile",
+          paragraphs: [
+            "Un code vCard grossit avec chaque champ. Le nom, le mobile, l’e-mail et le site web tiennent sans problème sur une carte de visite, en 2 à 3 cm. N’ajoutez l’entreprise que si elle aide à vous retrouver.",
+          ],
         },
         {
-          "heading": "Vos coordonnées restent vôtres",
-          "paragraphs": [
-            "La carte est intégrée dans votre navigateur et stockée dans l'image. Rien n'est téléchargé sur nous, et le code continue de fonctionner même si ce site disparaît."
-          ]
-        }
+          heading: "Vos coordonnées restent chez vous",
+          paragraphs: [
+            "La fiche est créée dans votre navigateur et enregistrée dans l’image. Rien ne nous est envoyé, et le code continue de fonctionner même si ce site disparaît.",
+          ],
+        },
       ],
-      "faq": [
+      faq: [
         {
-          "q": "Quels téléphones peuvent lire un code vCard QR ?",
-          "a": "La caméra intégrée sur iPhone et sur la plupart des téléphones Android l'ouvre comme un nouveau contact."
+          q: "Quels téléphones lisent un QR code vCard ?",
+          a: "L’appareil photo de l’iPhone et de la plupart des téléphones Android l’ouvre comme un nouveau contact.",
         },
         {
-          "q": "Puis-je mettre à jour mon numéro plus tard ?",
-          "a": "Pas dans une vCard statique: imprimer un nouveau code. Si vous changez souvent d'emploi, pointez plutôt un code permanent sur une page de profil en ligne."
-        }
-      ]
+          q: "Puis-je changer mon numéro plus tard ?",
+          a: "Pas dans une vCard statique : il faut imprimer un nouveau code. Si vous changez souvent de poste, faites plutôt pointer un code permanent vers une page de profil en ligne.",
+        },
+      ],
     },
     "whatsapp-qr-code-generator": {
-      "kind": "whatsapp",
-      "group": "type",
-      "nav": "WhatsApp",
-      "title": "WhatsApp QR générateur de code: ouvrir un chat en un seul scan",
-      "description": "Gratuit WhatsApp QR code qui ouvre un chat avec votre numéro et un message prêt. Pour les magasins, restaurants et services. Pas d'inscription, pas de filigrane.",
-      "h1": "Gratuit WhatsApp QR générateur de code",
-      "intro": "Les clients scannent et atterrissent dans un WhatsApp chat avec vous, avec un message déjà tapé.",
-      "steps": [
-        "Entrez votre numéro WhatsApp avec le code du pays, comme +353 87 123 4567.",
-        "Ajoutez un message prêt, par exemple: Salut! J'aimerais réserver une table.",
-        "Numérisez pour tester, puis imprimez-le sur la porte, le reçu ou le sac de livraison."
+      kind: "whatsapp",
+      group: "type",
+      nav: "WhatsApp",
+      title: "QR code WhatsApp : ouvrez une discussion en un scan",
+      description:
+        "QR code WhatsApp gratuit qui ouvre une discussion avec votre numéro et un message prêt. Pour boutiques, restaurants et services. Sans inscription.",
+      h1: "Générateur de QR code WhatsApp gratuit",
+      intro: "Vos clients scannent et arrivent dans une discussion WhatsApp avec vous, message déjà écrit.",
+      steps: [
+        "Saisissez votre numéro WhatsApp avec l’indicatif du pays, par exemple +33 6 12 34 56 78.",
+        "Ajoutez un message prêt à envoyer, par exemple : Bonjour ! Je voudrais réserver une table.",
+        "Scannez pour tester, puis imprimez le code sur la porte, le ticket ou le sac de livraison.",
       ],
-      "sections": [
+      sections: [
         {
-          "heading": "Les messages préremplis obtiennent plus de réponses",
-          "paragraphs": [
-            "Les gens savent rarement quoi écrire en premier. Un court message prêt comme une demande de réservation ou une question de produit fait fonctionner la conversation. Ils peuvent encore le modifier avant l'envoi."
-          ]
+          heading: "Un message prêt donne plus de réponses",
+          paragraphs: [
+            "On sait rarement quoi écrire en premier. Un court message, comme une demande de réservation ou une question sur un produit, lance la conversation. Il reste modifiable avant l’envoi.",
+          ],
         },
         {
-          "heading": "Fonctionne avec WhatsApp Business",
-          "paragraphs": [
-            "Le code utilise le lien wa.me propre de WhatsApp, il fonctionne donc avec des comptes personnels et professionnels sur chaque téléphone qui a WhatsApp."
-          ]
-        }
+          heading: "Compatible avec WhatsApp Business",
+          paragraphs: [
+            "Le code utilise le lien wa.me de WhatsApp. Il fonctionne avec les comptes personnels et Business, sur tous les téléphones équipés de WhatsApp.",
+          ],
+        },
       ],
-      "faq": [
+      faq: [
         {
-          "q": "Pourquoi dit-il que le nombre n'est pas sur WhatsApp?",
-          "a": "Utilisez le numéro international complet sans le principal zéro de votre format local, par exemple +353 87 plutôt que 087."
+          q: "Pourquoi m’indique-t-on que le numéro n’est pas sur WhatsApp ?",
+          a: "Utilisez le numéro international complet, sans le zéro initial du format local, par exemple +33 6 et non 06.",
         },
         {
-          "q": "Puis-je changer le numéro plus tard ?",
-          "a": "Un code libre ne peut pas changer. Si le numéro peut changer, utilisez un code permanent qui pointe vers le lien wa.me et modifiez-le en cas de besoin."
-        }
-      ]
+          q: "Puis-je changer le numéro plus tard ?",
+          a: "Un code gratuit ne peut pas changer. Si le numéro risque de changer, utilisez un code permanent qui mène au lien wa.me et modifiez-le au besoin.",
+        },
+      ],
     },
     "text-qr-code-generator": {
-      "kind": "text",
-      "group": "type",
-      "nav": "Texte clair",
-      "title": "Texte QR générateur de code: fonctionne hors ligne, gratuit",
-      "description": "Mettez du texte brut dans un code gratuit QR: instructions, un code de porte, un numéro de série. Montré au téléphone sans internet. Aucune inscription, PNG, SVG et PDF.",
-      "h1": "Texte libre QR générateur de code",
-      "intro": "Des instructions courtes, un code ou une note qui s'affiche au téléphone sans avoir besoin d'Internet.",
-      "steps": [
-        "Tapez ou collez le texte. Short est mieux: moins de 300 caractères scanne facilement.",
-        "Scanner l'aperçu pour voir exactement ce que les gens vont lire.",
-        "Téléchargez et imprimez-le là où l'information est nécessaire."
+      kind: "text",
+      group: "type",
+      nav: "Texte simple",
+      title: "QR code texte gratuit : fonctionne sans Internet",
+      description:
+        "Mettez du texte dans un QR code gratuit : consignes, code de porte, numéro de série. Lisible sans Internet. Sans inscription, en PNG, SVG et PDF.",
+      h1: "Générateur de QR code texte gratuit",
+      intro: "Une courte consigne, un code ou une note qui s’affiche sur le téléphone sans Internet.",
+      steps: [
+        "Saisissez ou collez le texte. Plus il est court, mieux c’est : sous 300 caractères, il se scanne facilement.",
+        "Scannez l’aperçu pour voir exactement ce que les gens liront.",
+        "Téléchargez le code et imprimez-le là où l’information est utile.",
       ],
-      "sections": [
+      sections: [
         {
-          "heading": "Quand le texte brut est le bon choix",
-          "paragraphs": [
-            "Utilisez du texte pour des endroits sans signal (sous-sols, navires, sites distants), pour les numéros de série et les étiquettes d'actifs, ou pour des instructions qui ne devraient jamais dépendre d'un site Web restant en ligne."
-          ]
+          heading: "Quand le texte simple est le bon choix",
+          paragraphs: [
+            "Utilisez du texte là où il n’y a pas de réseau (sous-sols, bateaux, sites isolés), pour des numéros de série et des étiquettes d’inventaire, ou pour des consignes qui ne doivent jamais dépendre d’un site en ligne.",
+          ],
         },
         {
-          "heading": "N'importe quelle langue, n'importe quel alphabet",
-          "paragraphs": [
-            "Le texte est stocké sous forme d'UTF-8, de sorte que les accents, les scripts cyrilliques, grecs et asiatiques sortent exactement comme tapés sur les téléphones modernes."
-          ]
-        }
+          heading: "Toutes les langues, tous les alphabets",
+          paragraphs: [
+            "Le texte est enregistré en UTF-8. Les accents et les écritures cyrillique, grecque et asiatiques s’affichent exactement comme saisis sur les téléphones récents.",
+          ],
+        },
       ],
-      "faq": [
+      faq: [
         {
-          "q": "Combien de texte s’intègre dans un code QR ?",
-          "a": "Jusqu'à environ 2.300 caractères de texte latin, mais tout ce qui fait plus de quelques centaines de caractères un code dense. Pour le contenu long, liez plutôt une page."
+          q: "Quelle quantité de texte tient dans un QR code ?",
+          a: "Jusqu’à environ 2 300 caractères latins, mais au-delà de quelques centaines, le code devient dense. Pour un contenu long, mettez plutôt un lien vers une page.",
         },
         {
-          "q": "Le téléphone a-t-il besoin d'Internet ?",
-          "a": "Non. Le texte est à l'intérieur de l'image et se montre tout de suite."
-        }
-      ]
+          q: "Le téléphone a-t-il besoin d’Internet ?",
+          a: "Non. Le texte se trouve dans l’image et s’affiche aussitôt.",
+        },
+      ],
     },
     "email-qr-code-generator": {
-      "kind": "email",
-      "group": "type",
-      "nav": "Email",
-      "title": "Email QR générateur de code avec sujet et message",
-      "description": "Courriel gratuit QR code qui ouvre un nouvel e-mail avec votre adresse, votre sujet et votre message rempli. Pour les commentaires, les réservations et le support. Pas besoin d'inscription.",
-      "h1": "Email gratuit QR générateur de code",
-      "intro": "Un scan vous ouvre un nouvel e-mail, avec le sujet et le message déjà rempli.",
-      "steps": [
-        "Entrez l'adresse qui devrait recevoir les courriels.",
-        "Ajoutez un sujet pour que vous puissiez les trier, par exemple la table de rétroaction 12.",
-        "Scan pour le tester ouvre votre application de messagerie, puis télécharger et imprimer."
+      kind: "email",
+      group: "type",
+      nav: "E-mail",
+      title: "QR code e-mail gratuit avec objet et message",
+      description:
+        "QR code gratuit qui ouvre un nouvel e-mail avec votre adresse, l’objet et le message déjà remplis. Pour les avis, réservations et l’assistance.",
+      h1: "Générateur de QR code e-mail gratuit",
+      intro: "Un scan ouvre un nouvel e-mail à votre adresse, avec l’objet et le message déjà remplis.",
+      steps: [
+        "Saisissez l’adresse qui doit recevoir les e-mails.",
+        "Ajoutez un objet pour les trier, par exemple Avis table 12.",
+        "Scannez pour vérifier que votre messagerie s’ouvre, puis téléchargez et imprimez.",
       ],
-      "sections": [
+      sections: [
         {
-          "heading": "Utilisez le sujet pour savoir d'où il vient",
-          "paragraphs": [
-            "Faites un code par lieu avec un sujet différent: fenêtre de magasin de rétroaction, reçu de rétroaction. Votre boîte de réception vous indique ensuite quel endroit fonctionne le mieux, sans aucun suivi."
-          ]
-        }
+          heading: "L’objet vous dit d’où vient le message",
+          paragraphs: [
+            "Créez un code par endroit, avec un objet différent : Avis vitrine, Avis ticket. Votre boîte de réception vous montre alors quel emplacement marche le mieux, sans aucun suivi.",
+          ],
+        },
       ],
-      "faq": [
+      faq: [
         {
-          "q": "Quelle application de messagerie s'ouvre ?",
-          "a": "L'application de messagerie par défaut sur le téléphone: Mail sur iPhone, généralement Gmail sur Android."
+          q: "Quelle application de messagerie s’ouvre ?",
+          a: "Celle définie par défaut sur le téléphone : Mail sur iPhone, généralement Gmail sur Android.",
         },
         {
-          "q": "L'e-mail est-il envoyé automatiquement ?",
-          "a": "Non. La personne voit l'e-mail rempli et décide de l'envoyer ou non."
-        }
-      ]
+          q: "L’e-mail part-il automatiquement ?",
+          a: "Non. La personne voit l’e-mail rempli et décide de l’envoyer ou non.",
+        },
+      ],
     },
     "phone-qr-code-generator": {
-      "kind": "phone",
-      "group": "type",
-      "nav": "Appel téléphonique",
-      "title": "Numéro de téléphone QR générateur de code: appeler en un seul scan",
-      "description": "Gratuit QR code qui ouvre le composeur avec votre numéro de téléphone prêt à appeler. Pour les enseignes, les fourgonnettes, les flyers et les portes des magasins. Pas d'inscription, pas de filigrane, PDF.",
-      "h1": "Numéro de téléphone gratuit QR générateur de code",
-      "intro": "Scan et le téléphone est prêt à vous appeler. Pas de frappe, pas de mauvais chiffres.",
-      "steps": [
-        "Entrez le numéro avec le code du pays, donc il fonctionne pour les visiteurs aussi.",
-        "Scanner l'aperçu: le composeur doit s'ouvrir avec votre numéro.",
-        "Imprimez-le sur le van, le panneau ou le flyer."
+      kind: "phone",
+      group: "type",
+      nav: "Appel téléphonique",
+      title: "QR code pour numéro de téléphone : appel en un scan",
+      description:
+        "QR code gratuit qui ouvre l’application Téléphone avec votre numéro prêt à appeler. Pour panneaux, véhicules, flyers et vitrines. Sans inscription.",
+      h1: "Générateur de QR code téléphone gratuit",
+      intro: "Un scan et le téléphone est prêt à vous appeler. Rien à taper, aucun chiffre faux.",
+      steps: [
+        "Saisissez le numéro avec l’indicatif du pays, pour qu’il fonctionne aussi pour les visiteurs étrangers.",
+        "Scannez l’aperçu : l’application Téléphone devrait s’ouvrir avec votre numéro.",
+        "Imprimez le code sur le véhicule, le panneau ou le flyer.",
       ],
-      "sections": [
+      sections: [
         {
-          "heading": "Bon pour les endroits où les gens sont pressés",
-          "paragraphs": [
-            "Un numéro sur un van ou un signe To Let est facile à mal lire. Un code téléphonique le donne à chaque fois, et la personne décide toujours quand appuyer sur Appeler."
-          ]
-        }
+          heading: "Idéal là où les gens sont pressés",
+          paragraphs: [
+            "Un numéro sur une camionnette ou un panneau À louer se lit facilement de travers. Un code téléphone est toujours juste, et la personne choisit toujours elle-même quand appuyer sur Appeler.",
+          ],
+        },
       ],
-      "faq": [
+      faq: [
         {
-          "q": "Ça appelle tout de suite ?",
-          "a": "Non. Les téléphones affichent toujours le numéro en premier et attendent que la personne appuie sur Appel."
+          q: "L’appel part-il tout de suite ?",
+          a: "Non. Le téléphone affiche toujours d’abord le numéro et attend que la personne appuie sur Appeler.",
         },
         {
-          "q": "Puis-je utiliser un numéro de ligne fixe?",
-          "a": "Oui. N'importe quel numéro que vous pouvez composer fonctionne, mobile ou fixe."
-        }
-      ]
+          q: "Puis-je utiliser un numéro fixe ?",
+          a: "Oui. Tous les numéros que l’on peut composer fonctionnent, mobiles ou fixes.",
+        },
+      ],
     },
     "sms-qr-code-generator": {
-      "kind": "sms",
-      "group": "type",
-      "nav": "SMS",
-      "title": "SMS QR générateur de code: message texte en un seul scan",
-      "description": "Gratuit SMS QR code qui ouvre un message texte avec votre numéro et les mots remplis. Pour les inscriptions, les votes, les mots-clés et le support. Pas besoin d'inscription.",
-      "h1": "Gratuit SMS QR générateur de code",
-      "intro": "L'analyse et un message texte à vous sont prêts à être envoyés, avec les mots déjà tapés.",
-      "steps": [
-        "Entrez le numéro de téléphone ou le code court qui reçoit les messages.",
-        "Ajoutez le message, par exemple un mot clé comme JOIN.",
-        "Scanner pour le tester sur votre téléphone, puis imprimer."
+      kind: "sms",
+      group: "type",
+      nav: "SMS",
+      title: "QR code SMS gratuit : un message en un scan",
+      description:
+        "QR code SMS gratuit qui ouvre un message avec votre numéro et le texte déjà remplis. Pour inscriptions, votes, mots-clés et assistance.",
+      h1: "Générateur de QR code SMS gratuit",
+      intro: "Un scan et un SMS pour vous est prêt à partir, texte déjà écrit.",
+      steps: [
+        "Saisissez le numéro de téléphone ou le numéro court qui reçoit les messages.",
+        "Ajoutez le message, par exemple un mot-clé comme INSCRIPTION.",
+        "Testez le code avec votre téléphone, puis imprimez-le.",
       ],
-      "sections": [
+      sections: [
         {
-          "heading": "Mots clés sans typos",
-          "paragraphs": [
-            "SMS les campagnes dépendent des personnes qui tapent le mot clé exact. Un code le remplit pour eux, donc moins de messages se perdent."
-          ]
-        }
+          heading: "Des mots-clés sans faute de frappe",
+          paragraphs: [
+            "Une campagne SMS ne marche que si chacun tape exactement le bon mot-clé. Un code le remplit à leur place, et moins de messages se perdent.",
+          ],
+        },
       ],
-      "faq": [
+      faq: [
         {
-          "q": "Le message est-il envoyé automatiquement ?",
-          "a": "Non. L'application de messages s'ouvre sur tout ce qui est rempli, et la personne appuie sur Envoyer."
+          q: "Le message part-il automatiquement ?",
+          a: "Non. L’application de messages s’ouvre avec tout de rempli, et la personne appuie sur Envoyer.",
         },
         {
-          "q": "Est-ce que ça coûte quelque chose à la personne ?",
-          "a": "Leur taux de message texte normal s'applique, de la même manière que de le taper."
-        }
-      ]
+          q: "Est-ce que cela coûte quelque chose à la personne ?",
+          a: "Le tarif SMS habituel de son forfait s’applique, comme si elle tapait le message.",
+        },
+      ],
     },
     "location-qr-code-generator": {
-      "kind": "location",
-      "group": "type",
-      "nav": "Localisation",
-      "title": "Emplacement QR générateur de code: ouvrir une épingle de carte",
-      "description": "Emplacement gratuit QR code qui ouvre une broche de carte exacte à partir des coordonnées. Pour les entrées, le stationnement, les événements et les livraisons. Fonctionne sur iPhone et Android.",
-      "h1": "Emplacement gratuit QR générateur de code",
-      "intro": "Envoyer les gens à l'endroit exact: la bonne entrée, le parking, le point de rendez-vous.",
-      "steps": [
-        "Dans Google Maps, appuyez et maintenez le point exact et copiez les deux chiffres affichés.",
-        "Collez-les dans le premier champ. Nous les avons séparés pour vous.",
-        "Scannez l'aperçu pour vérifier la broche, puis imprimer."
+      kind: "location",
+      group: "type",
+      nav: "Lieu",
+      title: "QR code de localisation : un point précis sur la carte",
+      description:
+        "QR code gratuit qui ouvre un point précis sur la carte à partir de coordonnées. Pour entrées, parkings, événements et livraisons. iPhone et Android.",
+      h1: "Générateur de QR code de localisation gratuit",
+      intro: "Guidez les gens à l’endroit exact : la bonne entrée, le parking, le point de rendez-vous.",
+      steps: [
+        "Dans Google Maps, appuyez longuement sur l’endroit exact et copiez les deux nombres affichés.",
+        "Collez-les dans le premier champ. Nous les séparons pour vous.",
+        "Scannez l’aperçu pour vérifier le point sur la carte, puis imprimez.",
       ],
-      "sections": [
+      sections: [
         {
-          "heading": "Pourquoi un lien de carte et non géo:",
-          "paragraphs": [
-            "Certains générateurs écrivent un géo: code. Les caméras iPhone n'ouvrent pas ceux-ci. Nous écrivons plutôt un lien standard Google Maps qui ouvre une carte sur chaque téléphone, dans l'application Maps ou le navigateur."
-          ]
+          heading: "Pourquoi un lien de carte et non geo:",
+          paragraphs: [
+            "Certains générateurs écrivent un code geo:. L’appareil photo de l’iPhone ne l’ouvre pas. Nous écrivons un lien Google Maps standard, qui ouvre une carte sur tous les téléphones, dans l’application Plans ou Maps, ou dans le navigateur.",
+          ],
         },
         {
-          "heading": "Mieux qu'une adresse de rue",
-          "paragraphs": [
-            "Les adresses mènent au milieu d'un bâtiment. Les coordonnées mènent à la porte, à la baie de chargement ou à la porte que vous choisissez, précise à environ 10 cm."
-          ]
-        }
+          heading: "Mieux qu’une adresse postale",
+          paragraphs: [
+            "Une adresse mène au milieu d’un bâtiment. Des coordonnées mènent à la porte, au quai de livraison ou au portail de votre choix, à environ 10 cm près.",
+          ],
+        },
       ],
-      "faq": [
+      faq: [
         {
-          "q": "Quelle application de carte ouvre ?",
-          "a": "Google Maps s'il est installé, sinon le navigateur montre la carte."
+          q: "Quelle application de cartes s’ouvre ?",
+          a: "Google Maps si elle est installée, sinon la carte s’affiche dans le navigateur.",
         },
         {
-          "q": "Puis-je déplacer la broche plus tard ?",
-          "a": "Pas avec un code libre. Pour les événements qui changent de lieu chaque année, utilisez un code permanent et mettez à jour le lien."
-        }
-      ]
+          q: "Puis-je déplacer le point plus tard ?",
+          a: "Pas avec un code gratuit. Pour un événement qui change de lieu chaque année, utilisez un code permanent et mettez le lien à jour.",
+        },
+      ],
     },
     "dynamic-qr-code": {
-      "kind": "website",
-      "group": "use",
-      "nav": "Code dynamique QR",
-      "title": "Dynamic QR code: modifier après l'impression, payer une fois",
-      "description": "Un code dynamique QR que vous pouvez modifier après l'impression, avec des statistiques de numérisation. Un paiement de {price}, pas d'abonnement, et il continue à fonctionner même si vous arrêtez de nous payer.",
-      "h1": "Des codes dynamiques QR qui ne cessent jamais de fonctionner",
-      "intro": "Modifier où le code va après l'impression et voir les scans. Payer une fois. Essayez d'abord la version statique gratuite, juste ici.",
-      "steps": [
-        "Faites et testez un code gratuit ci-dessous pour voir à quoi il ressemble.",
-        "Lorsque vous êtes prêt à imprimer, rendez-le permanent pour {price}, une fois.",
-        "Changez la destination de votre tableau de bord quand vous en avez besoin."
+      kind: "website",
+      group: "use",
+      nav: "QR code dynamique",
+      title: "QR code dynamique : modifiable après impression",
+      description:
+        "QR code dynamique modifiable après impression, avec statistiques. {price} une seule fois, sans abonnement. Il fonctionne même si vous cessez de payer.",
+      h1: "Des QR codes dynamiques qui fonctionnent toujours",
+      intro: "Changez la destination du code après l’impression et voyez les scans. Payez une seule fois. Essayez d’abord la version statique gratuite, ici même.",
+      steps: [
+        "Créez et testez un code gratuit ci-dessous pour voir le résultat.",
+        "Quand vous êtes prêt à imprimer, rendez-le permanent pour {price}, une seule fois.",
+        "Changez la destination dans votre tableau de bord dès que vous en avez besoin.",
       ],
-      "sections": [
+      sections: [
         {
-          "heading": "Le problème avec les codes les plus dynamiques QR",
-          "paragraphs": [
-            "De nombreux services vendent des codes dynamiques sur un abonnement et les éteignent lorsque vous arrêtez de payer. Le code est déjà imprimé sur des menus, des boîtes ou des panneaux, de sorte que vous êtes bloqué en payant ou en réimpression.",
-            "Nos codes permanents sont un paiement unique. L'archivage d'un code ou la fin d'un plan ne l'arrête jamais. Nous l'écrivons dans nos termes, et la règle est appliquée par des tests automatisés dans notre code."
-          ]
+          heading: "Le problème de la plupart des QR codes dynamiques",
+          paragraphs: [
+            "Beaucoup de services vendent les codes dynamiques par abonnement et les désactivent quand vous cessez de payer. Le code est déjà imprimé sur les menus, les boîtes ou les panneaux : il faut alors continuer à payer ou réimprimer.",
+            "Nos codes permanents se paient une seule fois. Archiver un code ou mettre fin à une offre ne l’arrête jamais. C’est écrit dans nos conditions, et des tests automatiques dans notre logiciel font respecter cette règle.",
+          ],
         },
         {
-          "heading": "Ce que vous obtenez",
-          "paragraphs": [
-            "Un petit lien de notre part dans l'image, de sorte que le code reste simple et facile à scanner. Modifier la destination à tout moment. Voir le nombre de scan. Paquets de 10 et 50 pour les agences et les gammes de produits."
-          ]
-        }
+          heading: "Ce que vous obtenez",
+          paragraphs: [
+            "Un lien court à nous dans l’image, pour un code simple et facile à scanner. Une destination modifiable à tout moment. Le nombre de scans. Des packs de 10 et 50 pour les agences et les gammes de produits.",
+          ],
+        },
       ],
-      "faq": [
+      faq: [
         {
-          "q": "Que se passe-t-il si j'arrête d'utiliser le service?",
-          "a": "Votre code continue de rediriger vers le dernier lien que vous avez défini. C'est tout le point."
+          q: "Que se passe-t-il si je n’utilise plus le service ?",
+          a: "Votre code continue de rediriger vers le dernier lien que vous avez défini. C’est tout l’intérêt.",
         },
         {
-          "q": "Y a-t-il des frais mensuels ?",
-          "a": "Non. Un paiement par code. Les plans d'équipe optionnels ajoutent des outils et les codes continuent de fonctionner si un plan se termine."
+          q: "Y a-t-il des frais mensuels ?",
+          a: "Non. Un paiement par code. Des offres facultatives pour les équipes ajoutent des outils, et les codes continuent de fonctionner si une offre prend fin.",
         },
         {
-          "q": "Puis-je transformer un code libre existant en un code dynamique ?",
-          "a": "Non. Un code libre contient le lien lui-même. Un code permanent est une nouvelle image que vous imprimez une fois."
-        }
-      ]
+          q: "Puis-je rendre dynamique un code gratuit existant ?",
+          a: "Non. Un code gratuit contient le lien lui-même. Un code permanent est une nouvelle image que vous imprimez une fois.",
+        },
+      ],
     },
     "qr-code-for-restaurant-menu": {
-      "kind": "website",
-      "group": "use",
-      "nav": "Menus de restaurant",
-      "title": "QR code pour les menus de restaurant: mise à jour sans réimpression",
-      "description": "Faites un code QR pour votre menu de restaurant. Version statique gratuite, ou permanente, vous pouvez pointer vers un nouveau menu à tout moment sans réimprimer les cartes de table.",
-      "h1": "QR code pour votre menu de restaurant",
-      "intro": "Placez votre lien de menu sur chaque table. Rendez-le permanent et vous ne réimprimer jamais lorsque le menu change.",
-      "steps": [
-        "Collez le lien vers votre page de menu ou PDF.",
-        "Choisissez la carte de table A5 en taille Imprimer et téléchargez le PDF.",
-        "Testez-le depuis le siège: faible luminosité, téléphone à bout de bras."
+      kind: "website",
+      group: "use",
+      nav: "Menus de restaurant",
+      title: "QR code pour menu de restaurant : sans réimpression",
+      description:
+        "Créez un QR code pour votre menu : gratuit et statique, ou permanent, pour le faire pointer vers un nouveau menu sans réimprimer les chevalets.",
+      h1: "Un QR code pour le menu de votre restaurant",
+      intro: "Placez le lien de votre menu sur chaque table. Avec un code permanent, vous ne réimprimez jamais quand le menu change.",
+      steps: [
+        "Collez le lien de la page ou du PDF de votre menu.",
+        "Choisissez le chevalet A5 dans « Format d’impression » et téléchargez le PDF.",
+        "Testez depuis une chaise : lumière tamisée, téléphone à bout de bras.",
       ],
-      "sections": [
+      sections: [
         {
-          "heading": "Les menus changent. Les cartes de table ne devraient pas.",
-          "paragraphs": [
-            "Plats de saison, nouveaux prix et nouveaux PDF liens cassent les codes de menu gratuits. Un code permanent vous permet de pointer la même carte imprimée dans le nouveau menu en quelques secondes."
-          ]
+          heading: "Les menus changent. Les chevalets ne devraient pas.",
+          paragraphs: [
+            "Plats de saison, nouveaux prix et nouveaux liens PDF rendent les codes gratuits inutilisables. Avec un code permanent, la même carte imprimée mène au nouveau menu en quelques secondes.",
+          ],
         },
         {
-          "heading": "Conseils d'impression pour les tables",
-          "paragraphs": [
-            "Gardez le code d'au moins 3 cm de large, sombre sur un fond clair, avec une marge claire autour de lui. Les cartes stratifiées reflètent la lumière: testez-les sous votre propre éclairage avant d'imprimer un lot."
-          ]
-        }
+          heading: "Conseils d’impression pour les tables",
+          paragraphs: [
+            "Le code doit mesurer au moins 3 cm de large, être foncé sur fond clair et entouré d’une marge nette. Les cartes plastifiées reflètent la lumière : testez-les sous votre éclairage avant d’en imprimer une série.",
+          ],
+        },
       ],
-      "faq": [
+      faq: [
         {
-          "q": "Puis-je créer un lien vers un menu PDF ?",
-          "a": "Oui. Téléchargez le PDF sur votre site web ou un hébergeur de fichiers et utilisez son lien. Avec un code permanent, vous pouvez échanger le lien PDF lorsque le menu change."
+          q: "Puis-je mettre un lien vers un menu en PDF ?",
+          a: "Oui. Déposez le PDF sur votre site ou chez un hébergeur de fichiers et utilisez son lien. Avec un code permanent, vous remplacez le lien du PDF quand le menu change.",
         },
         {
-          "q": "Quelle est la taille du code sur une table ?",
-          "a": "3 à 5 cm fonctionne pour le balayage à partir d'un siège. Notre carte de table A5 le place à 8 cm."
-        }
-      ]
+          q: "Quelle taille pour le code sur une table ?",
+          a: "3 à 5 cm suffisent pour scanner depuis une chaise. Sur notre chevalet A5, il mesure 8 cm.",
+        },
+      ],
     },
     "qr-code-for-business-cards": {
-      "kind": "contact",
-      "group": "use",
-      "nav": "Cartes de visite",
-      "title": "QR code pour les cartes de visite: enregistrer le contact dans un scan",
-      "description": "Ajoutez un code QR à votre carte de visite afin que les gens enregistrent vos coordonnées dans un seul scan. Code vCard gratuit, carte de visite prête à imprimer PDF, pas d'inscription.",
-      "h1": "QR code pour votre carte de visite",
-      "intro": "Les gens scannent la carte et vos détails atterrissent dans leurs contacts. Pas de retype, pas de fautes de frappe.",
-      "steps": [
-        "Remplissez les détails que vous voulez enregistrer.",
-        "Choisissez Carte de visite en taille Imprimer et téléchargez le PDF ou SVG.",
-        "Envoyez le SVG à votre imprimante ou concepteur: il reste net à n'importe quelle taille."
+      kind: "contact",
+      group: "use",
+      nav: "Cartes de visite",
+      title: "QR code pour carte de visite : contact en un scan",
+      description:
+        "Ajoutez un QR code à votre carte de visite pour que l’on enregistre vos coordonnées en un scan. vCard gratuite, PDF prêt à imprimer, sans inscription.",
+      h1: "Un QR code pour votre carte de visite",
+      intro: "On scanne la carte et vos coordonnées arrivent dans les contacts. Rien à recopier, aucune faute de frappe.",
+      steps: [
+        "Remplissez les informations à enregistrer.",
+        "Choisissez la carte de visite dans « Format d’impression » et téléchargez le PDF ou le SVG.",
+        "Envoyez le SVG à votre imprimeur ou à votre graphiste : il reste net à toutes les tailles.",
       ],
-      "sections": [
+      sections: [
         {
-          "heading": "Contact carte ou lien ?",
-          "paragraphs": [
-            "Un code de contact enregistre vos coordonnées directement et fonctionne hors ligne. Un code de lien vers un profil en ligne peut afficher plus, et avec un code permanent, vous pouvez le mettre à jour après l'impression des cartes."
-          ]
+          heading: "Fiche de contact ou lien ?",
+          paragraphs: [
+            "Un code de contact enregistre vos coordonnées directement et fonctionne hors ligne. Un lien vers un profil en ligne peut en montrer davantage et, avec un code permanent, vous pouvez le mettre à jour une fois les cartes imprimées.",
+          ],
         },
         {
-          "heading": "Taille sur la carte",
-          "paragraphs": [
-            "2 cm est le minimum pratique pour un code de contact avec quatre champs. Notre mise en page de carte de visite utilise 3,5 cm de sorte qu'il scanne rapidement sous n'importe quelle lumière."
-          ]
-        }
+          heading: "Taille sur la carte",
+          paragraphs: [
+            "2 cm est le minimum pratique pour un code de contact à quatre champs. Notre modèle de carte de visite utilise 3,5 cm, pour un scan rapide sous tous les éclairages.",
+          ],
+        },
       ],
-      "faq": [
+      faq: [
         {
-          "q": "Est-ce que ça va fonctionner sur iPhone ?",
-          "a": "Oui. L'appareil photo iPhone lit les codes de contact et propose d'ajouter le contact."
-        }
-      ]
+          q: "Est-ce que cela fonctionne sur iPhone ?",
+          a: "Oui. L’appareil photo de l’iPhone lit les codes de contact et propose d’ajouter le contact.",
+        },
+      ],
     },
     "qr-code-for-google-reviews": {
-      "kind": "website",
-      "group": "use",
-      "nav": "Google commentaires",
-      "title": "QR code pour Google avis: obtenir plus d'avis",
-      "description": "Faites un code QR qui ouvre votre formulaire de révision Google en un seul scan. Mettez-le sur les reçus, les tables et le comptoir. Gratuit, pas d'inscription, prêt à imprimer PDF.",
-      "h1": "QR code pour Google avis",
-      "intro": "Les clients heureux scannent et atterrissent directement sur votre formulaire de révision. Pas de recherche de votre entreprise.",
-      "steps": [
-        "Dans Google Profil d'entreprise, ouvrez Demander des avis et copier le lien d'avis.",
-        "Collez-le ici et scannez l'aperçu pour vérifier l'ouverture du formulaire de révision.",
-        "Imprimez-le sur les reçus, les cartes de table ou le comptoir."
+      kind: "website",
+      group: "use",
+      nav: "Avis Google",
+      title: "QR code pour avis Google : obtenez plus d’avis",
+      description:
+        "Créez un QR code qui ouvre votre formulaire d’avis Google en un scan. Sur les tickets, les tables et le comptoir. Gratuit, PDF prêt à imprimer.",
+      h1: "Un QR code pour vos avis Google",
+      intro: "Les clients satisfaits scannent et arrivent directement sur le formulaire d’avis. Plus besoin de chercher votre établissement.",
+      steps: [
+        "Dans votre fiche d’établissement Google, ouvrez l’option pour demander des avis et copiez le lien.",
+        "Collez-le ici et scannez l’aperçu pour vérifier que le formulaire d’avis s’ouvre.",
+        "Imprimez-le sur les tickets, les chevalets ou pour le comptoir.",
       ],
-      "sections": [
+      sections: [
         {
-          "heading": "Demandez au bon moment",
-          "paragraphs": [
-            "Le meilleur moment est juste après une bonne expérience: au moment du paiement, sur le reçu, sur la table avec la facture. Un code supprime chaque étape entre je devrais laisser un examen et le formulaire de révision."
-          ]
+          heading: "Demandez au bon moment",
+          paragraphs: [
+            "Le meilleur moment, c’est juste après une bonne expérience : à la caisse, sur le ticket, à table avec l’addition. Un code à cet endroit supprime toutes les étapes entre « je devrais laisser un avis » et le formulaire.",
+          ],
         },
         {
-          "heading": "Jouer équitablement",
-          "paragraphs": [
-            "Google ne permet pas d'offrir des récompenses pour les commentaires ou de ne demander que des clients heureux. Demandez à tout le monde, et laissez le code vous faciliter la tâche."
-          ]
-        }
+          heading: "Jouez franc jeu",
+          paragraphs: [
+            "Google interdit d’offrir une récompense contre un avis ou de ne solliciter que les clients satisfaits. Demandez à tout le monde, et laissez le code faciliter les choses.",
+          ],
+        },
       ],
-      "faq": [
+      faq: [
         {
-          "q": "Où puis-je trouver mon lien de commentaire?",
-          "a": "Dans votre Google Profil d'entreprise: choisissez Demander des avis, ou Obtenez plus d'avis, et copiez le lien affiché."
+          q: "Où trouver mon lien d’avis ?",
+          a: "Dans votre fiche d’établissement Google : choisissez l’option pour demander ou obtenir plus d’avis, puis copiez le lien affiché.",
         },
         {
-          "q": "Le lien va-t-il changer ?",
-          "a": "Google les liens de révision sont généralement stables. Si vous pouvez déplacer ou renommer l'entreprise, un code permanent vous permet de la mettre à jour sans réimprimer."
-        }
-      ]
+          q: "Le lien peut-il changer ?",
+          a: "Les liens d’avis Google sont généralement stables. Si vous risquez de déménager ou de changer de nom, un code permanent vous permet de le mettre à jour sans réimprimer.",
+        },
+      ],
     },
     "qr-code-for-packaging": {
-      "kind": "website",
-      "group": "use",
-      "nav": "Emballage et étiquettes",
-      "title": "QR code pour l'emballage et les étiquettes qui durent des années",
-      "description": "QR codes pour l'emballage du produit qui continuent à fonctionner pendant toute la durée de conservation. Changez le lien à tout moment, un paiement, jamais désactivé. Paquets de 10 et 50.",
-      "h1": "QR codes pour l'emballage et les étiquettes",
-      "intro": "Une boîte peut s'asseoir sur une étagère pendant des années. Le code doit fonctionner aussi longtemps.",
-      "steps": [
-        "Décidez où le code doit être conduit: instructions, recettes, garantie, réorganiser.",
-        "Faites un code permanent pour que vous puissiez modifier cette page plus tard.",
-        "Télécharger SVG ou PDF pour votre concepteur d'emballage."
+      kind: "website",
+      group: "use",
+      nav: "Emballages et étiquettes",
+      title: "QR code pour emballages et étiquettes qui durent",
+      description:
+        "Des QR codes pour emballages qui fonctionnent aussi longtemps que le produit. Changez le lien à tout moment, un seul paiement. Packs de 10 et 50.",
+      h1: "Des QR codes pour emballages et étiquettes",
+      intro: "Une boîte peut rester des années en rayon. Le code imprimé dessus doit fonctionner aussi longtemps.",
+      steps: [
+        "Décidez où le code doit mener : mode d’emploi, recettes, garantie, nouvelle commande.",
+        "Créez un code permanent pour pouvoir changer cette page plus tard.",
+        "Téléchargez le SVG ou le PDF pour la personne qui conçoit l’emballage.",
       ],
-      "sections": [
+      sections: [
         {
-          "heading": "Pourquoi les emballages ont besoin de codes permanents",
-          "paragraphs": [
-            "Les sites Web sont repensés et les pages se déplacent. Un code gratuit conduit ensuite à une page d'erreur sur chaque boîte encore dans les magasins et les maisons. Un code permanent peut être pointé sur la nouvelle page en quelques secondes.",
-            "Nous n'éteignons jamais un code payant, même si vous arrêtez de nous payer. Cette promesse est dans nos termes."
-          ]
+          heading: "Pourquoi un emballage a besoin d’un code permanent",
+          paragraphs: [
+            "Les sites sont refaits et les pages changent d’adresse. Un code gratuit mène alors à une page d’erreur sur chaque boîte encore en magasin ou chez les clients. Un code permanent peut pointer vers la nouvelle page en quelques secondes.",
+            "Nous ne désactivons jamais un code payé, même si vous cessez de nous payer. Cette promesse figure dans nos conditions.",
+          ],
         },
         {
-          "heading": "Qualité d'impression",
-          "paragraphs": [
-            "Utilisez SVG ou le vecteur PDF: les imprimantes obtiennent des carrés exacts à n'importe quelle taille. Gardez au moins 1,5 cm sur de petites étiquettes et une marge silencieuse de 4 carrés autour du code."
-          ]
-        }
+          heading: "Qualité d’impression",
+          paragraphs: [
+            "Utilisez le SVG ou le PDF vectoriel : l’imprimeur obtient des carrés exacts à toutes les tailles. Prévoyez au moins 1,5 cm sur les petites étiquettes et une marge vide de 4 carrés autour du code.",
+          ],
+        },
       ],
-      "faq": [
+      faq: [
         {
-          "q": "Nous avons beaucoup de produits. Y a-t-il un prix de volume ?",
-          "a": "Oui. Paquets de 10 et 50 codes permanents, avec création en vrac et CSV import."
-        }
-      ]
+          q: "Nous avons beaucoup de produits. Y a-t-il un tarif de volume ?",
+          a: "Oui. Des packs de 10 et 50 codes permanents, avec création en série et import CSV.",
+        },
+      ],
     },
     "gs1-digital-link-generator": {
       kind: "gs1",
@@ -583,67 +597,70 @@ const fr = {
       ],
     },
     "qr-code-for-events": {
-      "kind": "website",
-      "group": "use",
-      "nav": "Événements et affiches",
-      "title": "QR code pour les événements, affiches et flyers",
-      "description": "QR codes pour les affiches d'événements, les flyers et les billets. Lien vers les billets, le programme ou la carte du lieu. Gratuit, ou permanent ainsi l'affiche de l'année prochaine reste valide.",
-      "h1": "QR codes pour les événements et les affiches",
-      "intro": "Reliez l'affiche aux billets, au programme ou à la carte du lieu et continuez à pointer vers la bonne page.",
-      "steps": [
-        "Collez le lien vers les billets ou la page de l'événement.",
-        "Choisissez l'affiche A4 en taille Imprimer et téléchargez le PDF.",
-        "Testez-le à deux mètres de distance, la façon dont les gens verront l'affiche."
+      kind: "website",
+      group: "use",
+      nav: "Événements et affiches",
+      title: "QR code pour événements, affiches et flyers",
+      description:
+        "Des QR codes pour affiches, flyers et billets. Vers la billetterie, le programme ou le plan. Gratuits, ou permanents pour resservir l’année suivante.",
+      h1: "Des QR codes pour événements et affiches",
+      intro: "Reliez l’affiche à la billetterie, au programme ou au plan du lieu, et gardez-la toujours sur la bonne page.",
+      steps: [
+        "Collez le lien de la billetterie ou de la page de l’événement.",
+        "Choisissez l’affiche A4 dans « Format d’impression » et téléchargez le PDF.",
+        "Testez à deux mètres, comme les gens verront l’affiche.",
       ],
-      "sections": [
+      sections: [
         {
-          "heading": "Taille pour la distance",
-          "paragraphs": [
-            "Une règle de base: le code doit être environ un dixième de la distance de balayage. 10 cm sur 1 mètre, 20 cm sur 2 mètres. Notre mise en page d'affiches A4 utilise 12 cm."
-          ]
+          heading: "La taille selon la distance",
+          paragraphs: [
+            "Règle simple : le code doit mesurer environ un dixième de la distance de scan. 10 cm pour 1 mètre, 20 cm pour 2 mètres. Notre affiche A4 utilise 12 cm.",
+          ],
         },
         {
-          "heading": "Événements récurrents",
-          "paragraphs": [
-            "Pointez un code permanent à la page de cette année maintenant, et la page de l'année prochaine plus tard. Bannières, roll-ups et stickers continuent de fonctionner."
-          ]
-        }
+          heading: "Événements récurrents",
+          paragraphs: [
+            "Un code permanent mène aujourd’hui à la page de cette année, puis plus tard à celle de l’année suivante. Banderoles, kakémonos et autocollants continuent de servir.",
+          ],
+        },
       ],
-      "faq": [
+      faq: [
         {
-          "q": "Puis-je créer un lien vers un magasin de billets?",
-          "a": "Oui. Tout lien https fonctionne: Eventbrite, Ticketmaster, votre propre site."
-        }
-      ]
+          q: "Puis-je mettre un lien vers une billetterie ?",
+          a: "Oui. Tous les liens https fonctionnent : Eventbrite, Ticketmaster, votre propre site.",
+        },
+      ],
     },
     "qr-code-for-real-estate": {
-      "kind": "website",
-      "group": "use",
-      "nav": "Signes immobiliers",
-      "title": "QR code pour les enseignes et annonces immobilières",
-      "description": "Mettez un code QR sur à vendre et pour laisser les signes qui ouvrent la liste. Changez-le pour la propriété suivante lorsque celui-ci se vend. Un paiement, pas d'abonnement.",
-      "h1": "QR codes pour les enseignes immobilières",
-      "intro": "Les passants scannent le panneau et voient la liste, les photos et le prix sur place.",
-      "steps": [
-        "Collez le lien vers la liste.",
-        "Rendez-le permanent afin que le signe puisse être réutilisé pour la propriété suivante.",
-        "Téléchargez le PDF ou SVG pour le fabricant de signes."
+      kind: "website",
+      group: "use",
+      nav: "Panneaux immobiliers",
+      title: "QR code pour panneaux et annonces immobilières",
+      description:
+        "Un QR code sur vos panneaux À vendre et À louer ouvre l’annonce. Le bien est vendu ? Dirigez-le vers le suivant. Un seul paiement, sans abonnement.",
+      h1: "Des QR codes pour panneaux immobiliers",
+      intro: "Les passants scannent le panneau et voient aussitôt l’annonce, les photos et le prix.",
+      steps: [
+        "Collez le lien de l’annonce.",
+        "Rendez le code permanent pour réutiliser le panneau avec le bien suivant.",
+        "Téléchargez le PDF ou le SVG pour le fabricant du panneau.",
       ],
-      "sections": [
+      sections: [
         {
-          "heading": "Un signe, beaucoup de propriétés",
-          "paragraphs": [
-            "Les signes coûtent de l'argent et sont réutilisés. Avec un code permanent, vous pointez chaque signe à sa liste actuelle, et voyez combien de personnes l'ont scanné pour montrer au vendeur."
-          ]
-        }
+          heading: "Un panneau, plusieurs biens",
+          paragraphs: [
+            "Les panneaux coûtent cher et se réutilisent. Avec un code permanent, chaque panneau mène à l’annonce du moment, et vous pouvez montrer au vendeur combien de fois il a été scanné.",
+          ],
+        },
       ],
-      "faq": [
+      faq: [
         {
-          "q": "Quelle est la taille du code sur un signe ?",
-          "a": "Au moins 15 cm pour le balayage depuis le trottoir. Utilisez SVG pour que le fabricant de signes puisse l'adapter sans flou."
-        }
-      ]
-    }
-  }
+          q: "Quelle taille pour le code sur un panneau ?",
+          a: "Au moins 15 cm pour pouvoir scanner depuis le trottoir. Avec le SVG, le fabricant peut l’agrandir sans flou.",
+        },
+      ],
+    },
+  },
 };
+
 export default fr;

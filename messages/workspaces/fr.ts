@@ -31,7 +31,7 @@ const fr = {
   transfer: {
     metaTitle: "Recevoir un QR code | Lifetime QR Code",
     title: "Recevoir un QR code",
-    lead: "{sender} vous cède le code permanent {shortLink} ({name}). Une fois accepté, il vous appartient : vous pouvez modifier sa destination, et il continue de fonctionner à vie.",
+    lead: "{sender} vous cède le code permanent {shortLink} ({name}). Une fois accepté, il vous appartient : vous pouvez modifier sa destination, et il continue de fonctionner à vie.",
     note: "Les exemplaires imprimés continuent de fonctionner pendant et après le transfert. Rien ne change pour les personnes qui scannent le code.",
     signIn: "Se connecter en tant que {email} pour accepter",
     accept: "Accepter le code",
@@ -54,7 +54,7 @@ const fr = {
     transferIntro: "{sender} souhaite vous céder le code {shortLink}. Une fois accepté, il est transféré sur votre compte et vous pouvez modifier sa destination.",
     transferCta: "Accepter le code",
     transferExpiry: "Le lien est valable 14 jours. Connectez-vous avec cette adresse e-mail ({email}) pour accepter. Les exemplaires imprimés continuent de fonctionner.",
-    ignore: "Vous n’attendiez pas ce message ? Vous pouvez l’ignorer.",
+    ignore: "Vous n’attendiez pas ce message ? Vous pouvez l’ignorer.",
   },
 };
 export default fr;
