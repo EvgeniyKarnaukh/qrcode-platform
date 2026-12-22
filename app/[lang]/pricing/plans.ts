@@ -31,16 +31,15 @@ export function planFeatures(plan: SubscriptionPlan, locale: Locale, t: PricingM
   const rows: PlanFeature[] = [];
   if (limits.includedCodesPerMonth > 0) rows.push({ text: plural(locale, limits.includedCodesPerMonth, f.included) });
   rows.push({ text: f.bulk });
-  const upcoming = (text: string) => rows.push({ text: format(f.comingSoon, { feature: text }), coming: true });
   const in2027 = (text: string) => rows.push({ text: format(f.coming2027, { feature: text }), coming: true });
   if (features.includes("api") && limits.apiRequestsPerDay > 0) {
     rows.push({ text: format(f.api, { count: formatNumber(locale, limits.apiRequestsPerDay) }) });
   }
   if (features.includes("team") && limits.teamSeats > 0) rows.push({ text: format(f.teamSeats, { count: formatNumber(locale, limits.teamSeats) }) });
   if (features.includes("client_workspaces") && limits.clientWorkspaces > 0) rows.push({ text: format(f.clients, { count: formatNumber(locale, limits.clientWorkspaces) }) });
-  if (features.includes("brand_kit") && limits.brandKits > 0) upcoming(format(f.brandKits, { count: formatNumber(locale, limits.brandKits) }));
-  if (features.includes("advanced_stats")) upcoming(f.stats);
-  if (features.includes("full_export")) upcoming(f.fullExport);
+  if (features.includes("brand_kit") && limits.brandKits > 0) rows.push({ text: format(f.brandKits, { count: formatNumber(locale, limits.brandKits) }) });
+  if (features.includes("advanced_stats")) rows.push({ text: f.stats });
+  if (features.includes("full_export")) rows.push({ text: f.fullExport });
   if (features.includes("client_reports")) rows.push({ text: f.clientReports });
   if (features.includes("custom_domain")) in2027(f.customDomain);
   if (features.includes("white_label")) in2027(f.whiteLabel);

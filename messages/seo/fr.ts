@@ -287,6 +287,7 @@ const fr = {
   "/dashboard/team": {"title": "Équipe | Lifetime QR Code", "description": "Gérez les membres de votre équipe."},
   "/dashboard/clients": {"title": "Clients | Lifetime QR Code", "description": "Gérez les espaces clients de votre compte."},
   "/dashboard/clients/[id]": {"title": "Rapport client | Lifetime QR Code", "description": "Consultez les codes et scans d’un espace client."},
+  "/dashboard/brand-kits": {"title": "Chartes graphiques | Lifetime QR Code", "description": "Gérez les chartes graphiques QR code enregistrées dans votre compte."},
 };
 
 export default fr;

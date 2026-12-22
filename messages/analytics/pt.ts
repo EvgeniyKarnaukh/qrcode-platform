@@ -41,6 +41,11 @@ const analytics = {
   unsubscribeButton: "Parar os emails semanais",
   unsubscribeDone: "Feito. Não receberá mais emails semanais sobre leituras. Pode voltar a ativá-los no seu painel.",
   unsubscribeInvalid: "Este link não é válido. Inicie sessão para alterar as definições de email.",
+  advancedNote: "Os períodos mais longos, a comparação e a transferência das leituras diárias estão incluídos nos planos Business e Agency.",
+  seePlans: "Ver planos",
+  dailyCsv: "Descarregar leituras diárias (CSV)",
+  previousPeriod: "Período anterior: {total}",
+  changePercent: "Variação de {change}%",
 };
 
 export default analytics;

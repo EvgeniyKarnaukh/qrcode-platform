@@ -41,6 +41,11 @@ const analytics = {
   unsubscribeButton: "Interrompi le email settimanali",
   unsubscribeDone: "Fatto. Non riceverai più email settimanali sulle scansioni. Puoi riattivarle dal tuo pannello.",
   unsubscribeInvalid: "Questo link non è valido. Accedi per cambiare le impostazioni delle email.",
+  "advancedNote": "Periodi più lunghi, confronti e download delle scansioni giornaliere sono inclusi in Business e Agency.",
+  "seePlans": "Vedi i piani",
+  "dailyCsv": "Scarica scansioni giornaliere (CSV)",
+  "previousPeriod": "Periodo precedente: {total}",
+  "changePercent": "Variazione del {change}%",
 };
 
 export default analytics;
