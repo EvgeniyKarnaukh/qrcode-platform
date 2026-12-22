@@ -130,7 +130,9 @@ test("every page and language emits exactly the appropriate valid JSON-LD graph"
         if (node["@type"] === "Organization") {
           assert.equal(node.name, "Axion Web Studio Limited");
           assert.equal(node.url, "https://lifetimeqrcode.com");
-          assert.ok(node.email);
+          // The address is only given to people who ask for it (app/_components/support-email).
+          assert.equal(node.email, undefined);
+          assert.equal((node.contactPoint as { url: string }).url, canonicalUrl(locale, "/support"));
         } else if (node["@type"] === "SoftwareApplication" || node["@type"] === "WebApplication") {
           assert.ok(node.name && node.applicationCategory && node.operatingSystem);
           assert.equal(node.url, url);
