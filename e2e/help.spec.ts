@@ -4,7 +4,7 @@ const locales = [
   { prefix: "", lang: "en", faq: "Frequently asked questions", help: "Help center", article: "Create a free QR code" },
   { prefix: "/de", lang: "de", faq: "Häufig gestellte Fragen", help: "Hilfe-Center", article: "Kostenlosen QR-Code erstellen" },
   { prefix: "/fr", lang: "fr", faq: "Questions fréquentes", help: "Centre d’aide", article: "Créer un QR code gratuit" },
-  { prefix: "/es", lang: "es", faq: "Preguntas frecuentes", help: "Centro de ayuda", article: "Crear un código QR gratuito" },
+  { prefix: "/es", lang: "es", faq: "Preguntas frecuentes", help: "Centro de ayuda", article: "Crear un código QR gratis" },
   { prefix: "/it", lang: "it", faq: "Domande frequenti", help: "Centro assistenza", article: "Creare un codice QR gratuito" },
   { prefix: "/pt", lang: "pt", faq: "Perguntas frequentes", help: "Centro de ajuda", article: "Criar um código QR gratuito" },
   { prefix: "/nl", lang: "nl", faq: "Veelgestelde vragen", help: "Helpcentrum", article: "Een gratis QR-code maken" },
