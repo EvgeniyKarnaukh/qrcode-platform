@@ -131,7 +131,7 @@ export async function pageGraph(locale: Locale, path: SeoPath, read: CatalogRead
   if (path === "/") {
     const { home } = await read(siteCatalog);
     graph.push(
-      { ...provider, alternateName: "Axion Web Studio Ltd", email: site.supportEmail },
+      { ...provider, alternateName: "Axion Web Studio Ltd", contactPoint: { "@type": "ContactPoint", contactType: "customer support", url: canonicalUrl(locale, "/support") } },
       applicationNode(url, site.brandName, description, true),
       faqNode(url, [{ q: home.freeQ, a: home.freeA }, { q: home.subQ, a: home.subA }, { q: home.moveQ, a: home.moveA }]),
     );

@@ -1,7 +1,6 @@
 import "server-only";
 import { listCodesForOwner, shortLinkFor } from "@/modules/codes/server";
-import { serviceSupabase } from "@/modules/core/server";
-import { SELLER } from "@/modules/billing";
+import { serviceSupabase, supportEmail } from "@/modules/core/server";
 import { isEmailConfigured, sendEmail } from "@/modules/notifications/server";
 import { buildDigest, lastFullWeek, type DigestContent, type DigestWeek } from "../domain/digest.ts";
 import { renderDigest } from "../domain/digest-email.ts";
@@ -43,8 +42,8 @@ export async function sendWeeklyDigests(siteOrigin: string, now = new Date()): P
         result.skipped++;
         continue;
       }
-      const email = renderDigest(content, week, siteOrigin, r.user_id, unsubscribeToken(r.user_id));
-      const sent = await sendEmail({ to: r.email, ...email, replyTo: SELLER.email, idempotencyKey: `digest-${week.week}-${r.user_id}` });
+      const email = renderDigest(content, week, siteOrigin, r.user_id, unsubscribeToken(r.user_id), supportEmail());
+      const sent = await sendEmail({ to: r.email, ...email, replyTo: supportEmail(), idempotencyKey: `digest-${week.week}-${r.user_id}` });
       // sendEmail throws when Resend rejects the email (caught below).
       if (sent.state === "sent") {
         await markDigestSent(r.user_id, week.week);

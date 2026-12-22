@@ -1,5 +1,5 @@
 import "server-only";
-import { optionalEnv } from "@/modules/core/server";
+import { optionalEnv, supportEmail } from "@/modules/core/server";
 import { format } from "@/modules/i18n";
 import {
   button,
@@ -23,7 +23,7 @@ function footerInput() {
   return {
     messages: emailMessages.en.common,
     company: SELLER,
-    supportEmail: SELLER.email,
+    supportEmail: supportEmail(),
     siteUrl: siteUrl(),
   };
 }

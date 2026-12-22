@@ -33,7 +33,7 @@ function changeText(current: number, previous: number): string {
 }
 
 /** Pure rendering: the caller signs the unsubscribe token before rendering. */
-export function renderDigest(content: DigestContent, week: DigestWeek, siteOrigin: string, userId: string, token: string) {
+export function renderDigest(content: DigestContent, week: DigestWeek, siteOrigin: string, userId: string, token: string, supportEmail: string) {
   const origin = siteOrigin.replace(/\/+$/, "");
   const from = fmtDay(week.from);
   const to = fmtDay(week.to);
@@ -67,7 +67,7 @@ export function renderDigest(content: DigestContent, week: DigestWeek, siteOrigi
   const footer = {
     messages: { ...emailMessages.common, footerWhy: copy.why },
     company: SELLER,
-    supportEmail: SELLER.email,
+    supportEmail,
     siteUrl: origin,
   };
 

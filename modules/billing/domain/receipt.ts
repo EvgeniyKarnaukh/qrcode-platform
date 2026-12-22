@@ -9,7 +9,6 @@ export const SELLER = {
   croNumber: "797850",
   vatNumber: "IE4480705KH",
   address: ["28 Hunters Lane, Hunters Wood", "Ballycullen, Dublin 24", "D24 FN32, Ireland"],
-  email: "admin@axo.ie",
   website: "lifetimeqrcode.com",
 } as const;
 

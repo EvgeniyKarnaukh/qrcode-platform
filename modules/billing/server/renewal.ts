@@ -16,6 +16,7 @@ import {
   plainText,
   rows,
 } from "@/modules/notifications";
+import { supportEmail } from "@/modules/core/server";
 import { sendEmail } from "@/modules/notifications/server";
 import { renewalReminder } from "../domain/subscriptions.ts";
 import { SELLER } from "../domain/receipt.ts";
@@ -64,7 +65,7 @@ export async function sendRenewalReminder(invoice: Stripe.Invoice, siteOrigin: s
   const footer = {
     messages: m.common,
     company: SELLER,
-    supportEmail: SELLER.email,
+    supportEmail: supportEmail(),
     siteUrl: siteOrigin,
     withRefund: false,
   };
@@ -74,7 +75,7 @@ export async function sendRenewalReminder(invoice: Stripe.Invoice, siteOrigin: s
   const result = await sendEmail({
     to,
     subject,
-    replyTo: SELLER.email,
+    replyTo: supportEmail(),
     idempotencyKey: plan.key,
     tags: { type: "renewal", plan: subscription.plan },
     html: emailDocument({

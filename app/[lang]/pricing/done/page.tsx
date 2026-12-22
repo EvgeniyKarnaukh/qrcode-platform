@@ -1,5 +1,6 @@
 import { seoMetadata } from "@/app/_lib/seo";
 import Link from "next/link";
+import { connection } from "next/server";
 import { Suspense } from "react";
 import { fulfillSubscriptionCheckout } from "@/modules/billing/server";
 import { formatDate, type Locale } from "@/modules/i18n";
@@ -37,6 +38,8 @@ async function Result({ searchParams, t, locale, to }: {
   const sessionId = typeof session_id === "string" && session_id.length <= 255 && /^cs_[a-zA-Z0-9_]+$/.test(session_id) ? session_id : null;
   let sub = null;
   if (sessionId) {
+    // Outside the try: during prerender connection() rejects on purpose, and that must not be logged as a failed confirmation.
+    await connection();
     try {
       sub = await fulfillSubscriptionCheckout(sessionId);
     } catch (error) {
