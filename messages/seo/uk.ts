@@ -290,6 +290,10 @@ const uk = {
   "/dashboard/team": { title: "Команда | Lifetime QR Code", description: "Керуйте учасниками команди у своєму обліковому записі." },
   "/dashboard/clients": { title: "Клієнти | Lifetime QR Code", description: "Керуйте робочими просторами клієнтів у своєму обліковому записі." },
   "/dashboard/clients/[id]": { title: "Звіт для клієнта | Lifetime QR Code", description: "Переглядайте коди та сканування в робочому просторі клієнта." },
+  "/gs1-digital-link-generator": {
+    "title": "Безкоштовний генератор QR-кодів GS1 Digital Link",
+    "description": "Вкажіть GTIN і свій сайт, щоб створити QR-код GS1 Digital Link для упаковки. Безкоштовно й без реєстрації. Формати SVG, PNG і PDF."
+  },
 };
 
 export default uk;

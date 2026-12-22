@@ -548,6 +548,54 @@ const de = {
         },
       ],
     },
+    "gs1-digital-link-generator": {
+      kind: "gs1",
+      group: "use",
+      nav: "GS1 Digital Link",
+      title: "GS1 Digital Link erstellen, kostenlos und ohne Anmeldung",
+      description:
+        "QR-Code mit GS1 Digital Link für Ihr Produkt, kostenlos. GTIN und Website eingeben, Ziffern prüfen, als SVG, PNG oder PDF für die Verpackung laden.",
+      h1: "Kostenloser QR-Code-Generator für GS1 Digital Link",
+      intro: "Bringen Sie Ihre Produktnummer in einen QR-Code, den Smartphones als Webseite öffnen und dafür vorbereitete Kassen wie einen Strichcode lesen.",
+      steps: [
+        "Geben Sie die Nummer unter dem Strichcode Ihres Produkts (die GTIN) und Ihre Website ein.",
+        "Öffnen Sie den Link und prüfen Sie, ob Ihre Website die richtige Seite zeigt.",
+        "Laden Sie SVG oder PDF für die Verpackungsgestaltung herunter und testen Sie ein gedrucktes Muster.",
+      ],
+      sections: [
+        {
+          heading: "Ein Code für Kundschaft und Kasse",
+          paragraphs: [
+            "Ein GS1 Digital Link ist eine normale Webadresse, in der die Produktnummer nach einem festen Standard steht. Ein Smartphone öffnet die Seite. Eine dafür vorbereitete Kasse liest die Nummer.",
+            "GS1 und seine Partner möchten, dass Geschäfte weltweit diese Codes bis Ende 2027 lesen können. Viele Kassen können das noch nicht. Lassen Sie deshalb den üblichen Strichcode auf der Verpackung, und fragen Sie die Händler, die Ihr Produkt verkaufen, bevor Sie ihn entfernen.",
+          ],
+        },
+        {
+          heading: "Ihre Domain, Ihr Link",
+          paragraphs: [
+            "Der Link nutzt Ihre eigene Website, der Code hängt also nicht von uns ab. Ihre Website bestimmt, was die Seite zeigt, und Sie können die Seite auch nach dem Druck ändern. Die Adresse selbst lässt sich nicht ändern. Behalten Sie deshalb die Domain.",
+          ],
+        },
+      ],
+      faq: [
+        {
+          q: "Woher bekomme ich eine GTIN?",
+          a: "Von der GS1-Organisation in Ihrem Land. Wenn Ihr Produkt schon einen Strichcode hat, ist die GTIN die Nummer darunter. Wir vergeben und verkaufen keine Nummern.",
+        },
+        {
+          q: "Was ist, wenn ich keine Website habe?",
+          a: "Sie brauchen eine Domain, die den Link öffnet. Auch GS1 betreibt eine: id.gs1.org. Fragen Sie vor dem Druck bei Ihrer GS1-Organisation nach, ob Ihr Produkt dort geöffnet werden kann.",
+        },
+        {
+          q: "Ist ein dauerhafter Code von Ihnen ein GS1 Digital Link?",
+          a: "Derzeit nicht. Ein dauerhafter Code enthält unseren Kurzlink, aber nicht die Produktnummer. Ihre Kundschaft kann ihn scannen, eine Kasse kann das Produkt daraus aber nicht ablesen.",
+        },
+        {
+          q: "Wie prüfen Sie den Link?",
+          a: "Wir prüfen die letzte Ziffer der Nummer und bauen den Link nach dem GS1-Standard auf. In unseren Tests durchlaufen die Links das von GS1 veröffentlichte Open-Source-Prüfprogramm. Wir sind nicht mit GS1 verbunden.",
+        },
+      ],
+    },
     "qr-code-for-events": {
       kind: "website",
       group: "use",

@@ -290,6 +290,10 @@ const fr = {
   "/dashboard/team": { title: "Équipe | Lifetime QR Code", description: "Gérez les membres de l’équipe de votre compte." },
   "/dashboard/clients": { title: "Clients | Lifetime QR Code", description: "Gérez les espaces clients de votre compte." },
   "/dashboard/clients/[id]": { title: "Rapport client | Lifetime QR Code", description: "Consultez les codes et les scans d’un espace client." },
+  "/gs1-digital-link-generator": {
+    "title": "Générateur gratuit de QR codes GS1 Digital Link",
+    "description": "Saisissez un GTIN et votre site pour créer un QR code GS1 Digital Link pour vos emballages. Gratuit, sans inscription, en SVG, PNG ou PDF."
+  },
 };
 
 export default fr;

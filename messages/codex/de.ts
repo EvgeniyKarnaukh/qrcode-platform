@@ -94,8 +94,8 @@ const de = {
     correctCodes: {
       title: "Technisch einwandfreie Codes",
       text: "Nach der Norm ISO/IEC 18004, mit starker Fehlerkorrektur und einer Kontrastprüfung vor dem Herunterladen.",
-      now: "Die Codes entsprechen ISO/IEC 18004, mit Fehlerkorrektur der Stufe Q und vollständiger Ruhezone. Der Generator warnt bei schwachem Kontrast.",
-      next: "Eine Lesbarkeitsprüfung für gestaltete Codes und GS1 Digital Link für Produkte.",
+      now: "Die Codes entsprechen ISO/IEC 18004, mit Fehlerkorrektur der Stufe Q und vollständiger Ruhezone. Der Generator warnt bei schwachem Kontrast und prüft, ob ein gestalteter Code noch lesbar ist. Ein kostenloses Werkzeug erstellt Codes mit GS1 Digital Link für Produkte.",
+      next: "",
     },
     humanSupport: {
       title: "Support von einem Menschen",

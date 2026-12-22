@@ -94,8 +94,8 @@ const fr = {
     correctCodes: {
       title: "Des codes techniquement corrects",
       text: "Conformes à la norme ISO/IEC 18004, avec une forte correction d’erreurs et une vérification du contraste avant le téléchargement.",
-      now: "Les codes respectent la norme ISO/IEC 18004 avec une correction d’erreurs de niveau Q et une marge complète. Le générateur avertit quand le contraste est faible.",
-      next: "Une vérification de la lisibilité des codes personnalisés, et GS1 Digital Link pour les produits.",
+      now: "Les codes respectent la norme ISO/IEC 18004 avec une correction d’erreurs de niveau Q et une marge complète. Le générateur avertit quand le contraste est faible et vérifie qu’un code personnalisé reste lisible. Un outil gratuit crée des codes GS1 Digital Link pour les produits.",
+      next: "",
     },
     humanSupport: {
       title: "Une assistance humaine",

@@ -548,6 +548,54 @@ const es = {
         },
       ],
     },
+    "gs1-digital-link-generator": {
+      kind: "gs1",
+      group: "use",
+      nav: "GS1 Digital Link",
+      title: "Generador de GS1 Digital Link, gratis y sin registro",
+      description:
+        "Cree gratis un código QR con GS1 Digital Link para su producto. Escriba el GTIN y su sitio web, y descargue SVG, PNG o PDF para el envase.",
+      h1: "Generador gratis de códigos QR GS1 Digital Link",
+      intro: "Ponga su número de producto en un código QR que los teléfonos abren como una página web y que las cajas preparadas leen como un código de barras.",
+      steps: [
+        "Escriba el número que hay debajo del código de barras de su producto (el GTIN) y su sitio web.",
+        "Abra el enlace para comprobar que su sitio web muestra la página correcta.",
+        "Descargue el SVG o el PDF para quien diseñe el envase y pruebe una muestra impresa.",
+      ],
+      sections: [
+        {
+          heading: "Un solo código para los clientes y para la caja",
+          paragraphs: [
+            "Un GS1 Digital Link es una dirección web normal que lleva dentro el número de producto escrito de forma estándar. Un teléfono abre la página. Una caja preparada para ello lee el número.",
+            "GS1 y sus socios quieren que las tiendas de todo el mundo puedan leer estos códigos antes de que termine 2027. Muchas cajas todavía no pueden, así que mantenga el código de barras habitual en el envase y pregunte a las tiendas donde vende antes de quitarlo.",
+          ],
+        },
+        {
+          heading: "Su dominio, su enlace",
+          paragraphs: [
+            "El enlace usa su propio sitio web, así que el código no depende de nosotros. Su sitio decide qué muestra la página, y puede cambiar esa página después de imprimir. La dirección en sí no se puede cambiar, por lo que debe conservar el dominio.",
+          ],
+        },
+      ],
+      faq: [
+        {
+          q: "¿Dónde consigo un GTIN?",
+          a: "En la organización GS1 de su país. Si su producto ya tiene un código de barras, el GTIN es el número que aparece debajo. Nosotros no asignamos ni vendemos números.",
+        },
+        {
+          q: "¿Y si no tengo sitio web?",
+          a: "Necesita un dominio que abra el enlace. GS1 también tiene uno, id.gs1.org. Antes de imprimir, pregunte a la organización GS1 de su país si su producto se puede abrir allí.",
+        },
+        {
+          q: "¿Un código permanente de ustedes es un GS1 Digital Link?",
+          a: "Hoy por hoy, no. Un código permanente contiene nuestro enlace corto, sin el número de producto. Los clientes pueden escanearlo, pero una caja no puede leer en él de qué producto se trata.",
+        },
+        {
+          q: "¿Cómo comprueban el enlace?",
+          a: "Comprobamos el último dígito del número y creamos el enlace según el estándar de GS1. En nuestras pruebas, los enlaces pasan por el validador de código abierto publicado por GS1. No tenemos ninguna vinculación con GS1.",
+        },
+      ],
+    },
     "qr-code-for-events": {
       kind: "website",
       group: "use",

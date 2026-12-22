@@ -548,6 +548,54 @@ const nl = {
         },
       ],
     },
+    "gs1-digital-link-generator": {
+      kind: "gs1",
+      group: "use",
+      nav: "GS1 Digital Link",
+      title: "GS1 Digital Link-generator, gratis en zonder account",
+      description:
+        "Maak gratis een QR-code met een GS1 Digital Link voor je product. Vul de GTIN en je website in en download SVG, PNG of PDF voor de verpakking.",
+      h1: "Gratis QR-codegenerator voor GS1 Digital Link",
+      intro: "Zet je productnummer in een QR-code die telefoons openen als webpagina en die voorbereide kassa’s lezen als streepjescode.",
+      steps: [
+        "Typ het nummer onder de streepjescode van je product (de GTIN) en je website.",
+        "Open de link om te controleren of je website de juiste pagina toont.",
+        "Download SVG of PDF voor je verpakkingsontwerper en test een geprint exemplaar.",
+      ],
+      sections: [
+        {
+          heading: "Eén code voor klanten en kassa’s",
+          paragraphs: [
+            "Een GS1 Digital Link is een gewoon webadres waarin het productnummer op een vaste manier is opgenomen. Een telefoon opent de pagina. Een kassa die erop is voorbereid, leest het nummer.",
+            "GS1 en zijn partners willen dat winkels over de hele wereld deze codes eind 2027 kunnen lezen. Veel kassa’s kunnen dat nog niet. Laat de gewone streepjescode dus op de verpakking staan en overleg met de winkels waar je verkoopt voordat je hem weghaalt.",
+          ],
+        },
+        {
+          heading: "Jouw domein, jouw link",
+          paragraphs: [
+            "De link gebruikt je eigen website, dus de code is niet van ons afhankelijk. Je site bepaalt wat de pagina toont en die pagina kun je na het printen nog wijzigen. Het adres zelf kan niet veranderen, dus houd het domein aan.",
+          ],
+        },
+      ],
+      faq: [
+        {
+          q: "Waar krijg ik een GTIN?",
+          a: "Bij de GS1-organisatie in jouw land. Heeft je product al een streepjescode, dan is de GTIN het nummer eronder. Wij geven geen nummers uit en verkopen ze niet.",
+        },
+        {
+          q: "Wat als ik geen website heb?",
+          a: "Je hebt een domein nodig dat de link opent. GS1 heeft er zelf ook een, id.gs1.org. Vraag de GS1-organisatie in jouw land of je product daar geopend kan worden voordat je print.",
+        },
+        {
+          q: "Is een permanente code van jullie een GS1 Digital Link?",
+          a: "Op dit moment niet. Een permanente code bevat onze korte link, zonder het productnummer. Klanten kunnen hem scannen, maar een kassa kan er het product niet uit aflezen.",
+        },
+        {
+          q: "Hoe controleren jullie de link?",
+          a: "We controleren het laatste cijfer van het nummer en bouwen de link volgens de GS1-standaard. In onze tests gaan de links door de opensourcevalidator die GS1 heeft gepubliceerd. We zijn niet verbonden aan GS1.",
+        },
+      ],
+    },
     "qr-code-for-events": {
       kind: "website",
       group: "use",
