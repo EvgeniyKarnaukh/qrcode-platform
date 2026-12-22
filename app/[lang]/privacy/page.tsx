@@ -14,8 +14,8 @@ export default function PrivacyPage() {
       <SeoJsonLd path="/privacy" />
       <p>
         {legal.name} (company number {legal.croNumber}, {legal.registeredOffice}) is the controller of the personal
-        data described here. For any privacy question or request, email{" "}
-        <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a>.
+        data described here. For any privacy question or request, write to{" "}
+        <a href="#contact">our support address</a>.
       </p>
 
       <h2>Free QR codes</h2>

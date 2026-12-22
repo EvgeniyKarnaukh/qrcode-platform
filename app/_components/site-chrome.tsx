@@ -72,7 +72,7 @@ export async function SiteFooter({ tagline }: { tagline?: string }) {
               <Link key={link.path} href={href(locale, link.path)} prefetch={false} className="text-muted underline-offset-4 hover:text-ink">{link.label}</Link>
             ))}
             <CookieSettingsButton label={consent.footer} />
-            <a href={`mailto:${site.supportEmail}`} className="text-muted underline-offset-4 hover:text-ink">{t.footer.contact}</a>
+            <Link data-testid="footer-contact" href={href(locale, "/support#write")} prefetch={false} className="text-muted underline-offset-4 hover:text-ink">{t.footer.contact}</Link>
             <Link href={href(locale, "/report")} prefetch={false} className="text-muted underline-offset-4 hover:text-ink">{report.footerLink}</Link>
           </nav>
         </div>

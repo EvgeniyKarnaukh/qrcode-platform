@@ -1,7 +1,7 @@
 import "server-only";
 import emailMessages from "@/messages/emails/en";
 import { getCodeById, shortLinkPartsFor } from "@/modules/codes/server";
-import { serviceSupabase } from "@/modules/core/server";
+import { serviceSupabase, supportEmail } from "@/modules/core/server";
 import { DEFAULT_LOCALE, href, isLocale } from "@/modules/i18n";
 import { renderPurchaseEmail } from "@/modules/notifications";
 import { encodeMonochromePng, sendEmail } from "@/modules/notifications/server";
@@ -82,7 +82,7 @@ export async function sendPurchaseConfirmation(sessionId: string, siteOrigin: st
     const result = await sendEmail({
       ...email,
       to: receipt.buyer.email,
-      replyTo: SELLER.email,
+      replyTo: supportEmail(),
       idempotencyKey: `purchase-${order.id}`,
       tags: { type: "purchase", sku: order.sku },
     });
@@ -105,7 +105,7 @@ async function buildPurchaseEmail(order: OrderRow, receipt: Receipt, origin: str
     // Email texts are English until they are translated, so numbers and dates match them.
     locale: "en",
     siteUrl: origin,
-    supportEmail: SELLER.email,
+    supportEmail: supportEmail(),
     seller: SELLER,
     receipt,
     receiptUrl: signInUrl(origin, receipt.buyer.email, `/dashboard/receipts/${order.id}`, order.locale),
