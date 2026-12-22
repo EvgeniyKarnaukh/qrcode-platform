@@ -33,7 +33,7 @@ test("paid text code opens a hosted page and can be changed", async ({ page, req
   await expect(card).toBeVisible();
   await card.getByTestId("edit-code").click();
   await card.locator("textarea").fill(second);
-  await card.locator('button[type="submit"]').click();
+  await card.getByTestId("save-code").click();
   await expect(card.getByTestId("save-status")).toHaveAttribute("data-state", "saved");
 
   const again = await request.get(`/qr/${slug}`, { maxRedirects: 0 });

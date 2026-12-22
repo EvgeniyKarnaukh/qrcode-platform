@@ -2,12 +2,14 @@
 
 import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/modules/auth/server";
+import { getAccountContext, hasPermission } from "@/modules/workspaces/server";
 import { createCodesFromList, type RowProblem } from "@/modules/bulk/server";
 import { DEFAULT_LOCALE, href, isLocale } from "@/modules/i18n";
 
 /** Errors are codes; the form shows the text in the visitor's language (messages/packs). */
 export type BulkError =
   | "signed-out"
+  | "not-allowed"
   | "file-too-big"
   | "failed"
   | "empty"
@@ -32,6 +34,8 @@ const MAX_FILE_BYTES = 1_000_000;
 export async function createBulk(_prev: BulkState, form: FormData): Promise<BulkState> {
   const user = await getCurrentUser();
   if (!user) return { error: "signed-out" };
+  const account = await getAccountContext(user.id, user.email);
+  if (!hasPermission(account, "codes.create")) return { error: "not-allowed" };
 
   const pasted = String(form.get("list") ?? "");
   const lang = String(form.get("lang") ?? "");
@@ -44,7 +48,7 @@ export async function createBulk(_prev: BulkState, form: FormData): Promise<Bulk
 
   let result;
   try {
-    result = await createCodesFromList(user.id, text);
+    result = await createCodesFromList(account.accountId, text);
   } catch (error) {
     console.error("[bulk] create failed", error);
     return { error: "failed", text: pasted };

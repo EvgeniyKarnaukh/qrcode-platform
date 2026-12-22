@@ -108,7 +108,7 @@ async function Stats({
           <h2 className="text-lg font-semibold">{code.analyticsEnabled ? t.countingOn : t.countingOff}</h2>
           <p className="text-muted">{code.analyticsEnabled ? t.privacyText : t.countingOffHint}</p>
           {hasPermission(account, "codes.edit") ? <form action={setCounting.bind(null, code.id, !code.analyticsEnabled)}>
-            <button type="submit" className={buttonSecondary}>
+            <button data-testid="toggle-counting" type="submit" className={buttonSecondary}>
               {code.analyticsEnabled ? t.turnOff : t.turnOn}
             </button>
           </form> : null}

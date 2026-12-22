@@ -7,16 +7,17 @@ import { LABEL_MAX_LENGTH, SEARCH_MAX_LENGTH, type CodeFilters, type CodeLabel, 
 import type { DashboardMessages } from "@/messages/dashboard";
 import { saveLabel, saveOrganization, type OrganizationState } from "./organization-actions";
 
-export function CodeFilterBar({ filters, labels, href, t }: {
+export function CodeFilterBar({ filters, labels, href, t, clientFilter }: {
   filters: CodeFilters; labels: CodeLabel[]; href: string; t: DashboardMessages;
+  clientFilter?: { value: string; clients: { id: string; name: string }[]; label: string; all: string };
 }) {
   const router = useRouter();
-  const [values, setValues] = useState(filters);
+  const [values, setValues] = useState({ ...filters, client: clientFilter?.value ?? "" });
   const [pending, startTransition] = useTransition();
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
 
-  function update(next: CodeFilters, debounce = false) {
+  function update(next: CodeFilters & { client: string }, debounce = false) {
     setValues(next);
     if (timer.current) clearTimeout(timer.current);
     const navigate = () => {
@@ -24,6 +25,7 @@ export function CodeFilterBar({ filters, labels, href, t }: {
       if (next.q.trim()) query.set("q", next.q.trim());
       if (next.folder) query.set("folder", next.folder);
       if (next.tag) query.set("tag", next.tag);
+      if (next.client) query.set("client", next.client);
       if (next.status !== "all") query.set("status", next.status);
       startTransition(() => router.replace(query.size ? `${href}?${query}` : href, { scroll: false }));
     };
@@ -63,9 +65,18 @@ export function CodeFilterBar({ filters, labels, href, t }: {
           </select>
         </label>
       </div>
+      {clientFilter && <label className="flex min-w-0 flex-col gap-1 font-medium">
+        {clientFilter.label}
+        <select data-testid="filter-client" name="client" className={inputClass} value={values.client}
+          onChange={event => update({ ...values, client: event.target.value })}>
+          <option value="">{clientFilter.all}</option>
+          {values.client && !clientFilter.clients.some(c => c.id === values.client) && <option value={values.client}>{t.unavailable}</option>}
+          {clientFilter.clients.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
+        </select>
+      </label>}
       <div className="flex flex-wrap items-center gap-3">
         <button data-testid="clear-filters" type="button" className={buttonSecondary}
-          onClick={() => update({ q: "", folder: "", tag: "", status: "all" })}>{t.clear}</button>
+          onClick={() => update({ q: "", folder: "", tag: "", status: "all", client: "" })}>{t.clear}</button>
         <span role="status" className="text-sm text-muted">{pending ? t.searching : ""}</span>
       </div>
     </form>

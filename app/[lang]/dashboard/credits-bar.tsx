@@ -1,26 +1,28 @@
 import Link from "next/link";
 import { creditBalance } from "@/modules/billing/server";
-import { plural } from "@/modules/i18n";
+import { format, formatNumber } from "@/modules/i18n";
 import { getHref, getLocale, getMessages } from "@/modules/i18n/server";
 import messages from "@/messages/packs";
+import teamCopy from "@/messages/dashboard-team";
 import { buttonSecondary, navLinkClass } from "@/app/_components/site-chrome";
 
 /** Pack credits on My codes: how many are left, where to use them, and the ZIP of all codes. */
-export async function CreditsBar({ userId, hasCodes }: { userId: string; hasCodes: boolean }) {
-  const [t, locale, to, credits] = await Promise.all([
+export async function CreditsBar({ userId, hasCodes, canCreate, isOwner }: { userId: string; hasCodes: boolean; canCreate: boolean; isOwner: boolean }) {
+  const [t, locale, to, credits, team] = await Promise.all([
     getMessages(messages),
     getLocale(),
     getHref(),
     creditBalance(userId),
+    getMessages(teamCopy),
   ]);
   return (
     <>
-      {credits > 0 ? (
+      {credits > 0 || !isOwner ? (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-card border border-evergreen bg-evergreen-soft px-5 py-4">
-          <p className="text-evergreen-ink">{plural(locale, credits, t.credits.dashboardNote)}</p>
-          <Link href={to("/dashboard/bulk")} className={buttonSecondary}>
+          <p data-testid="credits-balance" data-balance={credits} className="text-evergreen-ink">{format(team.accountCredits, { count: formatNumber(locale, credits) })}</p>
+          {canCreate && credits > 0 && <Link data-testid="make-account-codes" href={to("/dashboard/bulk")} className={buttonSecondary}>
             {t.credits.makeCodes}
-          </Link>
+          </Link>}
         </div>
       ) : null}
       <div className="flex flex-wrap gap-x-6 gap-y-2">
@@ -29,8 +31,8 @@ export async function CreditsBar({ userId, hasCodes }: { userId: string; hasCode
             {t.credits.downloadAll}
           </a>
         ) : null}
-        {credits === 0 ? (
-          <Link href={to("/packs")} className="font-medium text-ink-soft underline underline-offset-4">
+        {isOwner && credits === 0 ? (
+          <Link data-testid="buy-code-packs" href={to("/packs")} className="font-medium text-ink-soft underline underline-offset-4">
             {t.credits.packsLink}
           </Link>
         ) : null}

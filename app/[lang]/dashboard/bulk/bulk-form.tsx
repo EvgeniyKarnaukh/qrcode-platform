@@ -10,18 +10,20 @@ export function BulkForm({
   balance,
   locale,
   t,
+  notAllowed,
 }: {
   balance: number;
   locale: Locale;
   t: PacksMessages["bulk"]["form"];
+  notAllowed: string;
 }) {
   const [state, action, pending] = useActionState<BulkState, FormData>(createBulk, {});
   const [count, setCount] = useState(0);
   const [fileName, setFileName] = useState("");
 
-  const error = errorText(state, t, locale);
+  const error = errorText(state, t, locale, notAllowed);
   return (
-    <form action={action} className="flex flex-col gap-5" noValidate>
+    <form data-testid="bulk-create-form" action={action} className="flex flex-col gap-5" noValidate>
       <input type="hidden" name="lang" value={locale} />
       <div className="flex flex-col gap-2">
         <label htmlFor="list" className="text-sm font-medium">
@@ -85,8 +87,10 @@ export function BulkForm({
   );
 }
 
-function errorText(state: BulkState, t: PacksMessages["bulk"]["form"], locale: Locale): string | null {
+function errorText(state: BulkState, t: PacksMessages["bulk"]["form"], locale: Locale, notAllowed: string): string | null {
   switch (state.error) {
+    case "not-allowed":
+      return notAllowed;
     case undefined:
       return null;
     case "not-enough-credits":
