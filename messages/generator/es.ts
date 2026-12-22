@@ -1,153 +1,112 @@
 const es = {
-  "defaultHeading": "Generador de código QR gratuito. Códigos que nunca dejan de funcionar.",
-  "defaultIntro": "Haz uno libre en segundos. Pague una vez para cambiar el enlace más tarde y ver los escaneos. Sin suscripción.",
-  "kindLegend": "¿Qué debería abrir?",
-  "kinds": {
-    "website": "Sitio web",
-    "wifi": "Wi-Fi",
-    "contact": "Tarjeta de contacto",
-    "whatsapp": "WhatsApp",
-    "text": "Texto",
-    "email": "Email",
-    "phone": "Llamada telefónica",
-    "sms": "SMS",
-    "location": "Ubicación"
+  defaultHeading: "Generador de códigos QR gratis. Códigos que nunca dejan de funcionar.",
+  defaultIntro: "Cree uno gratis en segundos. Pague una sola vez para poder cambiar el enlace más adelante y ver los escaneos. Sin suscripción.",
+  kindLegend: "¿Qué debe abrir?",
+  kinds: {
+    website: "Sitio web",
+    wifi: "Wi-Fi",
+    contact: "Contacto",
+    whatsapp: "WhatsApp",
+    text: "Texto",
+    email: "Correo",
+    phone: "Llamada",
+    sms: "SMS",
+    location: "Ubicación",
   },
-  "paidTextHint": "Se muestra en el teléfono al escanear el código. Se necesita conexión a Internet.",
-  "fields": {
-    "link": {
-      "label": "Enlace",
-      "placeholder": "https://yourcafe.com/menu"
+  paidTextHint: "Se muestra en el teléfono después de escanear. Se necesita conexión a Internet.",
+  fields: {
+    link: { label: "Enlace", placeholder: "https://yourcafe.com/menu" },
+    ssid: { label: "Nombre de la red (SSID)", placeholder: "Cafe Invitados" },
+    security: {
+      label: "Seguridad",
+      wpa: "WPA / WPA2 / WPA3 (la mayoría de las redes)",
+      wep: "WEP (routers antiguos)",
+      none: "Sin contraseña",
     },
-    "ssid": {
-      "label": "Nombre de la red (SSID)",
-      "placeholder": "Invitado del Café"
+    wifiPassword: { label: "Contraseña" },
+    hidden: { label: "Red oculta" },
+    firstName: { label: "Nombre" },
+    lastName: { label: "Apellidos" },
+    contactPhone: { label: "Teléfono", placeholder: "+34 612 34 56 78" },
+    contactEmail: { label: "Correo electrónico" },
+    company: { label: "Empresa" },
+    contactWebsite: { label: "Sitio web" },
+    whatsappPhone: { label: "Número de WhatsApp", hint: "Con el prefijo del país", placeholder: "+34 612 34 56 78" },
+    whatsappMessage: {
+      label: "Mensaje (opcional)",
+      hint: "Ya aparece escrito al abrir el chat",
+      placeholder: "¡Hola! Quiero reservar una mesa.",
     },
-    "security": {
-      "label": "Seguridad",
-      "wpa": "WPA / WPA2 / WPA3 (la mayoría de redes)",
-      "wep": "WEP (enrutadores antiguos)",
-      "none": "Sin contraseña"
+    text: {
+      label: "Texto",
+      hint: "Se muestra en el teléfono tal cual. Funciona sin Internet. Cuanto más corto sea, más pequeño será el código.",
+      placeholder: "Código de la puerta: 4512. Llame dos veces.",
     },
-    "wifiPassword": {
-      "label": "Contraseña"
+    emailTo: { label: "Enviar a", placeholder: "hello@yourcafe.com" },
+    emailSubject: { label: "Asunto (opcional)", placeholder: "Solicitud de reserva" },
+    emailBody: { label: "Mensaje (opcional)", placeholder: "Hola, quiero reservar una mesa para dos." },
+    phone: {
+      label: "Número de teléfono",
+      hint: "Con el prefijo del país, para que también funcione a los visitantes",
+      placeholder: "+34 612 34 56 78",
     },
-    "hidden": {
-      "label": "Red oculta"
+    smsPhone: { label: "Número de teléfono", placeholder: "+34 612 34 56 78" },
+    smsMessage: {
+      label: "Mensaje (opcional)",
+      hint: "Ya aparece escrito. La persona todavía tiene que pulsar Enviar.",
+      placeholder: "ALTA",
     },
-    "firstName": {
-      "label": "Primer nombre"
+    latitude: {
+      label: "Latitud, o pegue ambas",
+      hint: "En Google Maps, mantenga pulsado el lugar y copie los números, por ejemplo 53.3498, -6.2603",
+      placeholder: "53.3498, -6.2603",
     },
-    "lastName": {
-      "label": "Apellido"
-    },
-    "contactPhone": {
-      "label": "Teléfono",
-      "placeholder": "+353 87 123 4567"
-    },
-    "contactEmail": {
-      "label": "Email"
-    },
-    "company": {
-      "label": "Empresa"
-    },
-    "contactWebsite": {
-      "label": "Sitio web"
-    },
-    "whatsappPhone": {
-      "label": "WhatsApp número",
-      "hint": "Con el código de país",
-      "placeholder": "+353 87 123 4567"
-    },
-    "whatsappMessage": {
-      "label": "Mensaje (opcional)",
-      "hint": "Precargado cuando se abre el chat",
-      "placeholder": "Hola! Quisiera reservar una mesa."
-    },
-    "text": {
-      "label": "Texto",
-      "hint": "Se muestra en el teléfono como está. Funciona sin internet. Manténgalo corto para un código más pequeño.",
-      "placeholder": "Código de puerta 4512. Anillo dos veces."
-    },
-    "emailTo": {
-      "label": "Enviar a",
-      "placeholder": "hello@yourcafe.com"
-    },
-    "emailSubject": {
-      "label": "Asunto (opcional)",
-      "placeholder": "Solicitud de reserva"
-    },
-    "emailBody": {
-      "label": "Mensaje (opcional)",
-      "placeholder": "Me gustaría reservar una mesa para dos."
-    },
-    "phone": {
-      "label": "Número de teléfono",
-      "hint": "Con el código de país, también funciona para los visitantes",
-      "placeholder": "+353 87 123 4567"
-    },
-    "smsPhone": {
-      "label": "Número de teléfono",
-      "placeholder": "+353 87 123 4567"
-    },
-    "smsMessage": {
-      "label": "Mensaje (opcional)",
-      "hint": "Pre-llenado. La persona sigue presionando Enviar.",
-      "placeholder": "ÚNETE"
-    },
-    "latitude": {
-      "label": "La latitud, o pegar ambas",
-      "hint": "En Google Maps, mantenga presionado el lugar, luego copie los números, como 53.3498, -6.2603",
-      "placeholder": "53.3498, -6.2603"
-    },
-    "longitude": {
-      "label": "Longitud",
-      "placeholder": "-6.2603"
-    }
+    longitude: { label: "Longitud", placeholder: "-6.2603" },
   },
-  "issues": {
-    "url": {
-      "too-long": "Este enlace es demasiado largo para un código QR. Utilice una dirección más corta.",
-      "control-characters": "El enlace tiene personajes ocultos. Pégalo de nuevo o escríbelo.",
-      "not-http": "Utilice una dirección web que comience con https://",
-      "not-https": "Utilice una dirección segura que comience con https://",
-      "credentials": "Quite el nombre y @ antes de la dirección. Enlaces como este se utilizan para falsificar sitios de confianza.",
-      "incomplete-host": "Agregue la dirección completa, como https://yourcafe.com",
-      "invalid": "Esto no parece una dirección web. Prueba https://yourcafe.com"
+  issues: {
+    url: {
+      "too-long": "Este enlace es demasiado largo para un código QR. Use una dirección más corta.",
+      "control-characters": "El enlace contiene caracteres ocultos. Péguelo de nuevo o escríbalo.",
+      "not-http": "Use una dirección web que empiece por https://",
+      "not-https": "Use una dirección segura que empiece por https://",
+      credentials: "Quite el nombre y la @ que hay antes de la dirección. Los enlaces así se usan para imitar sitios de confianza.",
+      "incomplete-host": "Escriba la dirección completa, por ejemplo https://yourcafe.com",
+      invalid: "Esto no parece una dirección web. Pruebe con https://yourcafe.com",
     },
-    "password-too-short": "WPA Las contraseñas tienen al menos 8 caracteres.",
-    "email-invalid": "Revise la dirección de correo electrónico, como anna@yourcafe.com",
-    "phone-invalid": "Utilice el número completo con el código de país, como +353 87 123 4567",
-    "latitude-invalid": "La latitud es un número de -90 a 90, como 53.3498",
-    "longitude-invalid": "La longitud es un número de -180 a 180, como -6.2603",
-    "tooLong": "Demasiado texto para un código QR. Acortarlo."
+    "password-too-short": "Las contraseñas WPA tienen al menos 8 caracteres.",
+    "email-invalid": "Revise la dirección de correo, por ejemplo anna@yourcafe.com",
+    "phone-invalid": "Use el número completo con el prefijo del país, por ejemplo +34 612 34 56 78",
+    "latitude-invalid": "La latitud es un número entre -90 y 90, por ejemplo 53.3498",
+    "longitude-invalid": "La longitud es un número entre -180 y 180, por ejemplo -6.2603",
+    tooLong: "Demasiado texto para un solo código QR. Acórtelo.",
   },
-  "preview": {
-    "ready": "Escanear con la cámara de su teléfono para probarlo",
-    "example": "Código de ejemplo. Rellene el formulario para hacer el suyo.",
-    "yourCode": "Tu código QR",
-    "exampleCode": "Ejemplo QR código"
+  preview: {
+    ready: "Escanéelo con la cámara de su teléfono para probarlo",
+    example: "Código de ejemplo. Rellene el formulario para crear el suyo.",
+    yourCode: "Su código QR",
+    exampleCode: "Código QR de ejemplo",
   },
-  "download": {
-    "png": "Descargar PNG",
-    "svg": "SVG",
-    "pdf": "PDF",
-    "print": "Imprimir",
-    "printTitle": "QR código",
-    "layoutLabel": "Tamaño de impresión",
-    "layouts": {
-      "a4": "Póster A4, código de 12 cm",
-      "a5": "Tarjeta de mesa A5, código de 8 cm",
-      "card": "Tarjeta de visita, código de 3,5 cm",
-      "stickers": "Hoja de pegatina A4, 12 códigos de 5 cm"
+  download: {
+    png: "Descargar PNG",
+    svg: "SVG",
+    pdf: "PDF",
+    print: "Imprimir",
+    printTitle: "Código QR",
+    layoutLabel: "Tamaño de impresión",
+    layouts: {
+      a4: "Cartel A4, código de 12 cm",
+      a5: "Tarjeta de mesa A5, código de 8 cm",
+      card: "Tarjeta de visita, código de 3,5 cm",
+      stickers: "Hoja de pegatinas A4, 12 códigos de 5 cm",
     },
-    "formatsNote": "PDF e impresión son vector, nátiles en cualquier tamaño.",
-    "pdfPlainNote": "PDF conserva sus colores solamente. Para formas, uso de logotipo y marco SVG o impresión."
+    formatsNote: "El PDF y la impresión son vectoriales: nítidos a cualquier tamaño.",
+    pdfPlainNote: "El PDF solo conserva los colores. Para las formas, el logotipo y el marco, use SVG o «Imprimir».",
   },
-  "upsell": {
-    "title": "¿Imprimiendo esto? Hazlo permanente.",
-    "text": "Cambie el enlace después de imprimir, vea los escaneos y manténgalo funcionando para siempre, incluso si deja de pagarnos.",
-    "cta": "Hazlo permanente, {price} una vez"
-  }
+  upsell: {
+    title: "¿Va a imprimirlo? Hágalo permanente.",
+    text: "Cambie el enlace después de imprimirlo, vea los escaneos y manténgalo en funcionamiento para siempre, aunque deje de pagarnos.",
+    cta: "Hacerlo permanente, {price} una sola vez",
+  },
 };
+
 export default es;
