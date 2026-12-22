@@ -1,6 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
+  lookupEach,
+  type LinkVerdict,
   parseSafeBrowsingResponse,
   parseWebRiskResponse,
   safeBrowsingRequestBody,
@@ -67,4 +69,29 @@ test("hoursUntilDue goes negative after the 24-hour promise", () => {
   const now = new Date("2026-11-30T12:00:00Z");
   assert.equal(hoursUntilDue("2026-11-30T18:00:00Z", now), 6);
   assert.equal(hoursUntilDue("2026-11-30T10:00:00Z", now), -2);
+});
+
+/** Answers like Google does for one link, with a little delay so lookups overlap. */
+const googleAnswer = async (url: string): Promise<LinkVerdict> => {
+  await new Promise((resolve) => setTimeout(resolve, 1));
+  if (url.includes("down")) return { verdict: "error", detail: "web-risk 503" };
+  return parseWebRiskResponse(url.includes("bad") ? { threat: { threatTypes: ["MALWARE"] } } : {});
+};
+
+test("a list gets exactly the verdicts its links get one by one, each link asked once", async () => {
+  const urls = Array.from({ length: 200 }, (_, i) => `https://${["ok", "bad", "down"][i % 3]}.example/${i % 150}`);
+  let asked = 0;
+  const batch = await lookupEach(urls, (u) => (asked++, googleAnswer(u)), { concurrency: 25 });
+  assert.equal(asked, new Set(urls).size);
+  assert.equal(batch.size, new Set(urls).size);
+  for (const url of urls) assert.deepEqual(batch.get(url), await googleAnswer(url), url);
+});
+
+test("when time runs out, the links not asked yet count as errors, never as safe", async () => {
+  const urls = Array.from({ length: 50 }, (_, i) => `https://ok.example/${i}`);
+  const slow = async (url: string) => (await new Promise((resolve) => setTimeout(resolve, 20)), googleAnswer(url));
+  const batch = await lookupEach(urls, slow, { concurrency: 5, budgetMs: 30 });
+  assert.equal(batch.size, 50);
+  assert.deepEqual(batch.get(urls[0]), { verdict: "safe" });
+  assert.deepEqual(batch.get(urls[49]), { verdict: "error", detail: "out of time" });
 });

@@ -115,8 +115,8 @@ const copy = {
       summary: "Crie vários códigos permanentes para sites com os créditos da conta.",
       steps: [
         "Inicie sessão e escolha Criar em série em Os meus códigos.",
-        "Carregue um CSV com uma coluna url ou link e uma coluna name opcional, até 500 linhas, ou cole um link por linha. Todos os links têm de ser HTTPS.",
-        "Confirme que tem um crédito por linha e escolha Criar códigos. Corrija as linhas assinaladas e envie de novo. Descarregue o ZIP com os ficheiros SVG e a folha de cálculo dos links.",
+        "Carregue um CSV com uma coluna url ou link e uma coluna name opcional, até 1000 linhas, ou cole um link por linha. Todos os links têm de ser HTTPS.",
+        "Confirme que tem um crédito por linha e escolha Criar códigos. Corrija as linhas assinaladas e envie de novo. Descarregue o ZIP com as imagens SVG e PNG, a folha de cálculo dos links e um relatório em PDF.",
       ],
     },
     "find-codes": {

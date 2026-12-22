@@ -75,7 +75,7 @@ const de = {
       listHelp: "Sie können vor dem Link einen Namen eingeben, getrennt durch Komma oder Tabulator, oder zwei Spalten aus einer Tabelle einfügen.",
       lines: { one: "{count} Zeile.", other: "{count} Zeilen." },
       fileLabel: "Oder eine CSV-Datei hochladen",
-      fileHelp: "Mit einer Spalte namens url oder link und optional einer Spalte name. Exporte aus Excel und Google Tabellen funktionieren. Bis zu 500 Zeilen.",
+      fileHelp: "Mit einer Spalte namens url oder link und optional einer Spalte name. Exporte aus Excel und Google Tabellen funktionieren. Bis zu 1.000 Zeilen.",
       fileChosen: "Statt der Liste oben wird {file} verwendet.",
       submit: "Codes erstellen",
       making: "Ihre Codes werden erstellt…",
@@ -84,10 +84,10 @@ const de = {
       rowProblemEmpty: "Zeile {line}: {problem}",
       errors: {
         "signed-out": "Ihre Sitzung ist abgelaufen. Melden Sie sich erneut an.",
-        "file-too-big": "Diese Datei ist zu groß. Laden Sie höchstens 500 Zeilen hoch.",
+        "file-too-big": "Diese Datei ist zu groß. Laden Sie höchstens 1.000 Zeilen hoch.",
         failed: "Die Codes konnten nicht erstellt werden. Es wurde kein Guthaben abgezogen. Bitte versuchen Sie es noch einmal.",
         empty: "Geben Sie mindestens einen Link ein, einen pro Zeile, oder laden Sie eine CSV-Datei hoch.",
-        "too-many-rows": "Das sind mehr als 500 Codes. Teilen Sie die Liste auf und erstellen Sie die Codes nacheinander.",
+        "too-many-rows": "Das sind mehr als 1.000 Codes. Teilen Sie die Liste auf und erstellen Sie die Codes nacheinander.",
         "no-link-column": "Wir haben keine Spalte mit Links gefunden. Nennen Sie sie url oder link, oder schreiben Sie einen Link pro Zeile.",
         "not-enough-credits": "Für diese Liste brauchen Sie {needed} Guthaben, Sie haben {balance}. Kaufen Sie ein Paket oder kürzen Sie die Liste.",
         "invalid-rows": {

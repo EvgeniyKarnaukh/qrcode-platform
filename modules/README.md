@@ -18,7 +18,7 @@ Rules (enforced by ESLint where possible):
 | qr-render | 1 | free static payloads (Wi-Fi, vCard, WhatsApp), matrix, SVG, styles (shapes, colours, logo, frame) + decode tests |
 | auth | 1 | one-time email link (Supabase Auth), accounts for guest buyers |
 | billing | 1, 3 | Stripe Checkout €29 single code and packs of 10 (€199) / 50 (€690), code credits ledger, webhook, refunds/disputes; subscriptions Business/Agency, billing portal, included codes (ADR 0009) |
-| bulk | 1 | many codes from credits: pasted list, CSV import, ZIP export (SVG + CSV) |
+| bulk | 1 | many codes from credits: pasted list or CSV of up to 1,000 rows, ZIP export (SVG, PNG, CSV) with a PDF report for the customer |
 | marketing | 1 | waitlist for subscriptions and packs not on sale yet |
 | portability | 1 | export of codes and orders as CSV/JSON (codex rule 5) |
 | safety | 1 | Google link checks, abuse reports (24 h), pause/restore log, daily recheck (ADR 0007) |

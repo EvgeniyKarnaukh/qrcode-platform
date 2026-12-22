@@ -115,8 +115,8 @@ const copy = {
       summary: "Utwórz wiele stałych kodów do stron za kredyty z konta.",
       steps: [
         "Zaloguj się i wybierz Utwórz zbiorczo w sekcji Moje kody.",
-        "Prześlij plik CSV z kolumną url lub link i opcjonalną kolumną name, do 500 wierszy, albo wklej po jednym linku w wierszu. Każdy link musi używać HTTPS.",
-        "Sprawdź, czy masz po jednym kredycie na wiersz, i wybierz Utwórz kody. Popraw zgłoszone wiersze i wyślij ponownie. Pobierz ZIP z plikami SVG i arkuszem linków.",
+        "Prześlij plik CSV z kolumną url lub link i opcjonalną kolumną name, do 1000 wierszy, albo wklej po jednym linku w wierszu. Każdy link musi używać HTTPS.",
+        "Sprawdź, czy masz po jednym kredycie na wiersz, i wybierz Utwórz kody. Popraw zgłoszone wiersze i wyślij ponownie. Pobierz ZIP z obrazami SVG i PNG, arkuszem linków i raportem PDF.",
       ],
     },
     "find-codes": {
