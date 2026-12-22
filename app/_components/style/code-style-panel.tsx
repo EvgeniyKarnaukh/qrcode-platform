@@ -149,6 +149,7 @@ export function CodeStylePanel({
               )}
               <input
                 type="file"
+                data-testid="logo-upload"
                 accept="image/png,image/jpeg,image/webp,image/svg+xml"
                 className="sr-only"
                 onChange={(event) => {
