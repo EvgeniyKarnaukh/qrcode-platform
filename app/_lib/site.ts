@@ -13,6 +13,4 @@ export const site = {
   },
   /** Bump when Terms change; stored with every order as proof of what the buyer accepted. */
   termsVersion: "2026-12-22",
-  /** Plan price of one permanent code, incl. VAT. */
-  permanentPrice: "€29",
 };

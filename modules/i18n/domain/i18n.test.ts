@@ -19,7 +19,7 @@ test("splitLocale treats unknown prefixes as English paths", () => {
 });
 
 test("hreflang alternates include x-default", () => {
-  assert.deepEqual(languageAlternates("/pricing"), { en: "/pricing", de: "/de/pricing", fr: "/fr/pricing", es: "/es/pricing", it: "/it/pricing", pt: "/pt/pricing", nl: "/nl/pricing", "x-default": "/pricing" });
+  assert.deepEqual(languageAlternates("/pricing"), { en: "/pricing", de: "/de/pricing", fr: "/fr/pricing", es: "/es/pricing", it: "/it/pricing", pt: "/pt/pricing", nl: "/nl/pricing", pl: "/pl/pricing", "x-default": "/pricing" });
 });
 
 test("format fills placeholders and keeps unknown ones visible", () => {
@@ -56,4 +56,14 @@ test("a catalog without a translation returns English", async () => {
 test("formatParts keeps rich values inside one sentence", () => {
   const bold = { tag: "strong" };
   assert.deepEqual(formatParts("Sent to {email}. Open it.", { email: bold }), ["Sent to ", bold, ". Open it."]);
+});
+
+test("a translation may add plural forms English does not have", () => {
+  const en = { scans: { one: "{count} scan", other: "{count} scans" }, list: { other: "Other", web: "Web" } };
+  const forms = { one: "{count} skan", few: "{count} skany", many: "{count} skanów", other: "{count} skanu" };
+  const merged = mergeFallback(en, { scans: forms, list: { extra: "x" } }) as { scans: typeof forms; list: object };
+  assert.deepEqual(merged.scans, forms);
+  assert.deepEqual(merged.list, en.list);
+  const words = [1, 2, 5, 12, 21, 22].map((n) => plural("pl", n, merged.scans));
+  assert.deepEqual(words, ["1 skan", "2 skany", "5 skanów", "12 skanów", "21 skanów", "22 skany"]);
 });
