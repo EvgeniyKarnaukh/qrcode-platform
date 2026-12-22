@@ -151,7 +151,7 @@ export function Gs1Generator({
           <div className="flex w-full flex-col gap-1 rounded-control bg-ground p-4">
             <span className="text-sm font-medium">{t.resultLabel}</span>
             <span data-testid="gs1-link" className="break-all font-mono text-[15px]">{url}</span>
-            <a href={url} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center self-start font-medium text-evergreen-deep">
+            <a href={url} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center self-start font-medium text-evergreen-deep underline">
               {t.openLink}
             </a>
           </div>

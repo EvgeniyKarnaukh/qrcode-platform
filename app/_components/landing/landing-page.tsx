@@ -7,13 +7,11 @@ import codeStyle from "@/messages/code-style";
 import { getHref, getLocale, getMessages } from "@/modules/i18n/server";
 import { href } from "@/modules/i18n";
 import { seoMetadata, SeoJsonLd } from "@/app/_lib/seo";
-import { site } from "../../_lib/site";
+import { singlePrice } from "../../_lib/price";
 import { FreeGenerator, ShieldIcon } from "../free-generator";
 import { isKind } from "../generator/kinds";
 import { navLinkClass, SiteFooter, SiteHeader } from "../site-chrome";
 import { landingPath, LANDING_SLUGS } from "./slugs";
-
-const fill = (text: string) => text.replaceAll("{price}", site.permanentPrice);
 
 function page(landing: LandingMessages, slug: LandingSlug): LandingContent {
   return landing.pages[slug];
@@ -71,6 +69,8 @@ export async function LandingPage({
     getHref(),
   ]);
   const content = page(landing, slug);
+  const price = singlePrice(locale);
+  const fill = (text: string) => text.replaceAll("{price}", price);
   const kind = isKind(content.kind) ? content.kind : "website";
 
   return (
@@ -88,7 +88,7 @@ export async function LandingPage({
       <main>
         <section className="mx-auto max-w-[1200px] px-6 pt-14 pb-18">
           {ownGenerator ?? (
-            <FreeGenerator m={generator} styleMessages={styleMessages} createHref={to("/create")} initialKind={kind} heading={fill(content.h1)} intro={fill(content.intro)} />
+            <FreeGenerator m={generator} styleMessages={styleMessages} createHref={to("/create")} price={price} initialKind={kind} heading={fill(content.h1)} intro={fill(content.intro)} />
           )}
         </section>
 

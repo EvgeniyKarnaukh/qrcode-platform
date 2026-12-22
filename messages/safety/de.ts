@@ -1,4 +1,5 @@
 const de = {
-  "unsafeLink": "Google listet diese Seite als gefährlich auf (Phishing oder Malware), sodass ein Code sie nicht öffnen kann. Wenn es sich um Ihre Website handelt, überprüfen Sie sie in Google Search Console und versuchen Sie es erneut."
+  unsafeLink:
+    "Google stuft diese Seite als gefährlich ein (Phishing oder Schadsoftware). Deshalb kann ein Code sie nicht öffnen. Wenn es Ihre Website ist, prüfen Sie sie in der Google Search Console und versuchen Sie es dann noch einmal.",
 };
 export default de;

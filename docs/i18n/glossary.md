@@ -5,7 +5,7 @@ so that the same thing has the same name on a page, in an email and in the help 
 term here first, then in the catalogs.
 
 Not translated anywhere: Lifetime QR Code, ltqr.net, QR, Business, Agency, Partner, PNG, SVG, PDF,
-ZIP, CSV, JSON, API, Wi-Fi, vCard, Stripe, and prices in euros (€29 is never converted).
+ZIP, CSV, JSON, API, vCard, Stripe, and prices in euros (€29 is never converted).
 
 ## Terms
 
