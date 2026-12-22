@@ -1,5 +1,5 @@
-import { imageRect, renderStyledSvg, styledLayout, type QrMatrix, type QrStyle } from "@/modules/qr-render";
-import { download } from "./qr-download";
+import { imageRect, layoutPositions, parseQrStyle, renderStyledSvg, styledLayout, type PrintLayout, type QrMatrix, type QrStyle } from "@/modules/qr-render";
+import { download, printDocument } from "./qr-download.ts";
 
 function loadImage(src: string): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
@@ -53,6 +53,36 @@ export async function downloadStyledPng(matrix: QrMatrix, style: QrStyle, filena
 
 export function downloadStyledSvg(matrix: QrMatrix, style: QrStyle, filename: string) {
   download(new Blob([renderStyledSvg(matrix, style)], { type: "image/svg+xml" }), filename);
+}
+
+/** The entire framed picture (including quiet zone and caption) fits inside each square print cell. */
+export function renderStyledPrintSheet(matrix: QrMatrix, input: QrStyle, layout: PrintLayout, title: string): string {
+  const style = parseQrStyle(input);
+  const { width, height } = styledLayout(matrix, style);
+  const scale = layout.codeSize / Math.max(width, height);
+  const printWidth = width * scale;
+  const printHeight = height * scale;
+  const image = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(renderStyledSvg(matrix, style))}`;
+  const codes = layoutPositions(layout)
+    .map(({ left, top }) => {
+      const x = left + (layout.codeSize - printWidth) / 2;
+      const y = top + (layout.codeSize - printHeight) / 2;
+      return `<img src="${image}" alt="" style="position:absolute;left:${x}mm;top:${y}mm;width:${printWidth}mm;height:${printHeight}mm">`;
+    })
+    .join("");
+  const safeTitle = title.replace(/[<>&"]/g, "");
+  return (
+    `<!doctype html><html><head><meta charset="utf-8"><title>${safeTitle}</title><style>` +
+    `@page{size:${layout.pageWidth}mm ${layout.pageHeight}mm;margin:0}` +
+    `html,body{margin:0;padding:0}` +
+    `.page{position:relative;width:${layout.pageWidth}mm;height:${layout.pageHeight}mm;overflow:hidden}` +
+    `img{image-rendering:pixelated}` +
+    `</style></head><body><div class="page">${codes}</div></body></html>`
+  );
+}
+
+export function printStyledQr(matrix: QrMatrix, style: QrStyle, layout: PrintLayout, title: string) {
+  printDocument(renderStyledPrintSheet(matrix, style, layout, title));
 }
 
 export type ScanResult = "ok" | "weak" | "fail";
