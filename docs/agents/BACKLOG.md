@@ -21,12 +21,12 @@ How to read it:
 | C-02 | Languages, part 1: German, French, Spanish + language switcher | codex | done | — | 23 Dec | #25 |
 | C-03 | Dashboard search, folders and tags | codex | done | — | 23 Dec | #39 |
 | C-04 | Structured data and technical SEO | codex | done | — | 24 Dec | #41 |
-| C-05 | Languages, part 2: Italian, Portuguese, Dutch, Polish, Ukrainian, Turkish | claude | in-progress | C-02 | 24 Dec | |
+| C-05 | Languages, part 2: Italian, Portuguese, Dutch, Polish, Ukrainian, Turkish | claude | in-progress | C-02 | 27 Dec | #46 it |
 | C-06 | FAQ page and help center (20 articles) | codex | done | — | 25 Dec | #42 |
-| C-07 | Small fixes: branded digest email, framed codes on print sheet | codex | in-review | — | 25 Dec | |
+| C-07 | Small fixes: branded digest email, framed codes on print sheet | codex | done | — | 25 Dec | #45 |
 | C-08 | /pricing: live subscription checkout | codex | done | L-02 (done) | 26 Dec | #36 |
-| C-09 | Business features UI (Brand Kit, advanced stats, full export) | codex | queued | L-01, L-02 | 27 Dec | |
-| C-10 | Agency UI: team, invites, clients, client reports | codex | queued | L-03 | 27 Dec | |
+| C-09 | Business features UI (Brand Kit, advanced stats, full export) | codex | ready | L-01, L-02 | 27 Dec | |
+| C-10 | Agency UI: team, invites, clients, client reports | codex | ready | L-03 | 27 Dec | |
 | C-11 | Tender batch: 1,000 codes in one file + customer report | codex | queued | — | 27 Dec | |
 | C-12 | GS1 Digital Link generator (stretch) | codex | queued | — | 28 Dec | |
 | C-13 | Rewrite de, fr, es catalogs to native quality | claude | queued | C-05 | 29 Dec | |
@@ -200,7 +200,7 @@ How to read it:
      require every registered locale. Lighthouse mobile ≥ 0.95 stays green.
 
 ### C-07 · Small fixes
-- **Owner:** codex · **Status:** in-review · **Due:** 25 Dec
+- **Owner:** codex · **Status:** done (#45) · **Due:** 25 Dec
 - **May touch:** `modules/analytics/server/digest.ts`, `modules/analytics/domain/digest.ts`,
   `modules/notifications` (only to export what the digest needs), print sheet code in
   `app/_components/generator/` and `app/_lib/styled-download.ts`, tests.
@@ -243,14 +243,47 @@ How to read it:
 - **Needs from Yevhen:** none (Stripe test prices and webhook events are set up by Claude/Yevhen in L-02).
 
 ### C-09 · Business features UI
-- **Owner:** codex · **Status:** queued (becomes `ready` when L-01/L-02 are merged) · **Plan:** Т17 · **Due:** 27 Dec
-- Details written when C-08 is in review: Brand Kit (saved styles and logos, up to `limitOf(e, "brandKits")`),
-  advanced stats, full export. Every feature asks `getEntitlements(userId)` + `can(e, "<feature>")`; it never
-  checks a plan name. Features that exist today for code buyers (basic stats, CSV/JSON export, bulk from
-  credits) stay free: subscriptions add, they never take away.
+- **Owner:** codex · **Status:** ready · **Plan:** Т17 · **Due:** 27 Dec
+- **Goal:** A Business or Agency subscriber gets three things a code buyer does not: saved brand kits,
+  longer stats with comparison, and a full export with scan history. Code buyers lose nothing.
+- **Read first:** `docs/adr/0009-*.md` (entitlements), `modules/entitlements/index.ts`,
+  `docs/adr/0010-workspaces.md` (`getAccountContext`: act on `account.accountId`, check permissions),
+  `modules/qr-render` (`parseQrStyle`), `modules/analytics`, `modules/portability`.
+- **Rules:** every gate is `getEntitlements(account.accountId)` + `can(e, "brand_kit" | "advanced_stats" |
+  "full_export")` or `limitOf(e, "brandKits")`; never compare plan names. What is free today (7/30/90-day
+  stats, CSV/JSON export, ZIP of codes, styles on every code) stays exactly as it is. Without the feature
+  show one calm line and a link to /pricing, no disabled fake controls.
+- **May touch:** new `modules/brand-kits/` (domain + server, own table only), one new migration
+  `supabase/migrations/<unique timestamp>_brand_kits.sql`, `app/[lang]/dashboard/design-editor.tsx`,
+  `app/[lang]/dashboard/actions.ts` (new actions only), new `app/[lang]/dashboard/brand-kits/`,
+  `app/[lang]/dashboard/scans/`, `app/[lang]/dashboard/export-data/route.ts`, `modules/analytics`
+  (new read functions only), `modules/portability` (new export parts only), new keys in
+  `messages/code-style/`, `messages/data-export/`, new `messages/brand-kits/`, new `messages/scans`
+  keys, unit tests, e2e.
+- **Must not touch:** `app/[lang]/dashboard/page.tsx` and `code-card.tsx` (C-10 owns them; link to
+  `/dashboard/brand-kits` from the design editor instead), `modules/codes` internals, `modules/billing`,
+  `modules/entitlements`, `workers/`, existing migrations.
+- **Acceptance criteria:**
+  1. Table `brand_kits` (id, account_id, name ≤ 60, style jsonb, created_at, updated_at), RLS on, select
+     policy for the account's members only; writes through server code with the service role. Style is
+     stored only after `parseQrStyle` (logo size limits unchanged).
+  2. `/dashboard/brand-kits`: list, create from a name + the style editor, rename, delete; "used of
+     limit" from `limitOf(e, "brandKits")`; creating past the limit returns a clear error, server side.
+  3. Design editor: "Save as brand kit" and "Apply brand kit" (select). Applying saves the code's style
+     through the existing `saveDesign` path (so `modules/codes` + `syncEdge` stay the only writer).
+  4. Stats page: with `advanced_stats`, extra periods 180 and 365 days, a "compare with previous period"
+     line per total, and a CSV download of daily scans for the chosen period. Without it, the page is
+     unchanged plus one line about the plan.
+  5. `/dashboard/export-data`: with `full_export`, JSON adds `scans` (daily counts per code, all history)
+     and `?format=scans-csv` returns code, short link, day, scans. Without it, output byte-identical to now.
+  6. Unit tests: kit limit, style validation, period comparison math, export shape with and without the
+     feature. e2e: a Business user (fake subscription as in the C-08 tests) creates a kit and applies it;
+     a free user sees the note. Report lists the migration file name: Claude applies it to staging
+     before merging.
+- **Needs from Yevhen:** none.
 
 ### C-10 · Agency UI
-- **Owner:** codex · **Status:** queued (becomes `ready` when L-03 is merged) · **Plan:** Т19 · **Due:** 27 Dec
+- **Owner:** codex · **Status:** ready (take after C-09) · **Plan:** Т19 · **Due:** 27 Dec
 - **Goal:** An agency runs its team and its clients' codes from the dashboard, and hands a code to a
   client in two clicks.
 - **Read first:** `docs/adr/0010-workspaces.md`, `modules/workspaces/server.ts`,
@@ -299,6 +332,9 @@ How to read it:
   `docs/i18n/glossary.md`: credits not "Kredit" (loan) in de, es breadcrumbHome not "Hogar",
   one consistent formal address (Sie / vous / usted). Hotfix PR #44 already fixed the inverted
   German pack promise and untranslated once/from. Must land before ads start on 1 Jan.
+- Also (from C-05-it report): "€29" is hard-coded on home and landing pages in every language (read it
+  from the price source instead); English pricing line "Never expires, never paused" ignores abuse
+  pauses: reword honestly (e.g. "Never expires. Paused only for abuse.") in all languages.
 
 ## Claude tasks (Codex: do not touch these areas while in progress)
 
