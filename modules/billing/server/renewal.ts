@@ -1,6 +1,8 @@
 import "server-only";
 import type Stripe from "stripe";
-import emailMessages from "@/messages/emails/en";
+import emailMessages from "@/messages/emails";
+import { getUserLanguage } from "@/modules/auth/server";
+import { DEFAULT_LOCALE, href, intlLocale } from "@/modules/i18n";
 import {
   button,
   card,
@@ -52,16 +54,17 @@ export async function sendRenewalReminder(invoice: Stripe.Invoice, siteOrigin: s
   const to = invoice.customer_email;
   if (!plan || !to) return "skipped";
 
-  const m = emailMessages;
+  const lang = subscription.userId ? await getUserLanguage(subscription.userId) : DEFAULT_LOCALE;
+  const m = await emailMessages.load(lang);
   const r = m.renewal;
-  const locale = "en-IE";
+  const locale = lang === DEFAULT_LOCALE ? "en-IE" : intlLocale(lang);
   const values = {
     plan: r.plans[subscription.plan],
     period: r.periods[subscription.period],
     amount: formatMoney(plan.amount, plan.currency, locale),
     date: formatReceiptDate(plan.chargeAt, locale),
   };
-  const manageUrl = `${siteOrigin}/login?email=${encodeURIComponent(to)}&next=${encodeURIComponent("/dashboard")}`;
+  const manageUrl = `${siteOrigin}${href(lang, "/login")}?email=${encodeURIComponent(to)}&next=${encodeURIComponent(href(lang, "/dashboard"))}`;
   const footer = {
     messages: m.common,
     company: SELLER,
@@ -82,6 +85,7 @@ export async function sendRenewalReminder(invoice: Stripe.Invoice, siteOrigin: s
       title: subject,
       preheader: r.preheader,
       brand: m.brand,
+      lang,
       body: html(
         heading(r.heading),
         paragraph(intro),

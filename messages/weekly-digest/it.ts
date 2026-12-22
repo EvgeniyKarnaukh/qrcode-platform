@@ -1,0 +1,20 @@
+const it = {
+  subject: { one: "I tuoi codici QR: {count} scansione la settimana scorsa", other: "I tuoi codici QR: {count} scansioni la settimana scorsa" },
+  preheader: "Scansioni dal {from} al {to}.",
+  heading: "Le scansioni della settimana scorsa",
+  period: "Dal {from} al {to} (UTC)",
+  total: { one: "{count} scansione", other: "{count} scansioni" },
+  changeUp: "{percent}% in più rispetto alla settimana precedente",
+  changeDown: "{percent}% in meno rispetto alla settimana precedente",
+  changeSame: "Come la settimana precedente",
+  changeNew: "Nessuna scansione la settimana precedente",
+  colCode: "Codice",
+  colScans: "Scansioni",
+  colBefore: "Settimana precedente",
+  more: { one: "e {count} altro codice", other: "e altri {count} codici" },
+  openStats: "Vedi tutte le statistiche",
+  privacy: "Contiamo le scansioni senza salvare indirizzi IP e senza tracciare chi scansiona.",
+  why: "Ricevi questa email perché i tuoi codici Lifetime QR Code sono stati scansionati di recente.",
+  unsubscribe: "Non ricevere più le email settimanali",
+};
+export default it;

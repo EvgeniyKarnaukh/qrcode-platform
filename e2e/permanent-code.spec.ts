@@ -26,6 +26,7 @@ test("buy → download → scan → sign in → edit → archive → refund", as
   await page.getByTestId("fake-pay").click();
   const ready = page.getByTestId("code-ready");
   await expect(ready).toBeVisible();
+  await expect(ready.getByTestId("turtle")).toHaveAttribute("data-mood", "happy");
   const slug = (await ready.getAttribute("data-slug"))!;
   const shortLink = (await page.getByTestId("short-link").innerText()).trim();
   expect(shortLink.toLowerCase()).toContain(slug);

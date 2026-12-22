@@ -8,8 +8,10 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import messages from "../messages/emails/en.ts";
+import type { EmailMessages } from "../messages/emails/index.ts";
+import { LOCALES } from "../modules/i18n/domain/locales.ts";
 import { SELLER, splitVat } from "../modules/billing/domain/receipt.ts";
-import { renderAuthTemplate } from "../modules/notifications/domain/auth.ts";
+import { renderAuthTemplate, renderAuthTemplates } from "../modules/notifications/domain/auth.ts";
 import { renderPurchaseEmail, type Receipt } from "../modules/notifications/domain/purchase.ts";
 import { encodeMonochromePng } from "../modules/notifications/server/png.ts";
 import { createMatrix, QUIET_ZONE } from "../modules/qr-render/domain/matrix.ts";
@@ -18,10 +20,14 @@ import { createMatrix, QUIET_ZONE } from "../modules/qr-render/domain/matrix.ts"
 const siteUrl = "https://lifetimeqrcode.com";
 const root = process.cwd();
 
+const languages = Object.fromEntries(
+  await Promise.all(LOCALES.map(async (locale) => [locale, (await import(`../messages/emails/${locale}.ts`)).default])),
+) as Record<string, EmailMessages> & { en: EmailMessages };
+
 const templates = join(root, "supabase", "templates");
 mkdirSync(templates, { recursive: true });
 for (const kind of ["magic-link", "confirm-signup"] as const) {
-  const { subject, html } = renderAuthTemplate(kind, { messages, company: SELLER, siteUrl });
+  const { subject, html } = renderAuthTemplates(kind, { messages: languages, company: SELLER, siteUrl });
   writeFileSync(join(templates, `${kind}.html`), html + "\n");
   writeFileSync(join(templates, `${kind}.subject.txt`), subject + "\n");
 }

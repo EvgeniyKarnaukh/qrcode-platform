@@ -1,6 +1,7 @@
 import "server-only";
 import emailMessages from "@/messages/emails";
 import generatorMessages from "@/messages/generator";
+import { rememberPurchaseLanguage } from "@/modules/auth/server";
 import { getCodeById, shortLinkPartsFor } from "@/modules/codes/server";
 import { serviceSupabase, supportEmail } from "@/modules/core/server";
 import { DEFAULT_LOCALE, href, intlLocale, isLocale } from "@/modules/i18n";
@@ -75,6 +76,10 @@ async function sendConfirmation(key: OrderKey, siteOrigin: string): Promise<Purc
   if (first.purchase_email_sent_at) return "already-sent";
 
   await issueReceipt(first.id);
+  // Later emails (sign-in, weekly report, renewal) follow the language of the purchase.
+  if (first.user_id && isLocale(first.locale)) {
+    await rememberPurchaseLanguage(first.user_id, first.locale).catch((error) => console.error("[email] language not saved", error));
+  }
   const db = serviceSupabase();
   const claim = await db.rpc("billing_claim_purchase_email", { p_order: first.id });
   if (claim.error) throw new Error(`claim purchase email failed: ${claim.error.message}`);

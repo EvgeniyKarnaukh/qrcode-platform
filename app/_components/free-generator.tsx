@@ -15,6 +15,7 @@ import { DownloadBar } from "./generator/download-bar";
 import { EMPTY_INPUT, getOutcome, KINDS, type GeneratorInput, type Kind } from "./generator/kinds";
 import { TypeForm } from "./generator/type-forms";
 import { CodeStylePanel } from "./style/code-style-panel";
+import { Turtle } from "./turtle";
 import { ScanCheckNote, StyledPicture, useScanCheck } from "./style/styled-code";
 
 const EXAMPLE = createMatrix("https://example.com", "H");
@@ -99,14 +100,15 @@ export function FreeGenerator({
         </form>
       </div>
 
-      <div className="flex flex-col items-center gap-4 rounded-[20px] border border-line bg-surface p-6 sm:p-8">
-        <StyledPicture
-          matrix={shown}
-          style={style}
-          label={ready ? m.preview.yourCode : m.preview.exampleCode}
-          maxWidth={320}
-          className={`rounded-lg transition-opacity ${ready ? "" : "opacity-25"}`}
-        />
+      <div className="mx-auto flex w-full max-w-[460px] flex-col items-center gap-4">
+        <Turtle className="max-w-[380px]" assembleKey={ready ? kind : null}>
+          <StyledPicture
+            matrix={shown}
+            style={style}
+            label={ready ? m.preview.yourCode : m.preview.exampleCode}
+            className={`rounded-lg transition-opacity ${ready ? "" : "opacity-25"}`}
+          />
+        </Turtle>
         {ready ? (
           <ScanCheckNote state={scan} t={styleMessages} />
         ) : (
@@ -115,7 +117,7 @@ export function FreeGenerator({
           </span>
         )}
         <DownloadBar matrix={ready ? matrix : null} style={style} filename={`qr-${kind}`} m={m.download} />
-        <div className="flex w-full flex-col gap-3 rounded-[14px] bg-evergreen-soft p-5">
+        <div className="flex w-full flex-col gap-3 rounded-[14px] bg-surface p-5">
           <div className="flex items-start gap-3">
             <ShieldIcon />
             <div className="flex flex-col gap-0.5">

@@ -27,6 +27,7 @@ import { stripe } from "./stripe.ts";
 
 export interface CustomerSubscription {
   id: string;
+  userId: string | null;
   plan: SubscriptionPlan;
   period: BillingPeriod;
   status: string;
@@ -54,6 +55,7 @@ const ROW_COLUMNS = "id, user_id, stripe_customer_id, plan, period, status, curr
 
 const toCustomerSubscription = (r: SubscriptionRow): CustomerSubscription => ({
   id: r.id,
+  userId: r.user_id,
   plan: r.plan,
   period: r.period,
   status: r.status,

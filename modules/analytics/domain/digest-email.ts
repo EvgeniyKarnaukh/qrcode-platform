@@ -1,7 +1,7 @@
 import { SELLER } from "@/modules/billing";
-import { format, formatNumber, plural } from "@/modules/i18n";
-import emailMessages from "@/messages/emails/en.ts";
-import copy from "@/messages/emails/weekly-digest.en.ts";
+import { format, formatNumber, href, intlLocale, plural, type Locale } from "@/modules/i18n";
+import type { EmailMessages } from "@/messages/emails";
+import type { WeeklyDigestMessages } from "@/messages/weekly-digest";
 import {
   button,
   card,
@@ -20,12 +20,14 @@ import {
 } from "@/modules/notifications";
 import { weekChange, type DigestContent, type DigestWeek } from "./digest.ts";
 
-const LOCALE = "en";
-const dayFormat = new Intl.DateTimeFormat(LOCALE, { day: "numeric", month: "short", timeZone: "UTC" });
-const fmtDay = (day: string) => dayFormat.format(new Date(`${day}T00:00:00Z`));
-const fmtNumber = (n: number) => formatNumber(LOCALE, n);
+/** The reader's language and its texts, loaded by the caller. */
+export interface DigestLanguage {
+  locale: Locale;
+  copy: WeeklyDigestMessages;
+  common: Pick<EmailMessages, "brand" | "common">;
+}
 
-function changeText(current: number, previous: number): string {
+function changeText(copy: WeeklyDigestMessages, current: number, previous: number): string {
   const change = weekChange(current, previous);
   if (change === null) return copy.changeNew;
   if (change === 0) return copy.changeSame;
@@ -33,19 +35,22 @@ function changeText(current: number, previous: number): string {
 }
 
 /** Pure rendering: the caller signs the unsubscribe token before rendering. */
-export function renderDigest(content: DigestContent, week: DigestWeek, siteOrigin: string, userId: string, token: string, supportEmail: string) {
+export function renderDigest(content: DigestContent, week: DigestWeek, siteOrigin: string, userId: string, token: string, supportEmail: string, { locale, copy, common }: DigestLanguage) {
+  const dayFormat = new Intl.DateTimeFormat(intlLocale(locale), { day: "numeric", month: "short", timeZone: "UTC" });
+  const fmtDay = (day: string) => dayFormat.format(new Date(`${day}T00:00:00Z`));
+  const fmtNumber = (n: number) => formatNumber(locale, n);
   const origin = siteOrigin.replace(/\/+$/, "");
   const from = fmtDay(week.from);
   const to = fmtDay(week.to);
   const query = new URLSearchParams({ u: userId, t: token }).toString();
-  const unsubscribe = `${origin}/digest/unsubscribe?${query}`;
+  const unsubscribe = `${origin}${href(locale, "/digest/unsubscribe")}?${query}`;
   const oneClick = `${origin}/api/digest/unsubscribe?${query}`;
-  const dashboard = `${origin}/dashboard`;
-  const subject = plural(LOCALE, content.total, copy.subject);
-  const total = plural(LOCALE, content.total, copy.total);
+  const dashboard = `${origin}${href(locale, "/dashboard")}`;
+  const subject = plural(locale, content.total, copy.subject);
+  const total = plural(locale, content.total, copy.total);
   const period = format(copy.period, { from, to });
-  const change = changeText(content.total, content.previousTotal);
-  const more = content.more > 0 ? plural(LOCALE, content.more, copy.more) : "";
+  const change = changeText(copy, content.total, content.previousTotal);
+  const more = content.more > 0 ? plural(locale, content.more, copy.more) : "";
 
   const colors = EMAIL_COLORS;
   // Three columns need a real table rather than the two-column receipt rows helper.
@@ -65,7 +70,7 @@ export function renderDigest(content: DigestContent, week: DigestWeek, siteOrigi
   );
 
   const footer = {
-    messages: { ...emailMessages.common, footerWhy: copy.why },
+    messages: { ...common.common, footerWhy: copy.why },
     company: SELLER,
     supportEmail,
     siteUrl: origin,
@@ -76,8 +81,8 @@ export function renderDigest(content: DigestContent, week: DigestWeek, siteOrigi
     html: emailDocument({
       title: subject,
       preheader: format(copy.preheader, { from, to }),
-      brand: emailMessages.brand,
-      lang: LOCALE,
+      brand: common.brand,
+      lang: locale,
       body: html(
         heading(copy.heading),
         paragraph(period, { muted: true }),

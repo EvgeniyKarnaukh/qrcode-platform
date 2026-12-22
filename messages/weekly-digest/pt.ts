@@ -1,0 +1,20 @@
+const pt = {
+  subject: { one: "Os seus códigos QR: {count} leitura na semana passada", other: "Os seus códigos QR: {count} leituras na semana passada" },
+  preheader: "Leituras de {from} a {to}.",
+  heading: "As leituras da semana passada",
+  period: "De {from} a {to} (UTC)",
+  total: { one: "{count} leitura", other: "{count} leituras" },
+  changeUp: "Mais {percent}% do que na semana anterior",
+  changeDown: "Menos {percent}% do que na semana anterior",
+  changeSame: "Igual à semana anterior",
+  changeNew: "Sem leituras na semana anterior",
+  colCode: "Código",
+  colScans: "Leituras",
+  colBefore: "Semana anterior",
+  more: { one: "e mais {count} código", other: "e mais {count} códigos" },
+  openStats: "Ver todas as estatísticas",
+  privacy: "Contamos as leituras sem guardar endereços IP nem seguir as pessoas que leem os códigos.",
+  why: "Recebe este email porque os seus códigos Lifetime QR Code foram lidos recentemente.",
+  unsubscribe: "Deixar de receber os emails semanais",
+};
+export default pt;

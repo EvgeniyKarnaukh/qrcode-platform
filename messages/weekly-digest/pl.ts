@@ -1,0 +1,20 @@
+const pl = {
+  subject: { one: "Twoje kody QR: {count} skan w zeszłym tygodniu", few: "Twoje kody QR: {count} skany w zeszłym tygodniu", many: "Twoje kody QR: {count} skanów w zeszłym tygodniu", other: "Twoje kody QR: {count} skanu w zeszłym tygodniu" },
+  preheader: "Skany od {from} do {to}.",
+  heading: "Skany z zeszłego tygodnia",
+  period: "Od {from} do {to} (UTC)",
+  total: { one: "{count} skan", few: "{count} skany", many: "{count} skanów", other: "{count} skanu" },
+  changeUp: "{percent}% więcej niż tydzień wcześniej",
+  changeDown: "{percent}% mniej niż tydzień wcześniej",
+  changeSame: "Tyle samo co tydzień wcześniej",
+  changeNew: "Brak skanów tydzień wcześniej",
+  colCode: "Kod",
+  colScans: "Skany",
+  colBefore: "Tydzień wcześniej",
+  more: { one: "i jeszcze {count} kod", few: "i jeszcze {count} kody", many: "i jeszcze {count} kodów", other: "i jeszcze {count} kodu" },
+  openStats: "Zobacz wszystkie statystyki",
+  privacy: "Liczymy skany bez zapisywania adresów IP i bez śledzenia osób, które skanują.",
+  why: "Otrzymujesz tę wiadomość, ponieważ twoje kody Lifetime QR Code były ostatnio skanowane.",
+  unsubscribe: "Nie wysyłaj cotygodniowych wiadomości",
+};
+export default pl;

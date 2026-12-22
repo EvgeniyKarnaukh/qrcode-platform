@@ -1,4 +1,5 @@
 import { seoMetadata } from "@/app/_lib/seo";
+import { HappyTurtle } from "@/app/_components/turtle";
 import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
@@ -62,6 +63,7 @@ async function Result({ searchParams, t, locale, to }: {
   return (
     <div className="flex flex-col gap-5 rounded-card border border-line bg-surface p-6 sm:p-8"
       data-testid="subscription-ready" data-plan={sub.plan} data-period={sub.period}>
+      <HappyTurtle />
       <h1 className="font-display text-3xl font-semibold">{t.done.title}</h1>
       <dl className="grid gap-3 sm:grid-cols-2">
         <div><dt className="text-sm text-muted">{summary.plan}</dt><dd className="font-semibold" data-testid="subscription-done-plan">{t.subs[sub.plan].name}</dd></div>

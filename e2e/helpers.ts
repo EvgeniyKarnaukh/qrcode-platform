@@ -56,6 +56,12 @@ export async function signInLinkFor(request: APIRequestContext, email: string): 
   throw new Error(`no sign-in email for ${email}`);
 }
 
+/** Subject of the newest email to this address in the local Supabase mail catcher. */
+export async function signInSubjectFor(request: APIRequestContext, email: string): Promise<string | undefined> {
+  const search = await request.get(`${MAILPIT}/api/v1/search?query=${encodeURIComponent(`to:"${email}"`)}`);
+  return ((await search.json()) as { messages?: { Subject: string }[] }).messages?.[0]?.Subject;
+}
+
 /** The fake Stripe session that paid for a code, so tests can send webhook events about it. */
 export async function paidSessionFor(request: APIRequestContext, codeId: string) {
   const res = await request.get(`${FAKE_STRIPE}/__sessions/by-code?code_id=${codeId}`);
