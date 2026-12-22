@@ -31,6 +31,7 @@ no machine-translation engine.
 ## Files changed
 
 - `messages/*/es.ts`: see above. No code changes.
+- `e2e/help.spec.ts`: the expected Spanish help title follows the new wording ("gratis").
 
 ## Tests and checks
 
