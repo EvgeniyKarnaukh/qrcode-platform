@@ -287,6 +287,9 @@ const tr = {
     title: "Marka stilleri | Lifetime QR Code",
     description: "Hesabınızda kayıtlı QR kod marka stillerini yönetin.",
   },
+  "/dashboard/team": { title: "Ekip | Lifetime QR Code", description: "Hesabınızdaki ekip üyelerini yönetin." },
+  "/dashboard/clients": { title: "Müşteriler | Lifetime QR Code", description: "Hesabınızdaki müşteri çalışma alanlarını yönetin." },
+  "/dashboard/clients/[id]": { title: "Müşteri raporu | Lifetime QR Code", description: "Bir müşteri çalışma alanındaki kodları ve taramaları görün." },
 };
 
 export default tr;
