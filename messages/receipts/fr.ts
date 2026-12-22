@@ -14,6 +14,7 @@ const fr = {
   statusDisputed: "Paiement contesté",
   testNotice: "Achat de test. Aucun montant n’a été débité.",
   companyLine: "Société immatriculée en Irlande sous le numéro {cro}",
+  linkMissing: "La facture de Link ne peut pas être ouverte pour le moment. Vous la trouverez dans l’e-mail que Link vous a envoyé après le paiement.",
 };
 
 export default fr;

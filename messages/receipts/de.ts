@@ -14,6 +14,7 @@ const de = {
   statusDisputed: "Zahlung angefochten",
   testNotice: "Testkauf. Es wurde kein Geld abgebucht.",
   companyLine: "Eingetragen in Irland, Registernummer {cro}",
+  linkMissing: "Die Rechnung von Link lässt sich gerade nicht öffnen. Sie finden sie in der E-Mail, die Link Ihnen nach der Zahlung geschickt hat.",
 };
 
 export default de;

@@ -11,6 +11,16 @@ const copy = {
   privacy: "Privacybeleid",
   pricing: "Prijzen",
   support: "Neem contact op",
+  "managedItems": [
+    {
+      "q": "Waarom staat er Link bij mijn betaling?",
+      "a": "Kaartbetalingen op deze site lopen via Link, een dienst van Stripe die als verkoper optreedt. Link rekent de juiste belasting voor je land en mailt je het betaalbewijs en de factuur. Op je kaartafschrift staat LINK.COM*. Voor de code zelf, de support en onze levenslange belofte blijven wij verantwoordelijk."
+    },
+    {
+      "q": "Kan ik vanuit elk land met een kaart betalen?",
+      "a": "Vanuit bijna elk land. Stripe accepteert deze betalingen niet uit China, Cuba, Iran, Kosovo, Noord-Korea, Rusland, Syrië, Ascension en Tristan da Cunha. Bij het afrekenen zie je de prijs mogelijk in je eigen valuta."
+    }
+  ],
   groups: {
     promise: {
       title: "Codes en onze belofte",

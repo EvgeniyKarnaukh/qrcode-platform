@@ -14,5 +14,6 @@ const tr = {
   statusDisputed: "Ödemeye itiraz edildi",
   testNotice: "Test amaçlı satın alma. Para çekilmedi.",
   companyLine: "İrlanda’da kayıtlı, şirket no. {cro}",
+  linkMissing: "Link’in faturasını şu anda açamıyoruz. Faturayı, Link’in ödemeden sonra size gönderdiği e-postada bulabilirsiniz.",
 };
 export default tr;

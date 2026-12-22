@@ -11,6 +11,16 @@ const copy = {
   "privacy": "Política de privacidad",
   "pricing": "Precios",
   "support": "Contactar con soporte",
+  "managedItems": [
+    {
+      "q": "¿Por qué aparece Link en mi pago?",
+      "a": "Los pagos con tarjeta en este sitio se hacen a través de Link, un servicio de Stripe que actúa como vendedor. Link aplica el impuesto de su país y le envía el recibo y la factura por correo. En el extracto de su tarjeta aparece LINK.COM*. Del código, del soporte y de nuestra promesa de por vida seguimos encargándonos nosotros."
+    },
+    {
+      "q": "¿Puedo pagar con tarjeta desde cualquier país?",
+      "a": "Desde casi todos. Stripe no acepta estos pagos desde China, Cuba, Irán, Kosovo, Corea del Norte, Rusia, Siria, la isla Ascensión ni Tristán de Acuña. Al pagar, es posible que vea el precio en su propia moneda."
+    }
+  ],
   "groups": {
     "promise": {
       "title": "Códigos y nuestra promesa",

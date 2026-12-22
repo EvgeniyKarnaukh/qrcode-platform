@@ -57,13 +57,21 @@ const pixels = Array.from({ length: side }, (_, y) =>
   Array.from({ length: side }, (_, x) => Boolean(matrix.modules[y - QUIET_ZONE]?.[x - QUIET_ZONE])),
 );
 const png = encodeMonochromePng(pixels, 8).toString("base64");
-const common = { messages, locale: "en", siteUrl, supportEmail: "help@example.com", seller: SELLER, receiptUrl: `${siteUrl}/login?next=/dashboard/receipts/1` };
+const common = { messages, locale: "en", siteUrl, supportEmail: "help@example.com", seller: SELLER, buyerEmail: "anna@yourcafe.com", livemode: true, withConsentNote: true, receiptUrl: `${siteUrl}/login?next=/dashboard/receipts/1` };
 
 const samples = {
   "purchase-code": renderPurchaseEmail({
     ...common,
     kind: "code",
     receipt: receipt(2900, 1, "LQ-2026-000001"),
+    code: { name: "Menu, table cards", link, destination: "https://yourcafe.com/menu" },
+    imageSrc: `data:image/png;base64,${png}`,
+    actionUrl: `${siteUrl}/login?next=/dashboard`,
+  }),
+  "purchase-code-link": renderPurchaseEmail({
+    ...common,
+    kind: "code",
+    receipt: null,
     code: { name: "Menu, table cards", link, destination: "https://yourcafe.com/menu" },
     imageSrc: `data:image/png;base64,${png}`,
     actionUrl: `${siteUrl}/login?next=/dashboard`,

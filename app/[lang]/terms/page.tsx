@@ -53,7 +53,10 @@ export default function TermsPage() {
       </p>
       <p>A paid code stops redirecting only in these cases:</p>
       <ul>
-        <li>we refunded the payment for that code under our refund policy;</li>
+        <li>
+          the payment for that code was refunded in full, by us or by Link (section 3), as the{" "}
+          <Link href="/refund-policy">refund policy</Link> explains;
+        </li>
         <li>
           the payment is disputed with your bank (chargeback). The code is paused while the dispute is open and comes
           back if it is resolved in our favour;
@@ -68,9 +71,24 @@ export default function TermsPage() {
 
       <h2 id="prices">3. Prices and payment</h2>
       <p>
-        Prices are shown in euro and include VAT. Payments are processed by Stripe; we never see your full card
-        number. A receipt is available after every payment. If you enter a valid EU VAT number for a business
-        purchase, VAT is handled as the law requires.
+        Prices are shown in euro and include VAT or the sales tax of your country, where one is due. Payments are
+        processed by Stripe; we never see your full card number. A receipt is available after every payment. If you
+        enter a valid VAT number for a business purchase, VAT is handled as the law requires.
+      </p>
+      <p>
+        <strong>Purchases sold through Link.</strong> If the payment page says that your purchase is sold through
+        Link, then Link, a service of Stripe, is the seller for the payment. Link charges and pays the tax, sends you
+        the receipt and the tax invoice, and handles questions about the payment. Your card statement shows
+        LINK.COM*. The payment page may show the price in your own currency before you pay. The terms shown by Link
+        on that page apply to the payment.
+      </p>
+      <p>
+        We make and run the codes and plans in every case. Everything we promise on this page, including section 2,
+        is our own obligation to you, whoever sold the purchase. For questions about a code or a plan, write to us.
+      </p>
+      <p>
+        <strong>Purchases sold by us.</strong> If the payment page does not mention Link as the seller, or you pay an
+        invoice by bank transfer, {legal.name} is the seller and issues the VAT invoice.
       </p>
 
       <h2 id="subscriptions">4. Subscriptions</h2>
@@ -81,7 +99,7 @@ export default function TermsPage() {
         </li>
         <li>
           <strong>Cancel any time.</strong> You can cancel at any time from the Subscription block in your
-          dashboard, with one confirmation. The plan
+          dashboard, with one confirmation. A plan sold through Link can also be cancelled in your Link account. The plan
           stays on until the end of the period you paid for and then ends. We do not refund the rest of a period you
           cancel, except under section 5 and the refund policy.
         </li>
@@ -96,6 +114,10 @@ export default function TermsPage() {
         <li>
           <strong>Failed payments.</strong> If a renewal fails, Stripe retries the card for a while and the tools stay
           on. If it still fails, the plan ends and the tools switch off. A failed payment never stops a code.
+        </li>
+        <li>
+          <strong>Deleting your Link data.</strong> If you ask Link or Stripe to delete your data, they end a plan
+          sold through Link. Your account with us, your codes and your credits stay.
         </li>
         <li>
           <strong>Price changes.</strong> We tell you by email at least 30 days before a new price applies to your
@@ -207,7 +229,7 @@ export default function TermsPage() {
       <p>
         We run redirects on a global network so that a code opens even when this website is down, but no online
         service can promise zero interruptions. To the extent the law allows, our total liability to you for any
-        claim is limited to the amount you paid us in the 12 months before the claim. We are not liable for indirect
+        claim is limited to the amount you paid for our service in the 12 months before the claim. We are not liable for indirect
         losses such as lost profit. These limits do not apply where the law forbids them, for example for death or
         personal injury caused by negligence, or for fraud.
       </p>

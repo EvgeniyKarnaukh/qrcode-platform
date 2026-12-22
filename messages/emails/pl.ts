@@ -25,6 +25,7 @@ const pl = {
     filesNote: "Kod jest w załączniku jako PNG (ekrany i druk) oraz SVG (dla grafików i dużych wydruków).",
     cta: "Otwórz mój panel",
     signInNote: "Wyślemy jednorazowy link do logowania na adres {email}. Hasło nie jest potrzebne.",
+    consentNote: "Przed płatnością wybrano natychmiastowe dostarczenie kodu i potwierdzono, że 14-dniowe prawo odstąpienia od umowy kończy się z chwilą dostarczenia.",
   },
   pack: {
     subject: "Kredyty na kody na twoim koncie: {count}",
@@ -38,6 +39,7 @@ const pl = {
     step3: "Pobierz wszystkie w jednym pliku ZIP z plikami SVG i listą krótkich linków.",
     cta: "Utwórz moje kody",
     signInNote: "Kredyty są przypisane do adresu {email}. Wyślemy tam jednorazowy link do logowania. Hasło nie jest potrzebne.",
+    consentNote: "Przed płatnością wybrano natychmiastowe dostarczenie. 14-dniowe prawo odstąpienia od umowy kończy się dla każdego kodu w chwili jego utworzenia. Dla niewykorzystanych kredytów obowiązuje przez pełne 14 dni.",
   },
   receipt: {
     title: "Potwierdzenie zakupu i faktura VAT",
@@ -60,6 +62,9 @@ const pl = {
     paidNote: "Zapłacono w całości {date}. Ceny zawierają VAT.",
     view: "Zobacz lub wydrukuj to potwierdzenie",
     refunded: "Pieniądze za to zamówienie zostały zwrócone.",
+    linkTitle: "Potwierdzenie i faktura od Link",
+    linkNote: "Sprzedawcą w tym zakupie jest Link, usługa Stripe, która obsługuje płatność i podatek. Link wysyła potwierdzenie i fakturę e-mailem. Na wyciągu z karty widać LINK.COM*.",
+    linkRefund: "Pełny zwrot pieniędzy zatrzymuje kody z tego zakupu. Jeśli z kodem jest coś nie tak, napisz najpierw do nas, abyśmy mogli to naprawić.",
   },
   renewal: {
     subject: "Twój plan {plan} odnowi się {date}: {amount}",

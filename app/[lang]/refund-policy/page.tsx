@@ -35,9 +35,18 @@ export default function RefundPolicyPage() {
         <li>a code blocked for abuse under section 9 of the <Link href="/terms">terms</Link>.</li>
       </ul>
 
+      <h2>Purchases sold through Link</h2>
+      <p>
+        If the payment page said that your purchase is sold through Link, a service of Stripe, you can also ask{" "}
+        <a href="https://support.link.com/topics/sold-through-link">Link support</a> for a refund within 60 days of the
+        payment, under Link&rsquo;s own refund rules. If those rules give you more than this page, they win. We still
+        suggest writing to us first: we can fix a code, and Link can only return the money.
+      </p>
+
       <h2>What happens to a refunded code</h2>
       <p>
-        A refunded code stops redirecting, because it is no longer paid for. This is one of the three exceptions to
+        After a full refund, by us or by Link, the code stops redirecting, because it is no longer paid for. Please
+        replace it in print before you ask for the money back. This is one of the three exceptions to
         our promise listed in the <Link href="/terms">terms</Link>.
       </p>
 

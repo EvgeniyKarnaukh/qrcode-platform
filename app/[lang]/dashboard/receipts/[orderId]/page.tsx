@@ -9,6 +9,7 @@ import { getCurrentUser } from "@/modules/auth/server";
 import { getReceiptForUser } from "@/modules/billing/server";
 import { navLinkClass, SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
 import { PrintButton } from "../print-button";
+import { LinkReceiptView } from "../link-receipt-view";
 import { ReceiptView } from "../receipt-view";
 
 export function generateMetadata() {
@@ -48,14 +49,17 @@ async function Receipt({ params }: { params: PageProps<"/[lang]/dashboard/receip
   ]);
   const user = await getCurrentUser();
   if (!user) redirect(`${to("/login")}?next=${encodeURIComponent(to(`/dashboard/receipts/${orderId}`))}`);
-  const receipt = await getReceiptForUser(orderId, user.id);
-  if (!receipt) return <p className="text-muted">{t.notFound}</p>;
+  const found = await getReceiptForUser(orderId, user.id);
+  if (!found) return <p className="text-muted">{t.notFound}</p>;
+  if ("link" in found) {
+    return <LinkReceiptView purchase={found.link} invoiceUrl={found.invoiceUrl} locale={locale} m={emailMessages.receipt} t={t} />;
+  }
   return (
     <>
       <div className="flex justify-end print:hidden">
         <PrintButton label={t.print} />
       </div>
-      <ReceiptView receipt={receipt} locale={locale} m={emailMessages.receipt} t={t} />
+      <ReceiptView receipt={found.receipt} locale={locale} m={emailMessages.receipt} t={t} />
     </>
   );
 }

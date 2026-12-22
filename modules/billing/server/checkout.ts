@@ -12,9 +12,10 @@ import {
 import { DEFAULT_LOCALE, href, type Locale } from "@/modules/i18n";
 import type { ContentType } from "@/modules/redirect";
 import { isPackSku, SKUS, type PackSku } from "../domain/catalog.ts";
+import { sellerCheckoutParams, sellerOf } from "../domain/managed.ts";
 import { APP_TAG } from "./app-tag.ts";
 import { grantPackCredits } from "./credits.ts";
-import { isLiveMode, stripe } from "./stripe.ts";
+import { isLiveMode, isManagedPayments, stripe } from "./stripe.ts";
 
 
 /**
@@ -70,14 +71,12 @@ export async function startPermanentCodeCheckout(input: {
     customer_email: input.user?.email || undefined,
     customer_creation: "always",
     billing_address_collection: "auto",
-    tax_id_collection: { enabled: true },
     allow_promotion_codes: true,
-    custom_text: {
-      submit: {
-        message:
-          "You asked for your code to be delivered right away, so the statutory 14-day withdrawal right ends at delivery.",
-      },
-    },
+    ...sellerCheckoutParams(
+      isManagedPayments(),
+      locale,
+      "You asked for your code to be delivered right away, so the statutory 14-day withdrawal right ends at delivery.",
+    ),
     success_url: `${input.siteOrigin}${href(locale, "/create/done")}?session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${input.siteOrigin}${href(locale, "/create")}?canceled=1`,
   });
@@ -140,14 +139,12 @@ export async function startPackCheckout(input: {
     customer_email: input.user?.email || undefined,
     customer_creation: "always",
     billing_address_collection: "auto",
-    tax_id_collection: { enabled: true },
     allow_promotion_codes: true,
-    custom_text: {
-      submit: {
-        message:
-          "You asked for codes to be delivered right away: the statutory 14-day withdrawal right for each code ends when you make it.",
-      },
-    },
+    ...sellerCheckoutParams(
+      isManagedPayments(),
+      locale,
+      "You asked for codes to be delivered right away: the statutory 14-day withdrawal right for each code ends when you make it.",
+    ),
     success_url: `${input.siteOrigin}${href(locale, "/packs/done")}?session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${input.siteOrigin}${href(locale, "/packs")}?canceled=1`,
   });
@@ -226,6 +223,9 @@ export async function fulfillCheckoutSession(sessionId: string): Promise<Fulfill
       buyer_country: session.customer_details?.address?.country ?? null,
       buyer_tax_id: session.customer_details?.tax_ids?.[0]?.value ?? null,
       stripe_payment_intent_id: paymentIntentId ?? null,
+      // Sold by Link: no VAT receipt of ours, the dashboard links to Link's invoice instead.
+      seller: sellerOf(session),
+      stripe_invoice_id: (typeof session.invoice === "string" ? session.invoice : session.invoice?.id) ?? null,
       livemode: session.livemode,
       paid_at: new Date().toISOString(),
     })

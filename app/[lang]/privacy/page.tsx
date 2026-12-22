@@ -78,7 +78,11 @@ export default function PrivacyPage() {
         <li>Supabase: database and sign-in, hosted in the EU (Ireland).</li>
         <li>Vercel: hosting of this website.</li>
         <li>Cloudflare: domains, protection and the redirects behind our short links.</li>
-        <li>Stripe: payments.</li>
+        <li>
+          Stripe: payments. For a purchase sold through Link, a service of Stripe, Stripe is the seller for the payment
+          and uses your payment data under its own <a href="https://stripe.com/privacy">privacy policy</a>. You can ask
+          Stripe to delete that data; your account with us and your codes stay.
+        </li>
         <li>Resend: sending emails, from the EU (Ireland).</li>
         <li>Google: checking the links in codes against lists of harmful sites (only the link is sent).</li>
       </ul>

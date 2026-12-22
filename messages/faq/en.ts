@@ -11,6 +11,17 @@ const copy = {
   "privacy": "Privacy policy",
   "pricing": "Pricing",
   "support": "Contact support",
+  /** Shown with the payment questions while Stripe Managed Payments are on (ADR 0013). */
+  "managedItems": [
+    {
+      "q": "Why does my payment say Link?",
+      "a": "Card payments on this site are sold through Link, a Stripe service. Link charges the right tax for your country and emails you the receipt and the invoice. Your card statement shows LINK.COM*. The code itself, support and our lifetime promise stay with us."
+    },
+    {
+      "q": "Can I pay by card from any country?",
+      "a": "From almost any. Stripe does not take these payments from China, Cuba, Iran, Kosovo, North Korea, Russia, Syria, Ascension Island or Tristan da Cunha. At checkout you may see the price in your own currency."
+    }
+  ],
   "groups": {
     "promise": {
       "title": "Codes and our promise",
