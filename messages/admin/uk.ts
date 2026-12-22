@@ -6,6 +6,7 @@ const uk = {
     reports: "Скарги",
     codes: "Коди",
     orders: "Замовлення",
+    invoices: "Рахунки",
     users: "Користувачі",
     waitlist: "Список очікування",
     site: "Назад на сайт",

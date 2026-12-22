@@ -251,6 +251,14 @@ const fr = {
     title: "Administration des QR codes : modération",
     description: "Détails d’un QR code réservés à l’administration.",
   },
+  "/admin/invoices": {
+    title: "Administration des QR codes : factures",
+    description: "Liste des factures réservée à l’administration.",
+  },
+  "/admin/invoices/[id]": {
+    title: "Administration des QR codes : détail d’une facture",
+    description: "Détail d’une facture réservé à l’administration.",
+  },
   "/admin/orders": {
     title: "Administration des QR codes : commandes",
     description: "Liste des commandes réservée à l’administration.",

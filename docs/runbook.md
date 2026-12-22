@@ -83,6 +83,19 @@ fix, what prevents a repeat. If a paid code failed for over 5 working days, the 
 - **Fault refund of a plan period (refund policy):** partial refund that leaves the price of the codes
   made from that invoice, so they keep working. Never a full refund in that case.
 
+## Invoices paid by bank transfer
+
+- `/admin/invoices`: issue an invoice, print it to PDF, send it. When the **full** amount is on the bank
+  statement, "Mark paid and add credits": the customer gets the credits and the receipt email. Bank details
+  come from the Vercel env `INVOICE_BANK_DETAILS` (one per line, or separated by `;`), never from the repo.
+- A second click never credits twice. Who issued, marked paid or canceled, and when, is in
+  `bank_invoices` and on the invoice page.
+- **Wrong invoice marked paid, or a full refund by bank transfer:** there is no button on purpose, because
+  codes may already be printed. In one transaction in the Supabase SQL editor:
+  `select billing_revoke_pack_credits('<order id>', 'pack_refunded');` removes the unused credits, then
+  `update orders set status = 'refunded' where id = '<order id>';`. Codes already made keep working. The
+  VAT invoice needs a credit note from the accountant.
+
 ## Rotations and access
 
 - Secrets live in Vercel env, GitHub secrets and Cloudflare; never in the repo. Rotating

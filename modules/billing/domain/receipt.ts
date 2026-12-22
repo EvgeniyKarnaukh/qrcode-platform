@@ -1,4 +1,5 @@
 import { SKUS, type Sku } from "./catalog.ts";
+import { INVOICE_SKU } from "./invoice.ts";
 
 /**
  * The seller printed on every receipt (VAT invoice). Irish VAT law asks for the
@@ -20,9 +21,9 @@ export const SELLER = {
 export const VAT_RATE_PERCENT = 23;
 
 export interface ReceiptLine {
-  sku: Sku;
+  sku: Sku | typeof INVOICE_SKU;
   quantity: number;
-  /** Codes the line delivers: 1 for a single code, 10 or 50 for a pack. */
+  /** Codes the line delivers: 1 for a single code, 10 or 50 for a pack, any number on an invoice. */
   codes: number;
   /** Gross amount of the line in cents, after discount. */
   amount: number;
@@ -35,12 +36,16 @@ export interface ReceiptBuyer {
   address: string[];
   country: string | null;
   taxId: string | null;
+  /** Purchase order number the buyer asked us to quote. Only on bank transfer invoices. */
+  reference: string | null;
 }
 
 export interface Receipt {
   number: string;
   /** ISO date-time the order was paid. */
   paidAt: string;
+  /** Set when the document was issued before payment (bank transfer invoice). Null: issued when paid. */
+  issuedAt: string | null;
   livemode: boolean;
   currency: string;
   lines: ReceiptLine[];
@@ -66,6 +71,7 @@ export function splitVat(gross: number, ratePercent = VAT_RATE_PERCENT): { net: 
 
 export interface ReceiptOrderRow {
   receipt_number: string | null;
+  receipt_issued_at?: string | null;
   paid_at: string | null;
   livemode: boolean;
   sku: string;
@@ -80,6 +86,7 @@ export interface ReceiptOrderRow {
   buyer_address: StoredAddress | null;
   buyer_country: string | null;
   buyer_tax_id: string | null;
+  buyer_reference?: string | null;
 }
 
 /** Stripe's address shape, as stored on the order. */
@@ -100,9 +107,15 @@ export function addressLines(address: StoredAddress | null): string[] {
 
 const isSku = (value: string): value is Sku => value in SKUS;
 
+function codesOf(row: { sku: string; quantity: number }): Pick<ReceiptLine, "sku" | "codes"> | null {
+  if (row.sku === INVOICE_SKU) return { sku: INVOICE_SKU, codes: row.quantity };
+  return isSku(row.sku) ? { sku: row.sku, codes: SKUS[row.sku].codes } : null;
+}
+
 /** Builds the receipt of a paid order. Null when the order has no receipt yet. */
 export function receiptFromOrder(row: ReceiptOrderRow): Receipt | null {
-  if (!row.receipt_number || !row.paid_at || row.amount_total === null || !isSku(row.sku)) return null;
+  const item = codesOf(row);
+  if (!row.receipt_number || !row.paid_at || row.amount_total === null || !item) return null;
   const status = row.status === "refunded" || row.status === "disputed" ? row.status : "paid";
   const total = row.amount_total;
   const discount = row.amount_discount ?? 0;
@@ -110,9 +123,10 @@ export function receiptFromOrder(row: ReceiptOrderRow): Receipt | null {
   return {
     number: row.receipt_number,
     paidAt: row.paid_at,
+    issuedAt: row.sku === INVOICE_SKU ? (row.receipt_issued_at ?? null) : null,
     livemode: row.livemode,
-    currency: row.currency ?? SKUS[row.sku].currency,
-    lines: [{ sku: row.sku, quantity: 1, codes: SKUS[row.sku].codes, amount: total }],
+    currency: row.currency ?? "eur",
+    lines: [{ ...item, quantity: 1, amount: total }],
     subtotal: row.amount_subtotal ?? total + discount,
     discount,
     total,
@@ -125,6 +139,7 @@ export function receiptFromOrder(row: ReceiptOrderRow): Receipt | null {
       address: addressLines(row.buyer_address),
       country: row.buyer_country ?? row.buyer_address?.country ?? null,
       taxId: row.buyer_tax_id,
+      reference: row.buyer_reference ?? null,
     },
     status,
   };

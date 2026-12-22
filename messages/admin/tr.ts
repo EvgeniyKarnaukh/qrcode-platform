@@ -6,6 +6,7 @@ const tr = {
     reports: "Bildirimler",
     codes: "Kodlar",
     orders: "Siparişler",
+    invoices: "Faturalar",
     users: "Kullanıcılar",
     waitlist: "Bekleme listesi",
     site: "Siteye dön",

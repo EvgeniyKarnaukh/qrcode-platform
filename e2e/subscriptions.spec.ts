@@ -1,36 +1,10 @@
-import { expect, test, type BrowserContext } from "@playwright/test";
-import { createServerClient, type CookieOptions } from "@supabase/ssr";
-import { createClient } from "@supabase/supabase-js";
-import { uniqueEmail } from "./helpers";
+import { expect, test } from "@playwright/test";
+import { signInBuyer, uniqueEmail } from "./helpers";
 import { DEFAULT_PLANS } from "@/modules/entitlements";
 import { planFeatures, subscriptionDateKey, subscriptionStatusLabel } from "@/app/[lang]/pricing/plans";
 import en from "@/messages/pricing/en";
 
 const FAKE_STRIPE = "http://localhost:12111";
-
-/** Sign in a test buyer via local Supabase, without coupling this checkout test
- * to unrelated login form selectors. Never use a real Supabase project. */
-async function signInBuyer(context: BrowserContext, email: string) {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL!;
-  if (!["localhost", "127.0.0.1"].includes(new URL(url).hostname)) throw new Error("local Supabase required");
-  const admin = createClient(url, process.env.SUPABASE_SECRET_KEY!, { auth: { persistSession: false } });
-  const result = await admin.auth.admin.generateLink({ type: "magiclink", email });
-  expect(result.error).toBeNull();
-  if (!result.data.properties) throw new Error("local magic link missing");
-  const cookies = new Map<string, { name: string; value: string; options: CookieOptions }>();
-  const supabase = createServerClient(url, process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!, {
-    cookies: {
-      getAll: () => [...cookies.values()],
-      setAll: (list) => { for (const cookie of list) cookies.set(cookie.name, cookie); },
-    },
-  });
-  const verified = await supabase.auth.verifyOtp({ type: "magiclink", token_hash: result.data.properties.hashed_token });
-  expect(verified.error).toBeNull();
-  expect(verified.data.session).not.toBeNull();
-  await context.addCookies([...cookies.values()].filter((cookie) => cookie.value).map(({ name, value }) => ({
-    name, value, url: "http://localhost:3000",
-  })));
-}
 
 for (const flow of [
   { plan: "business", period: "yearly", locale: "", amount: 29000, name: "Business" },

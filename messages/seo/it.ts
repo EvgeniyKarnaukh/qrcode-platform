@@ -251,6 +251,14 @@ const it = {
     title: "Dettagli di moderazione del codice QR",
     description: "Dettagli di amministrazione riservati di un codice QR.",
   },
+  "/admin/invoices": {
+    title: "Fatture dei codici QR per amministratori",
+    description: "Panoramica di amministrazione riservata delle fatture.",
+  },
+  "/admin/invoices/[id]": {
+    title: "Dettaglio fattura per amministratori",
+    description: "Dettaglio di una fattura riservato all’amministrazione.",
+  },
   "/admin/orders": {
     title: "Ordini di codici QR per amministratori",
     description: "Panoramica di amministrazione riservata degli ordini.",

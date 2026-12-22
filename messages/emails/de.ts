@@ -46,6 +46,8 @@ const de = {
     sellerLabel: "Von",
     buyerLabel: "Rechnung an",
     buyerTaxIdLabel: "USt-IdNr.",
+    buyerReferenceLabel: "Ihr Zeichen",
+    issuedLabel: "Ausstellungsdatum",
     itemLabel: "Position",
     amountLabel: "Betrag",
     itemSingle: "Dauerhafter QR-Code, einmal für immer bezahlt",

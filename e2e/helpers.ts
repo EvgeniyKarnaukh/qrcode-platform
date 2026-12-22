@@ -1,5 +1,7 @@
 import { createHmac } from "node:crypto";
-import { expect, type APIRequestContext, type Page } from "@playwright/test";
+import { expect, type APIRequestContext, type BrowserContext, type Page } from "@playwright/test";
+import { createServerClient, type CookieOptions } from "@supabase/ssr";
+import { createClient } from "@supabase/supabase-js";
 import jsQR from "jsqr";
 
 /** Locale prefix for localized pages ("" = English, unprefixed). Route handlers (/qr, /api, /auth) never get one. */
@@ -79,4 +81,32 @@ export async function sendStripeEvent(request: APIRequestContext, type: string, 
     data: payload,
     headers: { "content-type": "application/json", "stripe-signature": `t=${t},v1=${v1}` },
   });
+}
+
+/** Sign in a test buyer via local Supabase, without going through
+ * the login form. Never use a real Supabase project. */
+export async function signInBuyer(context: BrowserContext, email: string) {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL!;
+  if (!["localhost", "127.0.0.1"].includes(new URL(url).hostname)) throw new Error("local Supabase required");
+  const admin = createClient(url, process.env.SUPABASE_SECRET_KEY!, { auth: { persistSession: false } });
+  const result = await admin.auth.admin.generateLink({ type: "magiclink", email });
+  expect(result.error).toBeNull();
+  if (!result.data.properties) throw new Error("local magic link missing");
+  const cookies = new Map<string, { name: string; value: string; options: CookieOptions }>();
+  const supabase = createServerClient(url, process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!, {
+    cookies: {
+      getAll: () => [...cookies.values()],
+      setAll: (list) => { for (const cookie of list) cookies.set(cookie.name, cookie); },
+    },
+  });
+  const verified = await supabase.auth.verifyOtp({
+    // "signup" for an email without an account yet, "magiclink" for a known one.
+    type: result.data.properties.verification_type as "signup" | "magiclink",
+    token_hash: result.data.properties.hashed_token,
+  });
+  expect(verified.error).toBeNull();
+  expect(verified.data.session).not.toBeNull();
+  await context.addCookies([...cookies.values()].filter((cookie) => cookie.value).map(({ name, value }) => ({
+    name, value, url: "http://localhost:3000",
+  })));
 }

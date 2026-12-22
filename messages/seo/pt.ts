@@ -255,6 +255,14 @@ const pt = {
     title: "Detalhes de moderação do código QR",
     description: "Detalhes de administração restritos de um código QR.",
   },
+  "/admin/invoices": {
+    title: "Faturas na administração dos códigos QR",
+    description: "Resumo de administração restrito das faturas.",
+  },
+  "/admin/invoices/[id]": {
+    title: "Detalhe da fatura na administração",
+    description: "Detalhe de administração restrito de uma fatura.",
+  },
   "/admin/orders": {
     title: "Encomendas na administração dos códigos QR",
     description: "Resumo de administração restrito das encomendas.",

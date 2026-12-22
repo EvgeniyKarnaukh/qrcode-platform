@@ -46,6 +46,8 @@ const fr = {
     sellerLabel: "De",
     buyerLabel: "Facturé à",
     buyerTaxIdLabel: "N° de TVA",
+    buyerReferenceLabel: "Votre référence",
+    issuedLabel: "Date d’émission",
     itemLabel: "Article",
     amountLabel: "Montant",
     itemSingle: "QR code permanent, payé une fois à vie",

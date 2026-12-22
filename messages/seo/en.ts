@@ -252,6 +252,14 @@ const en = {
     "title": "QR code moderation details",
     "description": "Restricted administrative details for a selected QR code."
   },
+  "/admin/invoices": {
+    "title": "QR code admin invoices",
+    "description": "Restricted administrative list of bank transfer invoices.",
+  },
+  "/admin/invoices/[id]": {
+    "title": "QR code admin invoice",
+    "description": "Restricted administrative details of one invoice.",
+  },
   "/admin/orders": {
     "title": "QR code admin orders",
     "description": "Restricted administrative overview of orders."

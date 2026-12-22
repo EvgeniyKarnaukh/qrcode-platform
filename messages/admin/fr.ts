@@ -6,6 +6,7 @@ const fr = {
     reports: "Signalements",
     codes: "Codes",
     orders: "Commandes",
+    invoices: "Factures",
     users: "Utilisateurs",
     waitlist: "Liste d’attente",
     site: "Retour au site",

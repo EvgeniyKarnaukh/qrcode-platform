@@ -251,6 +251,14 @@ const pl = {
     title: "Administracja kodami QR: moderacja",
     description: "Zastrzeżone szczegóły administracyjne wybranego kodu QR.",
   },
+  "/admin/invoices": {
+    title: "Administracja kodami QR: faktury",
+    description: "Zastrzeżony administracyjny przegląd faktur.",
+  },
+  "/admin/invoices/[id]": {
+    title: "Administracja kodami QR: szczegóły faktury",
+    description: "Zastrzeżony administracyjny widok jednej faktury.",
+  },
   "/admin/orders": {
     title: "Administracja kodami QR: zamówienia",
     description: "Zastrzeżony administracyjny przegląd zamówień.",

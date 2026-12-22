@@ -46,6 +46,8 @@ const nl = {
     sellerLabel: "Van",
     buyerLabel: "Gefactureerd aan",
     buyerTaxIdLabel: "Btw-nummer",
+    buyerReferenceLabel: "Uw referentie",
+    issuedLabel: "Factuurdatum",
     itemLabel: "Artikel",
     amountLabel: "Bedrag",
     itemSingle: "Permanente QR-code, eenmalig betaald voor altijd",

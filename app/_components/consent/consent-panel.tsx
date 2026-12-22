@@ -60,7 +60,7 @@ export function ConsentPanel({ t }: { t: ConsentMessages }) {
   }
 
   return <>
-    {ready && !choice && <section aria-labelledby="cookie-title" className="fixed inset-x-0 bottom-0 z-40 border-t border-line-strong bg-surface shadow-lg">
+    {ready && !choice && <section aria-labelledby="cookie-title" className="fixed inset-x-0 bottom-0 z-40 border-t border-line-strong bg-surface shadow-lg print:hidden">
       <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6">
         <div className="max-w-[650px]">
           <h2 id="cookie-title" className="font-display text-lg font-semibold text-ink">{t.title}</h2>

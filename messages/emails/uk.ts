@@ -46,6 +46,8 @@ const uk = {
     sellerLabel: "Продавець",
     buyerLabel: "Покупець",
     buyerTaxIdLabel: "Номер платника ПДВ",
+    buyerReferenceLabel: "Ваш номер замовлення",
+    issuedLabel: "Дата виставлення",
     itemLabel: "Позиція",
     amountLabel: "Сума",
     itemSingle: "Постійний QR-код, оплачений один раз назавжди",

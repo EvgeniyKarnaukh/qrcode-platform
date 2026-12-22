@@ -251,6 +251,14 @@ const tr = {
     title: "QR kod yönetimi: moderasyon",
     description: "Seçili bir QR kodun kısıtlı yönetim bilgileri.",
   },
+  "/admin/invoices": {
+    title: "QR kod yönetimi: faturalar",
+    description: "Faturaların yalnızca yöneticilere açık listesi.",
+  },
+  "/admin/invoices/[id]": {
+    title: "QR kod yönetimi: fatura ayrıntıları",
+    description: "Tek bir faturanın yalnızca yöneticilere açık görünümü.",
+  },
   "/admin/orders": {
     title: "QR kod yönetimi: siparişler",
     description: "Siparişlerin kısıtlı yönetim özeti.",

@@ -12,6 +12,7 @@ const SECTIONS: { id: AdminSection; path: string }[] = [
   { id: "reports", path: "/admin/reports" },
   { id: "codes", path: "/admin/codes" },
   { id: "orders", path: "/admin/orders" },
+  { id: "invoices", path: "/admin/invoices" },
   { id: "users", path: "/admin/users" },
   { id: "waitlist", path: "/admin/waitlist" },
 ];
@@ -48,7 +49,7 @@ async function Guarded({
   const body = await render({ admin, t });
   return (
     <div className="flex min-h-screen flex-col bg-ground">
-      <header className="border-b border-line bg-surface">
+      <header className="border-b border-line bg-surface print:hidden">
         <nav aria-label="Admin" className="mx-auto flex max-w-[1280px] flex-wrap items-center gap-2 px-4 py-3">
           <Link href="/admin" className="mr-4 flex items-center gap-2 text-ink no-underline">
             <LogoMark />
@@ -70,7 +71,7 @@ async function Guarded({
           </Link>
         </nav>
       </header>
-      <main className="mx-auto flex w-full max-w-[1280px] flex-col gap-6 px-4 py-8">{body}</main>
+      <main className="mx-auto flex w-full max-w-[1280px] flex-col gap-6 px-4 py-8 print:max-w-none print:p-0">{body}</main>
     </div>
   );
 }

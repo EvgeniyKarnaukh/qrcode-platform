@@ -136,3 +136,23 @@ test("the PNG attached to the email scans back to the printed short link", () =>
   assert.deepEqual([...png.subarray(0, 8)], [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
   assert.equal(decodePng(png), text);
 });
+
+test("a bank transfer invoice shows its issue date and the buyer's reference next to the payment date", () => {
+  const email = renderPurchaseEmail({
+    ...common,
+    kind: "pack",
+    credits: 1000,
+    receipt: {
+      ...receipt,
+      paidAt: "2027-01-10T10:00:00Z",
+      issuedAt: "2026-12-22T20:00:00Z",
+      lines: [{ codes: 1000, amount: 615000 }],
+      buyer: { ...receipt.buyer, reference: "PO <7>" },
+    },
+  });
+  assert.match(email.text, /Date of issue: December 22, 2026/);
+  assert.match(email.text, /Your reference: PO <7>/);
+  assert.match(email.html, /PO &lt;7&gt;/);
+  assert.match(email.text, /Paid in full on January 10, 2027/);
+  assert.match(email.text, /Pack of 1000 permanent QR codes/);
+});

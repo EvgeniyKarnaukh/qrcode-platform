@@ -28,6 +28,7 @@ const PRIVATE_CANONICAL: Partial<Record<SeoPath, string>> = {
   "/dashboard/scans/[id]": "/dashboard",
   "/dashboard/clients/[id]": "/dashboard/clients",
   "/admin/codes/[id]": "/admin/codes",
+  "/admin/invoices/[id]": "/admin/invoices",
   // Never publish invitation/transfer secrets in metadata or alternate links.
   "/invite/[token]": "/login",
   "/transfer/[token]": "/login",

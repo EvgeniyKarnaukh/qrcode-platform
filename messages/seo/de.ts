@@ -251,6 +251,14 @@ const de = {
     title: "QR-Code-Verwaltung: Moderation",
     description: "Geschützte Verwaltungsdetails zu einem ausgewählten QR-Code.",
   },
+  "/admin/invoices": {
+    title: "QR-Code-Verwaltung: Rechnungen",
+    description: "Geschützte Verwaltungsübersicht über Rechnungen.",
+  },
+  "/admin/invoices/[id]": {
+    title: "QR-Code-Verwaltung: Rechnungsdetails",
+    description: "Geschützte Verwaltungsansicht einer Rechnung.",
+  },
   "/admin/orders": {
     title: "QR-Code-Verwaltung: Bestellungen",
     description: "Geschützte Verwaltungsübersicht über Bestellungen.",

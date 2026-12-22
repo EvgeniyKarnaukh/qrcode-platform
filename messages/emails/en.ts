@@ -50,6 +50,8 @@ const en = {
     sellerLabel: "From",
     buyerLabel: "Billed to",
     buyerTaxIdLabel: "VAT ID",
+    buyerReferenceLabel: "Your reference",
+    issuedLabel: "Date of issue",
     itemLabel: "Item",
     amountLabel: "Amount",
     itemSingle: "Permanent QR code, paid once for life",
