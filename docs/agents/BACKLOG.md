@@ -27,8 +27,8 @@ How to read it:
 | C-08 | /pricing: live subscription checkout | codex | done | L-02 (done) | 26 Dec | #36 |
 | C-09 | Business features UI (Brand Kit, advanced stats, full export) | codex | done | L-01, L-02 | 27 Dec | #49 |
 | C-10 | Agency UI: team, invites, clients, client reports | codex | done | L-03 | 27 Dec | #54 |
-| C-11 | Tender batch: 1,000 codes in one file + customer report | codex | queued | — | 27 Dec | |
-| C-12 | GS1 Digital Link generator (stretch) | codex | queued | — | 28 Dec | |
+| C-11 | Tender batch: 1,000 codes in one file + customer report | claude | in-progress | — | 27 Dec | |
+| C-12 | GS1 Digital Link generator (stretch) | claude | in-progress | — | 28 Dec | |
 | C-13 | Rewrite de, fr, es catalogs to native quality | claude | queued | C-05 | 29 Dec | |
 | L-01 | `entitlements` module and plan table | claude | done | founder: plan limits | 22 Dec | |
 | L-02 | Stripe subscriptions Business/Agency, portal, webhooks, multi-currency | claude | done | L-01 | 23 Dec | |
@@ -316,13 +316,13 @@ How to read it:
 - **Needs from Yevhen:** none.
 
 ### C-11 · Tender batch
-- **Owner:** codex · **Status:** queued · **Plan:** Т22 · **Due:** 27 Dec
-- Details written before it becomes `ready`: 1,000 codes from credits in under a minute, ZIP of
+- **Owner:** claude (own thread, since 22 Dec; Codex skips it) · **Status:** in-progress · **Plan:** Т22 · **Due:** 27 Dec
+- Scope: 1,000 codes from credits in under a minute, ZIP of
   SVG/PNG + CSV + PDF report for the customer, through `modules/bulk` and `modules/codes`.
 
 ### C-12 · GS1 Digital Link generator (stretch)
-- **Owner:** codex · **Status:** queued · **Plan:** Т24 · **Due:** 28 Dec
-- Details written before it becomes `ready`: new `modules/gs1`, links pass the GS1 validator.
+- **Owner:** claude (own thread, since 22 Dec; Codex skips it) · **Status:** in-progress · **Plan:** Т24 · **Due:** 28 Dec
+- Scope: new `modules/gs1`, links pass the GS1 validator.
 
 ---
 
