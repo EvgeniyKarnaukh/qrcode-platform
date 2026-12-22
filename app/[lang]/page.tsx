@@ -3,10 +3,10 @@ import Link from "next/link";
 import generatorCatalog from "@/messages/generator";
 import { FreeGenerator, ShieldIcon } from "@/app/_components/free-generator";
 import { LandingDirectory } from "@/app/_components/landing/landing-page";
-import { site } from "@/app/_lib/site";
+import { singlePrice } from "@/app/_lib/price";
 import { navLinkClass, SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
 import { CODEX_RULES, RULE_STATUS_CLASS } from "@/app/_lib/codex";
-import { getHref, getMessages } from "@/modules/i18n/server";
+import { getHref, getLocale, getMessages } from "@/modules/i18n/server";
 import siteMessages from "@/messages/site";
 import { format } from "@/modules/i18n";
 import codexMessages from "@/messages/codex";
@@ -18,15 +18,17 @@ export function generateMetadata() {
 }
 
 export default async function Home() {
-  const [codex, generatorMessages, styleMessages, to, copy, faqCopy] = await Promise.all([
+  const [codex, generatorMessages, styleMessages, to, locale, copy, faqCopy] = await Promise.all([
     getMessages(codexMessages),
     getMessages(generatorCatalog),
     getMessages(codeStyle),
     getHref(),
+    getLocale(),
     getMessages(siteMessages),
     getMessages(faqCatalog),
   ]);
   const h = copy.home;
+  const price = singlePrice(locale);
   const uses = [
     { title: h.restaurants, text: h.restaurantText },
     { title: h.packaging, text: h.packagingText },
@@ -47,7 +49,7 @@ export default async function Home() {
 
       <main>
         <section className="mx-auto max-w-[1200px] px-6 pt-14 pb-18">
-          <FreeGenerator m={generatorMessages} styleMessages={styleMessages} createHref={to("/create")} />
+          <FreeGenerator m={generatorMessages} styleMessages={styleMessages} createHref={to("/create")} price={price} />
         </section>
 
         <section id="permanent" aria-labelledby="how" className="scroll-mt-4 border-t border-line bg-surface">
@@ -64,7 +66,7 @@ export default async function Home() {
                 </ul>
               </div>
               <div className="flex flex-col gap-3 rounded-card border-2 border-evergreen p-7">
-                <h3 className="text-xl font-semibold">{format(h.permanent, { price: site.permanentPrice })}</h3>
+                <h3 className="text-xl font-semibold">{format(h.permanent, { price: price })}</h3>
                 <p className="text-muted">{h.dynamicText}</p>
                 <ul className="flex list-disc flex-col gap-1.5 pl-5">
                   <li>{h.edit}</li>
@@ -75,7 +77,7 @@ export default async function Home() {
                   href={to("/create")}
                   className="mt-auto inline-flex min-h-12 w-fit items-center justify-center rounded-control bg-evergreen px-5 font-semibold text-white no-underline hover:bg-evergreen-deep"
                 >
-                  {format(h.make, { price: site.permanentPrice })}
+                  {format(h.make, { price: price })}
                 </Link>
               </div>
             </div>

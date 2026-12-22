@@ -1,12 +1,12 @@
 const de = {
   "meta": {
-    "title": "Kostenloser QR-Code-Generator: Website, Wi-Fi, WhatsApp, keine Anmeldung | {brand}",
-    "description": "Kostenlose QR-Codes für Links, Wi-Fi, Kontakte, WhatsApp, E-Mail, SMS und Karten. PNG, SVG oder druckfertiges PDF, keine Anmeldung, kein Wasserzeichen. Sie müssen nach dem Drucken bearbeiten? Machen Sie ihn dauerhaft."
+    "title": "Kostenloser QR-Code-Generator: Website, WLAN, WhatsApp, ohne Anmeldung | {brand}",
+    "description": "Kostenlose QR-Codes für Links, WLAN, Kontakte, WhatsApp, E-Mail, SMS und Karten. PNG, SVG oder druckfertiges PDF, ohne Anmeldung und Wasserzeichen. Soll der Code nach dem Druck änderbar sein? Machen Sie ihn dauerhaft."
   },
   "notFound": {
     "title": "Seite nicht gefunden",
-    "lead": "Diese Seite existiert nicht. Wenn Sie einen gedruckten Code gescannt haben, überprüfen Sie, ob der gesamte Link gelesen wurde.",
-    "home": "Gehen Sie zum kostenlosen Generator"
+    "lead": "Diese Seite existiert nicht. Wenn Sie einen gedruckten Code gescannt haben, prüfen Sie, ob der ganze Link gelesen wurde.",
+    "home": "Zum kostenlosen Generator"
   },
   "home": {
     "pricing": "Preise",
@@ -24,7 +24,7 @@ const de = {
     "dynamicText": "Das Bild verweist auf uns, wir leiten zu Ihrem Link weiter. Ändern Sie ihn jederzeit.",
     "edit": "Ziel nach dem Drucken ändern",
     "scans": "Scanzahlen nach Tag, Land und Gerät",
-    "forever": "Funktioniert für immer, laut unseren Bedingungen",
+    "forever": "Funktioniert für immer, das steht in unseren AGB",
     "make": "Dauerhaften Code erstellen, {price}",
     "print": "Für Drucksachen, die lange halten",
     "restaurants": "Restaurants",
@@ -38,7 +38,7 @@ const de = {
     "freeQ": "Ist der kostenlose Code wirklich kostenlos?",
     "freeA": "Ja. Ohne Anmeldung, Wasserzeichen oder Downloadlimit. Der Link steckt im Bild selbst und funktioniert ohne uns.",
     "subQ": "Gibt es wirklich kein Abonnement?",
-    "subA": "Ja. Ein dauerhafter Code wird einmal bezahlt. Teams können monatlich zusätzliche Werkzeuge buchen.",
+    "subA": "Ja. Ein dauerhafter Code wird einmal bezahlt. Teams können einen Monatstarif mit zusätzlichen Funktionen wählen.",
     "moveQ": "Kann ich meinen kostenlosen Code dauerhaft machen?",
     "moveA": "Ein kostenloser Code enthält den Link selbst und ist daher nicht bearbeitbar. Für einen dauerhaften Code drucken Sie ein neues Bild.",
     "footerTag": "Statische Codes funktionieren ohne uns. Keine Anmeldung nötig."
@@ -47,10 +47,10 @@ const de = {
     "free": "Kostenloser Generator",
     "codes": "Meine Codes",
     "createTitle": "Ein dauerhafter QR-Code, einmalig {price}",
-    "createPromise": "Ihr QR-Code funktioniert immer weiter. Auch wenn Sie uns nicht mehr bezahlen.",
+    "createPromise": "Ihr QR-Code funktioniert für immer. Auch wenn Sie uns nichts mehr bezahlen.",
     "createEdit": "Link nach dem Drucken beliebig oft ändern",
     "createNoSub": "Kein Abo, keine Verlängerung, kein Ablaufdatum",
-    "createDownload": "PNG und SVG direkt nach Zahlung herunterladen",
+    "createDownload": "PNG und SVG direkt nach der Zahlung herunterladen",
     "createManage": "Mit Ihrer E-Mail im Dashboard verwalten"
   },
   "formUi": {
@@ -67,8 +67,8 @@ const de = {
     "example": "Tischkarten, Dublin",
     "private": "Nur Sie sehen ihn in Ihrem Dashboard.",
     "consent": "Liefern Sie meinen Code sofort. Mir ist klar, dass das gesetzliche Widerrufsrecht von 14 Tagen mit der Lieferung endet. Ich akzeptiere die {terms} und die {refund}.",
-    "terms": "Bedingungen",
-    "refund": "Erstattungsrichtlinie",
+    "terms": "AGB",
+    "refund": "Rückerstattungsrichtlinie",
     "opening": "Sichere Zahlung wird geöffnet…",
     "pay": "{price} bezahlen und Code erhalten",
     "payment": "Einmalzahlung inkl. MwSt. Per Karte, Apple Pay oder Google Pay über Stripe. Kein Abonnement."
@@ -80,7 +80,7 @@ const de = {
     "processingBody": "Ihre Bank bestätigt die Zahlung noch. Laden Sie die Seite erneut, um nachzusehen. Sobald die Zahlung abgeschlossen ist, erscheint der Code im Dashboard.",
     "again": "Erneut prüfen",
     "missing": "Zahlung nicht gefunden",
-    "missingBody": "Wenn Sie bezahlt haben, ist Ihr Code sicher. Melden Sie sich mit der beim Kauf verwendeten E-Mail an.",
+    "missingBody": "Wenn Sie bezahlt haben, ist Ihr Code sicher. Melden Sie sich mit der E-Mail-Adresse vom Kauf an.",
     "signIn": "Anmelden",
     "paid": "Bezahlt. Vielen Dank!",
     "ready": "Ihr dauerhafter QR-Code ist bereit",
@@ -102,7 +102,7 @@ const de = {
     "working": "In Betrieb",
     "archivedStatus": "Archiviert, funktioniert weiter",
     "blocked": "Zur Prüfung pausiert",
-    "refunded": "Nach Erstattung gestoppt",
+    "refunded": "Nach Rückerstattung gestoppt",
     "disputed": "Pausiert: Zahlung angefochten",
     "opens": "Öffnet",
     "short": "Kurzlink",
