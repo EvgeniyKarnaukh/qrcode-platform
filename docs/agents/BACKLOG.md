@@ -23,7 +23,7 @@ How to read it:
 | C-04 | Structured data and technical SEO | codex | done | — | 24 Dec | #41 |
 | C-05 | Languages, part 2: Italian, Portuguese, Dutch, Polish, Ukrainian, Turkish | claude | in-progress | C-02 | 24 Dec | |
 | C-06 | FAQ page and help center (20 articles) | codex | done | — | 25 Dec | #42 |
-| C-07 | Small fixes: branded digest email, framed codes on print sheet | codex | ready | — | 25 Dec | |
+| C-07 | Small fixes: branded digest email, framed codes on print sheet | codex | in-review | — | 25 Dec | |
 | C-08 | /pricing: live subscription checkout | codex | done | L-02 (done) | 26 Dec | #36 |
 | C-09 | Business features UI (Brand Kit, advanced stats, full export) | codex | queued | L-01, L-02 | 27 Dec | |
 | C-10 | Agency UI: team, invites, clients, client reports | codex | queued | L-03 | 27 Dec | |
@@ -200,7 +200,7 @@ How to read it:
      require every registered locale. Lighthouse mobile ≥ 0.95 stays green.
 
 ### C-07 · Small fixes
-- **Owner:** codex · **Status:** ready · **Due:** 25 Dec
+- **Owner:** codex · **Status:** in-review · **Due:** 25 Dec
 - **May touch:** `modules/analytics/server/digest.ts`, `modules/analytics/domain/digest.ts`,
   `modules/notifications` (only to export what the digest needs), print sheet code in
   `app/_components/generator/` and `app/_lib/styled-download.ts`, tests.
