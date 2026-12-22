@@ -3,7 +3,7 @@ import { createClient } from "@supabase/supabase-js";
 import { signInBuyer, uniqueEmail } from "./helpers";
 
 /** Own domains (ADR 0015): connect, use, move, disconnect. The outside world is e2e/fake-domains.mjs. */
-const FAKE = "http://localhost:12112";
+const FAKE = "http://localhost:12113";
 const db = () => createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SECRET_KEY!, { auth: { persistSession: false } });
 const unique = () => `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
 

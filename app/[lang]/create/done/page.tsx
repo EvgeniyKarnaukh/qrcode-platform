@@ -10,6 +10,7 @@ import { fulfillCheckoutSession, sendPurchaseConfirmation } from "@/modules/bill
 import { shortLinkPartsFor } from "@/modules/codes/server";
 import { conversionValue } from "@/modules/consent";
 import { PurchaseConversion } from "@/app/_components/consent/conversion";
+import { loadDesign } from "@/modules/files/server";
 import { parseQrStyle } from "@/modules/qr-render";
 import { CodePicture } from "@/app/_components/code-picture";
 import { buttonPrimary, buttonSecondary, SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
@@ -77,7 +78,8 @@ async function Result({ searchParams }: { searchParams: PageProps<"/[lang]/creat
     );
   }
 
-  const { code, email } = result;
+  const { email } = result;
+  const code = { ...result.code, style: await loadDesign(result.code.style) };
   const value = conversionValue(result.paid);
   const { link, qrText } = shortLinkPartsFor(await requestOrigin(), code);
   return (

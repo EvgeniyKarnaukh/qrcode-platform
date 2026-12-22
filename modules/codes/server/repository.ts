@@ -1,5 +1,6 @@
 import "server-only";
 import { serviceSupabase } from "@/modules/core/server";
+import { storeDesign } from "@/modules/files/server";
 import type { CodeStatus, ContentType, RedirectRecord } from "@/modules/redirect";
 import { syncEdge, syncEdgeMany } from "./edge-jobs.ts";
 import { inChunks } from "../domain/chunks.ts";
@@ -15,7 +16,7 @@ export interface Code {
   destination: string | null;
   status: CodeStatus | "pending_payment";
   paidAt: string | null;
-  /** Design of the QR picture as stored; read it with parseQrStyle from qr-render. */
+  /** Design of the QR picture as stored; to show it, loadDesigns from files, then parseQrStyle from qr-render. */
   style: unknown;
   /** Owner's switch for scan counting (ADR 0008). The code works the same either way. */
   analyticsEnabled: boolean;
@@ -101,6 +102,7 @@ export async function createPendingCode(input: {
   contentType?: ContentType;
 }): Promise<Code> {
   const db = serviceSupabase();
+  const style = await storeDesign(input.style);
   for (let attempt = 0; attempt < 5; attempt++) {
     const { data, error } = await db
       .from("codes")
@@ -108,7 +110,7 @@ export async function createPendingCode(input: {
         slug: createRandomSlug(),
         destination: input.destination,
         name: input.name,
-        style: input.style ?? null,
+        style,
         content_type: input.contentType ?? "url",
       })
       .select(COLUMNS)
@@ -129,12 +131,14 @@ export async function createPendingCodes(
 ): Promise<Code[]> {
   if (items.length === 0) return [];
   const db = serviceSupabase();
+  const styles: (object | null)[] = [];
+  for (const item of items) styles.push(await storeDesign(item.style));
   for (let attempt = 0; attempt < 5; attempt++) {
     const rows = items.map((item, index) => ({
       slug: createRandomSlug(),
       destination: item.destination,
       name: item.name,
-      style: item.style ?? null,
+      style: styles[index],
       content_type: item.contentType ?? "url",
       batch_id: batchId,
       batch_position: index + 1,
@@ -344,9 +348,10 @@ type OwnerChange =
  * between `active` and `archived`; both keep redirecting (ADR 0003).
  */
 export async function updateOwnedCode(ownerId: string, codeId: string, change: OwnerChange): Promise<Code | null> {
+  const row = "style" in change ? { style: await storeDesign(change.style) } : change;
   const { data, error } = await serviceSupabase()
     .from("codes")
-    .update(change)
+    .update(row)
     .eq("id", codeId)
     .eq("owner_id", ownerId)
     .in("status", ["active", "archived"])

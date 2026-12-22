@@ -32,6 +32,8 @@ createServer(async (req, res) => {
   if (url.pathname.startsWith("/probe/")) {
     return world.get(url.pathname.slice("/probe/".length))?.answers ? send({ ok: true, reconciledAt: null }) : send({ ok: false }, 503);
   }
+  // The logo storage reads its key id here; the files themselves are in fake-r2.mjs.
+  if (url.pathname === "/client/v4/user/tokens/verify") return cf({ id: "e2e-key-id" });
   if (url.pathname === "/client/v4/zones") return cf([{ id: "zone1" }]);
   const base = "/client/v4/zones/zone1/custom_hostnames";
   if (url.pathname === base && req.method === "GET") return cf([...hostnames.values()].filter((h) => h.hostname === url.searchParams.get("hostname")));
@@ -46,4 +48,4 @@ createServer(async (req, res) => {
     return cf({});
   }
   send({ success: false, errors: [{ code: 404, message: "not faked" }] }, 404);
-}).listen(12112);
+}).listen(12113);

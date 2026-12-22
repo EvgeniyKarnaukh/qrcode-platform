@@ -32,7 +32,12 @@ export default defineConfig({
     },
     {
       command: "node e2e/fake-domains.mjs",
-      url: "http://localhost:12112/health",
+      url: "http://localhost:12113/health",
+      reuseExistingServer: !process.env.CI,
+    },
+    {
+      command: "node e2e/fake-r2.mjs",
+      url: "http://localhost:12112/__objects",
       reuseExistingServer: !process.env.CI,
     },
     {
@@ -42,11 +47,15 @@ export default defineConfig({
         NODE_OPTIONS: [process.env.NODE_OPTIONS, "--import=./e2e/fake-resend.mjs"].filter(Boolean).join(" "),
         RESEND_API_KEY: "re_e2e_fake",
         SITE_URL: `http://localhost:${PORT}`,
-        // Own domains (ADR 0015) against e2e/fake-domains.mjs. No KV settings, so scans use the app route.
+        // Own domains (ADR 0015) and the token check, against e2e/fake-domains.mjs.
         CUSTOM_DOMAINS_TARGET: "customers.ltqr.net",
-        CUSTOM_DOMAINS_TEST_BASE: "http://localhost:12112",
-        CLOUDFLARE_API_BASE: "http://localhost:12112/client/v4",
-        CLOUDFLARE_API_TOKEN: "e2e-fake",
+        CUSTOM_DOMAINS_TEST_BASE: "http://localhost:12113",
+        CLOUDFLARE_API_BASE: "http://localhost:12113/client/v4",
+        CLOUDFLARE_API_TOKEN: "e2e-token",
+        // Logo storage (ADR 0013). No KV namespace, so redirects keep using the app fallback.
+        CLOUDFLARE_ACCOUNT_ID: "e2e",
+        R2_ENDPOINT: "http://localhost:12112",
+        R2_BUCKET: "e2e-files",
       },
       timeout: 240_000,
       reuseExistingServer: false,
