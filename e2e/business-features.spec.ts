@@ -1,4 +1,4 @@
-import { expect, test, type BrowserContext } from "@playwright/test";
+import { expect, test, type BrowserContext, type Locator } from "@playwright/test";
 import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { createClient } from "@supabase/supabase-js";
 import { uniqueEmail } from "./helpers";
@@ -7,6 +7,9 @@ async function signIn(context: BrowserContext, email: string) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL!;
   if (!["localhost", "127.0.0.1"].includes(new URL(url).hostname)) throw new Error("local Supabase required");
   const admin = createClient(url, process.env.SUPABASE_SECRET_KEY!, { auth: { persistSession: false } });
+  // A magic link only works for an existing user; the free buyer has no checkout that creates one.
+  const created = await admin.auth.admin.createUser({ email, email_confirm: true });
+  if (created.error && !/already/i.test(created.error.message)) throw created.error;
   const result = await admin.auth.admin.generateLink({ type: "magiclink", email });
   expect(result.error).toBeNull();
   if (!result.data.user || !result.data.properties) throw new Error("local magic link missing");
@@ -29,6 +32,17 @@ async function signIn(context: BrowserContext, email: string) {
   }).select("id, slug").single();
   expect(seeded.error).toBeNull();
   return { admin, ownerId, id: seeded.data!.id as string, slug };
+}
+
+/** Opens the design editor of one code card by its visible label, and waits for the brand kit part to load. */
+async function openDesign(card: Locator, ready: string) {
+  await card.getByRole("button", { name: "Change design" }).click();
+  try {
+    await expect(card.getByTestId(ready)).toBeVisible({ timeout: 15_000 });
+  } catch (error) {
+    console.log(`[business-features] design editor without ${ready}:\n${await card.innerText()}`);
+    throw error;
+  }
 }
 
 test("Business can create, apply and manage a kit, compare scans and export history", async ({ page, context }, info) => {
@@ -57,16 +71,12 @@ test("Business can create, apply and manage a kit, compare scans and export hist
 
   await page.goto("/dashboard");
   const card = page.getByTestId(`code-details-${id}`);
-  // The existing design button is immediately after edit in keyboard order.
-  // C-10 owns code-card.tsx; avoid adding a selector or editing that file here.
-  await card.getByTestId("edit-code").focus();
-  await page.keyboard.press("Tab");
-  await page.keyboard.press("Enter");
-  await expect(card.getByTestId("brand-kit-select")).toBeVisible();
+  await openDesign(card, "brand-kit-select");
   await card.getByTestId("brand-kit-apply").click();
   await expect(card.getByTestId("brand-kit-applied")).toContainText("Brand kit applied");
   const code = await admin.from("codes").select("style, status, destination, owner_id").eq("id", id).single();
   expect(code.error).toBeNull();
+  // "Cafe classic" was made from the editor's default design, and the default design is stored as null.
   expect(code.data).toMatchObject({ style: null, status: "active", destination: "https://example.com/menu", owner_id: ownerId });
 
   await card.getByTestId("brand-kit-save-name").fill("From code");
@@ -119,10 +129,7 @@ test("free buyer keeps styling, regular periods and exports but sees plan notes"
   await expect(page.getByTestId("brand-kit-create-form")).toHaveCount(0);
   await page.goto("/dashboard");
   const card = page.getByTestId(`code-details-${id}`);
-  await card.getByTestId("edit-code").focus();
-  await page.keyboard.press("Tab");
-  await page.keyboard.press("Enter");
-  await expect(card.getByTestId("brand-kits-note")).toBeVisible();
+  await openDesign(card, "brand-kits-note");
   await expect(card.getByTestId("brand-kit-save")).toHaveCount(0);
   await page.goto(`/dashboard/scans/${id}?days=365`);
   await expect(page.getByTestId("advanced-stats-note")).toBeVisible();

@@ -283,6 +283,10 @@ const nl = {
     title: "Pagina niet gevonden | Lifetime QR Code",
     description: "De gevraagde pagina is niet gevonden. Ga terug naar de gratis QR-codegenerator.",
   },
+  "/dashboard/brand-kits": {
+    title: "Merkstijlen | Lifetime QR Code",
+    description: "Beheer opgeslagen merkstijlen voor QR-codes in je account.",
+  },
 };
 
 export default nl;
