@@ -1,0 +1,196 @@
+const copy = {
+  title: "Helpcentrum",
+  lead: "Praktische uitleg over het maken, drukken en beheren van je QR-codes.",
+  gettingStarted: "Aan de slag",
+  design: "Ontwerp en drukwerk",
+  organization: "Pakketten en indeling",
+  account: "Account en veiligheid",
+  allGuides: "Alle uitleg",
+  openTool: "Open de tool",
+  moreHelp: "Meer hulp nodig?",
+  faq: "Veelgestelde vragen",
+  support: "Neem contact op",
+  articles: {
+    "create-free": {
+      title: "Een gratis QR-code maken",
+      summary: "Maak een statische code zonder account en zonder te betalen.",
+      steps: [
+        "Open de gratis generator en kies wat de code moet openen.",
+        "Vul de gevraagde velden in. Het voorbeeld verandert mee terwijl je typt.",
+        "Test de code met je telefoon en kies PNG, SVG, PDF of Afdrukken. Een statische code kun je na het drukken niet wijzigen.",
+      ],
+    },
+    "create-permanent": {
+      title: "Een permanente QR-code maken",
+      summary: "Betaal één keer voor een code die je na het drukken kunt wijzigen.",
+      steps: [
+        "Open het formulier voor een permanente code en kies het soort inhoud. Vul voor een website een beveiligde HTTPS-link in.",
+        "Voeg eventueel een naam toe en kies een ontwerp. Lees en accepteer de voorwaarden en de toestemming voor directe levering.",
+        "Betaal veilig of gebruik een credit als je die hebt. Download de code en log daarna in met het e-mailadres van je aankoop om hem te beheren.",
+      ],
+    },
+    "sign-in": {
+      title: "Inloggen op je account",
+      summary: "Gebruik een eenmalige link per e-mail in plaats van een wachtwoord.",
+      steps: [
+        "Open Inloggen en vul het e-mailadres in waarmee je je codes hebt gekocht.",
+        "Kies Stuur mij een inloglink en open de e-mail op dit apparaat. Kijk in je spam als hij niet aankomt.",
+        "Open de link één keer, binnen een uur. Is hij verlopen of al gebruikt, vraag dan een nieuwe aan.",
+      ],
+    },
+    "edit-destination": {
+      title: "De link van een gedrukte code wijzigen",
+      summary: "Wijzig de bestemming zonder de gedrukte QR-code te vervangen.",
+      steps: [
+        "Log in en zoek de permanente websitecode in Mijn codes.",
+        "Kies Link wijzigen, vul het nieuwe HTTPS-adres in en kies Opslaan.",
+        "Wacht ongeveer een minuut en scan dan de gedrukte code om de nieuwe bestemming te controleren.",
+      ],
+    },
+    "edit-content": {
+      title: "Gehoste inhoud van een QR-code wijzigen",
+      summary: "Werk de gegevens bij van een permanente code met contact, tekst of andere gehoste inhoud.",
+      steps: [
+        "Zoek in Mijn codes de permanente code met gehoste inhoud.",
+        "Kies Inhoud wijzigen en pas de velden aan die bij dit type horen.",
+        "Sla op en test de oorspronkelijke code. De afbeelding blijft hetzelfde; iedereen die scant ziet de bijgewerkte inhoud.",
+      ],
+    },
+    "style-qr-code": {
+      title: "Een QR-code vormgeven",
+      summary: "Pas kleuren, vormen, logo en kader aan zonder de bestemming te wijzigen.",
+      steps: [
+        "Kies in de generator een kant-en-klare stijl of open Meer instellingen voor losse opties.",
+        "Houd de code donker op een lichte achtergrond. Voeg alleen een logo of kader toe als het voorbeeld leesbaar blijft.",
+        "Kies voor een bestaande permanente code Ontwerp wijzigen in Mijn codes, pas het ontwerp aan, sla het op en download de nieuwe afbeelding.",
+      ],
+    },
+    "download-qr-code": {
+      title: "Afbeeldingen van een QR-code downloaden",
+      summary: "Kies het afbeeldings- of documentformaat dat bij jouw gebruik past.",
+      steps: [
+        "Vul het formulier van de generator in of open een gekochte code in Mijn codes.",
+        "Kies PNG downloaden voor een afbeelding of SVG voor een schaalbaar ontwerp.",
+        "Voor een gratis code zijn er ook PDF en Afdrukken. PDF bewaart alleen kleuren; gebruik SVG of Afdrukken voor vormen, logo en kader.",
+      ],
+    },
+    "print-qr-code": {
+      title: "Een QR-code drukken",
+      summary: "Maak een QR-code klaar voor een poster, tafelkaart of stickervel.",
+      steps: [
+        "Kies in de gratis generator een afdrukformaat (A4, A5, visitekaartje of stickers) en daarna Afdrukken.",
+        "Download voor een gekochte code de SVG of PNG en plaats die in je drukontwerp.",
+        "Houd de lege rand rond de code vrij, druk een proef op het echte formaat en scan die voordat je de oplage maakt.",
+      ],
+    },
+    "test-qr-code": {
+      title: "Een QR-code testen",
+      summary: "Controleer de leesbaarheid met een echte telefoon voordat je drukt.",
+      steps: [
+        "Maak de code af en bekijk het voorbeeld en de meldingen over contrast of scanbaarheid.",
+        "Scan het voorbeeld op je scherm met de camera van je telefoon en controleer de link of inhoud.",
+        "Druk één proef op het echte formaat en test die bij normaal licht. Lukt het niet, maak de code dan groter, gebruik donkerdere kleuren of haal versieringen weg.",
+      ],
+    },
+    "buy-pack": {
+      title: "Een pakket codes kopen",
+      summary: "Zet met één betaling credits voor permanente codes op je account.",
+      steps: [
+        "Open Pakketten en kies het pakket van 10 of 50 codes.",
+        "Lees de prijs en de voorwaarden, geef toestemming voor de levering en kies de koopknop.",
+        "Rond de betaling af. Log in met het e-mailadres van de betaling om je credits te zien in Mijn codes. Ze verlopen niet.",
+      ],
+    },
+    "use-credits": {
+      title: "Een code maken met credits",
+      summary: "Gebruik één credit in plaats van voor nog een code te betalen.",
+      steps: [
+        "Log in met het e-mailadres waarop je credits staan.",
+        "Kies in Mijn codes Nieuwe permanente code en vul de velden in.",
+        "Kies 1 credit gebruiken in plaats van de betaalknop. Download de code en beheer hem in Mijn codes.",
+      ],
+    },
+    "bulk-csv": {
+      title: "Codes in bulk maken vanuit CSV",
+      summary: "Maak meerdere permanente websitecodes met de credits op je account.",
+      steps: [
+        "Log in en kies In bulk maken in Mijn codes.",
+        "Upload een CSV met een kolom url of link en eventueel een kolom name, tot 500 rijen, of plak één link per regel. Elke link moet HTTPS zijn.",
+        "Controleer of je één credit per rij hebt en kies Codes maken. Verbeter gemelde rijen en verstuur opnieuw. Download de ZIP met SVG-bestanden en de spreadsheet met links.",
+      ],
+    },
+    "find-codes": {
+      title: "Een code vinden in het dashboard",
+      summary: "Zoek en filter snel permanente codes, ook gearchiveerde.",
+      steps: [
+        "Log in en open Mijn codes.",
+        "Vul bij Codes zoeken een naam, korte code of bestemming in. De resultaten veranderen mee terwijl je typt.",
+        "Filter op map, tag of status; kies Filters wissen om terug te gaan naar de volledige lijst. Klap zo nodig Gearchiveerd uit.",
+      ],
+    },
+    "organize-codes": {
+      title: "Codes ordenen met mappen en tags",
+      summary: "Groepeer codes zonder iets te veranderen aan de gedrukte links.",
+      steps: [
+        "Open Mijn codes en klap Mappen en tags beheren uit.",
+        "Maak een map of tag. Gebruik Naam wijzigen of Verwijderen om bestaande labels te beheren.",
+        "Kies bij een code Code ordenen, selecteer hoogstens één map en zoveel tags als je wilt en kies Indeling opslaan. Een label verwijderen verwijdert geen codes.",
+      ],
+    },
+    "archive-code": {
+      title: "Een code archiveren of terugzetten",
+      summary: "Verberg een code uit de lijst met actieve codes zonder hem te stoppen.",
+      steps: [
+        "Zoek de code in Mijn codes en kies Archiveren.",
+        "De code blijft doorsturen. Je vindt hem in het onderdeel Gearchiveerd of met het statusfilter Gearchiveerd.",
+        "Kies Terugzetten naar actief om hem weer in de lijst met actieve codes te zetten.",
+      ],
+    },
+    "export-data": {
+      title: "Je codes en gegevens exporteren",
+      summary: "Bewaar je eigen kopie van korte links, bestemmingen en bestellingen.",
+      steps: [
+        "Log in en open Mijn codes. Scrol naar Je gegevens.",
+        "Kies CSV downloaden voor een spreadsheet of JSON downloaden voor codes en bestellingen.",
+        "Gebruik Alles downloaden als ZIP als je ook de afbeeldingen van je codes en de spreadsheet met links wilt.",
+      ],
+    },
+    receipts: {
+      title: "Een betaalbewijs of btw-factuur krijgen",
+      summary: "Vind en druk het betaalbewijs van een aankoop af.",
+      steps: [
+        "Vul bij het afrekenen zo nodig je bedrijf en btw-nummer in.",
+        "Log in met het e-mailadres waarmee je hebt betaald en kies Betaalbewijzen in Mijn codes.",
+        "Kies Openen bij de juiste aankoop en daarna Afdrukken of opslaan als PDF.",
+      ],
+    },
+    "scan-statistics": {
+      title: "Scanstatistieken bekijken of uitzetten",
+      summary: "Bekijk het aantal scans per dag of zet het tellen voor een code uit.",
+      steps: [
+        "Zoek in Mijn codes een permanente code en open Scans.",
+        "Kies een periode en bekijk de aantallen per dag, land, apparaat en systeem. Dagen zijn in UTC.",
+        "Kies Tellen uitzetten om nieuwe scans niet meer te tellen zonder de code te stoppen. Met Tellen aanzetten ga je verder; op dezelfde pagina beheer je de wekelijkse e-mails.",
+      ],
+    },
+    "manage-subscription": {
+      title: "Een abonnement beheren of opzeggen",
+      summary: "Wijzig je abonnement Business of Agency zonder je codes te verliezen.",
+      steps: [
+        "Log in en ga in Mijn codes naar Abonnement.",
+        "Kies Beheren of opzeggen om het facturatieportaal te openen. Controleer de wijziging of opzegging en bevestig die daar.",
+        "Zeg je op, dan blijven de extra functies beschikbaar tot het einde van de betaalde periode. Je bestaande codes en ongebruikte credits blijven van jou.",
+      ],
+    },
+    "report-abuse": {
+      title: "Een onveilige QR-code melden",
+      summary: "Laat het ons weten als een van onze codes naar schadelijke inhoud leidt.",
+      steps: [
+        "Kies onderaan de site Een QR-code melden. Vul de korte link in die onder de code staat.",
+        "Kies de reden en beschrijf eventueel wat er is gebeurd. Laat een e-mailadres achter als je antwoord wilt.",
+        "Kies Melding versturen. Een mens beoordeelt meldingen binnen 24 uur. Heb je op de schadelijke site inloggegevens ingevuld, wijzig dan je wachtwoord; heb je betaalgegevens ingevuld, bel dan je bank.",
+      ],
+    },
+  },
+};
+export default copy;
