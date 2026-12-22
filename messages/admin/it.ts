@@ -6,6 +6,7 @@ const it = {
     reports: "Segnalazioni",
     codes: "Codici",
     orders: "Ordini",
+    invoices: "Fatture",
     users: "Utenti",
     waitlist: "Lista d’attesa",
     site: "Torna al sito",

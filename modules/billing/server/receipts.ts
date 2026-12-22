@@ -7,6 +7,7 @@ import { renderPurchaseEmail } from "@/modules/notifications";
 import { encodeMonochromePng, sendEmail } from "@/modules/notifications/server";
 import { createMatrix, matrixToSvg, QUIET_ZONE } from "@/modules/qr-render";
 import { isPackSku, SKUS } from "../domain/catalog.ts";
+import { INVOICE_SKU } from "../domain/invoice.ts";
 
 const HOSTED_LABEL: Record<string, string> = {
   text: "A page with your text",
@@ -29,15 +30,17 @@ interface OrderRow extends ReceiptOrderRow {
 }
 
 const ORDER_COLUMNS =
-  "id, code_id, user_id, locale, receipt_number, paid_at, livemode, sku, quantity, status, email, currency, " +
-  "amount_total, amount_subtotal, amount_discount, buyer_name, buyer_address, buyer_country, buyer_tax_id, " +
+  "id, code_id, user_id, locale, receipt_number, receipt_issued_at, paid_at, livemode, sku, quantity, status, email, currency, " +
+  "amount_total, amount_subtotal, amount_discount, buyer_name, buyer_address, buyer_country, buyer_tax_id, buyer_reference, " +
   "purchase_email_sent_at";
 
-async function orderBySession(sessionId: string): Promise<OrderRow | null> {
+type OrderKey = { column: "id" | "stripe_checkout_session_id"; value: string };
+
+async function loadOrder(key: OrderKey): Promise<OrderRow | null> {
   const { data, error } = await serviceSupabase()
     .from("orders")
     .select(ORDER_COLUMNS)
-    .eq("stripe_checkout_session_id", sessionId)
+    .eq(key.column, key.value)
     .maybeSingle<OrderRow>();
   if (error) throw new Error(`load order failed: ${error.message}`);
   return data;
@@ -63,8 +66,15 @@ export type PurchaseEmailResult = "sent" | "already-sent" | "not-paid" | "busy" 
  * Called by the Stripe webhook and, as a fallback, after the success page renders;
  * whichever comes first sends it. A failed send throws, so the webhook is retried.
  */
-export async function sendPurchaseConfirmation(sessionId: string, siteOrigin: string): Promise<PurchaseEmailResult> {
-  const first = await orderBySession(sessionId);
+export const sendPurchaseConfirmation = (sessionId: string, siteOrigin: string) =>
+  sendConfirmation({ column: "stripe_checkout_session_id", value: sessionId }, siteOrigin);
+
+/** The same email for an order without a Stripe session: an invoice paid by bank transfer. */
+export const sendOrderConfirmation = (orderId: string, siteOrigin: string) =>
+  sendConfirmation({ column: "id", value: orderId }, siteOrigin);
+
+async function sendConfirmation(key: OrderKey, siteOrigin: string): Promise<PurchaseEmailResult> {
+  const first = await loadOrder(key);
   if (!first?.paid_at || !first.email) return "not-paid";
   if (first.purchase_email_sent_at) return "already-sent";
 
@@ -75,9 +85,9 @@ export async function sendPurchaseConfirmation(sessionId: string, siteOrigin: st
   if (claim.data !== true) return "busy";
 
   try {
-    const order = await orderBySession(sessionId);
+    const order = await loadOrder(key);
     const receipt = order ? receiptFromOrder(order) : null;
-    if (!order || !receipt) throw new Error(`order for session ${sessionId} has no receipt`);
+    if (!order || !receipt) throw new Error(`order ${first.id} has no receipt`);
     const email = await buildPurchaseEmail(order, receipt, siteOrigin);
     const result = await sendEmail({
       ...email,
@@ -111,11 +121,11 @@ async function buildPurchaseEmail(order: OrderRow, receipt: Receipt, origin: str
     receiptUrl: signInUrl(origin, receipt.buyer.email, `/dashboard/receipts/${order.id}`, order.locale),
   };
 
-  if (isPackSku(order.sku)) {
+  if (isPackSku(order.sku) || order.sku === INVOICE_SKU) {
     const rendered = renderPurchaseEmail({
       ...common,
       kind: "pack",
-      credits: SKUS[order.sku].codes,
+      credits: isPackSku(order.sku) ? SKUS[order.sku].codes : order.quantity,
       actionUrl: signInUrl(origin, receipt.buyer.email, "/dashboard/bulk", order.locale),
     });
     return { ...rendered, attachments: [] };

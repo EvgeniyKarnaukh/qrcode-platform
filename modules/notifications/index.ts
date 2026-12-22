@@ -39,6 +39,7 @@ export {
   formatMoney,
   formatReceiptDate,
   receiptItemLabel,
+  receiptDateRow,
   receiptRows,
   renderPurchaseEmail,
 } from "./domain/purchase.ts";

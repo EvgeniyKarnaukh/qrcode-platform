@@ -6,6 +6,7 @@ const de = {
     reports: "Meldungen",
     codes: "Codes",
     orders: "Bestellungen",
+    invoices: "Rechnungen",
     users: "Nutzer",
     waitlist: "Warteliste",
     site: "Zurück zur Website",

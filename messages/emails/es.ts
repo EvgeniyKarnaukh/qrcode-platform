@@ -45,6 +45,8 @@ const es = {
     sellerLabel: "Emisor",
     buyerLabel: "Facturado a",
     buyerTaxIdLabel: "Número de IVA",
+    buyerReferenceLabel: "Su referencia",
+    issuedLabel: "Fecha de emisión",
     itemLabel: "Concepto",
     amountLabel: "Importe",
     itemSingle: "Código QR permanente, pagado una sola vez de por vida",

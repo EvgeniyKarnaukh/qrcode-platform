@@ -1,5 +1,6 @@
 import { seoMetadata } from "@/app/_lib/seo";
 import Link from "next/link";
+import { INVOICE_SKU } from "@/modules/billing";
 import { listOrdersForAdmin, type AdminOrder } from "@/modules/billing/server";
 import { format, formatPrice } from "@/modules/i18n";
 import { AdminPage, fieldClass, formatWhen, Pager, pageNumber, searchValue, smallButton, tableClass } from "../_lib/frame";
@@ -61,7 +62,13 @@ export default function AdminOrdersPage({ searchParams }: PageProps<"/[lang]/adm
                         <td className="whitespace-nowrap">{formatWhen(order.createdAt)}</td>
                         <td className="break-all">{order.email ?? "—"}</td>
                         <td>
-                          {order.codeId ? <Link href={`/admin/codes/${order.codeId}`}>{order.sku}</Link> : order.sku} ×{order.quantity}
+                          {order.codeId ? (
+                            <Link href={`/admin/codes/${order.codeId}`}>{order.sku}</Link>
+                          ) : order.sku === INVOICE_SKU ? (
+                            <Link href={`/admin/invoices/${order.id}`}>{order.sku}</Link>
+                          ) : (
+                            order.sku
+                          )} ×{order.quantity}
                         </td>
                         <td className="whitespace-nowrap">
                           {order.amountTotal != null ? formatPrice("en", order.amountTotal, (order.currency ?? "eur").toUpperCase()) : "—"}

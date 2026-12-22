@@ -251,6 +251,14 @@ const nl = {
     title: "QR-codes beheer: moderatie",
     description: "Afgeschermde beheergegevens van een gekozen QR-code.",
   },
+  "/admin/invoices": {
+    title: "QR-codes beheer: facturen",
+    description: "Afgeschermd beheeroverzicht van facturen.",
+  },
+  "/admin/invoices/[id]": {
+    title: "QR-codes beheer: factuurdetails",
+    description: "Afgeschermde beheerweergave van één factuur.",
+  },
   "/admin/orders": {
     title: "QR-codes beheer: bestellingen",
     description: "Afgeschermd beheeroverzicht van bestellingen.",

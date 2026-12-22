@@ -25,6 +25,8 @@ import {
 export interface Receipt {
   number: string;
   paidAt: string;
+  /** Set when the invoice was issued before payment (bank transfer). */
+  issuedAt?: string | null;
   livemode: boolean;
   currency: string;
   lines: { codes: number; amount: number }[];
@@ -34,7 +36,7 @@ export interface Receipt {
   net: number;
   vat: number;
   vatRatePercent: number;
-  buyer: { email: string; name: string | null; address: string[]; country: string | null; taxId: string | null };
+  buyer: { email: string; name: string | null; address: string[]; country: string | null; taxId: string | null; reference?: string | null };
   status: "paid" | "refunded" | "disputed";
 }
 
@@ -110,7 +112,15 @@ export function buyerLines(receipt: Receipt, m: EmailMessages["receipt"], locale
     ...buyer.address,
     countryName(buyer.country, locale),
     buyer.taxId ? `${m.buyerTaxIdLabel}: ${buyer.taxId}` : null,
+    buyer.reference ? `${m.buyerReferenceLabel}: ${buyer.reference}` : null,
   ].filter((part): part is string => Boolean(part));
+}
+
+/** The date row: one date for a sale paid on the spot, the issue date for an invoice paid later. */
+export function receiptDateRow(receipt: Receipt, m: EmailMessages["receipt"], locale: string) {
+  return receipt.issuedAt
+    ? { label: m.issuedLabel, value: formatReceiptDate(receipt.issuedAt, locale) }
+    : { label: m.dateLabel, value: formatReceiptDate(receipt.paidAt, locale) };
 }
 
 /** Money rows of the receipt, shared by the email and the text version. */
@@ -132,7 +142,7 @@ function receiptCard(input: PurchaseEmail): SafeHtml {
     subheading(m.title),
     rows([
       { label: m.numberLabel, value: r.number },
-      { label: m.dateLabel, value: formatReceiptDate(r.paidAt, input.locale) },
+      receiptDateRow(r, m, input.locale),
     ]),
     raw('<div style="height:12px"></div>'),
     rows([
@@ -150,10 +160,11 @@ function receiptCard(input: PurchaseEmail): SafeHtml {
 function receiptText(input: PurchaseEmail): string {
   const m = input.messages.receipt;
   const r = input.receipt;
+  const date = receiptDateRow(r, m, input.locale);
   return [
     `${m.title}`,
     `${m.numberLabel}: ${r.number}`,
-    `${m.dateLabel}: ${formatReceiptDate(r.paidAt, input.locale)}`,
+    `${date.label}: ${date.value}`,
     `${m.sellerLabel}: ${[input.seller.name, ...input.seller.address, `VAT ${input.seller.vatNumber}`].join(", ")}`,
     `${m.buyerLabel}: ${buyerLines(r, m, input.locale).join(", ")}`,
     ...receiptRows(r, m, input.locale).map((row) => `${row.label}: ${row.value}`),

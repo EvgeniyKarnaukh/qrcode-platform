@@ -7,6 +7,7 @@ const en = {
     reports: "Reports",
     codes: "Codes",
     orders: "Orders",
+    invoices: "Invoices",
     users: "Users",
     waitlist: "Waitlist",
     site: "Back to site",

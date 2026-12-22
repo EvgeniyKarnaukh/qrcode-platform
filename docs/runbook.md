@@ -83,6 +83,20 @@ fix, what prevents a repeat. If a paid code failed for over 5 working days, the 
 - **Fault refund of a plan period (refund policy):** partial refund that leaves the price of the codes
   made from that invoice, so they keep working. Never a full refund in that case.
 
+## Invoices paid by bank transfer
+
+- `/admin/invoices`: issue an invoice, print it to PDF, send it. When the **full** amount is on the bank
+  statement, "Mark paid and add credits": the customer gets the credits and the receipt email. Bank details
+  come from the Vercel env `INVOICE_BANK_DETAILS` (one per line, or separated by `;`), never from the repo.
+- A second click never credits twice. Who issued, marked paid or canceled, and when, is in
+  `bank_invoices` and on the invoice page.
+- **Refund, or an invoice marked paid by mistake:** send the money back at the bank, then use "Record a full
+  refund" on the invoice page. As with a card refund (ADR 0003), unused credits go away and only the codes
+  made from that invoice stop. If it is interrupted, run it again. For a partial refund record nothing: the
+  codes keep working, but ask the accountant for a credit note for that part.
+- Canceling an invoice or recording a full refund issues a credit note (`CN-…`). Print it from the invoice
+  page and send it to the customer.
+
 ## Rotations and access
 
 - Secrets live in Vercel env, GitHub secrets and Cloudflare; never in the repo. Rotating

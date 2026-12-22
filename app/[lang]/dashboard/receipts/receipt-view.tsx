@@ -1,7 +1,7 @@
 import type { EmailMessages } from "@/messages/emails";
 import type { ReceiptMessages } from "@/messages/receipts";
 import { SELLER, type Receipt } from "@/modules/billing";
-import { buyerLines, fill, formatReceiptDate, receiptRows } from "@/modules/notifications";
+import { buyerLines, fill, formatReceiptDate, receiptDateRow, receiptRows } from "@/modules/notifications";
 
 /** The receipt as a printable document. Same numbers and wording as the email. */
 export function ReceiptView({
@@ -16,6 +16,7 @@ export function ReceiptView({
   t: ReceiptMessages;
 }) {
   const date = formatReceiptDate(receipt.paidAt, locale);
+  const issued = receiptDateRow(receipt, m, locale);
   const money = receiptRows(receipt, m, locale);
   return (
     <article className="flex flex-col gap-8 rounded-card border border-line bg-surface p-6 sm:p-10 print:border-0 print:p-0">
@@ -35,8 +36,8 @@ export function ReceiptView({
       )}
       <dl className="grid grid-cols-1 gap-6 sm:grid-cols-3">
         <div>
-          <dt className="text-sm text-muted">{m.dateLabel}</dt>
-          <dd className="mt-1">{date}</dd>
+          <dt className="text-sm text-muted">{issued.label}</dt>
+          <dd className="mt-1">{issued.value}</dd>
         </div>
         <div>
           <dt className="text-sm text-muted">{m.sellerLabel}</dt>

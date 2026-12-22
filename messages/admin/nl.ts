@@ -6,6 +6,7 @@ const nl = {
     reports: "Meldingen",
     codes: "Codes",
     orders: "Bestellingen",
+    invoices: "Facturen",
     users: "Gebruikers",
     waitlist: "Wachtlijst",
     site: "Terug naar de site",

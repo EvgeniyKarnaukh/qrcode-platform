@@ -46,6 +46,8 @@ const pl = {
     sellerLabel: "Sprzedawca",
     buyerLabel: "Nabywca",
     buyerTaxIdLabel: "Numer VAT",
+    buyerReferenceLabel: "Numer zamówienia nabywcy",
+    issuedLabel: "Data wystawienia",
     itemLabel: "Pozycja",
     amountLabel: "Kwota",
     itemSingle: "Stały kod QR, opłacony raz na zawsze",
