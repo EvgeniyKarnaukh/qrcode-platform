@@ -64,7 +64,7 @@ export function RevealEmail({ testId, label, failed, addressLabel, subject, prim
       >
         {label}
       </button>
-      <span role="status" className="text-sm text-alert">
+      <span role="status" data-testid={`${testId}-status`} className="text-sm text-alert">
         {status === "failed" ? failed : ""}
       </span>
     </form>

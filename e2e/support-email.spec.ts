@@ -34,7 +34,7 @@ test("a lost connection shows a message and the button stays", async ({ page }) 
   await page.goto("/support");
   await page.route("**/support", (route) => (route.request().method() === "POST" ? route.abort() : route.continue()));
   await page.getByTestId("write-email-show").click();
-  await expect(page.getByText("The address did not load. Please try again.")).toBeVisible();
+  await expect(page.getByTestId("write-email-status")).toHaveText("The address did not load. Please try again.");
   await expect(page.getByTestId("write-email-show")).toBeVisible();
 });
 
