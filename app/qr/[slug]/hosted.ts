@@ -63,12 +63,12 @@ export function hostedPage(content: Exclude<HostedContent, { type: "whatsapp" | 
   const { title, html } = body(content, slug, name);
   const script = `document.addEventListener("click",function(e){var b=e.target.closest("[data-copy]");if(!b)return;navigator.clipboard&&navigator.clipboard.writeText(b.getAttribute("data-copy")).then(function(){b.textContent=${JSON.stringify(hosted.copied)}})})`;
   const doc = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>${esc(title)}</title><style>
-body{font-family:system-ui,-apple-system,sans-serif;max-width:32rem;margin:0 auto;padding:8vh 1.25rem 3rem;line-height:1.5;color:#141b2b;background:#fbfaf7}
-h1{font-size:1.75rem;margin:0 0 1rem}.lead{font-size:1.1rem;margin:-.5rem 0 1rem;color:#3d4556}.text{font-size:1.15rem;white-space:normal;word-wrap:break-word}
-.row{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .75rem;padding:.85rem 0;border-bottom:1px solid #e3e0d8}.label{flex:0 0 100%;font-size:.85rem;color:#5d6575}.value{font-size:1.15rem;font-weight:600;word-break:break-all;flex:1}
-.btn{display:block;margin-top:1rem;padding:1rem;border-radius:12px;background:#0f5c4a;color:#fff;text-align:center;font-weight:600;text-decoration:none;font-size:1.05rem}.btn.alt{background:#fff;color:#141b2b;border:1px solid #c9c5bb}
-.copy{padding:.5rem .85rem;border-radius:10px;border:1px solid #c9c5bb;background:#fff;font:inherit;font-size:.9rem;cursor:pointer}.muted{color:#5d6575;font-size:.95rem;margin-top:1rem}
-footer{margin-top:2.5rem;font-size:.8rem;color:#5d6575}footer a{color:inherit}
+body{font-family:system-ui,-apple-system,sans-serif;max-width:32rem;margin:0 auto;padding:8vh 1.25rem 3rem;line-height:1.5;color:#0b2a3b;background:#f6fbfa}
+h1{font-size:1.75rem;margin:0 0 1rem}.lead{font-size:1.1rem;margin:-.5rem 0 1rem;color:#2c4857}.text{font-size:1.15rem;white-space:normal;word-wrap:break-word}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .75rem;padding:.85rem 0;border-bottom:1px solid #d5e6e3}.label{flex:0 0 100%;font-size:.85rem;color:#435c69}.value{font-size:1.15rem;font-weight:600;word-break:break-all;flex:1}
+.btn{display:block;margin-top:1rem;padding:1rem;border-radius:12px;background:#0b6b66;color:#fff;text-align:center;font-weight:600;text-decoration:none;font-size:1.05rem}.btn.alt{background:#fff;color:#0b2a3b;border:1px solid #b3cfca}
+.copy{padding:.5rem .85rem;border-radius:10px;border:1px solid #b3cfca;background:#fff;font:inherit;font-size:.9rem;cursor:pointer}.muted{color:#435c69;font-size:.95rem;margin-top:1rem}
+footer{margin-top:2.5rem;font-size:.8rem;color:#435c69}footer a{color:inherit}
 </style></head><body><main><h1>${esc(title)}</h1>${html}</main><footer>${esc(hosted.footer)} <a href="https://lifetimeqrcode.com/report?code=${encodeURIComponent(slug)}" rel="nofollow">${esc(hosted.report)}</a></footer><script>${script}</script></body></html>`;
   return new Response(doc, {
     status: 200,

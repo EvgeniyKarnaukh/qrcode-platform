@@ -5,21 +5,23 @@
  */
 
 export const EMAIL_COLORS = {
-  ground: "#FBFAF7",
+  ground: "#F6FBFA",
   surface: "#FFFFFF",
-  ink: "#141B2B",
-  inkSoft: "#3D4352",
-  muted: "#5B6272",
-  line: "#E6E3DC",
-  evergreen: "#0F7B5F",
-  evergreenDeep: "#0A5C47",
-  evergreenSoft: "#E3F1EC",
+  ink: "#0B2A3B",
+  inkSoft: "#2C4857",
+  muted: "#435C69",
+  line: "#D5E6E3",
+  evergreen: "#0B6B66",
+  evergreenDeep: "#08504C",
+  evergreenSoft: "#DDF3EF",
   alertSoft: "#F6E6DF",
   alert: "#A3401B",
 } as const;
 
 const FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif";
 const C = EMAIL_COLORS;
+/** The tortoise mark, 3x. A PNG because email clients do not show SVG. Never move or rename the file: sent emails load it. */
+const LOGO_URL = "https://lifetimeqrcode.com/brand/email-logo.png";
 
 /** Marks a string as already-safe HTML so helpers do not escape it twice. */
 export interface SafeHtml {
@@ -162,7 +164,7 @@ export function emailDocument(input: {
     `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${C.ground}"><tr><td align="center" style="padding:28px 12px">` +
     `<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px">` +
     `<tr><td style="padding:0 8px 18px"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>` +
-    `<td style="width:28px;height:28px;border-radius:8px;background:${C.ink};text-align:center;vertical-align:middle;font-family:${FONT};font-size:13px;font-weight:700;color:#FFFFFF">QR</td>` +
+    `<td style="width:40px;height:40px;vertical-align:middle"><img src="${LOGO_URL}" alt="" width="40" height="40" style="display:block;width:40px;height:40px;border:0"></td>` +
     `<td style="padding-left:10px;font-family:${FONT};font-size:17px;font-weight:700;color:${C.ink}">${escapeHtml(input.brand)}</td>` +
     `</tr></table></td></tr>` +
     `<tr><td style="background:${C.surface};border:1px solid ${C.line};border-radius:20px;padding:32px 28px">${input.body.__html}</td></tr>` +
