@@ -1,20 +1,18 @@
 const de = {
-  "meta": {
-    "title": "Anmelden | {brand}"
+  meta: { title: "Anmelden | {brand}" },
+  title: "Anmelden und Codes verwalten",
+  linkExpired: "Dieser Anmeldelink ist abgelaufen oder wurde schon benutzt. Fordern Sie unten einen neuen an.",
+  form: {
+    email: "E-Mail",
+    help: "Verwenden Sie die E-Mail-Adresse, mit der Sie bezahlt haben. Ein Passwort ist nicht nötig.",
+    submit: "Anmeldelink senden",
+    sending: "Wird gesendet…",
+    sentTitle: "Sehen Sie in Ihr Postfach",
+    sentBody: "Wir haben einen Anmeldelink an {email} gesendet. Öffnen Sie ihn auf diesem Gerät. Er funktioniert einmal und läuft nach einer Stunde ab.",
+    errors: {
+      "invalid-email": "Prüfen Sie die E-Mail-Adresse, zum Beispiel anna@yourcafe.com",
+      "send-failed": "Der Link konnte gerade nicht gesendet werden. Bitte versuchen Sie es in einer Minute noch einmal.",
+    },
   },
-  "title": "Melden Sie sich bei Ihren Codes an",
-  "linkExpired": "Dieser Anmeldelink ist abgelaufen oder bereits genutzt. Fragen Sie unten nach einem neuen.",
-  "form": {
-    "email": "E-Mail",
-    "help": "Verwenden Sie die E-Mail, mit der Sie bezahlt haben. Kein Passwort erforderlich.",
-    "submit": "Senden Sie mir einen Anmeldelink",
-    "sending": "Senden...",
-    "sentTitle": "Überprüfen Sie Ihren Posteingang",
-    "sentBody": "Wir haben einen Anmeldelink an {email} geschickt. Öffnen Sie ihn auf diesem Gerät. Er funktioniert einmal und läuft in einer Stunde ab.",
-    "errors": {
-      "invalid-email": "Überprüfen Sie die E-Mail-Adresse, wie anna@yourcafe.com",
-      "send-failed": "Wir konnten den Link jetzt nicht senden. Bitte versuchen Sie es in einer Minute noch einmal."
-    }
-  }
 };
 export default de;
