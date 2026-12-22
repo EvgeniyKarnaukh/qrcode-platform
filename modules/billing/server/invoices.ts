@@ -32,6 +32,8 @@ export interface BankInvoice {
   paid: { by: string | null; at: string; receivedOn: string; bankReference: string; emailSentAt: string | null } | null;
   canceled: { by: string | null; at: string; note: string } | null;
   refunded: { by: string | null; at: string; note: string } | null;
+  /** Takes the invoice back: issued when it is canceled or fully refunded. */
+  creditNote: { number: string; issuedAt: string; reason: string } | null;
 }
 
 interface Row {
@@ -48,6 +50,7 @@ interface Row {
   refunded_by: string | null;
   refunded_at: string | null;
   refund_note: string | null;
+  credit_note_number: string | null;
   orders: {
     status: "open" | "paid" | "refunded" | "disputed" | "expired";
     receipt_number: string;
@@ -68,7 +71,7 @@ interface Row {
 
 const COLUMNS =
   "order_id, due_on, created_by, marked_paid_by, marked_paid_at, received_on, bank_reference, canceled_by, canceled_at, cancel_note, " +
-  "refunded_by, refunded_at, refund_note, " +
+  "refunded_by, refunded_at, refund_note, credit_note_number, " +
   "orders!inner(status, receipt_number, receipt_issued_at, livemode, quantity, amount_total, currency, email, buyer_name, " +
   "buyer_address, buyer_country, buyer_tax_id, buyer_reference, purchase_email_sent_at)";
 
@@ -107,6 +110,13 @@ function toInvoice(row: Row, today: string): BankInvoice {
       : null,
     canceled: row.canceled_at ? { by: row.canceled_by, at: row.canceled_at, note: row.cancel_note ?? "" } : null,
     refunded: row.refunded_at ? { by: row.refunded_by, at: row.refunded_at, note: row.refund_note ?? "" } : null,
+    creditNote: row.credit_note_number
+      ? {
+          number: row.credit_note_number,
+          issuedAt: row.canceled_at ?? row.refunded_at ?? "",
+          reason: row.cancel_note ?? row.refund_note ?? "",
+        }
+      : null,
   };
 }
 

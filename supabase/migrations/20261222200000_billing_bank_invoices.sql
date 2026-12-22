@@ -4,7 +4,7 @@
 -- An invoice is an order with sku 'invoice', so receipts, the credit ledger, refunds and
 -- the admin order list work on it unchanged. Its number comes from the same LQ-/TEST-
 -- sequence as card receipts and stays the same after payment: one sale, one VAT document.
--- Rollback: drop the four functions, table public.bank_invoices and orders.buyer_reference.
+-- Rollback: drop the five functions, the two credit note sequences, table public.bank_invoices and orders.buyer_reference.
 
 -- The customer's own reference (purchase order number), printed on the invoice and the receipt.
 alter table public.orders add column buyer_reference text;
@@ -26,14 +26,30 @@ create table public.bank_invoices (
   refunded_by uuid references auth.users (id) on delete set null,
   refunded_at timestamptz,
   refund_note text,
+  -- An issued VAT invoice is taken back with a credit note, for a cancellation or a full refund.
+  credit_note_number text unique,
   constraint bank_invoices_paid_has_proof check (
     marked_paid_at is null or (received_on is not null and bank_reference is not null)
   ),
-  constraint bank_invoices_one_outcome check (marked_paid_at is null or canceled_at is null)
+  constraint bank_invoices_one_outcome check (marked_paid_at is null or canceled_at is null),
+  constraint bank_invoices_credit_note check ((credit_note_number is null) = (canceled_at is null and refunded_at is null))
 );
 
 -- No policies: only the server (service role) reads it.
 alter table public.bank_invoices enable row level security;
+
+-- Credit notes have their own series, CN-/TEST-CN-, so invoice numbers stay in one line.
+create sequence public.billing_credit_note_live_seq;
+create sequence public.billing_credit_note_test_seq;
+revoke all on sequence public.billing_credit_note_live_seq, public.billing_credit_note_test_seq from public, anon, authenticated;
+
+create function public.billing_next_credit_note_number(p_livemode boolean) returns text
+language sql volatile security definer set search_path = '' as $$
+  select case when p_livemode then 'CN-' else 'TEST-CN-' end
+    || to_char(now() at time zone 'Europe/Dublin', 'YYYY') || '-'
+    || lpad((case when p_livemode then nextval('public.billing_credit_note_live_seq')
+                  else nextval('public.billing_credit_note_test_seq') end)::text, 6, '0');
+$$;
 
 -- Issues an invoice. p_id comes from the form, so sending the same form twice makes one
 -- invoice: the second call changes nothing and returns false.
@@ -94,32 +110,42 @@ begin
 end;
 $$;
 
--- Cancels an unpaid invoice. The number stays used, so the series has no unexplained gap.
+-- Cancels an unpaid invoice and issues its credit note. The invoice number stays used.
 create function public.billing_cancel_invoice(p_order uuid, p_admin uuid, p_note text) returns boolean
 language plpgsql security definer set search_path = '' as $$
+declare
+  v_livemode boolean;
 begin
-  update public.orders set status = 'expired' where id = p_order and sku = 'invoice' and status = 'open';
+  update public.orders set status = 'expired' where id = p_order and sku = 'invoice' and status = 'open'
+  returning livemode into v_livemode;
   if not found then return false; end if;
-  update public.bank_invoices set canceled_by = p_admin, canceled_at = now(), cancel_note = p_note
+  update public.bank_invoices set canceled_by = p_admin, canceled_at = now(), cancel_note = p_note,
+    credit_note_number = public.billing_next_credit_note_number(v_livemode)
   where order_id = p_order;
   return true;
 end;
 $$;
 
--- A full refund, with the same rule as a card refund of a pack: the unused credits go away.
+-- A full refund, with the same rule as a card refund of a pack: the unused credits go away,
+-- and the credit note is issued.
 -- The caller then stops the codes made from this invoice through modules/codes (ADR 0003).
 create function public.billing_refund_invoice(p_order uuid, p_admin uuid, p_note text) returns boolean
 language plpgsql security definer set search_path = '' as $$
+declare
+  v_livemode boolean;
 begin
-  update public.orders set status = 'refunded' where id = p_order and sku = 'invoice' and status = 'paid';
+  update public.orders set status = 'refunded' where id = p_order and sku = 'invoice' and status = 'paid'
+  returning livemode into v_livemode;
   if not found then return false; end if;
   perform public.billing_revoke_pack_credits(p_order, 'pack_refunded');
-  update public.bank_invoices set refunded_by = p_admin, refunded_at = now(), refund_note = p_note
+  update public.bank_invoices set refunded_by = p_admin, refunded_at = now(), refund_note = p_note,
+    credit_note_number = public.billing_next_credit_note_number(v_livemode)
   where order_id = p_order;
   return true;
 end;
 $$;
 
+revoke all on function public.billing_next_credit_note_number(boolean) from public, anon, authenticated;
 revoke all on function public.billing_create_invoice(uuid, uuid, text, text, jsonb, text, text, text, integer, integer, date, boolean) from public, anon, authenticated;
 revoke all on function public.billing_mark_invoice_paid(uuid, uuid, uuid, date, text) from public, anon, authenticated;
 revoke all on function public.billing_cancel_invoice(uuid, uuid, text) from public, anon, authenticated;

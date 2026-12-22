@@ -30,6 +30,8 @@ export default function AdminInvoicePage({ params, searchParams }: PageProps<"/[
         const emails = await getUserEmails([invoice.createdBy, paid?.by, canceled?.by, refunded?.by].filter((v): v is string => Boolean(v)));
         const who = (userId: string | null) => (userId ? emails.get(userId) : null) ?? t.detail.unknown;
         const d = t.detail;
+        const { creditNote } = invoice;
+        const showCreditNote = creditNote !== null && sp.doc === "credit-note";
         const bank = invoiceBankDetails();
         const waiting = invoice.status === "open" || invoice.status === "overdue";
         // An unpaid invoice without bank details would be useless to the customer.
@@ -138,7 +140,29 @@ export default function AdminInvoicePage({ params, searchParams }: PageProps<"/[
                 </button>
               </form>
             ) : null}
-            <InvoiceDocument invoice={invoice} bank={bank} t={t.document} />
+            {creditNote ? (
+              <nav className="flex gap-2 print:hidden">
+                {[
+                  { href: `/admin/invoices/${id}`, label: d.showInvoice, current: !showCreditNote },
+                  { href: `/admin/invoices/${id}?doc=credit-note`, label: d.showCreditNote, current: showCreditNote },
+                ].map((tab) => (
+                  <Link
+                    key={tab.href}
+                    href={tab.href}
+                    aria-current={tab.current ? "page" : undefined}
+                    className={`${smallButton} aria-[current=page]:border-ink aria-[current=page]:bg-ground`}
+                  >
+                    {tab.label}
+                  </Link>
+                ))}
+              </nav>
+            ) : null}
+            <InvoiceDocument
+              invoice={invoice}
+              bank={bank}
+              t={t.document}
+              creditNote={creditNote && showCreditNote ? { note: creditNote, t: t.creditNote } : undefined}
+            />
             <section className={`${cardClass} flex flex-col gap-2 print:hidden`}>
               <h2 className="text-lg font-semibold">{d.history}</h2>
               <ul className="flex flex-col gap-1 text-[15px]" data-testid="invoice-history">
@@ -163,6 +187,11 @@ export default function AdminInvoicePage({ params, searchParams }: PageProps<"/[
                 {canceled ? (
                   <li>
                     {formatWhen(canceled.at)} · {format(d.canceledBy, { who: who(canceled.by), note: canceled.note })}
+                  </li>
+                ) : null}
+                {creditNote ? (
+                  <li>
+                    {formatWhen(creditNote.issuedAt)} · {format(d.creditNoteIssued, { number: creditNote.number })}
                   </li>
                 ) : null}
               </ul>

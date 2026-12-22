@@ -101,6 +101,11 @@ test("a canceled invoice cannot be paid", async ({ page, context }, info) => {
   await page.getByTestId("invoice-cancel-form").getByRole("button").click();
   await expect(page.getByTestId("invoice-notice")).toHaveAttribute("data-notice", "canceled");
   await expect(page.getByTestId("invoice-pay-form")).toHaveCount(0);
+  // The issued VAT invoice is taken back by a credit note with its own number.
+  const note = page.getByTestId("credit-note-document");
+  await expect(note).toContainText(/TEST-CN-\d{4}-\d{6}/);
+  await expect(note).toContainText("Wrong amount");
+  await expect(note).toContainText("€6,150.00");
 
   const late = await db().rpc("billing_mark_invoice_paid", {
     p_order: id,
@@ -174,6 +179,7 @@ test("a refund removes unused credits and stops only the codes of that invoice",
   await refund.getByRole("button").click();
   await expect(page.getByTestId("invoice-notice")).toHaveAttribute("data-notice", "refunded");
   await expect(page.getByTestId("invoice-history")).toContainText("Returned 23 Dec");
+  await expect(page.getByTestId("credit-note-document")).toContainText(/TEST-CN-\d{4}-\d{6}/);
 
   expect(await balance(admin)).toBe(0);
   const { data } = await db().from("codes").select("id, status").in("id", codeIds);

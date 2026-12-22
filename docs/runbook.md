@@ -93,7 +93,9 @@ fix, what prevents a repeat. If a paid code failed for over 5 working days, the 
 - **Refund, or an invoice marked paid by mistake:** send the money back at the bank, then use "Record a full
   refund" on the invoice page. As with a card refund (ADR 0003), unused credits go away and only the codes
   made from that invoice stop. If it is interrupted, run it again. For a partial refund record nothing: the
-  codes keep working. The VAT invoice needs a credit note from the accountant.
+  codes keep working, but ask the accountant for a credit note for that part.
+- Canceling an invoice or recording a full refund issues a credit note (`CN-…`). Print it from the invoice
+  page and send it to the customer.
 
 ## Rotations and access
 

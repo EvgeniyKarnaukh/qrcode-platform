@@ -12,9 +12,9 @@ const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 
 const text = (form: FormData, name: string, max = 500) => String(form.get(name) ?? "").trim().slice(0, max);
 
-function back(id: string, notice: keyof AdminInvoiceMessages["notices"]): never {
+function back(id: string, notice: keyof AdminInvoiceMessages["notices"], doc?: "credit-note"): never {
   revalidatePath("/[lang]/admin", "layout");
-  redirect(`/admin/invoices${UUID.test(id) ? `/${id}` : ""}?notice=${notice}`);
+  redirect(`/admin/invoices${UUID.test(id) ? `/${id}` : ""}?notice=${notice}${doc ? `&doc=${doc}` : ""}`);
 }
 
 export interface InvoiceFormState {
@@ -64,7 +64,8 @@ export async function cancelInvoiceAction(form: FormData) {
   const note = text(form, "note");
   if (!UUID.test(id)) back("", "failed");
   if (!note) back(id, "note-required");
-  back(id, (await cancelInvoice(id, admin.id, note)) ? "canceled" : "failed");
+  if (!(await cancelInvoice(id, admin.id, note))) back(id, "failed");
+  back(id, "canceled", "credit-note");
 }
 
 export async function refundInvoiceAction(form: FormData) {
@@ -80,7 +81,8 @@ export async function refundInvoiceAction(form: FormData) {
     console.error("[invoice] refund failed", error);
     back(id, "refund-incomplete");
   }
-  back(id, done ? "refunded" : "failed");
+  if (!done) back(id, "failed");
+  back(id, "refunded", "credit-note");
 }
 
 async function emailReceipt(orderId: string): Promise<boolean> {

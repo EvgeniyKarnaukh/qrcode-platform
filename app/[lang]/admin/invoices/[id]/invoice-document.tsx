@@ -4,8 +4,19 @@ import type { BankInvoice } from "@/modules/billing/server";
 import { format } from "@/modules/i18n";
 import { countryName, formatMoney, formatReceiptDate } from "@/modules/notifications";
 
-/** The invoice the customer gets, as a printable page. English only for now. */
-export function InvoiceDocument({ invoice, bank, t }: { invoice: BankInvoice; bank: string[]; t: AdminInvoiceMessages["document"] }) {
+/** The invoice the customer gets, or its credit note, as a printable page. English only for now. */
+export function InvoiceDocument({
+  invoice,
+  bank,
+  t,
+  creditNote,
+}: {
+  invoice: BankInvoice;
+  bank: string[];
+  t: AdminInvoiceMessages["document"];
+  /** Prints the credit note that takes this invoice back instead of the invoice itself. */
+  creditNote?: { note: NonNullable<BankInvoice["creditNote"]>; t: AdminInvoiceMessages["creditNote"] };
+}) {
   const { buyer } = invoice;
   const money = (cents: number) => formatMoney(cents, invoice.currency, "en");
   // A tender price per code can have fractions of a cent, so the unit price keeps up to four decimals.
@@ -13,12 +24,22 @@ export function InvoiceDocument({ invoice, bank, t }: { invoice: BankInvoice; ba
     invoice.net / 100 / invoice.codes,
   );
   const codes = invoice.codes.toLocaleString("en");
-  const canceled = invoice.status === "canceled";
+  const canceled = !creditNote && invoice.status === "canceled";
+  const warning = canceled ? t.canceled : invoice.livemode ? null : creditNote ? creditNote.t.test : t.test;
   const waiting = invoice.status === "open" || invoice.status === "overdue";
   const facts = [
-    [t.number, invoice.number],
-    [t.issued, formatReceiptDate(invoice.issuedAt, "en")],
-    [t.due, formatReceiptDate(`${invoice.dueOn}T12:00:00Z`, "en")],
+    ...(creditNote
+      ? [
+          [creditNote.t.number, creditNote.note.number],
+          [t.issued, formatReceiptDate(creditNote.note.issuedAt, "en")],
+          [creditNote.t.forInvoice, invoice.number],
+          [creditNote.t.invoiceDate, formatReceiptDate(invoice.issuedAt, "en")],
+        ]
+      : [
+          [t.number, invoice.number],
+          [t.issued, formatReceiptDate(invoice.issuedAt, "en")],
+          [t.due, formatReceiptDate(`${invoice.dueOn}T12:00:00Z`, "en")],
+        ]),
     ...(buyer.reference ? [[t.reference, buyer.reference]] : []),
   ];
   const buyerLines = [buyer.name, ...buyer.address, countryName(buyer.country, "en"), buyer.email, buyer.taxId ? format(t.vatNumber, { number: buyer.taxId }) : null];
@@ -26,16 +47,16 @@ export function InvoiceDocument({ invoice, bank, t }: { invoice: BankInvoice; ba
 
   return (
     <article
-      data-testid="invoice-document"
+      data-testid={creditNote ? "credit-note-document" : "invoice-document"}
       data-status={invoice.status}
       className="flex w-full max-w-[860px] flex-col gap-8 rounded-card border border-line bg-surface p-6 sm:p-10 print:max-w-none print:border-0 print:p-0"
     >
       <header className="flex flex-wrap items-start justify-between gap-4">
-        <h2 className="font-display text-3xl font-semibold">{t.title}</h2>
-        {invoice.status === "paid" ? <p className="rounded-full bg-evergreen-soft px-3 py-1 text-sm font-semibold text-evergreen-deep">{t.paid}</p> : null}
+        <h2 className="font-display text-3xl font-semibold">{creditNote ? creditNote.t.title : t.title}</h2>
+        {!creditNote && invoice.status === "paid" ? <p className="rounded-full bg-evergreen-soft px-3 py-1 text-sm font-semibold text-evergreen-deep">{t.paid}</p> : null}
       </header>
-      {canceled || !invoice.livemode ? (
-        <p className="rounded-control bg-alert-soft px-4 py-2 text-sm font-semibold text-alert">{canceled ? t.canceled : t.test}</p>
+      {warning ? (
+        <p className="rounded-control bg-alert-soft px-4 py-2 text-sm font-semibold text-alert">{warning}</p>
       ) : null}
       <dl className="grid grid-cols-2 gap-6 sm:grid-cols-4">
         {facts.map(([label, value]) => (
@@ -56,7 +77,7 @@ export function InvoiceDocument({ invoice, bank, t }: { invoice: BankInvoice; ba
               <th>{t.item}</th>
               <th>{t.quantity}</th>
               <th>{t.unitPrice}</th>
-              <th>{t.amount}</th>
+              <th>{creditNote ? creditNote.t.amount : t.amount}</th>
             </tr>
           </thead>
           <tbody>
@@ -75,7 +96,7 @@ export function InvoiceDocument({ invoice, bank, t }: { invoice: BankInvoice; ba
               <td>{money(invoice.vat)}</td>
             </tr>
             <tr className="border-t border-line font-semibold">
-              <td colSpan={3}>{t.total}</td>
+              <td colSpan={3}>{creditNote ? creditNote.t.total : t.total}</td>
               <td data-testid="invoice-document-total">{money(invoice.total)}</td>
             </tr>
           </tbody>
@@ -93,6 +114,7 @@ export function InvoiceDocument({ invoice, bank, t }: { invoice: BankInvoice; ba
       ) : null}
       <footer className="flex flex-col gap-1 text-sm text-muted">
         {waiting ? <p>{format(t.delivery, { count: codes, email: buyer.email })}</p> : null}
+        {creditNote ? <p className="text-base text-ink">{format(creditNote.t.reason, { reason: creditNote.note.reason })}</p> : null}
         <p>{format(t.terms, { url: `${SELLER.website}/terms` })}</p>
       </footer>
     </article>
