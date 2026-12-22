@@ -14,7 +14,7 @@ const fr = {
   },
   "packs": {
     "title": "Codes permanents, paiement unique",
-    "once": "once",
+    "once": "une fois",
     "singleName": "Un code",
     "singleAudience": "Pour un seul menu, signez ou flyer",
     "buySingle": "Acheter un code",
@@ -37,7 +37,7 @@ const fr = {
     "periodGroup": "Âme de facturation",
     "monthly": "Mensuel",
     "yearly": "Annuel, 2 mois gratuit",
-    "from": "from",
+    "from": "à partir de",
     "perMonth": "par mois",
     "perYear": "par année",
     "orPerMonth": "ou {price} par mois",
