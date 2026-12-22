@@ -19,7 +19,7 @@ test("splitLocale treats unknown prefixes as English paths", () => {
 });
 
 test("hreflang alternates include x-default", () => {
-  assert.deepEqual(languageAlternates("/pricing"), { en: "/pricing", de: "/de/pricing", fr: "/fr/pricing", es: "/es/pricing", it: "/it/pricing", "x-default": "/pricing" });
+  assert.deepEqual(languageAlternates("/pricing"), { en: "/pricing", de: "/de/pricing", fr: "/fr/pricing", es: "/es/pricing", it: "/it/pricing", pt: "/pt/pricing", "x-default": "/pricing" });
 });
 
 test("format fills placeholders and keeps unknown ones visible", () => {
@@ -38,6 +38,7 @@ test("plural picks the form by count", () => {
 test("prices drop cents only when whole", () => {
   assert.equal(formatPrice("en", 2900), "€29");
   assert.equal(formatPrice("en", 1990), "€19.90");
+  assert.equal(formatPrice("pt", 2900).replace(/\s/g, " "), "29 €");
 });
 
 test("a partial translation falls back to English key by key", () => {
