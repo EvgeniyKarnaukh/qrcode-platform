@@ -287,6 +287,9 @@ const es = {
     title: "Estilos de marca | Lifetime QR Code",
     description: "Gestione los estilos de marca guardados para los códigos QR de su cuenta.",
   },
+  "/dashboard/team": { title: "Equipo | Lifetime QR Code", description: "Gestione los miembros del equipo de su cuenta." },
+  "/dashboard/clients": { title: "Clientes | Lifetime QR Code", description: "Gestione los espacios de clientes de su cuenta." },
+  "/dashboard/clients/[id]": { title: "Informe para el cliente | Lifetime QR Code", description: "Consulte los códigos y los escaneos del espacio de un cliente." },
 };
 
 export default es;
