@@ -3,6 +3,8 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { getCurrentUser } from "@/modules/auth/server";
+import { getAccountContext, hasPermission } from "@/modules/workspaces/server";
+import teamCopy from "@/messages/dashboard-team";
 import { creditBalance } from "@/modules/billing/server";
 import { finishCodesPaidWithCredits } from "@/modules/bulk/server";
 import { formatParts, plural, type Locale } from "@/modules/i18n";
@@ -23,9 +25,7 @@ export default async function BulkPage({ searchParams }: PageProps<"/[lang]/dash
         <Link href={to("/dashboard")} className={navLinkClass}>
           {t.nav.myCodes}
         </Link>
-        <Link href={to("/packs")} className={navLinkClass}>
-          {t.nav.buyPack}
-        </Link>
+        <Suspense><BuyPackLink /></Suspense>
       </SiteHeader>
       <main className="mx-auto flex w-full max-w-[860px] flex-col gap-6 px-6 py-12">
         <h1 className="font-display text-4xl font-semibold">{t.bulk.title}</h1>
@@ -36,6 +36,13 @@ export default async function BulkPage({ searchParams }: PageProps<"/[lang]/dash
       <SiteFooter />
     </div>
   );
+}
+
+async function BuyPackLink() {
+  const [user, t, to] = await Promise.all([getCurrentUser(), getMessages(messages), getHref()]);
+  if (!user) return null;
+  const account = await getAccountContext(user.id, user.email);
+  return account.isOwner ? <Link href={to("/packs")} className={navLinkClass}>{t.nav.buyPack}</Link> : null;
 }
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -53,9 +60,12 @@ async function Content({
 }) {
   const user = await getCurrentUser();
   if (!user) redirect(`${to("/login")}?next=${encodeURIComponent(to("/dashboard/bulk"))}`);
+  const account = await getAccountContext(user.id, user.email);
+  const team = await getMessages(teamCopy);
+  if (!hasPermission(account, "codes.create")) return <p data-testid="bulk-not-allowed" role="alert">{team.notAllowed}</p>;
   const { batch, made } = await searchParams;
-  await finishCodesPaidWithCredits(user.id);
-  const balance = await creditBalance(user.id);
+  await finishCodesPaidWithCredits(account.accountId);
+  const balance = await creditBalance(account.accountId);
   const batchId = typeof batch === "string" && UUID.test(batch) ? batch : null;
   const madeCount = Number(typeof made === "string" ? made : 0) || 0;
 
@@ -81,7 +91,7 @@ async function Content({
       <p className={`rounded-control px-4 py-3 ${balance > 0 ? "bg-evergreen-soft text-evergreen-ink" : "bg-alert-soft text-ink"}`}>
         {balance > 0
           ? plural(locale, balance, t.balance)
-          : formatParts(t.noCredits, {
+          : !account.isOwner ? team.noCredits : formatParts(t.noCredits, {
               link: (
                 <Link key="link" href={to("/packs")} className="font-semibold underline underline-offset-4">
                   {t.buyLink}
@@ -91,7 +101,7 @@ async function Content({
       </p>
 
       <div className="rounded-card border border-line bg-surface p-6 sm:p-8">
-        <BulkForm balance={balance} locale={locale} t={t.form} />
+        <BulkForm balance={balance} locale={locale} t={t.form} notAllowed={team.notAllowed} />
       </div>
     </>
   );
