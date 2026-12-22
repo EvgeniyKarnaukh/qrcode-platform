@@ -57,6 +57,11 @@ const es = {
   "unsubscribeConfirm": "¿Detener los correos electrónicos de escaneo semanal para esta cuenta?",
   "unsubscribeButton": "Detenga los correos electrónicos semanales",
   "unsubscribeDone": "Hecho. Ya no recibirás correos electrónicos de escaneo semanal. Puedes volver a encenderlos en tu panel.",
-  "unsubscribeInvalid": "Este enlace no es válido. Inicie sesión para cambiar la configuración de tu correo electrónico."
+  "unsubscribeInvalid": "Este enlace no es válido. Inicie sesión para cambiar la configuración de tu correo electrónico.",
+  "advancedNote": "Los periodos más largos, las comparaciones y las descargas de escaneos diarios están incluidos en Business y Agency.",
+  "seePlans": "Ver planes",
+  "dailyCsv": "Descargar escaneos diarios (CSV)",
+  "previousPeriod": "Periodo anterior: {total}",
+  "changePercent": "Variación del {change}%",
 };
 export default es;

@@ -6,6 +6,13 @@ const it = {
   csvHint: "Il CSV si apre in Excel o Google Sheets. Il JSON include anche i tuoi ordini.",
   signIn: "Prima accedi",
   unknownFormat: "Formato sconosciuto. Usa csv o json.",
+  "fullNote": "L’esportazione della cronologia delle scansioni è inclusa in Business e Agency.",
+  "seePlans": "Vedi i piani",
+  "fullHint": "Il JSON include anche tutta la cronologia giornaliera delle scansioni registrate.",
+  "scansCsv": "Scarica cronologia delle scansioni (CSV)",
+  "teamTitle": "Dati dell’account",
+  "teamText": "Scarica i codici di questo account. Solo il titolare può esportare gli ordini.",
+  "teamHint": "Il CSV si apre in Excel o Google Sheets.",
 };
 
 export default it;

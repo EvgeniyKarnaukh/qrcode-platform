@@ -57,6 +57,11 @@ const de = {
   "unsubscribeConfirm": "Stoppen Sie die wöchentlichen Scan-E-Mails für dieses Konto?",
   "unsubscribeButton": "Stoppen Sie wöchentliche E-Mails",
   "unsubscribeDone": "Fertig. Sie erhalten keine wöchentlichen Scan-E-Mails mehr. Sie können sie in Ihrem Dashboard wieder einschalten.",
-  "unsubscribeInvalid": "Dieser Link ist nicht gültig. Melden Sie sich an, um Ihre E-Mail-Einstellungen zu ändern."
+  "unsubscribeInvalid": "Dieser Link ist nicht gültig. Melden Sie sich an, um Ihre E-Mail-Einstellungen zu ändern.",
+  "advancedNote": "Längere Zeiträume, Vergleiche und Downloads täglicher Scans sind in Business und Agency enthalten.",
+  "seePlans": "Tarife ansehen",
+  "dailyCsv": "Tägliche Scans herunterladen (CSV)",
+  "previousPeriod": "Vorheriger Zeitraum: {total}",
+  "changePercent": "{change}% Veränderung",
 };
 export default de;

@@ -283,7 +283,8 @@ const fr = {
   "/[...missing]": {
     "title": "Page introuvable | Lifetime QR Code",
     "description": "La page demandée est introuvable. Retournez au générateur de QR codes gratuit."
-  }
+  },
+  "/dashboard/brand-kits": {"title": "Chartes graphiques | Lifetime QR Code", "description": "Gérez les chartes graphiques QR code enregistrées dans votre compte."},
 };
 
 export default fr;
