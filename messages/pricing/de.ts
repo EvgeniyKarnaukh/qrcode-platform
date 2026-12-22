@@ -1,194 +1,178 @@
 const de = {
-  "meta": {
-    "title": "Preise: dauerhafte QR-Codes ab 29 € einmalig, ohne Abo | Lifetime QR Code",
-    "description": "Ein dauerhafter dynamischer QR-Code für 29 €, Pakete von 10 und 50 und Pläne für Teams. Einmal bezahlen, den Link jederzeit bearbeiten, und es funktioniert weiter, auch wenn Sie uns nicht mehr bezahlen. Die Preise beinhalten MwSt.."
+  meta: {
+    title: "Preise: dauerhafte QR-Codes ab 29 € einmalig, ohne Abo | Lifetime QR Code",
+    description:
+      "Ein dauerhafter dynamischer QR-Code für 29 €, Pakete mit 10 und 50 Codes und Tarife für Teams. Einmal zahlen, den Link jederzeit ändern. Der Code funktioniert auch dann weiter, wenn Sie uns nichts mehr bezahlen. Preise inkl. MwSt.",
   },
-  "nav": {
-    "pricing": "Preise",
-    "freeGenerator": "Freier Generator",
-    "myCodes": "Meine Codes"
+  nav: { pricing: "Preise", freeGenerator: "Kostenloser Generator", myCodes: "Meine Codes" },
+  hero: {
+    title: "Einmal zahlen. Funktioniert für immer.",
+    lead: "Jeder bezahlte Code leitet dauerhaft weiter, auch wenn Sie uns nie wieder etwas bezahlen. Preise inkl. MwSt.",
   },
-  "hero": {
-    "title": "Bezahlen Sie einmal. Es funktioniert für immer.",
-    "lead": "Jeder bezahlte Code leitet lebenslang weiter, auch wenn Sie uns nie wieder bezahlen. Die Preise beinhalten MwSt.."
+  packs: {
+    title: "Dauerhafte Codes, einmalige Zahlung",
+    once: "einmalig",
+    singleName: "Ein Code",
+    singleAudience: "Für eine Speisekarte, ein Schild oder einen Flyer",
+    buySingle: "Einen Code kaufen",
+    packName: "Paket mit {count} Codes",
+    pack10Note: "19,90 € pro Code, 31 % sparen",
+    pack50Note: "13,80 € pro Code, 52 % sparen",
+    featuredBadge: "Ideal für kleine Unternehmen",
+    buyPack: "{count} Codes kaufen",
+    comingSoon: "Noch nicht verfügbar",
+    included: [
+      "Link nach dem Druck jederzeit ändern",
+      "PNG und SVG herunterladen",
+      "Nie eine monatliche Gebühr",
+      "Läuft nie ab, wird nie pausiert",
+    ],
   },
-  "packs": {
-    "title": "Permanente Codes, einmalige Zahlung",
-    "once": "einmalig",
-    "singleName": "Ein Code",
-    "singleAudience": "Für ein einzelnes Menü, Zeichen oder Flyer",
-    "buySingle": "Kaufen Sie einen Code",
-    "packName": "Packung mit {count}",
-    "pack10Note": "19,90 € pro Code, sparen Sie 31%",
-    "pack50Note": "13,80 € pro Code, sparen Sie 52%",
-    "featuredBadge": "Am besten für kleine Unternehmen",
-    "buyPack": "Kaufen {count} Codes",
-    "comingSoon": "Noch nicht verfügbar",
-    "included": [
-      "Bearbeiten Sie den Link jederzeit nach dem Drucken",
-      "Download PNG und SVG",
-      "Keine monatliche Gebühr, niemals",
-      "Verfällt nie, nie pausiert"
-    ]
-  },
-  "subs": {
-    "title": "Für Teams und Agenturen",
-    "lead": "Wählen Sie einen Tarif für zusätzliche Funktionen und dauerhafte QR-Codes. Wenn Sie kündigen, funktionieren alle erstellten Codes weiter und ungenutztes Guthaben bleibt erhalten. Nur die Tarif-Funktionen entfallen.",
-    "periodGroup": "Abrechnungszeitraum",
-    "monthly": "Monatlich",
-    "yearly": "Jährlich, 2 Monate gratis",
-    "from": "ab",
-    "perMonth": "pro Monat",
-    "perYear": "pro Jahr",
-    "orPerMonth": "oder {price} pro Monat",
-    "orPerYear": "oder {price} pro Jahr",
-    "talkToUs": "Sprechen Sie mit uns",
-    "business": {
-      "name": "Business",
-      "audience": "Für eine Firma mit vielen Codes"
-    },
-    "agency": {
-      "name": "Agency",
-      "audience": "Für Studios, die Client-Codes verwalten"
-    },
-    "partner": {
-      "name": "Partner",
-      "audience": "Für Druckereien, Schilderhersteller und Marken",
-      "features": [
-        "API für Volumen",
-        "Codes unter Ihrer Marke",
-        "Service Level Vereinbarung",
-        "Vertrag und Rechnungsstellung"
-      ]
-    },
-    "creditsNote": "Guthaben wird bei Zahlung einer Rechnung hinzugefügt. Bei jährlicher Abrechnung erhalten Sie das Guthaben für das gesamte Jahr auf einmal. Ungenutztes Guthaben verfällt nie. Eine Rechnung über 0 € bringt kein Guthaben.",
-    "features": {
-      "included": {
-        "one": "{count} neuer dauerhafter QR-Code pro Monat, der Ihnen bleibt",
-        "other": "{count} neue dauerhafte QR-Codes pro Monat, die Ihnen bleiben"
+  subs: {
+    title: "Für Teams und Agenturen",
+    lead: "Wählen Sie einen Tarif mit Werkzeugen und dauerhaften Codes. Wenn Sie kündigen, funktionieren alle erstellten Codes weiter und ungenutztes Guthaben bleibt Ihnen erhalten. Nur die Werkzeuge des Tarifs entfallen.",
+    periodGroup: "Abrechnungszeitraum",
+    monthly: "Monatlich",
+    yearly: "Jährlich, 2 Monate gratis",
+    from: "ab",
+    perMonth: "pro Monat",
+    perYear: "pro Jahr",
+    orPerMonth: "oder {price} pro Monat",
+    orPerYear: "oder {price} pro Jahr",
+    talkToUs: "Sprechen Sie mit uns",
+    creditsNote: "Guthaben wird gutgeschrieben, sobald eine Rechnung bezahlt ist. Bei jährlicher Zahlung erhalten Sie das Guthaben für das ganze Jahr auf einmal. Ungenutztes Guthaben verfällt nie. Eine Rechnung über null Euro bringt kein Guthaben.",
+    features: {
+      included: {
+        one: "Jeden Monat {count} neuer dauerhafter Code, der Ihnen bleibt",
+        other: "Jeden Monat {count} neue dauerhafte Codes, die Ihnen bleiben",
       },
-      "bulk": "Codes gesammelt aus einer Tabelle erstellen",
-      "api": "{count} API-Anfragen pro Tag",
-      "teamSeats": "Bis zu {count} Personen einschließlich des Inhabers",
-      "clients": "Bis zu {count} Kundenbereiche",
-      "brandKits": "Bis zu {count} gespeicherte Markenkits",
-      "stats": "Erweiterte Scan-Statistiken",
-      "fullExport": "Vollständiger Export der Scan-Daten",
-      "clientReports": "Kundenfertige Scan-Berichte",
-      "customDomain": "Eigene Domain für Ihre Codes",
-      "whiteLabel": "White-Label-Domain",
-      "comingSoon": "{feature} – demnächst verfügbar",
-      "coming2027": "{feature} – ab 2027 geplant"
-    }
-  },
-  "waitlist": {
-    "title": "Warteliste für Partner",
-    "lead": "Hinterlassen Sie Ihre geschäftliche E-Mail-Adresse, wenn Sie Interesse an einem Partner-Vertrag haben. Wir schreiben Ihnen einmal dazu und senden keine weiteren E-Mails.",
-    "plan": "Plan",
-    "planLabels": {
-      "pack_10": "Packung mit 10 Codes",
-      "pack_50": "Packung mit 50 Codes",
-      "business": "Business",
-      "agency": "Agency",
-      "partner": "Partner"
+      bulk: "Viele Codes auf einmal aus einer Tabelle erstellen",
+      api: "{count} API-Anfragen pro Tag",
+      teamSeats: "Bis zu {count} Personen, einschließlich Inhaber",
+      clients: "Bis zu {count} Kundenbereiche",
+      brandKits: "Bis zu {count} gespeicherte Markenstile",
+      stats: "Erweiterte Scan-Statistik",
+      fullExport: "Vollständiger Export der Scan-Daten",
+      clientReports: "Fertige Scan-Berichte für Ihre Kunden",
+      customDomain: "Ihre eigene Domain auf Ihren Codes",
+      whiteLabel: "White-Label-Domain",
+      comingSoon: "{feature} — demnächst",
+      coming2027: "{feature} — kommt 2027",
     },
-    "email": "E-Mail arbeiten",
-    "company": "Unternehmen",
-    "optional": "(optional)",
-    "privacyLink": "Datenschutzhinweis",
-    "submit": "Nehmen Sie an der Warteliste teil",
-    "submitting": "Sparen...",
-    "joinedTitle": "Sie sind auf der Liste",
-    "joinedText": "Wir schreiben an {email} zum Tarif {plan}. Sie können jederzeit die Löschung Ihrer Daten verlangen.",
-    "errors": {
-      "email": "Überprüfen Sie die E-Mail-Adresse, wie anna@yourcafe.com",
-      "plan": "Wählen Sie den Plan, den Sie interessieren.",
-      "company-too-long": "Verwenden Sie einen kürzeren Firmennamen mit bis zu 120 Zeichen.",
-      "failed": "Das konnten wir jetzt nicht retten. Bitte versuchen Sie es in einer Minute erneut."
+    business: {
+      name: "Business",
+      audience: "Für ein Unternehmen mit vielen Codes",
     },
-    "privacy": "Wir speichern Ihre E-Mail-Adresse nur dafür. Lesen Sie unsere {notice}."
+    agency: {
+      name: "Agency",
+      audience: "Für Studios, die Codes für Kunden verwalten",
+    },
+    partner: {
+      name: "Partner",
+      audience: "Für Druckereien, Schilderhersteller und Marken",
+      features: ["API für große Mengen", "Codes unter Ihrer Marke", "Service-Level-Vereinbarung", "Vertrag und Rechnung"],
+    },
   },
-  "promise": {
-    "title": "Ihr QR Code wird nie aufhören zu funktionieren. Auch wenn Sie aufhören, uns zu bezahlen.",
-    "text": "Ein bezahlter Code stoppt nur, wenn er für Betrug verwendet wird oder die Zahlung zurückerstattet oder umstritten wird.",
-    "rulesLink": "Lesen Sie die 10 Regeln, an die wir uns halten"
+  waitlist: {
+    title: "Warteliste für Partner",
+    lead: "Interessieren Sie sich für einen Partner-Vertrag? Hinterlassen Sie Ihre geschäftliche E-Mail-Adresse. Wir schreiben Ihnen dazu genau einmal, sonst nichts.",
+    plan: "Tarif",
+    planLabels: {
+      pack_10: "Paket mit 10 Codes",
+      pack_50: "Paket mit 50 Codes",
+      business: "Business",
+      agency: "Agency",
+      partner: "Partner",
+    },
+    email: "Geschäftliche E-Mail-Adresse",
+    company: "Firma",
+    optional: "(optional)",
+    privacy: "Wir speichern Ihre E-Mail-Adresse nur dafür. Siehe {notice}.",
+    privacyLink: "Datenschutzhinweise",
+    submit: "Auf die Warteliste",
+    submitting: "Wird gespeichert…",
+    joinedTitle: "Sie stehen auf der Liste",
+    joinedText: "Wir schreiben an {email} zum Thema {plan}. Sie können sich jederzeit von der Liste streichen lassen.",
+    errors: {
+      email: "Prüfen Sie die E-Mail-Adresse, zum Beispiel anna@yourcafe.com",
+      plan: "Wählen Sie den Tarif, der Sie interessiert.",
+      "company-too-long": "Bitte kürzen Sie den Firmennamen auf höchstens 120 Zeichen.",
+      failed: "Das konnten wir gerade nicht speichern. Bitte versuchen Sie es in einer Minute noch einmal.",
+    },
   },
-  "faq": {
-    "title": "Preisfragen",
-    "items": [
+  checkout: {
+    subscribe: "Abonnieren",
+    opening: "Sichere Zahlung wird geöffnet…",
+    consent: "Ich akzeptiere die {terms} und die {refund}. Mein Tarif soll sofort beginnen. Wenn ich innerhalb von 14 Tagen widerrufe, zahle ich nur für die genutzten Tage.",
+    terms: "AGB",
+    refund: "Rückerstattungsrichtlinie",
+    canceled: "Die Zahlung wurde abgebrochen. Sie können jederzeit neu beginnen.",
+    errors: {
+      plan: "Wählen Sie einen gültigen Tarif und Abrechnungszeitraum.",
+      consent: "Bitte akzeptieren Sie die AGB und die Rückerstattungsrichtlinie und verlangen Sie den sofortigen Beginn.",
+      "checkout-failed": "Die sichere Zahlung ließ sich nicht öffnen. Bitte versuchen Sie es in einer Minute noch einmal.",
+    },
+  },
+  done: {
+    title: "Details zu Ihrem Abo",
+    processingTitle: "Ihr Abo wird noch verarbeitet",
+    processingBody: "Laden Sie die Seite in einer Minute neu, um es erneut zu prüfen. Wenn Sie nicht bezahlt haben, gehen Sie zurück zu den Preisen.",
+    checkAgain: "Erneut prüfen",
+    back: "Zurück zu den Preisen",
+    goToCodes: "Zu meinen Codes",
+    signInNote: "Melden Sie sich mit der E-Mail-Adresse an, die Sie beim Bezahlen verwendet haben.",
+    confirming: "Ihr Abo wird geprüft…",
+  },
+  subscription: {
+    title: "Abonnement",
+    plan: "Tarif",
+    period: "Abrechnungszeitraum",
+    status: "Status",
+    periods: {
+      monthly: "Monatlich",
+      yearly: "Jährlich",
+    },
+    renews: "Nächste Verlängerung",
+    ends: "Endet am",
+    periodEnd: "Ende des Abrechnungszeitraums",
+    dateUnavailable: "Noch nicht verfügbar",
+    manage: "Verwalten oder kündigen",
+    opening: "Abrechnungsportal wird geöffnet…",
+    pastDue: "Ihre letzte Zahlung ist fehlgeschlagen. Aktualisieren Sie Ihre Karte im Abrechnungsportal.",
+    promise: "Eine Kündigung stoppt niemals einen Code. Ungenutztes Guthaben bleibt Ihnen erhalten. Nur die Werkzeuge des Tarifs entfallen.",
+    statuses: {
+      active: "Aktiv",
+      trialing: "Testphase",
+      past_due: "Zahlung überfällig",
+      canceled: "Gekündigt",
+      incomplete: "Zahlung ausstehend",
+      incomplete_expired: "Zahlungsvorgang abgelaufen",
+      unpaid: "Unbezahlt",
+      paused: "Pausiert",
+      unknown: "Status nicht verfügbar",
+    },
+    errors: {
+      "sign-in": "Bitte melden Sie sich erneut an, um Ihr Abo zu verwalten.",
+      failed: "Das Abrechnungsportal ließ sich nicht öffnen. Bitte versuchen Sie es noch einmal.",
+    },
+  },
+  promise: {
+    title: "Ihr QR-Code funktioniert für immer. Auch wenn Sie uns nichts mehr bezahlen.",
+    text: "Ein bezahlter Code stoppt nur, wenn er für Betrug genutzt, die Zahlung erstattet oder die Zahlung angefochten wird.",
+    rulesLink: "Lesen Sie die 10 Regeln, an die wir uns halten",
+  },
+  faq: {
+    title: "Fragen zu den Preisen",
+    items: [
+      { q: "Verfallen ungenutzte Codes aus einem Paket?", a: "Nein. Nutzen Sie sie, wann Sie möchten. Jeder erstellte Code funktioniert für immer." },
+      { q: "Erhalte ich eine Rechnung mit ausgewiesener MwSt.?", a: "Ja. Geben Sie beim Bezahlen Ihre Firma und Ihre USt-IdNr. an, dann stehen beide auf dem Beleg." },
       {
-        "q": "Verfallen Codes aus einem Paket, wenn sie unbenutzt sind?",
-        "a": "Nein. Verwenden Sie sie, wann immer Sie möchten. Jeder Code, den Sie erstellen, arbeitet weiter für das Leben."
+        q: "Was passiert, wenn ich ein Abo kündige?",
+        a: "Alle Codes funktionieren weiter, und Sie können ihren Inhalt weiterhin ändern. Ungenutztes Guthaben bleibt Ihnen erhalten. Nur die Werkzeuge des Abos entfallen.",
       },
-      {
-        "q": "Kann ich eine Rechnung mit MwSt. erhalten?",
-        "a": "Ja. Fügen Sie Ihren Firmennamen und MwSt. Nummer an der Kasse hinzu und die Quittung zeigt sie an."
-      },
-      {
-        "q": "Was passiert, wenn ich ein Abonnement kündige?",
-        "a": "Alle Codes funktionieren weiter und Sie können ihre Inhalte weiterhin ändern. Ungenutztes Guthaben bleibt erhalten. Nur die Tarif-Funktionen entfallen."
-      },
-      {
-        "q": "Wie funktionieren Business- und Agency-Abonnements?",
-        "a": "Wählen Sie eine monatliche oder jährliche Abrechnung und abonnieren Sie oben. Guthaben für dauerhafte Codes erhalten Sie bei der Zahlung. Kündigen oder ändern Sie Ihren Tarif im Dashboard; Ihre Codes und ungenutztes Guthaben bleiben Ihnen erhalten."
-      }
-    ]
+      { q: "Wie funktionieren die Abos Business und Agency?", a: "Wählen Sie monatliche oder jährliche Zahlung und schließen Sie das Abo oben ab. Das enthaltene Guthaben für dauerhafte Codes wird mit der Zahlung gutgeschrieben. Kündigen oder wechseln können Sie im Dashboard. Ihre Codes und Ihr ungenutztes Guthaben bleiben Ihnen erhalten." },
+    ],
   },
-  "checkout": {
-    "subscribe": "Abonnieren",
-    "opening": "Sichere Zahlungsseite wird geöffnet…",
-    "consent": "Ich akzeptiere die {terms} und die {refund}. Starten Sie meinen Tarif sofort; wenn ich innerhalb von 14 Tagen widerrufe, bezahle ich nur die genutzten Tage.",
-    "terms": "AGB",
-    "refund": "Erstattungsrichtlinie",
-    "canceled": "Der Bezahlvorgang wurde abgebrochen. Sie können ihn jederzeit erneut starten.",
-    "errors": {
-      "plan": "Wählen Sie einen gültigen Tarif und Abrechnungszeitraum.",
-      "consent": "Akzeptieren Sie die AGB und die Erstattungsrichtlinie und fordern Sie den sofortigen Beginn an.",
-      "checkout-failed": "Die sichere Zahlungsseite konnte nicht geöffnet werden. Bitte versuchen Sie es in einer Minute erneut."
-    }
-  },
-  "done": {
-    "title": "Ihre Abonnementdetails",
-    "processingTitle": "Ihr Abonnement wird noch bearbeitet",
-    "processingBody": "Aktualisieren Sie die Seite in einer Minute. Falls Sie die Zahlung nicht abgeschlossen haben, gehen Sie zurück zur Preisübersicht.",
-    "checkAgain": "Erneut prüfen",
-    "back": "Zurück zu den Preisen",
-    "goToCodes": "Zu meinen Codes",
-    "signInNote": "Melden Sie sich mit der E-Mail-Adresse an, die Sie bei der Zahlung verwendet haben.",
-    "confirming": "Ihr Abonnement wird geprüft…"
-  },
-  "subscription": {
-    "title": "Abonnement",
-    "plan": "Tarif",
-    "period": "Abrechnungszeitraum",
-    "status": "Status",
-    "periods": {
-      "monthly": "Monatlich",
-      "yearly": "Jährlich"
-    },
-    "renews": "Nächste Verlängerung",
-    "ends": "Endet am",
-    "periodEnd": "Ende des Abrechnungszeitraums",
-    "dateUnavailable": "Noch nicht verfügbar",
-    "manage": "Verwalten oder kündigen",
-    "opening": "Abrechnungsportal wird geöffnet…",
-    "pastDue": "Ihre letzte Zahlung ist fehlgeschlagen. Aktualisieren Sie Ihre Zahlungskarte im Abrechnungsportal.",
-    "promise": "Eine Kündigung stoppt keinen Code. Ungenutztes Guthaben bleibt Ihnen erhalten; nur die Tarif-Funktionen entfallen.",
-    "statuses": {
-      "active": "Aktiv",
-      "trialing": "Testzeitraum",
-      "past_due": "Zahlung überfällig",
-      "canceled": "Gekündigt",
-      "incomplete": "Zahlung ausstehend",
-      "incomplete_expired": "Bezahlvorgang abgelaufen",
-      "unpaid": "Unbezahlt",
-      "paused": "Pausiert",
-      "unknown": "Status nicht verfügbar"
-    },
-    "errors": {
-      "sign-in": "Melden Sie sich erneut an, um Ihr Abonnement zu verwalten.",
-      "failed": "Das Abrechnungsportal konnte nicht geöffnet werden. Bitte versuchen Sie es erneut."
-    }
-  }
 };
+
 export default de;

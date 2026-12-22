@@ -8,7 +8,8 @@ import packsCatalog from "@/messages/packs";
 import faqCatalog from "@/messages/faq";
 import { HELP_SLUGS } from "@/messages/help";
 import { SKUS, PACK_SKUS, type Sku } from "@/modules/billing";
-import { format, formatPrice, href, languageAlternates, LOCALES, type Catalog, type Locale, type Messages } from "@/modules/i18n";
+import { format, href, languageAlternates, LOCALES, type Catalog, type Locale, type Messages } from "@/modules/i18n";
+import { singlePrice } from "./price.ts";
 import { site } from "./site.ts";
 
 export const LANDING_PATHS = (Object.keys(landingCatalog.en.pages) as LandingSlug[]).map((slug) => `/${slug}` as const);
@@ -149,14 +150,14 @@ export async function pageGraph(locale: Locale, path: SeoPath, read: CatalogRead
   } else if (path === "/create") {
     const { create } = await read(siteCatalog);
     graph.push(productNode(locale, "permanent_single",
-      format(create.createTitle, { price: formatPrice(locale, SKUS.permanent_single.amount, "EUR") }), create.createPromise));
+      format(create.createTitle, { price: singlePrice(locale) }), create.createPromise));
   } else if (path === "/packs") {
     const t = await read(packsCatalog);
     graph.push(...PACK_SKUS.map((sku) => productNode(locale, sku, t.packs[sku].title, t.packs[sku].fit)));
   } else if ((LANDING_PATHS as readonly string[]).includes(path)) {
     const t = await read(landingCatalog);
     const content = t.pages[path.slice(1) as LandingSlug];
-    const fill = (text: string) => text.replaceAll("{price}", site.permanentPrice);
+    const fill = (text: string) => text.replaceAll("{price}", singlePrice(locale));
     graph.push(
       {
         "@type": "BreadcrumbList", "@id": `${url}#breadcrumbs`,
