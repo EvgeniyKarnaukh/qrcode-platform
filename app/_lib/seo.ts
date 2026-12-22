@@ -5,6 +5,8 @@ import landingCatalog, { type LandingSlug } from "@/messages/landing";
 import siteCatalog from "@/messages/site";
 import pricingCatalog from "@/messages/pricing";
 import packsCatalog from "@/messages/packs";
+import faqCatalog from "@/messages/faq";
+import { HELP_SLUGS } from "@/messages/help";
 import { SKUS, PACK_SKUS, type Sku } from "@/modules/billing";
 import { format, formatPrice, href, languageAlternates, LOCALES, type Catalog, type Locale, type Messages } from "@/modules/i18n";
 import { site } from "./site.ts";
@@ -12,7 +14,8 @@ import { site } from "./site.ts";
 export const LANDING_PATHS = (Object.keys(landingCatalog.en.pages) as LandingSlug[]).map((slug) => `/${slug}` as const);
 export const INDEXABLE_PATHS = [
   "/", "/create", "/pricing", "/packs", "/codex", "/developers", "/support",
-  "/terms", "/refund-policy", "/privacy", "/dpa", ...LANDING_PATHS,
+  "/terms", "/refund-policy", "/privacy", "/dpa", "/faq", "/help",
+  ...HELP_SLUGS.map((slug) => `/help/${slug}` as const), ...LANDING_PATHS,
 ] as const satisfies readonly SeoPath[];
 
 export function isIndexable(path: SeoPath): boolean {
@@ -132,6 +135,9 @@ export async function pageGraph(locale: Locale, path: SeoPath, read: CatalogRead
       applicationNode(url, site.brandName, description, true),
       faqNode(url, [{ q: home.freeQ, a: home.freeA }, { q: home.subQ, a: home.subA }, { q: home.moveQ, a: home.moveA }]),
     );
+  } else if (path === "/faq") {
+    const t = await read(faqCatalog);
+    graph.push(faqNode(url, Object.values(t.groups).flatMap((group) => group.items)));
   } else if (path === "/pricing") {
     const t = await read(pricingCatalog);
     graph.push(

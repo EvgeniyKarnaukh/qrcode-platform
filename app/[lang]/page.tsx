@@ -11,18 +11,20 @@ import siteMessages from "@/messages/site";
 import { format } from "@/modules/i18n";
 import codexMessages from "@/messages/codex";
 import codeStyle from "@/messages/code-style";
+import faqCatalog from "@/messages/faq";
 
 export function generateMetadata() {
   return seoMetadata("/");
 }
 
 export default async function Home() {
-  const [codex, generatorMessages, styleMessages, to, copy] = await Promise.all([
+  const [codex, generatorMessages, styleMessages, to, copy, faqCopy] = await Promise.all([
     getMessages(codexMessages),
     getMessages(generatorCatalog),
     getMessages(codeStyle),
     getHref(),
     getMessages(siteMessages),
+    getMessages(faqCatalog),
   ]);
   const h = copy.home;
   const uses = [
@@ -156,6 +158,7 @@ export default async function Home() {
                 <p className="mt-3 text-muted">{item.a}</p>
               </details>
             ))}
+            <Link data-testid="home-all-questions" href={to("/faq")} prefetch={false} className="mt-2 w-fit font-semibold text-evergreen-deep">{faqCopy.allQuestions}</Link>
           </div>
         </section>
       </main>

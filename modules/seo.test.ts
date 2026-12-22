@@ -28,6 +28,9 @@ const { default: catalog } = await import("../messages/seo/index.ts");
 const { default: landing } = await import("../messages/landing/index.ts");
 const { default: siteCopy } = await import("../messages/site/index.ts");
 const { default: pricing } = await import("../messages/pricing/index.ts");
+const { default: faq } = await import("../messages/faq/index.ts");
+const { default: help, HELP_SLUGS, isHelpSlug } = await import("../messages/help/index.ts");
+const { HELP_GROUPS, HELP_ACTIONS } = await import("../app/[lang]/help/articles.ts");
 const { LOCALES } = await import("./i18n/index.ts");
 const { SKUS } = await import("./billing/index.ts");
 const { default: robots } = await import("../app/robots.ts");
@@ -42,7 +45,9 @@ function pageRoutes(dir: string, prefix = ""): string[] {
 }
 
 test("all localized page routes have metadata entries and unique bounded title and description", async () => {
-  assert.deepEqual([...routes].sort(), pageRoutes(join(root, "app/[lang]")).sort());
+  const actualRoutes = pageRoutes(join(root, "app/[lang]")).flatMap((route) =>
+    route === "/help/[slug]" ? HELP_SLUGS.map((slug) => `/help/${slug}`) : [route]);
+  assert.deepEqual([...routes].sort(), actualRoutes.sort());
   for (const locale of LOCALES) {
     const copy = await catalog.load(locale);
     const titles = new Set<string>();
@@ -97,6 +102,7 @@ test("every page and language emits exactly the appropriate valid JSON-LD graph"
     const l = await landing.load(locale);
     const { home } = await siteCopy.load(locale);
     const p = await pricing.load(locale);
+    const f = await faq.load(locale);
     for (const path of routes) {
       const doc = await pageGraph(locale, path);
       if (!isIndexable(path)) { assert.equal(doc, null, path); continue; }
@@ -114,6 +120,7 @@ test("every page and language emits exactly the appropriate valid JSON-LD graph"
       const isLanding = (LANDING_PATHS as readonly string[]).includes(path);
       const required = ["WebPage"];
       if (path === "/") required.push("Organization", "SoftwareApplication", "FAQPage");
+      if (path === "/faq") required.push("FAQPage");
       if (path === "/create") required.push("Product");
       if (path === "/pricing") required.push("Product", "Product", "Product", "FAQPage");
       if (path === "/packs") required.push("Product", "Product");
@@ -147,6 +154,7 @@ test("every page and language emits exactly the appropriate valid JSON-LD graph"
           ]);
         } else if (node["@type"] === "FAQPage") {
           const questions = path === "/" ? [{ q: home.freeQ, a: home.freeA }, { q: home.subQ, a: home.subA }, { q: home.moveQ, a: home.moveA }]
+            : path === "/faq" ? Object.values(f.groups).flatMap((g) => g.items)
             : path === "/pricing" ? p.faq.items
             : l.pages[path.slice(1) as keyof typeof l.pages].faq.map(({ q, a }) => ({ q: q.replaceAll("{price}", "€29"), a: a.replaceAll("{price}", "€29") }));
           assert.ok(questions.length);
@@ -162,4 +170,31 @@ test("JSON-LD script escaping prevents closing the script element", () => {
   const encoded = serializeJsonLd(value);
   assert.ok(!encoded.includes("<"));
   assert.deepEqual(JSON.parse(encoded), value);
+});
+
+test("FAQ and help directory cover all locales and every article resolves to a real tool", async () => {
+  assert.equal(HELP_SLUGS.length, 20);
+  assert.deepEqual(Object.values(HELP_GROUPS).flat().sort(), [...HELP_SLUGS].sort());
+  assert.deepEqual(Object.keys(HELP_ACTIONS).sort(), [...HELP_SLUGS].sort());
+  assert.equal(isHelpSlug("missing"), false);
+  assert.equal(isHelpSlug("constructor"), false);
+  for (const slug of HELP_SLUGS) {
+    assert.ok(isHelpSlug(slug));
+    assert.ok(isIndexable(`/help/${slug}`));
+    assert.ok(routes.includes(HELP_ACTIONS[slug].split("#")[0] as SeoPath));
+  }
+  for (const locale of LOCALES) {
+    const [f, h, seo] = await Promise.all([faq.load(locale), help.load(locale), catalog.load(locale)]);
+    const questions = Object.values(f.groups).flatMap((g) => g.items);
+    assert.ok(questions.length >= 15 && questions.length <= 20);
+    assert.equal(new Set(questions.map((item) => item.q)).size, questions.length);
+    assert.ok(questions.every(({ q, a }) => q.trim() && a.trim()));
+    for (const slug of HELP_SLUGS) {
+      const article = h.articles[slug];
+      assert.ok(article.title.trim() && article.summary.trim());
+      assert.ok(article.steps.length >= 3 && article.steps.every((step) => step.trim()));
+      assert.equal(seo[`/help/${slug}`].title, article.title);
+      assert.equal(seo[`/help/${slug}`].description, article.summary);
+    }
+  }
 });
