@@ -283,6 +283,7 @@ const it = {
     title: "Pagina non trovata | Lifetime QR Code",
     description: "La pagina richiesta non è stata trovata. Torna al generatore gratuito di codici QR.",
   },
+  "/dashboard/brand-kits": {"title": "Kit del marchio | Lifetime QR Code", "description": "Gestisci i kit del marchio per codici QR salvati nel tuo account."},
 };
 
 export default it;

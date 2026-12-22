@@ -19,3 +19,5 @@ export type { CodeStats, DailyCount, Period, Share } from "./domain/stats.ts";
 export { PERIODS, daysBetween, parsePeriod, percent, periodStart, summarize } from "./domain/stats.ts";
 export type { DigestCodeLine, DigestContent, DigestWeek } from "./domain/digest.ts";
 export { DIGEST_CODE_LIMIT, buildDigest, lastFullWeek, weekChange } from "./domain/digest.ts";
+export type { AdvancedPeriod } from "./domain/stats.ts";
+export { ADVANCED_PERIODS, parseAdvancedPeriod, comparisonPeriods, compareScanPeriods, dailyScansCsv } from "./domain/stats.ts";

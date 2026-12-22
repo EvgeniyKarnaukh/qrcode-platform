@@ -46,6 +46,11 @@ const pl = {
   unsubscribeButton: "Wyłącz cotygodniowe e-maile",
   unsubscribeDone: "Gotowe. Nie będziesz już dostawać cotygodniowych e-maili o skanach. Możesz je ponownie włączyć w panelu.",
   unsubscribeInvalid: "Ten link jest nieprawidłowy. Zaloguj się, aby zmienić ustawienia e-maili.",
+  advancedNote: "Dłuższe okresy, porównania i pobieranie dziennych skanów są częścią planów Business i Agency.",
+  seePlans: "Zobacz plany",
+  dailyCsv: "Pobierz dzienne skany (CSV)",
+  previousPeriod: "Poprzedni okres: {total}",
+  changePercent: "Zmiana: {change}%",
 };
 
 export default pl;

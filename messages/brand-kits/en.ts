@@ -1,0 +1,36 @@
+const copy = {
+  "heading": "Brand kits",
+  "intro": "Save a logo, colours and QR code style to reuse across your codes.",
+  "back": "Back to my codes",
+  "loading": "Loading brand kits…",
+  "upgrade": "Saved brand kits are available with Business and Agency. You can still customise every code.",
+  "plans": "See plans",
+  "used": "{used} of {limit} brand kits used",
+  "name": "Kit name",
+  "create": "Create brand kit",
+  "save": "Save as brand kit",
+  "apply": "Apply brand kit",
+  "select": "Choose a brand kit",
+  "manage": "Manage brand kits",
+  "rename": "Rename",
+  "delete": "Delete",
+  "empty": "No saved brand kits yet.",
+  "saved": "Brand kit saved.",
+  "renamed": "Brand kit renamed.",
+  "deleted": "Brand kit deleted. Codes using its style keep their design.",
+  "applied": "Brand kit applied. Previously printed codes keep working.",
+  "full": "You have reached the brand kit limit. Delete a kit to make room.",
+  "readOnly": "Your role can view brand kits but cannot change them.",
+  "saving": "Saving…",
+  "errors": {
+    "signedOut": "Sign in again.",
+    "notAllowed": "Your role does not allow this action.",
+    "notIncluded": "Saved brand kits are available with Business and Agency. You can still customise every code.",
+    "badName": "Enter a name of 1–60 characters.",
+    "badStyle": "Check the style and try again.",
+    "limit": "You have reached the brand kit limit. Delete a kit to make room.",
+    "notFound": "This kit or code is no longer available.",
+    "failed": "We could not complete this action. Please try again."
+  }
+};
+export default copy;
