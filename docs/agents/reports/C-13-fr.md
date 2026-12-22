@@ -9,7 +9,7 @@ no machine-translation engine.
 
 ## What I did
 
-- Rewrote 19 catalogs: admin, analytics, brand-kits, code-style, codex, data-export, emails,
+- Rewrote 20 catalogs: admin, analytics, brand-kits, code-style, codex, dashboard-team, data-export, emails,
   emails-safety, generator, help, landing, login, packs, pricing, receipts, report, safety, seo,
   support (whole files), and corrected site and faq line by line. `api`, `dashboard`, `site-chrome`
   and `workspaces` only got French spacing; `consent`, `hosted`, `support-email` are unchanged.
