@@ -5,6 +5,7 @@ const locales = [
   { prefix: "/de", lang: "de", faq: "Häufig gestellte Fragen", help: "Hilfe-Center", article: "Kostenlosen QR-Code erstellen" },
   { prefix: "/fr", lang: "fr", faq: "Questions fréquentes", help: "Centre d’aide", article: "Créer un QR code gratuit" },
   { prefix: "/es", lang: "es", faq: "Preguntas frecuentes", help: "Centro de ayuda", article: "Crear un código QR gratuito" },
+  { prefix: "/it", lang: "it", faq: "Domande frequenti", help: "Centro assistenza", article: "Creare un codice QR gratuito" },
 ];
 
 for (const { prefix, lang, faq, help, article } of locales) {

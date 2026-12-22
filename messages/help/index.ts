@@ -8,4 +8,4 @@ export function isHelpSlug(slug: string): slug is HelpSlug {
   return Object.hasOwn(en.articles, slug);
 }
 
-export default defineMessages(en, { de: () => import("./de.ts"), fr: () => import("./fr.ts"), es: () => import("./es.ts") });
+export default defineMessages(en, { de: () => import("./de.ts"), fr: () => import("./fr.ts"), es: () => import("./es.ts"), it: () => import("./it.ts") });

@@ -1,0 +1,196 @@
+const copy = {
+  title: "Centro assistenza",
+  lead: "Trova istruzioni pratiche per creare, stampare e gestire i tuoi codici QR.",
+  gettingStarted: "Per iniziare",
+  design: "Design e stampa",
+  organization: "Pacchetti e organizzazione",
+  account: "Account e sicurezza",
+  allGuides: "Tutte le guide",
+  openTool: "Apri lo strumento",
+  moreHelp: "Ti serve altro aiuto?",
+  faq: "Domande frequenti",
+  support: "Contatta l’assistenza",
+  articles: {
+    "create-free": {
+      title: "Creare un codice QR gratuito",
+      summary: "Crea un codice statico senza account e senza pagare.",
+      steps: [
+        "Apri il generatore gratuito e scegli che cosa deve aprire il codice.",
+        "Compila i campi richiesti. L’anteprima si aggiorna mentre scrivi.",
+        "Prova il codice con il telefono e scegli PNG, SVG, PDF o Stampa. Un codice statico non si può modificare dopo la stampa.",
+      ],
+    },
+    "create-permanent": {
+      title: "Creare un codice QR permanente",
+      summary: "Paga una volta sola per un codice che puoi modificare dopo la stampa.",
+      steps: [
+        "Apri il modulo del codice permanente e scegli il tipo di contenuto. Per un sito web inserisci un link HTTPS sicuro.",
+        "Aggiungi un nome facoltativo e scegli un design. Leggi e accetta i termini e il consenso alla consegna immediata.",
+        "Paga in modo sicuro o usa un credito, se ne hai. Scarica il codice finito, poi accedi con l’email dell’acquisto per gestirlo.",
+      ],
+    },
+    "sign-in": {
+      title: "Accedere al tuo account",
+      summary: "Usa un link via email valido una sola volta al posto della password.",
+      steps: [
+        "Apri Accedi e inserisci l’indirizzo email con cui hai comprato i codici.",
+        "Scegli Inviami il link di accesso e apri l’email su questo dispositivo. Se non arriva, controlla lo spam.",
+        "Apri il link una sola volta, entro un’ora. Se è scaduto o già usato, richiedine un altro.",
+      ],
+    },
+    "edit-destination": {
+      title: "Cambiare il link di un codice stampato",
+      summary: "Aggiorna la destinazione senza sostituire il codice QR stampato.",
+      steps: [
+        "Accedi e trova il codice permanente del sito in I miei codici.",
+        "Scegli Cambia link, inserisci il nuovo indirizzo HTTPS e premi Salva.",
+        "Attendi circa un minuto, poi scansiona il codice stampato per verificare la nuova destinazione.",
+      ],
+    },
+    "edit-content": {
+      title: "Cambiare il contenuto ospitato di un codice QR",
+      summary: "Aggiorna i dati di un codice permanente con contatto, testo o altro contenuto ospitato.",
+      steps: [
+        "In I miei codici trova il codice permanente con contenuto ospitato.",
+        "Scegli Cambia contenuto e modifica i campi mostrati per quel tipo di codice.",
+        "Salva e prova il codice originale. L’immagine resta la stessa; chiunque lo scansioni vede il contenuto aggiornato.",
+      ],
+    },
+    "style-qr-code": {
+      title: "Personalizzare un codice QR",
+      summary: "Cambia colori, forme, logo e cornice senza toccare la destinazione.",
+      steps: [
+        "Nel generatore scegli uno stile pronto oppure apri Altre impostazioni per le singole opzioni.",
+        "Tieni il codice scuro su sfondo chiaro. Aggiungi un logo o una cornice solo se l’anteprima resta leggibile.",
+        "Per un codice permanente già esistente scegli Cambia design in I miei codici, modifica e salva il design, poi scarica la nuova immagine.",
+      ],
+    },
+    "download-qr-code": {
+      title: "Scaricare le immagini di un codice QR",
+      summary: "Scegli il formato di immagine o documento adatto al tuo uso.",
+      steps: [
+        "Compila il modulo del generatore oppure apri un codice acquistato in I miei codici.",
+        "Scegli Scarica PNG per un’immagine o SVG per una grafica ridimensionabile.",
+        "Per un codice gratuito sono disponibili anche PDF e Stampa. Il PDF mantiene solo i colori; per forme, logo e cornice usa SVG o Stampa.",
+      ],
+    },
+    "print-qr-code": {
+      title: "Stampare un codice QR",
+      summary: "Prepara un codice QR per un manifesto, un cartoncino da tavolo o un foglio di adesivi.",
+      steps: [
+        "Nel generatore gratuito scegli un formato di stampa (A4, A5, biglietto da visita o adesivi), poi Stampa.",
+        "Per un codice acquistato scarica l’SVG o il PNG e inseriscilo nel tuo progetto di stampa.",
+        "Lascia il margine vuoto intorno al codice, stampa una prova nella dimensione prevista e scansionala prima di produrre le copie.",
+      ],
+    },
+    "test-qr-code": {
+      title: "Provare un codice QR",
+      summary: "Verifica la leggibilità con un telefono vero prima di stampare.",
+      steps: [
+        "Completa il codice e guarda l’anteprima e gli avvisi su contrasto o leggibilità.",
+        "Inquadra l’anteprima sullo schermo con la fotocamera del telefono e verifica il link o il contenuto.",
+        "Stampa una prova nella dimensione prevista e controllala con la luce abituale. Se non si legge, ingrandisci il codice, usa colori più scuri o togli gli effetti decorativi.",
+      ],
+    },
+    "buy-pack": {
+      title: "Comprare un pacchetto di codici",
+      summary: "Aggiungi al tuo account crediti per codici permanenti con un solo pagamento.",
+      steps: [
+        "Apri Pacchetti e scegli il pacchetto da 10 o da 50 codici.",
+        "Leggi il prezzo e i termini, accetta il consenso alla consegna e premi il pulsante di acquisto.",
+        "Completa il pagamento. Accedi con l’email usata per pagare per vedere i crediti in I miei codici. Non scadono.",
+      ],
+    },
+    "use-credits": {
+      title: "Creare un codice con i crediti",
+      summary: "Usa un credito invece di pagare un altro codice.",
+      steps: [
+        "Accedi con l’email a cui sono collegati i crediti disponibili.",
+        "Da I miei codici scegli Nuovo codice permanente e compila i campi del contenuto.",
+        "Scegli Usa 1 credito al posto del pulsante di pagamento. Scarica il codice finito e gestiscilo in I miei codici.",
+      ],
+    },
+    "bulk-csv": {
+      title: "Creare codici in serie da un CSV",
+      summary: "Crea più codici permanenti per siti web con i crediti dell’account.",
+      steps: [
+        "Accedi e scegli Crea in serie in I miei codici.",
+        "Carica un CSV con una colonna url o link e una colonna name facoltativa, fino a 500 righe, oppure incolla un link per riga. Ogni link deve essere HTTPS.",
+        "Controlla di avere un credito per riga e scegli Crea codici. Correggi le eventuali righe segnalate e invia di nuovo. Scarica lo ZIP con i file SVG e il foglio di calcolo dei link.",
+      ],
+    },
+    "find-codes": {
+      title: "Trovare un codice nel pannello",
+      summary: "Cerca e filtra rapidamente i codici permanenti, anche quelli archiviati.",
+      steps: [
+        "Accedi e apri I miei codici.",
+        "Inserisci un nome, un codice breve o una destinazione in Cerca codici. I risultati si aggiornano mentre scrivi.",
+        "Filtra per cartella, tag o stato; scegli Cancella filtri per tornare all’elenco completo. Se serve, espandi Archiviati.",
+      ],
+    },
+    "organize-codes": {
+      title: "Organizzare i codici con cartelle e tag",
+      summary: "Raggruppa i codici senza toccare i link stampati.",
+      steps: [
+        "Apri I miei codici ed espandi Gestisci cartelle e tag.",
+        "Crea una cartella o un tag. Usa Rinomina o Elimina per gestire le etichette esistenti.",
+        "Su un codice scegli Organizza codice, seleziona al massimo una cartella e i tag che vuoi, poi Salva organizzazione. Eliminare un’etichetta non elimina i codici.",
+      ],
+    },
+    "archive-code": {
+      title: "Archiviare o ripristinare un codice",
+      summary: "Nascondi un codice dall’elenco degli attivi senza fermarlo.",
+      steps: [
+        "Trova il codice in I miei codici e scegli Archivia.",
+        "Il codice continua a reindirizzare. Lo trovi nella sezione Archiviati o con il filtro di stato Archiviati.",
+        "Scegli Riporta tra gli attivi per rimetterlo nell’elenco degli attivi.",
+      ],
+    },
+    "export-data": {
+      title: "Esportare i tuoi codici e dati",
+      summary: "Conserva una tua copia di link brevi, destinazioni e ordini.",
+      steps: [
+        "Accedi e apri I miei codici. Scorri fino a I tuoi dati.",
+        "Scegli Scarica CSV per usarlo in un foglio di calcolo o Scarica JSON per codici e ordini.",
+        "Usa Scarica tutto in ZIP se vuoi anche le immagini dei codici e il foglio di calcolo dei link.",
+      ],
+    },
+    receipts: {
+      title: "Ottenere una ricevuta o una fattura con IVA",
+      summary: "Trova e stampa la ricevuta di un acquisto.",
+      steps: [
+        "Al momento del pagamento aggiungi, se serve, azienda e partita IVA.",
+        "Accedi con l’email usata per pagare e scegli Ricevute in I miei codici.",
+        "Premi Apri accanto all’acquisto, poi Stampa o salva in PDF.",
+      ],
+    },
+    "scan-statistics": {
+      title: "Vedere o disattivare le statistiche di scansione",
+      summary: "Guarda le scansioni giornaliere o disattiva il conteggio per un codice.",
+      steps: [
+        "In I miei codici trova un codice permanente e apri Scansioni.",
+        "Scegli il periodo e guarda i conteggi per giorno, Paese, dispositivo e sistema. I giorni sono in UTC.",
+        "Scegli Disattiva conteggio per non contare le nuove scansioni senza fermare il codice. Usa Attiva conteggio per riprendere; nella stessa pagina gestisci le email settimanali.",
+      ],
+    },
+    "manage-subscription": {
+      title: "Gestire o disdire un abbonamento",
+      summary: "Cambia il piano Business o Agency senza perdere i tuoi codici.",
+      steps: [
+        "Accedi e trova Abbonamento in I miei codici.",
+        "Scegli Gestisci o disdici per aprire il portale di fatturazione. Controlla la modifica o la disdetta e confermala lì.",
+        "Se disdici, gli strumenti del piano restano disponibili fino alla fine del periodo pagato. I tuoi codici e i crediti non usati restano tuoi.",
+      ],
+    },
+    "report-abuse": {
+      title: "Segnalare un codice QR non sicuro",
+      summary: "Scrivici se uno dei nostri codici porta a contenuti dannosi.",
+      steps: [
+        "Apri Segnala un codice QR a piè di pagina. Inserisci il link breve stampato sotto il codice.",
+        "Scegli il motivo e, se vuoi, descrivi che cosa è successo e lascia un’email per ricevere una risposta.",
+        "Scegli Invia segnalazione. Una persona esamina le segnalazioni entro 24 ore. Se hai inserito le tue credenziali nel sito dannoso, cambia la password; se hai inserito dati di pagamento, contatta la tua banca.",
+      ],
+    },
+  },
+};
+export default copy;
