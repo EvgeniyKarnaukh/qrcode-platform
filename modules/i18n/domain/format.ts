@@ -53,5 +53,7 @@ export function formatPrice(locale: Locale, amountMinor: number, currency = "EUR
 /** "29 November 2026" style; pass Intl options for another style. Always UTC so server and browser agree. */
 export function formatDate(locale: Locale, date: Date | string, options: Intl.DateTimeFormatOptions = {}): string {
   const value = typeof date === "string" ? new Date(date) : date;
-  return value.toLocaleDateString(intlLocale(locale), { day: "numeric", month: "long", year: "numeric", timeZone: "UTC", ...options });
+  const text = value.toLocaleDateString(intlLocale(locale), { day: "numeric", month: "long", year: "numeric", timeZone: "UTC", ...options });
+  // Ukrainian dates end with "р." (year), which doubles the full stop at the end of a sentence.
+  return locale === "uk" ? text.replace(/\s?р\.$/, "") : text;
 }

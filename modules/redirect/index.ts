@@ -18,6 +18,7 @@ export type { LinkHostRecord } from "./domain/link-host.ts";
 export { LINK_HOST_HEADER, kvKeyForHost, opensOnHost, parseLinkHostRecord } from "./domain/link-host.ts";
 export type { RedirectDecision } from "./domain/resolve.ts";
 export { resolveRedirect } from "./domain/resolve.ts";
+export { scanPage } from "./domain/scan-page.ts";
 export type { EdgeMetadata, ReconcilePlan } from "./domain/edge-sync.ts";
 export {
   EDGE_HEALTH_KEY,

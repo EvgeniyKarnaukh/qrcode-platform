@@ -49,6 +49,33 @@ test("pasted from a spreadsheet without header: tabs, link found in either colum
   );
 });
 
+test("a bare link first and names further down, as in the example on the page", () => {
+  const { rows } = parseCodeList("https://a.com/menu\nTable 2, https://a.com/table-2\nhttps://a.com/3, Table 3");
+  assert.deepEqual(
+    rows.map((r) => [r.destination, r.name]),
+    [
+      ["https://a.com/menu", ""],
+      ["https://a.com/table-2", "Table 2"],
+      ["https://a.com/3", "Table 3"],
+    ],
+  );
+});
+
+test("map links keep their coordinates in a comma list", () => {
+  const { rows } = parseCodeList(
+    "Office,https://www.google.com/maps/@53.3498,-6.2603,15z\nhttps://maps.google.com/?q=53.3498,-6.2603\nhttps://a.com/?table=5,12\nhttps://a.com/?v=1.5,2.0 beta",
+  );
+  assert.deepEqual(
+    rows.map((r) => [r.destination, r.name]),
+    [
+      ["https://www.google.com/maps/@53.3498,-6.2603,15z", "Office"],
+      ["https://maps.google.com/?q=53.3498,-6.2603", ""],
+      ["https://a.com/?table=5", "12"],
+      ["https://a.com/?v=1.5", "2.0 beta"],
+    ],
+  );
+});
+
 test("header with a name but no link column is reported", () => {
   assert.equal(parseCodeList("name,city\nA,Cork\n").issue, "no-link-column");
 });

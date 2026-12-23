@@ -44,6 +44,7 @@ const de = {
     "footerTag": "Statische Codes funktionieren ohne uns. Keine Anmeldung nötig."
   },
   "create": {
+    "canceled": "Die Zahlung wurde abgebrochen, es wurde nichts abgebucht. Ihr Link ist noch nicht gespeichert. Geben Sie ihn erneut ein, wenn Sie so weit sind.",
     "free": "Kostenloser Generator",
     "codes": "Meine Codes",
     "createTitle": "Ein dauerhafter QR-Code, einmalig {price}",
@@ -90,6 +91,8 @@ const de = {
     "dashboard": "Dashboard öffnen"
   },
   "dashboardUi": {
+    "notEditable": "Dieser Code kann nicht geändert werden. Wenn Sie das nicht erwartet haben, wenden Sie sich an den Support.",
+    "codeAlt": "QR-Code für {link}",
     "changeContent": "Inhalt ändern",
     "new": "Neuer dauerhafter Code",
     "signOut": "Abmelden",

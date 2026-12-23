@@ -59,7 +59,7 @@ const server = createServer(async (req, res) => {
   }
   if (req.method === "GET" && path === "/__emails/latest") {
     const email = emails.findLast(row => row.to.includes(url.searchParams.get("to")) &&
-      row.tags?.some(tag => tag.name === "kind" && tag.value === url.searchParams.get("kind")));
+      row.tags?.some(tag => ["kind", "type"].includes(tag.name) && tag.value === url.searchParams.get("kind")));
     return json(res, email ? 200 : 404, email ?? {});
   }
 

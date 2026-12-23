@@ -1,24 +1,17 @@
 import "server-only";
-import emailMessages from "@/messages/emails/en";
+import emailMessages from "@/messages/emails";
+import generatorMessages from "@/messages/generator";
 import { getCodeById, shortLinkPartsFor } from "@/modules/codes/server";
 import { serviceSupabase, supportEmail } from "@/modules/core/server";
-import { DEFAULT_LOCALE, href, isLocale } from "@/modules/i18n";
+import { DEFAULT_LOCALE, href, intlLocale, isLocale } from "@/modules/i18n";
 import { renderPurchaseEmail } from "@/modules/notifications";
 import { encodeMonochromePng, sendEmail } from "@/modules/notifications/server";
 import { createMatrix, matrixToSvg, QUIET_ZONE } from "@/modules/qr-render";
 import { isPackSku, SKUS } from "../domain/catalog.ts";
 import { INVOICE_SKU } from "../domain/invoice.ts";
 
-const HOSTED_LABEL: Record<string, string> = {
-  text: "A page with your text",
-  wifi: "A page to join your Wi-Fi",
-  vcard: "Your contact card",
-  email: "A ready email to you",
-  phone: "A call to your number",
-  sms: "A ready text message",
-  whatsapp: "A WhatsApp chat",
-  location: "Your location on the map",
-};
+/** Hosted code types under the names of the generator's kinds. */
+const HOSTED_KIND = { text: "text", wifi: "wifi", vcard: "contact", email: "email", phone: "phone", sms: "sms", whatsapp: "whatsapp", location: "location" } as const;
 import { receiptFromOrder, SELLER, type Receipt, type ReceiptOrderRow } from "../domain/receipt.ts";
 
 interface OrderRow extends ReceiptOrderRow {
@@ -37,10 +30,13 @@ const ORDER_COLUMNS =
 type OrderKey = { column: "id" | "stripe_checkout_session_id"; value: string };
 
 async function loadOrder(key: OrderKey): Promise<OrderRow | null> {
+  // While a page renders, React answers a repeated GET with the first response. This row is read
+  // again right after its receipt number is written, and a signal is the documented way to opt out.
   const { data, error } = await serviceSupabase()
     .from("orders")
     .select(ORDER_COLUMNS)
     .eq(key.column, key.value)
+    .abortSignal(new AbortController().signal)
     .maybeSingle<OrderRow>();
   if (error) throw new Error(`load order failed: ${error.message}`);
   return data;
@@ -110,10 +106,10 @@ async function sendConfirmation(key: OrderKey, siteOrigin: string): Promise<Purc
 }
 
 async function buildPurchaseEmail(order: OrderRow, receipt: Receipt, origin: string) {
+  const locale = isLocale(order.locale) ? order.locale : DEFAULT_LOCALE;
   const common = {
-    messages: emailMessages,
-    // Email texts are English until they are translated, so numbers and dates match them.
-    locale: "en",
+    messages: await emailMessages.load(locale),
+    locale: intlLocale(locale),
     siteUrl: origin,
     supportEmail: supportEmail(),
     seller: SELLER,
@@ -146,7 +142,7 @@ async function buildPurchaseEmail(order: OrderRow, receipt: Receipt, origin: str
     ...common,
     kind: "code",
     // A hosted-page code (ADR 0012) stores Wi-Fi passwords, vCards…: name its kind instead.
-    code: { name: code.name, link, destination: code.contentType === "url" ? (code.destination ?? "") : HOSTED_LABEL[code.contentType] ?? "Page" },
+    code: { name: code.name, link, destination: code.contentType === "url" ? (code.destination ?? "") : (await generatorMessages.load(locale)).kinds[HOSTED_KIND[code.contentType]] },
     imageSrc: `cid:${file}`,
     actionUrl: signInUrl(origin, receipt.buyer.email, "/dashboard", order.locale),
   });

@@ -45,7 +45,7 @@ export function LanguageSwitcher({ locale, label, options }: {
       data-testid="language-switcher"
       value={locale}
       onChange={(event) => changeLanguage(event.target.value)}
-      className="h-12 w-28 shrink-0 cursor-pointer rounded-control border border-line-strong bg-surface px-2 text-sm text-ink"
+      className="h-12 w-28 shrink-0 cursor-pointer rounded-control border border-line-strong bg-surface pr-0 pl-1.5 text-sm text-ink"
     >
       {options.map((option) => (
         <option key={option.lang} value={option.lang} lang={option.lang}>{option.label}</option>

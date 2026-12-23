@@ -8,8 +8,11 @@ import {
   parseLinkHostRecord,
   parseRedirectRecord,
   resolveRedirect,
+  scanPage,
   type RedirectRecord,
 } from "../../../modules/redirect/index.ts";
+import { localeFromAcceptLanguage } from "../../../modules/i18n/index.ts";
+import scanPages from "../../../messages/scan-pages/all.ts";
 
 /** Queue message body: a day, a country and a device class. No IP, no user agent (ADR 0008). */
 export type ScanMessage = ScanEvent;
@@ -89,8 +92,10 @@ function answer(
       // "Save contact" (?download=vcf) on a hosted page is not a new scan (ADR 0012).
       if (!new URL(request.url).searchParams.has("download")) ctx.waitUntil(recordScan(env, record, request));
       return passToOrigin(request, env, `/qr/${slug}`, customHost);
-    case "unavailable":
-      return unavailablePage();
+    case "unavailable": {
+      const lang = localeFromAcceptLanguage(request.headers.get("accept-language"));
+      return scanPage(410, lang, scanPages[lang].paused);
+    }
     case "not-found":
       return passToOrigin(request, env, `/qr/${slug}`, customHost);
   }
@@ -118,7 +123,7 @@ async function handleCustomHost(
 ): Promise<Response> {
   const match = SHORT_PATH.exec(path) ?? QR_PATH.exec(path);
   // The customer's domain never shows our website.
-  if (!match || (request.method !== "GET" && request.method !== "HEAD")) return nothingHerePage();
+  if (!match || (request.method !== "GET" && request.method !== "HEAD")) return nothingHerePage(request);
   const [record, domain] = await Promise.all([
     readRecord(env, match[1]),
     env.CODES.get(kvKeyForHost(host), "json").then(parseLinkHostRecord, () => null),
@@ -165,20 +170,9 @@ function passToOrigin(request: Request, env: Env, path?: string, customHost?: st
   return fetch(forwarded);
 }
 
-function nothingHerePage(): Response {
-  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Nothing here</title></head><body style="font-family:system-ui,sans-serif;max-width:36rem;margin:15vh auto;padding:0 1rem;line-height:1.5"><h1>Nothing here</h1><p>This address only opens QR codes. Please scan the code again.</p></body></html>`;
-  return new Response(html, {
-    status: 404,
-    headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" },
-  });
-}
-
-function unavailablePage(): Response {
-  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>QR code paused</title></head><body style="font-family:system-ui,sans-serif;max-width:36rem;margin:15vh auto;padding:0 1rem;line-height:1.5"><h1>This QR code is paused</h1><p>For your safety this link is not opening right now. If you own this code, sign in to see why.</p></body></html>`;
-  return new Response(html, {
-    status: 410,
-    headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" },
-  });
+function nothingHerePage(request: Request): Response {
+  const lang = localeFromAcceptLanguage(request.headers.get("accept-language"));
+  return scanPage(404, lang, scanPages[lang].wrongAddress);
 }
 
 /**

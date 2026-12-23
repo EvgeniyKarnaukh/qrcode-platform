@@ -1,5 +1,6 @@
 import { seoMetadata, SeoJsonLd } from "@/app/_lib/seo";
 import Link from "next/link";
+import { getHref } from "@/modules/i18n/server";
 import { formatLegalDate, LegalPage } from "@/app/_components/legal-page";
 import { site } from "@/app/_lib/site";
 
@@ -7,7 +8,8 @@ export function generateMetadata() {
   return seoMetadata("/refund-policy");
 }
 
-export default function RefundPolicyPage() {
+export default async function RefundPolicyPage() {
+  const to = await getHref();
   return (
     <LegalPage title="Refund policy" updated={formatLegalDate(site.termsVersion)}>
       <SeoJsonLd path="/refund-policy" />
@@ -32,20 +34,20 @@ export default function RefundPolicyPage() {
       <ul>
         <li>a wrong or broken destination link: change it in your dashboard, the printed code stays the same;</li>
         <li>a website you link to is down: the code still works and will open it again once it is back;</li>
-        <li>a code blocked for abuse under section 9 of the <Link href="/terms">terms</Link>.</li>
+        <li>a code blocked for abuse under section 9 of the <Link href={to("/terms")}>terms</Link>.</li>
       </ul>
 
       <h2>What happens to a refunded code</h2>
       <p>
         A refunded code stops redirecting, because it is no longer paid for. This is one of the three exceptions to
-        our promise listed in the <Link href="/terms">terms</Link>.
+        our promise listed in the <Link href={to("/terms")}>terms</Link>.
       </p>
 
       <h2>Packs of codes</h2>
       <p>
         The same rule applies to each code created from a pack. Within 14 days of buying, a consumer can get the
         unused credits refunded at the pack&rsquo;s price per code, as section 5 of the{" "}
-        <Link href="/terms#withdrawal">terms</Link> explains.
+        <Link href={to("/terms#withdrawal")}>terms</Link> explains.
       </p>
 
       <h2>Business and Agency plans</h2>
@@ -57,7 +59,7 @@ export default function RefundPolicyPage() {
         <li>
           If you are a consumer, you can withdraw from a new subscription within 14 days and get the first payment
           back, minus the days used, as section 5 of the{" "}
-          <Link href="/terms#withdrawal">terms</Link> explains.
+          <Link href={to("/terms#withdrawal")}>terms</Link> explains.
         </li>
         <li>
           If a plan tool does not work because of a fault on our side and we cannot fix it within 5 working days of

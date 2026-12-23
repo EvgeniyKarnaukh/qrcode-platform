@@ -35,6 +35,8 @@ import workspaceCopy from "@/messages/workspaces";
 import domainCopy from "@/messages/domains";
 import { customDomainsEnabled, listActiveHosts } from "@/modules/domains/server";
 import { CodeAddress } from "./domains/domain-forms";
+import brandKitMessages from "@/messages/brand-kits";
+import apiMessages from "@/messages/api";
 import { AccountSwitcher, AssignClient, CancelTransfer, TransferForm } from "./team/workspace-controls";
 
 export function generateMetadata() {
@@ -42,13 +44,13 @@ export function generateMetadata() {
 }
 
 export default async function DashboardPage({ searchParams }: PageProps<"/[lang]/dashboard">) {
-  const copy = await getMessages(siteMessages);
+  const [copy, locale] = await Promise.all([getMessages(siteMessages), getLocale()]);
   const t = copy.dashboardUi;
   return (
     <div className="flex min-h-screen flex-col bg-ground">
       <SiteHeader>
         <Suspense><DashboardNav /></Suspense>
-        <form action="/auth/sign-out" method="post">
+        <form action={`/auth/sign-out?lang=${locale}`} method="post">
           <button type="submit" className={`${navLinkClass} cursor-pointer`}>
             {t.signOut}
           </button>
@@ -90,7 +92,7 @@ async function Codes({ searchParams }: { searchParams: Promise<Record<string, st
   const filters: CodeFilters = parseCodeFilters(params);
   const clientFilter = isLabelId(params.client) ? params.client : "";
   const filtered = filtersActive(filters) || Boolean(clientFilter);
-  const [allCodes, labels, organizationCopy, origin, styleMessages, scans, ta, locale, to, generator, accounts, clientResult, transfers, team, workspace, hosts, domainText] = await Promise.all([
+  const [allCodes, labels, organizationCopy, origin, styleMessages, scans, ta, locale, to, generator, accounts, clientResult, transfers, team, workspace, hosts, domainText, kits, api] = await Promise.all([
     searchDashboardCodes(account.accountId, filters),
     listCodeLabels(account.accountId),
     getMessages(dashboardMessages),
@@ -108,6 +110,8 @@ async function Codes({ searchParams }: { searchParams: Promise<Record<string, st
     getMessages(workspaceCopy),
     listActiveHosts(account.accountId),
     getMessages(domainCopy),
+    getMessages(brandKitMessages),
+    getMessages(apiMessages),
   ]);
   const copy = (await getMessages(siteMessages)).dashboardUi;
   if (!hasPermission(account, "codes.read")) return <p role="alert">{team.notAllowed}</p>;
@@ -120,10 +124,12 @@ async function Codes({ searchParams }: { searchParams: Promise<Record<string, st
   const canCreate = hasPermission(account, "codes.create");
   const accountHeader = <header className="flex flex-col gap-3">
     {accounts.length > 1 && <AccountSwitcher key={account.accountId} accounts={accounts} current={account.accountId} href={to("/dashboard")} roles={workspace.roles} t={team} />}
-    <nav className="flex flex-wrap gap-3">
+    <nav aria-label={copy.title} className="-mx-2 flex flex-wrap gap-x-1 sm:-mx-3 sm:gap-x-3">
       <Link data-testid="dashboard-team-link" className={navLinkClass} href={to("/dashboard/team")}>{team.team}</Link>
       <Link data-testid="dashboard-clients-link" className={navLinkClass} href={to("/dashboard/clients")}>{team.clients}</Link>
       {customDomainsEnabled() && <Link data-testid="dashboard-domains-link" className={navLinkClass} href={to("/dashboard/domains")}>{domainText.nav}</Link>}
+      <Link data-testid="dashboard-kits-link" className={navLinkClass} href={to("/dashboard/brand-kits")}>{kits.heading}</Link>
+      {hasPermission(account, "api.manage") && <Link data-testid="dashboard-api-link" className={navLinkClass} href={to("/dashboard/api")}>{api.dashboard.title}</Link>}
     </nav>
   </header>;
   const visible = codes.filter((c) => c.status !== "archived");
@@ -174,7 +180,7 @@ async function Codes({ searchParams }: { searchParams: Promise<Record<string, st
   };
 
   const renderCard = (c: (typeof codes)[number]) => (
-    <CodeCard key={c.id} code={toCard(c)} styleMessages={styleMessages} copy={copy} generator={generator} canEdit={canEdit}>
+    <CodeCard key={c.id} code={toCard(c)} styleMessages={styleMessages} copy={copy} generator={generator} pictureAlt={format(copy.codeAlt, { link: shortLinkPartsFor(origin, c).link })} canEdit={canEdit}>
       <CodeOrganization codeId={c.id} assigned={{ folderId: c.folderId, folderName: c.folderName, tagIds: c.tagIds, tagNames: c.tagNames }}
         labels={labels} editable={canEdit} t={organizationCopy} />
       {(clientsIncluded || c.clientId) && <div className="flex flex-col gap-2 border-t border-line pt-3">

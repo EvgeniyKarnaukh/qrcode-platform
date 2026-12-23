@@ -100,9 +100,10 @@ async function CanceledNotice({ searchParams }: { searchParams: PageProps<"/[lan
   // Older pricing links point at /create?sku=pack_10; packs are bought on /packs.
   if (isPackSku(sku)) redirect(`${(await getHref())("/packs")}#${sku}`);
   if (!canceled) return null;
+  const copy = await getMessages(siteMessages);
   return (
     <p role="status" className="rounded-control bg-alert-soft px-4 py-3 text-ink">
-      Payment was cancelled, nothing was charged. Your link is not saved yet, so enter it again when you are ready.
+      {copy.create.canceled}
     </p>
   );
 }

@@ -1,5 +1,6 @@
 import "server-only";
 import { serviceSupabase } from "@/modules/core/server";
+import type { Locale } from "@/modules/i18n";
 import { getUserEmails } from "@/modules/auth/server";
 import { getCodeById, shortLinkFor, transferCodeOwnership } from "@/modules/codes/server";
 import { expiresAt, isExpired, isTokenShaped, normalizeEmail, TRANSFER_TTL_DAYS } from "../domain/roles.ts";
@@ -33,7 +34,8 @@ export interface OpenTransfer {
  */
 export async function startTransfer(
   context: AccountContext,
-  input: { codeId: string; toEmail: unknown },
+  /** `locale`: language of the email, the page the owner sends it from. */
+  input: { codeId: string; toEmail: unknown; locale: Locale },
 ): Promise<WorkspaceResult<{ transfer: OpenTransfer }>> {
   if (!hasPermission(context, "codes.transfer")) return fail("notAllowed");
   const toEmail = normalizeEmail(input.toEmail);
@@ -64,7 +66,7 @@ export async function startTransfer(
     return fail("failed");
   }
   try {
-    await sendTransferEmail({ to: toEmail, sender: context.email, shortLink: shortLinkFor(siteUrl(), code), token });
+    await sendTransferEmail({ locale: input.locale, to: toEmail, sender: context.email, shortLink: shortLinkFor(siteUrl(), code), token });
   } catch (sendError) {
     console.error("[workspaces] transfer email failed", sendError);
   }

@@ -22,6 +22,8 @@ jobs:
       STRIPE_API_BASE: http://localhost:12111
       CRON_SECRET: e2e-cron-secret
       NEXT_TELEMETRY_DISABLED: "1"
+      # Read while building too (/pricing is prerendered), so the build and the server must agree.
+      CUSTOM_DOMAINS_TARGET: customers.ltqr.net
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4

@@ -1,6 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
-import { DEFAULT_LOCALE, href, splitLocale } from "@/modules/i18n";
+import { DEFAULT_LOCALE, href, PAGE_LOCALE_HEADER, splitLocale } from "@/modules/i18n";
 
 /**
  * 1. Languages: pages live under app/[lang]. English has no prefix, so /create is served from
@@ -12,6 +12,8 @@ import { DEFAULT_LOCALE, href, splitLocale } from "@/modules/i18n";
 export async function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
   const { locale, path, prefixed } = splitLocale(pathname);
+  // Server actions cannot read the [lang] segment: they get the page language here (app/_lib/action-locale.ts).
+  request.headers.set(PAGE_LOCALE_HEADER, locale);
 
   if (prefixed && locale === DEFAULT_LOCALE) {
     return NextResponse.redirect(new URL(`${href(locale, path)}${search}`, request.url), 308);
