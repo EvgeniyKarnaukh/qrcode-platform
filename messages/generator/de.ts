@@ -1,6 +1,6 @@
 const de = {
-  defaultHeading: "Kostenloser QR-Code-Generator. Codes, die immer funktionieren.",
-  defaultIntro: "In Sekunden kostenlos erstellt. Wenn Sie den Link später ändern und Scans sehen möchten, zahlen Sie einmal. Kein Abo.",
+  defaultHeading: "Kostenloser QR-Code-Generator. Dauerhafte Codes ohne Verlängerungsgebühren.",
+  defaultIntro: "Erstellen Sie einen kostenlosen Code im Browser. Zahlen Sie einmal, um später den Link zu ändern und Scans zu sehen. Kein Abo.",
   kindLegend: "Was soll der Code öffnen?",
   kinds: {
     website: "Website",

@@ -2,7 +2,7 @@ const fr = {
   meta: {
     title: "Packs de QR codes : 10 pour {price10}, 50 pour {price50} | {brand}",
     description:
-      "Achetez des QR codes dynamiques permanents en pack et créez-les un par un, à partir d’une liste ou d’un fichier CSV. Un seul paiement, sans abonnement, des codes qui fonctionnent toujours.",
+      "Achetez des QR codes dynamiques permanents en lots et créez-les un par un, depuis une liste ou un CSV. Un paiement, sans abonnement ni renouvellement.",
     doneTitle: "Votre pack de codes | {brand}",
     bulkTitle: "Créer des codes en série | {brand}",
   },
@@ -30,7 +30,7 @@ const fr = {
       consent: "Cochez la case pour confirmer. Nous avons besoin de votre accord pour livrer les codes immédiatement.",
       "checkout-failed": "Impossible d’ouvrir la page de paiement. Veuillez réessayer dans une minute.",
     },
-    promise: "Chaque code d’un pack fonctionne pour toujours. Même si vous cessez de nous payer.",
+    promise: "Un code payé continue de fonctionner même si vous cessez de nous payer. Seuls un abus, un remboursement intégral ou une contestation du paiement peuvent l'arrêter, comme l'expliquent nos conditions.",
     points: [
       "Changez le lien de chaque code après l’impression, aussi souvent que vous le souhaitez",
       "Créez de nombreux codes à la fois et téléchargez-les dans un seul ZIP de fichiers SVG prêts à imprimer",

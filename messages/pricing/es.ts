@@ -95,8 +95,8 @@ const es = {
     },
   },
   promise: {
-    title: "Su código QR nunca dejará de funcionar. Aunque deje de pagarnos.",
-    text: "Un código pagado solo se detiene si se usa para un fraude o si el pago se reembolsa o se disputa.",
+    title: "Tu código pagado no tiene cuota de renovación.",
+    text: "Un código pagado sigue funcionando aunque dejes de pagarnos. Solo el abuso, un reembolso total o una disputa de pago pueden detenerlo, como explican nuestras condiciones.",
     rulesLink: "Lea las 10 reglas que nos imponemos",
   },
   faq: {

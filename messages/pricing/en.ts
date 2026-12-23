@@ -158,8 +158,8 @@ const en = {
     }
   },
   promise: {
-    title: "Your QR code will never stop working. Even if you stop paying us.",
-    text: "A paid code stops only if it is used for fraud, or the payment is refunded or disputed.",
+    title: "Your paid code has no renewal fee.",
+    text: "A paid code keeps working even if you stop paying us. Only abuse, a full refund or a payment dispute can stop it, as our terms explain.",
     rulesLink: "Read the 10 rules we hold ourselves to",
   },
   faq: {

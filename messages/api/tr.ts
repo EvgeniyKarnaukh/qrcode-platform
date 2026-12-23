@@ -55,7 +55,7 @@ const tr = {
     metaDescription:
       "Kalıcı dinamik QR kodlar için REST API: kredilerle kod oluşturun, bağlantıları değiştirin, tarama istatistiklerini okuyun ve günlük tarama webhook’ları alın.",
     title: "Lifetime QR Code API v1",
-    lead: "Ajanslar ve geliştiriciler için küçük, öngörülebilir bir REST API. JSON girer, JSON çıkar. API ile oluşturduğunuz her kod, asla çalışmayı bırakmayan kalıcı bir koddur.",
+    lead: "Ajanslar ve geliştiriciler için REST API. JSON giriş, JSON çıkış. Oluşturduğunuz kodlar kalıcıdır; son kullanma tarihi veya yenileme ücreti yoktur.",
     authTitle: "Kimlik doğrulama",
     authText: "Panelde API anahtarları bölümünde bir anahtar oluşturun ve bearer token olarak gönderin. Anahtarlar bir kişiye değil hesaba aittir. Bir anahtarı istediğiniz zaman iptal edebilirsiniz.",
     limitsTitle: "Sınırlar",

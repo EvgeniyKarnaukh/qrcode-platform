@@ -1,27 +1,27 @@
 const pl = {
   promiseTitle: "Twój kod QR nigdy nie przestanie działać. Nawet jeśli przestaniesz nam płacić.",
   promiseText:
-    "Inne generatory wyłączają kody, gdy kończy się abonament, a menu lub pudełko jest już wydrukowane. My tego nie robimy. Opłacony kod przestaje działać tylko wtedy, gdy służy do oszustwa albo gdy płatność została zwrócona lub zakwestionowana.",
+    "Opłacony kod działa nadal, nawet jeśli przestaniesz nam płacić. Mogą go zatrzymać jedynie nadużycie, pełny zwrot płatności lub spór płatniczy, zgodnie z naszym regulaminem.",
   rulesTitle: "10 zasad, których się trzymamy",
   rulesLead:
-    "Nie ma wspólnego standardu dla firm od kodów QR, więc napisaliśmy własny. Przy każdej zasadzie uczciwie pokazujemy, czy już obowiązuje.",
+    "Publikujemy własne zasady. Każda pokazuje, czy już obowiązuje i co jeszcze trzeba zrobić.",
   readAll: "Przeczytaj pełne zasady",
   seePrices: "Zobacz cennik: płacisz raz, od 29 €",
   status: { live: "Obowiązuje", partly: "Obowiązuje częściowo", "with-plans": "Od pierwszego dnia planów", building: "W przygotowaniu" },
   page: {
     metaTitle: "10 zasad uczciwych kodów QR | Lifetime QR Code",
     metaDescription:
-      "Dziesięć publicznych zasad, każda z uczciwym statusem: kody, które się nie wyłączają, bez ukrytych okresów próbnych, eksport danych, człowiek w pomocy.",
+      "Dziesięć publicznych zasad z ich statusem: opłacone kody bez opłat za odnowienie, brak ukrytych prób, eksport danych i pomoc człowieka.",
     eyebrow: "Nasz kodeks postępowania, wersja 1.0",
     title: "10 zasad uczciwych kodów QR",
-    lead: "Nie ma wspólnego standardu dla firm od kodów QR. Dlatego napisaliśmy własne zasady i pokazujemy je publicznie. Każda uczciwie mówi, czy już obowiązuje i co jeszcze zostało do zrobienia.",
+    lead: "Publikujemy własne zasady. Każda pokazuje, czy już obowiązuje i co jeszcze trzeba zrobić.",
     summary: "W pełni obowiązujące dziś zasady: {live} z 10.",
     updated: "Ostatnia aktualizacja: {date}.",
     nowLabel: "Obowiązuje już teraz",
     nextLabel: "Jeszcze przed nami",
     whyTitle: "Dlaczego to publikujemy",
     whyText:
-      "Wiele usług QR wyłącza kody, gdy kończy się abonament, a menu lub pudełko jest już wydrukowane. Zasada, którą można sprawdzić, jest warta więcej niż hasło. Gdy wszystkie 10 zasad będzie obowiązywać, opublikujemy je jako otwarty standard, który może podpisać każda firma.",
+      "Wydrukowany kod może przetrwać abonament. Publikujemy sprawdzalne zasady dotyczące jego działania. Gdy wszystkie 10 zasad będzie wdrożonych, opublikujemy je jako otwarty standard, który może podpisać każda firma.",
     checkTitle: "Trzymaj nas za słowo",
     checkText: "Jeśli widzisz, że łamiemy zasadę, napisz do nas. Każdą wiadomość czyta człowiek.",
     support: "Skontaktuj się z pomocą",
@@ -46,7 +46,7 @@ const pl = {
     neverOff: {
       title: "Wydrukowany kod nigdy się nie wyłącza",
       text: "Nawet jeśli przestaniesz płacić. Po zakończeniu planu kod nadal otwiera twój ostatni link.",
-      now: "Zapisane w naszych zasadach i testowane przy każdej zmianie. Opłacony kod zatrzymuje tylko oszustwo, zwrot pieniędzy lub obciążenie zwrotne.",
+      now: "Opłacony kod działa nadal, nawet jeśli przestaniesz nam płacić. Mogą go zatrzymać jedynie nadużycie, pełny zwrot płatności lub spór płatniczy, zgodnie z naszym regulaminem.",
       next: "",
     },
     noHiddenTrials: {
@@ -70,7 +70,7 @@ const pl = {
     yourCodes: {
       title: "Twoje kody należą do ciebie",
       text: "Używaj własnej domeny i eksportuj każdy kod i link jako CSV lub JSON.",
-      now: "Pobieraj wszystkie kody, linki i zamówienia jako CSV lub JSON z sekcji Moje kody, w każdej chwili i za darmo. W planach Business i Agency kody mogą też mieć twoją własną domenę. Działa ona także po zakończeniu planu, dopóki utrzymujesz domenę i jej rekord DNS. Adres ltqr.net każdego kodu działa zawsze.",
+      now: "Eksportuj bezpłatnie kody i linki w CSV lub JSON z Moich kodów, a zamówienia w JSON. Business i Agency mogą używać własnej domeny; adres zależy od utrzymania połączenia, własności i poprawnej konfiguracji domeny. Koniec planu jej nie odłącza. Obietnica dotycząca opłaconych kodów obowiązuje dla ltqr.net.",
       next: "",
     },
     outliveUs: {
@@ -94,7 +94,7 @@ const pl = {
     correctCodes: {
       title: "Kody poprawne technicznie",
       text: "Zgodne z normą ISO/IEC 18004, z silną korekcją błędów i kontrolą kontrastu przed pobraniem.",
-      now: "Kody są zgodne z ISO/IEC 18004, mają poziom korekcji błędów Q i pełny margines. Generator ostrzega przed słabym kontrastem i sprawdza, czy kod z własnym wyglądem nadal da się odczytać. Darmowe narzędzie tworzy kody GS1 Digital Link dla produktów.",
+      now: "Kody QR mają margines i korekcję błędów: domyślnie M dla darmowych kodów, Q dla opłaconych i H z logo. Generator ostrzega o słabym kontraście i sprawdza stylizowane kody. Darmowe narzędzie tworzy kody GS1 Digital Link.",
       next: "",
     },
     humanSupport: {

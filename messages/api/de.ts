@@ -54,7 +54,7 @@ const de = {
     metaTitle: "QR-Code-API: dynamische QR-Codes erstellen und ändern | Lifetime QR Code",
     metaDescription: "REST-API für dauerhafte dynamische QR-Codes: Codes mit Guthaben erstellen, Links ändern, Scan-Statistiken abrufen und tägliche Scan-Webhooks erhalten.",
     title: "Lifetime QR Code API v1",
-    lead: "Eine schlanke, verlässliche REST-API für Agenturen und Entwickler. Anfragen und Antworten im JSON-Format. Jeder damit erstellte Code ist ein dauerhafter Code, der nicht aufhört zu funktionieren.",
+    lead: "Eine REST-API für Agenturen und Entwickler. JSON rein, JSON raus. Erstellte Codes sind dauerhaft, ohne Ablaufdatum oder Verlängerungsgebühr.",
     authTitle: "Authentifizierung",
     authText: "Erstellen Sie im Dashboard unter API-Schlüssel einen Schlüssel und senden Sie ihn als Bearer-Token. Schlüssel gehören zum Konto, nicht zu einer Person. Sie können einen Schlüssel jederzeit widerrufen.",
     limitsTitle: "Limits",

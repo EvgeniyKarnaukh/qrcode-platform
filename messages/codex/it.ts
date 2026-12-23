@@ -1,27 +1,27 @@
 const it = {
   promiseTitle: "Il tuo codice QR non smetterà mai di funzionare. Anche se smetti di pagarci.",
   promiseText:
-    "Altri generatori disattivano i codici quando finisce l’abbonamento, dopo che il menu o la scatola sono già stati stampati. Noi no. Un codice pagato si ferma solo se viene usato per una frode oppure se il pagamento viene rimborsato o contestato.",
+    "Un codice pagato continua a funzionare anche se smetti di pagarci. Solo abuso, rimborso integrale o contestazione del pagamento possono fermarlo, come spiegato nelle nostre condizioni.",
   rulesTitle: "10 regole che ci impegniamo a rispettare",
   rulesLead:
-    "Non esiste uno standard comune per chi offre codici QR, quindi abbiamo scritto il nostro. Ogni regola dice con onestà se è già in vigore.",
+    "Pubblichiamo le nostre regole. Ognuna indica se è già attuata e cosa resta da fare.",
   readAll: "Leggi tutte le regole",
   seePrices: "Vedi i prezzi: paghi una volta sola, da 29 €",
   status: { live: "In vigore", partly: "In vigore in parte", "with-plans": "Dal primo giorno dei piani", building: "In corso" },
   page: {
     metaTitle: "Le 10 regole per codici QR onesti | Lifetime QR Code",
     metaDescription:
-      "Dieci regole pubbliche che seguiamo, ognuna con il suo stato reale: codici che non si spengono mai, nessuna prova nascosta, dati esportabili, assistenza umana.",
+      "Dieci regole pubbliche con il loro stato: codici pagati senza costi di rinnovo, nessuna prova nascosta, esportazione dati e assistenza umana.",
     eyebrow: "Il nostro codice di condotta, versione 1.0",
     title: "10 regole per codici QR onesti",
-    lead: "Non esiste uno standard comune per chi offre codici QR. Così abbiamo scritto le nostre regole e le abbiamo rese pubbliche. Ogni regola dice con onestà se è già in vigore e che cosa manca ancora.",
+    lead: "Pubblichiamo le nostre regole. Ognuna indica se è già attuata e cosa resta da fare.",
     summary: "Oggi {live} regole su 10 sono pienamente in vigore.",
     updated: "Ultimo aggiornamento: {date}.",
     nowLabel: "Già in vigore",
     nextLabel: "Ancora da fare",
     whyTitle: "Perché le pubblichiamo",
     whyText:
-      "Molti servizi di codici QR disattivano i codici quando finisce l’abbonamento, dopo che il menu o la scatola sono già stati stampati. Una regola che puoi verificare vale più di uno slogan. Quando tutte e 10 le regole saranno in vigore, le pubblicheremo come standard aperto che ogni azienda potrà firmare.",
+      "Un codice stampato può durare più di un abbonamento. Pubblichiamo regole verificabili al riguardo. Quando tutte le 10 regole saranno attuate, le pubblicheremo come standard aperto che qualsiasi azienda potrà firmare.",
     checkTitle: "Tienici d’occhio",
     checkText: "Se vedi che violiamo una regola, scrivici. Una persona legge ogni messaggio.",
     support: "Contatta l’assistenza",
@@ -46,7 +46,7 @@ const it = {
     neverOff: {
       title: "Un codice stampato non si spegne mai",
       text: "Anche se smetti di pagare. Dopo la fine di un piano, il codice continua ad aprire il tuo ultimo link.",
-      now: "È scritto nelle nostre regole e verificato a ogni modifica. Solo una frode, un rimborso o una contestazione del pagamento ferma un codice pagato.",
+      now: "Un codice pagato continua a funzionare anche se smetti di pagarci. Solo abuso, rimborso integrale o contestazione del pagamento possono fermarlo, come spiegato nelle nostre condizioni.",
       next: "",
     },
     noHiddenTrials: {
@@ -70,7 +70,7 @@ const it = {
     yourCodes: {
       title: "I tuoi codici appartengono a te",
       text: "Usa il tuo dominio ed esporta tutti i codici e i link in CSV o JSON.",
-      now: "Scarica tutti i codici, i link e gli ordini in CSV o JSON da I miei codici, in qualsiasi momento, gratis. Con Business e Agency i tuoi codici possono avere anche il tuo dominio. Continua a funzionare dopo la fine del piano, finché mantieni il dominio e il suo record DNS. L’indirizzo ltqr.net di ogni codice funziona sempre.",
+      now: "Esporta gratis codici e link in CSV o JSON da I miei codici, e ordini in JSON. Business e Agency possono usare il proprio dominio; l'indirizzo dipende dal mantenerlo collegato, di proprietà e configurato correttamente. La fine del piano non lo scollega. La promessa dei codici pagati vale per ltqr.net.",
       next: "",
     },
     outliveUs: {
@@ -94,7 +94,7 @@ const it = {
     correctCodes: {
       title: "Codici tecnicamente corretti",
       text: "Creati secondo lo standard ISO/IEC 18004 con una forte correzione d’errore e un controllo del contrasto prima del download.",
-      now: "I codici seguono la norma ISO/IEC 18004 con livello di correzione d’errore Q e margine bianco completo. Il generatore avvisa se il contrasto è debole e controlla che un codice personalizzato resti leggibile. Uno strumento gratuito crea codici GS1 Digital Link per i prodotti.",
+      now: "I codici QR usano una zona di quiete e correzione errori: M per i codici gratuiti, Q per quelli pagati e H con logo. Il generatore avvisa del contrasto debole e controlla i codici personalizzati. Uno strumento gratuito crea codici GS1 Digital Link.",
       next: "",
     },
     humanSupport: {

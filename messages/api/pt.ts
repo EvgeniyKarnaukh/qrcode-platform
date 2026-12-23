@@ -55,7 +55,7 @@ const pt = {
     metaDescription:
       "API REST para códigos QR dinâmicos permanentes: crie códigos a partir de créditos, altere links, leia estatísticas e receba webhooks diários.",
     title: "API v1 de Lifetime QR Code",
-    lead: "Uma API REST pequena e previsível para agências e programadores. Entra JSON, sai JSON. Cada código criado através dela é um código permanente que nunca deixa de funcionar.",
+    lead: "Uma API REST para agências e programadores. Entrada e saída JSON. Os códigos criados são permanentes, sem validade limitada nem taxas de renovação.",
     authTitle: "Autenticação",
     authText: "Crie uma chave no painel, em Chaves de API, e envie-a como bearer token. As chaves pertencem à conta, não a uma pessoa; pode revogar uma chave em qualquer altura.",
     limitsTitle: "Limites",

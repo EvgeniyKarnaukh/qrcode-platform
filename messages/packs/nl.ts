@@ -2,7 +2,7 @@ const nl = {
   meta: {
     title: "Pakketten QR-codes: 10 voor {price10}, 50 voor {price50} | {brand}",
     description:
-      "Koop permanente dynamische QR-codes in een pakket en maak ze één voor één, vanuit een lijst of een CSV-bestand. Eén betaling, geen abonnement, codes die nooit stoppen met werken.",
+      "Koop permanente dynamische QR-codes in pakketten en maak ze één voor één, vanuit een lijst of CSV. Eén betaling, geen abonnement of verlenging.",
     doneTitle: "Je pakket codes | {brand}",
     bulkTitle: "Codes in bulk maken | {brand}",
   },
@@ -30,7 +30,7 @@ const nl = {
       consent: "Vink het vakje aan om te bevestigen. We hebben je akkoord nodig om codes direct te leveren.",
       "checkout-failed": "We konden de betaalpagina niet openen. Probeer het over een minuut opnieuw.",
     },
-    promise: "Geen enkele code uit een pakket stopt ooit met werken. Ook niet als je ons niet meer betaalt.",
+    promise: "Een betaalde code blijft werken, ook als u ons niets meer betaalt. Alleen misbruik, volledige terugbetaling of een betalingsgeschil kunnen hem stoppen, zoals onze voorwaarden uitleggen.",
     points: [
       "Wijzig na het drukken de link van elke code, zo vaak je wilt",
       "Maak veel codes tegelijk en download ze in één ZIP met drukklare SVG-bestanden",

@@ -157,8 +157,8 @@ const fr = {
     },
   },
   promise: {
-    title: "Votre QR code fonctionnera toujours. Même si vous cessez de nous payer.",
-    text: "Un code payé ne s’arrête que s’il sert à une fraude, ou si le paiement est remboursé ou contesté.",
+    title: "Votre code payé est sans frais de renouvellement.",
+    text: "Un code payé continue de fonctionner même si vous cessez de nous payer. Seuls un abus, un remboursement intégral ou une contestation du paiement peuvent l'arrêter, comme l'expliquent nos conditions.",
     rulesLink: "Lisez les 10 règles que nous nous imposons",
   },
   faq: {

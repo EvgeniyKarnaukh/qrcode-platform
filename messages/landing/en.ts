@@ -135,9 +135,9 @@ const en = {
       nav: "Contact card (vCard)",
       title: "vCard QR code generator for business cards, free",
       description:
-        "Put your contact details in a free vCard QR code. One scan saves your name, phone, email and website to the phone's contacts. No sign-up, PDF for print.",
+        "Create a free vCard code with your contact details. A compatible phone offers to save them. No sign-up; PDF for print.",
       h1: "Free vCard QR code generator",
-      intro: "One scan saves your name, number, email and website straight into the phone's contacts.",
+      intro: "A compatible phone offers to save your contact details after scanning, without retyping.",
       steps: [
         "Fill in the details you want people to save. Leave the rest empty.",
         "Scan the preview: your phone should offer to create a new contact.",
@@ -184,7 +184,7 @@ const en = {
       ],
       sections: [
         {
-          heading: "Pre-filled messages get more replies",
+          heading: "Start with a pre-filled message",
           paragraphs: [
             "People rarely know what to write first. A short ready message such as a booking request or a product question gets the conversation going. They can still edit it before sending.",
           ],
@@ -192,7 +192,7 @@ const en = {
         {
           heading: "Works with WhatsApp Business",
           paragraphs: [
-            "The code uses WhatsApp's own wa.me link, so it works with personal and Business accounts on every phone that has WhatsApp.",
+            "The code uses WhatsApp's wa.me link for personal and Business accounts. Test it on a phone with WhatsApp.",
           ],
         },
       ],
@@ -238,7 +238,7 @@ const en = {
       faq: [
         {
           q: "How much text fits in a QR code?",
-          a: "Up to about 2,300 characters of Latin text, but anything over a few hundred makes a dense code. For long content, link to a page instead.",
+          a: "Up to about 2,300 bytes at default M error correction (fewer with a logo; a character can take several bytes). Test your actual code. For long content, link to a page instead.",
         },
         {
           q: "Does the phone need internet?",
@@ -297,14 +297,14 @@ const en = {
         {
           heading: "Good for places where people are in a hurry",
           paragraphs: [
-            "A number on a van or a To Let sign is easy to misread. A phone code gets it right every time, and the person still decides when to press Call.",
+            "A phone code prefills the number you entered. The person still decides when to call; test the number before printing.",
           ],
         },
       ],
       faq: [
         {
           q: "Does it call straight away?",
-          a: "No. Phones always show the number first and wait for the person to press Call.",
+          a: "On a compatible phone, the dialler opens with the number; the person chooses whether to call.",
         },
         {
           q: "Can I use a landline number?",
@@ -330,7 +330,7 @@ const en = {
         {
           heading: "Keywords without typos",
           paragraphs: [
-            "SMS campaigns depend on people typing the exact keyword. A code fills it in for them, so fewer messages get lost.",
+            "A code can prefill the exact keyword so the person does not have to type it.",
           ],
         },
       ],
@@ -363,13 +363,13 @@ const en = {
         {
           heading: "Why a map link and not geo:",
           paragraphs: [
-            "Some generators write a geo: code. iPhone cameras do not open those. We write a standard Google Maps link instead, which opens a map on every phone, in the Maps app or the browser.",
+            "The generator uses a Google Maps web link with your coordinates, which can open in the app or a browser on compatible devices.",
           ],
         },
         {
-          heading: "Better than a street address",
+          heading: "Choose a point on the map",
           paragraphs: [
-            "Addresses lead to the middle of a building. Coordinates lead to the door, the loading bay or the gate you choose, accurate to about 10 cm.",
+            "Coordinates let you choose a door, loading bay or gate. Accuracy depends on the coordinates you enter and the map; test the pin before printing.",
           ],
         },
       ],
@@ -391,7 +391,7 @@ const en = {
       title: "Dynamic QR code: edit after printing, pay once",
       description:
         "A dynamic QR code you can edit after printing, with scan stats. One payment of {price}, no subscription, and it keeps working even if you stop paying us.",
-      h1: "Dynamic QR codes that never stop working",
+      h1: "Dynamic QR codes without renewal fees",
       intro: "Change where the code goes after printing and see scans. Pay once. Try the free static version first, right here.",
       steps: [
         "Make and test a free code below to see how it looks.",
@@ -400,9 +400,9 @@ const en = {
       ],
       sections: [
         {
-          heading: "The problem with most dynamic QR codes",
+          heading: "What happens when payments stop?",
           paragraphs: [
-            "Many services sell dynamic codes on a subscription and switch them off when you stop paying. The code is already printed on menus, boxes or signs, so you are stuck paying or reprinting.",
+            "Before printing a subscription-based code, check what happens if payments stop. If the redirect is disabled, you may need to renew or reprint.",
             "Our permanent codes are a one-time payment. Archiving a code or ending a plan never stops it. We write this into our terms, and the rule is enforced by automated tests in our code.",
           ],
         },
@@ -446,7 +446,7 @@ const en = {
         {
           heading: "Menus change. Table cards should not.",
           paragraphs: [
-            "Seasonal dishes, new prices and new PDF links break free menu codes. A permanent code lets you point the same printed card at the new menu in a few seconds.",
+            "If the menu address changes, a static code still opens the old address. With a permanent code you can update the destination without replacing the table card.",
           ],
         },
         {
@@ -475,7 +475,7 @@ const en = {
       description:
         "Add a QR code to your business card so people save your details in one scan. Free vCard code, print-ready business card PDF, no sign-up.",
       h1: "QR code for your business card",
-      intro: "People scan the card and your details land in their contacts. No retyping, no typos.",
+      intro: "A compatible phone offers to save your contact details after scanning, without retyping.",
       steps: [
         "Fill in the details you want saved.",
         "Choose Business card in Print size and download the PDF or SVG.",
@@ -491,7 +491,7 @@ const en = {
         {
           heading: "Size on the card",
           paragraphs: [
-            "2 cm is the practical minimum for a contact code with four fields. Our business card layout uses 3.5 cm so it scans quickly in any light.",
+            "Our business card layout uses a 3.5 cm code. Readability depends on data, print and lighting; test a sample at its intended size.",
           ],
         },
       ],
@@ -506,7 +506,7 @@ const en = {
       kind: "website",
       group: "use",
       nav: "Google reviews",
-      title: "QR code for Google reviews: get more reviews",
+      title: "QR code for Google reviews: open the review form",
       description:
         "Make a QR code that opens your Google review form in one scan. Put it on receipts, tables and the counter. Free, no sign-up, print-ready PDF.",
       h1: "QR code for Google reviews",
@@ -547,7 +547,7 @@ const en = {
       nav: "Packaging and labels",
       title: "QR code for packaging and labels that last for years",
       description:
-        "QR codes for product packaging that keep working for the whole shelf life. Change the link any time, one payment, never switched off. Packs of 10 and 50.",
+        "QR codes for packaging: edit the link after printing, one payment. Codes stop only for abuse, a full refund or a payment dispute. Packs of 10 and 50.",
       h1: "QR codes for packaging and labels",
       intro: "A box can sit on a shelf for years. The code on it has to work for just as long.",
       steps: [
@@ -559,8 +559,8 @@ const en = {
         {
           heading: "Why packaging needs permanent codes",
           paragraphs: [
-            "Websites get redesigned and pages move. A free code then leads to an error page on every box still in shops and homes. A permanent code can be pointed at the new page in seconds.",
-            "We never switch off a paid code, even if you stop paying us. That promise is in our terms.",
+            "If a website address changes, a static code still opens the old address. With a permanent code you can update the destination without replacing the label.",
+            "A paid code keeps working even if you stop paying us. Only abuse, a full refund or a payment dispute can stop it, as our terms explain.",
           ],
         },
         {

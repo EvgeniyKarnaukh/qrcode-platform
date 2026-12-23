@@ -2,7 +2,7 @@ const es = {
   meta: {
     title: "Paquetes de códigos QR: 10 por {price10}, 50 por {price50} | {brand}",
     description:
-      "Compre códigos QR dinámicos permanentes en paquetes y créelos de uno en uno, desde una lista o desde un archivo CSV. Un solo pago, sin suscripción, y los códigos nunca dejan de funcionar.",
+      "Compra códigos QR dinámicos permanentes en packs y créalos uno a uno, desde una lista o CSV. Un pago, sin suscripción ni renovación.",
     doneTitle: "Su paquete de códigos | {brand}",
     bulkTitle: "Crear códigos en lote | {brand}",
   },
@@ -30,7 +30,7 @@ const es = {
       consent: "Marque la casilla para confirmar. Necesitamos su consentimiento para entregar los códigos de inmediato.",
       "checkout-failed": "No hemos podido abrir la página de pago. Inténtelo de nuevo en un minuto.",
     },
-    promise: "Los códigos de un paquete nunca dejan de funcionar. Aunque deje de pagarnos.",
+    promise: "Un código pagado sigue funcionando aunque dejes de pagarnos. Solo el abuso, un reembolso total o una disputa de pago pueden detenerlo, como explican nuestras condiciones.",
     points: [
       "Cambie el enlace de cualquier código después de imprimirlo, tantas veces como quiera",
       "Cree muchos códigos a la vez y descárguelos en un solo ZIP con archivos SVG listos para imprimir",

@@ -157,8 +157,8 @@ const it = {
     },
   },
   promise: {
-    title: "Il tuo codice QR non smetterà mai di funzionare. Anche se smetti di pagarci.",
-    text: "Un codice pagato si ferma solo se viene usato per una frode oppure se il pagamento viene rimborsato o contestato.",
+    title: "Il tuo codice pagato non ha costi di rinnovo.",
+    text: "Un codice pagato continua a funzionare anche se smetti di pagarci. Solo abuso, rimborso integrale o contestazione del pagamento possono fermarlo, come spiegato nelle nostre condizioni.",
     rulesLink: "Leggi le 10 regole che ci impegniamo a rispettare",
   },
   faq: {

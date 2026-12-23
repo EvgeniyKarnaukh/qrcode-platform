@@ -106,9 +106,9 @@ const fr = {
       nav: "Contact (vCard)",
       title: "QR code vCard pour carte de visite, gratuit",
       description:
-        "Mettez vos coordonnées dans un QR code vCard gratuit. Un scan enregistre nom, téléphone, e-mail et site web dans les contacts. Sans inscription, PDF.",
+        "Créez un code vCard gratuit avec vos coordonnées. Un téléphone compatible propose de les enregistrer. Sans inscription ; PDF pour impression.",
       h1: "Générateur de QR code vCard gratuit",
-      intro: "Un scan enregistre votre nom, votre numéro, votre e-mail et votre site web dans les contacts du téléphone.",
+      intro: "Un téléphone compatible propose d'enregistrer vos coordonnées après le scan, sans les ressaisir.",
       steps: [
         "Remplissez les informations à enregistrer. Laissez le reste vide.",
         "Scannez l’aperçu : votre téléphone devrait proposer de créer un contact.",
@@ -155,7 +155,7 @@ const fr = {
       ],
       sections: [
         {
-          heading: "Un message prêt donne plus de réponses",
+          heading: "Commencez par un message prérempli",
           paragraphs: [
             "On sait rarement quoi écrire en premier. Un court message, comme une demande de réservation ou une question sur un produit, lance la conversation. Il reste modifiable avant l’envoi.",
           ],
@@ -163,7 +163,7 @@ const fr = {
         {
           heading: "Compatible avec WhatsApp Business",
           paragraphs: [
-            "Le code utilise le lien wa.me de WhatsApp. Il fonctionne avec les comptes personnels et Business, sur tous les téléphones équipés de WhatsApp.",
+            "Le code utilise le lien wa.me de WhatsApp pour les comptes personnels et Business. Testez-le sur un téléphone équipé de WhatsApp.",
           ],
         },
       ],
@@ -209,7 +209,7 @@ const fr = {
       faq: [
         {
           q: "Quelle quantité de texte tient dans un QR code ?",
-          a: "Jusqu’à environ 2 300 caractères latins, mais au-delà de quelques centaines, le code devient dense. Pour un contenu long, mettez plutôt un lien vers une page.",
+          a: "Environ 2 300 octets avec la correction M par défaut (moins avec un logo ; un caractère peut occuper plusieurs octets). Testez votre code. Pour un long texte, préférez un lien vers une page.",
         },
         {
           q: "Le téléphone a-t-il besoin d’Internet ?",
@@ -268,14 +268,14 @@ const fr = {
         {
           heading: "Idéal là où les gens sont pressés",
           paragraphs: [
-            "Un numéro sur une camionnette ou un panneau À louer se lit facilement de travers. Un code téléphone est toujours juste, et la personne choisit toujours elle-même quand appuyer sur Appeler.",
+            "Un code téléphonique préremplit le numéro saisi. La personne décide quand appeler ; vérifiez le numéro avant impression.",
           ],
         },
       ],
       faq: [
         {
           q: "L’appel part-il tout de suite ?",
-          a: "Non. Le téléphone affiche toujours d’abord le numéro et attend que la personne appuie sur Appeler.",
+          a: "Sur un téléphone compatible, le composeur s'ouvre avec le numéro ; la personne choisit d'appeler ou non.",
         },
         {
           q: "Puis-je utiliser un numéro fixe ?",
@@ -301,7 +301,7 @@ const fr = {
         {
           heading: "Des mots-clés sans faute de frappe",
           paragraphs: [
-            "Une campagne SMS ne marche que si chacun tape exactement le bon mot-clé. Un code le remplit à leur place, et moins de messages se perdent.",
+            "Un code peut préremplir le mot-clé exact pour éviter à la personne de le saisir.",
           ],
         },
       ],
@@ -334,13 +334,13 @@ const fr = {
         {
           heading: "Pourquoi un lien de carte et non geo:",
           paragraphs: [
-            "Certains générateurs écrivent un code geo:. L’appareil photo de l’iPhone ne l’ouvre pas. Nous écrivons un lien Google Maps standard, qui ouvre une carte sur tous les téléphones, dans l’application Plans ou Maps, ou dans le navigateur.",
+            "Le générateur utilise un lien Google Maps avec vos coordonnées, qui peut s'ouvrir dans l'application ou un navigateur sur les appareils compatibles.",
           ],
         },
         {
-          heading: "Mieux qu’une adresse postale",
+          heading: "Choisissez un point sur la carte",
           paragraphs: [
-            "Une adresse mène au milieu d’un bâtiment. Des coordonnées mènent à la porte, au quai de livraison ou au portail de votre choix, à environ 10 cm près.",
+            "Les coordonnées permettent de choisir une porte, un quai ou un portail. La précision dépend des coordonnées saisies et de la carte ; testez le repère avant impression.",
           ],
         },
       ],
@@ -362,7 +362,7 @@ const fr = {
       title: "QR code dynamique : modifiable après impression",
       description:
         "QR code dynamique modifiable après impression, avec statistiques. {price} une seule fois, sans abonnement. Il fonctionne même si vous cessez de payer.",
-      h1: "Des QR codes dynamiques qui fonctionnent toujours",
+      h1: "QR codes dynamiques sans frais de renouvellement",
       intro: "Changez la destination du code après l’impression et voyez les scans. Payez une seule fois. Essayez d’abord la version statique gratuite, ici même.",
       steps: [
         "Créez et testez un code gratuit ci-dessous pour voir le résultat.",
@@ -371,9 +371,9 @@ const fr = {
       ],
       sections: [
         {
-          heading: "Le problème de la plupart des QR codes dynamiques",
+          heading: "Que se passe-t-il lorsque les paiements cessent ?",
           paragraphs: [
-            "Beaucoup de services vendent les codes dynamiques par abonnement et les désactivent quand vous cessez de payer. Le code est déjà imprimé sur les menus, les boîtes ou les panneaux : il faut alors continuer à payer ou réimprimer.",
+            "Avant d'imprimer un code sur abonnement, vérifiez ce qui se passe si les paiements cessent. Si la redirection est désactivée, il faudra peut-être renouveler ou réimprimer.",
             "Nos codes permanents se paient une seule fois. Archiver un code ou mettre fin à une offre ne l’arrête jamais. C’est écrit dans nos conditions, et des tests automatiques dans notre logiciel font respecter cette règle.",
           ],
         },
@@ -417,7 +417,7 @@ const fr = {
         {
           heading: "Les menus changent. Les chevalets ne devraient pas.",
           paragraphs: [
-            "Plats de saison, nouveaux prix et nouveaux liens PDF rendent les codes gratuits inutilisables. Avec un code permanent, la même carte imprimée mène au nouveau menu en quelques secondes.",
+            "Si l'adresse du menu change, un code statique ouvre toujours l'ancienne adresse. Avec un code permanent, vous pouvez modifier la destination sans remplacer le chevalet.",
           ],
         },
         {
@@ -446,7 +446,7 @@ const fr = {
       description:
         "Ajoutez un QR code à votre carte de visite pour que l’on enregistre vos coordonnées en un scan. vCard gratuite, PDF prêt à imprimer, sans inscription.",
       h1: "Un QR code pour votre carte de visite",
-      intro: "On scanne la carte et vos coordonnées arrivent dans les contacts. Rien à recopier, aucune faute de frappe.",
+      intro: "Un téléphone compatible propose d'enregistrer vos coordonnées après le scan, sans les ressaisir.",
       steps: [
         "Remplissez les informations à enregistrer.",
         "Choisissez la carte de visite dans « Format d’impression » et téléchargez le PDF ou le SVG.",
@@ -462,7 +462,7 @@ const fr = {
         {
           heading: "Taille sur la carte",
           paragraphs: [
-            "2 cm est le minimum pratique pour un code de contact à quatre champs. Notre modèle de carte de visite utilise 3,5 cm, pour un scan rapide sous tous les éclairages.",
+            "Notre format carte de visite utilise un code de 3,5 cm. La lisibilité dépend des données, de l'impression et de l'éclairage ; testez un exemplaire à sa taille finale.",
           ],
         },
       ],
@@ -477,7 +477,7 @@ const fr = {
       kind: "website",
       group: "use",
       nav: "Avis Google",
-      title: "QR code pour avis Google : obtenez plus d’avis",
+      title: "QR code pour les avis Google : ouvrir le formulaire d'avis",
       description:
         "Créez un QR code qui ouvre votre formulaire d’avis Google en un scan. Sur les tickets, les tables et le comptoir. Gratuit, PDF prêt à imprimer.",
       h1: "Un QR code pour vos avis Google",
@@ -518,7 +518,7 @@ const fr = {
       nav: "Emballages et étiquettes",
       title: "QR code pour emballages et étiquettes qui durent",
       description:
-        "Des QR codes pour emballages qui fonctionnent aussi longtemps que le produit. Changez le lien à tout moment, un seul paiement. Packs de 10 et 50.",
+        "QR codes pour emballages : modifiez le lien après impression, un seul paiement. Les codes ne sont désactivés qu'en cas d'abus, de remboursement intégral ou de contestation du paiement. Lots de 10 et 50.",
       h1: "Des QR codes pour emballages et étiquettes",
       intro: "Une boîte peut rester des années en rayon. Le code imprimé dessus doit fonctionner aussi longtemps.",
       steps: [
@@ -530,8 +530,8 @@ const fr = {
         {
           heading: "Pourquoi un emballage a besoin d’un code permanent",
           paragraphs: [
-            "Les sites sont refaits et les pages changent d’adresse. Un code gratuit mène alors à une page d’erreur sur chaque boîte encore en magasin ou chez les clients. Un code permanent peut pointer vers la nouvelle page en quelques secondes.",
-            "Nous ne désactivons jamais un code payé, même si vous cessez de nous payer. Cette promesse figure dans nos conditions.",
+            "Si une adresse web change, un code statique ouvre toujours l'ancienne adresse. Avec un code permanent, modifiez la destination sans remplacer l'étiquette.",
+            "Un code payé continue de fonctionner même si vous cessez de nous payer. Seuls un abus, un remboursement intégral ou une contestation du paiement peuvent l'arrêter, comme l'expliquent nos conditions.",
           ],
         },
         {

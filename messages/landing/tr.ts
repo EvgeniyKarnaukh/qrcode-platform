@@ -106,9 +106,9 @@ const tr = {
       nav: "Kartvizit (vCard)",
       title: "Kartvizitler için vCard QR kod oluşturucu, ücretsiz",
       description:
-        "İletişim bilgilerinizi ücretsiz bir vCard QR koduna koyun. Tek tarama ad, telefon, e-posta ve web sitesini kişilere kaydeder. Üyelik yok, baskı için PDF.",
+        "İletişim bilgilerinizle ücretsiz bir vCard kodu oluşturun. Uyumlu telefon bunları kaydetmeyi önerir. Kayıt yok; baskı için PDF.",
       h1: "Ücretsiz vCard QR kod oluşturucu",
-      intro: "Tek tarama adınızı, numaranızı, e-postanızı ve web sitenizi doğrudan telefonun kişilerine kaydeder.",
+      intro: "Uyumlu bir telefon, taramadan sonra iletişim bilgilerinizi yeniden yazmadan kaydetmeyi önerir.",
       steps: [
         "Kaydedilmesini istediğiniz bilgileri doldurun. Kalanını boş bırakın.",
         "Önizlemeyi tarayın: telefonunuz yeni kişi oluşturmayı önermelidir.",
@@ -155,7 +155,7 @@ const tr = {
       ],
       sections: [
         {
-          heading: "Hazır mesajlar daha çok yanıt alır",
+          heading: "Önceden doldurulmuş bir mesajla başlayın",
           paragraphs: [
             "İnsanlar ilk olarak ne yazacaklarını nadiren bilir. Rezervasyon talebi veya ürün sorusu gibi kısa, hazır bir mesaj konuşmayı başlatır. Göndermeden önce yine de değiştirebilirler.",
           ],
@@ -163,7 +163,7 @@ const tr = {
         {
           heading: "WhatsApp Business ile çalışır",
           paragraphs: [
-            "Kod WhatsApp’ın kendi wa.me bağlantısını kullanır, bu yüzden WhatsApp yüklü her telefonda kişisel ve Business hesaplarıyla çalışır.",
+            "Kod kişisel ve Business hesapları için WhatsApp wa.me bağlantısını kullanır. WhatsApp yüklü bir telefonda test edin.",
           ],
         },
       ],
@@ -209,7 +209,7 @@ const tr = {
       faq: [
         {
           q: "Bir QR koda ne kadar metin sığar?",
-          a: "Latin harfleriyle yaklaşık 2.300 karaktere kadar, ancak birkaç yüzün üzeri yoğun bir kod oluşturur. Uzun içerik için bunun yerine bir sayfaya bağlantı verin.",
+          a: "Varsayılan M hata düzeltmesiyle yaklaşık 2300 bayta kadar (logoyla daha az; bir karakter birkaç bayt olabilir). Kodunuzu test edin. Uzun içerik için bir sayfaya bağlantı verin.",
         },
         {
           q: "Telefonun internete ihtiyacı var mı?",
@@ -268,14 +268,14 @@ const tr = {
         {
           heading: "İnsanların acelesi olan yerler için iyidir",
           paragraphs: [
-            "Bir araçtaki veya Kiralık tabelasındaki numara kolayca yanlış okunur. Telefon kodu her seferinde doğru iletir ve Ara’ya ne zaman basacağına yine kişi karar verir.",
+            "Telefon kodu girdiğiniz numarayı doldurur. Kişi ne zaman arayacağına karar verir; baskıdan önce numarayı test edin.",
           ],
         },
       ],
       faq: [
         {
           q: "Hemen arama yapar mı?",
-          a: "Hayır. Telefonlar her zaman önce numarayı gösterir ve kişinin Ara’ya basmasını bekler.",
+          a: "Uyumlu telefonda numara arama ekranında açılır; kişi arayıp aramayacağını seçer.",
         },
         {
           q: "Sabit hat numarası kullanabilir miyim?",
@@ -301,7 +301,7 @@ const tr = {
         {
           heading: "Yazım hatasız anahtar kelimeler",
           paragraphs: [
-            "SMS kampanyaları, insanların anahtar kelimeyi tam olarak yazmasına bağlıdır. Kod bunu onların yerine doldurur, böylece daha az mesaj kaybolur.",
+            "Kod tam anahtar kelimeyi önceden doldurarak kişinin yazmasına gerek bırakmaz.",
           ],
         },
       ],
@@ -334,13 +334,13 @@ const tr = {
         {
           heading: "Neden geo: değil de harita bağlantısı",
           paragraphs: [
-            "Bazı oluşturucular geo: kodu yazar. iPhone kameraları bunları açmaz. Biz bunun yerine, her telefonda Haritalar uygulamasında veya tarayıcıda harita açan standart bir Google Haritalar bağlantısı yazarız.",
+            "Oluşturucu, uyumlu cihazlarda uygulamada veya tarayıcıda açılabilen, koordinatlarınızı içeren bir Google Maps bağlantısı kullanır.",
           ],
         },
         {
-          heading: "Açık adresten daha iyi",
+          heading: "Haritada bir nokta seçin",
           paragraphs: [
-            "Adresler bir binanın ortasına götürür. Koordinatlar ise seçtiğiniz kapıya, yükleme alanına veya girişe, yaklaşık 10 cm doğrulukla götürür.",
+            "Koordinatlar bir kapı, yükleme alanı veya giriş seçmenizi sağlar. Doğruluk girdiğiniz koordinatlara ve haritaya bağlıdır; baskıdan önce işareti test edin.",
           ],
         },
       ],
@@ -362,7 +362,7 @@ const tr = {
       title: "Dinamik QR kod: baskıdan sonra değiştirin, bir kez ödeyin",
       description:
         "Baskıdan sonra değiştirebileceğiniz, istatistikli dinamik QR kod. Tek seferlik {price}, abonelik yok, ödemeyi bıraksanız bile çalışır.",
-      h1: "Asla çalışmayı bırakmayan dinamik QR kodlar",
+      h1: "Yenileme ücreti olmayan dinamik QR kodları",
       intro: "Baskıdan sonra kodun nereye gittiğini değiştirin ve taramaları görün. Bir kez ödeyin. Önce ücretsiz statik sürümü hemen burada deneyin.",
       steps: [
         "Nasıl göründüğünü görmek için aşağıda ücretsiz bir kod oluşturup test edin.",
@@ -371,9 +371,9 @@ const tr = {
       ],
       sections: [
         {
-          heading: "Çoğu dinamik QR kodun sorunu",
+          heading: "Ödemeler durduğunda ne olur?",
           paragraphs: [
-            "Birçok hizmet dinamik kodları abonelikle satar ve ödemeyi bıraktığınızda kapatır. Kod çoktan menülere, kutulara veya tabelalara basılmıştır, bu yüzden ya ödemeye devam etmek ya da yeniden basmak zorunda kalırsınız.",
+            "Abonelikli bir kodu basmadan önce ödemeler durursa ne olacağını kontrol edin. Yönlendirme devre dışı kalırsa yenilemeniz veya yeniden basmanız gerekebilir.",
             "Kalıcı kodlarımız tek seferlik ödemedir. Bir kodu arşivlemek veya planı bitirmek onu asla durdurmaz. Bunu koşullarımıza yazdık ve kural, kodumuzdaki otomatik testlerle korunur.",
           ],
         },
@@ -417,7 +417,7 @@ const tr = {
         {
           heading: "Menüler değişir. Masa kartları değişmemeli.",
           paragraphs: [
-            "Mevsimlik yemekler, yeni fiyatlar ve yeni PDF bağlantıları ücretsiz menü kodlarını bozar. Kalıcı kod, aynı basılı kartı birkaç saniyede yeni menüye yönlendirmenizi sağlar.",
+            "Menü adresi değişirse statik kod eski adresi açmaya devam eder. Kalıcı kodla masa kartını değiştirmeden hedefi güncelleyebilirsiniz.",
           ],
         },
         {
@@ -446,7 +446,7 @@ const tr = {
       description:
         "Bilgilerinizin tek taramayla kaydedilmesi için kartvizitinize QR kod ekleyin. Ücretsiz vCard kodu, baskıya hazır kartvizit PDF’i, üyelik yok.",
       h1: "Kartvizitiniz için QR kod",
-      intro: "İnsanlar kartı tarar, bilgileriniz kişilerine geçer. Yeniden yazmak yok, yazım hatası yok.",
+      intro: "Uyumlu bir telefon, taramadan sonra iletişim bilgilerinizi yeniden yazmadan kaydetmeyi önerir.",
       steps: [
         "Kaydedilmesini istediğiniz bilgileri doldurun.",
         "Baskı boyutu alanında Kartvizit’i seçin ve PDF veya SVG indirin.",
@@ -462,7 +462,7 @@ const tr = {
         {
           heading: "Karttaki boyut",
           paragraphs: [
-            "Dört alanlı bir kişi kodu için pratikte en az 2 cm gerekir. Kartvizit düzenimiz 3,5 cm kullanır, böylece her ışıkta hızla taranır.",
+            "Kartvizit düzenimiz 3,5 cm'lik bir kod kullanır. Okunabilirlik veriye, baskıya ve ışığa bağlıdır; hedef boyutta bir örneği test edin.",
           ],
         },
       ],
@@ -477,7 +477,7 @@ const tr = {
       kind: "website",
       group: "use",
       nav: "Google yorumları",
-      title: "Google yorumları için QR kod: daha çok yorum alın",
+      title: "Google yorumları için QR kodu: yorum formunu açın",
       description:
         "Google yorum formunuzu tek taramayla açan bir QR kod oluşturun. Fişlere, masalara ve tezgâha koyun. Ücretsiz, üyelik yok, baskıya hazır PDF.",
       h1: "Google yorumları için QR kod",
@@ -518,7 +518,7 @@ const tr = {
       nav: "Ambalaj ve etiketler",
       title: "Yıllarca dayanan ambalaj ve etiketler için QR kod",
       description:
-        "Ürün ambalajı için raf ömrü boyunca çalışan QR kodlar. Bağlantıyı istediğiniz zaman değiştirin, tek ödeme yapın. 10’lu ve 50’li paketler.",
+        "Ambalajlar için QR kodları: baskıdan sonra bağlantıyı değiştirin, bir kez ödeyin. Kodlar yalnızca kötüye kullanım, tam iade veya ödeme itirazı nedeniyle durdurulur. 10 ve 50'li paketler.",
       h1: "Ambalaj ve etiketler için QR kodlar",
       intro: "Bir kutu rafta yıllarca durabilir. Üzerindeki kodun da o kadar uzun çalışması gerekir.",
       steps: [
@@ -530,8 +530,8 @@ const tr = {
         {
           heading: "Ambalajın neden kalıcı koda ihtiyacı var",
           paragraphs: [
-            "Web siteleri yenilenir ve sayfalar taşınır. O zaman ücretsiz bir kod, hâlâ mağazalarda ve evlerde olan her kutuda hata sayfasına götürür. Kalıcı kod saniyeler içinde yeni sayfaya yönlendirilebilir.",
-            "Bize ödeme yapmayı bıraksanız bile ücreti ödenmiş bir kodu asla kapatmayız. Bu söz koşullarımızda yazılıdır.",
+            "Web adresi değişirse statik kod eski adresi açmaya devam eder. Kalıcı kodla etiketi değiştirmeden hedefi güncelleyebilirsiniz.",
+            "Ödenmiş bir kod, bize ödeme yapmayı bıraksanız bile çalışmaya devam eder. Koşullarımızda açıklandığı gibi yalnızca kötüye kullanım, tam iade veya ödeme itirazı kodu durdurabilir.",
           ],
         },
         {

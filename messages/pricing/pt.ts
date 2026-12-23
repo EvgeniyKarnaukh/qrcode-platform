@@ -157,8 +157,8 @@ const pt = {
     },
   },
   promise: {
-    title: "O seu código QR nunca deixará de funcionar. Mesmo que deixe de nos pagar.",
-    text: "Um código pago só deixa de funcionar se for usado para fraude, ou se o pagamento for reembolsado ou contestado.",
+    title: "O seu código pago não tem taxa de renovação.",
+    text: "Um código pago continua a funcionar mesmo que deixe de nos pagar. Só o abuso, um reembolso total ou uma contestação do pagamento podem interrompê-lo, como explicam os nossos termos.",
     rulesLink: "Ler as 10 regras que nos comprometemos a cumprir",
   },
   faq: {
