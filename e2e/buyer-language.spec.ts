@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { createClient } from "@supabase/supabase-js";
-import { signInLinkFor, signInSubjectFor, uniqueEmail } from "./helpers";
+import { signInEmailFor, signInLinkFor, uniqueEmail } from "./helpers";
 
 const db = () => createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SECRET_KEY!, { auth: { persistSession: false } });
 
@@ -47,7 +47,10 @@ test("a Ukrainian buyer stays in Ukrainian from the first error to sign-out", as
   await page.getByTestId("login-submit").click();
   await expect(page.getByTestId("login-sent")).toBeVisible();
   const link = await signInLinkFor(request, email);
-  expect(await signInSubjectFor(request, email)).toBe("Ваше посилання для входу в Lifetime QR Code");
+  const signIn = await signInEmailFor(request, email);
+  expect(signIn.Subject).toBe("Lifetime QR Code: login");
+  expect(signIn.HTML).toContain("Увійдіть у Lifetime QR Code");
+  expect(signIn.HTML).not.toContain("Your sign-in link");
   await page.goto(link);
   await expect(page).toHaveURL(/\/uk\/dashboard/);
 

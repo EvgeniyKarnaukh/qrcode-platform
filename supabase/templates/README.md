@@ -12,5 +12,6 @@ To apply: Supabase → Authentication → Emails → Templates.
 
 Paste the whole HTML file into the body. Keep `{{ .ConfirmationURL }}` as it is.
 
-Each template holds all ten languages. Supabase picks one with `.Data.lang`, which is the user metadata
+The subject is the same in every language, because Supabase refuses a subject over 255 characters.
+Each body holds all ten languages. Supabase picks one with `.Data.lang`, which is the user metadata
 our sign-in page saves just before it asks for the email. Without it the email is English.

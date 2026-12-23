@@ -4,6 +4,12 @@ import { button, emailDocument, html, link, paragraph, heading } from "./html.ts
 
 export type AuthTemplateKind = "magic-link" | "confirm-signup";
 
+/**
+ * One subject for every language and both emails: Supabase refuses a subject template over 255
+ * characters, and ten languages with their conditions need about 700. The body is translated.
+ */
+export const AUTH_SUBJECT = "Lifetime QR Code: login";
+
 /** Same HTML with different texts, so the languages can be merged piece by piece. */
 const pieces = (rendered: string) => rendered.split(/(<[^>]+>)/);
 
@@ -26,14 +32,13 @@ function mergeLanguages(byLanguage: Record<string, string>): string {
   return `{{ $lang := printf "%v" .Data.lang }}${merged.join("")}`;
 }
 
-/** The template to paste into Supabase: every language in one, chosen when the email is sent. */
+/** What to paste into Supabase: one subject, and a body that holds every language and picks one when the email is sent. */
 export function renderAuthTemplates(
   kind: AuthTemplateKind,
   input: { messages: Record<string, EmailMessages> & { en: EmailMessages }; company: FooterInput["company"]; siteUrl: string },
 ): { subject: string; html: string } {
   const rendered = Object.entries(input.messages).sort(([a], [b]) => a.localeCompare(b)).map(([lang, messages]) => [lang, renderAuthTemplate(kind, { ...input, messages, lang })] as const);
-  const merge = (part: "subject" | "html") => mergeLanguages(Object.fromEntries(rendered.map(([lang, email]) => [lang, email[part]])));
-  return { subject: merge("subject"), html: merge("html") };
+  return { subject: AUTH_SUBJECT, html: mergeLanguages(Object.fromEntries(rendered.map(([lang, email]) => [lang, email.html]))) };
 }
 
 /**
