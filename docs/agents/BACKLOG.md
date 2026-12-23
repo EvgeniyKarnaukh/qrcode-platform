@@ -32,9 +32,9 @@ How to read it:
 | C-13 | Rewrite de, fr, es catalogs to native quality | claude | done | C-05 | 29 Dec | #55 de, #56 fr, #57 es + honest pricing line in #60 |
 | C-14 | Credits paid by bank transfer (tender customers) | claude | done | C-11 | 30 Dec | #62 |
 | C-15 | Whole-site check as a buyer (phones, tablets, desktops) and fix every bug found | claude | done | — | 25 Dec | #64, #67, #71–#75, #77 |
-| C-16 | Independent review of money, redirects and access rights (findings + failing tests) | codex | ready | — | 27 Dec | |
+| C-16 | Independent review of money, redirects and access rights (findings + failing tests) | codex | done (10 findings, fixes in L-17) | — | 27 Dec | #78 |
 | C-17 | Second reading of German and Spanish texts for meaning errors | codex | ready | — | 27 Dec | |
-| C-18 | Accessibility check (WCAG 2.2 AA) of every page with axe in e2e | codex | queued | a C-16/C-17 slot | 28 Dec | |
+| C-18 | Accessibility check (WCAG 2.2 AA) of every page with axe in e2e | codex | ready | — | 28 Dec | |
 | C-19 | Honest-claims and broken-link check of every public page in 10 languages | codex | queued | a C-16/C-17 slot | 28 Dec | |
 | C-20 | Second reading of fr, it, pt, nl, pl, tr texts for meaning errors | codex | queued | C-17 | 29 Dec | |
 | L-01 | `entitlements` module and plan table | claude | done | founder: plan limits | 22 Dec | |
@@ -52,6 +52,7 @@ How to read it:
 | L-13 | Custom domain for customers | claude | done (live: founder setup done, real domain tested on production 23 Dec; codex rule 5 live) | L-03, C-15 | 29 Dec | #69, #76 |
 | L-14 | HIGH: Date.now() during prerender of signed-in pages (Supabase session) | claude | done | — | 20 Dec | #23, #26 |
 | L-15 | Tortoise brand character: logo, icons, palette, home and thank-you motion | claude | done | founder: sketch chosen 22 Dec | 24 Dec | #63, #65 |
+| L-17 | Fix the C-16 findings: P0 F01 F02 F08 F09 F10, then P1 F03–F07, P2 limit race | claude | ready | C-16 | 27 Dec | |
 | L-16 | Card payments through Stripe Managed Payments (switch STRIPE_MANAGED_PAYMENTS off by default; live mode needs founder's yes) | claude | done (test-mode purchases verified 23 Dec; live mode is L-12, founder's yes) | founder: separate live Stripe account | 30 Dec | #66, #74 |
 
 ---
@@ -357,7 +358,7 @@ How to read it:
   pauses: reword honestly (e.g. "Never expires. Paused only for abuse.") in all languages.
 
 ### C-16 · Independent review of money, redirects and access rights
-- **Owner:** codex · **Status:** ready · **Due:** 27 Dec
+- **Owner:** codex · **Status:** done (#78; report `docs/agents/reports/C-16.md`) · **Due:** 27 Dec
 - **Goal:** Claude wrote most of the payment, credit, subscription, redirect and access code. Before
   launch on 31 Dec a second, independent pair of eyes must look for real bugs there. This is a
   **review task**: you find and prove bugs; Claude fixes them.
@@ -414,7 +415,7 @@ How to read it:
 - **Needs from Yevhen:** none (a native speaker check is still planned before ads).
 
 ### C-18 · Accessibility check (WCAG 2.2 AA) of every page with axe in e2e
-- **Owner:** codex · **Status:** queued (becomes ready when C-16 or C-17 is merged) · **Due:** 28 Dec
+- **Owner:** codex · **Status:** ready · **Due:** 28 Dec
 - **Goal:** the quality bar says WCAG 2.2 AA on every page. Prove it with an automatic test that keeps
   guarding it, and fix what it finds.
 - **Do:** add `@axe-core/playwright` as a **dev** dependency (give the reason in the report) and a new
@@ -477,6 +478,11 @@ How to read it:
 - **L-09 codex rules** — `app/_lib/codex.ts`, `messages/codex/`, analytics switch.
 - **L-10 legal and support promise** — `app/[lang]/terms|privacy|refund-policy|support`, `messages/support`, `messages/codex` (support line).
 - **L-11 security and load** — review across modules, staging Worker only.
+- **L-17 fix C-16 findings** — `modules/billing`, `modules/codes`, `modules/bulk`, `app/qr/[slug]`,
+  `app/[lang]/create/done`, `modules/workspaces`/`modules/api` (limit race). Each finding gets the
+  report's failing test committed as a passing regression test. P0 first (F01 stale dispute event,
+  F02 swallowed DB errors, F08 ownerless paid codes 404, F09 stale edge retry, F10 old checkout shows
+  transferred code). Codex: do not touch these files while L-17 is in progress.
 - **L-12 production switch** — env, Supabase, Stripe live, regression, go/no-go report. **On hold** since
   23 Dec: the founder starts it with an explicit command; no paid services or live payments before that.
   - R2 step (with the switch to the production database): in Vercel Production set `R2_BUCKET` from
