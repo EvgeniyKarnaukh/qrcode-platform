@@ -41,6 +41,8 @@ const common = {
   supportEmail: "help@example.com",
   seller,
   receipt,
+  buyerEmail: "anna@yourcafe.com",
+  livemode: false,
   receiptUrl: "https://lifetimeqrcode.com/login?next=/dashboard/receipts/1",
   actionUrl: "https://lifetimeqrcode.com/login?next=/dashboard",
 };
@@ -84,12 +86,31 @@ test("pack email names the credits and links to bulk create; live receipts have 
     ...common,
     kind: "pack",
     credits: 50,
+    livemode: true,
     receipt: { ...receipt, livemode: true, lines: [{ codes: 50, amount: 69000 }], subtotal: 69000, total: 69000, net: 56098, vat: 12902 },
   });
   assert.equal(email.subject, "50 code credits are on your account");
   assert.ok(email.html.includes("Pack of 50 permanent QR codes"));
   assert.ok(email.html.includes("€690.00"));
   assert.ok(!email.html.includes(messages.common.testNotice));
+});
+
+test("a purchase sold by Link has no VAT receipt of ours, only where to find Link's", () => {
+  const code = { name: null, link: "https://ltqr.net/k7m2pq9", destination: "https://yourcafe.com" };
+  for (const input of [
+    { ...common, receipt: null, withConsentNote: true, kind: "code" as const, code, imageSrc: "cid:x" },
+    { ...common, receipt: null, withConsentNote: true, kind: "pack" as const, credits: 10 },
+  ]) {
+    const email = renderPurchaseEmail(input);
+    for (const body of [email.html, email.text]) {
+      assert.ok(body.includes("LINK.COM*"));
+      assert.ok(body.includes("14-day withdrawal right"));
+      assert.ok(body.includes("/dashboard/receipts/1"));
+      assert.ok(!body.includes(messages.receipt.numberLabel + ":"));
+      assert.ok(!body.includes("Total excl. VAT"));
+      assert.ok(!body.includes("VAT invoice"));
+    }
+  }
 });
 
 test("sign-in templates keep Supabase's link placeholder, hold every language and match the committed files", async () => {

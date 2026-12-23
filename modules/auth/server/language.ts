@@ -7,8 +7,8 @@ import { DEFAULT_LOCALE, isLocale, type Locale } from "@/modules/i18n";
  * sign-in email is sent by Supabase itself and its template can read nothing else of ours
  * (supabase/templates). Only a preference: never use it to decide access.
  */
-export async function getUserLanguage(userId: string): Promise<Locale> {
-  return (await storedLanguage(userId)) ?? DEFAULT_LOCALE;
+export async function getUserLanguage(userId: string, fallback: Locale = DEFAULT_LOCALE): Promise<Locale> {
+  return (await storedLanguage(userId)) ?? fallback;
 }
 
 async function storedLanguage(userId: string): Promise<Locale | null> {

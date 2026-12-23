@@ -25,6 +25,7 @@ const nl = {
     filesNote: "Je code is bijgevoegd als PNG (schermen en drukwerk) en SVG (vormgevers en groot drukwerk).",
     cta: "Mijn dashboard openen",
     signInNote: "We sturen een eenmalige inloglink naar {email}. Een wachtwoord is niet nodig.",
+    consentNote: "Voor het betalen heb je gevraagd om directe levering van de code en ermee ingestemd dat het herroepingsrecht van 14 dagen eindigt bij de levering.",
   },
   pack: {
     subject: "Er staan {count} codecredits op je account",
@@ -38,6 +39,7 @@ const nl = {
     step3: "Download ze allemaal in één ZIP met SVG-bestanden en een lijst met korte links.",
     cta: "Mijn codes maken",
     signInNote: "De credits staan op {email}. We sturen daar een eenmalige inloglink naartoe. Een wachtwoord is niet nodig.",
+    consentNote: "Voor het betalen heb je gevraagd om directe levering. Het herroepingsrecht van 14 dagen eindigt per code zodra je die maakt. Voor ongebruikte credits blijft het de volle 14 dagen gelden.",
   },
   receipt: {
     title: "Betaalbewijs en btw-factuur",
@@ -60,6 +62,9 @@ const nl = {
     paidNote: "Volledig betaald op {date}. Prijzen zijn inclusief btw.",
     view: "Dit betaalbewijs bekijken of afdrukken",
     refunded: "Deze bestelling is terugbetaald.",
+    linkTitle: "Betaalbewijs en factuur van Link",
+    linkNote: "Deze aankoop is verkocht via Link, een dienst van Stripe die de betaling en de belasting regelt. Link stuurt je het betaalbewijs en de factuur per e-mail. Op je kaartafschrift staat LINK.COM*.",
+    linkRefund: "Bij een volledige terugbetaling stoppen de codes uit deze aankoop. Is er iets mis met een code, schrijf dan eerst naar ons, zodat we het kunnen oplossen.",
   },
   renewal: {
     subject: "Je abonnement {plan} wordt op {date} verlengd: {amount}",

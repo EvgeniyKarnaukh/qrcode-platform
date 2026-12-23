@@ -2,7 +2,7 @@ import "server-only";
 import type Stripe from "stripe";
 import emailMessages from "@/messages/emails";
 import { getUserLanguage } from "@/modules/auth/server";
-import { DEFAULT_LOCALE, href, intlLocale } from "@/modules/i18n";
+import { DEFAULT_LOCALE, href, intlLocale, isLocale } from "@/modules/i18n";
 import {
   button,
   card,
@@ -54,7 +54,11 @@ export async function sendRenewalReminder(invoice: Stripe.Invoice, siteOrigin: s
   const to = invoice.customer_email;
   if (!plan || !to) return "skipped";
 
-  const lang = subscription.userId ? await getUserLanguage(subscription.userId) : DEFAULT_LOCALE;
+  // The language the person reads now; else the one the plan was bought in. Plans from before
+  // 2026-12-23 have none: English.
+  const bought = details?.metadata?.locale;
+  const fallback = isLocale(bought) ? bought : DEFAULT_LOCALE;
+  const lang = subscription.userId ? await getUserLanguage(subscription.userId, fallback) : fallback;
   const m = await emailMessages.load(lang);
   const r = m.renewal;
   const locale = lang === DEFAULT_LOCALE ? "en-IE" : intlLocale(lang);

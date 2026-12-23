@@ -15,6 +15,7 @@ const en = {
   statusDisputed: "Payment disputed",
   testNotice: "Test purchase. No money was taken.",
   companyLine: "Registered in Ireland, company no. {cro}",
+  linkMissing: "We cannot open Link’s invoice right now. You will find it in the email that Link sent you after the payment.",
 };
 
 export type ReceiptMessages = typeof en;

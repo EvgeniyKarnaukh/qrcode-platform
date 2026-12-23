@@ -76,7 +76,9 @@ export async function handleStripeEvent(
       return;
     case "charge.dispute.closed": {
       const dispute = event.data.object;
-      if (dispute.status === "won") await setOrderStatusByPaymentIntent(dispute.payment_intent, "paid");
+      // warning_closed: an inquiry that never became a chargeback, so the money stayed with us.
+      if (dispute.status === "won" || dispute.status === "warning_closed")
+        await setOrderStatusByPaymentIntent(dispute.payment_intent, "paid");
       return;
     }
   }

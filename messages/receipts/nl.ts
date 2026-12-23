@@ -14,6 +14,7 @@ const nl = {
   statusDisputed: "Betaling betwist",
   testNotice: "Testaankoop. Er is geen geld afgeschreven.",
   companyLine: "Geregistreerd in Ierland, bedrijfsnr. {cro}",
+  linkMissing: "We kunnen de factuur van Link nu niet openen. Je vindt hem in de e-mail die Link je na de betaling heeft gestuurd.",
 };
 
 export default nl;

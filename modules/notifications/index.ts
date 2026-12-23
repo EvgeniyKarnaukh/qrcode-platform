@@ -38,7 +38,7 @@ export {
   countryName,
   formatMoney,
   formatReceiptDate,
-  receiptItemLabel,
+  itemLabel, receiptItemLabel,
   receiptDateRow,
   receiptRows,
   renderPurchaseEmail,

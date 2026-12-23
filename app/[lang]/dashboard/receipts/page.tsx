@@ -7,7 +7,7 @@ import receiptCatalog from "@/messages/receipts";
 import { getHref, getLocale, getMessages } from "@/modules/i18n/server";
 import { getCurrentUser } from "@/modules/auth/server";
 import { listReceiptsForUser } from "@/modules/billing/server";
-import { formatMoney, formatReceiptDate, receiptItemLabel } from "@/modules/notifications";
+import { formatMoney, formatReceiptDate, itemLabel, receiptItemLabel } from "@/modules/notifications";
 import { navLinkClass, SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
 
 export function generateMetadata() {
@@ -48,23 +48,30 @@ async function List() {
   if (receipts.length === 0) return <p className="text-muted">{t.empty}</p>;
   return (
     <ul className="flex flex-col divide-y divide-line rounded-card border border-line bg-surface">
-      {receipts.map(({ orderId, receipt }) => (
-        <li key={orderId} className="flex flex-wrap items-center justify-between gap-3 px-5 py-4">
+      {receipts.map((entry) => {
+        const { orderId } = entry;
+        const row =
+          "link" in entry
+            ? { ...entry.link, number: "Link", label: itemLabel(entry.link.codes, emailMessages.receipt) }
+            : { ...entry.receipt, label: receiptItemLabel(entry.receipt, emailMessages.receipt) };
+        return (
+        <li key={orderId} data-testid="receipt-row" data-seller={"link" in entry ? "link" : "axion"} className="flex flex-wrap items-center justify-between gap-3 px-5 py-4">
           <div className="flex flex-col">
-            <span className="font-medium">{receiptItemLabel(receipt, emailMessages.receipt)}</span>
+            <span className="font-medium">{row.label}</span>
             <span className="text-sm text-muted">
-              <span className="font-mono">{receipt.number}</span> · {formatReceiptDate(receipt.paidAt, locale)}
-              {receipt.status === "refunded" ? ` · ${t.statusRefunded}` : null}
+              <span className="font-mono">{row.number}</span> · {formatReceiptDate(row.paidAt, locale)}
+              {row.status === "refunded" ? ` · ${t.statusRefunded}` : null}
             </span>
           </div>
           <div className="flex items-center gap-4">
-            <span className="tabular-nums">{formatMoney(receipt.total, receipt.currency, locale)}</span>
+            <span className="tabular-nums">{formatMoney(row.total, row.currency, locale)}</span>
             <Link href={to(`/dashboard/receipts/${orderId}`)} className={navLinkClass}>
               {t.open}
             </Link>
           </div>
         </li>
-      ))}
+        );
+      })}
     </ul>
   );
 }

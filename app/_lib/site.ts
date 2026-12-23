@@ -12,5 +12,5 @@ export const site = {
     registeredOffice: "28 Hunters Lane, Hunters Wood, Ballycullen, Dublin 24, D24 FN32, Ireland",
   },
   /** Bump when Terms change; stored with every order as proof of what the buyer accepted. */
-  termsVersion: "2026-12-22",
+  termsVersion: "2026-12-23",
 };

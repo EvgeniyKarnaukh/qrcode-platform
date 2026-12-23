@@ -13,8 +13,9 @@ import {
   type BillingPeriod,
   type SubscriptionPlan,
 } from "../domain/subscriptions.ts";
+import { returningCustomerParams, sellerCheckoutParams } from "../domain/managed.ts";
 import { APP_TAG } from "./app-tag.ts";
-import { stripe } from "./stripe.ts";
+import { isManagedPayments, isMissing, stripe } from "./stripe.ts";
 
 /**
  * Subscriptions Business and Agency on Stripe Billing.
@@ -116,7 +117,7 @@ export async function startSubscriptionCheckout(input: {
   const accountId = input.user?.id ?? (input.guestEmail ? await accountIdByEmail(input.guestEmail) : null);
   const rows = accountId ? await subscriptionRowsFor(accountId) : [];
   const open = rows.find((r) => isOpenSubscriptionStatus(r.status));
-  if (open) {
+  if (open && (await existingCustomer(open.stripe_customer_id))) {
     return { kind: "portal", url: await portalUrl(open.stripe_customer_id, at("/dashboard")) };
   }
 
@@ -130,6 +131,8 @@ export async function startSubscriptionCheckout(input: {
     kind: "subscription",
     plan: input.plan,
     period: input.period,
+    // The renewal reminder is written in the language the plan was bought in.
+    locale: input.locale ?? DEFAULT_LOCALE,
     user_id: input.user?.id ?? "",
     terms_version: input.consent.termsVersion,
     terms_accepted_at: input.consent.acceptedAt,
@@ -137,7 +140,8 @@ export async function startSubscriptionCheckout(input: {
     immediate_start_consent_at: input.consent.acceptedAt,
   };
   // A returning customer keeps one Stripe customer, so the portal shows all their invoices.
-  const knownCustomer = rows[0]?.stripe_customer_id;
+  const knownCustomer = await existingCustomer(rows[0]?.stripe_customer_id);
+  const managed = isManagedPayments();
   const session = await stripe().checkout.sessions.create({
     mode: "subscription",
     line_items: [{ price: price.id, quantity: 1 }],
@@ -145,17 +149,15 @@ export async function startSubscriptionCheckout(input: {
     metadata,
     subscription_data: { metadata },
     ...(knownCustomer
-      ? { customer: knownCustomer, customer_update: { name: "auto", address: "auto" } }
+      ? returningCustomerParams(managed, knownCustomer)
       : { customer_email: input.user?.email || input.guestEmail || undefined }),
     billing_address_collection: "auto",
-    tax_id_collection: { enabled: true },
     allow_promotion_codes: true,
-    custom_text: {
-      submit: {
-        message:
-          "Your plan starts now, as you asked. If you withdraw within 14 days you pay only for the days used. Cancel any time: every code you made keeps working; only the tools stop.",
-      },
-    },
+    ...sellerCheckoutParams(
+      managed,
+      input.locale ?? DEFAULT_LOCALE,
+      "Your plan starts now, as you asked. If you withdraw within 14 days you pay only for the days used. Cancel any time: every code you made keeps working; only the tools stop.",
+    ),
     success_url: `${at(input.successPath ?? "/dashboard?subscription=started")}${
       (input.successPath ?? "?").includes("?") ? "&" : "?"
     }session_id={CHECKOUT_SESSION_ID}`,
@@ -168,8 +170,20 @@ export async function startSubscriptionCheckout(input: {
 /** Stripe's billing portal for this user: change plan or period, update the card, see invoices, cancel. */
 export async function openBillingPortal(userId: string, returnUrl: string): Promise<string | null> {
   const rows = await subscriptionRowsFor(userId);
-  const customer = rows[0]?.stripe_customer_id;
+  const customer = await existingCustomer(rows[0]?.stripe_customer_id);
   return customer ? portalUrl(customer, returnUrl) : null;
+}
+
+/** The customer's id, or null when Stripe erased it (a data deletion request made to Link). */
+async function existingCustomer(customerId: string | undefined): Promise<string | null> {
+  if (!customerId) return null;
+  try {
+    const customer = await stripe().customers.retrieve(customerId);
+    return "deleted" in customer && customer.deleted ? null : customer.id;
+  } catch (error) {
+    if (isMissing(error)) return null;
+    throw error;
+  }
 }
 
 async function portalUrl(customer: string, returnUrl: string): Promise<string> {
@@ -211,8 +225,18 @@ export async function syncSubscription(
   subscriptionId: string,
   hints: { email?: string | null } = {},
 ): Promise<CustomerSubscription | null> {
-  const sub = await stripe().subscriptions.retrieve(subscriptionId, { expand: ["items.data.price"] });
-  if (sub.metadata?.app !== APP_TAG) return null;
+  let sub: Stripe.Subscription;
+  try {
+    sub = await stripe().subscriptions.retrieve(subscriptionId, { expand: ["items.data.price"] });
+  } catch (error) {
+    if (!isMissing(error)) throw error;
+    await endErasedSubscription(subscriptionId);
+    return null;
+  }
+  if (sub.metadata?.app !== APP_TAG) {
+    if (sub.status === "canceled") await endErasedSubscription(subscriptionId);
+    return null;
+  }
   const item = sub.items.data[0];
   const price = item?.price;
   const which = planFromLookupKey(price?.lookup_key);
@@ -261,6 +285,20 @@ export async function syncSubscription(
   return toCustomerSubscription(data);
 }
 
+/**
+ * When a buyer asks Link to delete their data, Stripe cancels the plan and wipes the objects, our
+ * tag included. Our row, if there is one, must still end, or the plan's tools would stay on for ever.
+ * The account, its codes and its credits are not touched (ADR 0003).
+ */
+async function endErasedSubscription(subscriptionId: string): Promise<void> {
+  const { error } = await serviceSupabase()
+    .from("subscriptions")
+    .update({ status: "canceled", ended_at: new Date().toISOString() })
+    .eq("stripe_subscription_id", subscriptionId)
+    .neq("status", "canceled");
+  if (error) throw new Error(`end erased subscription failed: ${error.message}`);
+}
+
 async function accountIdByEmail(email: string): Promise<string | null> {
   const { data, error } = await serviceSupabase().rpc("billing_user_id_by_email", { p_email: email });
   if (error) throw new Error(`account lookup failed: ${error.message}`);
@@ -268,8 +306,13 @@ async function accountIdByEmail(email: string): Promise<string | null> {
 }
 
 async function customerEmail(customerId: string): Promise<string | null> {
-  const customer = await stripe().customers.retrieve(customerId);
-  return "deleted" in customer && customer.deleted ? null : (customer.email ?? null);
+  try {
+    const customer = await stripe().customers.retrieve(customerId);
+    return "deleted" in customer && customer.deleted ? null : (customer.email ?? null);
+  } catch (error) {
+    if (isMissing(error)) return null;
+    throw error;
+  }
 }
 
 async function ownerByEmail(email: string | null): Promise<string | null> {

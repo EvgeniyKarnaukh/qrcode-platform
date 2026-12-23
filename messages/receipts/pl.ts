@@ -14,5 +14,6 @@ const pl = {
   statusDisputed: "Spór dotyczący płatności",
   testNotice: "Zakup testowy. Nie pobrano pieniędzy.",
   companyLine: "Spółka zarejestrowana w Irlandii, nr {cro}",
+  linkMissing: "Nie możemy teraz otworzyć faktury od Link. Znajdziesz ją w e-mailu wysłanym przez Link po płatności.",
 };
 export default pl;

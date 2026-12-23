@@ -11,6 +11,16 @@ const copy = {
   "privacy": "Datenschutzerklärung",
   "pricing": "Preise",
   "support": "Support kontaktieren",
+  "managedItems": [
+    {
+      "q": "Warum steht bei meiner Zahlung „Link“?",
+      "a": "Kartenzahlungen auf dieser Website laufen über Link, einen Dienst von Stripe, der als Verkäufer auftritt. Link berechnet die richtige Steuer für Ihr Land und sendet Ihnen Beleg und Rechnung per E-Mail. Auf Ihrer Kartenabrechnung steht LINK.COM*. Für den Code selbst, den Support und unser Versprechen auf Lebenszeit sind weiterhin wir zuständig."
+    },
+    {
+      "q": "Kann ich aus jedem Land mit Karte bezahlen?",
+      "a": "Aus fast jedem. Stripe nimmt diese Zahlungen nicht aus China, Kuba, dem Iran, dem Kosovo, Nordkorea, Russland, Syrien sowie von Ascension und Tristan da Cunha an. Beim Bezahlen sehen Sie den Preis eventuell in Ihrer eigenen Währung."
+    }
+  ],
   "groups": {
     "promise": {
       "title": "QR-Codes und unser Versprechen",

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { seoMetadata, SeoJsonLd } from "@/app/_lib/seo";
 import { navLinkClass, SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
 import faqCatalog from "@/messages/faq";
+import { isManagedPayments } from "@/modules/billing/server";
 import { getHref, getMessages } from "@/modules/i18n/server";
 
 export function generateMetadata() {
@@ -10,6 +11,11 @@ export function generateMetadata() {
 
 export default async function FaqPage() {
   const [t, to] = await Promise.all([getMessages(faqCatalog), getHref()]);
+  const { payments } = t.groups;
+  // Questions about Link make sense only while Link is the seller (ADR 0014).
+  const groups = isManagedPayments()
+    ? { ...t.groups, payments: { ...payments, items: [...payments.items, ...t.managedItems] } }
+    : t.groups;
   return (
     <div className="flex min-h-screen flex-col bg-ground">
       <SeoJsonLd path="/faq" />
@@ -22,12 +28,12 @@ export default async function FaqPage() {
           <h1 data-testid="faq-title" className="font-display text-4xl font-semibold sm:text-5xl">{t.title}</h1>
           <p className="text-lg text-ink-soft">{t.lead}</p>
           <nav aria-label={t.title} className="flex flex-wrap gap-3">
-            {Object.entries(t.groups).map(([id, group]) => (
+            {Object.entries(groups).map(([id, group]) => (
               <a key={id} href={`#faq-${id}`} className="rounded-control border border-line bg-surface px-4 py-2 font-medium text-evergreen-deep">{group.title}</a>
             ))}
           </nav>
         </header>
-        {Object.entries(t.groups).map(([id, group]) => (
+        {Object.entries(groups).map(([id, group]) => (
           <section key={id} id={`faq-${id}`} aria-labelledby={`heading-${id}`} className="scroll-mt-4">
             <h2 id={`heading-${id}`} className="mb-4 font-display text-2xl font-semibold">{group.title}</h2>
             <div className="rounded-card border border-line bg-surface px-5 sm:px-7">
