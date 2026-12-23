@@ -11,7 +11,7 @@ import "./globals.css";
 // Preload only Latin: next/font still emits the other Unicode ranges and the
 // browser fetches them when the page actually uses those glyphs.
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
-const spaceGrotesk = Space_Grotesk({ variable: "--font-space-grotesk", subsets: ["latin"] });
+const spaceGrotesk = Space_Grotesk({ variable: "--font-space-grotesk", subsets: ["latin"], weight: "600" });
 
 export function generateStaticParams() {
   return LOCALES.map((lang) => ({ lang }));

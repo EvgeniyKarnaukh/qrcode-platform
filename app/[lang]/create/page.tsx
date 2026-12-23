@@ -37,7 +37,7 @@ export default async function CreatePage({ searchParams }: PageProps<"/[lang]/cr
         <Link href={to("/")} className={navLinkClass}>
           {c.free}
         </Link>
-        <Link href={to("/dashboard")} className={navLinkClass}>
+        <Link href={to("/dashboard")} prefetch={false} className={navLinkClass}>
           {c.codes}
         </Link>
       </SiteHeader>

@@ -80,7 +80,7 @@ export async function LandingPage({
         <Link href={href(locale, "/")} className={navLinkClass}>
           {landing.breadcrumbHome}
         </Link>
-        <Link href={href(locale, "/dashboard")} className={navLinkClass}>
+        <Link href={href(locale, "/dashboard")} prefetch={false} className={navLinkClass}>
           {landing.myCodes}
         </Link>
       </SiteHeader>
