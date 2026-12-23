@@ -79,6 +79,7 @@ const tr = {
     "latitude-invalid": "Enlem, -90 ile 90 arasında bir sayıdır, örneğin 53.3498",
     "longitude-invalid": "Boylam, -180 ile 180 arasında bir sayıdır, örneğin -6.2603",
     tooLong: "Tek QR kod için çok fazla metin. Kısaltın.",
+    tooLongLogo: "Logolu kod için çok fazla metin. Metni kısaltın veya logosuz bir stil seçin.",
   },
   preview: {
     ready: "Test etmek için telefonunuzun kamerasıyla tarayın",

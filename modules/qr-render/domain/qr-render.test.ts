@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import jsQR from "jsqr";
-import { createMatrix, QUIET_ZONE, type QrMatrix } from "./matrix.ts";
+import { createMatrix, fitsInCode, QUIET_ZONE, type QrMatrix } from "./matrix.ts";
 import { matrixToSvg } from "./svg.ts";
 import { contrastRatio, getColorIssue } from "./contrast.ts";
 import {
@@ -41,6 +41,16 @@ test("a website code scans back to the same link", () => {
 test("non-Latin text survives as UTF-8", () => {
   const text = "Кафе «Ромашка», меню";
   assert.equal(decode(createMatrix(text)), text);
+});
+
+test("the length limit follows the correction level, so a longer text never reaches the encoder", () => {
+  for (const [ecc, max] of [["L", 2953], ["M", 2331], ["Q", 1663], ["H", 1273]] as const) {
+    const longest = "я".repeat((max - 1) / 2) + "a";
+    assert.ok(fitsInCode(longest, ecc));
+    assert.doesNotThrow(() => createMatrix(longest, ecc));
+    assert.ok(!fitsInCode(`${longest}a`, ecc));
+    assert.throws(() => createMatrix(`${longest}a`, ecc));
+  }
 });
 
 test("Wi-Fi payload escapes special characters and scans", () => {

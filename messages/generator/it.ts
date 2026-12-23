@@ -79,6 +79,7 @@ const it = {
     "latitude-invalid": "La latitudine è un numero da -90 a 90, ad esempio 53.3498",
     "longitude-invalid": "La longitudine è un numero da -180 a 180, ad esempio -6.2603",
     tooLong: "Troppo testo per un solo codice QR. Accorcialo.",
+    tooLongLogo: "Troppo testo per un codice con logo. Accorcialo o scegli uno stile senza logo.",
   },
   preview: {
     ready: "Inquadralo con la fotocamera del telefono per provarlo",

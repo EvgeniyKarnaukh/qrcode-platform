@@ -4,7 +4,7 @@
  * plus styles (shapes, colours, centre logo, frame). Pure, safe anywhere.
  */
 export type { ErrorCorrection, QrMatrix } from "./domain/matrix.ts";
-export { createMatrix, MAX_PAYLOAD_BYTES, payloadBytes, QUIET_ZONE } from "./domain/matrix.ts";
+export { createMatrix, fitsInCode, QUIET_ZONE } from "./domain/matrix.ts";
 export type { QrColors } from "./domain/svg.ts";
 export { DEFAULT_COLORS, matrixToPath, matrixToSvg } from "./domain/svg.ts";
 export type { PrintLayout, PrintLayoutId } from "./domain/pdf.ts";

@@ -79,6 +79,7 @@ const pl = {
     "latitude-invalid": "Szerokość geograficzna to liczba od -90 do 90, na przykład 53.3498",
     "longitude-invalid": "Długość geograficzna to liczba od -180 do 180, na przykład -6.2603",
     tooLong: "Za dużo tekstu na jeden kod QR. Skróć go.",
+    tooLongLogo: "Za dużo tekstu na kod z logo. Skróć go lub wybierz styl bez logo.",
   },
   preview: {
     ready: "Zeskanuj aparatem telefonu, aby przetestować",

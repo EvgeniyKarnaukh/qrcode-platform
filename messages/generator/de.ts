@@ -79,6 +79,7 @@ const de = {
     "latitude-invalid": "Der Breitengrad ist eine Zahl von -90 bis 90, zum Beispiel 53.3498",
     "longitude-invalid": "Der Längengrad ist eine Zahl von -180 bis 180, zum Beispiel -6.2603",
     tooLong: "Zu viel Text für einen QR-Code. Bitte kürzen Sie ihn.",
+    tooLongLogo: "Zu viel Text für einen Code mit Logo. Kürzen Sie ihn oder wählen Sie einen Stil ohne Logo.",
   },
   preview: {
     ready: "Zum Testen mit der Handykamera scannen",

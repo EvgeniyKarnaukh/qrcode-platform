@@ -83,6 +83,7 @@ const en = {
     "latitude-invalid": "Latitude is a number from -90 to 90, like 53.3498",
     "longitude-invalid": "Longitude is a number from -180 to 180, like -6.2603",
     tooLong: "Too much text for one QR code. Shorten it.",
+    tooLongLogo: "Too much text for a code with a logo. Shorten it or choose a style without a logo.",
   },
   preview: {
     ready: "Scan with your phone camera to test it",

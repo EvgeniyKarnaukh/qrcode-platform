@@ -12,11 +12,12 @@ export interface QrMatrix {
 /** The QR standard asks for a 4-module light border so every scanner finds the code. */
 export const QUIET_ZONE = 4;
 
-/** Byte-mode capacity of version 40 at level M, after UTF-8 encoding. */
-export const MAX_PAYLOAD_BYTES = 2331;
+/** Byte-mode capacity of version 40, the largest code, per level. */
+const MAX_PAYLOAD_BYTES: Record<ErrorCorrection, number> = { L: 2953, M: 2331, Q: 1663, H: 1273 };
 
-export function payloadBytes(text: string): number {
-  return new TextEncoder().encode(text).length;
+/** Text length after UTF-8 encoding decides. Check it before createMatrix, which throws on longer text. */
+export function fitsInCode(text: string, ecc: ErrorCorrection): boolean {
+  return new TextEncoder().encode(text).length <= MAX_PAYLOAD_BYTES[ecc];
 }
 
 /**
