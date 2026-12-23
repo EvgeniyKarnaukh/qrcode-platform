@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { format, formatDate, formatParts, formatPrice, plural } from "./format.ts";
-import { href, isLocale, languageAlternates, relocalize, splitLocale } from "./locales.ts";
+import { href, isLocale, languageAlternates, relocalize, splitLocale, localeFromAcceptLanguage } from "./locales.ts";
 import { defineMessages, mergeFallback } from "./messages.ts";
 
 test("English paths have no prefix", () => {
@@ -76,4 +76,12 @@ test("a sign-in target moves to the page's language and keeps its query", () => 
 
 test("Ukrainian dates have no abbreviation full stop, so sentences end with one", () => {
   assert.equal(formatDate("uk", "2026-12-22T00:00:00Z"), "22 грудня 2026");
+});
+
+test("Accept-Language picks the best language the site speaks", () => {
+  assert.equal(localeFromAcceptLanguage("uk-UA,uk;q=0.9,en;q=0.8"), "uk");
+  assert.equal(localeFromAcceptLanguage("en;q=0.3, de-AT;q=0.9"), "de");
+  assert.equal(localeFromAcceptLanguage("ja,pl;q=0.5"), "pl");
+  assert.equal(localeFromAcceptLanguage("de;q=0,fr"), "fr");
+  for (const none of [null, undefined, "", "*", "ja", "<script>;q=x"]) assert.equal(localeFromAcceptLanguage(none), "en");
 });

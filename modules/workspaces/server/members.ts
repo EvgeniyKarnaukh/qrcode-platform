@@ -3,7 +3,7 @@ import { serviceSupabase } from "@/modules/core/server";
 import { can, hasRoomFor } from "@/modules/entitlements";
 import { getEntitlements } from "@/modules/entitlements/server";
 import { getUserEmails } from "@/modules/auth/server";
-import messages from "@/messages/workspaces";
+import type { Locale } from "@/modules/i18n";
 import {
   expiresAt,
   INVITE_TTL_DAYS,
@@ -97,7 +97,8 @@ export async function getTeam(context: AccountContext): Promise<WorkspaceResult<
  */
 export async function inviteMember(
   context: AccountContext,
-  input: { email: unknown; role: unknown },
+  /** `locale`: language of the email, the page the invite is sent from. */
+  input: { email: unknown; role: unknown; locale: Locale },
 ): Promise<WorkspaceResult<{ member: TeamMember }>> {
   if (!hasPermission(context, "members.manage")) return fail("notAllowed");
   const email = normalizeEmail(input.email);
@@ -141,7 +142,7 @@ export async function inviteMember(
   }
 
   try {
-    await sendInviteEmail({ to: email, inviter: owner ?? context.email, role: messages.en.roles[role], token });
+    await sendInviteEmail({ locale: input.locale, to: email, inviter: owner ?? context.email, role, token });
   } catch (sendError) {
     // The invite exists; sending again renews the link. Tell ops, not the user's flow.
     console.error("[workspaces] invite email failed", sendError);
