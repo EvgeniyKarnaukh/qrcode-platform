@@ -82,6 +82,7 @@ const server = createServer(async (req, res) => {
       object: "checkout.session",
       livemode: false,
       mode: form.mode,
+      locale: form.locale ?? null,
       metadata: form.metadata ?? {},
       client_reference_id: form.client_reference_id ?? null,
       customer_email: form.customer_email ?? null,

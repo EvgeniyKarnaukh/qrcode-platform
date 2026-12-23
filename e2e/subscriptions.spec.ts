@@ -41,7 +41,8 @@ for (const flow of [
     const session = await sessionResponse.json();
     expect(session).toMatchObject({
       mode: "subscription", livemode: false, amount_total: flow.amount,
-      metadata: { plan: flow.plan, period: flow.period, kind: "subscription", terms_version: expect.any(String) },
+      locale: flow.locale.slice(1) || "en", // the payment page speaks the language of the pricing page
+      metadata: { locale: flow.locale.slice(1) || "en", plan: flow.plan, period: flow.period, kind: "subscription", terms_version: expect.any(String) },
       test_price: { lookup_key: `ltqr_${flow.plan}_${flow.period}_eur` },
     });
     expect(session.metadata.terms_accepted_at).toBeTruthy();
