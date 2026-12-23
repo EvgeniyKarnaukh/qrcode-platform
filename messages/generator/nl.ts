@@ -79,6 +79,7 @@ const nl = {
     "latitude-invalid": "De breedtegraad is een getal van -90 tot 90, bijvoorbeeld 53.3498",
     "longitude-invalid": "De lengtegraad is een getal van -180 tot 180, bijvoorbeeld -6.2603",
     tooLong: "Te veel tekst voor één QR-code. Maak hem korter.",
+    tooLongLogo: "Te veel tekst voor een code met logo. Maak hem korter of kies een stijl zonder logo.",
   },
   preview: {
     ready: "Scan met de camera van je telefoon om hem te testen",

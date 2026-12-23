@@ -5,8 +5,7 @@ import { useDeferredValue, useMemo, useState } from "react";
 import {
   createMatrix,
   DEFAULT_STYLE,
-  MAX_PAYLOAD_BYTES,
-  payloadBytes,
+  fitsInCode,
   styleEcc,
 } from "@/modules/qr-render";
 import type { CodeStyleMessages } from "@/messages/code-style";
@@ -46,10 +45,14 @@ export function FreeGenerator({
 
   const outcome = getOutcome(kind, input);
   const text = "text" in outcome ? outcome.text : null;
-  const tooLong = text !== null && payloadBytes(text) > MAX_PAYLOAD_BYTES;
-  const deferredText = useDeferredValue(tooLong ? null : text);
   const ecc = styleEcc(style, "M");
-  const matrix = useMemo(() => (deferredText ? createMatrix(deferredText, ecc) : null), [deferredText, ecc]);
+  const tooLong = text !== null && !fitsInCode(text, ecc);
+  const deferredText = useDeferredValue(tooLong ? null : text);
+  // Checked again here: right after a logo is added, the deferred text is still the old, longer one.
+  const matrix = useMemo(
+    () => (deferredText && fitsInCode(deferredText, ecc) ? createMatrix(deferredText, ecc) : null),
+    [deferredText, ecc],
+  );
   const ready = matrix !== null && text !== null && !tooLong;
   const shown = matrix ?? EXAMPLE;
   const scan = useScanCheck(ready ? matrix : null, style, ready ? deferredText : null);
@@ -77,6 +80,7 @@ export function FreeGenerator({
                 <button
                   key={id}
                   type="button"
+                  data-testid={`kind-${id}`}
                   aria-pressed={kind === id}
                   onClick={() => setKind(id)}
                   className="min-h-11 cursor-pointer rounded-full border border-line-strong bg-surface px-3.5 text-[15px] font-medium text-ink sm:px-4 aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-white"
@@ -89,8 +93,8 @@ export function FreeGenerator({
 
           <TypeForm kind={kind} input={input} onChange={setInput} issue={issue} m={m} />
           {tooLong ? (
-            <p role="alert" className="text-sm text-alert">
-              {m.issues.tooLong}
+            <p role="alert" data-testid="too-long" className="text-sm text-alert">
+              {style.logo ? m.issues.tooLongLogo : m.issues.tooLong}
             </p>
           ) : null}
 

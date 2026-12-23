@@ -43,7 +43,7 @@ export function Field({
 export function issueText(issue: Issue | null, m: GeneratorMessages): string | undefined {
   if (!issue) return undefined;
   if (issue in m.issues.url) return m.issues.url[issue as keyof GeneratorMessages["issues"]["url"]];
-  if (issue in m.issues) return m.issues[issue as Exclude<keyof GeneratorMessages["issues"], "url" | "tooLong">];
+  if (issue in m.issues) return m.issues[issue as Exclude<keyof GeneratorMessages["issues"], "url" | "tooLong" | "tooLongLogo">];
   return undefined;
 }
 
@@ -57,15 +57,17 @@ interface TextInputProps {
   type?: "text" | "url" | "tel" | "email";
   autoComplete?: string;
   multiline?: boolean;
+  testId?: string;
 }
 
-function TextInput({ label, hint, error, value, onChange, placeholder, type = "text", autoComplete, multiline }: TextInputProps) {
+function TextInput({ label, hint, error, value, onChange, placeholder, type = "text", autoComplete, multiline, testId }: TextInputProps) {
   return (
     <Field label={label} hint={hint} error={error}>
       {(props) =>
         multiline ? (
           <textarea
             {...props}
+            data-testid={testId}
             rows={3}
             placeholder={placeholder}
             value={value}
@@ -75,6 +77,7 @@ function TextInput({ label, hint, error, value, onChange, placeholder, type = "t
         ) : (
           <input
             {...props}
+            data-testid={testId}
             type={type}
             inputMode={type === "url" ? "url" : type === "tel" ? "tel" : type === "email" ? "email" : undefined}
             autoComplete={autoComplete ?? "off"}
@@ -229,6 +232,7 @@ export function TypeForm({
       return (
         <>
           <TextInput
+            testId="whatsapp-phone"
             label={f.whatsappPhone.label}
             hint={f.whatsappPhone.hint}
             type="tel"
@@ -239,6 +243,7 @@ export function TypeForm({
             error={errorFor("phone-invalid")}
           />
           <TextInput
+            testId="whatsapp-message"
             label={f.whatsappMessage.label}
             hint={f.whatsappMessage.hint}
             placeholder={f.whatsappMessage.placeholder}

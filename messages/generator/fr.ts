@@ -79,6 +79,7 @@ const fr = {
     "latitude-invalid": "La latitude est un nombre compris entre -90 et 90, par exemple 53.3498",
     "longitude-invalid": "La longitude est un nombre compris entre -180 et 180, par exemple -6.2603",
     tooLong: "Trop de texte pour un seul QR code. Raccourcissez-le.",
+    tooLongLogo: "Trop de texte pour un code avec logo. Raccourcissez-le ou choisissez un style sans logo.",
   },
   preview: {
     ready: "Scannez-le avec l’appareil photo de votre téléphone pour le tester",

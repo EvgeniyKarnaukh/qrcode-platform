@@ -3,7 +3,7 @@
 import { useDeferredValue, useMemo, useState } from "react";
 import { getDestinationIssue, normalizeHttpUrl } from "@/modules/codes";
 import { buildDigitalLink, type DigitalLinkInput, type DigitalLinkIssue } from "@/modules/gs1";
-import { createMatrix, DEFAULT_STYLE, styleEcc } from "@/modules/qr-render";
+import { createMatrix, DEFAULT_STYLE, fitsInCode, styleEcc } from "@/modules/qr-render";
 import type { CodeStyleMessages } from "@/messages/code-style";
 import type { GeneratorMessages } from "@/messages/generator";
 import type { Gs1Messages } from "@/messages/gs1";
@@ -44,7 +44,7 @@ export function Gs1Generator({
 
   const deferredUrl = useDeferredValue(url);
   const ecc = styleEcc(style, "M");
-  const matrix = useMemo(() => (deferredUrl ? createMatrix(deferredUrl, ecc) : null), [deferredUrl, ecc]);
+  const matrix = useMemo(() => (deferredUrl && fitsInCode(deferredUrl, ecc) ? createMatrix(deferredUrl, ecc) : null), [deferredUrl, ecc]);
   const ready = matrix !== null && url !== null;
   const scan = useScanCheck(ready ? matrix : null, style, ready ? deferredUrl : null);
 

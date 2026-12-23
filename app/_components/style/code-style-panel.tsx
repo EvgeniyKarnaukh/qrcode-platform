@@ -114,6 +114,7 @@ export function CodeStylePanel({
               <button
                 key={p}
                 type="button"
+                data-testid={`style-${p}`}
                 aria-pressed={preset === p}
                 onClick={() => onChange(applyPreset(style, p))}
                 className="flex cursor-pointer flex-col items-center gap-1 rounded-control border border-line-strong bg-surface px-0.5 pt-2 pb-1.5 text-center text-xs font-medium text-ink aria-pressed:border-2 aria-pressed:border-ink sm:text-[13px]"
