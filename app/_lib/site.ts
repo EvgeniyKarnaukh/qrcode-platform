@@ -11,6 +11,8 @@ export const site = {
     vatNumber: "IE4480705KH",
     registeredOffice: "28 Hunters Lane, Hunters Wood, Ballycullen, Dublin 24, D24 FN32, Ireland",
   },
+  /** Year of first publication, for the copyright line. */
+  copyrightYear: 2026,
   /** Bump when Terms change; stored with every order as proof of what the buyer accepted. */
   termsVersion: "2026-12-23",
 };

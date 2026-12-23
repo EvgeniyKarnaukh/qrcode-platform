@@ -14,9 +14,9 @@ export default async function UnsubscribePage({ searchParams }: PageProps<"/[lan
   return (
     <div className="flex min-h-screen flex-col bg-ground">
       <SiteHeader />
-      <main className="mx-auto flex w-full max-w-[560px] flex-col gap-6 px-6 py-14">
+      <main className="mx-auto flex w-full max-w-[560px] flex-col gap-6 px-4 sm:px-6 py-9 sm:py-14">
         <h1 className="font-display text-4xl font-semibold">{t.unsubscribeTitle}</h1>
-        <div className="flex flex-col items-start gap-4 rounded-card border border-line bg-surface p-6 sm:p-8">
+        <div className="flex flex-col items-start gap-4 rounded-card border border-line bg-surface p-5 sm:p-8">
           <Suspense fallback={<p>{t.unsubscribeConfirm}</p>}>
             <Body searchParams={searchParams} t={t} />
           </Suspense>

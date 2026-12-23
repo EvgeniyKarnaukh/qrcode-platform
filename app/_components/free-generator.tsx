@@ -56,8 +56,8 @@ export function FreeGenerator({
   const issue = "issue" in outcome ? outcome.issue : null;
 
   return (
-    <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-2">
-      <div className="flex flex-col gap-7">
+    <div className="grid grid-cols-1 items-start gap-10 lg:gap-12 lg:grid-cols-2">
+      <div className="flex flex-col gap-6 sm:gap-7">
         <div className="flex flex-col gap-4">
           <h1 className="font-display text-[34px] font-semibold leading-[1.05] break-words min-[360px]:text-[40px] tracking-[-0.02em] sm:text-[56px]">
             {heading ?? m.defaultHeading}
@@ -66,20 +66,20 @@ export function FreeGenerator({
         </div>
 
         <form
-          className="flex flex-col gap-5 rounded-card border border-line bg-surface p-6"
+          className="flex flex-col gap-4 rounded-card border border-line bg-surface p-4 sm:gap-5 sm:p-6"
           onSubmit={(event) => event.preventDefault()}
           noValidate
         >
           <fieldset className="flex flex-col gap-2.5">
             <legend className="mb-2.5 text-sm font-medium">{m.kindLegend}</legend>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-1.5 sm:gap-2">
               {KINDS.map((id) => (
                 <button
                   key={id}
                   type="button"
                   aria-pressed={kind === id}
                   onClick={() => setKind(id)}
-                  className="min-h-11 cursor-pointer rounded-full border border-line-strong bg-surface px-4 text-[15px] font-medium text-ink aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-white"
+                  className="min-h-11 cursor-pointer rounded-full border border-line-strong bg-surface px-3.5 text-[15px] font-medium text-ink sm:px-4 aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-white"
                 >
                   {m.kinds[id]}
                 </button>
@@ -101,7 +101,7 @@ export function FreeGenerator({
       </div>
 
       <div className="mx-auto flex w-full max-w-[460px] flex-col items-center gap-4">
-        <Turtle className="max-w-[380px]" assembleKey={ready ? kind : null}>
+        <Turtle className="max-w-[400px]" assembleKey={ready ? kind : null}>
           <StyledPicture
             matrix={shown}
             style={style}
@@ -117,7 +117,7 @@ export function FreeGenerator({
           </span>
         )}
         <DownloadBar matrix={ready ? matrix : null} style={style} filename={`qr-${kind}`} m={m.download} />
-        <div className="flex w-full flex-col gap-3 rounded-[14px] bg-surface p-5">
+        <div className="flex w-full flex-col gap-3 rounded-[14px] bg-surface p-4 sm:p-5">
           <div className="flex items-start gap-3">
             <ShieldIcon />
             <div className="flex flex-col gap-0.5">

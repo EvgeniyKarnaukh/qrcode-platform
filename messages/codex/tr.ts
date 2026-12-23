@@ -12,7 +12,7 @@ const tr = {
     metaTitle: "Dürüst QR kodlar için 10 kural | Lifetime QR Code",
     metaDescription:
       "Uyduğumuz, her birinin durumu dürüstçe belirtilen on açık kural: asla kapanmayan kodlar, gizli deneme süresi yok, dışa aktarılabilir veriler, destekte bir insan.",
-    eyebrow: "Davranış kurallarımız, sürüm 1.0 taslağı",
+    eyebrow: "Davranış kurallarımız, sürüm 1.0",
     title: "Dürüst QR kodlar için 10 kural",
     lead: "QR kod şirketleri için ortak bir standart yok. Bu yüzden kendi kurallarımızı yazdık ve herkese açtık. Her kural, yürürlükte olup olmadığını ve geriye ne kaldığını dürüstçe söyler.",
     summary: "Bugün 10 kuraldan tam olarak yürürlükte olanlar: {live}.",

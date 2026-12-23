@@ -1,6 +1,7 @@
 const pl = {
   meta: { title: "Logowanie | {brand}" },
   title: "Zaloguj się do swoich kodów",
+  intro: "Zmień, dokąd prowadzą Twoje kody, sprawdź, jak często są skanowane, i pobierz je ponownie do druku.",
   linkExpired: "Ten link do logowania wygasł lub został już użyty. Poproś poniżej o nowy.",
   form: {
     email: "E-mail",

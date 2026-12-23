@@ -50,7 +50,7 @@ export default async function PricingPage() {
         </Link>
       </SiteHeader>
 
-      <main className="mx-auto flex w-full max-w-[1200px] flex-col gap-16 px-6 pt-14 pb-24">
+      <main className="mx-auto flex w-full max-w-[1200px] flex-col gap-16 px-4 sm:px-6 pt-9 sm:pt-14 pb-24">
         <div className="flex flex-col items-center gap-4 text-center">
           <h1 className="font-display text-[40px] leading-[1.05] font-semibold tracking-tight sm:text-[56px]">
             {t.hero.title}
@@ -71,7 +71,7 @@ export default async function PricingPage() {
           checkoutAction={subscribeAction.bind(null, { successPath: to("/pricing/done"), cancelPath: to("/pricing?canceled=1") })}
         />
 
-        <section className="flex items-start gap-4 rounded-card bg-evergreen-soft p-7 sm:p-8">
+        <section className="flex items-start gap-4 rounded-card bg-evergreen-soft p-5 sm:p-8">
           <span className="flex-none text-evergreen-deep">
             <ShieldIcon size={32} />
           </span>

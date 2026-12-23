@@ -77,7 +77,7 @@ export function ConsentPanel({ t }: { t: ConsentMessages }) {
         </div>
       </div>
     </section>}
-    <dialog ref={dialog} aria-labelledby="cookie-settings-title" className="m-auto max-h-[90vh] w-[min(92vw,480px)] overflow-auto rounded-card border border-line bg-surface p-6 text-ink backdrop:bg-black/50">
+    <dialog ref={dialog} aria-labelledby="cookie-settings-title" className="m-auto max-h-[90vh] w-[min(92vw,480px)] overflow-auto rounded-card border border-line bg-surface p-5 sm:p-6 text-ink backdrop:bg-black/50">
       <h2 id="cookie-settings-title" className="font-display text-2xl font-semibold">{t.settingsTitle}</h2>
       <div className="my-5 flex flex-col gap-4">
         <label className="flex items-start gap-3"><input type="checkbox" checked disabled className="mt-1 size-5" />

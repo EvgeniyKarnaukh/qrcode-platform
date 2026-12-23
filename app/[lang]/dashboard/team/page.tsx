@@ -17,7 +17,7 @@ export default async function TeamPage() {
   const [t, to] = await Promise.all([getMessages(teamCopy), getHref()]);
   return <div className="flex min-h-screen flex-col bg-ground">
     <SiteHeader><Link className={navLinkClass} href={to("/dashboard")}>{t.back}</Link></SiteHeader>
-    <main className="mx-auto flex w-full max-w-[860px] flex-col gap-6 px-6 py-12">
+    <main className="mx-auto flex w-full max-w-[860px] flex-col gap-6 px-4 sm:px-6 py-8 sm:py-12">
       <h1 className="font-display text-4xl font-semibold">{t.team}</h1>
       <Suspense fallback={<p className="text-muted">{t.loading}</p>}><TeamContent /></Suspense>
     </main>

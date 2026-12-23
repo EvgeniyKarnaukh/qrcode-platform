@@ -6,3 +6,7 @@ export const buttonSecondary =
   "inline-flex min-h-12 cursor-pointer items-center justify-center rounded-control border border-line-strong bg-surface px-5 py-2 text-center font-medium text-ink no-underline hover:border-ink disabled:cursor-not-allowed disabled:opacity-50";
 export const inputClass =
   "min-h-14 w-full rounded-control border border-line-strong bg-surface px-4 text-[17px] text-ink placeholder:text-muted aria-[invalid=true]:border-2 aria-[invalid=true]:border-alert";
+
+/** A link that stands alone or in a list: always coloured and underlined, so it never looks like plain text. */
+export const textLinkClass =
+  "font-medium text-evergreen-deep underline decoration-line-strong underline-offset-4 hover:decoration-evergreen-deep";

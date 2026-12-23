@@ -12,7 +12,7 @@ const pl = {
     metaTitle: "10 zasad uczciwych kodów QR | Lifetime QR Code",
     metaDescription:
       "Dziesięć publicznych zasad, każda z uczciwym statusem: kody, które się nie wyłączają, bez ukrytych okresów próbnych, eksport danych, człowiek w pomocy.",
-    eyebrow: "Nasz kodeks postępowania, wersja robocza 1.0",
+    eyebrow: "Nasz kodeks postępowania, wersja 1.0",
     title: "10 zasad uczciwych kodów QR",
     lead: "Nie ma wspólnego standardu dla firm od kodów QR. Dlatego napisaliśmy własne zasady i pokazujemy je publicznie. Każda uczciwie mówi, czy już obowiązuje i co jeszcze zostało do zrobienia.",
     summary: "W pełni obowiązujące dziś zasady: {live} z 10.",

@@ -17,7 +17,7 @@ const en = {
     "choice": "Free or permanent. Your choice.",
     "static": "Free static code",
     "staticText": "The link is baked into the picture. Great for things you will never change.",
-    "downloads": "Unlimited downloads, PNG and SVG",
+    "downloads": "Unlimited downloads: PNG, SVG and print-ready PDF",
     "signup": "No sign-up, no watermark",
     "noEdit": "Cannot be edited after printing",
     "permanent": "Permanent dynamic code, {price} once",
@@ -32,7 +32,7 @@ const en = {
     "packaging": "Packaging",
     "packagingText": "One code on the box, years of shelf life.",
     "agencies": "Agencies",
-    "agencyText": "Manage client codes in one place, 10 or 50 at a time.",
+    "agencyText": "Give every client a separate workspace and send them a scan report.",
     "events": "Events and signs",
     "eventText": "Point the same poster at this year's programme.",
     "freeQ": "Is the free code really free?",
@@ -44,7 +44,7 @@ const en = {
     "footerTag": "Free static codes work without us. Nothing to sign up for."
   },
   "create": {
-    "canceled": "Payment was cancelled, nothing was charged. Your link is not saved yet, so enter it again when you are ready.",
+    "canceled": "Payment was cancelled, nothing was charged. What you entered is still in the form, so you can continue when you are ready.",
     "free": "Free generator",
     "codes": "My codes",
     "createTitle": "A permanent QR code, {price} once",

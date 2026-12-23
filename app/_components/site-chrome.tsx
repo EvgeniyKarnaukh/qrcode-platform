@@ -2,6 +2,7 @@ import Link from "next/link";
 import { CookieSettingsButton } from "./consent/settings-button";
 import type { ReactNode } from "react";
 import chromeMessages from "@/messages/site-chrome";
+import codexMessages from "@/messages/codex";
 import consentMessages from "@/messages/consent";
 import reportMessages from "@/messages/report";
 import faqCatalog from "@/messages/faq";
@@ -10,6 +11,7 @@ import { format, href, LOCALES, LOCALE_NAMES } from "@/modules/i18n";
 import { getLocale, getMessages } from "@/modules/i18n/server";
 import { LanguageSwitcher } from "./language-switcher";
 import { site } from "../_lib/site";
+import { textLinkClass } from "./chrome-classes";
 
 export function LogoMark() {
   return (
@@ -32,7 +34,7 @@ export function LogoMark() {
   );
 }
 
-export { navLinkClass } from "./chrome-classes";
+export { navLinkClass, textLinkClass } from "./chrome-classes";
 
 const languageOptions = LOCALES.map((lang) => ({
   lang,
@@ -46,7 +48,7 @@ export async function SiteHeader({ children, legal = false }: { children?: React
     <header className="border-b border-line">
       <nav
         aria-label={t.main}
-        className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-x-2 gap-y-1 px-6 py-3 sm:gap-y-3 sm:py-4"
+        className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-x-2 gap-y-1 px-4 sm:px-6 py-3 sm:gap-y-3 sm:py-4"
       >
         <Link href={href(locale, "/")} prefetch={false} className="flex items-center gap-2.5 text-ink no-underline">
           <LogoMark />
@@ -55,39 +57,81 @@ export async function SiteHeader({ children, legal = false }: { children?: React
         {children ? <div className="order-last -mx-2 flex basis-[calc(100%+1rem)] flex-wrap items-center lg:order-none lg:mx-0 lg:basis-auto xl:gap-2">{children}</div> : null}
         <LanguageSwitcher locale={locale} label={t.language} options={languageOptions} />
       </nav>
-      {legal && locale !== "en" ? <p className="mx-auto max-w-[1200px] px-6 pb-3 text-sm text-muted">{t.legalNotice}</p> : null}
+      {legal && locale !== "en" ? <p className="mx-auto max-w-[1200px] px-4 sm:px-6 pb-3 text-sm text-muted">{t.legalNotice}</p> : null}
     </header>
   );
 }
 
-export async function SiteFooter({ tagline }: { tagline?: string }) {
-  const [locale, t, report, consent, faq, api] = await Promise.all([getLocale(), getMessages(chromeMessages), getMessages(reportMessages), getMessages(consentMessages), getMessages(faqCatalog), getMessages(apiMessages)]);
-  const { legal } = site;
-  const links = [
-    { path: "/terms", label: t.footer.terms },
-    { path: "/refund-policy", label: t.footer.refund },
-    { path: "/privacy", label: t.footer.privacy },
-  ];
+const footerLink = `inline-block py-1.5 leading-6 first-letter:uppercase ${textLinkClass}`;
+
+/** On phones a wide group takes the whole row and its links flow side by side. */
+function FooterGroup({ title, wide = false, children }: { title: string; wide?: boolean; children: ReactNode }) {
   return (
-    <footer className="mt-auto border-t border-line">
-      <div className="mx-auto flex max-w-[1200px] flex-col gap-4 px-6 py-8 text-sm text-muted">
-        <div className="flex flex-wrap justify-between gap-x-6 gap-y-3">
-          <span>{tagline ?? t.footer.tagline}</span>
-          <nav aria-label={t.about} className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            <Link href={href(locale, "/codex")} prefetch={false} className="text-muted underline-offset-4 hover:text-ink">{t.footer.codex}</Link>
-            <Link href={href(locale, "/support")} prefetch={false} className="text-muted underline-offset-4 hover:text-ink">{t.footer.support}</Link>
-            <Link data-testid="footer-faq" href={href(locale, "/faq")} prefetch={false} className="text-muted underline-offset-4 hover:text-ink">{faq.faqLink}</Link>
-            <Link data-testid="footer-help" href={href(locale, "/help")} prefetch={false} className="text-muted underline-offset-4 hover:text-ink">{faq.helpLink}</Link>
-            <Link data-testid="footer-api" href={href(locale, "/developers")} prefetch={false} className="text-muted underline-offset-4 hover:text-ink">{api.dashboard.docsLink}</Link>
-            {links.map((link) => (
-              <Link key={link.path} href={href(locale, link.path)} prefetch={false} className="text-muted underline-offset-4 hover:text-ink">{link.label}</Link>
-            ))}
-            <CookieSettingsButton label={consent.footer} />
-            <Link data-testid="footer-contact" href={href(locale, "/support#write")} prefetch={false} className="text-muted underline-offset-4 hover:text-ink">{t.footer.contact}</Link>
-            <Link href={href(locale, "/report")} prefetch={false} className="text-muted underline-offset-4 hover:text-ink">{report.footerLink}</Link>
+    <div className={`flex flex-col gap-1.5 ${wide ? "col-span-2 sm:col-span-1" : ""}`}>
+      <h2 className="font-display text-base font-semibold text-ink">{title}</h2>
+      <ul className={wide ? "flex flex-wrap gap-x-6 sm:flex-col" : "flex flex-col"}>{children}</ul>
+    </div>
+  );
+}
+
+export async function SiteFooter({ tagline }: { tagline?: string }) {
+  const [locale, t, report, consent, faq, api, codex] = await Promise.all([
+    getLocale(),
+    getMessages(chromeMessages),
+    getMessages(reportMessages),
+    getMessages(consentMessages),
+    getMessages(faqCatalog),
+    getMessages(apiMessages),
+    getMessages(codexMessages),
+  ]);
+  const { legal } = site;
+  const link = (path: string, label: string, testId?: string) => (
+    <li>
+      <Link data-testid={testId} href={href(locale, path)} prefetch={false} className={footerLink}>
+        {label}
+      </Link>
+    </li>
+  );
+  return (
+    <footer className="mt-auto border-t border-line bg-surface text-[15px]">
+      <div className="mx-auto flex max-w-[1200px] flex-col gap-8 px-4 py-9 sm:px-6 sm:py-12">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1.1fr_2fr] lg:gap-12">
+          <div className="flex flex-col gap-3">
+            <span className="flex items-center gap-2.5 text-ink">
+              <LogoMark />
+              <span className="font-display text-lg font-semibold">{site.brandName}</span>
+            </span>
+            <p className="max-w-[340px] text-muted">{tagline ?? t.footer.tagline}</p>
+          </div>
+          <nav aria-label={t.about} className="grid grid-cols-2 gap-x-4 gap-y-7 sm:grid-cols-3 sm:gap-x-6">
+            <FooterGroup title={t.footer.product}>
+              {link("/", codex.page.navGenerator)}
+              {link("/pricing", codex.page.navPricing)}
+              {link("/gs1-digital-link-generator", "GS1 Digital Link")}
+              {link("/developers", api.dashboard.docsLink, "footer-api")}
+            </FooterGroup>
+            <FooterGroup title={t.footer.help}>
+              {link("/help", faq.helpLink, "footer-help")}
+              {link("/faq", faq.faqLink, "footer-faq")}
+              {link("/support#write", t.footer.contact, "footer-contact")}
+              {link("/report", report.footerLink)}
+            </FooterGroup>
+            <FooterGroup wide title={t.footer.rules}>
+              {link("/codex", t.footer.codex)}
+              {link("/terms", t.footer.terms)}
+              {link("/refund-policy", t.footer.refund)}
+              {link("/privacy", t.footer.privacy)}
+              <li><CookieSettingsButton label={consent.footer} className={footerLink} /></li>
+            </FooterGroup>
           </nav>
         </div>
-        <p>{format(t.legal, { brand: site.brandName, company: legal.name, cro: legal.croNumber, vat: legal.vatNumber, office: legal.registeredOffice })}</p>
+        <div className="flex flex-col gap-2 border-t border-line pt-5 text-sm text-muted">
+          <p>{format(t.legal, { brand: site.brandName, company: legal.name, cro: legal.croNumber, vat: legal.vatNumber, office: legal.registeredOffice })}</p>
+          <p>
+            © {site.copyrightYear} {legal.name}. {t.footer.trademark}{" "}
+            <a href="/licenses.txt" data-testid="footer-licences" className={textLinkClass}>{t.footer.licences}</a>
+          </p>
+        </div>
       </div>
     </footer>
   );

@@ -78,7 +78,7 @@ export function CodeCard({
       data-slug={code.slug}
       data-code-id={code.id}
       data-status={code.status}
-      className="grid grid-cols-1 gap-6 rounded-card border border-line bg-surface p-6 sm:grid-cols-[180px_1fr]">
+      className="grid grid-cols-1 gap-6 rounded-card border border-line bg-surface p-4 sm:p-6 sm:grid-cols-[180px_1fr]">
       <CodePicture text={code.qrText} filename={`qr-${code.slug}`} size={180} style={code.style} alt={pictureAlt} m={generator.download} foldPrint />
       <div data-testid={`code-details-${code.id}`} className="flex min-w-0 flex-col gap-3">
         <div className="flex flex-wrap items-center justify-between gap-2">

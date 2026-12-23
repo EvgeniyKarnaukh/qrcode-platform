@@ -32,7 +32,7 @@ export default async function CodexPage() {
         </Link>
       </SiteHeader>
 
-      <main className="mx-auto flex w-full max-w-[900px] flex-col gap-12 px-6 py-14">
+      <main className="mx-auto flex w-full max-w-[900px] flex-col gap-12 px-4 sm:px-6 py-9 sm:py-14">
         <header className="flex flex-col gap-4">
           <span className="flex items-center gap-2 text-sm font-semibold tracking-wide text-evergreen-deep uppercase">
             <ShieldIcon size={20} />
@@ -53,7 +53,7 @@ export default async function CodexPage() {
               <li
                 key={rule.id}
                 id={rule.id}
-                className="flex scroll-mt-4 gap-5 rounded-card border border-line bg-surface p-6 sm:p-7"
+                className="flex scroll-mt-4 gap-5 rounded-card border border-line bg-surface p-5 sm:p-7"
               >
                 <span aria-hidden="true" className="w-8 flex-none font-display text-3xl font-semibold text-muted">
                   {index + 1}
@@ -95,7 +95,7 @@ export default async function CodexPage() {
           <p className="max-w-[720px] text-sm text-muted">{t.continuity.status}</p>
         </section>
 
-        <section aria-labelledby="why" className="flex flex-col gap-3 rounded-card bg-evergreen-soft p-7 sm:p-9">
+        <section aria-labelledby="why" className="flex flex-col gap-3 rounded-card bg-evergreen-soft p-5 sm:p-9">
           <h2 id="why" className="font-display text-2xl font-semibold text-evergreen-deep">
             {t.whyTitle}
           </h2>

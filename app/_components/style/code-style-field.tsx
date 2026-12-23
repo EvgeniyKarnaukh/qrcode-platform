@@ -29,7 +29,7 @@ export function CodeStyleField({
   const matrix = useMemo(() => createMatrix(sampleText, ecc), [sampleText, ecc]);
   const scan = useScanCheck(matrix, style, sampleText);
   return (
-    <div className="grid grid-cols-1 gap-6 sm:grid-cols-[1fr_200px]">
+    <div className="grid grid-cols-1 gap-5 sm:gap-6 sm:grid-cols-[1fr_200px]">
       <input type="hidden" name={name} value={isDefaultStyle(style) ? "" : JSON.stringify(style)} />
       <CodeStylePanel style={style} onChange={setStyle} t={t} />
       <div className="flex flex-col items-center gap-2 sm:order-first sm:col-start-2 sm:row-start-1">

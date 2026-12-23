@@ -9,6 +9,8 @@ import type { ReactNode } from "react";
 
 type Mood = "calm" | "happy";
 
+/* No padding inside the shell: every picture brings its own quiet zone (4 modules). */
+
 /** 8 × 8 squares cover the code and leave one by one: the shell assembles. */
 const TILES = Array.from({ length: 64 }, (_, index) => index);
 const CONFETTI = [
@@ -37,7 +39,7 @@ export function Turtle({
 }) {
   const happy = mood === "happy";
   return (
-    <div className={`turtle relative mx-auto w-full px-[9%] pt-[17%] pb-[8%] ${className}`} data-testid="turtle" data-mood={mood}>
+    <div className={`turtle relative mx-auto w-full px-[7%] pt-[17%] pb-[8%] sm:px-[9%] ${className}`} data-testid="turtle" data-mood={mood}>
       <div className={`relative ${happy ? "turtle-hop" : ""}`}>
         <Head happy={happy} />
         <Flipper className="left-[-10%] top-[2%] rotate-[38deg]" />
@@ -47,7 +49,7 @@ export function Turtle({
         <svg viewBox="0 0 32 34" aria-hidden="true" className="absolute top-[98.5%] left-1/2 w-[12%] -translate-x-1/2">
           <path d="M4 0h24L16 28z" fill="var(--color-aqua)" stroke="var(--color-aqua)" strokeWidth="6" strokeLinejoin="round" />
         </svg>
-        <div className="relative overflow-hidden rounded-[36px] border-[7px] border-ink bg-white p-2">
+        <div className="relative overflow-hidden rounded-[32px] border-[6px] border-ink bg-white sm:rounded-[36px] sm:border-[7px]">
           {children}
           {assembleKey !== undefined && assembleKey !== null ? (
             <div key={assembleKey} aria-hidden="true" className="turtle-tiles pointer-events-none absolute inset-0 grid grid-cols-8">

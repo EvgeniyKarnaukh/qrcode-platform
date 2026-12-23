@@ -1,6 +1,7 @@
 const it = {
   meta: { title: "Accedi | {brand}" },
   title: "Accedi ai tuoi codici",
+  intro: "Cambia la destinazione dei tuoi codici, guarda quante volte vengono scansionati e scaricali di nuovo per la stampa.",
   linkExpired: "Questo link di accesso è scaduto o è già stato usato. Richiedine uno nuovo qui sotto.",
   form: {
     email: "Email",

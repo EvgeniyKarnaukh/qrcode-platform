@@ -41,7 +41,7 @@ export default async function CreatePage({ searchParams }: PageProps<"/[lang]/cr
           {c.codes}
         </Link>
       </SiteHeader>
-      <main className="mx-auto grid w-full max-w-[1200px] grid-cols-1 gap-10 px-6 py-14 lg:grid-cols-[1fr_420px]">
+      <main className="mx-auto grid w-full max-w-[1200px] grid-cols-1 gap-10 px-4 sm:px-6 py-9 sm:py-14 lg:grid-cols-[1fr_420px]">
         <section className="flex flex-col gap-6">
           <h1 className="font-display text-[34px] leading-tight font-semibold sm:text-5xl">
             {format(c.createTitle, { price: codePrice(locale) })}
@@ -49,7 +49,7 @@ export default async function CreatePage({ searchParams }: PageProps<"/[lang]/cr
           <Suspense>
             <CanceledNotice searchParams={searchParams} />
           </Suspense>
-          <div className="rounded-card border border-line bg-surface p-6 sm:p-8">
+          <div className="rounded-card border border-line bg-surface p-4 sm:p-8">
             {/* The paid form streams after the credit lookup. Reserve its space so
                 the mobile reassurance card cannot jump through the viewport. */}
             <Suspense fallback={<CreateFormFallback label={copy.formUi.loading} />}>
@@ -57,7 +57,7 @@ export default async function CreatePage({ searchParams }: PageProps<"/[lang]/cr
             </Suspense>
           </div>
         </section>
-        <aside className="flex flex-col gap-4 self-start rounded-card border-2 border-evergreen bg-surface p-7">
+        <aside className="flex flex-col gap-4 self-start rounded-card border-2 border-evergreen bg-surface p-5 sm:p-7">
           <div className="flex items-start gap-3">
             <ShieldIcon />
             <strong className="text-lg font-semibold text-evergreen-deep">

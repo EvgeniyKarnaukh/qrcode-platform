@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { seoMetadata, SeoJsonLd } from "@/app/_lib/seo";
-import { buttonPrimary, navLinkClass, SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
+import { buttonPrimary, navLinkClass, SiteFooter, SiteHeader, textLinkClass } from "@/app/_components/site-chrome";
 import helpCatalog, { HELP_SLUGS, isHelpSlug } from "@/messages/help";
 import { getHref, getMessages } from "@/modules/i18n/server";
 import { HELP_ACTIONS, HELP_GROUPS } from "../articles";
@@ -34,8 +34,8 @@ export default async function HelpArticlePage({ params }: Props) {
         <Link href={to("/help")} className={navLinkClass}>{t.title}</Link>
         <Link href={to("/faq")} className={navLinkClass}>{t.faq}</Link>
       </SiteHeader>
-      <main className="mx-auto flex w-full max-w-[780px] flex-col gap-8 px-6 py-12 sm:py-16">
-        <Link data-testid="help-back" href={to("/help")} className="w-fit font-medium text-evergreen-deep">{t.allGuides}</Link>
+      <main className="mx-auto flex w-full max-w-[780px] flex-col gap-8 px-4 sm:px-6 py-12 sm:py-16">
+        <Link data-testid="help-back" href={to("/help")} className={`w-fit ${textLinkClass}`}>{t.allGuides}</Link>
         <article className="flex flex-col gap-6">
           <header className="flex flex-col gap-3">
             <h1 data-testid="help-article-title" className="font-display text-4xl leading-tight font-semibold sm:text-5xl">{article.title}</h1>
@@ -49,7 +49,7 @@ export default async function HelpArticlePage({ params }: Props) {
         <nav aria-label={t.allGuides} className="flex flex-col gap-3 border-t border-line pt-6">
           {related.map((item) => <Link key={item} href={to(`/help/${item}`)} className="w-fit text-evergreen-deep">{t.articles[item].title}</Link>)}
         </nav>
-        <section className="rounded-card bg-evergreen-soft p-6">
+        <section className="rounded-card bg-evergreen-soft p-5 sm:p-6">
           <h2 className="mb-3 font-display text-xl font-semibold text-evergreen-deep">{t.moreHelp}</h2>
           <Link href={to("/support")} className="font-semibold">{t.support}</Link>
         </section>

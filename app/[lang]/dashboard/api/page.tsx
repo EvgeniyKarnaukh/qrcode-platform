@@ -26,7 +26,7 @@ export default async function ApiPage() {
           {t.back}
         </Link>
       </SiteHeader>
-      <main className="mx-auto flex w-full max-w-[860px] flex-col gap-8 px-6 py-12">
+      <main className="mx-auto flex w-full max-w-[860px] flex-col gap-8 px-4 sm:px-6 py-8 sm:py-12">
         <h1 className="font-display text-4xl font-semibold">{t.title}</h1>
         <Suspense fallback={<p className="text-muted">{t.loading}</p>}>
           <Content t={t} />
@@ -66,7 +66,7 @@ async function Content({ t }: { t: ApiMessages["dashboard"] }) {
   ]);
   const limit = entitlements.limits.apiRequestsPerDay;
   const date = (iso: string) => formatDate(locale, iso);
-  const card = "flex flex-col gap-4 rounded-card border border-line bg-surface p-6";
+  const card = "flex flex-col gap-4 rounded-card border border-line bg-surface p-5 sm:p-6";
   return (
     <>
       {intro}

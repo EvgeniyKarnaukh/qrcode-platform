@@ -27,7 +27,7 @@ export default async function DonePage({ searchParams }: PageProps<"/[lang]/crea
   return (
     <div className="flex min-h-screen flex-col bg-ground">
       <SiteHeader />
-      <main className="mx-auto w-full max-w-[760px] px-6 py-14">
+      <main className="mx-auto w-full max-w-[760px] px-4 sm:px-6 py-9 sm:py-14">
         <Suspense fallback={<p className="text-muted">{copy.doneUi.processing}</p>}>
           <Result searchParams={searchParams} />
         </Suspense>
@@ -103,7 +103,7 @@ async function Result({ searchParams }: { searchParams: PageProps<"/[lang]/creat
           </p>
         )}
       </div>
-      <div className="grid grid-cols-1 gap-8 rounded-card border border-line bg-surface p-6 sm:grid-cols-[280px_1fr] sm:p-8">
+      <div className="grid grid-cols-1 gap-8 rounded-card border border-line bg-surface p-4 sm:grid-cols-[280px_1fr] sm:p-8">
         <CodePicture text={qrText} filename={`qr-${code.slug}`} style={parseQrStyle(code.style)}
           alt={format(copy.dashboardUi.codeAlt, { link })} m={generator.download} celebrate />
         <div className="flex flex-col gap-4">

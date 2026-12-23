@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { seoMetadata, SeoJsonLd } from "@/app/_lib/seo";
-import { navLinkClass, SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
+import { navLinkClass, SiteFooter, SiteHeader, textLinkClass } from "@/app/_components/site-chrome";
 import faqCatalog from "@/messages/faq";
 import { isManagedPayments } from "@/modules/billing/server";
 import { getHref, getMessages } from "@/modules/i18n/server";
@@ -23,7 +23,7 @@ export default async function FaqPage() {
         <Link href={to("/help")} className={navLinkClass}>{t.helpLink}</Link>
         <Link href={to("/pricing")} className={navLinkClass}>{t.pricing}</Link>
       </SiteHeader>
-      <main className="mx-auto flex w-full max-w-[860px] flex-col gap-10 px-6 py-12 sm:py-16">
+      <main className="mx-auto flex w-full max-w-[860px] flex-col gap-10 px-4 sm:px-6 py-12 sm:py-16">
         <header className="flex flex-col gap-4">
           <h1 data-testid="faq-title" className="font-display text-4xl font-semibold sm:text-5xl">{t.title}</h1>
           <p className="text-lg text-ink-soft">{t.lead}</p>
@@ -46,15 +46,15 @@ export default async function FaqPage() {
             </div>
           </section>
         ))}
-        <section className="flex flex-col gap-4 rounded-card bg-evergreen-soft p-6 sm:p-8">
+        <section className="flex flex-col gap-4 rounded-card bg-evergreen-soft p-5 sm:p-8">
           <h2 className="font-display text-2xl font-semibold text-evergreen-deep">{t.moreHelp}</h2>
           <ul className="flex flex-wrap gap-x-6 gap-y-3">
-            <li><Link href={to("/help")}>{t.guides}</Link></li>
-            <li><Link href={to("/codex")}>{t.promise}</Link></li>
-            <li><Link href={to("/refund-policy")}>{t.refund}</Link></li>
-            <li><Link href={to("/privacy")}>{t.privacy}</Link></li>
-            <li><Link href={to("/pricing")}>{t.pricing}</Link></li>
-            <li><Link href={to("/support")}>{t.support}</Link></li>
+            <li><Link href={to("/help")} className={textLinkClass}>{t.guides}</Link></li>
+            <li><Link href={to("/codex")} className={textLinkClass}>{t.promise}</Link></li>
+            <li><Link href={to("/refund-policy")} className={textLinkClass}>{t.refund}</Link></li>
+            <li><Link href={to("/privacy")} className={textLinkClass}>{t.privacy}</Link></li>
+            <li><Link href={to("/pricing")} className={textLinkClass}>{t.pricing}</Link></li>
+            <li><Link href={to("/support")} className={textLinkClass}>{t.support}</Link></li>
           </ul>
         </section>
       </main>
