@@ -84,10 +84,14 @@ export async function getClient(context: AccountContext, clientId: string): Prom
   };
 }
 
-async function clientRoom(context: AccountContext): Promise<"ok" | "noClientPlan" | "clientsFull"> {
+/**
+ * Is there room for one more client? With `taken`, the slot was just taken and is part of the count:
+ * two requests at once can both see the last free slot before, but whoever counts last sees both.
+ */
+async function clientRoom(context: AccountContext, taken = false): Promise<"ok" | "noClientPlan" | "clientsFull"> {
   const entitlements = await getEntitlements(context.accountId);
   if (!can(entitlements, "client_workspaces")) return "noClientPlan";
-  const used = await activeClientCount(context.accountId);
+  const used = (await activeClientCount(context.accountId)) - (taken ? 1 : 0);
   return hasRoomFor(entitlements, "clientWorkspaces", used) ? "ok" : "clientsFull";
 }
 
@@ -109,6 +113,11 @@ export async function createClient(
     .select("id")
     .single<{ id: string }>();
   if (error || !data) return fail("failed");
+  const stillRoom = await clientRoom(context, true);
+  if (stillRoom !== "ok") {
+    const undo = await serviceSupabase().from("clients").delete().eq("id", data.id);
+    return fail(undo.error ? "failed" : stillRoom);
+  }
   return { ok: true, clientId: data.id };
 }
 
@@ -143,18 +152,30 @@ export async function setClientArchived(context: AccountContext, clientId: strin
   if (!hasPermission(context, "clients.manage")) return fail("notAllowed");
   if (!isUuid(clientId)) return fail("notFound");
   if (!archived) {
+    const client = await getClient(context, clientId);
+    if (!client) return fail("notFound");
+    // Already active: it holds a slot, and nothing below may take that away.
+    if (!client.archived) return { ok: true };
     const room = await clientRoom(context);
     if (room !== "ok") return fail(room);
   }
-  const { data, error } = await serviceSupabase()
-    .from("clients")
-    .update({ archived_at: archived ? new Date().toISOString() : null })
-    .eq("id", clientId)
-    .eq("account_id", context.accountId)
-    .select("id")
-    .maybeSingle();
+  const setArchived = (at: string | null) =>
+    serviceSupabase()
+      .from("clients")
+      .update({ archived_at: at })
+      .eq("id", clientId)
+      .eq("account_id", context.accountId)
+      .select("id")
+      .maybeSingle();
+  const { data, error } = await setArchived(archived ? new Date().toISOString() : null);
   if (error) return fail("failed");
-  return data ? { ok: true } : fail("notFound");
+  if (!data) return fail("notFound");
+  const stillRoom = archived ? "ok" : await clientRoom(context, true);
+  if (stillRoom !== "ok") {
+    const undo = await setArchived(new Date().toISOString());
+    return fail(undo.error ? "failed" : stillRoom);
+  }
+  return { ok: true };
 }
 
 /**

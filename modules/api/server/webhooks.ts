@@ -82,6 +82,11 @@ export async function createWebhook(context: AccountContext, url: unknown): Prom
     .select(SUMMARY_COLUMNS)
     .single<EndpointRow>();
   if (error || !data) return { ok: false, error: "failed" };
+  // Two requests at once can both see the last free place. Whoever counts last sees both, so the limit holds.
+  if ((await listWebhooks(context)).length > MAX_WEBHOOKS_PER_ACCOUNT) {
+    const undo = await serviceSupabase().from("webhook_endpoints").delete().eq("id", data.id);
+    return { ok: false, error: undo.error ? "failed" : "tooMany" };
+  }
   return { ok: true, secret, webhook: toSummary(data) };
 }
 
