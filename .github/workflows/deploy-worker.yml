@@ -10,6 +10,8 @@ on:
       - "workers/scans/**"
       - "modules/redirect/**"
       - "modules/analytics/**"
+      - "modules/i18n/**"
+      - "messages/scan-pages/**"
   workflow_dispatch:
     inputs:
       environment:

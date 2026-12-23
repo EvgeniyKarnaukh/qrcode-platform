@@ -4,7 +4,10 @@ import { scanEventFrom } from "@/modules/analytics";
 import { recordScans } from "@/modules/analytics/server";
 import { hostedContentFor } from "@/modules/codes";
 import { getCodeBySlug, syncEdge, toRedirectRecord } from "@/modules/codes/server";
-import { resolveRedirect } from "@/modules/redirect";
+import { localeFromAcceptLanguage } from "@/modules/i18n";
+import { resolveRedirect, scanPage } from "@/modules/redirect";
+import hostedMessages from "@/messages/hosted";
+import scanPages from "@/messages/scan-pages/all";
 import { hostedPage, vcardFile } from "./hosted";
 
 /**
@@ -14,7 +17,9 @@ import { hostedPage, vcardFile } from "./hosted";
  */
 export async function GET(request: Request, { params }: RouteContext<"/qr/[slug]">) {
   const slug = (await params).slug.toLowerCase();
-  if (!/^[a-z0-9-]{1,48}$/.test(slug)) return page(404, "QR code not found", "Check the link and try again.");
+  const lang = localeFromAcceptLanguage(request.headers.get("accept-language"));
+  const t = scanPages[lang];
+  if (!/^[a-z0-9-]{1,48}$/.test(slug)) return scanPage(404, lang, t.notFound);
 
   let code;
   try {
@@ -22,9 +27,7 @@ export async function GET(request: Request, { params }: RouteContext<"/qr/[slug]
   } catch (error) {
     // An outage is not "this code does not exist": ask the phone to try again shortly.
     console.error(`[qr] ${slug}: database unavailable`, error);
-    return page(503, "One moment, please", "This QR code works, but we could not open it this second. Please scan again.", {
-      "Retry-After": "5",
-    });
+    return scanPage(503, lang, t.tryAgain, { "Retry-After": "5" });
   }
   const record = code ? toRedirectRecord(code) : null;
   const decision = resolveRedirect(record);
@@ -39,26 +42,22 @@ export async function GET(request: Request, { params }: RouteContext<"/qr/[slug]
       if (record) after(() => countScan(request, record.codeId, record.analytics !== false));
       return new Response(null, { status: 302, headers: { Location: decision.location, "Cache-Control": "no-store" } });
     case "unavailable":
-      return page(
-        410,
-        "This QR code is paused",
-        "For your safety this link is not opening right now. If you own this code, sign in to see why.",
-      );
+      return scanPage(410, lang, t.paused);
     case "content": {
       // Paid non-link codes (ADR 0012). The Worker already counted this scan before passing
       // it here, so this route never counts content scans (no double counts).
       const content = hostedContentFor(decision.record.contentType, decision.record.destination);
-      if (!content) return page(410, "This QR code is not set up", "The owner has not finished this code yet.");
+      if (!content) return scanPage(410, lang, t.notSetUp);
       if (content.type === "whatsapp" || content.type === "location") {
         return new Response(null, { status: 302, headers: { Location: content.href, "Cache-Control": "no-store" } });
       }
       if (content.type === "vcard" && new URL(request.url).searchParams.get("download") === "vcf") {
         return vcardFile(content.vcard, code?.name ?? null);
       }
-      return hostedPage(content, slug, code?.name ?? null);
+      return hostedPage(content, slug, code?.name ?? null, lang, await hostedMessages.load(lang));
     }
     case "not-found":
-      return page(404, "QR code not found", "This code does not exist yet, or the link was typed with a mistake.");
+      return scanPage(404, lang, t.notFound);
   }
 }
 
@@ -72,12 +71,4 @@ async function countScan(request: Request, codeId: string, analytics: boolean) {
     now: new Date(),
   });
   if (event) await recordScans([{ id: `app-${randomUUID()}`, ...event }]);
-}
-
-function page(status: number, title: string, text: string, extraHeaders: Record<string, string> = {}) {
-  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${title}</title></head><body style="font-family:system-ui,sans-serif;max-width:36rem;margin:15vh auto;padding:0 1rem;line-height:1.5;color:#141b2b;background:#fbfaf7"><h1>${title}</h1><p>${text}</p></body></html>`;
-  return new Response(html, {
-    status,
-    headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", ...extraHeaders },
-  });
 }
