@@ -76,7 +76,7 @@ const copy = {
         },
         {
           "q": "Erhalte ich eine Rechnung mit MwSt.?",
-          "a": "Ja. Geben Sie beim Bezahlen Ihren Firmennamen und Ihre USt-IdNr. ein. Öffnen Sie danach unter „Meine Codes“ „Belege“, um den Beleg zu drucken oder als PDF zu speichern."
+          "a": "Ja. Geben Sie beim Bezahlen gegebenenfalls Ihren Firmennamen und Ihre USt-IdNr. ein. Öffnen Sie danach unter „Meine Codes“ „Belege“, um den Beleg zu drucken oder als PDF zu speichern."
         }
       ]
     },

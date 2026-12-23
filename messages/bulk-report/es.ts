@@ -1,6 +1,6 @@
 const es = {
   download: {
-    readyBody: "El ZIP incluye cada código en SVG y PNG, una hoja de cálculo que indica qué archivo abre cada enlace y un informe en PDF para su cliente. Podrá cambiar cualquier enlace más adelante en «Mis códigos».",
+    readyBody: "El ZIP incluye cada código en SVG y PNG, una hoja de cálculo que indica qué enlace abre cada archivo y un informe en PDF para su cliente. Podrá cambiar cualquier enlace más adelante en «Mis códigos».",
     reportTitle: "Nombres en el informe",
     reportHelp: "Opcional. Aparecen en la primera página del PDF y no se guardan.",
     project: "Proyecto",

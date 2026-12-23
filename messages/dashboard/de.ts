@@ -29,7 +29,7 @@ const de = {
   noTags: "Keine Tags",
   save: "Zuordnung speichern",
   saved: "Gespeichert.",
-  duplicate: "Diesen Namen gibt es hier schon.",
+  duplicate: "Ein Ordner oder Tag dieses Typs hat bereits diesen Namen.",
   failed: "Speichern fehlgeschlagen. Laden Sie die Seite neu und versuchen Sie es noch einmal.",
   invalid: "Prüfen Sie die Felder und versuchen Sie es noch einmal.",
   forbidden: "Sie dürfen diese Ordner und Tags nicht ändern.",

@@ -2,7 +2,7 @@ const es = {
   "language": "Idioma",
   "main": "Navegación principal",
   "about": "Quiénes somos",
-  "legal": "{brand} está operado por {company}, registrada en Irlanda, número {cro}, IVA {vat}. Domicilio social: {office}.",
+  "legal": "{brand} está operado por {company}, registrada en Irlanda, número de empresa {cro}, número de IVA {vat}. Domicilio social: {office}.",
   "legalNotice": "El texto en inglés es vinculante.",
   "footer": {
     "product": "Producto",

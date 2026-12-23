@@ -11,7 +11,7 @@ const de = {
   codeColour: "Farbe des Codes",
   background: "Hintergrund",
   reset: "Zurücksetzen",
-  contrastOk: "Ein dunkler Code auf hellem Hintergrund lässt sich mit jedem Handy scannen.",
+  contrastOk: "Verwenden Sie einen dunklen Code auf hellem Hintergrund, damit jedes Handy ihn scannen kann.",
   contrastLow: "Diese Farben sind zu ähnlich. Viele Handys können den Code so nicht scannen.",
   contrastInverted: "Einen hellen Code auf dunklem Hintergrund können viele Handys nicht scannen. Machen Sie den Code dunkler.",
   cornersLegend: "Eckquadrate",

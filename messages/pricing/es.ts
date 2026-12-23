@@ -1,6 +1,6 @@
 const es = {
   meta: {
-    title: "Precios: códigos QR permanentes desde 29 €, sin suscripción | Lifetime QR Code",
+    title: "Precios: códigos QR permanentes desde 29 € en un solo pago, sin suscripción | Lifetime QR Code",
     description:
       "Un código QR dinámico permanente por 29 €, paquetes de 10 y 50, y planes para equipos. Pague una sola vez y cambie el enlace cuando quiera. El código sigue funcionando aunque deje de pagarnos. Precios con IVA incluido.",
   },
@@ -16,8 +16,8 @@ const es = {
     singleAudience: "Para un menú, un cartel o un folleto",
     buySingle: "Comprar un código",
     packName: "Paquete de {count}",
-    pack10Note: "19,90 € por código, ahorra un 31 %",
-    pack50Note: "13,80 € por código, ahorra un 52 %",
+    pack10Note: "19,90 € por código, ahorre un 31 %",
+    pack50Note: "13,80 € por código, ahorre un 52 %",
     featuredBadge: "Ideal para pequeñas empresas",
     buyPack: "Comprar {count} códigos",
     comingSoon: "Aún no disponible",

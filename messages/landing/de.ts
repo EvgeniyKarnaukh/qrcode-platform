@@ -18,7 +18,7 @@ const de = {
       nav: "Website / URL",
       title: "QR-Code für einen Link erstellen, gratis, ohne Anmeldung",
       description:
-        "Machen Sie aus jedem Link kostenlos einen QR-Code. Ohne Anmeldung, Wasserzeichen oder Ablaufdatum. Als PNG, SVG oder druckfertiges PDF.",
+        "Machen Sie aus jedem Link kostenlos einen QR-Code. Ohne Anmeldung, Wasserzeichen oder Ablaufdatum. Laden Sie PNG, SVG oder druckfertiges PDF herunter und testen Sie den Code vor dem Druck.",
       h1: "Kostenloser URL-QR-Code-Generator",
       intro: "Link einfügen und einen QR-Code erhalten, der ihn öffnet. Kostenlos, ohne Konto und ohne Ablaufdatum.",
       steps: [
@@ -145,7 +145,7 @@ const de = {
       nav: "WhatsApp",
       title: "WhatsApp-QR-Code erstellen: mit einem Scan in den Chat",
       description:
-        "Kostenloser WhatsApp-QR-Code, der einen Chat mit Ihrer Nummer und fertiger Nachricht öffnet. Für Läden, Restaurants und Dienstleister. Ohne Anmeldung.",
+        "Kostenloser WhatsApp-QR-Code, der einen Chat mit Ihrer Nummer und fertiger Nachricht öffnet. Für Läden, Restaurants und Dienstleister. Ohne Anmeldung und Wasserzeichen.",
       h1: "Kostenloser WhatsApp-QR-Code-Generator",
       intro: "Kunden scannen und landen im WhatsApp-Chat mit Ihnen. Die Nachricht ist schon getippt.",
       steps: [
@@ -256,7 +256,7 @@ const de = {
       nav: "Anruf",
       title: "QR-Code für Telefonnummern: Anruf mit einem Scan",
       description:
-        "Kostenloser QR-Code, der die Telefon-App mit Ihrer Nummer öffnet. Für Schilder, Fahrzeuge, Flyer und Ladentüren. Ohne Anmeldung und Wasserzeichen.",
+        "Kostenloser QR-Code, der die Telefon-App mit Ihrer Nummer öffnet. Für Schilder, Fahrzeuge, Flyer und Ladentüren. Ohne Anmeldung und Wasserzeichen, als PDF.",
       h1: "Kostenloser QR-Code-Generator für Telefonnummern",
       intro: "Scannen, und das Handy ist bereit, Sie anzurufen. Kein Tippen, keine falschen Ziffern.",
       steps: [
@@ -289,7 +289,7 @@ const de = {
       nav: "SMS",
       title: "SMS-QR-Code erstellen: Nachricht mit einem Scan",
       description:
-        "Kostenloser SMS-QR-Code, der eine Nachricht mit Ihrer Nummer und fertigem Text öffnet. Für Anmeldungen, Abstimmungen, Stichwörter und Support.",
+        "Kostenloser SMS-QR-Code, der eine Nachricht mit Ihrer Nummer und fertigem Text öffnet. Für Anmeldungen, Abstimmungen, Stichwörter und Support. Keine Anmeldung nötig.",
       h1: "Kostenloser SMS-QR-Code-Generator",
       intro: "Scannen, und eine SMS an Sie ist versandbereit. Der Text steht schon da.",
       steps: [
@@ -359,7 +359,7 @@ const de = {
       kind: "website",
       group: "use",
       nav: "Dynamischer QR-Code",
-      title: "Dynamischer QR-Code: nach dem Druck änderbar",
+      title: "Dynamischer QR-Code: nach dem Druck änderbar, einmal zahlen",
       description:
         "Dynamischer QR-Code, nach dem Druck änderbar, mit Scan-Statistik. Einmalig {price}, kein Abo. Funktioniert weiter, auch wenn Sie nichts mehr zahlen.",
       h1: "Dynamische QR-Codes, die immer funktionieren",

@@ -60,7 +60,7 @@ const es = {
     loading: "Cargando sus créditos…",
     readyTitle: { one: "{count} código permanente está listo", other: "{count} códigos permanentes están listos" },
     readyTitleUnknown: "Sus códigos están listos",
-    readyBody: "Descárguelos en un solo ZIP: un SVG listo para imprimir por cada código y una hoja de cálculo que indica qué archivo abre cada enlace. Puede cambiar cualquier enlace más adelante en «Mis códigos».",
+    readyBody: "Descárguelos en un solo ZIP: un SVG listo para imprimir por cada código y una hoja de cálculo que indica qué enlace abre cada archivo. Puede cambiar cualquier enlace más adelante en «Mis códigos».",
     downloadZip: "Descargar ZIP",
     goToCodes: "Ir a mis códigos",
     balance: {

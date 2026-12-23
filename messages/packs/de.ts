@@ -18,7 +18,7 @@ const de = {
     once: "einmalig, inkl. MwSt.",
     perCode: "{perCode} pro Code statt {single}.",
     pack_10: { title: "10 dauerhafte Codes", fit: "Für Tische, Zimmer, einen kleinen Laden oder ein paar Anzeigen." },
-    pack_50: { title: "50 dauerhafte Codes", fit: "Für Filialen, Makler, Produkte und Veranstaltungen." },
+    pack_50: { title: "50 dauerhafte Codes", fit: "Für Veranstaltungsorte, Immobilienmakler, Produkte und Veranstaltungen." },
     buy: "{count} Codes kaufen",
     opening: "Sichere Zahlung wird geöffnet…",
     consent:
@@ -44,7 +44,7 @@ const de = {
     processingBody: "Ihre Bank bestätigt die Zahlung noch. Sobald sie eingegangen ist, erscheint das Guthaben auf Ihrem Konto.",
     checkAgain: "Erneut prüfen",
     notFoundTitle: "Wir konnten diese Zahlung nicht finden",
-    notFoundBody: "Wenn Sie bezahlt haben, ist Ihr Guthaben sicher. Melden Sie sich mit der E-Mail-Adresse an, mit der Sie bezahlt haben.",
+    notFoundBody: "Wenn Sie bezahlt haben, ist Ihr Guthaben sicher. Melden Sie sich mit der E-Mail-Adresse an, mit der Sie bezahlt haben, um es zu sehen.",
     signIn: "Anmelden",
     paid: "Bezahlt. Vielen Dank!",
     title: "{count} Code-Guthaben gutgeschrieben",
