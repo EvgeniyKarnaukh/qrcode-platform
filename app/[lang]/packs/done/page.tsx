@@ -10,6 +10,7 @@ import { format, formatParts, plural, type Locale } from "@/modules/i18n";
 import { getHref, getLocale, getMessages } from "@/modules/i18n/server";
 import messages, { type PacksMessages } from "@/messages/packs";
 import { buttonPrimary, buttonSecondary, SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
+import { HappyTurtle } from "@/app/_components/turtle";
 import { requestOrigin } from "@/app/_lib/origin";
 
 export function generateMetadata() {
@@ -84,6 +85,7 @@ async function Result({
   return (
     <div className="flex flex-col gap-6">
       {value !== null && <PurchaseConversion sessionId={sessionId} value={value} />}
+      <HappyTurtle />
       <p className="w-fit rounded-full bg-evergreen-soft px-3 py-1 text-sm font-semibold text-evergreen-deep">{t.paid}</p>
       <h1 className="font-display text-4xl font-semibold">{format(t.title, { count: result.credits })}</h1>
       <p className="text-ink-soft">{t.body}</p>
