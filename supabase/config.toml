@@ -45,3 +45,12 @@ email_sent = 1000
 enable_signup = true
 enable_confirmations = false
 max_frequency = "1s"
+
+# The templates production uses, so tests read the real sign-in emails. Subjects are copies of *.subject.txt.
+[auth.email.template.magic_link]
+subject = '''{{ $lang := printf "%v" .Data.lang }}{{ if eq $lang "de" }}Ihr Anmeldelink für Lifetime QR Code{{ else if eq $lang "es" }}Su enlace de acceso a Lifetime QR Code{{ else if eq $lang "fr" }}Votre lien de connexion à Lifetime QR Code{{ else if eq $lang "it" }}Il tuo link di accesso a Lifetime QR Code{{ else if eq $lang "nl" }}Je inloglink voor Lifetime QR Code{{ else if eq $lang "pl" }}Twój link do logowania w Lifetime QR Code{{ else if eq $lang "pt" }}O seu link de acesso a Lifetime QR Code{{ else if eq $lang "tr" }}Lifetime QR Code giriş bağlantınız{{ else if eq $lang "uk" }}Ваше посилання для входу в Lifetime QR Code{{ else }}Your sign-in link for Lifetime QR Code{{ end }}'''
+content_path = "./supabase/templates/magic-link.html"
+
+[auth.email.template.confirmation]
+subject = '''{{ $lang := printf "%v" .Data.lang }}{{ if eq $lang "de" }}Bestätigen Sie Ihre E-Mail-Adresse für Lifetime QR Code{{ else if eq $lang "es" }}Confirme su correo para Lifetime QR Code{{ else if eq $lang "fr" }}Confirmez votre adresse e-mail pour Lifetime QR Code{{ else if eq $lang "it" }}Conferma la tua email per Lifetime QR Code{{ else if eq $lang "nl" }}Bevestig je e-mailadres voor Lifetime QR Code{{ else if eq $lang "pl" }}Potwierdź swój adres e-mail w Lifetime QR Code{{ else if eq $lang "pt" }}Confirme o seu email para Lifetime QR Code{{ else if eq $lang "tr" }}Lifetime QR Code için e-posta adresinizi onaylayın{{ else if eq $lang "uk" }}Підтвердьте свій email для Lifetime QR Code{{ else }}Confirm your email for Lifetime QR Code{{ end }}'''
+content_path = "./supabase/templates/confirm-signup.html"

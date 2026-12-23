@@ -4,6 +4,38 @@ import { button, emailDocument, html, link, paragraph, heading } from "./html.ts
 
 export type AuthTemplateKind = "magic-link" | "confirm-signup";
 
+/** Same HTML with different texts, so the languages can be merged piece by piece. */
+const pieces = (rendered: string) => rendered.split(/(<[^>]+>)/);
+
+/**
+ * One Supabase template for all languages. Supabase runs Go templates, and `.Data` is the user
+ * metadata, where we keep the person's language as `lang` (modules/auth/server/language.ts).
+ * Anyone without one gets English.
+ */
+function mergeLanguages(byLanguage: Record<string, string>): string {
+  const { en, ...others } = byLanguage;
+  const base = pieces(en);
+  const translated = Object.entries(others).map(([lang, rendered]) => ({ lang, parts: pieces(rendered) }));
+  if (translated.some(({ parts }) => parts.length !== base.length)) throw new Error("sign-in templates differ in structure");
+  const merged = base.map((text, i) => {
+    const different = translated.filter(({ parts }) => parts[i] !== text);
+    if (different.length === 0) return text;
+    const branches = different.map(({ lang, parts }, n) => `{{ ${n ? "else if" : "if"} eq $lang "${lang}" }}${parts[i]}`);
+    return `${branches.join("")}{{ else }}${text}{{ end }}`;
+  });
+  return `{{ $lang := printf "%v" .Data.lang }}${merged.join("")}`;
+}
+
+/** The template to paste into Supabase: every language in one, chosen when the email is sent. */
+export function renderAuthTemplates(
+  kind: AuthTemplateKind,
+  input: { messages: Record<string, EmailMessages> & { en: EmailMessages }; company: FooterInput["company"]; siteUrl: string },
+): { subject: string; html: string } {
+  const rendered = Object.entries(input.messages).sort(([a], [b]) => a.localeCompare(b)).map(([lang, messages]) => [lang, renderAuthTemplate(kind, { ...input, messages, lang })] as const);
+  const merge = (part: "subject" | "html") => mergeLanguages(Object.fromEntries(rendered.map(([lang, email]) => [lang, email[part]])));
+  return { subject: merge("subject"), html: merge("html") };
+}
+
 /**
  * Sign-in emails are sent by Supabase Auth (through Resend SMTP), not by our code.
  * These render the HTML to paste into Supabase → Authentication → Email Templates.
@@ -11,7 +43,7 @@ export type AuthTemplateKind = "magic-link" | "confirm-signup";
  */
 export function renderAuthTemplate(
   kind: AuthTemplateKind,
-  input: { messages: EmailMessages; company: FooterInput["company"]; siteUrl: string },
+  input: { messages: EmailMessages; company: FooterInput["company"]; siteUrl: string; lang?: string },
 ): { subject: string; html: string } {
   const a = input.messages.auth;
   const url = "{{ .ConfirmationURL }}";
@@ -34,6 +66,7 @@ export function renderAuthTemplate(
       title: copy.subject,
       preheader: copy.preheader,
       brand: input.messages.brand,
+      lang: input.lang,
       body,
       footer: emailFooter({
         messages: input.messages.common,

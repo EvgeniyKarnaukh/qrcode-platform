@@ -1,13 +1,13 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { inflateSync } from "node:zlib";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import jsQR from "jsqr";
 // eslint-disable-next-line no-restricted-imports -- tests read the English dictionary without the @/ alias
 import messages from "../../../messages/emails/en.ts";
 import { encode } from "uqr";
 import { encodeMonochromePng } from "../server/png.ts";
-import { renderAuthTemplate } from "./auth.ts";
+import { renderAuthTemplates } from "./auth.ts";
 import { button, escapeHtml, fill, html, paragraph } from "./html.ts";
 import { renderPurchaseEmail, type Receipt } from "./purchase.ts";
 
@@ -113,17 +113,30 @@ test("a purchase sold by Link has no VAT receipt of ours, only where to find Lin
   }
 });
 
-test("sign-in templates keep Supabase's link placeholder and match the committed files", () => {
+test("sign-in templates keep Supabase's link placeholder, hold every language and match the committed files", async () => {
+  const LOCALES = readdirSync(new URL("../../../messages/emails/", import.meta.url)).filter((f) => /^[a-z]{2}\.ts$/.test(f)).map((f) => f.slice(0, 2));
+  assert.equal(LOCALES.length, 10);
+  const config = readFileSync(new URL("../../../supabase/config.toml", import.meta.url), "utf8");
+  const languages = Object.fromEntries(
+    await Promise.all(LOCALES.map(async (locale) => [locale, (await import(`../../../messages/emails/${locale}.ts`)).default])),
+  );
   for (const kind of ["magic-link", "confirm-signup"] as const) {
-    const { html: rendered } = renderAuthTemplate(kind, {
-      messages,
+    const { subject, html: rendered } = renderAuthTemplates(kind, {
+      messages: languages,
       company: seller,
       siteUrl: "https://lifetimeqrcode.com",
     });
     assert.equal(rendered.split("{{ .ConfirmationURL }}").length - 1, 3, "button, text and link label");
     assert.ok(!rendered.includes("mailto:"), "templates are public: link to the support page, not the address");
-    const committed = readFileSync(new URL(`../../../supabase/templates/${kind}.html`, import.meta.url), "utf8");
-    assert.equal(committed, rendered + "\n", `run pnpm emails to refresh supabase/templates/${kind}.html`);
+    for (const locale of LOCALES) {
+      const heading = kind === "magic-link" ? languages[locale].auth.magicLinkSubject : languages[locale].auth.confirmSubject;
+      assert.ok(subject.includes(heading), `${kind} subject has ${locale}`);
+    }
+    for (const [file, text] of [[`${kind}.html`, rendered], [`${kind}.subject.txt`, subject]]) {
+      if (file.endsWith(".txt")) assert.ok(config.includes(`subject = '''${text}'''`), `copy ${file} into supabase/config.toml`);
+      const committed = readFileSync(new URL(`../../../supabase/templates/${file}`, import.meta.url), "utf8");
+      assert.equal(committed, text + "\n", `run pnpm emails to refresh supabase/templates/${file}`);
+    }
   }
 });
 

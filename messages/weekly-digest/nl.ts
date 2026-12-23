@@ -1,0 +1,20 @@
+const nl = {
+  subject: { one: "Je QR-codes: {count} scan vorige week", other: "Je QR-codes: {count} scans vorige week" },
+  preheader: "Scans van {from} tot en met {to}.",
+  heading: "Je scans van vorige week",
+  period: "{from} tot en met {to} (UTC)",
+  total: { one: "{count} scan", other: "{count} scans" },
+  changeUp: "{percent}% meer dan de week ervoor",
+  changeDown: "{percent}% minder dan de week ervoor",
+  changeSame: "Evenveel als de week ervoor",
+  changeNew: "Geen scans in de week ervoor",
+  colCode: "Code",
+  colScans: "Scans",
+  colBefore: "Week ervoor",
+  more: { one: "en nog {count} code", other: "en nog {count} codes" },
+  openStats: "Alle statistieken bekijken",
+  privacy: "We tellen scans zonder IP-adressen op te slaan of de mensen die scannen te volgen.",
+  why: "Je krijgt deze e-mail omdat je codes bij Lifetime QR Code onlangs zijn gescand.",
+  unsubscribe: "Wekelijkse e-mails stoppen",
+};
+export default nl;

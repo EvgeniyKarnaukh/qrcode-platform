@@ -1,6 +1,7 @@
 "use server";
 
 import { sendSignInLink } from "@/modules/auth/server";
+import { actionLocale } from "@/app/_lib/action-locale";
 import { requestOrigin, safeNextPath } from "@/app/_lib/origin";
 
 /** Errors are codes; the form shows the text in the visitor's language (messages/login). */
@@ -19,7 +20,7 @@ export async function requestSignInLink(_prev: LoginState, form: FormData): Prom
   if (!EMAIL.test(email)) return { error: "invalid-email", email };
   const next = safeNextPath(form.get("next"));
   const callback = `${await requestOrigin()}/auth/callback?next=${encodeURIComponent(next)}`;
-  const result = await sendSignInLink(email, callback);
+  const result = await sendSignInLink(email, callback, await actionLocale());
   if (!result.ok) {
     console.error("[login] sign-in link failed", result.error);
     return { error: "send-failed", email };
