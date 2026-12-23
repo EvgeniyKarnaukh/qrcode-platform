@@ -70,8 +70,8 @@ const de = {
     yourCodes: {
       title: "Ihre Codes gehören Ihnen",
       text: "Nutzen Sie Ihre eigene Domain und exportieren Sie jeden Code und Link als CSV oder JSON.",
-      now: "Laden Sie unter „Meine Codes“ jeden Code, Link und jede Bestellung als CSV oder JSON herunter, jederzeit und kostenlos.",
-      next: "Eigene Domain für Kurzlinks nutzen.",
+      now: "Laden Sie unter „Meine Codes“ jeden Code, Link und jede Bestellung als CSV oder JSON herunter, jederzeit und kostenlos. Mit Business und Agency können Ihre Codes auch Ihre eigene Domain tragen. Sie funktioniert nach dem Ende des Tarifs weiter, solange Sie die Domain und ihren DNS-Eintrag behalten. Die Adresse jedes Codes auf ltqr.net funktioniert immer.",
+      next: "",
     },
     outliveUs: {
       title: "Codes überleben das Unternehmen",

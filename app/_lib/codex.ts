@@ -22,7 +22,7 @@ export const CODEX_RULES: { id: RuleId; status: RuleStatus }[] = [
   { id: "noHiddenTrials", status: "live" },
   { id: "renewalReminder", status: "live" },
   { id: "easyCancel", status: "live" },
-  { id: "yourCodes", status: "partly" },
+  { id: "yourCodes", status: "live" },
   { id: "outliveUs", status: "partly" },
   { id: "phishing", status: "live" },
   { id: "minimalData", status: "live" },

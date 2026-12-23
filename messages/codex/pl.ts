@@ -70,8 +70,8 @@ const pl = {
     yourCodes: {
       title: "Twoje kody należą do ciebie",
       text: "Używaj własnej domeny i eksportuj każdy kod i link jako CSV lub JSON.",
-      now: "Pobieraj wszystkie kody, linki i zamówienia jako CSV lub JSON z sekcji Moje kody, w każdej chwili i za darmo.",
-      next: "Własna domena dla krótkich linków.",
+      now: "Pobieraj wszystkie kody, linki i zamówienia jako CSV lub JSON z sekcji Moje kody, w każdej chwili i za darmo. W planach Business i Agency kody mogą też mieć twoją własną domenę. Działa ona także po zakończeniu planu, dopóki utrzymujesz domenę i jej rekord DNS. Adres ltqr.net każdego kodu działa zawsze.",
+      next: "",
     },
     outliveUs: {
       title: "Kody przetrwają firmę",

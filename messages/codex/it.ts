@@ -70,8 +70,8 @@ const it = {
     yourCodes: {
       title: "I tuoi codici appartengono a te",
       text: "Usa il tuo dominio ed esporta tutti i codici e i link in CSV o JSON.",
-      now: "Scarica tutti i codici, i link e gli ordini in CSV o JSON da I miei codici, in qualsiasi momento, gratis.",
-      next: "Usare il tuo dominio per i link brevi.",
+      now: "Scarica tutti i codici, i link e gli ordini in CSV o JSON da I miei codici, in qualsiasi momento, gratis. Con Business e Agency i tuoi codici possono avere anche il tuo dominio. Continua a funzionare dopo la fine del piano, finché mantieni il dominio e il suo record DNS. L’indirizzo ltqr.net di ogni codice funziona sempre.",
+      next: "",
     },
     outliveUs: {
       title: "I codici sopravvivono all’azienda",

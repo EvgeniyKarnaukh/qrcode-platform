@@ -45,6 +45,10 @@ export default async function TermsPage() {
           codes every month, team members, client workspaces, advanced statistics and, on Agency, the API. The
           current tools and limits of each plan are listed on the <Link href={to("/pricing")}>pricing page</Link>.
         </li>
+        <li>
+          <strong>Your own domain.</strong> With Business and Agency, your codes can show an address on a domain you
+          own, for example go.brand.com, instead of ltqr.net. Section 2 explains what that address depends on.
+        </li>
       </ul>
 
       <h2 id="promise">2. Our promise</h2>
@@ -65,6 +69,13 @@ export default async function TermsPage() {
         </li>
         <li>we block the code for abuse under section 9.</li>
       </ul>
+      <p>
+        <strong>Codes with your own domain.</strong> Every code always has its ltqr.net address, and this promise
+        covers it in full. An address on your own domain also depends on you: it opens only while you own the domain
+        and keep the DNS record we show you. If the domain expires, or the record is changed or removed, codes printed
+        with that address stop opening there and we cannot fix that. If you disconnect the domain from your account,
+        they stop opening there too. Ending your plan does not disconnect it.
+      </p>
       <p>
         We intend to run this service for the long term. If we ever have to stop, we will tell you at least 12 months
         in advance, keep every paid code redirecting to its last destination for that time, and do our best to hand
@@ -107,7 +118,8 @@ export default async function TermsPage() {
         </li>
         <li>
           <strong>What ends with the plan.</strong> Team access, client workspaces, the API and the other plan
-          tools. Your codes keep redirecting, and you can still change where they lead.
+          tools. Your codes keep redirecting, and you can still change where they lead. A domain you have connected stays
+          connected, but you cannot add new ones.
         </li>
         <li>
           <strong>Included codes.</strong> Each paid period adds the included codes to your account as credits. They

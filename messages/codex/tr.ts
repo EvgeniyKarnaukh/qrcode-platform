@@ -70,8 +70,8 @@ const tr = {
     yourCodes: {
       title: "Kodlarınız size aittir",
       text: "Kendi alan adınızı kullanın, her kodu ve bağlantıyı CSV veya JSON olarak dışa aktarın.",
-      now: "Tüm kodları, bağlantıları ve siparişleri Kodlarım bölümünden istediğiniz zaman, ücretsiz olarak CSV veya JSON biçiminde indirin.",
-      next: "Kısa bağlantılar için kendi alan adınızı kullanma.",
+      now: "Tüm kodları, bağlantıları ve siparişleri Kodlarım bölümünden istediğiniz zaman, ücretsiz olarak CSV veya JSON biçiminde indirin. Business ve Agency ile kodlarınız kendi alan adınızı da taşıyabilir. Alan adını ve DNS kaydını koruduğunuz sürece plan bittikten sonra da çalışır. Her kodun ltqr.net adresi her zaman çalışır.",
+      next: "",
     },
     outliveUs: {
       title: "Kodlar şirketten uzun yaşar",
