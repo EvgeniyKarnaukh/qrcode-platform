@@ -128,9 +128,10 @@ test("sign-in templates keep Supabase's link placeholder, hold every language an
     });
     assert.equal(rendered.split("{{ .ConfirmationURL }}").length - 1, 3, "button, text and link label");
     assert.ok(!rendered.includes("mailto:"), "templates are public: link to the support page, not the address");
+    assert.ok(subject.length <= 255, "Supabase refuses a longer subject");
     for (const locale of LOCALES) {
-      const heading = kind === "magic-link" ? languages[locale].auth.magicLinkSubject : languages[locale].auth.confirmSubject;
-      assert.ok(subject.includes(heading), `${kind} subject has ${locale}`);
+      const title = kind === "magic-link" ? languages[locale].auth.magicLinkSubject : languages[locale].auth.confirmSubject;
+      assert.ok(rendered.includes(title), `${kind} email has ${locale}`);
     }
     for (const [file, text] of [[`${kind}.html`, rendered], [`${kind}.subject.txt`, subject]]) {
       if (file.endsWith(".txt")) assert.ok(config.includes(`subject = '''${text}'''`), `copy ${file} into supabase/config.toml`);
