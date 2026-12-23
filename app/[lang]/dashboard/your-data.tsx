@@ -17,7 +17,7 @@ export async function YourData() {
     <section
       id="your-data"
       aria-labelledby="your-data-title"
-      className="flex scroll-mt-4 flex-col gap-3 rounded-card border border-line bg-surface p-7"
+      className="flex scroll-mt-4 flex-col gap-3 rounded-card border border-line bg-surface p-5 sm:p-7"
     >
       <h2 id="your-data-title" className="text-xl font-semibold">
         {team ? t.teamTitle : t.title}

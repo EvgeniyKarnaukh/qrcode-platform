@@ -1,6 +1,7 @@
 const tr = {
   meta: { title: "Giriş | {brand}" },
   title: "Kodlarınıza giriş yapın",
+  intro: "Kodlarınızın nereye açıldığını değiştirin, ne sıklıkta tarandıklarını görün ve baskı için yeniden indirin.",
   linkExpired: "Bu giriş bağlantısının süresi doldu veya bağlantı zaten kullanıldı. Aşağıdan yeni bir tane isteyin.",
   form: {
     email: "E-posta",

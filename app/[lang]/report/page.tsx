@@ -16,11 +16,11 @@ export default async function ReportPage({ searchParams }: PageProps<"/[lang]/re
   return (
     <div className="flex min-h-screen flex-col bg-ground">
       <SiteHeader />
-      <main className="mx-auto flex w-full max-w-[560px] flex-col gap-6 px-6 py-14">
+      <main className="mx-auto flex w-full max-w-[560px] flex-col gap-6 px-4 sm:px-6 py-9 sm:py-14">
         <h1 className="font-display text-4xl font-semibold">{t.title}</h1>
         <p className="text-lg text-ink-soft">{t.lead}</p>
         <p className="rounded-control border border-line bg-surface px-4 py-3 text-[15px]">{t.safetyTip}</p>
-        <div className="rounded-card border border-line bg-surface p-6 sm:p-8">
+        <div className="rounded-card border border-line bg-surface p-5 sm:p-8">
           <Suspense fallback={<ReportForm t={t.form} againHref={reportHref} />}>
             <WithCode searchParams={searchParams} t={t} againHref={reportHref} />
           </Suspense>

@@ -36,7 +36,7 @@ export default async function DevelopersPage() {
     <div className="flex min-h-screen flex-col bg-ground">
       <SeoJsonLd path="/developers" />
       <SiteHeader />
-      <main className="mx-auto flex w-full max-w-[860px] flex-col gap-10 px-6 py-14">
+      <main className="mx-auto flex w-full max-w-[860px] flex-col gap-10 px-4 sm:px-6 py-9 sm:py-14">
         <header className="flex flex-col gap-4">
           <h1 className="font-display text-4xl font-semibold">{t.title}</h1>
           <p className="text-lg text-ink-soft">{t.lead}</p>

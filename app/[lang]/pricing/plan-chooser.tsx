@@ -13,7 +13,7 @@ import { DEFAULT_PERIOD, PACKS, PARTNER_MONTHLY, SUBSCRIPTIONS, type PlanFeature
 export type PlanChooserMessages = Pick<PricingMessages, "packs" | "subs" | "waitlist" | "checkout">;
 
 const priceText = "font-display font-semibold";
-const card = "flex flex-col gap-5 rounded-card border border-line bg-surface p-7 sm:p-8";
+const card = "flex flex-col gap-5 rounded-card border border-line bg-surface p-5 sm:p-8";
 
 export function PlanChooser({
   locale,
@@ -158,7 +158,7 @@ export function PlanChooser({
               </article>
             );
           })}
-          <article className="flex flex-col gap-5 rounded-card bg-ink p-7 text-white sm:p-8">
+          <article className="flex flex-col gap-5 rounded-card bg-ink p-4 text-white sm:p-8">
             <div className="flex flex-col gap-1">
               <h3 className="text-xl font-semibold">{t.subs.partner.name}</h3>
               <span className="text-[#C9CEDA]">{t.subs.partner.audience}</span>
@@ -223,7 +223,7 @@ function WaitlistForm({ t, privacyHref }: { t: PlanChooserMessages["waitlist"]; 
   return (
     <section
       aria-labelledby="waitlist-title"
-      className="mx-auto grid w-full max-w-[960px] grid-cols-1 gap-8 rounded-card border border-line bg-surface p-7 sm:p-10 md:grid-cols-[1fr_1.2fr]"
+      className="mx-auto grid w-full max-w-[960px] grid-cols-1 gap-8 rounded-card border border-line bg-surface p-5 sm:p-10 md:grid-cols-[1fr_1.2fr]"
     >
       <div className="flex flex-col gap-3">
         <h2 id="waitlist-title" className="font-display text-[26px] font-semibold">

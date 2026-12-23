@@ -1,6 +1,7 @@
 const es = {
   meta: { title: "Iniciar sesión | {brand}" },
   title: "Acceda a sus códigos",
+  intro: "Cambie el destino de sus códigos, vea cuántas veces se escanean y descárguelos de nuevo para imprimir.",
   linkExpired: "Ese enlace de acceso ha caducado o ya se ha utilizado. Solicite uno nuevo a continuación.",
   form: {
     email: "Correo electrónico",

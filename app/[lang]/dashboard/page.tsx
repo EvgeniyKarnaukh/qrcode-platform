@@ -56,7 +56,7 @@ export default async function DashboardPage({ searchParams }: PageProps<"/[lang]
           </button>
         </form>
       </SiteHeader>
-      <main className="mx-auto flex w-full max-w-[1000px] flex-col gap-6 px-6 py-12">
+      <main className="mx-auto flex w-full max-w-[1000px] flex-col gap-6 px-4 sm:px-6 py-8 sm:py-12">
         <h1 className="font-display text-4xl font-semibold">{t.title}</h1>
         <Suspense fallback={<p className="text-muted">{t.loading}</p>}>
           <Codes searchParams={searchParams} />
@@ -144,7 +144,7 @@ async function Codes({ searchParams }: { searchParams: Promise<Record<string, st
       {account.isOwner && <Suspense><SubscriptionBlock userId={user.id} /></Suspense>}
       <CreditsBar userId={account.accountId} hasCodes={false} canCreate={canCreate} isOwner={account.isOwner} />
       {canEdit && <ManageLabels labels={labels} t={organizationCopy} />}
-      <div className="flex flex-col items-start gap-4 rounded-card border border-line bg-surface p-8">
+      <div className="flex flex-col items-start gap-4 rounded-card border border-line bg-surface p-5 sm:p-8">
         <p className="text-muted">
           {formatParts(copy.empty, { email: <strong key="email" className="text-ink">{accountEmail}</strong> })}
         </p>

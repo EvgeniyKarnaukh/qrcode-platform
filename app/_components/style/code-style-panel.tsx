@@ -26,8 +26,15 @@ function svgSrc(svg: string) {
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 }
 
+/** A thumbnail is only looked at, never scanned, so it leaves out the quiet zone and shows the shapes larger. */
+function withoutMargin(style: QrStyle): string {
+  const { size } = SAMPLE;
+  const margin = (styledLayout(SAMPLE, style).codeSide - size) / 2;
+  return renderStyledSvg(SAMPLE, style, { pixelWidth: 64 }).replace(/viewBox="[^"]+"/, `viewBox="${margin} ${margin} ${size} ${size}"`);
+}
+
 const chip =
-  "min-h-11 cursor-pointer rounded-full border border-line-strong bg-surface px-4 text-[15px] font-medium text-ink aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-white";
+  "min-h-11 cursor-pointer rounded-full border border-line-strong bg-surface px-3.5 text-[15px] font-medium text-ink sm:px-4 aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-white";
 
 function Segmented<T extends string>({
   legend,
@@ -45,7 +52,7 @@ function Segmented<T extends string>({
   return (
     <fieldset className="flex flex-col gap-2">
       <legend className="mb-2 text-sm font-medium">{legend}</legend>
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-1.5 sm:gap-2">
         {options.map((option) => (
           <button key={option} type="button" aria-pressed={value === option} onClick={() => onChange(option)} className={chip}>
             {labels[option]}
@@ -78,7 +85,7 @@ export function CodeStylePanel({
       Object.fromEntries(
         STYLE_PRESETS.map((p) => [
           p,
-          svgSrc(renderStyledSvg(SAMPLE, { ...applyPreset(DEFAULT_STYLE, p), logo: p === "logo" ? { kind: "preset", id: "link" } : null }, { pixelWidth: 64 })),
+          svgSrc(withoutMargin({ ...applyPreset(DEFAULT_STYLE, p), logo: p === "logo" ? { kind: "preset", id: "link" } : null })),
         ]),
       ),
     [],
@@ -109,10 +116,10 @@ export function CodeStylePanel({
                 type="button"
                 aria-pressed={preset === p}
                 onClick={() => onChange(applyPreset(style, p))}
-                className="flex cursor-pointer flex-col items-center gap-1.5 rounded-control border border-line-strong bg-surface px-0.5 py-2 text-center text-xs font-medium text-ink aria-pressed:border-2 aria-pressed:border-ink sm:text-[13px]"
+                className="flex cursor-pointer flex-col items-center gap-1 rounded-control border border-line-strong bg-surface px-0.5 pt-2 pb-1.5 text-center text-xs font-medium text-ink aria-pressed:border-2 aria-pressed:border-ink sm:text-[13px]"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element -- generated SVG, nothing to optimise */}
-                <img src={thumbs[p]} alt="" width={44} height={44} className="size-11" />
+                <img src={thumbs[p]} alt="" width={56} height={56} className="size-14" />
                 {t.presets[p]}
               </button>
             ))}
@@ -123,7 +130,7 @@ export function CodeStylePanel({
       {style.logo ? (
         <fieldset className="flex flex-col gap-2">
           <legend className="mb-2 text-sm font-medium">{t.logoLegend}</legend>
-          <div className="grid grid-cols-6 gap-2 sm:grid-cols-7">
+          <div className="grid grid-cols-6 gap-1.5 sm:grid-cols-7 sm:gap-2">
             {PRESET_ICON_IDS.map((icon) => (
               <button
                 key={icon}
@@ -135,7 +142,7 @@ export function CodeStylePanel({
                 className="flex aspect-square cursor-pointer items-center justify-center rounded-control border border-line-strong bg-surface aria-pressed:border-2 aria-pressed:border-ink"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element -- generated SVG */}
-                <img src={iconSrc(icon)} alt="" width={28} height={28} />
+                <img src={iconSrc(icon)} alt="" width={36} height={36} className="size-[70%]" />
               </button>
             ))}
             <label

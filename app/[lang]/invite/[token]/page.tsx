@@ -18,9 +18,9 @@ export default async function InvitePage({ params, searchParams }: PageProps<"/[
   return (
     <div className="flex min-h-screen flex-col bg-ground">
       <SiteHeader />
-      <main className="mx-auto flex w-full max-w-[560px] flex-col gap-6 px-6 py-14">
+      <main className="mx-auto flex w-full max-w-[560px] flex-col gap-6 px-4 sm:px-6 py-9 sm:py-14">
         <h1 className="font-display text-4xl font-semibold">{t.invite.title}</h1>
-        <div className="rounded-card border border-line bg-surface p-6 sm:p-8">
+        <div className="rounded-card border border-line bg-surface p-5 sm:p-8">
           <Suspense fallback={<p className="text-muted">…</p>}>
             <Invite params={params} searchParams={searchParams} t={t} />
           </Suspense>

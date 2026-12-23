@@ -1,6 +1,7 @@
 const pt = {
   meta: { title: "Iniciar sessão | {brand}" },
   title: "Inicie sessão para ver os seus códigos",
+  intro: "Altere o destino dos seus códigos, veja quantas vezes são lidos e descarregue-os de novo para imprimir.",
   linkExpired: "Este link de acesso expirou ou já foi usado. Peça um novo abaixo.",
   form: {
     email: "Email",

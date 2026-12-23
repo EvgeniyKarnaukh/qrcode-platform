@@ -19,7 +19,7 @@ export function SubscriptionCard({ sub, name, t, locale, action }: {
   const dateKey = subscriptionDateKey(sub.status, sub.cancelAtPeriodEnd);
   return (
     <section aria-labelledby="subscription-heading" data-testid="subscription-card"
-      data-plan={sub.plan} data-status={sub.status} className="flex flex-col gap-4 rounded-card border border-line bg-surface p-6">
+      data-plan={sub.plan} data-status={sub.status} className="flex flex-col gap-4 rounded-card border border-line bg-surface p-5 sm:p-6">
       <h2 id="subscription-heading" className="font-display text-2xl font-semibold">{t.title}</h2>
       <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <div><dt className="text-sm text-muted">{t.plan}</dt><dd className="font-semibold">{name}</dd></div>

@@ -12,7 +12,7 @@ const pt = {
     metaTitle: "As 10 regras para códigos QR honestos | Lifetime QR Code",
     metaDescription:
       "Dez regras públicas que seguimos, cada uma com o seu estado real: códigos que nunca se desligam, sem testes escondidos, dados exportáveis, apoio humano.",
-    eyebrow: "O nosso código de conduta, rascunho da versão 1.0",
+    eyebrow: "O nosso código de conduta, versão 1.0",
     title: "10 regras para códigos QR honestos",
     lead: "Não existe uma norma comum para empresas de códigos QR. Por isso escrevemos as nossas próprias regras e tornámo-las públicas. Cada regra diz com honestidade se já está em vigor e o que ainda falta.",
     summary: "Hoje, {live} de 10 regras estão totalmente em vigor.",

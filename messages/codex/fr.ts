@@ -12,7 +12,7 @@ const fr = {
     metaTitle: "Les 10 règles des QR codes honnêtes | Lifetime QR Code",
     metaDescription:
       "Dix règles publiques, chacune avec un état honnête : des codes jamais désactivés, pas d’essai caché, des données exportables, une vraie personne à l’assistance.",
-    eyebrow: "Notre code de conduite, version 1.0 (projet)",
+    eyebrow: "Notre code de conduite, version 1.0",
     title: "10 règles des QR codes honnêtes",
     lead: "Il n’existe pas de norme commune pour les fournisseurs de QR codes. Nous avons donc écrit nos propres règles et les avons rendues publiques. Chacune indique honnêtement si elle est déjà appliquée et ce qu’il reste à faire.",
     summary: "{live} règles sur 10 sont entièrement appliquées aujourd’hui.",

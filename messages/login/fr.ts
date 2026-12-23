@@ -1,6 +1,7 @@
 const fr = {
   meta: { title: "Connexion | {brand}" },
   title: "Connectez-vous pour gérer vos codes",
+  intro: "Changez la destination de vos codes, voyez combien de fois ils sont scannés et téléchargez-les à nouveau pour l’impression.",
   linkExpired: "Ce lien de connexion a expiré ou a déjà été utilisé. Demandez-en un nouveau ci-dessous.",
   form: {
     email: "E-mail",

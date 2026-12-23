@@ -1,5 +1,5 @@
 /**
- * The 10 rules (draft 1.0 from the business plan): order and honest status.
+ * The 10 rules (version 1.0, from the business plan): order and honest status.
  * Texts live in messages/codex. Mark a rule "live" only when the product really does it.
  */
 import type en from "@/messages/codex/en";
@@ -15,7 +15,7 @@ export const RULE_STATUS_CLASS: Record<RuleStatus, string> = {
 };
 
 /** Date the rules or a status last changed. Bump it with every change below. */
-export const CODEX_UPDATED = "2026-12-22";
+export const CODEX_UPDATED = "2026-12-23";
 
 export const CODEX_RULES: { id: RuleId; status: RuleStatus }[] = [
   { id: "neverOff", status: "live" },

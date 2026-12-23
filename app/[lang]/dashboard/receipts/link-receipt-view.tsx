@@ -19,7 +19,7 @@ export function LinkReceiptView({
   t: ReceiptMessages;
 }) {
   return (
-    <article data-testid="link-receipt" className="flex flex-col gap-6 rounded-card border border-line bg-surface p-6 sm:p-10">
+    <article data-testid="link-receipt" className="flex flex-col gap-6 rounded-card border border-line bg-surface p-5 sm:p-10">
       <header className="flex flex-wrap items-start justify-between gap-4">
         <h1 className="font-display text-3xl font-semibold">{m.linkTitle}</h1>
         {purchase.status !== "paid" ? (

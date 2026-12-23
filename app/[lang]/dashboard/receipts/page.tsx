@@ -23,7 +23,7 @@ export default async function ReceiptsPage() {
           {t.backToCodes}
         </Link>
       </SiteHeader>
-      <main className="mx-auto flex w-full max-w-[860px] flex-col gap-6 px-6 py-12">
+      <main className="mx-auto flex w-full max-w-[860px] flex-col gap-6 px-4 sm:px-6 py-8 sm:py-12">
         <h1 className="font-display text-4xl font-semibold">{t.listTitle}</h1>
         <p className="text-ink-soft">{t.listIntro}</p>
         <Suspense fallback={<p className="text-muted">{t.loading}</p>}>

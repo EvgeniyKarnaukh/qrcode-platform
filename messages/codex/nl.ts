@@ -12,7 +12,7 @@ const nl = {
     metaTitle: "De 10 regels voor eerlijke QR-codes | Lifetime QR Code",
     metaDescription:
       "Tien openbare regels die we volgen, elk met een eerlijke status: codes die nooit uitgaan, geen verborgen proefperiodes, exporteerbare gegevens, een mens bij support.",
-    eyebrow: "Onze gedragscode, concept van versie 1.0",
+    eyebrow: "Onze gedragscode, versie 1.0",
     title: "10 regels voor eerlijke QR-codes",
     lead: "Er bestaat geen gezamenlijke norm voor QR-codebedrijven. Daarom schreven we onze eigen regels en maakten we ze openbaar. Bij elke regel staat eerlijk of hij al geldt en wat er nog moet komen.",
     summary: "{live} van de 10 regels gelden vandaag volledig.",

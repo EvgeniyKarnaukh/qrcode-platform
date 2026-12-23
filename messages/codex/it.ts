@@ -12,7 +12,7 @@ const it = {
     metaTitle: "Le 10 regole per codici QR onesti | Lifetime QR Code",
     metaDescription:
       "Dieci regole pubbliche che seguiamo, ognuna con il suo stato reale: codici che non si spengono mai, nessuna prova nascosta, dati esportabili, assistenza umana.",
-    eyebrow: "Il nostro codice di condotta, bozza della versione 1.0",
+    eyebrow: "Il nostro codice di condotta, versione 1.0",
     title: "10 regole per codici QR onesti",
     lead: "Non esiste uno standard comune per chi offre codici QR. Così abbiamo scritto le nostre regole e le abbiamo rese pubbliche. Ogni regola dice con onestà se è già in vigore e che cosa manca ancora.",
     summary: "Oggi {live} regole su 10 sono pienamente in vigore.",

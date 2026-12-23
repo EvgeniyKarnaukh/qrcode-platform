@@ -17,7 +17,7 @@ const fr = {
     "choice": "Gratuit ou permanent. À vous de choisir.",
     "static": "Code statique gratuit",
     "staticText": "Le lien est intégré à l’image. Idéal pour ce qui ne changera jamais.",
-    "downloads": "Téléchargements illimités, PNG et SVG",
+    "downloads": "Téléchargements illimités : PNG, SVG et PDF prêt à imprimer",
     "signup": "Sans inscription ni filigrane",
     "noEdit": "Impossible à modifier après impression",
     "permanent": "Code dynamique permanent, {price} une seule fois",
@@ -32,7 +32,7 @@ const fr = {
     "packaging": "Emballages",
     "packagingText": "Un seul code sur la boîte, même pour les produits à longue conservation.",
     "agencies": "Agences",
-    "agencyText": "Gérez les codes de vos clients au même endroit, par packs de 10 ou 50.",
+    "agencyText": "Un espace séparé pour chaque client et un rapport de scans à lui envoyer.",
     "events": "Événements et panneaux",
     "eventText": "Faites pointer la même affiche vers le programme de cette année.",
     "freeQ": "Le code gratuit est-il vraiment gratuit ?",
@@ -44,7 +44,7 @@ const fr = {
     "footerTag": "Les codes statiques fonctionnent sans nous. Aucune inscription nécessaire."
   },
   "create": {
-    "canceled": "Le paiement a été annulé, rien n’a été débité. Votre lien n’est pas encore enregistré : saisissez-le à nouveau quand vous le souhaitez.",
+    "canceled": "Le paiement a été annulé, rien n’a été débité. Vos informations sont toujours dans le formulaire : continuez quand vous le souhaitez.",
     "free": "Générateur gratuit",
     "codes": "Mes codes",
     "createTitle": "Un QR code permanent, {price} une seule fois",

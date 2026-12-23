@@ -13,7 +13,7 @@ export default async function NotFound() {
       <title>{seo["/[...missing]"].title}</title>
       <meta name="description" content={seo["/[...missing]"].description} />
       <SiteHeader />
-      <main className="mx-auto flex w-full max-w-[560px] flex-col gap-5 px-6 py-20">
+      <main className="mx-auto flex w-full max-w-[560px] flex-col gap-5 px-4 sm:px-6 py-20">
         <h1 className="font-display text-4xl font-semibold">{t.notFound.title}</h1>
         <p className="text-lg text-ink-soft">{t.notFound.lead}</p>
         <Link href={to("/")} className={`${buttonPrimary} self-start`}>
