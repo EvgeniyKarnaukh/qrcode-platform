@@ -155,6 +155,7 @@ const de = {
   notices: {
     paused: "Code pausiert. Wer scannt, sieht jetzt den Sicherheitshinweis; der Inhaber wurde per E-Mail informiert.",
     restored: "Code wieder eingeschaltet. Er öffnet wieder seine Seite; der Inhaber wurde per E-Mail informiert.",
+    "restored-unpaid": "Pause beendet, aber die Zahlung für diesen Code wurde erstattet oder wird angefochten. Der Code bleibt deshalb ausgeschaltet.",
     dismissed: "Meldung verworfen. Der Code funktioniert weiter.",
     checked: "Link geprüft. Das Ergebnis steht in der Liste unten.",
     "note-required": "Schreiben Sie eine kurze Notiz: Das Protokoll muss den Grund zeigen.",

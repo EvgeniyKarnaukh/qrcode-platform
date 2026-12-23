@@ -7,7 +7,7 @@ import { checkDestination, decideReport, pauseCode, restoreCode } from "@/module
 import { requireAdminAction } from "./_lib/guard";
 
 /** Notices are codes; the page maps them to text (actions cannot know the page language). */
-export type AdminNotice = "paused" | "restored" | "dismissed" | "checked" | "note-required" | "failed" | "edge-failed" | "not-working";
+export type AdminNotice = "paused" | "restored" | "restored-unpaid" | "dismissed" | "checked" | "note-required" | "failed" | "edge-failed" | "not-working";
 
 const note = (form: FormData) => String(form.get("note") ?? "").trim().slice(0, 2000);
 const UUID = /^[0-9a-f-]{36}$/i;
@@ -49,8 +49,9 @@ export async function restoreCodeAction(form: FormData) {
   const text = note(form);
   if (!UUID.test(codeId)) back("/admin/codes", "failed");
   if (!text) back(path, "note-required");
-  const code = await restoreCode({ codeId, actorId: admin.id, note: text });
-  back(path, code ? "restored" : "failed");
+  const result = await restoreCode({ codeId, actorId: admin.id, note: text });
+  if (!result) back(path, "failed");
+  back(path, result.working ? "restored" : "restored-unpaid");
 }
 
 export async function checkLinkNowAction(form: FormData) {

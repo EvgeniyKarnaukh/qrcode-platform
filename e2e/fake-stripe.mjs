@@ -164,7 +164,8 @@ const server = createServer(async (req, res) => {
   // Test helper: what happened to a payment at Stripe, as the bank or the dashboard would do it.
   if (req.method === "POST" && path === "/__payments") {
     const { id, ...change } = JSON.parse(await readBody(req));
-    if (!payments.has(id)) return json(res, 404, {});
+    // A payment the test put straight into the database is not known here yet.
+    if (!payments.has(id)) payments.set(id, { refunded: false, disputes: [] });
     return json(res, 200, Object.assign(payments.get(id), change));
   }
 

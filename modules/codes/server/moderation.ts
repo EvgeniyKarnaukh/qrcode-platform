@@ -28,8 +28,11 @@ export async function pauseCodeForAbuse(
   return { code, previousStatus: before.status, edgeUpdated };
 }
 
-/** Ends an abuse pause. Only touches `blocked` codes, never refunded or disputed ones. */
-export async function restorePausedCode(codeId: string, to: "active" | "archived"): Promise<Code | null> {
+/**
+ * Ends an abuse pause. Only touches `blocked` codes, never refunded or disputed ones. A code whose
+ * money went back during the pause goes to that status instead of working again.
+ */
+export async function restorePausedCode(codeId: string, to: "active" | "archived" | "refunded" | "disputed"): Promise<Code | null> {
   const { data, error } = await serviceSupabase()
     .from("codes")
     .update({ status: to })

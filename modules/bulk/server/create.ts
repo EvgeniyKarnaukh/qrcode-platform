@@ -1,5 +1,12 @@
 import "server-only";
-import { codeIdsPaidWithCredits, creditBalance, spendCreditsForCodes } from "@/modules/billing/server";
+import {
+  applyFunding,
+  codeIdsPaidWithCredits,
+  creditBalance,
+  spendCreditsForCodes,
+  stoppedFunding,
+  type StoppedFunding,
+} from "@/modules/billing/server";
 import { getDestinationIssue, normalizeHttpUrl, normalizeName, type DestinationIssue } from "@/modules/codes";
 import { activatePaidCodes, createPendingCodes, unfinishedBatchCodeIds } from "@/modules/codes/server";
 import type { ContentType } from "@/modules/redirect";
@@ -72,13 +79,27 @@ export async function createCodesFromCredits(
     console.error("[bulk] activation failed, trying again", error);
     await activatePaidCodes(ids, userId).catch((again) => console.error("[bulk] activation still incomplete", again));
   }
-  return { ok: true, batchId, created: ids.length };
+  // The purchase behind the credits may have been refunded while the codes were still pending.
+  // A failed check must not answer "nothing was made" either.
+  const stopped = await applyFunding(ids).catch((error) => {
+    console.error("[bulk] payment check of new codes failed", error);
+    return new Map<string, StoppedFunding>();
+  });
+  if (stopped.size === ids.length) {
+    return { ok: false, reason: "not-enough-credits", balance: await creditBalance(userId), needed: items.length };
+  }
+  return { ok: true, batchId, created: ids.length - stopped.size };
 }
 
-/** Turns on any code that took a credit but was not activated (a request cut off midway). */
+/**
+ * Turns on any code that took a credit but was not activated (a request cut off midway), unless its
+ * purchase was refunded or is disputed. If we win the dispute, the next call turns the code on.
+ */
 export async function finishCodesPaidWithCredits(userId: string): Promise<number> {
   const stuck = await codeIdsPaidWithCredits(userId, await unfinishedBatchCodeIds());
-  if (stuck.length === 0) return 0;
-  const done = await activatePaidCodes(stuck, userId);
-  return done.length;
+  const stopped = await stoppedFunding(stuck);
+  const funded = stuck.filter((id) => !stopped.has(id));
+  if (funded.length === 0) return 0;
+  const done = (await activatePaidCodes(funded, userId)).map((code) => code.id);
+  return done.length - (await applyFunding(done)).size;
 }

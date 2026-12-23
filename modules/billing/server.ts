@@ -2,6 +2,8 @@
 export type { FulfillResult, PaidAmount } from "./server/checkout.ts";
 export { checkoutResult, startPackCheckout, startPermanentCodeCheckout } from "./server/checkout.ts";
 export { codeIdsPaidWithCredits, creditBalance, spendCreditsForCodes } from "./server/credits.ts";
+export type { StoppedFunding } from "./server/funding.ts";
+export { applyFunding, stoppedFunding } from "./server/funding.ts";
 export { handleStripeEvent, verifyStripeEvent } from "./server/webhook.ts";
 export type { CustomerOrder } from "./server/orders.ts";
 export { listOrdersForUser } from "./server/orders.ts";

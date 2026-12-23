@@ -155,6 +155,7 @@ const tr = {
   notices: {
     paused: "Kod duraklatıldı. Tarayanlar artık güvenlik uyarısını görüyor, kod sahibine e-posta gönderildi.",
     restored: "Kod geri yüklendi. Sayfasını yeniden açıyor, kod sahibine e-posta gönderildi.",
+    "restored-unpaid": "Duraklatma sona erdi, ancak bu kodun ödemesi iade edildi veya itiraz altında. Bu nedenle kod kapalı kalıyor.",
     dismissed: "Bildirim reddedildi. Kod çalışmaya devam ediyor.",
     checked: "Bağlantı kontrol edildi. Sonuç aşağıdaki listede.",
     "note-required": "Kısa bir not yazın: günlük nedenini göstermelidir.",

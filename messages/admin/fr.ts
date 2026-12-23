@@ -155,6 +155,7 @@ const fr = {
   notices: {
     paused: "Code suspendu. Les personnes qui scannent voient maintenant l’avis de sécurité ; le propriétaire a été prévenu par e-mail.",
     restored: "Code réactivé. Il ouvre de nouveau sa page ; le propriétaire a été prévenu par e-mail.",
+    "restored-unpaid": "La pause est terminée, mais le paiement de ce code a été remboursé ou est contesté : le code reste donc désactivé.",
     dismissed: "Signalement rejeté. Le code continue de fonctionner.",
     checked: "Lien vérifié. Le résultat figure dans la liste ci-dessous.",
     "note-required": "Rédigez une courte note : le journal doit indiquer le motif.",
