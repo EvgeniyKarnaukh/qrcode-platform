@@ -1,7 +1,7 @@
 import "server-only";
 import { serviceSupabase } from "@/modules/core/server";
 import { storeDesign } from "@/modules/files/server";
-import type { CodeStatus, ContentType, RedirectRecord } from "@/modules/redirect";
+import { NO_OWNER, type CodeStatus, type ContentType, type RedirectRecord } from "@/modules/redirect";
 import { syncEdge, syncEdgeMany } from "./edge-jobs.ts";
 import { inChunks } from "../domain/chunks.ts";
 import { createRandomSlug } from "../domain/slug.ts";
@@ -75,14 +75,17 @@ export function fromRow(row: CodeRow): Code {
   };
 }
 
-/** What the edge redirect layer needs. Unpaid codes never get a record, so they never resolve. */
+/**
+ * What the edge redirect layer needs. Unpaid codes never get a record, so they never resolve.
+ * A paid code whose owner deleted their account does: people still scan it from print (ADR 0003).
+ */
 export function toRedirectRecord(code: Code): RedirectRecord | null {
-  if (code.status === "pending_payment" || !code.ownerId) return null;
+  if (code.status === "pending_payment") return null;
   const hosts = [...new Set([...(code.linkHost ? [code.linkHost] : []), ...code.pastLinkHosts])];
   return {
     v: 1,
     codeId: code.id,
-    ownerId: code.ownerId,
+    ownerId: code.ownerId ?? NO_OWNER,
     status: code.status,
     contentType: code.contentType,
     destination: code.destination,
