@@ -11,7 +11,9 @@ we do not control, so it must not weaken the promise (ADR 0003) for anyone who d
 - **ltqr.net stays the default and always works for every code**, own domain or not. An own domain is a
   second address, chosen by the customer per code or for all codes, after a plain warning.
 - Cloudflare for SaaS brings customer domains into the ltqr.net zone; the redirect Worker answers through
-  the route `*/*`. 100 hostnames are free, then $0.10 per month each. Subdomains only (`go.brand.com`):
+  the zone route `*/*`. The setup script creates that route, not `wrangler deploy`, so a missing permission
+  cannot hold back the Worker behind ltqr.net. The route also catches other names in the zone: the Worker
+  passes them on to their own server unchanged. 100 hostnames are free, then $0.10 per month each. Subdomains only (`go.brand.com`):
   a bare domain needs a Cloudflare Enterprise add-on.
 - **One DNS record connects and proves a domain:** `go.brand.com CNAME <token>.customers.ltqr.net`. The
   token belongs to one account, so typing someone's domain reserves nothing and their record cannot be
@@ -37,9 +39,11 @@ we do not control, so it must not weaken the promise (ADR 0003) for anyone who d
 
 ## Setup (founder)
 1. Cloudflare → ltqr.net → SSL/TLS → Custom Hostnames → Enable (asks for a card).
-2. Token `qrcode-platform-ci`: add Zone → SSL and Certificates → Edit and Zone → Zone → Read for ltqr.net.
+2. Token `qrcode-platform-ci`: for ltqr.net it needs Zone → DNS → Edit, Zone → Workers Routes → Edit,
+   Zone → SSL and Certificates → Edit and Zone → Zone → Read. If one is missing, only the own-domain step
+   warns; the Worker still deploys.
 3. GitHub → Actions → Deploy redirect and scan workers → production. This also runs
-   `scripts/custom-domains-setup.mjs` (DNS records and fallback origin).
+   `scripts/custom-domains-setup.mjs` (DNS records, route and fallback origin).
 4. Vercel: `CUSTOM_DOMAINS_TARGET`, redeploy.
 
 ## Consequences

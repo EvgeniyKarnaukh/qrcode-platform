@@ -1,15 +1,18 @@
 /**
  * One-time Cloudflare setup for customers' own domains (ADR 0015); safe to run again.
  * In the ltqr.net zone it makes sure that
- *   customers.ltqr.net and *.customers.ltqr.net exist (customers' CNAME records point there), and
+ *   customers.ltqr.net and *.customers.ltqr.net exist (customers' CNAME records point there),
+ *   the route for every host sends customers' domains to the redirect Worker, and
  *   customers.ltqr.net is the fallback origin of Cloudflare for SaaS.
- * The Worker route in workers/redirect/wrangler.jsonc answers, so the records have no real server.
- * Needs: Cloudflare for SaaS enabled on the zone, and a token with DNS edit, Zone read and
- * SSL and Certificates edit.
+ * The Worker answers, so the records have no real server. It passes other names in the zone on.
+ * Needs: Cloudflare for SaaS enabled on the zone, and a token with DNS edit, Zone read,
+ * Workers Routes edit, and SSL and Certificates edit.
  */
 const API = "https://api.cloudflare.com/client/v4";
 const ZONE = "ltqr.net";
 const TARGET = `customers.${ZONE}`;
+const ROUTE = "*/*";
+const WORKER = "qrcode-redirect";
 const token = process.env.CLOUDFLARE_API_TOKEN;
 
 async function call(what, path, init = {}) {
@@ -42,6 +45,16 @@ try {
     });
     console.log(`${name}: created`);
   }
+  const routes = await call("Read routes (needs Workers Routes → Edit)", `/zones/${zone.id}/workers/routes`);
+  const route = routes.find((r) => r.pattern === ROUTE);
+  if (route && route.script !== WORKER) throw new Error(`Route ${ROUTE} already belongs to ${route.script ?? "no Worker"}`);
+  if (!route) {
+    await call("Create route (needs Workers Routes → Edit)", `/zones/${zone.id}/workers/routes`, {
+      method: "POST",
+      body: JSON.stringify({ pattern: ROUTE, script: WORKER }),
+    });
+  }
+  console.log(`Route ${ROUTE}: ${route ? "exists" : "created"}`);
   const saas = "Set fallback origin (needs Cloudflare for SaaS enabled and SSL and Certificates → Edit)";
   const origin = await call(saas, `/zones/${zone.id}/custom_hostnames/fallback_origin`, {
     method: "PUT",

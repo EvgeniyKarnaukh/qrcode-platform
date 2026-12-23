@@ -107,3 +107,19 @@ test("switched off, an unknown host behaves as before", async () => {
   await s.get("https://go.brand.com/menu-1");
   assert.deepEqual(s.origin, [{ url: "https://lifetimeqrcode.com/menu-1", host: null }]);
 });
+
+test("other names in our zone go on to their own server, untouched", async () => {
+  for (const path of ["/", "/menu-1", "/__health"]) {
+    const s = setup({ "code:menu-1": record, "host:www.ltqr.net": domain });
+    await s.get(`https://www.ltqr.net${path}`);
+    assert.deepEqual(s.origin, [{ url: `https://www.ltqr.net${path}`, host: null }], path);
+  }
+});
+
+test("the names customers point to have no server, so the Worker answers", async () => {
+  for (const host of ["customers.ltqr.net", "abc.customers.ltqr.net"]) {
+    const s = setup({});
+    assert.equal((await s.get(`https://${host}/`)).status, 404);
+    assert.equal(s.origin.length, 0);
+  }
+});

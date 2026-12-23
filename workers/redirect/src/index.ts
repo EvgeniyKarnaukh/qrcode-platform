@@ -47,6 +47,7 @@ export async function handleRequest(
 ): Promise<Response> {
   const url = new URL(request.url);
   const path = url.pathname.toLowerCase();
+  if (isOtherZoneHost(url.hostname, env)) return fetch(request);
   if (path === "/__health") return edgeHealth(env);
   const customHost = customHostOf(url.hostname, env);
   if (customHost) return handleCustomHost(request, env, ctx, customHost, path);
@@ -101,6 +102,20 @@ function answer(
   }
 }
 
+/**
+ * The route for customers' domains also catches every other name under our short domain, such as
+ * www.ltqr.net. Those go on to their own server, as if the route were not there. The names
+ * customers point to (customers.ltqr.net) have no server, so they stay here.
+ */
+function isOtherZoneHost(hostname: string, env: Env): boolean {
+  if (env.CUSTOM_DOMAINS !== "on") return false;
+  const host = hostname.toLowerCase();
+  return shortHosts(env).some((zone) => {
+    const target = `customers.${zone}`;
+    return host.endsWith(`.${zone}`) && !isShortHost(host, env) && host !== target && !host.endsWith(`.${target}`);
+  });
+}
+
 /** The customer domain a request came in on, or null for our own addresses. */
 function customHostOf(hostname: string, env: Env): string | null {
   if (env.CUSTOM_DOMAINS !== "on") return null;
@@ -133,10 +148,11 @@ async function handleCustomHost(
 }
 
 function isShortHost(hostname: string, env: Env): boolean {
-  return (env.SHORT_HOSTS ?? "")
-    .split(",")
-    .map((h) => h.trim().toLowerCase())
-    .includes(hostname.toLowerCase());
+  return shortHosts(env).includes(hostname.toLowerCase());
+}
+
+function shortHosts(env: Env): string[] {
+  return (env.SHORT_HOSTS ?? "").split(",").map((h) => h.trim().toLowerCase()).filter(Boolean);
 }
 
 /**
