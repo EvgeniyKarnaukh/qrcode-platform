@@ -70,8 +70,8 @@ const pt = {
     yourCodes: {
       title: "Os seus códigos pertencem-lhe",
       text: "Use o seu próprio domínio e exporte todos os códigos e links em CSV ou JSON.",
-      now: "Descarregue todos os códigos, links e encomendas em CSV ou JSON em Os meus códigos, em qualquer altura, gratuitamente.",
-      next: "Usar o seu próprio domínio nos links curtos.",
+      now: "Descarregue todos os códigos, links e encomendas em CSV ou JSON em Os meus códigos, em qualquer altura, gratuitamente. Com o Business e o Agency, os seus códigos também podem ter o seu próprio domínio. Continua a funcionar depois de o plano terminar, enquanto mantiver o domínio e o respetivo registo DNS. O endereço ltqr.net de cada código funciona sempre.",
+      next: "",
     },
     outliveUs: {
       title: "Os códigos sobrevivem à empresa",

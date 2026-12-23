@@ -70,8 +70,8 @@ const nl = {
     yourCodes: {
       title: "Je codes zijn van jou",
       text: "Gebruik je eigen domein en exporteer elke code en link als CSV of JSON.",
-      now: "Download al je codes, links en bestellingen als CSV of JSON vanuit Mijn codes, op elk moment, gratis.",
-      next: "Je eigen domein gebruiken voor korte links.",
+      now: "Download al je codes, links en bestellingen als CSV of JSON vanuit Mijn codes, op elk moment, gratis. Met Business en Agency kunnen je codes ook je eigen domein dragen. Dat blijft werken na het einde van het abonnement, zolang je het domein en het DNS-record houdt. Het ltqr.net-adres van elke code werkt altijd.",
+      next: "",
     },
     outliveUs: {
       title: "Codes overleven het bedrijf",

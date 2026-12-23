@@ -73,8 +73,8 @@ const en = {
     yourCodes: {
       title: "Your codes belong to you",
       text: "Use your own domain, and export every code and link as CSV or JSON.",
-      now: "Download every code, link and order as CSV or JSON from My codes, at any time, for free.",
-      next: "Use your own domain for short links.",
+      now: "Download every code, link and order as CSV or JSON from My codes, at any time, for free. With Business and Agency, your codes can also carry your own domain. It keeps working after the plan ends, as long as you keep the domain and its DNS record. The ltqr.net address of every code always works.",
+      next: "",
     },
     outliveUs: {
       title: "Codes outlive the company",
