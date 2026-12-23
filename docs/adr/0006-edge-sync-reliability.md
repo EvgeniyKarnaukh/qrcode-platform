@@ -10,7 +10,8 @@ every layer to repair itself and to tell a human when it cannot.
 ## Decision
 1. **Every write** (`codes/server/edge-jobs.ts → syncEdge`): KV bulk write with 3 inline attempts (0 / 250 / 1000 ms) on
    network errors, 408, 429 and 5xx. After a success the code is re-read; if Supabase moved on meanwhile, the newer
-   version is written, so racing edits never leave KV behind.
+   version is written, so racing edits never leave KV behind. The retry queue and the reconciliation write through the
+   same function (`publishLatest`), so an old copy they read earlier never stays over a newer one.
 2. **Retry queue**: what still fails goes to `code_edge_sync_queue`. The Worker's cron (every 10 minutes) calls
    `/api/cron/edge-sync?job=retry`, which writes the *current* Supabase version. Backoff 1, 2, 4 … minutes, capped at
    6 hours; an item is never dropped. 5 failed tries email ops.

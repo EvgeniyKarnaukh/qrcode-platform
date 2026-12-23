@@ -7,12 +7,49 @@ import { COLUMNS, fromRow, toRedirectRecord, type Code, type CodeRow } from "./r
 
 /**
  * Keeps Cloudflare KV equal to Supabase (ADR 0002, ADR 0006):
- * 1. every write: KV write with inline retries, then a re-read so the newest version wins;
+ * 1. every write (publishLatest): KV write with inline retries, then a re-read so the newest version wins;
  * 2. what still fails goes to code_edge_sync_queue, drained every 10 minutes;
  * 3. a daily reconciliation compares every code with KV and repairs any drift.
  */
 
 const db = () => serviceSupabase();
+
+/** Writes of one code in a row before it goes to the retry queue: someone keeps changing it. */
+const PUBLISH_ROUNDS = 3;
+
+/**
+ * The only way a code record gets into KV. After each write the codes are read again, and any that
+ * changed meanwhile are written again. Two writers racing can land in KV in the wrong order, but
+ * whoever writes last also reads last, so the newest version always wins (ADR 0006).
+ * Returns the slugs KV may still hold an old copy of; the caller queues them. Never throws.
+ */
+async function publishLatest(codes: Code[]): Promise<{ failed: string[]; error: string }> {
+  const failed = new Set<string>();
+  let error = "";
+  let current = codes;
+  try {
+    for (let round = 0; round < PUBLISH_ROUNDS && current.length > 0; round++) {
+      const entries = current.flatMap((code) => {
+        const record = toRedirectRecord(code);
+        return record ? [{ slug: code.slug, record }] : [];
+      });
+      if (entries.length === 0) return { failed: [...failed], error };
+      const result = await writeRedirectRecords(entries);
+      if (!result.ok) {
+        error = result.error;
+        for (const slug of result.failedSlugs) failed.add(slug);
+      }
+      const written = new Map(current.map((code) => [code.id, code.updatedAt]));
+      const latest = await readByIds([...written.keys()]);
+      current = latest.filter((code) => code.updatedAt !== written.get(code.id) && !failed.has(code.slug));
+    }
+    if (current.length > 0) error ||= "the code kept changing while it was written";
+  } catch (caught) {
+    error = caught instanceof Error ? caught.message : String(caught);
+  }
+  for (const code of current) failed.add(code.slug);
+  return { failed: [...failed], error };
+}
 
 /**
  * Called after every change to a code in Supabase. Never throws: the change itself already succeeded.
@@ -20,26 +57,10 @@ const db = () => serviceSupabase();
  * (true when it was written, or when the edge is not configured, as on previews).
  */
 export async function syncEdge(code: Code): Promise<boolean> {
-  if (!isEdgeConfigured()) return true;
-  try {
-    let current: Code | null = code;
-    for (let round = 0; round < 2 && current; round++) {
-      const record = toRedirectRecord(current);
-      if (!record) return true;
-      const result = await writeRedirectRecords([{ slug: current.slug, record }]);
-      if (!result.ok) {
-        await enqueue(current.slug, result.error);
-        return false;
-      }
-      // Two edits racing can land in KV in the wrong order. Re-read: if Supabase moved on, write again.
-      const latest = await readBySlug(current.slug);
-      current = latest && latest.updatedAt !== current.updatedAt ? latest : null;
-    }
-  } catch (error) {
-    await enqueue(code.slug, error instanceof Error ? error.message : String(error));
-    return false;
-  }
-  return true;
+  if (!isEdgeConfigured() || !toRedirectRecord(code)) return true;
+  const { failed, error } = await publishLatest([code]);
+  await enqueueMany(failed, error);
+  return failed.length === 0;
 }
 
 /**
@@ -50,40 +71,25 @@ export async function syncEdge(code: Code): Promise<boolean> {
 export async function syncEdgeMany(codes: Code[]): Promise<void> {
   if (!isEdgeConfigured()) return;
   for (let i = 0; i < codes.length; i += 1000) {
-    const chunk = codes.slice(i, i + 1000);
-    const entries = chunk.flatMap((code) => {
-      const record = toRedirectRecord(code);
-      return record ? [{ slug: code.slug, record }] : [];
-    });
-    try {
-      const result = await writeRedirectRecords(entries);
-      if (!result.ok) await enqueueMany(result.failedSlugs, result.error);
-      const written = new Map(chunk.map((code) => [code.id, code.updatedAt]));
-      for (const latest of await readByIds([...written.keys()])) {
-        if (latest.updatedAt !== written.get(latest.id)) await syncEdge(latest);
-      }
-    } catch (error) {
-      await enqueueMany(entries.map((e) => e.slug), error instanceof Error ? error.message : String(error));
-    }
+    const { failed, error } = await publishLatest(codes.slice(i, i + 1000));
+    await enqueueMany(failed, error);
   }
 }
 
 async function readByIds(ids: string[]): Promise<Code[]> {
   const rows = await inChunks(ids, async (chunk) => {
-    const { data, error } = await db().from("codes").select(COLUMNS).in("id", chunk).returns<CodeRow[]>();
+    const { data, error } = await db()
+      .from("codes")
+      .select(COLUMNS)
+      .in("id", chunk)
+      // While a page renders, React answers a repeated GET with the first response. A signal opts out.
+      .abortSignal(new AbortController().signal)
+      .returns<CodeRow[]>();
     if (error) throw new Error(error.message);
     return data ?? [];
   });
   return rows.map(fromRow);
 }
-
-async function readBySlug(slug: string): Promise<Code | null> {
-  const { data, error } = await db().from("codes").select(COLUMNS).eq("slug", slug).maybeSingle<CodeRow>();
-  if (error) throw new Error(error.message);
-  return data ? fromRow(data) : null;
-}
-
-const enqueue = (slug: string, error: string) => enqueueMany([slug], error);
 
 async function enqueueMany(slugs: string[], error: string) {
   if (slugs.length === 0) return;
@@ -142,31 +148,36 @@ export async function drainEdgeQueue(): Promise<EdgeJobResult> {
     .in("slug", due.map((d) => d.slug))
     .returns<CodeRow[]>();
   if (codesError) throw new Error(`read codes failed: ${codesError.message}`);
-  const entries = (rows ?? [])
-    .map((row) => ({ slug: row.slug, record: toRedirectRecord(fromRow(row)) }))
-    .filter((e): e is { slug: string; record: RedirectRecord } => e.record !== null);
 
-  const write = await writeRedirectRecords(entries);
-  if (write.ok) {
-    await db().from("code_edge_sync_queue").delete().in("slug", due.map((d) => d.slug));
-    result.repaired = entries.length;
-  } else {
+  const { failed: failedSlugs, error: writeError } = await publishLatest((rows ?? []).map(fromRow));
+  const failed = due.filter((d) => failedSlugs.includes(d.slug));
+  const done = due.filter((d) => !failedSlugs.includes(d.slug));
+  result.repaired = done.length;
+  if (done.length > 0) {
+    // Only the entries read above: one queued again meanwhile has a later next_attempt_at and stays.
+    await db()
+      .from("code_edge_sync_queue")
+      .delete()
+      .in("slug", done.map((d) => d.slug))
+      .lte("next_attempt_at", startedAt);
+  }
+  if (failed.length > 0) {
     result.ok = false;
-    result.failed = due.length;
-    result.detail = write.error;
+    result.failed = failed.length;
+    result.detail = writeError;
     const alerting: string[] = [];
-    for (const item of due) {
+    for (const item of failed) {
       const attempts = item.attempts + 1;
       if (attempts === QUEUE_ALERT_ATTEMPTS || attempts % 50 === 0) alerting.push(`${item.slug} (${attempts} tries)`);
       await db()
         .from("code_edge_sync_queue")
-        .update({ attempts, last_error: write.error.slice(0, 500), next_attempt_at: minutesFromNow(queueBackoffMinutes(attempts)) })
+        .update({ attempts, last_error: writeError.slice(0, 500), next_attempt_at: minutesFromNow(queueBackoffMinutes(attempts)) })
         .eq("slug", item.slug);
     }
     if (alerting.length) {
       await alertOps(
         "Edge sync: KV writes keep failing",
-        `These codes are not updated at the edge yet: ${alerting.join(", ")}.\nLast error: ${write.error}\nScans still work: the Worker falls back to the app for missing codes, but changed links may show the old destination until this is fixed. Check the Cloudflare API token and KV namespace.`,
+        `These codes are not updated at the edge yet: ${alerting.join(", ")}.\nLast error: ${writeError}\nScans still work: the Worker falls back to the app for missing codes, but changed links may show the old destination until this is fixed. Check the Cloudflare API token and KV namespace.`,
       );
     }
   }
@@ -182,6 +193,7 @@ export async function reconcileEdge(): Promise<EdgeJobResult> {
 
   try {
     const truth = new Map<string, RedirectRecord>();
+    const codes = new Map<string, Code>();
     const page = 1000;
     for (let from = 0; ; from += page) {
       const { data, error } = await db()
@@ -193,8 +205,11 @@ export async function reconcileEdge(): Promise<EdgeJobResult> {
         .returns<CodeRow[]>();
       if (error) throw new Error(`read codes failed: ${error.message}`);
       for (const row of data ?? []) {
-        const record = toRedirectRecord(fromRow(row));
-        if (record) truth.set(row.slug, record);
+        const code = fromRow(row);
+        const record = toRedirectRecord(code);
+        if (!record) continue;
+        truth.set(code.slug, record);
+        codes.set(code.slug, code);
       }
       if (!data || data.length < page) break;
     }
@@ -203,13 +218,13 @@ export async function reconcileEdge(): Promise<EdgeJobResult> {
     const plan = planReconcile(truth, await listEdgeRecords());
     result.orphans = plan.orphans.length;
     for (let i = 0; i < plan.write.length; i += 1000) {
-      const chunk = plan.write.slice(i, i + 1000).map((slug) => ({ slug, record: truth.get(slug)! }));
-      const write = await writeRedirectRecords(chunk);
-      if (write.ok) result.repaired += chunk.length;
-      else {
-        result.failed += chunk.length;
-        result.detail = write.error;
-        for (const { slug } of chunk) await enqueue(slug, write.error);
+      const chunk = plan.write.slice(i, i + 1000);
+      const { failed, error } = await publishLatest(chunk.map((slug) => codes.get(slug)!));
+      result.repaired += chunk.length - failed.length;
+      if (failed.length > 0) {
+        result.failed += failed.length;
+        result.detail = error;
+        await enqueueMany(failed, error);
       }
     }
     result.ok = result.failed === 0;

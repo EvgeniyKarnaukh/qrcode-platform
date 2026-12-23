@@ -33,9 +33,16 @@ export const CONTENT_TYPES = [
 ] as const;
 export type ContentType = (typeof CONTENT_TYPES)[number];
 
+/**
+ * Owner of a code whose account was deleted. An empty string, not null, so Workers deployed
+ * before this value existed read the record too. It never equals a real account id.
+ */
+export const NO_OWNER = "";
+
 export interface RedirectRecord {
   v: typeof REDIRECT_RECORD_VERSION;
   codeId: string;
+  /** NO_OWNER when the account was deleted: the code keeps redirecting. */
   ownerId: string;
   status: CodeStatus;
   contentType: ContentType;
