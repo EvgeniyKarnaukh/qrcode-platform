@@ -11,6 +11,16 @@ const copy = {
   "privacy": "Politique de confidentialité",
   "pricing": "Tarifs",
   "support": "Contacter l’assistance",
+  "managedItems": [
+    {
+      "q": "Pourquoi mon paiement mentionne-t-il Link ?",
+      "a": "Les paiements par carte sur ce site passent par Link, un service de Stripe, qui est le vendeur. Link applique la taxe de votre pays et vous envoie le reçu et la facture par e-mail. Votre relevé de carte indique LINK.COM*. Le code lui-même, l’assistance et notre promesse à vie restent de notre ressort."
+    },
+    {
+      "q": "Puis-je payer par carte depuis n’importe quel pays ?",
+      "a": "Depuis presque tous. Stripe n’accepte pas ces paiements depuis la Chine, Cuba, l’Iran, le Kosovo, la Corée du Nord, la Russie, la Syrie, l’île de l’Ascension et Tristan da Cunha. Au moment de payer, le prix peut s’afficher dans votre devise."
+    }
+  ],
   "groups": {
     "promise": {
       "title": "Codes et notre promesse",

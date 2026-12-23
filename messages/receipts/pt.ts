@@ -14,6 +14,7 @@ const pt = {
   statusDisputed: "Pagamento contestado",
   testNotice: "Compra de teste. Não foi cobrado nada.",
   companyLine: "Sociedade registada na Irlanda, n.º {cro}",
+  linkMissing: "De momento não conseguimos abrir a fatura da Link. Pode encontrá-la no email que a Link lhe enviou depois do pagamento.",
 };
 
 export default pt;

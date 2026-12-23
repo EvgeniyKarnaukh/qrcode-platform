@@ -25,6 +25,7 @@ const fr = {
     filesNote: "Votre code est joint en PNG (écran et impression) et en SVG (graphistes et grands formats).",
     cta: "Ouvrir mon tableau de bord",
     signInNote: "Nous envoyons un lien de connexion à usage unique à {email}. Aucun mot de passe n’est nécessaire.",
+    consentNote: "Avant de payer, vous avez demandé la livraison immédiate du code et accepté que le droit de rétractation de 14 jours prenne fin à la livraison.",
   },
   pack: {
     subject: "{count} crédits ont été ajoutés à votre compte",
@@ -38,6 +39,7 @@ const fr = {
     step3: "Téléchargez-les tous dans un seul ZIP, avec les fichiers SVG et la liste des liens courts.",
     cta: "Créer mes codes",
     signInNote: "Les crédits sont associés à {email}. Nous y envoyons un lien de connexion à usage unique. Aucun mot de passe n’est nécessaire.",
+    consentNote: "Avant de payer, vous avez demandé la livraison immédiate. Le droit de rétractation de 14 jours prend fin pour chaque code au moment où vous le créez. Il reste ouvert pendant les 14 jours pour les crédits non utilisés.",
   },
   receipt: {
     title: "Reçu et facture avec TVA",
@@ -60,6 +62,9 @@ const fr = {
     paidNote: "Payé en totalité le {date}. Prix TVA incluse.",
     view: "Voir ou imprimer ce reçu",
     refunded: "Cette commande a été remboursée.",
+    linkTitle: "Reçu et facture de Link",
+    linkNote: "Cet achat a été vendu par Link, un service de Stripe qui gère le paiement et la taxe. Link vous envoie le reçu et la facture par e-mail. Votre relevé de carte indique LINK.COM*.",
+    linkRefund: "Un remboursement intégral arrête les codes de cet achat. Si un code pose problème, écrivez-nous d’abord afin que nous puissions le réparer.",
   },
   renewal: {
     subject: "Votre offre {plan} se renouvelle le {date} : {amount}",

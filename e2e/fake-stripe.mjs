@@ -10,6 +10,8 @@ const subscriptions = new Map();
 const customers = new Map();
 const prices = new Map();
 const portals = new Map();
+const invoices = new Map();
+const missing = (message) => ({ error: { type: "invalid_request_error", code: "resource_missing", message } });
 const emails = [];
 const subscriptionAmounts = {
   ltqr_business_monthly_eur: 2900, ltqr_business_yearly_eur: 29000,
@@ -148,12 +150,12 @@ const server = createServer(async (req, res) => {
   const subscription = /^\/v1\/subscriptions\/([^/]+)$/.exec(path);
   if (req.method === "GET" && subscription) {
     const sub = subscriptions.get(decodeURIComponent(subscription[1]));
-    return json(res, sub ? 200 : 404, sub ?? { error: { type: "invalid_request_error", message: "No such subscription" } });
+    return json(res, sub ? 200 : 404, sub ?? missing("No such subscription"));
   }
   const customer = /^\/v1\/customers\/([^/]+)$/.exec(path);
   if (req.method === "GET" && customer) {
     const row = customers.get(decodeURIComponent(customer[1]));
-    return json(res, row ? 200 : 404, row ?? { error: { type: "invalid_request_error", message: "No such customer" } });
+    return json(res, row ? 200 : 404, row ?? missing("No such customer"));
   }
   if (req.method === "POST" && path === "/v1/billing_portal/sessions") {
     const form = parseForm(await readBody(req));
@@ -173,6 +175,32 @@ const server = createServer(async (req, res) => {
   if (req.method === "GET" && path === "/__sessions/by-id") {
     const session = sessions.get(url.searchParams.get("id"));
     return json(res, session ? 200 : 404, session ?? {});
+  }
+
+  // Test helper: turn an unpaid session into one sold through Managed Payments, with Link's invoice.
+  if (req.method === "POST" && path === "/__sessions/managed") {
+    const session = sessions.get(url.searchParams.get("id"));
+    if (!session) return json(res, 404, {});
+    session.managed_payments = { enabled: true };
+    session.invoice = `in_e2e_${++counter}`;
+    invoices.set(session.invoice, { id: session.invoice, object: "invoice", hosted_invoice_url: `${BASE}/invoice/${session.invoice}` });
+    return json(res, 200, session);
+  }
+  // Test helper: a data deletion request made to Link. The plan is gone and so is the customer.
+  if (req.method === "POST" && path === "/__customers/erase") {
+    const email = url.searchParams.get("email");
+    const erased = [];
+    for (const [id, row] of customers) {
+      if (row.email !== email) continue;
+      customers.delete(id);
+      for (const [subId, sub] of subscriptions) if (sub.customer === id) { subscriptions.delete(subId); erased.push(subId); }
+    }
+    return json(res, 200, { subscriptions: erased });
+  }
+  const invoice = /^\/v1\/invoices\/([^/]+)$/.exec(path);
+  if (req.method === "GET" && invoice) {
+    const row = invoices.get(decodeURIComponent(invoice[1]));
+    return json(res, row ? 200 : 404, row ?? missing("No such invoice"));
   }
 
   // Test helper: the session a test just paid, to build webhook events for it.

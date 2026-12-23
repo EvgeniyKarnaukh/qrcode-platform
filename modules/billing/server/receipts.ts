@@ -9,10 +9,12 @@ import { encodeMonochromePng, sendEmail } from "@/modules/notifications/server";
 import { createMatrix, matrixToSvg, QUIET_ZONE } from "@/modules/qr-render";
 import { isPackSku, SKUS } from "../domain/catalog.ts";
 import { INVOICE_SKU } from "../domain/invoice.ts";
+import type { OrderSeller } from "../domain/managed.ts";
+import { receiptFromOrder, SELLER, type Receipt, type ReceiptOrderRow } from "../domain/receipt.ts";
+import { isMissing, stripe } from "./stripe.ts";
 
 /** Hosted code types under the names of the generator's kinds. */
 const HOSTED_KIND = { text: "text", wifi: "wifi", vcard: "contact", email: "email", phone: "phone", sms: "sms", whatsapp: "whatsapp", location: "location" } as const;
-import { receiptFromOrder, SELLER, type Receipt, type ReceiptOrderRow } from "../domain/receipt.ts";
 
 interface OrderRow extends ReceiptOrderRow {
   id: string;
@@ -20,12 +22,14 @@ interface OrderRow extends ReceiptOrderRow {
   user_id: string | null;
   locale: string;
   purchase_email_sent_at: string | null;
+  seller: OrderSeller;
+  stripe_invoice_id: string | null;
 }
 
 const ORDER_COLUMNS =
   "id, code_id, user_id, locale, receipt_number, receipt_issued_at, paid_at, livemode, sku, quantity, status, email, currency, " +
   "amount_total, amount_subtotal, amount_discount, buyer_name, buyer_address, buyer_country, buyer_tax_id, buyer_reference, " +
-  "purchase_email_sent_at";
+  "purchase_email_sent_at, seller, stripe_invoice_id";
 
 type OrderKey = { column: "id" | "stripe_checkout_session_id"; value: string };
 
@@ -83,11 +87,11 @@ async function sendConfirmation(key: OrderKey, siteOrigin: string): Promise<Purc
   try {
     const order = await loadOrder(key);
     const receipt = order ? receiptFromOrder(order) : null;
-    if (!order || !receipt) throw new Error(`order ${first.id} has no receipt`);
-    const email = await buildPurchaseEmail(order, receipt, siteOrigin);
+    if (!order?.email || (!receipt && order.seller !== "link")) throw new Error(`order ${first.id} has no receipt`);
+    const email = await buildPurchaseEmail(order, order.email, receipt, siteOrigin);
     const result = await sendEmail({
       ...email,
-      to: receipt.buyer.email,
+      to: order.email,
       replyTo: supportEmail(),
       idempotencyKey: `purchase-${order.id}`,
       tags: { type: "purchase", sku: order.sku },
@@ -105,7 +109,7 @@ async function sendConfirmation(key: OrderKey, siteOrigin: string): Promise<Purc
   }
 }
 
-async function buildPurchaseEmail(order: OrderRow, receipt: Receipt, origin: string) {
+async function buildPurchaseEmail(order: OrderRow, buyerEmail: string, receipt: Receipt | null, origin: string) {
   const locale = isLocale(order.locale) ? order.locale : DEFAULT_LOCALE;
   const common = {
     messages: await emailMessages.load(locale),
@@ -113,8 +117,13 @@ async function buildPurchaseEmail(order: OrderRow, receipt: Receipt, origin: str
     siteUrl: origin,
     supportEmail: supportEmail(),
     seller: SELLER,
+    buyerEmail,
+    livemode: order.livemode,
+    /** Null when Link sold it: the email then says that the receipt comes from Link. */
     receipt,
-    receiptUrl: signInUrl(origin, receipt.buyer.email, `/dashboard/receipts/${order.id}`, order.locale),
+    // The buyer asked for immediate delivery on our page; a bank transfer order has no such step.
+    withConsentNote: order.sku !== INVOICE_SKU,
+    receiptUrl: signInUrl(origin, buyerEmail, `/dashboard/receipts/${order.id}`, order.locale),
   };
 
   if (isPackSku(order.sku) || order.sku === INVOICE_SKU) {
@@ -122,7 +131,7 @@ async function buildPurchaseEmail(order: OrderRow, receipt: Receipt, origin: str
       ...common,
       kind: "pack",
       credits: isPackSku(order.sku) ? SKUS[order.sku].codes : order.quantity,
-      actionUrl: signInUrl(origin, receipt.buyer.email, "/dashboard/bulk", order.locale),
+      actionUrl: signInUrl(origin, buyerEmail, "/dashboard/bulk", order.locale),
     });
     return { ...rendered, attachments: [] };
   }
@@ -144,7 +153,7 @@ async function buildPurchaseEmail(order: OrderRow, receipt: Receipt, origin: str
     // A hosted-page code (ADR 0012) stores Wi-Fi passwords, vCards…: name its kind instead.
     code: { name: code.name, link, destination: code.contentType === "url" ? (code.destination ?? "") : (await generatorMessages.load(locale)).kinds[HOSTED_KIND[code.contentType]] },
     imageSrc: `cid:${file}`,
-    actionUrl: signInUrl(origin, receipt.buyer.email, "/dashboard", order.locale),
+    actionUrl: signInUrl(origin, buyerEmail, "/dashboard", order.locale),
   });
   return {
     ...rendered,
@@ -155,29 +164,53 @@ async function buildPurchaseEmail(order: OrderRow, receipt: Receipt, origin: str
   };
 }
 
-export interface ReceiptSummary {
+/** A purchase sold by Link. Its receipt and invoice are Link's documents, not ours. */
+export interface LinkPurchase {
   orderId: string;
-  receipt: Receipt;
+  codes: number;
+  total: number;
+  currency: string;
+  paidAt: string;
+  status: Receipt["status"];
 }
 
-/** Receipts of one account, newest first. */
+export type ReceiptSummary = { orderId: string; receipt: Receipt } | { orderId: string; link: LinkPurchase };
+
+function linkPurchase(row: OrderRow): LinkPurchase | null {
+  if (row.seller !== "link" || !row.paid_at || row.amount_total === null) return null;
+  return {
+    orderId: row.id,
+    codes: row.quantity,
+    total: row.amount_total,
+    currency: row.currency ?? "eur",
+    paidAt: row.paid_at,
+    status: row.status === "refunded" || row.status === "disputed" ? row.status : "paid",
+  };
+}
+
+/** Receipts of one account, newest first, including purchases sold by Link. */
 export async function listReceiptsForUser(userId: string): Promise<ReceiptSummary[]> {
   const { data, error } = await serviceSupabase()
     .from("orders")
     .select(ORDER_COLUMNS)
     .eq("user_id", userId)
-    .not("receipt_number", "is", null)
+    .or("receipt_number.not.is.null,seller.eq.link")
+    .not("paid_at", "is", null)
     .order("paid_at", { ascending: false })
     .returns<OrderRow[]>();
   if (error) throw new Error(`list receipts failed: ${error.message}`);
-  return (data ?? []).flatMap((row) => {
+  return (data ?? []).flatMap((row): ReceiptSummary[] => {
+    const link = linkPurchase(row);
+    if (link) return [{ orderId: row.id, link }];
     const receipt = receiptFromOrder(row);
     return receipt ? [{ orderId: row.id, receipt }] : [];
   });
 }
 
-/** One receipt, only for the account that paid for it. Issues the number if it is missing. */
-export async function getReceiptForUser(orderId: string, userId: string): Promise<Receipt | null> {
+export type ReceiptForUser = { receipt: Receipt } | { link: LinkPurchase; invoiceUrl: string | null };
+
+/** One receipt, only for the account that paid for it. Issues our number if it is missing. */
+export async function getReceiptForUser(orderId: string, userId: string): Promise<ReceiptForUser | null> {
   if (!/^[0-9a-f-]{36}$/i.test(orderId)) return null;
   const load = () =>
     serviceSupabase()
@@ -187,9 +220,26 @@ export async function getReceiptForUser(orderId: string, userId: string): Promis
       .eq("user_id", userId)
       .maybeSingle<OrderRow>();
   let { data } = await load();
+  const link = data ? linkPurchase(data) : null;
+  if (link) return { link, invoiceUrl: await linkInvoiceUrl(data?.stripe_invoice_id ?? null) };
   if (data?.paid_at && !data.receipt_number) {
     await issueReceipt(data.id);
     ({ data } = await load());
   }
-  return data ? receiptFromOrder(data) : null;
+  const receipt = data ? receiptFromOrder(data) : null;
+  return receipt ? { receipt } : null;
+}
+
+/**
+ * Link's invoice page (view and PDF). Asked fresh each time, because these links expire. Null if
+ * Stripe has erased it or does not answer; the buyer still has the email from Link.
+ */
+async function linkInvoiceUrl(invoiceId: string | null): Promise<string | null> {
+  if (!invoiceId) return null;
+  try {
+    return (await stripe().invoices.retrieve(invoiceId)).hosted_invoice_url ?? null;
+  } catch (error) {
+    if (!isMissing(error)) console.error("[billing] link invoice lookup failed", error);
+    return null;
+  }
 }

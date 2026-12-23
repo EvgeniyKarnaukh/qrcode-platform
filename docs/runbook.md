@@ -87,6 +87,23 @@ fix, what prevents a repeat. If a paid code failed for over 5 working days, the 
 - **Fault refund of a plan period (refund policy):** partial refund that leaves the price of the codes
   made from that invoice, so they keep working. Never a full refund in that case.
 
+## Stripe Managed Payments (ADR 0014)
+
+- **Switch:** Vercel env `STRIPE_MANAGED_PAYMENTS=on`, then redeploy. To go back to the ordinary checkout,
+  remove it and redeploy. Orders and plans already sold keep their seller; both kinds work side by side.
+- **Before switching on in live mode:** Stripe has approved Managed Payments, and every live product has the
+  tax code `txcd_10103001` (SaaS, business use). A product without an eligible code makes checkout fail.
+- **The live account** is the separate Stripe account "Lifetime QR Code". Its products, prices (same `ltqr_*` lookup
+  keys) and default billing portal exist since 2026-12-22. For live mode set in Vercel `STRIPE_SECRET_KEY` and
+  `STRIPE_WEBHOOK_SECRET` from that account, and remove `STRIPE_PORTAL_CONFIGURATION_ID`: the old value belongs to
+  the sandbox. The webhook endpoint is made on the day of the switch.
+- **Refund question from Stripe by email:** answer within 48 hours, or Stripe may refund without us. A full
+  refund stops the codes of that purchase, so first offer the customer a fix.
+- **Customer data deleted by Link:** the plan ends, codes and credits stay. The buyer signs in as before.
+- **Countries where Stripe does not handle the tax** (for example Brazil, United Arab Emirates): we stay
+  responsible for it. Do not aim ads there.
+- The refund steps above work the same for these purchases.
+
 ## Invoices paid by bank transfer
 
 - `/admin/invoices`: issue an invoice, print it to PDF, send it. When the **full** amount is on the bank

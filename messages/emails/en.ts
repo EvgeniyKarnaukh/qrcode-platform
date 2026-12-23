@@ -29,6 +29,7 @@ const en = {
     filesNote: "Your code is attached as PNG (screens and print) and SVG (designers and large print).",
     cta: "Open my dashboard",
     signInNote: "We send a one-time sign-in link to {email}. No password needed.",
+    consentNote: "Before paying, you asked us to deliver the code at once and agreed that the 14-day withdrawal right ends once it is delivered.",
   },
   pack: {
     subject: "{count} code credits are on your account",
@@ -42,6 +43,7 @@ const en = {
     step3: "Download them all as one ZIP with SVG files and a list of short links.",
     cta: "Make my codes",
     signInNote: "The credits are on {email}. We send a one-time sign-in link there. No password needed.",
+    consentNote: "Before paying, you asked for immediate delivery. The 14-day withdrawal right for each code ends when you make that code. For unused credits it stays open for the 14 days.",
   },
   receipt: {
     title: "Receipt and VAT invoice",
@@ -64,6 +66,9 @@ const en = {
     paidNote: "Paid in full on {date}. Prices include VAT.",
     view: "View or print this receipt",
     refunded: "This order was refunded.",
+    linkTitle: "Receipt and invoice from Link",
+    linkNote: "This purchase was sold through Link, a Stripe service that handles the payment and the tax. Link sends the receipt and the tax invoice to your email. Your card statement shows LINK.COM*.",
+    linkRefund: "A full refund stops the codes from this purchase. If something is wrong with a code, write to us first, so that we can fix it.",
   },
   /** Sent a few days before every subscription renewal (codex rule 3). */
   renewal: {

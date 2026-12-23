@@ -25,6 +25,7 @@ const tr = {
     filesNote: "Kodunuz PNG (ekran ve baskı) ve SVG (tasarımcılar ve büyük baskılar) olarak ektedir.",
     cta: "Panelimi aç",
     signInNote: "{email} adresine tek kullanımlık bir giriş bağlantısı göndeririz. Şifre gerekmez.",
+    consentNote: "Ödemeden önce kodun hemen teslim edilmesini istediniz ve 14 günlük cayma hakkının teslimle sona erdiğini kabul ettiniz.",
   },
   pack: {
     subject: "Hesabınıza {count} kod kredisi eklendi",
@@ -38,6 +39,7 @@ const tr = {
     step3: "Hepsini SVG dosyaları ve kısa bağlantı listesiyle tek ZIP olarak indirin.",
     cta: "Kodlarımı oluştur",
     signInNote: "Krediler {email} hesabında. Oraya tek kullanımlık bir giriş bağlantısı göndeririz. Şifre gerekmez.",
+    consentNote: "Ödemeden önce hemen teslim istediniz. 14 günlük cayma hakkı, her kod için o kodu oluşturduğunuz anda sona erer. Kullanılmayan krediler için 14 gün boyunca geçerlidir.",
   },
   receipt: {
     title: "Makbuz ve KDV faturası",
@@ -60,6 +62,9 @@ const tr = {
     paidNote: "Tamamı {date} tarihinde ödendi. Fiyatlara KDV dahildir.",
     view: "Bu makbuzu görüntüleyin veya yazdırın",
     refunded: "Bu siparişin ücreti iade edildi.",
+    linkTitle: "Link’ten makbuz ve fatura",
+    linkNote: "Bu satın almada satıcı, ödemeyi ve vergiyi yöneten Stripe hizmeti Link’tir. Link, makbuzu ve faturayı size e-postayla gönderir. Kart ekstrenizde LINK.COM* görünür.",
+    linkRefund: "Tam para iadesi, bu satın almadaki kodları durdurur. Bir kodda sorun varsa düzeltebilmemiz için lütfen önce bize yazın.",
   },
   renewal: {
     subject: "{plan} planınız {date} tarihinde yenileniyor: {amount}",
