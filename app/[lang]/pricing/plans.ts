@@ -23,9 +23,9 @@ export interface PlanFeature {
   coming?: boolean;
 }
 
-/** Plan entitlements, not marketing numbers. Incomplete UIs and custom domains are
- *  explicitly marked as upcoming; do not sell them as available today. */
-export function planFeatures(plan: SubscriptionPlan, locale: Locale, t: PricingMessages["subs"]): PlanFeature[] {
+/** Plan entitlements, not marketing numbers. Incomplete UIs, and custom domains
+ *  while their switch is off (ADR 0015), are explicitly marked as upcoming; do not sell them as available today. */
+export function planFeatures(plan: SubscriptionPlan, locale: Locale, t: PricingMessages["subs"], live: { customDomain: boolean } = { customDomain: false }): PlanFeature[] {
   const { limits, features } = DEFAULT_PLANS[plan];
   const f = t.features;
   const rows: PlanFeature[] = [];
@@ -41,7 +41,10 @@ export function planFeatures(plan: SubscriptionPlan, locale: Locale, t: PricingM
   if (features.includes("advanced_stats")) rows.push({ text: f.stats });
   if (features.includes("full_export")) rows.push({ text: f.fullExport });
   if (features.includes("client_reports")) rows.push({ text: f.clientReports });
-  if (features.includes("custom_domain")) in2027(f.customDomain);
+  if (features.includes("custom_domain")) {
+    if (live.customDomain) rows.push({ text: f.customDomain });
+    else in2027(f.customDomain);
+  }
   if (features.includes("white_label")) in2027(f.whiteLabel);
   return rows;
 }

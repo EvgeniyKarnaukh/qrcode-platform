@@ -66,7 +66,7 @@ export async function startTransfer(
     return fail("failed");
   }
   try {
-    await sendTransferEmail({ locale: input.locale, to: toEmail, sender: context.email, shortLink: shortLinkFor(siteUrl(), code.slug), token });
+    await sendTransferEmail({ locale: input.locale, to: toEmail, sender: context.email, shortLink: shortLinkFor(siteUrl(), code), token });
   } catch (sendError) {
     console.error("[workspaces] transfer email failed", sendError);
   }
@@ -138,7 +138,7 @@ export async function getTransferOffer(token: unknown): Promise<TransferOfferVie
     state: "open",
     toEmail: row.to_email,
     senderEmail: emails.get(row.from_account_id) ?? "",
-    shortLink: shortLinkFor(siteUrl(), code.slug),
+    shortLink: shortLinkFor(siteUrl(), code),
     name: code.name,
   };
 }

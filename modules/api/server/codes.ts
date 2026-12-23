@@ -41,7 +41,7 @@ export function serializeCode(code: Code) {
   return {
     id: code.id,
     object: "code",
-    short_link: shortLinkFor(siteOrigin(), code.slug),
+    short_link: shortLinkFor(siteOrigin(), code),
     name: code.name,
     type: code.contentType,
     destination: code.destination,

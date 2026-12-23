@@ -12,12 +12,15 @@ export function shortLinkBase(siteOrigin: string): string {
 
 export const isShortLinkBaseConfigured = () => Boolean(optionalEnv("SHORT_LINK_BASE"));
 
-export function shortLinkFor(siteOrigin: string, slug: string): string {
-  return shortLinkUrl(shortLinkBase(siteOrigin), slug);
+/** What decides a code's address: its slug and, if set, the customer's own domain (ADR 0015). */
+export type LinkedCode = { slug: string; linkHost: string | null };
+
+export function shortLinkFor(siteOrigin: string, code: LinkedCode): string {
+  return shortLinkUrl(code.linkHost ? `https://${code.linkHost}` : shortLinkBase(siteOrigin), code.slug);
 }
 
 /** The printed short link and the text to encode in its QR picture. */
-export function shortLinkPartsFor(siteOrigin: string, slug: string): { link: string; qrText: string } {
-  const link = shortLinkFor(siteOrigin, slug);
-  return { link, qrText: shortLinkQrText(link, isShortLinkBaseConfigured()) };
+export function shortLinkPartsFor(siteOrigin: string, code: LinkedCode): { link: string; qrText: string } {
+  const link = shortLinkFor(siteOrigin, code);
+  return { link, qrText: shortLinkQrText(link, Boolean(code.linkHost) || isShortLinkBaseConfigured()) };
 }

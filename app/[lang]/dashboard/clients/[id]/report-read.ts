@@ -22,7 +22,7 @@ export async function readClientReport(account: AccountContext, id: string) {
   ]);
   const rows: (ClientReportRow & { id: string; status: string })[] = codes.map(c => ({
     id: c.id, status: c.status, name: c.name ?? c.slug,
-    shortLink: shortLinkFor(origin, c.slug), scans: totals.get(c.id) ?? 0,
+    shortLink: shortLinkFor(origin, c), scans: totals.get(c.id) ?? 0,
   }));
   return { state: "ok" as const, client, rows, included };
 }

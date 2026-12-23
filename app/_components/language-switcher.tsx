@@ -1,5 +1,7 @@
 "use client";
 
+import { useEffect, useRef } from "react";
+
 // The server supplies the locale roots and labels. Do not import i18n or load
 // catalogs here: only the browser knows the current query string and fragment.
 type LanguageOption = { lang: string; label: string; href: string };
@@ -9,6 +11,8 @@ export function LanguageSwitcher({ locale, label, options }: {
   label: string;
   options: readonly LanguageOption[];
 }) {
+  const select = useRef<HTMLSelectElement>(null);
+
   function changeLanguage(value: string) {
     const current = options.find((option) => option.lang === locale);
     const target = options.find((option) => option.lang === value);
@@ -24,8 +28,19 @@ export function LanguageSwitcher({ locale, label, options }: {
     window.location.assign(url.toString());
   }
 
+  // On a slow phone the list can be used before this code runs. That choice sent no
+  // event, so it is picked up here. autoComplete="off" below keeps the browser from
+  // restoring an old choice on Back, which would look the same.
+  useEffect(() => {
+    if (select.current && select.current.value !== locale) changeLanguage(select.current.value);
+    // Only once, when the page becomes interactive.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   return (
     <select
+      ref={select}
+      autoComplete="off"
       aria-label={label}
       data-testid="language-switcher"
       value={locale}

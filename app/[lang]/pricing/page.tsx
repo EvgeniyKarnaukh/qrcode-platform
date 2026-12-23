@@ -10,7 +10,11 @@ import { navLinkClass, SiteFooter, SiteHeader } from "@/app/_components/site-chr
 import { ShieldIcon } from "@/app/_components/free-generator";
 import { PlanChooser } from "./plan-chooser";
 import { subscribeAction } from "./actions";
+import { customDomainsEnabled } from "@/modules/domains/server";
 import { planFeatures } from "./plans";
+
+/** Read when the page is built: turning the switch on needs a redeploy (ADR 0015). */
+const live = { customDomain: customDomainsEnabled() };
 
 export function generateMetadata() {
   return seoMetadata("/pricing");
@@ -65,7 +69,7 @@ export default async function PricingPage({ searchParams }: PageProps<"/[lang]/p
           packLinks={packLinks(to)}
           hrefs={{ create: to("/create"), privacy: to("/privacy"), terms: to("/terms"), refund: to("/refund-policy"), partner: to("/support#write") }}
           t={{ packs: t.packs, subs: t.subs, waitlist: t.waitlist, checkout: t.checkout }}
-          features={{ business: planFeatures("business", locale, t.subs), agency: planFeatures("agency", locale, t.subs) }}
+          features={{ business: planFeatures("business", locale, t.subs, live), agency: planFeatures("agency", locale, t.subs, live) }}
           checkoutAction={subscribeAction.bind(null, { successPath: to("/pricing/done"), cancelPath: to("/pricing?canceled=1") })}
         />
 

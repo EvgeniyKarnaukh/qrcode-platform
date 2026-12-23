@@ -83,7 +83,7 @@ async function Result({ searchParams }: { searchParams: PageProps<"/[lang]/creat
   const { email } = result;
   const code = { ...result.code, style: await loadDesign(result.code.style) };
   const value = conversionValue(result.paid);
-  const { link, qrText } = shortLinkPartsFor(await requestOrigin(), code.slug);
+  const { link, qrText } = shortLinkPartsFor(await requestOrigin(), code);
   return (
     <div className="flex flex-col gap-8" data-testid="code-ready" data-slug={code.slug}>
       <ClearDraft />

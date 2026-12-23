@@ -239,7 +239,7 @@ async function sendMissedDays(endpoint: EndpointRow, lastDay: string, now: Date,
         codes: codes
           .map((code) => ({
             id: code.id,
-            short_link: shortLinkFor(siteOrigin(), code.slug),
+            short_link: shortLinkFor(siteOrigin(), code),
             name: code.name,
             client_id: code.clientId,
             scans: totals.get(code.id) ?? 0,

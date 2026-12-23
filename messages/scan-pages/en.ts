@@ -16,5 +16,9 @@ const en = {
     title: "This QR code is not set up",
     text: "The owner has not finished this code yet.",
   },
+  wrongAddress: {
+    title: "Nothing opens here",
+    text: "This address only opens its own QR codes. Please scan the code again or check the link.",
+  },
 };
 export default en;

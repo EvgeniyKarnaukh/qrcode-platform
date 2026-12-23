@@ -291,6 +291,7 @@ const tr = {
     title: "Sayfa bulunamadı | Lifetime QR Code",
     description: "İstenen sayfa bulunamadı. Ücretsiz QR kod oluşturucuya dönün.",
   },
+  "/dashboard/domains": {"title": "Kendi alan adınız | Lifetime QR Code", "description": "Kendi alan adınızı hesabınızdaki QR kodlara bağlayın."},
   "/dashboard/brand-kits": {
     title: "Marka stilleri | Lifetime QR Code",
     description: "Hesabınızda kayıtlı QR kod marka stillerini yönetin.",

@@ -15,5 +15,9 @@ const nl = {
     title: "Deze QR-code is nog niet ingesteld",
     text: "De eigenaar heeft deze code nog niet afgemaakt.",
   },
+  wrongAddress: {
+    title: "Hier opent niets",
+    text: "Dit adres opent alleen de eigen QR-codes. Scan de code opnieuw of controleer de link.",
+  },
 };
 export default nl;

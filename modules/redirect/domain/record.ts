@@ -48,6 +48,11 @@ export interface RedirectRecord {
    * so records written before this field existed keep counting. Optional, so `v` stays 1.
    */
   analytics?: false;
+  /**
+   * Customer domains this code was given as its address, now or earlier (ADR 0015). Absent when
+   * it only ever used ltqr.net. Never limits ltqr.net itself.
+   */
+  hosts?: string[];
 }
 
 export const kvKeyForSlug = (slug: string) => `code:${slug}`;

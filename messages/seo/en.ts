@@ -299,6 +299,7 @@ const en = {
   "/dashboard/team": {"title": "Team | Lifetime QR Code", "description": "Manage team members in your account."},
   "/dashboard/clients": {"title": "Clients | Lifetime QR Code", "description": "Manage client workspaces in your account."},
   "/dashboard/clients/[id]": {"title": "Client report | Lifetime QR Code", "description": "View codes and scans in a client workspace."},
+  "/dashboard/domains": {"title": "Your own domain | Lifetime QR Code", "description": "Connect your own domain to the QR codes in your account."},
   "/dashboard/brand-kits": {"title": "Brand kits | Lifetime QR Code", "description": "Manage saved QR code brand kits in your account."},
 };
 

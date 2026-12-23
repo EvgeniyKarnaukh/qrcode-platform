@@ -1,4 +1,4 @@
-// Cloudflare R2 (S3 API) and the token check for end-to-end tests, in memory.
+// Cloudflare R2 (S3 API) for end-to-end tests, in memory. The token check is in fake-domains.mjs.
 // Tests can look inside (/__objects), add a file (PUT /__objects/<key>) and switch R2 off (/__down?on=1).
 import { createHash } from "node:crypto";
 import { createServer } from "node:http";
@@ -26,7 +26,6 @@ createServer(async (req, res) => {
     down = searchParams.get("on") === "1";
     return send(200);
   }
-  if (pathname === "/user/tokens/verify") return send(200, JSON.stringify({ success: true, result: { id: "e2e-key-id" } }));
 
   if (down) return send(503);
   if (!req.headers.authorization?.startsWith("AWS4-HMAC-SHA256 Credential=e2e-key-id/")) return send(403);
