@@ -62,7 +62,7 @@ export function Gs1Generator({
     <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-2">
       <div className="flex min-w-0 flex-col gap-7">
         <div className="flex flex-col gap-4">
-          <h1 className="font-display text-[40px] font-semibold leading-[1.05] tracking-[-0.02em] sm:text-[56px]">{heading}</h1>
+          <h1 className="font-display text-[34px] font-semibold leading-[1.05] break-words min-[360px]:text-[40px] tracking-[-0.02em] sm:text-[56px]">{heading}</h1>
           <p className="max-w-[520px] text-lg text-muted">{intro}</p>
         </div>
 

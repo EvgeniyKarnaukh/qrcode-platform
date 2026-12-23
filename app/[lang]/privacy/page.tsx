@@ -1,5 +1,6 @@
 import { seoMetadata, SeoJsonLd } from "@/app/_lib/seo";
 import Link from "next/link";
+import { getHref } from "@/modules/i18n/server";
 import { formatLegalDate, LegalPage } from "@/app/_components/legal-page";
 import { site } from "@/app/_lib/site";
 
@@ -7,7 +8,8 @@ export function generateMetadata() {
   return seoMetadata("/privacy");
 }
 
-export default function PrivacyPage() {
+export default async function PrivacyPage() {
+  const to = await getHref();
   const { legal } = site;
   return (
     <LegalPage title="Privacy policy" updated={formatLegalDate(site.termsVersion)}>
@@ -70,7 +72,7 @@ export default function PrivacyPage() {
       <p>
         When a business puts other people&rsquo;s personal data into its account, such as team members&rsquo; emails
         or an employee&rsquo;s contact card, that business is the controller and we process the data for it under our{" "}
-        <Link href="/dpa">data processing agreement</Link>.
+        <Link href={to("/dpa")}>data processing agreement</Link>.
       </p>
 
       <h2 id="processors">Who processes data for us</h2>

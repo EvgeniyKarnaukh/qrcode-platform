@@ -6,6 +6,8 @@
 export const LOCALES = ["en", "de", "fr", "es", "it", "pt", "nl", "pl", "uk", "tr"] as const;
 export type Locale = (typeof LOCALES)[number];
 export const DEFAULT_LOCALE: Locale = "en";
+/** Request header proxy.ts sets with the page language, for server actions. */
+export const PAGE_LOCALE_HEADER = "x-page-locale";
 
 /** Names shown in the language switcher, in their own language. */
 export const LOCALE_NAMES: Record<Locale, string> = { en: "English", de: "Deutsch", fr: "Français", es: "Español", it: "Italiano", pt: "Português", nl: "Nederlands", pl: "Polski", uk: "Українська", tr: "Türkçe" };
@@ -29,6 +31,13 @@ export function splitLocale(pathname: string): { locale: Locale; path: string; p
     return { locale: first, path: rest === "" ? "/" : rest, prefixed: true };
   }
   return { locale: DEFAULT_LOCALE, path: pathname, prefixed: false };
+}
+
+/** The same page in another language: relocalize("uk", "/dashboard?x=1") is "/uk/dashboard?x=1". */
+export function relocalize(locale: Locale, target: string): string {
+  const at = target.search(/[?#]/);
+  const pathname = at < 0 ? target : target.slice(0, at);
+  return href(locale, splitLocale(pathname).path) + (at < 0 ? "" : target.slice(at));
 }
 
 /** hreflang map for page metadata: every language version of a path, plus x-default. */

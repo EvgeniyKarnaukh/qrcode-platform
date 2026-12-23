@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { userSupabase } from "@/modules/auth/server";
+import { href, splitLocale } from "@/modules/i18n";
 import { safeNextPath } from "../../_lib/origin";
 
 /** The one-time email link lands here; Supabase adds ?code=… (PKCE). */
@@ -22,5 +23,5 @@ export async function GET(request: NextRequest) {
       return NextResponse.redirect(destination);
     }
   }
-  return NextResponse.redirect(new URL(`/login?error=link&next=${encodeURIComponent(next)}`, url.origin));
+  return NextResponse.redirect(new URL(`${href(splitLocale(next).locale, "/login")}?error=link&next=${encodeURIComponent(next)}`, url.origin));
 }

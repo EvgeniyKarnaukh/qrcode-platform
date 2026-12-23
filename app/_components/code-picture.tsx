@@ -16,26 +16,31 @@ export function CodePicture({
   size = 280,
   ecc = "Q",
   style = DEFAULT_STYLE,
+  alt,
+  downloadLabel,
 }: {
   text: string;
   filename: string;
   size?: number;
   ecc?: ErrorCorrection;
   style?: QrStyle;
+  /** Texts in the page language, from the server parent. */
+  alt: string;
+  downloadLabel: string;
 }) {
   const level = styleEcc(style, ecc);
   const matrix = useMemo(() => createMatrix(text, level), [text, level]);
   return (
     <div className="flex flex-col items-center gap-4">
-      <StyledPicture matrix={matrix} style={style} label={`QR code for ${text}`} maxWidth={size} className="rounded-lg" />
+      <StyledPicture matrix={matrix} style={style} label={alt} maxWidth={size} className="rounded-lg" />
       <div className="flex w-full flex-wrap justify-center gap-3">
         <button
           type="button"
           data-testid="download-png"
           onClick={() => void downloadStyledPng(matrix, style, `${filename}.png`)}
-          className="min-h-12 flex-[1_1_140px] cursor-pointer rounded-control bg-ink px-5 font-semibold text-white"
+          className="min-h-12 flex-[1_1_180px] cursor-pointer rounded-control bg-ink px-4 py-2 font-semibold text-white"
         >
-          Download PNG
+          {downloadLabel}
         </button>
         <button
           type="button"

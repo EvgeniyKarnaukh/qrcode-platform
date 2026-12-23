@@ -5,6 +5,7 @@ import chromeMessages from "@/messages/site-chrome";
 import consentMessages from "@/messages/consent";
 import reportMessages from "@/messages/report";
 import faqCatalog from "@/messages/faq";
+import apiMessages from "@/messages/api";
 import { format, href, LOCALES, LOCALE_NAMES } from "@/modules/i18n";
 import { getLocale, getMessages } from "@/modules/i18n/server";
 import { LanguageSwitcher } from "./language-switcher";
@@ -36,13 +37,13 @@ export async function SiteHeader({ children, legal = false }: { children?: React
     <header className="border-b border-line">
       <nav
         aria-label={t.main}
-        className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-x-2 gap-y-3 px-6 py-4"
+        className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-x-2 gap-y-1 px-6 py-3 sm:gap-y-3 sm:py-4"
       >
         <Link href={href(locale, "/")} prefetch={false} className="flex items-center gap-2.5 text-ink no-underline">
           <LogoMark />
           <span className="font-display text-lg font-semibold">{site.brandName}</span>
         </Link>
-        {children ? <div className="order-last flex flex-wrap items-center gap-2 sm:order-none">{children}</div> : null}
+        {children ? <div className="order-last -mx-2 flex flex-wrap items-center sm:order-none sm:mx-0 sm:gap-2">{children}</div> : null}
         <LanguageSwitcher locale={locale} label={t.language} options={languageOptions} />
       </nav>
       {legal && locale !== "en" ? <p className="mx-auto max-w-[1200px] px-6 pb-3 text-sm text-muted">{t.legalNotice}</p> : null}
@@ -51,7 +52,7 @@ export async function SiteHeader({ children, legal = false }: { children?: React
 }
 
 export async function SiteFooter({ tagline }: { tagline?: string }) {
-  const [locale, t, report, consent, faq] = await Promise.all([getLocale(), getMessages(chromeMessages), getMessages(reportMessages), getMessages(consentMessages), getMessages(faqCatalog)]);
+  const [locale, t, report, consent, faq, api] = await Promise.all([getLocale(), getMessages(chromeMessages), getMessages(reportMessages), getMessages(consentMessages), getMessages(faqCatalog), getMessages(apiMessages)]);
   const { legal } = site;
   const links = [
     { path: "/terms", label: t.footer.terms },
@@ -68,6 +69,7 @@ export async function SiteFooter({ tagline }: { tagline?: string }) {
             <Link href={href(locale, "/support")} prefetch={false} className="text-muted underline-offset-4 hover:text-ink">{t.footer.support}</Link>
             <Link data-testid="footer-faq" href={href(locale, "/faq")} prefetch={false} className="text-muted underline-offset-4 hover:text-ink">{faq.faqLink}</Link>
             <Link data-testid="footer-help" href={href(locale, "/help")} prefetch={false} className="text-muted underline-offset-4 hover:text-ink">{faq.helpLink}</Link>
+            <Link data-testid="footer-api" href={href(locale, "/developers")} prefetch={false} className="text-muted underline-offset-4 hover:text-ink">{api.dashboard.docsLink}</Link>
             {links.map((link) => (
               <Link key={link.path} href={href(locale, link.path)} prefetch={false} className="text-muted underline-offset-4 hover:text-ink">{link.label}</Link>
             ))}

@@ -81,7 +81,7 @@ async function Stats({
       </div>
 
       <section className="flex flex-col gap-1 rounded-card border border-line bg-surface p-6">
-        <p className="font-display text-5xl font-semibold">{plural(locale, stats.total, t.total)}</p>
+        <p className="font-display text-4xl font-semibold break-words sm:text-5xl">{plural(locale, stats.total, t.total)}</p>
         <p className="text-muted">{format(t.totalHint, { from: day(stats.from), to: day(stats.to) })}</p>
         {result.comparison ? <p data-testid="scans-comparison" className="text-muted">
           {format(t.previousPeriod, { total: plural(locale, result.comparison.previous, t.total) })}
@@ -95,7 +95,7 @@ async function Stats({
       ) : (
         <>
           <DayChart stats={stats} t={t} locale={locale} />
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
             <ShareList title={t.byCountry} rows={stats.byCountry} total={stats.total} label={countryLabel(locale, t)} locale={locale} shareValue={t.shareValue} />
             <ShareList title={t.byDevice} rows={stats.byDevice} total={stats.total} label={(k) => t.device[k]} locale={locale} shareValue={t.shareValue} />
             <ShareList title={t.byOs} rows={stats.byOs} total={stats.total} label={(k) => t.os[k]} locale={locale} shareValue={t.shareValue} />

@@ -17,17 +17,20 @@ import {
   type WorkspaceResult,
 } from "@/modules/workspaces/server";
 import messages from "@/messages/workspaces";
+import { actionLocale } from "@/app/_lib/action-locale";
 
 /**
  * Server actions for the team, clients and transfer UI (C-10). Every rule (role, plan,
  * seats, ownership) is checked in modules/workspaces; the UI only hides what a role cannot do.
- * Each returns `{ error }` with a ready English message, or `{ ok: true }`.
+ * Each returns `{ error }` with a ready message in the page language, or `{ ok: true }`.
  */
 export type WorkspaceActionState = { ok?: boolean; error?: string };
 
-const done = (result: WorkspaceResult): WorkspaceActionState => {
+const errors = async () => (await messages.load(await actionLocale())).errors;
+
+const done = async (result: WorkspaceResult): Promise<WorkspaceActionState> => {
   revalidatePath("/[lang]/dashboard", "layout");
-  return result.ok ? { ok: true } : { error: messages.en.errors[result.error] };
+  return result.ok ? { ok: true } : { error: (await errors())[result.error] };
 };
 
 async function account() {
@@ -35,31 +38,31 @@ async function account() {
   return user ? getAccountContext(user.id, user.email) : null;
 }
 
-const signedOut: WorkspaceActionState = { error: messages.en.errors.signedOut };
+const signedOut = async (): Promise<WorkspaceActionState> => ({ error: (await errors()).signedOut });
 
 export async function switchAccountAction(accountId: string): Promise<WorkspaceActionState> {
   const user = await getCurrentUser();
-  if (!user) return signedOut;
+  if (!user) return signedOut();
   const ok = await switchAccount(user.id, user.email, accountId);
   revalidatePath("/[lang]/dashboard", "layout");
-  return ok ? { ok: true } : { error: messages.en.errors.notAllowed };
+  return ok ? { ok: true } : { error: (await errors()).notAllowed };
 }
 
 export async function inviteMemberAction(_prev: WorkspaceActionState, form: FormData): Promise<WorkspaceActionState> {
   const context = await account();
-  if (!context) return signedOut;
+  if (!context) return signedOut();
   return done(await inviteMember(context, { email: form.get("email"), role: form.get("role") }));
 }
 
 export async function changeMemberRoleAction(memberId: string, role: string): Promise<WorkspaceActionState> {
   const context = await account();
-  if (!context) return signedOut;
+  if (!context) return signedOut();
   return done(await changeMemberRole(context, memberId, role));
 }
 
 export async function removeMemberAction(memberId: string): Promise<WorkspaceActionState> {
   const context = await account();
-  if (!context) return signedOut;
+  if (!context) return signedOut();
   const result = await removeMember(context, memberId);
   // Someone who left the team goes back to their own account.
   if (result.ok && !context.isOwner && !context.permissions.has("members.manage")) {
@@ -70,36 +73,36 @@ export async function removeMemberAction(memberId: string): Promise<WorkspaceAct
 
 export async function createClientAction(_prev: WorkspaceActionState, form: FormData): Promise<WorkspaceActionState> {
   const context = await account();
-  if (!context) return signedOut;
+  if (!context) return signedOut();
   return done(await createClient(context, { name: form.get("name"), contactEmail: form.get("contactEmail") }));
 }
 
 export async function updateClientAction(clientId: string, _prev: WorkspaceActionState, form: FormData): Promise<WorkspaceActionState> {
   const context = await account();
-  if (!context) return signedOut;
+  if (!context) return signedOut();
   return done(await updateClient(context, clientId, { name: form.get("name"), contactEmail: form.get("contactEmail") }));
 }
 
 export async function setClientArchivedAction(clientId: string, archived: boolean): Promise<WorkspaceActionState> {
   const context = await account();
-  if (!context) return signedOut;
+  if (!context) return signedOut();
   return done(await setClientArchived(context, clientId, archived));
 }
 
 export async function assignCodeToClientAction(codeId: string, clientId: string | null): Promise<WorkspaceActionState> {
   const context = await account();
-  if (!context) return signedOut;
+  if (!context) return signedOut();
   return done(await assignCodeToClient(context, codeId, clientId || null));
 }
 
 export async function startTransferAction(codeId: string, _prev: WorkspaceActionState, form: FormData): Promise<WorkspaceActionState> {
   const context = await account();
-  if (!context) return signedOut;
+  if (!context) return signedOut();
   return done(await startTransfer(context, { codeId, toEmail: form.get("email") }));
 }
 
 export async function cancelTransferAction(transferId: string): Promise<WorkspaceActionState> {
   const context = await account();
-  if (!context) return signedOut;
+  if (!context) return signedOut();
   return done(await cancelTransfer(context, transferId));
 }

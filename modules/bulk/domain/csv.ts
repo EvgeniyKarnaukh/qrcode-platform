@@ -46,7 +46,7 @@ export function parseCodeList(text: string, maxRows = MAX_ROWS_PER_IMPORT): Pars
   if (body.length > maxRows) return { rows: [], issue: "too-many-rows" };
 
   const rows = body.map((record): ListRow => {
-    const cells = record.cells.map((c) => c.trim());
+    const cells = joinMapLinks(record.cells.map((c) => c.trim()));
     if (linkCol >= 0) {
       return { line: record.line, destination: cells[linkCol] ?? "", name: nameCol >= 0 ? (cells[nameCol] ?? "") : "" };
     }
@@ -72,7 +72,19 @@ interface CsvRecord {
   cells: string[];
 }
 
-/** RFC 4180 style split with quotes; the delimiter is guessed from the first line. */
+/**
+ * A map link has commas inside (…/@53.34,-6.26,15z). In a comma list it arrives in pieces, and the
+ * first piece alone would open the wrong place, so the coordinates are put back.
+ */
+function joinMapLinks(cells: string[]): string[] {
+  const at = cells.findIndex((c) => /^https?:\/\/\S*[@=]-?\d+\.\d+$/i.test(c));
+  if (at < 0 || !/^-?\d+\.\d+([&/?#]\S*)?$/.test(cells[at + 1] ?? "")) return cells;
+  let end = at + 2;
+  while (end < cells.length && /^\d+(\.\d+)?[a-z]\S*$/i.test(cells[end])) end++;
+  return [...cells.slice(0, at), cells.slice(at, end).join(","), ...cells.slice(end)];
+}
+
+/** RFC 4180 style split with quotes; the delimiter is guessed from the first line that has one. */
 function splitRecords(text: string): CsvRecord[] {
   const delimiter = guessDelimiter(text);
   const records: CsvRecord[] = [];
@@ -124,9 +136,12 @@ function splitRecords(text: string): CsvRecord[] {
 }
 
 function guessDelimiter(text: string): string | null {
-  const first = text.split(/\r?\n/).find((l) => l.trim() !== "") ?? "";
-  const unquoted = first.replace(/"[^"]*"/g, "");
-  const counts = (["\t", ";", ","] as const).map((d) => [d, unquoted.split(d).length - 1] as const);
-  const [best, count] = counts.reduce((a, b) => (b[1] > a[1] ? b : a));
-  return count === 0 ? null : best;
+  // Not only the first line: a list may start with a bare link and have names further down.
+  for (const line of text.split(/\r?\n/)) {
+    const unquoted = line.replace(/"[^"]*"/g, "");
+    const counts = (["\t", ";", ","] as const).map((d) => [d, unquoted.split(d).length - 1] as const);
+    const [best, count] = counts.reduce((a, b) => (b[1] > a[1] ? b : a));
+    if (count > 0) return best;
+  }
+  return null;
 }

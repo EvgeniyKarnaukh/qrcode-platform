@@ -44,6 +44,7 @@ const fr = {
     "footerTag": "Les codes statiques fonctionnent sans nous. Aucune inscription nécessaire."
   },
   "create": {
+    "canceled": "Le paiement a été annulé, rien n’a été débité. Votre lien n’est pas encore enregistré : saisissez-le à nouveau quand vous le souhaitez.",
     "free": "Générateur gratuit",
     "codes": "Mes codes",
     "createTitle": "Un QR code permanent, {price} une seule fois",
@@ -90,6 +91,8 @@ const fr = {
     "dashboard": "Ouvrir mon tableau de bord"
   },
   "dashboardUi": {
+    "notEditable": "Ce code ne peut pas être modifié. Si cela vous surprend, contactez l’assistance.",
+    "codeAlt": "QR code pour {link}",
     "changeContent": "Modifier le contenu",
     "new": "Nouveau code permanent",
     "signOut": "Se déconnecter",

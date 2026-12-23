@@ -43,15 +43,15 @@ async function ClientContent({ params }: { params: PageProps<"/[lang]/dashboard/
         <PrintReport t={t} />
       </div>
     </section> : <p>{t.reportUnavailable} <Link href={to("/pricing")} className="underline">{t.plans}</Link></p>}
-    {rows.length ? <table data-testid="client-report" className="w-full table-fixed rounded-card border border-line bg-surface text-left text-sm print:border-black">
+    {rows.length ? <table data-testid="client-report" className="w-full table-fixed rounded-card border border-line bg-surface text-left text-[13px] sm:text-sm print:border-black">
       <thead><tr className="border-b border-line">
-        <th scope="col" className="p-3">{t.code}</th><th scope="col" className="p-3">{t.shortLink}</th>
-        {included && <th scope="col" className="w-[28%] p-3 text-right">{t.scans}</th>}
+        <th scope="col" className="p-2 sm:p-3">{t.code}</th><th scope="col" className="p-2 sm:p-3">{t.shortLink}</th>
+        {included && <th scope="col" className="w-[34%] p-2 sm:p-3 text-right sm:w-[28%]">{t.scans}</th>}
       </tr></thead>
       <tbody>{rows.map(row => <tr key={row.id} data-testid="client-report-row" className="border-b border-line last:border-none print:break-inside-avoid">
-        <th scope="row" className="p-3 break-words font-medium"><Link href={to(`/dashboard/scans/${row.id}`)} className="underline print:no-underline">{row.name}</Link></th>
-        <td className="p-3 break-all">{row.shortLink}</td>
-        {included && <td data-testid="client-scans" className="p-3 text-right tabular-nums">{formatNumber(locale, row.scans)}</td>}
+        <th scope="row" className="p-2 sm:p-3 break-words font-medium"><Link href={to(`/dashboard/scans/${row.id}`)} className="underline print:no-underline">{row.name}</Link></th>
+        <td className="p-2 sm:p-3 break-all">{row.shortLink}</td>
+        {included && <td data-testid="client-scans" className="p-2 sm:p-3 text-right tabular-nums">{formatNumber(locale, row.scans)}</td>}
       </tr>)}</tbody>
     </table> : <p className="text-muted">{t.noCodes}</p>}
   </>;

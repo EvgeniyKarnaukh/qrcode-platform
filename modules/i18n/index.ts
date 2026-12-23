@@ -4,7 +4,7 @@
  * Reading the current page's language lives in ./server.ts.
  */
 export type { Locale } from "./domain/locales.ts";
-export { DEFAULT_LOCALE, href, isLocale, languageAlternates, localizedAlternates, LOCALE_NAMES, LOCALES, splitLocale } from "./domain/locales.ts";
+export { DEFAULT_LOCALE, href, isLocale, languageAlternates, localizedAlternates, LOCALE_NAMES, LOCALES, PAGE_LOCALE_HEADER, relocalize, splitLocale } from "./domain/locales.ts";
 export type { Catalog, Messages, Translation } from "./domain/messages.ts";
 export { defineMessages } from "./domain/messages.ts";
 export type { PluralForms } from "./domain/format.ts";
