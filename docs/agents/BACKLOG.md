@@ -1,7 +1,7 @@
 # Backlog
 
 Written by **Claude** (management). **Codex reads it and never edits it.** Rules: `AGENTS.md`
-section 3. Last updated: 2026-12-20.
+section 3. Last updated: 2026-12-23.
 
 How to read it:
 - Owner `codex` = Codex does it; owner `claude` = Claude does it (payments, database security,
@@ -27,11 +27,13 @@ How to read it:
 | C-08 | /pricing: live subscription checkout | codex | done | L-02 (done) | 26 Dec | #36 |
 | C-09 | Business features UI (Brand Kit, advanced stats, full export) | codex | done | L-01, L-02 | 27 Dec | #49 |
 | C-10 | Agency UI: team, invites, clients, client reports | codex | done | L-03 | 27 Dec | #54 |
-| C-11 | Tender batch: 1,000 codes in one file + customer report | claude | done | #61 | 27 Dec | |
-| C-12 | GS1 Digital Link generator (stretch) | claude | done | #59 | 28 Dec | |
+| C-11 | Tender batch: 1,000 codes in one file + customer report | claude | done | — | 27 Dec | #61 |
+| C-12 | GS1 Digital Link generator (stretch) | claude | done | — | 28 Dec | #59 |
 | C-13 | Rewrite de, fr, es catalogs to native quality | claude | done | C-05 | 29 Dec | #55 de, #56 fr, #57 es + honest pricing line in #60 |
-| C-14 | Credits paid by bank transfer (tender customers) | claude | done | #62 | 30 Dec | |
-| C-15 | Whole-site check as a buyer (phones, tablets, desktops) and fix every bug found | claude | done | — | 25 Dec | #64, #67 |
+| C-14 | Credits paid by bank transfer (tender customers) | claude | done | C-11 | 30 Dec | #62 |
+| C-15 | Whole-site check as a buyer (phones, tablets, desktops) and fix every bug found | claude | done | — | 25 Dec | #64, #67, #71–#75, #77 |
+| C-16 | Independent review of money, redirects and access rights (findings + failing tests) | codex | ready | — | 27 Dec | |
+| C-17 | Second reading of German and Spanish texts for meaning errors | codex | ready | — | 27 Dec | |
 | L-01 | `entitlements` module and plan table | claude | done | founder: plan limits | 22 Dec | |
 | L-02 | Stripe subscriptions Business/Agency, portal, webhooks, multi-currency | claude | done | L-01 | 23 Dec | |
 | L-03 | Workspaces (agencies): teams, roles, clients, code transfer | claude | done | L-01 | 25 Dec | #27 |
@@ -168,7 +170,7 @@ How to read it:
   5. Report lists the URL set to check in Google's Rich Results Test after deploy.
 
 ### C-05 · Languages, part 2
-- **Owner:** claude (founder decision 22 Dec; Codex does not take it) · **Status:** in-progress · **Plan:** Т21 · **Due:** 27 Dec (moved from 24 Dec)
+- **Owner:** claude (founder decision 22 Dec; Codex does not take it) · **Status:** done (#46, #48, #50, #52, #58, #60) · **Plan:** Т21 · **Due:** 27 Dec (moved from 24 Dec)
 - Same rules and criteria as C-02 for Italian, Portuguese, Dutch, Polish, Ukrainian, Turkish.
   `LOCALES` ends as the 10 approved languages.
 - **Review of draft #43 (Claude):** right call not to ship the M2M100 drafts. New plan:
@@ -320,29 +322,29 @@ How to read it:
 - **Needs from Yevhen:** none.
 
 ### C-11 · Tender batch
-- **Owner:** claude (own thread, since 22 Dec; Codex skips it) · **Status:** in-progress · **Plan:** Т22 · **Due:** 27 Dec
+- **Owner:** claude (own thread, since 22 Dec; Codex skips it) · **Status:** done (#61) · **Plan:** Т22 · **Due:** 27 Dec
 - Scope: 1,000 codes from credits in under a minute, ZIP of
   SVG/PNG + CSV + PDF report for the customer, through `modules/bulk` and `modules/codes`.
 
 ### C-12 · GS1 Digital Link generator (stretch)
-- **Owner:** claude (own thread, since 22 Dec; Codex skips it) · **Status:** in-progress · **Plan:** Т24 · **Due:** 28 Dec
+- **Owner:** claude (own thread, since 22 Dec; Codex skips it) · **Status:** done (#59) · **Plan:** Т24 · **Due:** 28 Dec
 - Scope: new `modules/gs1`, links pass the GS1 validator.
 
 ---
 
 ### C-15 · Whole-site check as a buyer
-- **Owner:** claude (own thread "Проверить весь сайт глазами покупателя") · **Status:** in-progress · **Due:** 25 Dec
+- **Owner:** claude (own thread "Проверить весь сайт глазами покупателя") · **Status:** done (#64, #67, #71–#75, #77) · **Due:** 25 Dec
 - Asked by Yevhen 22 Dec: walk every page and flow as a customer, on phones (360–430 px), tablets and common desktop sizes, in all 10 languages where layout differs, and fix every bug found. One PR per group of fixes; Claude (this review thread) reviews and merges.
 - After it: L-13 custom domains and L-07 R2 file storage, both before launch.
 
 ### C-14 · Credits paid by bank transfer (tender customers)
-- **Owner:** claude (own thread "Добавить оплату по счёту") · **Status:** in-progress · **Due:** 30 Dec
+- **Owner:** claude (own thread "Добавить оплату по счёту") · **Status:** done (#62; accountant questions on VAT stay open, see report) · **Due:** 30 Dec
 - Why: public bodies in tenders often pay by bank transfer against an invoice, but today credits come only from card packs and subscriptions (found in C-11).
 - Likely shape: a Stripe invoice with bank transfer (customer balance), and credits added on `invoice.paid`, through `modules/billing` like the packs. Stripe test mode only.
 - **Decided by Yevhen 22 Dec:** yes, accept payment by invoice.
 
 ### C-13 · Rewrite de, fr, es catalogs to native quality
-- **Owner:** claude (same thread as C-05, after the six C-05 languages) · **Status:** queued · **Due:** 29 Dec
+- **Owner:** claude (same thread as C-05, after the six C-05 languages) · **Status:** done (#55, #56, #57) · **Due:** 29 Dec
 - C-02 catalogs are largely raw machine translation. Rewrite every namespace in de, fr, es using
   `docs/i18n/glossary.md`: credits not "Kredit" (loan) in de, es breadcrumbHome not "Hogar",
   one consistent formal address (Sie / vous / usted). Hotfix PR #44 already fixed the inverted
@@ -350,6 +352,63 @@ How to read it:
 - Also (from C-05-it report): "€29" is hard-coded on home and landing pages in every language (read it
   from the price source instead); English pricing line "Never expires, never paused" ignores abuse
   pauses: reword honestly (e.g. "Never expires. Paused only for abuse.") in all languages.
+
+### C-16 · Independent review of money, redirects and access rights
+- **Owner:** codex · **Status:** ready · **Due:** 27 Dec
+- **Goal:** Claude wrote most of the payment, credit, subscription, redirect and access code. Before
+  launch on 31 Dec a second, independent pair of eyes must look for real bugs there. This is a
+  **review task**: you find and prove bugs; Claude fixes them.
+- **Read first:** AGENTS.md, `modules/README.md`, ADRs 0003, 0006, 0007, 0009, 0010, 0011, 0014, 0015.
+- **Review these areas:**
+  1. Money: `modules/billing` (checkout metadata, webhooks, refunds, disputes, receipts, bank
+     invoices, Managed Payments switch), `app/api/stripe`. Every paid order gives exactly one code or
+     the right number of credits, also when Stripe sends the same event twice or out of order.
+  2. Credits and plans: `modules/entitlements`, credit ledger, included codes per invoice. Credits can
+     never go negative or be spent twice; ending a plan never removes credits or codes.
+  3. Redirects: `modules/redirect`, `modules/codes` (`syncEdge`), `workers/redirect`, custom domains
+     (`modules/domains`). An `active` or `archived` paid code never returns 404 or 410; only
+     `blocked`, `refunded`, `disputed` stop a code (ADR 0003).
+  4. Access rights: `modules/workspaces`, `modules/api` (keys, limits), `modules/admin`, and the RLS
+     policies in `supabase/migrations/`. One customer can never read or change another customer's
+     codes, credits, invoices, clients or keys, through the site, the API or Supabase directly.
+- **May touch:** new test files only (`*.test.ts` next to the code under review, or new e2e specs),
+  and `docs/agents/reports/C-16.md`.
+- **Must not touch:** any non-test source file, any migration, the ADR 0003 tests
+  (`modules/redirect/domain/resolve.test.ts`, `workers/redirect/src/index.test.ts`), CI config.
+- **How to report a bug:** for each real bug, write a unit test that fails because of it. Put the
+  failing test in the report as a code block (do **not** commit failing tests: `pnpm check` must stay
+  green), with the file it belongs in, steps to reproduce, the impact (who loses what), and a severity:
+  P0 (a paid code stops, money or data leaks to another customer), P1 (wrong money or credits),
+  P2 (other). Tests you write for behaviour that is correct may be committed; they stay as guards.
+- **Acceptance criteria:**
+  1. The report has a section per area above, saying what you checked (files, functions) and what
+     you found, including "no bug found" where that is the result.
+  2. Every finding has a failing test or exact steps, impact and severity. No style comments, no
+     refactor suggestions.
+  3. Any committed tests pass; `pnpm check` and `pnpm build` pass.
+- **Needs from Yevhen:** none.
+
+### C-17 · Second reading of German and Spanish texts for meaning errors
+- **Owner:** codex · **Status:** ready · **Due:** 27 Dec
+- **Goal:** Ads in Germany and Spain start 1 Jan. The de and es texts were rewritten by Claude (C-13)
+  but no native speaker has read them yet. Find wrong meanings before customers do.
+- **Read first:** `docs/i18n/glossary.md` (terms, Sie for de, usted for es, European Spanish).
+- **Scope:** every `messages/*/de.ts` and `messages/*/es.ts`, compared with `en.ts` of the same
+  namespace. Look only for: a sentence that says something different from English (above all
+  prices, refunds, "never stops", what ends with a plan), a missing or extra condition, a wrong
+  term against the glossary, mixed forms of address, English left untranslated, broken
+  placeholders such as `{count}`.
+- **May touch:** `messages/*/de.ts`, `messages/*/es.ts`, `docs/agents/reports/C-17.md`.
+- **Must not touch:** `en.ts` files, any other language, any code, the glossary (propose glossary
+  changes in the report instead).
+- **Do not** machine-translate whole files again; change only what is wrong, one fix at a time.
+  If you are not sure a change is better, leave the text and list it in the report.
+- **Acceptance criteria:**
+  1. Report has a table per language: namespace, key, old text, new text, reason (meaning error /
+     term / address / untranslated / placeholder).
+  2. A list of places you were unsure about, for a native speaker to decide.
+  3. `pnpm check` and `pnpm build` pass; placeholders unchanged.
+- **Needs from Yevhen:** none (a native speaker check is still planned before ads).
 
 ## Claude tasks (Codex: do not touch these areas while in progress)
 
