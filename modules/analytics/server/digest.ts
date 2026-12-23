@@ -1,9 +1,12 @@
 import "server-only";
+import emailMessages from "@/messages/emails";
+import digestMessages from "@/messages/weekly-digest";
+import { getUserLanguage } from "@/modules/auth/server";
 import { listCodesForOwner, shortLinkFor } from "@/modules/codes/server";
 import { serviceSupabase, supportEmail } from "@/modules/core/server";
 import { isEmailConfigured, sendEmail } from "@/modules/notifications/server";
 import { buildDigest, lastFullWeek, type DigestContent, type DigestWeek } from "../domain/digest.ts";
-import { renderDigest } from "../domain/digest-email.ts";
+import { renderDigest, type DigestLanguage } from "../domain/digest-email.ts";
 import { dailyRows } from "./stats.ts";
 import { markDigestSent, unsubscribeToken } from "./settings.ts";
 
@@ -42,7 +45,7 @@ export async function sendWeeklyDigests(siteOrigin: string, now = new Date()): P
         result.skipped++;
         continue;
       }
-      const email = renderDigest(content, week, siteOrigin, r.user_id, unsubscribeToken(r.user_id), supportEmail());
+      const email = renderDigest(content, week, siteOrigin, r.user_id, unsubscribeToken(r.user_id), supportEmail(), await digestLanguage(r.user_id));
       const sent = await sendEmail({ to: r.email, ...email, replyTo: supportEmail(), idempotencyKey: `digest-${week.week}-${r.user_id}` });
       // sendEmail throws when Resend rejects the email (caught below).
       if (sent.state === "sent") {
@@ -58,6 +61,12 @@ export async function sendWeeklyDigests(siteOrigin: string, now = new Date()): P
     }
   }
   return result;
+}
+
+async function digestLanguage(userId: string): Promise<DigestLanguage> {
+  const locale = await getUserLanguage(userId);
+  const [copy, common] = await Promise.all([digestMessages.load(locale), emailMessages.load(locale)]);
+  return { locale, copy, common };
 }
 
 async function digestFor(userId: string, week: DigestWeek, siteOrigin: string): Promise<DigestContent> {

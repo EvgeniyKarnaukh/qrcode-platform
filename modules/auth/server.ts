@@ -8,5 +8,6 @@ export {
   userSupabase,
 } from "./server/session.ts";
 export { ensureAccountForEmail } from "./server/accounts.ts";
+export { getUserLanguage, rememberPurchaseLanguage } from "./server/language.ts";
 export type { AdminUserRow } from "./server/admin.ts";
 export { getCurrentAdmin, getUserEmails, isAdminUser, listUsersForAdmin } from "./server/admin.ts";

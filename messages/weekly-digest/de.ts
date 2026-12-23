@@ -1,0 +1,20 @@
+const de = {
+  subject: { one: "Ihre QR-Codes: {count} Scan letzte Woche", other: "Ihre QR-Codes: {count} Scans letzte Woche" },
+  preheader: "Scans vom {from} bis {to}.",
+  heading: "Ihre Scans der letzten Woche",
+  period: "{from} bis {to} (UTC)",
+  total: { one: "{count} Scan", other: "{count} Scans" },
+  changeUp: "{percent} % mehr als in der Vorwoche",
+  changeDown: "{percent} % weniger als in der Vorwoche",
+  changeSame: "Genauso viele wie in der Vorwoche",
+  changeNew: "Keine Scans in der Vorwoche",
+  colCode: "Code",
+  colScans: "Scans",
+  colBefore: "Vorwoche",
+  more: { one: "und {count} weiterer Code", other: "und {count} weitere Codes" },
+  openStats: "Alle Statistiken ansehen",
+  privacy: "Wir zählen Scans, ohne IP-Adressen zu speichern oder die Personen zu verfolgen, die scannen.",
+  why: "Sie erhalten diese E-Mail, weil Ihre Codes bei Lifetime QR Code kürzlich gescannt wurden.",
+  unsubscribe: "Wöchentliche E-Mails abbestellen",
+};
+export default de;

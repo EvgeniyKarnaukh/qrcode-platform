@@ -2,6 +2,8 @@ import "server-only";
 import { cookies } from "next/headers";
 import { connection } from "next/server";
 import { createServerClient } from "@supabase/ssr";
+import type { Locale } from "@/modules/i18n";
+import { rememberSignInLanguage } from "./language.ts";
 import { supabasePublishableKey, supabaseUrl } from "@/modules/core/server";
 
 /** Supabase client that acts as the signed-in visitor (row level security applies). */
@@ -40,11 +42,13 @@ export async function getCurrentUser(): Promise<CurrentUser | null> {
 }
 
 /** Sends a one-time sign-in link. The link comes back to /auth/callback in the same browser. */
-export async function sendSignInLink(email: string, redirectTo: string) {
+export async function sendSignInLink(email: string, redirectTo: string, locale: Locale) {
+  // Before sending: the email template reads the stored language. A failure only costs the translation.
+  await rememberSignInLanguage(email, locale).catch((error) => console.error("[auth] language not saved", error));
   const supabase = await userSupabase();
   const { error } = await supabase.auth.signInWithOtp({
     email,
-    options: { emailRedirectTo: redirectTo, shouldCreateUser: true },
+    options: { emailRedirectTo: redirectTo, shouldCreateUser: true, data: { lang: locale } },
   });
   return error ? { ok: false as const, error: error.message } : { ok: true as const };
 }

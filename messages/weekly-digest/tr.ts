@@ -1,0 +1,20 @@
+const tr = {
+  subject: { one: "QR kodlarınız: geçen hafta {count} tarama", other: "QR kodlarınız: geçen hafta {count} tarama" },
+  preheader: "{from} ile {to} arasındaki taramalar.",
+  heading: "Geçen haftanın taramaları",
+  period: "{from} ile {to} arası (UTC)",
+  total: { one: "{count} tarama", other: "{count} tarama" },
+  changeUp: "Önceki haftaya göre %{percent} daha fazla",
+  changeDown: "Önceki haftaya göre %{percent} daha az",
+  changeSame: "Önceki haftayla aynı",
+  changeNew: "Önceki hafta tarama yok",
+  colCode: "Kod",
+  colScans: "Tarama",
+  colBefore: "Önceki hafta",
+  more: { one: "ve {count} kod daha", other: "ve {count} kod daha" },
+  openStats: "Tüm istatistikleri gör",
+  privacy: "Taramaları, IP adreslerini saklamadan ve tarayan kişileri izlemeden sayarız.",
+  why: "Bu e-postayı, Lifetime QR Code kodlarınız yakın zamanda tarandığı için alıyorsunuz.",
+  unsubscribe: "Haftalık e-postaları durdur",
+};
+export default tr;

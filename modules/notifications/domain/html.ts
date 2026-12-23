@@ -92,7 +92,9 @@ export function button(label: string, url: string): SafeHtml {
 }
 
 export function link(label: string, url: string): SafeHtml {
-  return raw(`<a href="${safeHref(url)}" style="color:${C.evergreenDeep};text-decoration:underline">${escapeHtml(label)}</a>`);
+  // A printed address (sign-in links are long) must wrap anywhere, or it widens the email on phones.
+  const wrap = label === url ? ";word-break:break-all" : "";
+  return raw(`<a href="${safeHref(url)}" style="color:${C.evergreenDeep};text-decoration:underline${wrap}">${escapeHtml(label)}</a>`);
 }
 
 export function image(src: string, alt: string, size: number): SafeHtml {

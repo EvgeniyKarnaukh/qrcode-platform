@@ -1,15 +1,27 @@
 import "server-only";
 import { optionalEnv } from "@/modules/core/server";
-import emails from "@/messages/emails-safety/en";
+import en from "@/messages/emails-safety/en";
+import emails from "@/messages/emails-safety";
+import { getUserLanguage } from "@/modules/auth/server";
 
-type EmailKey = keyof typeof emails;
+type EmailKey = keyof typeof en;
+type SafetyTexts = Record<EmailKey, string>;
 
-/** `{name}` placeholders; values are plain text (emails are sent as text, not HTML). */
-export function fill(key: EmailKey, values: Record<string, string | number>): string {
-  return emails[key].replace(/\{(\w+)\}/g, (_, k: string) => String(values[k] ?? ""));
+/** `{name}` placeholders; values are plain text (emails are sent as text, not HTML). English is for our own alerts. */
+export function fill(key: EmailKey, values: Record<string, string | number>, texts: SafetyTexts = en): string {
+  return texts[key].replace(/\{(\w+)\}/g, (_, k: string) => String(values[k] ?? ""));
 }
 
-export const emailText = (key: EmailKey) => emails[key];
+/** Texts in the owner's language. A failed lookup must not stop the notice, so it falls back to English. */
+export async function ownerTexts(ownerId: string | null): Promise<SafetyTexts> {
+  if (!ownerId) return en;
+  try {
+    return await emails.load(await getUserLanguage(ownerId));
+  } catch (error) {
+    console.error("[safety] owner language unknown, using English", error);
+    return en;
+  }
+}
 
 /**
  * Sends a plain-text email through Resend. Without RESEND_API_KEY (previews)

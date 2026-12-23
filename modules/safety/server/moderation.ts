@@ -2,7 +2,7 @@ import "server-only";
 import { getUserEmails } from "@/modules/auth/server";
 import { serviceSupabase } from "@/modules/core/server";
 import { getCodeForModeration, pauseCodeForAbuse, restorePausedCode, shortLinkFor, type Code } from "@/modules/codes/server";
-import { adminAlertEmail, emailText, fill, sendEmail, siteOrigin } from "./notify.ts";
+import { adminAlertEmail, fill, ownerTexts, sendEmail, siteOrigin } from "./notify.ts";
 
 export type PauseReason = "report" | "link_check" | "manual";
 
@@ -50,15 +50,16 @@ export async function pauseCode(input: {
   });
 
   const link = shortLinkFor(siteOrigin(), paused.code);
+  const texts = await ownerTexts(paused.code.ownerId);
   const reasonText =
     input.reason === "link_check"
-      ? fill("reasonLinkCheck", { threats: (input.threats ?? []).join(", ") || "unsafe" })
-      : emailText(input.reason === "report" ? "reasonReport" : "reasonManual");
+      ? fill("reasonLinkCheck", { threats: (input.threats ?? []).join(", ") || "unsafe" }, texts)
+      : texts[input.reason === "report" ? "reasonReport" : "reasonManual"];
   const owner = paused.code.ownerId ? (await getUserEmails([paused.code.ownerId])).get(paused.code.ownerId) : null;
   await sendEmail(
     owner,
-    fill("ownerPausedSubject", { slug: paused.code.slug }),
-    fill("ownerPausedBody", { link, reason: reasonText, brand: "Lifetime QR Code" }),
+    fill("ownerPausedSubject", { slug: paused.code.slug }, texts),
+    fill("ownerPausedBody", { link, reason: reasonText, brand: "Lifetime QR Code" }, texts),
   );
   if (input.reason === "link_check") {
     await sendEmail(
@@ -92,10 +93,11 @@ export async function restoreCode(input: { codeId: string; actorId: string; note
     note: input.note ?? null,
   });
   const owner = code.ownerId ? (await getUserEmails([code.ownerId])).get(code.ownerId) : null;
+  const texts = await ownerTexts(code.ownerId);
   await sendEmail(
     owner,
-    fill("ownerRestoredSubject", { slug: code.slug }),
-    fill("ownerRestoredBody", { link: shortLinkFor(siteOrigin(), code), brand: "Lifetime QR Code" }),
+    fill("ownerRestoredSubject", { slug: code.slug }, texts),
+    fill("ownerRestoredBody", { link: shortLinkFor(siteOrigin(), code), brand: "Lifetime QR Code" }, texts),
   );
   return code;
 }

@@ -23,6 +23,10 @@ registerHooks({
   },
 });
 const { renderDigest } = await import("./digest-email.ts");
+const { default: digestMessages } = await import("@/messages/weekly-digest");
+const { default: emailMessages } = await import("@/messages/emails");
+const language = async (locale: "en" | "uk") => ({ locale, copy: await digestMessages.load(locale), common: await emailMessages.load(locale) });
+const english = await language("en");
 
 const week = lastFullWeek(new Date("2026-11-30T08:00:00Z"));
 const origin = "https://lifetimeqrcode.com/";
@@ -35,7 +39,7 @@ const content = buildDigest([
 ]);
 
 test("weekly digest matches the branded HTML, plain text, subject and unsubscribe headers snapshot", () => {
-  const email = renderDigest(content, week, origin, userId, token, "help@example.com");
+  const email = renderDigest(content, week, origin, userId, token, "help@example.com", english);
   const snapshot = JSON.parse(readFileSync(new URL("./digest-email.snapshot.json", import.meta.url), "utf8"));
   assert.deepEqual(email, snapshot);
   assert.match(email.html, /&lt;Menu &amp; drinks&gt;/);
@@ -55,8 +59,17 @@ test("weekly digest matches the branded HTML, plain text, subject and unsubscrib
 });
 
 test("weekly digest handles singular counts and the absence of a previous week", () => {
-  const email = renderDigest(buildDigest([{ name: "Menu", link: "https://ltqr.net/ABC1234", scans: 1, previous: 0 }]), week, origin, userId, token, "help@example.com");
+  const email = renderDigest(buildDigest([{ name: "Menu", link: "https://ltqr.net/ABC1234", scans: 1, previous: 0 }]), week, origin, userId, token, "help@example.com", english);
   assert.equal(email.subject, "Your QR codes: 1 scan last week");
   assert.match(email.text, /1 scan\. No scans the week before\./);
   assert.doesNotMatch(email.html, /and 0 more/);
+});
+
+test("weekly digest speaks the reader's language and links to pages in it", async () => {
+  const email = renderDigest(content, week, origin, userId, token, "help@example.com", await language("uk"));
+  assert.match(email.subject, /^Ваші QR-коди: 1\s245 сканувань/);
+  assert.match(email.html, /<html lang="uk">/);
+  assert.match(email.text, /https:\/\/lifetimeqrcode\.com\/uk\/dashboard/);
+  assert.match(email.text, /https:\/\/lifetimeqrcode\.com\/uk\/digest\/unsubscribe\?/);
+  assert.doesNotMatch(email.text, /week|scans/);
 });
