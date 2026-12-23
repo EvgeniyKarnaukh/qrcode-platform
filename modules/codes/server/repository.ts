@@ -369,13 +369,17 @@ export async function updateOwnedCode(ownerId: string, codeId: string, change: O
   return code;
 }
 
-/** Refund or chargeback: the only billing events that stop a code (ADR 0003). */
+/**
+ * Refund or chargeback: the only billing events that stop a code (ADR 0003). A refund is final, so it
+ * also replaces an abuse pause, and ending the pause cannot turn the code back on. A dispute leaves
+ * the pause in place: winning it must not lift the pause.
+ */
 export async function stopCodeForPayment(codeId: string, status: "refunded" | "disputed"): Promise<void> {
   const { data, error } = await serviceSupabase()
     .from("codes")
     .update({ status })
     .eq("id", codeId)
-    .in("status", ["active", "archived", "disputed"])
+    .in("status", status === "refunded" ? ["active", "archived", "disputed", "blocked"] : ["active", "archived", "disputed"])
     .select(COLUMNS)
     .maybeSingle<CodeRow>();
   if (error) throw new Error(`stop code failed: ${error.message}`);

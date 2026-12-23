@@ -23,7 +23,9 @@ says a paid code never stops, with one exception: abuse (ADR 0003, status `block
    counts overdue reports. Rate limit: 5 reports per network per hour, honeypot field.
 5. **Pause and restore** only through `modules/safety` (`pauseCode`, `restoreCode`). Only `active` and
    `archived` codes can be paused; restore returns the exact previous status. Every change is written to
-   `moderation_actions` with who, why and a note. Refunds and disputes stay in billing.
+   `moderation_actions` with who, why and a note. Refunds and disputes stay in billing. If the purchase was
+   refunded or disputed during the pause, ending the pause leaves the code off for that reason: every place
+   that turns a code on asks `applyFunding` in billing whether it is still paid for.
 6. **Admin panel** `/admin`: members of `admin_members` only; everyone else gets a 404. Every page and
    every Server Action checks again.
 

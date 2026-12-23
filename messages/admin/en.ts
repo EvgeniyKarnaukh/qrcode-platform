@@ -156,6 +156,7 @@ const en = {
   notices: {
     paused: "Code paused. Scanners now see the safety notice; the owner was emailed.",
     restored: "Code restored. It opens its page again; the owner was emailed.",
+    "restored-unpaid": "Pause ended, but the payment for this code was refunded or is disputed, so the code stays off.",
     dismissed: "Report dismissed. The code keeps working.",
     checked: "Link checked. The result is in the list below.",
     "note-required": "Write a short note: the log must show why.",

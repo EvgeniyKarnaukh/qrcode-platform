@@ -1,6 +1,7 @@
 import "server-only";
 import { getUserEmails } from "@/modules/auth/server";
 import { serviceSupabase } from "@/modules/core/server";
+import { applyFunding, stoppedFunding } from "@/modules/billing/server";
 import { getCodeForModeration, pauseCodeForAbuse, restorePausedCode, shortLinkFor, type Code } from "@/modules/codes/server";
 import { adminAlertEmail, fill, ownerTexts, sendEmail, siteOrigin } from "./notify.ts";
 
@@ -77,10 +78,19 @@ export async function pauseCode(input: {
   return { ok: true, code: paused.code, edgeUpdated: paused.edgeUpdated };
 }
 
-/** Ends a pause and puts the code back exactly as it was (working or archived-and-working). */
-export async function restoreCode(input: { codeId: string; actorId: string; note?: string | null }) {
+/**
+ * Ends a pause and puts the code back exactly as it was (working or archived-and-working). If the
+ * purchase was refunded or disputed during the pause, the code stays off for that reason instead,
+ * and the owner is not told that it works. Null if the code was not paused.
+ */
+export async function restoreCode(input: {
+  codeId: string;
+  actorId: string;
+  note?: string | null;
+}): Promise<{ working: boolean } | null> {
   const lastPause = await lastPauseFor(input.codeId);
-  const to = lastPause?.previousStatus === "archived" ? "archived" : "active";
+  const funding = await stoppedFunding([input.codeId]);
+  const to = funding.get(input.codeId) ?? (lastPause?.previousStatus === "archived" ? "archived" : "active");
   const code = await restorePausedCode(input.codeId, to);
   if (!code) return null;
   await logAction({
@@ -92,6 +102,9 @@ export async function restoreCode(input: { codeId: string; actorId: string; note
     actorId: input.actorId,
     note: input.note ?? null,
   });
+  // The payment may have changed at the same moment, when the code was still paused.
+  const working = !(await applyFunding([input.codeId], funding)).has(input.codeId);
+  if (!working) return { working };
   const owner = code.ownerId ? (await getUserEmails([code.ownerId])).get(code.ownerId) : null;
   const texts = await ownerTexts(code.ownerId);
   await sendEmail(
@@ -99,7 +112,7 @@ export async function restoreCode(input: { codeId: string; actorId: string; note
     fill("ownerRestoredSubject", { slug: code.slug }, texts),
     fill("ownerRestoredBody", { link: shortLinkFor(siteOrigin(), code), brand: "Lifetime QR Code" }, texts),
   );
-  return code;
+  return { working };
 }
 
 export async function listActionsForCode(codeId: string): Promise<ModerationAction[]> {

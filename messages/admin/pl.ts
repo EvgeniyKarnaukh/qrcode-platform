@@ -155,6 +155,7 @@ const pl = {
   notices: {
     paused: "Kod wstrzymany. Osoby skanujące widzą teraz ostrzeżenie, a do właściciela wysłano e-mail.",
     restored: "Kod przywrócony. Znowu otwiera swoją stronę, a do właściciela wysłano e-mail.",
+    "restored-unpaid": "Pauza zakończona, ale płatność za ten kod została zwrócona lub jest kwestionowana, więc kod pozostaje wyłączony.",
     dismissed: "Zgłoszenie odrzucone. Kod działa dalej.",
     checked: "Link sprawdzony. Wynik jest na liście poniżej.",
     "note-required": "Napisz krótką notatkę: dziennik musi pokazywać powód.",

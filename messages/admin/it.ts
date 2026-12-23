@@ -155,6 +155,7 @@ const it = {
   notices: {
     paused: "Codice in pausa. Chi lo scansiona vede ora l’avviso di sicurezza; il titolare ha ricevuto un’email.",
     restored: "Codice riattivato. Apre di nuovo la sua pagina; il titolare ha ricevuto un’email.",
+    "restored-unpaid": "La pausa è terminata, ma il pagamento di questo codice è stato rimborsato o è contestato, quindi il codice resta disattivato.",
     dismissed: "Segnalazione respinta. Il codice continua a funzionare.",
     checked: "Link controllato. Il risultato è nell’elenco qui sotto.",
     "note-required": "Scrivi una breve nota: il registro deve mostrare il motivo.",

@@ -155,6 +155,7 @@ const pt = {
   notices: {
     paused: "Código em pausa. Quem o lê vê agora o aviso de segurança; o titular recebeu um email.",
     restored: "Código reativado. Volta a abrir a sua página; o titular recebeu um email.",
+    "restored-unpaid": "A pausa terminou, mas o pagamento deste código foi reembolsado ou está em disputa, por isso o código continua desativado.",
     dismissed: "Denúncia rejeitada. O código continua a funcionar.",
     checked: "Link verificado. O resultado está na lista abaixo.",
     "note-required": "Escreva uma nota curta: o registo tem de mostrar o motivo.",

@@ -58,6 +58,8 @@ export class FakeDb {
   tables: Record<string, Row[]>;
   /** Unique keys per table, e.g. { credit_ledger: ["id"] }. A violation answers 23505, as Postgres does. */
   unique: Record<string, string[]>;
+  /** Column defaults per table, e.g. { codes: { status: "pending_payment" } }. */
+  defaults: Record<string, Row> = {};
   /** Runs before each request. Return an error to fail it, or wait to hold it back. */
   before: (request: DbRequest) => DbError | void | Promise<DbError | void> = () => {};
   /** Runs after each request was carried out, before its answer reaches the code. */
@@ -203,7 +205,7 @@ class Query implements PromiseLike<Result> {
         written.push(Object.assign(same, values));
         continue;
       }
-      const row = { id: randomUUID(), ...values };
+      const row = { id: randomUUID(), ...this.db.defaults[this.table], ...values };
       const taken = (this.db.unique[this.table] ?? []).some((key) => table.some((other) => other[key] === (row as Row)[key]));
       if (taken) return { rows: [], error: { message: "duplicate key value", code: "23505" } };
       table.push(row);

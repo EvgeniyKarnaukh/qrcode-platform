@@ -155,6 +155,7 @@ const nl = {
   notices: {
     paused: "Code gepauzeerd. Wie scant ziet nu de veiligheidsmelding; de eigenaar heeft een e-mail gekregen.",
     restored: "Code hersteld. Hij opent zijn pagina weer; de eigenaar heeft een e-mail gekregen.",
+    "restored-unpaid": "De pauze is voorbij, maar de betaling voor deze code is terugbetaald of wordt betwist. De code blijft daarom uit.",
     dismissed: "Melding afgewezen. De code blijft werken.",
     checked: "Link gecontroleerd. Het resultaat staat in de lijst hieronder.",
     "note-required": "Schrijf een korte notitie: het logboek moet laten zien waarom.",
