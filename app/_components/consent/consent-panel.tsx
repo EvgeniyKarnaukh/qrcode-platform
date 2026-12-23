@@ -61,15 +61,19 @@ export function ConsentPanel({ t }: { t: ConsentMessages }) {
 
   return <>
     {ready && !choice && <section aria-labelledby="cookie-title" className="fixed inset-x-0 bottom-0 z-40 border-t border-line-strong bg-surface shadow-lg print:hidden">
-      <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6">
+      <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-3 px-4 py-3 sm:gap-4 sm:px-6 sm:py-4">
         <div className="max-w-[650px]">
-          <h2 id="cookie-title" className="font-display text-lg font-semibold text-ink">{t.title}</h2>
-          <p className="text-sm text-ink-soft">{t.description}</p>
+          <h2 id="cookie-title" className="font-display font-semibold text-ink sm:text-lg">{t.title}</h2>
+          <p className="text-[13px] leading-snug text-ink-soft sm:text-sm">
+            {t.description}{" "}
+            {/* On phones the third choice sits in the text, so the banner leaves the page readable. */}
+            <button type="button" className="cursor-pointer font-medium text-ink underline underline-offset-4 sm:hidden" onClick={settings}>{t.settings}</button>
+          </p>
         </div>
-        <div className="flex flex-wrap gap-2">
+        <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-wrap">
           <button type="button" className={primary} onClick={() => save({ analytics: true, advertising: true })}>{t.accept}</button>
           <button type="button" data-testid="cookie-reject" className={primary} onClick={() => save(DENIED)}>{t.reject}</button>
-          <button type="button" className={button} onClick={settings}>{t.settings}</button>
+          <button type="button" className={`${button} hidden sm:block`} onClick={settings}>{t.settings}</button>
         </div>
       </div>
     </section>}

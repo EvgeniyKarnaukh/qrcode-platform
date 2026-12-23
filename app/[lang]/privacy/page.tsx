@@ -1,5 +1,6 @@
 import { seoMetadata, SeoJsonLd } from "@/app/_lib/seo";
 import Link from "next/link";
+import { getHref } from "@/modules/i18n/server";
 import { formatLegalDate, LegalPage } from "@/app/_components/legal-page";
 import { site } from "@/app/_lib/site";
 
@@ -7,7 +8,8 @@ export function generateMetadata() {
   return seoMetadata("/privacy");
 }
 
-export default function PrivacyPage() {
+export default async function PrivacyPage() {
+  const to = await getHref();
   const { legal } = site;
   return (
     <LegalPage title="Privacy policy" updated={formatLegalDate(site.termsVersion)}>
@@ -70,7 +72,7 @@ export default function PrivacyPage() {
       <p>
         When a business puts other people&rsquo;s personal data into its account, such as team members&rsquo; emails
         or an employee&rsquo;s contact card, that business is the controller and we process the data for it under our{" "}
-        <Link href="/dpa">data processing agreement</Link>.
+        <Link href={to("/dpa")}>data processing agreement</Link>.
       </p>
 
       <h2 id="processors">Who processes data for us</h2>
@@ -138,6 +140,11 @@ export default function PrivacyPage() {
       <p>
         Only with advertising consent, after a purchase we store one small note in your browser&rsquo;s local
         storage with the payment session reference, so the same purchase is not reported to Google twice.
+      </p>
+      <p>
+        When you go to payment for a code, your browser keeps a copy of what you typed in that tab&rsquo;s session
+        storage, so that canceling the payment does not lose it. The copy stays in your browser and is deleted after
+        the purchase or when you close the tab.
       </p>
 
       <h2 id="breaches">If something goes wrong</h2>

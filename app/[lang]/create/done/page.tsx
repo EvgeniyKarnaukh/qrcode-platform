@@ -3,8 +3,9 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { after } from "next/server";
 import { Suspense } from "react";
-import { formatParts } from "@/modules/i18n";
+import { format, formatParts } from "@/modules/i18n";
 import siteMessages from "@/messages/site";
+import generatorMessages from "@/messages/generator";
 import { getHref, getMessages } from "@/modules/i18n/server";
 import { fulfillCheckoutSession, sendPurchaseConfirmation } from "@/modules/billing/server";
 import { shortLinkPartsFor } from "@/modules/codes/server";
@@ -15,6 +16,7 @@ import { parseQrStyle } from "@/modules/qr-render";
 import { CodePicture } from "@/app/_components/code-picture";
 import { buttonPrimary, buttonSecondary, SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
 import { requestOrigin } from "@/app/_lib/origin";
+import { ClearDraft } from "../clear-draft";
 
 export function generateMetadata() {
   return seoMetadata("/create/done");
@@ -36,7 +38,7 @@ export default async function DonePage({ searchParams }: PageProps<"/[lang]/crea
 }
 
 async function Result({ searchParams }: { searchParams: PageProps<"/[lang]/create/done">["searchParams"] }) {
-  const [copy, to] = await Promise.all([getMessages(siteMessages), getHref()]);
+  const [copy, generator, to] = await Promise.all([getMessages(siteMessages), getMessages(generatorMessages), getHref()]);
   const t = copy.doneUi;
   const { session_id } = await searchParams;
   const sessionId = typeof session_id === "string" ? session_id : "";
@@ -84,6 +86,7 @@ async function Result({ searchParams }: { searchParams: PageProps<"/[lang]/creat
   const { link, qrText } = shortLinkPartsFor(await requestOrigin(), code.slug);
   return (
     <div className="flex flex-col gap-8" data-testid="code-ready" data-slug={code.slug}>
+      <ClearDraft />
       {value !== null && <PurchaseConversion sessionId={sessionId} value={value} />}
       <div className="flex flex-col gap-3">
         <p className="w-fit rounded-full bg-evergreen-soft px-3 py-1 text-sm font-semibold text-evergreen-deep">
@@ -101,7 +104,8 @@ async function Result({ searchParams }: { searchParams: PageProps<"/[lang]/creat
         )}
       </div>
       <div className="grid grid-cols-1 gap-8 rounded-card border border-line bg-surface p-6 sm:grid-cols-[280px_1fr] sm:p-8">
-        <CodePicture text={qrText} filename={`qr-${code.slug}`} style={parseQrStyle(code.style)} />
+        <CodePicture text={qrText} filename={`qr-${code.slug}`} style={parseQrStyle(code.style)}
+          alt={format(copy.dashboardUi.codeAlt, { link })} downloadLabel={generator.download.png} />
         <div className="flex flex-col gap-4">
           <div>
             <span className="text-sm text-muted">{t.short}</span>

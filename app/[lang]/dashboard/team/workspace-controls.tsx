@@ -30,7 +30,7 @@ export function AccountSwitcher({ accounts, current, href, t, roles }: { account
   }, {});
   return (
     <form action={action} className="flex min-w-0 flex-wrap items-end gap-2">
-      <label className="flex min-w-0 flex-1 flex-col gap-1 text-sm font-medium">{t.account}
+      <label className="flex min-w-48 flex-1 flex-col gap-1 text-sm font-medium">{t.account}
         <select data-testid="account-switcher" className={inputClass} name="account" defaultValue={current}>
           {accounts.map(a => <option key={a.accountId} value={a.accountId}>{format(t.chooseAccount, { email: a.ownerEmail, role: roles[a.role] })}</option>)}
         </select>
@@ -67,12 +67,12 @@ export function MemberControls({ member, t, roles }: { member: TeamMember; t: Co
   const busy = changing || removing || resending;
   return <div className="flex flex-col gap-2">
     {member.state === "joined" ? <form action={changeRole} className="flex flex-wrap items-end gap-2">
-      <label className="flex min-w-0 flex-1 flex-col gap-1 text-sm font-medium">{t.role}<RoleSelect roles={roles} value={member.role} /></label>
+      <label className="flex min-w-48 flex-1 flex-col gap-1 text-sm font-medium">{t.role}<RoleSelect roles={roles} value={member.role} /></label>
       <button data-testid="change-member-role" type="submit" disabled={busy} className={buttonSecondary}>{t.changeRole}</button>
       <Feedback state={roleState} t={t} />
     </form> : <form action={resend} className="flex flex-wrap items-end gap-2">
       <input type="hidden" name="email" value={member.email} />
-      <label className="flex min-w-0 flex-1 flex-col gap-1 text-sm font-medium">{t.role}<RoleSelect roles={roles} value={member.role} /></label>
+      <label className="flex min-w-48 flex-1 flex-col gap-1 text-sm font-medium">{t.role}<RoleSelect roles={roles} value={member.role} /></label>
       <button data-testid="resend-member-invite" type="submit" disabled={busy} className={buttonSecondary}>{t.resend}</button>
       <Feedback state={resendState} t={t} />
     </form>}
@@ -114,7 +114,7 @@ export function AssignClient({ codeId, current, clients, included, t }: {
     form.has("client") ? assignCodeToClientAction(codeId, String(form.get("client") ?? "") || null) : { error: t.notAllowed }, {});
   const choices = clients.filter(c => included && !c.archived || c.id === current);
   return <form action={action} className="flex flex-wrap items-end gap-2">
-    <label className="flex min-w-0 flex-1 flex-col gap-1 text-sm font-medium">{t.clientLabel}
+    <label className="flex min-w-48 flex-1 flex-col gap-1 text-sm font-medium">{t.clientLabel}
       <select data-testid="assign-client" name="client" defaultValue={current ?? ""} className={inputClass}>
         <option value="">{t.noClient}</option>
         {current && !choices.some(c => c.id === current) && <option value={current} disabled>{t.clientLabel}</option>}

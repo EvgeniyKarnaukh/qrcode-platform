@@ -91,7 +91,7 @@ export function formatMoney(cents: number, currency: string, locale: string): st
 }
 
 export function formatReceiptDate(iso: string, locale: string): string {
-  return new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone: "Europe/Dublin" }).format(new Date(iso));
+  return new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone: "Europe/Dublin" }).format(new Date(iso)).replace(/\s*р\.$/, ""); // Ukrainian "2026 р." would end a sentence with two dots
 }
 
 export function countryName(code: string | null, locale: string): string | null {

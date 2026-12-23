@@ -1,10 +1,11 @@
 import { createHash } from "node:crypto";
 import type { HostedContent } from "@/modules/codes";
-import hosted from "@/messages/hosted/en";
+import type { HostedMessages } from "@/messages/hosted";
+import { href, type Locale } from "@/modules/i18n";
 
 /**
  * The page a paid non-link code opens (ADR 0012): one screen, no scripts except the
- * copy button, works on any phone. English for now; the scanner's language is unknown.
+ * copy button, works on any phone. In the language the phone asks for (Accept-Language).
  */
 const esc = (value: string) =>
   value.replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]!);
@@ -12,15 +13,14 @@ const esc = (value: string) =>
 const button = (href: string, label: string, primary = true) =>
   `<a class="btn${primary ? "" : " alt"}" href="${esc(href)}">${esc(label)}</a>`;
 
-const row = (label: string, value: string, copy = false) =>
+const row = (label: string, value: string, copy?: string) =>
   value
     ? `<div class="row"><span class="label">${esc(label)}</span><span class="value">${esc(value)}</span>${
-        copy ? `<button type="button" class="copy" data-copy="${esc(value)}">${esc(hosted.copy)}</button>` : ""
+        copy ? `<button type="button" class="copy" data-copy="${esc(value)}">${esc(copy)}</button>` : ""
       }</div>`
     : "";
 
-function body(content: Exclude<HostedContent, { type: "whatsapp" | "location" }>, slug: string, name: string | null): { title: string; html: string } {
-  const t = hosted;
+function body(content: Exclude<HostedContent, { type: "whatsapp" | "location" }>, slug: string, name: string | null, t: HostedMessages): { title: string; html: string } {
   switch (content.type) {
     case "text":
       return { title: name || t.textTitle, html: `<p class="text">${esc(content.text).replace(/\n/g, "<br>")}</p>` };
@@ -28,8 +28,8 @@ function body(content: Exclude<HostedContent, { type: "whatsapp" | "location" }>
       return {
         title: t.wifiTitle,
         html:
-          row(t.wifiNetwork, content.ssid, true) +
-          (content.security === "nopass" ? `<p>${esc(t.wifiOpen)}</p>` : row(t.wifiPassword, content.password, true)) +
+          row(t.wifiNetwork, content.ssid, t.copy) +
+          (content.security === "nopass" ? `<p>${esc(t.wifiOpen)}</p>` : row(t.wifiPassword, content.password, t.copy)) +
           `<p class="muted">${esc(t.wifiHelp)}</p>`,
       };
     case "vcard": {
@@ -59,17 +59,17 @@ function body(content: Exclude<HostedContent, { type: "whatsapp" | "location" }>
   }
 }
 
-export function hostedPage(content: Exclude<HostedContent, { type: "whatsapp" | "location" }>, slug: string, name: string | null): Response {
-  const { title, html } = body(content, slug, name);
-  const script = `document.addEventListener("click",function(e){var b=e.target.closest("[data-copy]");if(!b)return;navigator.clipboard&&navigator.clipboard.writeText(b.getAttribute("data-copy")).then(function(){b.textContent=${JSON.stringify(hosted.copied)}})})`;
-  const doc = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>${esc(title)}</title><style>
+export function hostedPage(content: Exclude<HostedContent, { type: "whatsapp" | "location" }>, slug: string, name: string | null, lang: Locale, t: HostedMessages): Response {
+  const { title, html } = body(content, slug, name, t);
+  const script = `document.addEventListener("click",function(e){var b=e.target.closest("[data-copy]");if(!b)return;navigator.clipboard&&navigator.clipboard.writeText(b.getAttribute("data-copy")).then(function(){b.textContent=${JSON.stringify(t.copied)}})})`;
+  const doc = `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>${esc(title)}</title><style>
 body{font-family:system-ui,-apple-system,sans-serif;max-width:32rem;margin:0 auto;padding:8vh 1.25rem 3rem;line-height:1.5;color:#141b2b;background:#fbfaf7}
 h1{font-size:1.75rem;margin:0 0 1rem}.lead{font-size:1.1rem;margin:-.5rem 0 1rem;color:#3d4556}.text{font-size:1.15rem;white-space:normal;word-wrap:break-word}
 .row{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .75rem;padding:.85rem 0;border-bottom:1px solid #e3e0d8}.label{flex:0 0 100%;font-size:.85rem;color:#5d6575}.value{font-size:1.15rem;font-weight:600;word-break:break-all;flex:1}
 .btn{display:block;margin-top:1rem;padding:1rem;border-radius:12px;background:#0f5c4a;color:#fff;text-align:center;font-weight:600;text-decoration:none;font-size:1.05rem}.btn.alt{background:#fff;color:#141b2b;border:1px solid #c9c5bb}
 .copy{padding:.5rem .85rem;border-radius:10px;border:1px solid #c9c5bb;background:#fff;font:inherit;font-size:.9rem;cursor:pointer}.muted{color:#5d6575;font-size:.95rem;margin-top:1rem}
 footer{margin-top:2.5rem;font-size:.8rem;color:#5d6575}footer a{color:inherit}
-</style></head><body><main><h1>${esc(title)}</h1>${html}</main><footer>${esc(hosted.footer)} <a href="https://lifetimeqrcode.com/report?code=${encodeURIComponent(slug)}" rel="nofollow">${esc(hosted.report)}</a></footer><script>${script}</script></body></html>`;
+</style></head><body><main><h1>${esc(title)}</h1>${html}</main><footer>${esc(t.footer)} <a href="https://lifetimeqrcode.com${href(lang, "/report")}?code=${encodeURIComponent(slug)}" rel="nofollow">${esc(t.report)}</a></footer><script>${script}</script></body></html>`;
   return new Response(doc, {
     status: 200,
     headers: {

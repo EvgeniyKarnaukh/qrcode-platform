@@ -58,7 +58,7 @@ export function FreeGenerator({
     <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-2">
       <div className="flex flex-col gap-7">
         <div className="flex flex-col gap-4">
-          <h1 className="font-display text-[40px] font-semibold leading-[1.05] tracking-[-0.02em] sm:text-[56px]">
+          <h1 className="font-display text-[34px] font-semibold leading-[1.05] break-words min-[360px]:text-[40px] tracking-[-0.02em] sm:text-[56px]">
             {heading ?? m.defaultHeading}
           </h1>
           <p className="max-w-[520px] text-lg text-muted">{intro ?? m.defaultIntro}</p>
@@ -125,7 +125,7 @@ export function FreeGenerator({
           </div>
           <Link
             href={createHref}
-            className="flex min-h-12 items-center justify-center rounded-control bg-evergreen px-4 font-semibold text-white no-underline hover:bg-evergreen-deep"
+            className="flex min-h-12 items-center justify-center rounded-control bg-evergreen px-4 py-2 text-center font-semibold text-white no-underline hover:bg-evergreen-deep"
           >
             {m.upsell.cta.replace("{price}", price)}
           </Link>

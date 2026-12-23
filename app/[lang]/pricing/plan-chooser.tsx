@@ -46,7 +46,7 @@ export function PlanChooser({
               <h3 className="text-xl font-semibold">{t.packs.singleName}</h3>
               <span className="text-muted">{t.packs.singleAudience}</span>
             </div>
-            <div className="flex items-baseline gap-2">
+            <div className="flex flex-wrap items-baseline gap-x-2">
               <span className={`${priceText} text-5xl`}>{singlePrice}</span>
               <span className="text-muted">{t.packs.once}</span>
             </div>
@@ -70,7 +70,7 @@ export function PlanChooser({
                   <h3 className="text-xl font-semibold">{format(t.packs.packName, { count: pack.codes })}</h3>
                   <span className="text-muted">{t.packs[pack.noteKey]}</span>
                 </div>
-                <div className="flex items-baseline gap-2">
+                <div className="flex flex-wrap items-baseline gap-x-2">
                   <span className={`${priceText} text-5xl`}>{formatPrice(locale, pack.price * 100)}</span>
                   <span className="text-muted">{t.packs.once}</span>
                 </div>
@@ -132,7 +132,7 @@ export function PlanChooser({
                   <span className="text-muted">{text.audience}</span>
                 </div>
                 <div className="flex flex-col gap-0.5">
-                  <div className="flex items-baseline gap-2">
+                  <div className="flex flex-wrap items-baseline gap-x-2">
                     <span data-testid={`subscription-price-${sub.plan}`} className={`${priceText} text-[40px]`}>{formatPrice(locale, showYearly ? sub.yearly : sub.monthly)}</span>
                     <span className="text-muted">{showYearly ? t.subs.perYear : t.subs.perMonth}</span>
                   </div>
@@ -163,7 +163,7 @@ export function PlanChooser({
               <h3 className="text-xl font-semibold">{t.subs.partner.name}</h3>
               <span className="text-[#C9CEDA]">{t.subs.partner.audience}</span>
             </div>
-            <div className="flex items-baseline gap-2">
+            <div className="flex flex-wrap items-baseline gap-x-2">
               <span className="text-[#C9CEDA]">{t.subs.from}</span>
               <span className={`${priceText} text-[40px]`}>{formatPrice(locale, PARTNER_MONTHLY)}</span>
               <span className="text-[#C9CEDA]">{t.subs.perMonth}</span>

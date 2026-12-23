@@ -1,6 +1,6 @@
 import "server-only";
 import { optionalEnv, supportEmail } from "@/modules/core/server";
-import { format } from "@/modules/i18n";
+import { format, href, type Locale } from "@/modules/i18n";
 import {
   button,
   emailDocument,
@@ -13,22 +13,24 @@ import {
   plainText,
 } from "@/modules/notifications";
 import { sendEmail } from "@/modules/notifications/server";
-import emailMessages from "@/messages/emails";
+import emailMessages, { type EmailMessages } from "@/messages/emails";
 import messages from "@/messages/workspaces";
 import { SELLER } from "@/modules/billing";
+import type { MemberRole } from "../domain/roles.ts";
 
 export const siteUrl = () => optionalEnv("SITE_URL") ?? `https://${SELLER.website}`;
 
-function footerInput() {
+function footerInput(common: EmailMessages["common"]) {
   return {
-    messages: emailMessages.en.common,
+    messages: common,
     company: SELLER,
     supportEmail: supportEmail(),
     siteUrl: siteUrl(),
   };
 }
 
-function render(input: {
+async function render(input: {
+  locale: Locale;
   to: string;
   subject: string;
   preheader: string;
@@ -38,7 +40,8 @@ function render(input: {
   url: string;
   expiry: string;
 }) {
-  const t = messages.en.emails;
+  const [{ emails: t }, email] = await Promise.all([messages.load(input.locale), emailMessages.load(input.locale)]);
+  const footer = footerInput(email.common);
   const body = html(
     heading(input.heading),
     paragraph(input.intro),
@@ -53,46 +56,50 @@ function render(input: {
     html: emailDocument({
       title: input.subject,
       preheader: input.preheader,
-      brand: emailMessages.en.brand,
+      brand: email.brand,
       body,
-      footer: emailFooter(footerInput()),
+      footer: emailFooter(footer),
+      lang: input.locale,
     }),
-    text: plainText([input.heading, input.intro, `${input.cta}: ${input.url}`, input.expiry, t.ignore, emailFooterText(footerInput())]),
+    text: plainText([input.heading, input.intro, `${input.cta}: ${input.url}`, input.expiry, t.ignore, emailFooterText(footer)]),
   };
 }
 
-export async function sendInviteEmail(input: { to: string; inviter: string; role: string; token: string }) {
-  const t = messages.en.emails;
-  const values = { inviter: input.inviter, role: input.role, email: input.to };
+/** Emails to people we may not know yet, so they use the language of the person who sends them. */
+export async function sendInviteEmail(input: { locale: Locale; to: string; inviter: string; role: MemberRole; token: string }) {
+  const { emails: t, roles } = await messages.load(input.locale);
+  const values = { inviter: input.inviter, role: roles[input.role], email: input.to };
   return sendEmail({
-    ...render({
+    ...(await render({
+      locale: input.locale,
       to: input.to,
       subject: format(t.inviteSubject, values),
       preheader: t.invitePreheader,
       heading: t.inviteHeading,
       intro: format(t.inviteIntro, values),
       cta: t.inviteCta,
-      url: `${siteUrl()}/invite/${input.token}`,
+      url: `${siteUrl()}${href(input.locale, `/invite/${input.token}`)}`,
       expiry: format(t.inviteExpiry, values),
-    }),
+    })),
     tags: { kind: "team_invite" },
   });
 }
 
-export async function sendTransferEmail(input: { to: string; sender: string; shortLink: string; token: string }) {
-  const t = messages.en.emails;
+export async function sendTransferEmail(input: { locale: Locale; to: string; sender: string; shortLink: string; token: string }) {
+  const { emails: t } = await messages.load(input.locale);
   const values = { sender: input.sender, shortLink: input.shortLink, email: input.to };
   return sendEmail({
-    ...render({
+    ...(await render({
+      locale: input.locale,
       to: input.to,
       subject: format(t.transferSubject, values),
       preheader: t.transferPreheader,
       heading: t.transferHeading,
       intro: format(t.transferIntro, values),
       cta: t.transferCta,
-      url: `${siteUrl()}/transfer/${input.token}`,
+      url: `${siteUrl()}${href(input.locale, `/transfer/${input.token}`)}`,
       expiry: format(t.transferExpiry, values),
-    }),
+    })),
     tags: { kind: "code_transfer" },
   });
 }
