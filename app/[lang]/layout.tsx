@@ -32,7 +32,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
   const [locale, consent] = await Promise.all([getLocale(), getMessages(consentMessages)]);
   return (
     <html lang={locale} className={`${inter.variable} ${spaceGrotesk.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col">{children}<ConsentPanel t={consent} /></body>
+      <body className="min-h-full flex flex-col"><ConsentPanel t={consent} />{children}</body>
     </html>
   );
 }

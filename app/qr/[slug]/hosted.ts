@@ -66,10 +66,11 @@ export function hostedPage(content: Exclude<HostedContent, { type: "whatsapp" | 
 body{font-family:system-ui,-apple-system,sans-serif;max-width:32rem;margin:0 auto;padding:8vh 1.25rem 3rem;line-height:1.5;color:#0b2a3b;background:#f6fbfa}
 h1{font-size:1.75rem;margin:0 0 1rem}.lead{font-size:1.1rem;margin:-.5rem 0 1rem;color:#2c4857}.text{font-size:1.15rem;white-space:normal;word-wrap:break-word}
 .row{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .75rem;padding:.85rem 0;border-bottom:1px solid #d5e6e3}.label{flex:0 0 100%;font-size:.85rem;color:#435c69}.value{font-size:1.15rem;font-weight:600;word-break:break-all;flex:1}
-.btn{display:block;margin-top:1rem;padding:1rem;border-radius:12px;background:#0b6b66;color:#fff;text-align:center;font-weight:600;text-decoration:none;font-size:1.05rem}.btn.alt{background:#fff;color:#0b2a3b;border:1px solid #b3cfca}
-.copy{padding:.5rem .85rem;border-radius:10px;border:1px solid #b3cfca;background:#fff;font:inherit;font-size:.9rem;cursor:pointer}.muted{color:#435c69;font-size:.95rem;margin-top:1rem}
+.btn{display:block;margin-top:1rem;padding:1rem;border-radius:12px;background:#0b6b66;color:#fff;text-align:center;font-weight:600;text-decoration:none;font-size:1.05rem}.btn.alt{background:#fff;color:#0b2a3b;border:1px solid #64817d}
+.copy{padding:.5rem .85rem;border-radius:10px;border:1px solid #64817d;background:#fff;font:inherit;font-size:.9rem;cursor:pointer}.muted{color:#435c69;font-size:.95rem;margin-top:1rem}
+a:focus-visible,button:focus-visible{outline:3px solid #0b6b66;outline-offset:2px}
 footer{margin-top:2.5rem;font-size:.8rem;color:#435c69}footer a{color:inherit}
-</style></head><body><main><h1>${esc(title)}</h1>${html}</main><footer>${esc(t.footer)} <a href="https://lifetimeqrcode.com${href(lang, "/report")}?code=${encodeURIComponent(slug)}" rel="nofollow">${esc(t.report)}</a></footer><script>${script}</script></body></html>`;
+</style></head><body><main data-testid="hosted-${content.type === "vcard" ? "contact" : content.type}"><h1>${esc(title)}</h1>${html}</main><footer>${esc(t.footer)} <a href="https://lifetimeqrcode.com${href(lang, "/report")}?code=${encodeURIComponent(slug)}" rel="nofollow">${esc(t.report)}</a></footer><script>${script}</script></body></html>`;
   return new Response(doc, {
     status: 200,
     headers: {

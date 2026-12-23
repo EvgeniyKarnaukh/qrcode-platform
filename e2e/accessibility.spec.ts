@@ -1,0 +1,202 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test, type Locator, type Page } from "@playwright/test";
+import { localDb, sendStripeEvent, signInBuyer, uniqueEmail } from "./helpers";
+
+// The existing CI projects give us Chromium on a desktop and a mobile device.
+// Override their viewport widths explicitly (Pixel 7's default is not 360px).
+test.beforeEach(async ({ page }, info) => {
+  await page.setViewportSize({ width: info.project.name === "mobile" ? 360 : 1280, height: 800 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+});
+
+const tags = ["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"];
+
+async function audit(page: Page, state: string) {
+  await page.evaluate(() => document.fonts.ready.then(() => undefined));
+  const results = await new AxeBuilder({ page }).withTags(tags).analyze();
+  const failures = results.violations.map(({ id, impact, description, nodes }) => ({
+    id, impact, description,
+    nodes: nodes.map(({ target, failureSummary }) => ({ target, failureSummary })),
+  }));
+  await test.info().attach(`axe-${state.replace(/[^\w-]/g, "-")}`, {
+    body: JSON.stringify({ violations: results.violations, incomplete: results.incomplete }, null, 2), contentType: "application/json",
+  });
+  expect.soft(failures, `${state}: WCAG 2.2 AA violations`).toEqual([]);
+}
+
+async function visit(page: Page, path: string, marker?: string) {
+  const response = await page.goto(path, { waitUntil: "load" });
+  expect(response?.ok(), `HTTP success for ${path}`).toBeTruthy();
+  if (marker) await expect(page.getByTestId(marker).first()).toBeVisible();
+  await page.waitForLoadState("networkidle");
+  expect(new URL(page.url()).pathname).toBe(path);
+}
+
+const publicPages: { path: string; marker?: string }[] = [
+  { path: "/", marker: "kind-website" },
+  { path: "/create", marker: "create-kind-website" },
+  { path: "/pricing", marker: "subscribe-business" },
+  { path: "/packs", marker: "pack-checkout-pack_10" },
+  { path: "/login", marker: "login-email" },
+  { path: "/codex" },
+  { path: "/faq", marker: "faq-title" },
+  { path: "/help", marker: "help-title" },
+  { path: "/help/create-free", marker: "help-article-title" },
+  { path: "/terms" },
+  { path: "/privacy" },
+  { path: "/refund-policy" },
+  { path: "/support" },
+  { path: "/developers", marker: "api-auth-title" },
+  // The actual GS1 page slug is /gs1-digital-link-generator, not /gs1.
+  { path: "/gs1-digital-link-generator", marker: "gs1-gtin" },
+  { path: "/qr-code-for-restaurant-menu" },
+  ...["de", "uk"].flatMap(lang => [
+    { path: `/${lang}`, marker: "kind-website" },
+    { path: `/${lang}/pricing`, marker: "subscribe-business" },
+  ]),
+];
+
+for (const { path, marker } of publicPages) {
+  test(`axe: public ${path}`, async ({ page }) => {
+    await visit(page, path, marker);
+    await expect(page.getByTestId("cookie-banner")).toBeVisible();
+    if (["/", "/de", "/uk"].includes(path)) await audit(page, `${path} cookie banner`);
+    await page.getByTestId("cookie-reject").click();
+    await expect(page.getByTestId("cookie-banner")).toHaveCount(0);
+    await audit(page, path);
+    if (path === "/" || path === "/create") {
+      await page.getByTestId("style-logo").click();
+      await page.getByTestId("style-more-settings").click();
+      await audit(page, `${path} expanded style panel`);
+    }
+  });
+}
+
+// Real app checkout and sign-in against the existing local Supabase / fake Stripe only.
+// A paid contact code exercises the hosted vCard, a populated dashboard and its receipt.
+// An Agency subscription exercises the actual team and client controls, not upgrade notices.
+test("axe: hosted contact and signed-in owner pages", async ({ page, context, request }, info) => {
+  test.slow();
+  localDb(); // refuses non-local Supabase
+  expect(process.env.STRIPE_API_BASE).toBe("http://localhost:12111");
+  const email = uniqueEmail(`accessibility-${info.project.name}`);
+  await visit(page, "/create", "create-kind-contact");
+  await page.getByTestId("cookie-reject").click();
+  await page.getByTestId("create-kind-contact").click();
+  await page.getByTestId("contact-firstName").fill("Accessibility");
+  await page.getByTestId("contact-lastName").fill("Test");
+  await page.getByTestId("contact-contactPhone").fill("+35312345678");
+  await page.getByTestId("contact-contactEmail").fill(email);
+  await page.getByTestId("contact-company").fill("Example company");
+  await page.getByTestId("contact-contactWebsite").fill("https://example.com/");
+  await page.getByTestId("create-consent").check();
+  await page.getByTestId("create-checkout").click();
+  await expect(page.getByTestId("fake-email")).toBeVisible();
+  const sessionId = new URL(page.url()).pathname.split("/").pop()!;
+  await page.getByTestId("fake-email").fill(email);
+  await page.getByTestId("fake-pay").click();
+  const ready = page.getByTestId("code-ready");
+  await expect(ready).toBeVisible();
+  const slug = await ready.getAttribute("data-slug");
+  expect(slug).toBeTruthy();
+  expect((await sendStripeEvent(request, "checkout.session.completed", { id: sessionId, object: "checkout.session", mode: "payment" })).ok()).toBeTruthy();
+  await visit(page, `/qr/${slug}`, "hosted-contact");
+  await audit(page, "hosted vCard");
+
+  await visit(page, "/pricing", "subscribe-agency");
+  await page.getByTestId("subscription-consent-agency").check();
+  await page.getByTestId("subscribe-agency").click();
+  await page.getByTestId("fake-email").fill(email);
+  await page.getByTestId("fake-pay").click();
+  await expect(page.getByTestId("subscription-ready")).toHaveAttribute("data-plan", "agency");
+  await signInBuyer(context, email);
+  await visit(page, "/dashboard", "code-card");
+  await expect(page.getByTestId("subscription-card")).toHaveAttribute("data-plan", "agency");
+  await audit(page, "dashboard");
+  await visit(page, "/dashboard/receipts", "receipt-row");
+  await audit(page, "dashboard receipts");
+  await visit(page, "/dashboard/team", "team-owner");
+  await expect(page.getByTestId("invite-member-email")).toBeVisible();
+  await audit(page, "dashboard team");
+  await visit(page, "/dashboard/clients", "client-usage");
+  await page.getByTestId("client-name").fill("Example client");
+  await page.getByTestId("create-client").click();
+  await expect(page.getByTestId("client-row")).toBeVisible();
+  await audit(page, "dashboard clients");
+});
+
+// Tab, not locator.focus(), proves the control is reachable in the real tab order.
+async function tabTo(page: Page, target: Locator) {
+  await expect(target).toBeVisible();
+  for (let index = 0; index < 200; index++) {
+    if (await target.evaluate(element => element === document.activeElement)) break;
+    await page.keyboard.press("Tab");
+  }
+  await expect(target).toBeFocused();
+  await expect.poll(() => target.evaluate(element => {
+    const style = getComputedStyle(element);
+    const rect = element.getBoundingClientRect();
+    const center = document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2);
+    return element.matches(":focus-visible") && style.outlineStyle !== "none" &&
+      parseFloat(style.outlineWidth) >= 2 && !!center && (center === element || element.contains(center));
+  })).toBe(true);
+}
+
+test("keyboard: cookie banner, language switcher, style panel and checkout controls", async ({ page }, info) => {
+  test.slow();
+  expect(process.env.STRIPE_API_BASE).toBe("http://localhost:12111");
+  await visit(page, "/", "kind-website");
+  await tabTo(page, page.getByTestId(`cookie-banner-settings-${info.project.name === "mobile" ? "mobile" : "desktop"}`));
+  await page.keyboard.press("Enter");
+  await expect(page.getByTestId("cookie-dialog")).toBeVisible();
+  await audit(page, "cookie settings dialog");
+  await tabTo(page, page.getByTestId("cookie-close-settings"));
+  await page.keyboard.press("Enter");
+  await expect(page.getByTestId("cookie-dialog")).toBeHidden();
+  await tabTo(page, page.getByTestId("language-switcher")); // still reachable with banner present
+  await tabTo(page, page.getByTestId("cookie-reject"));
+  await page.keyboard.press("Enter");
+  await expect(page.getByTestId("cookie-banner")).toHaveCount(0);
+  await tabTo(page, page.getByTestId("language-switcher"));
+  await page.keyboard.press("ArrowDown");
+  await expect(page).toHaveURL(/\/de$/);
+  await tabTo(page, page.getByTestId("language-switcher"));
+  await page.keyboard.press("Home");
+  await expect(page).toHaveURL("http://localhost:3000/");
+  await tabTo(page, page.getByTestId("style-rounded"));
+  await page.keyboard.press("Space");
+  await expect(page.getByTestId("style-rounded")).toHaveAttribute("aria-pressed", "true");
+  await tabTo(page, page.getByTestId("style-more-settings"));
+  await page.keyboard.press("Enter");
+  await tabTo(page, page.getByTestId("style-foreground"));
+
+  await visit(page, "/create", "create-destination");
+  await tabTo(page, page.getByTestId("create-destination"));
+  await page.keyboard.type("https://example.com/keyboard");
+  await tabTo(page, page.getByTestId("create-consent"));
+  await page.keyboard.press("Space");
+  await expect(page.getByTestId("create-consent")).toBeChecked();
+  await tabTo(page, page.getByTestId("create-checkout"));
+  await page.keyboard.press("Enter");
+  await expect(page.getByTestId("fake-email")).toBeVisible();
+
+  await visit(page, "/packs", "pack-checkout-pack_10");
+  for (const sku of ["pack_10", "pack_50"]) {
+    await tabTo(page, page.getByTestId(`pack-consent-${sku}`));
+    await page.keyboard.press("Space");
+    await expect(page.getByTestId(`pack-consent-${sku}`)).toBeChecked();
+    await tabTo(page, page.getByTestId(`pack-checkout-${sku}`));
+  }
+  await page.keyboard.press("Enter");
+  await expect(page.getByTestId("fake-email")).toBeVisible();
+
+  await visit(page, "/pricing", "subscribe-agency");
+  for (const plan of ["business", "agency"]) {
+    await tabTo(page, page.getByTestId(`subscription-consent-${plan}`));
+    await page.keyboard.press("Space");
+    await expect(page.getByTestId(`subscription-consent-${plan}`)).toBeChecked();
+    await tabTo(page, page.getByTestId(`subscribe-${plan}`));
+  }
+  await page.keyboard.press("Enter");
+  await expect(page.getByTestId("fake-email")).toBeVisible();
+});

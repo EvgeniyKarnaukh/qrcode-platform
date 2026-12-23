@@ -116,6 +116,7 @@ function Fields({
         <input
           id="destination"
           name="destination"
+          data-testid="create-destination"
           type="url"
           inputMode="url"
           autoComplete="url"
@@ -158,10 +159,11 @@ function Fields({
           <input
             type="checkbox"
             name="consent"
+            data-testid="create-consent"
             required
             defaultChecked={paid.consent}
             aria-invalid={Boolean(state.consentError)}
-            aria-describedby="consent-error"
+            aria-describedby={state.consentError ? "consent-error" : undefined}
             className="mt-0.5 size-5 flex-none accent-evergreen"
           />
           <span>
@@ -186,6 +188,7 @@ function Fields({
       ) : null}
       <button
         type="submit"
+        data-testid="create-checkout"
         disabled={pending || creditPending}
         className={credits && credits.count > 0 ? buttonSecondary : buttonPrimary}
       >
