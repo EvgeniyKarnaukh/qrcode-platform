@@ -11,6 +11,16 @@ const copy = {
   privacy: "Gizlilik politikası",
   pricing: "Fiyatlar",
   support: "Desteğe ulaşın",
+  "managedItems": [
+    {
+      "q": "Ödememde neden Link yazıyor?",
+      "a": "Bu sitedeki kart ödemelerinde satıcı, bir Stripe hizmeti olan Link’tir. Link, ülkeniz için doğru vergiyi uygular, makbuzu ve faturayı e-postayla gönderir. Kart ekstrenizde LINK.COM* görünür. Kodun kendisinden, destekten ve ömür boyu sözümüzden yine biz sorumluyuz."
+    },
+    {
+      "q": "Her ülkeden kartla ödeyebilir miyim?",
+      "a": "Neredeyse her ülkeden. Stripe bu ödemeleri Çin, Küba, İran, Kosova, Kuzey Kore, Rusya, Suriye, Ascension Adası ve Tristan da Cunha’dan kabul etmez. Ödeme sırasında fiyatı kendi para biriminizde görebilirsiniz."
+    }
+  ],
   groups: {
     promise: {
       title: "Kodlar ve sözümüz",

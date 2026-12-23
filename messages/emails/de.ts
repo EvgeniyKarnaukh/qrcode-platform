@@ -25,6 +25,7 @@ const de = {
     filesNote: "Ihr Code ist als PNG (Bildschirm und Druck) und als SVG (Gestaltung und Großformat) angehängt.",
     cta: "Dashboard öffnen",
     signInNote: "Wir senden einen einmaligen Anmeldelink an {email}. Ein Passwort ist nicht nötig.",
+    consentNote: "Vor dem Bezahlen haben Sie die sofortige Lieferung des Codes verlangt und zugestimmt, dass das 14-tägige Widerrufsrecht mit der Lieferung endet.",
   },
   pack: {
     subject: "{count} Code-Guthaben auf Ihrem Konto",
@@ -38,6 +39,7 @@ const de = {
     step3: "Laden Sie alle als ein ZIP mit SVG-Dateien und einer Liste der Kurzlinks herunter.",
     cta: "Meine Codes erstellen",
     signInNote: "Das Guthaben gehört zu {email}. Wir senden einen einmaligen Anmeldelink an diese Adresse. Ein Passwort ist nicht nötig.",
+    consentNote: "Vor dem Bezahlen haben Sie die sofortige Lieferung verlangt. Das 14-tägige Widerrufsrecht endet für jeden Code, sobald Sie ihn erstellen. Für nicht genutzte Guthaben gilt es die vollen 14 Tage.",
   },
   receipt: {
     title: "Beleg und Rechnung mit MwSt.",
@@ -60,6 +62,9 @@ const de = {
     paidNote: "Vollständig bezahlt am {date}. Preise inkl. MwSt.",
     view: "Beleg ansehen oder drucken",
     refunded: "Diese Bestellung wurde erstattet.",
+    linkTitle: "Beleg und Rechnung von Link",
+    linkNote: "Dieser Kauf wurde über Link verkauft, einen Dienst von Stripe, der Zahlung und Steuer übernimmt. Link sendet Ihnen den Beleg und die Rechnung per E-Mail. Auf Ihrer Kartenabrechnung steht LINK.COM*.",
+    linkRefund: "Bei einer vollständigen Rückerstattung funktionieren die Codes aus diesem Kauf nicht mehr. Wenn mit einem Code etwas nicht stimmt, schreiben Sie bitte zuerst uns, damit wir das Problem beheben können.",
   },
   renewal: {
     subject: "Ihr Tarif {plan} verlängert sich am {date}: {amount}",

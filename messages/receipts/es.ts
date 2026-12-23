@@ -14,6 +14,7 @@ const es = {
   statusDisputed: "Pago en disputa",
   testNotice: "Compra de prueba. No se ha cobrado nada.",
   companyLine: "Registrada en Irlanda, n.º de empresa {cro}",
+  linkMissing: "Ahora mismo no podemos abrir la factura de Link. La encontrará en el correo que Link le envió después del pago.",
 };
 
 export default es;

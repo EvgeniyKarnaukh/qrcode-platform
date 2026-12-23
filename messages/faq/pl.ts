@@ -11,6 +11,16 @@ const copy = {
   privacy: "Polityka prywatności",
   pricing: "Cennik",
   support: "Skontaktuj się z nami",
+  "managedItems": [
+    {
+      "q": "Dlaczego przy mojej płatności widnieje Link?",
+      "a": "Płatności kartą na tej stronie obsługuje Link, usługa Stripe, która jest sprzedawcą. Link nalicza podatek właściwy dla twojego kraju i wysyła e-mailem potwierdzenie i fakturę. Na wyciągu z karty widać LINK.COM*. Za sam kod, pomoc i naszą dożywotnią obietnicę nadal odpowiadamy my."
+    },
+    {
+      "q": "Czy mogę zapłacić kartą z każdego kraju?",
+      "a": "Z prawie każdego. Stripe nie przyjmuje tych płatności z Chin, Kuby, Iranu, Kosowa, Korei Północnej, Rosji, Syrii, Wyspy Wniebowstąpienia ani Tristan da Cunha. Przy płatności cena może być pokazana w twojej walucie."
+    }
+  ],
   groups: {
     promise: {
       title: "Kody i nasza obietnica",

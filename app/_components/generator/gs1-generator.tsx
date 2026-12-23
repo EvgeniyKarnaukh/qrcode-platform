@@ -9,6 +9,7 @@ import type { GeneratorMessages } from "@/messages/generator";
 import type { Gs1Messages } from "@/messages/gs1";
 import { CodeStylePanel } from "../style/code-style-panel";
 import { ScanCheckNote, StyledPicture, useScanCheck } from "../style/styled-code";
+import { Turtle } from "../turtle";
 import { DownloadBar } from "./download-bar";
 import { Field, inputClass } from "./type-forms";
 
@@ -134,21 +135,22 @@ export function Gs1Generator({
         </form>
       </div>
 
-      <div className="flex min-w-0 flex-col items-center gap-4 rounded-[20px] border border-line bg-surface p-6 sm:p-8">
-        <StyledPicture
-          matrix={matrix ?? EXAMPLE}
-          style={style}
-          label={ready ? m.preview.yourCode : m.preview.exampleCode}
-          maxWidth={320}
-          className={`rounded-lg transition-opacity ${ready ? "" : "opacity-25"}`}
-        />
+      <div className="mx-auto flex w-full max-w-[460px] min-w-0 flex-col items-center gap-4">
+        <Turtle className="max-w-[380px]" assembleKey={ready ? "gs1" : null}>
+          <StyledPicture
+            matrix={matrix ?? EXAMPLE}
+            style={style}
+            label={ready ? m.preview.yourCode : m.preview.exampleCode}
+            className={`rounded-lg transition-opacity ${ready ? "" : "opacity-25"}`}
+          />
+        </Turtle>
         {ready ? (
           <ScanCheckNote state={scan} t={styleMessages} />
         ) : (
           <span aria-live="polite" className="text-center text-sm text-muted">{m.preview.example}</span>
         )}
         {url ? (
-          <div className="flex w-full flex-col gap-1 rounded-control bg-ground p-4">
+          <div className="flex w-full flex-col gap-1 rounded-control bg-surface p-4">
             <span className="text-sm font-medium">{t.resultLabel}</span>
             <span data-testid="gs1-link" className="break-all font-mono text-[15px]">{url}</span>
             <a href={url} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center self-start font-medium text-evergreen-deep underline">
@@ -157,7 +159,7 @@ export function Gs1Generator({
           </div>
         ) : null}
         <DownloadBar matrix={ready ? matrix : null} style={style} filename={result.ok ? `gs1-${result.gtin14}` : "gs1"} m={m.download} />
-        <div className="flex w-full flex-col gap-0.5 rounded-[14px] bg-evergreen-soft p-5">
+        <div className="flex w-full flex-col gap-0.5 rounded-[14px] bg-surface p-5">
           <strong className="font-semibold text-evergreen-deep">{t.serverNote.title}</strong>
           <span className="text-[15px] text-evergreen-ink">{t.serverNote.text}</span>
         </div>

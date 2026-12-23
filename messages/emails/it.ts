@@ -25,6 +25,7 @@ const it = {
     filesNote: "In allegato trovi il codice in PNG (schermi e stampa) e SVG (grafici e stampe di grande formato).",
     cta: "Apri il mio pannello",
     signInNote: "Inviamo un link di accesso, valido una sola volta, a {email}. Non serve una password.",
+    consentNote: "Prima di pagare hai chiesto la consegna immediata del codice e hai accettato che il diritto di recesso di 14 giorni termini con la consegna.",
   },
   pack: {
     subject: "Sul tuo account ci sono {count} crediti per codici",
@@ -38,6 +39,7 @@ const it = {
     step3: "Scaricali tutti in un unico ZIP con i file SVG e l’elenco dei link brevi.",
     cta: "Crea i miei codici",
     signInNote: "I crediti sono su {email}. Inviamo lì un link di accesso valido una sola volta. Non serve una password.",
+    consentNote: "Prima di pagare hai chiesto la consegna immediata. Il diritto di recesso di 14 giorni termina per ogni codice nel momento in cui lo crei. Per i crediti non usati resta valido per tutti i 14 giorni.",
   },
   receipt: {
     title: "Ricevuta e fattura con IVA",
@@ -60,6 +62,9 @@ const it = {
     paidNote: "Pagato per intero il {date}. I prezzi includono l’IVA.",
     view: "Visualizza o stampa questa ricevuta",
     refunded: "Questo ordine è stato rimborsato.",
+    linkTitle: "Ricevuta e fattura di Link",
+    linkNote: "Questo acquisto è stato venduto da Link, un servizio di Stripe che gestisce il pagamento e l’imposta. Link ti invia la ricevuta e la fattura via email. Sull’estratto conto della carta compare LINK.COM*.",
+    linkRefund: "Un rimborso completo ferma i codici di questo acquisto. Se un codice ha un problema, scrivi prima a noi, così possiamo risolverlo.",
   },
   renewal: {
     subject: "Il tuo piano {plan} si rinnova il {date}: {amount}",

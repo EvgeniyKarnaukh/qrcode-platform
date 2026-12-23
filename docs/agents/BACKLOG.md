@@ -46,6 +46,8 @@ How to read it:
 | L-12 | Production: Supabase Pro, live Stripe, regression, go/no-go | claude | queued | founder: spend 28–30 Dec | 30 Dec | |
 | L-13 | Custom domain for customers | claude | in-review (switch off until CUSTOM_DOMAINS_TARGET) | L-03, C-15 | 29 Dec | #69 |
 | L-14 | HIGH: Date.now() during prerender of signed-in pages (Supabase session) | claude | done | — | 20 Dec | #23, #26 |
+| L-15 | Tortoise brand character: logo, icons, palette, home and thank-you motion | claude | in-review (site part merged; emails and hosted pages in #65) | founder: sketch chosen 22 Dec | 24 Dec | #63, #65 |
+| L-16 | Card payments through Stripe Managed Payments (switch STRIPE_MANAGED_PAYMENTS off by default; live mode needs founder's yes) | claude | in-review | founder: separate live Stripe account | 30 Dec | #66 |
 
 ---
 

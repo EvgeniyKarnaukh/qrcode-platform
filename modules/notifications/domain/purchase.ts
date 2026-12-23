@@ -61,8 +61,13 @@ interface Common {
   siteUrl: string;
   supportEmail: string;
   seller: Seller;
-  receipt: Receipt;
+  buyerEmail: string;
+  livemode: boolean;
+  /** Null when Link, Stripe's service, was the seller: it sends its own receipt and invoice. */
+  receipt: Receipt | null;
   receiptUrl: string;
+  /** Confirms in writing what the buyer agreed to about immediate delivery. */
+  withConsentNote?: boolean;
   /** Sign-in link that lands on the right dashboard page. */
   actionUrl: string;
 }
@@ -99,8 +104,12 @@ export function countryName(code: string | null, locale: string): string | null 
 }
 
 export function receiptItemLabel(receipt: Receipt, m: EmailMessages["receipt"]): string {
-  const line = receipt.lines[0];
-  return line && line.codes > 1 ? fill(m.itemPack, { count: line.codes }) : m.itemSingle;
+  return itemLabel(receipt.lines[0]?.codes ?? 1, m);
+}
+
+/** One code, or a pack of several. */
+export function itemLabel(codes: number, m: EmailMessages["receipt"]): string {
+  return codes > 1 ? fill(m.itemPack, { count: codes }) : m.itemSingle;
 }
 
 /** Buyer lines of the receipt: name, email, address, country, VAT ID. */
@@ -138,6 +147,14 @@ export function receiptRows(receipt: Receipt, m: EmailMessages["receipt"], local
 function receiptCard(input: PurchaseEmail): SafeHtml {
   const m = input.messages.receipt;
   const r = input.receipt;
+  if (!r) {
+    return card(
+      subheading(m.linkTitle),
+      paragraph(m.linkNote),
+      paragraph(m.linkRefund, { small: true, muted: true }),
+      paragraph(link(m.view, input.receiptUrl), { small: true }),
+    );
+  }
   return card(
     subheading(m.title),
     rows([
@@ -160,6 +177,7 @@ function receiptCard(input: PurchaseEmail): SafeHtml {
 function receiptText(input: PurchaseEmail): string {
   const m = input.messages.receipt;
   const r = input.receipt;
+  if (!r) return [m.linkTitle, m.linkNote, m.linkRefund, `${m.view}: ${input.receiptUrl}`].join("\n");
   const date = receiptDateRow(r, m, input.locale);
   return [
     `${m.title}`,
@@ -186,8 +204,8 @@ function footerInput(input: PurchaseEmail) {
 /** The one email a buyer gets after paying: what they bought, how to use it, and the receipt. */
 export function renderPurchaseEmail(input: PurchaseEmail): RenderedEmail {
   const m = input.messages;
-  const test = input.receipt.livemode ? null : m.common.testNotice;
-  const email = input.receipt.buyer.email;
+  const test = input.livemode ? null : m.common.testNotice;
+  const email = input.buyerEmail;
 
   if (input.kind === "code") {
     const c = m.code;
@@ -213,6 +231,7 @@ export function renderPurchaseEmail(input: PurchaseEmail): RenderedEmail {
       paragraph(fill(c.signInNote, { email }), { small: true, muted: true }),
       raw('<div style="height:8px"></div>'),
       receiptCard(input),
+      input.withConsentNote ? paragraph(c.consentNote, { small: true, muted: true }) : null,
     );
     return {
       subject,
@@ -239,6 +258,7 @@ export function renderPurchaseEmail(input: PurchaseEmail): RenderedEmail {
         c.filesNote,
         `${c.cta}: ${input.actionUrl}`,
         receiptText(input),
+        input.withConsentNote ? c.consentNote : null,
         emailFooterText(footerInput(input)),
       ]),
     };
@@ -256,6 +276,7 @@ export function renderPurchaseEmail(input: PurchaseEmail): RenderedEmail {
     paragraph(fill(p.signInNote, { email }), { small: true, muted: true }),
     raw('<div style="height:8px"></div>'),
     receiptCard(input),
+    input.withConsentNote ? paragraph(p.consentNote, { small: true, muted: true }) : null,
   );
   return {
     subject,
@@ -274,6 +295,7 @@ export function renderPurchaseEmail(input: PurchaseEmail): RenderedEmail {
       `${p.stepsTitle}\n1. ${p.step1}\n2. ${p.step2}\n3. ${p.step3}`,
       `${p.cta}: ${input.actionUrl}`,
       receiptText(input),
+      input.withConsentNote ? p.consentNote : null,
       emailFooterText(footerInput(input)),
     ]),
   };
