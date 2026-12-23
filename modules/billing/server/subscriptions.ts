@@ -4,18 +4,20 @@ import type Stripe from "stripe";
 import { ensureAccountForEmail } from "@/modules/auth/server";
 import { optionalEnv, serviceSupabase } from "@/modules/core/server";
 import { DEFAULT_LOCALE, href, type Locale } from "@/modules/i18n";
-import { restoreDisputedCode, stopCodeForPayment } from "@/modules/codes/server";
 import {
+  billedPlanChange,
   codesForInvoice,
   isOpenSubscriptionStatus,
   planFromLookupKey,
   SUBSCRIPTION_PRICES,
   type BillingPeriod,
+  type InvoiceLine,
   type SubscriptionPlan,
 } from "../domain/subscriptions.ts";
 import { returningCustomerParams, sellerCheckoutParams } from "../domain/managed.ts";
 import { APP_TAG } from "./app-tag.ts";
-import { isManagedPayments, isMissing, stripe } from "./stripe.ts";
+import { settleAfterDelivery } from "./settlement.ts";
+import { isBadRequest, isManagedPayments, isMissing, stripe } from "./stripe.ts";
 
 /**
  * Subscriptions Business and Agency on Stripe Billing.
@@ -206,8 +208,9 @@ export async function fulfillSubscriptionCheckout(sessionId: string): Promise<Cu
   let session: Stripe.Checkout.Session;
   try {
     session = await stripe().checkout.sessions.retrieve(sessionId);
-  } catch {
-    return null;
+  } catch (error) {
+    if (isBadRequest(error)) return null;
+    throw error;
   }
   if (session.mode !== "subscription" || session.metadata?.app !== APP_TAG) return null;
   const subscriptionId = typeof session.subscription === "string" ? session.subscription : session.subscription?.id;
@@ -350,15 +353,20 @@ export async function recordPaidInvoice(invoiceId: string, includedCodesPerMonth
     .find((p) => p.type === "payment_intent")?.payment_intent;
   const paymentIntentId = typeof paymentIntent === "string" ? paymentIntent : (paymentIntent?.id ?? null);
 
-  // A plan change that restarted the billing period (e.g. monthly → yearly) bills a new
-  // period from now: the period starts within minutes of the invoice.
-  const periodStart = subscription.currentPeriodStart ? Date.parse(subscription.currentPeriodStart) / 1000 : 0;
+  // The plan and period this invoice charged. The subscription may have moved on since: a late
+  // invoice of a Business month must not count as the Agency year that followed it.
+  const billed = billedPlanChange(await invoiceLines(invoice), invoice.created) ?? {
+    plan: subscription.plan,
+    period: subscription.period,
+    // No price of ours on it: the best that is left is the subscription as it is now.
+    startedNewPeriod: Math.abs(Date.parse(subscription.currentPeriodStart ?? "") / 1000 - invoice.created) < 15 * 60,
+  };
   const codes = codesForInvoice({
     billingReason: invoice.billing_reason,
-    period: subscription.period,
-    codesPerMonth: await includedCodesPerMonth(subscription.plan),
+    period: billed.period,
+    codesPerMonth: await includedCodesPerMonth(billed.plan),
     amountPaid: invoice.amount_paid,
-    startedNewPeriod: Math.abs(periodStart - invoice.created) < 15 * 60,
+    startedNewPeriod: billed.startedNewPeriod,
   });
 
   const inserted = await db
@@ -369,8 +377,8 @@ export async function recordPaidInvoice(invoiceId: string, includedCodesPerMonth
         user_id: owner.data.user_id,
         stripe_invoice_id: invoice.id,
         stripe_payment_intent_id: paymentIntentId,
-        plan: subscription.plan,
-        period: subscription.period,
+        plan: billed.plan,
+        period: billed.period,
         amount_paid: invoice.amount_paid,
         currency: invoice.currency,
         codes_included: codes,
@@ -389,74 +397,50 @@ export async function recordPaidInvoice(invoiceId: string, includedCodesPerMonth
     .eq("stripe_invoice_id", invoice.id)
     .single<{ id: string; user_id: string | null; codes_included: number }>();
   if (row.error || !row.data) throw new Error(`load invoice failed: ${row.error?.message}`);
-  if (row.data.codes_included <= 0) return 0;
+  if (row.data.codes_included > 0) await grantIncludedCodes(db, row.data);
+  // Also for an invoice without codes: its row keeps the status of the payment.
+  const state = await settleAfterDelivery(paymentIntentId);
+  return state === "paid" ? row.data.codes_included : 0;
+}
 
+/** Once per invoice: the unique index credit_ledger_invoice_once refuses a second time. */
+async function grantIncludedCodes(
+  db: ReturnType<typeof serviceSupabase>,
+  invoice: { id: string; user_id: string | null; codes_included: number },
+): Promise<void> {
   const grant = await db.from("credit_ledger").insert({
-    user_id: row.data.user_id,
-    subscription_invoice_id: row.data.id,
-    delta: row.data.codes_included,
+    user_id: invoice.user_id,
+    subscription_invoice_id: invoice.id,
+    delta: invoice.codes_included,
     reason: "subscription_included",
   });
   if (grant.error && grant.error.code !== "23505") throw new Error(`grant included codes failed: ${grant.error.message}`);
-  return row.data.codes_included;
 }
 
-/**
- * A full refund, a chargeback or a won chargeback of a subscription invoice. Returns false
- * if the payment is not a subscription invoice of ours. Unused included credits go away,
- * and only the codes made from that invoice's credits stop (same rule as packs, ADR 0003).
- */
-export async function setInvoiceStatusByPaymentIntent(
-  paymentIntentId: string,
-  status: "refunded" | "disputed" | "paid",
-): Promise<boolean> {
-  const db = serviceSupabase();
-  const { data, error } = await db
-    .from("subscription_invoices")
-    .update({ status })
-    .eq("stripe_payment_intent_id", paymentIntentId)
-    .select("id")
-    .maybeSingle<{ id: string }>();
-  if (error) throw new Error(`update invoice status failed: ${error.message}`);
-  if (!data) return false;
-
-  if (status === "paid") await restoreDisputedInvoiceCredits(data.id);
-  else {
-    const revoke = await db.rpc("billing_revoke_invoice_credits", {
-      p_invoice: data.id,
-      p_reason: status === "refunded" ? "subscription_refunded" : "subscription_disputed",
+/** The invoice's own lines, with the plan each one charged or credited. */
+async function invoiceLines(invoice: Stripe.Invoice): Promise<InvoiceLine[]> {
+  const plans = new Map<string, InvoiceLine["plan"]>();
+  const lines: InvoiceLine[] = [];
+  for (const line of invoice.lines?.data ?? []) {
+    const price = line.pricing?.price_details?.price;
+    const priceId = typeof price === "string" ? price : price?.id;
+    if (!priceId) continue;
+    if (!plans.has(priceId)) plans.set(priceId, await planOfPrice(priceId));
+    lines.push({
+      plan: plans.get(priceId) ?? null,
+      amount: line.amount,
+      proration: line.parent?.subscription_item_details?.proration ?? line.parent?.invoice_item_details?.proration ?? false,
+      start: line.period.start,
     });
-    if (revoke.error) throw new Error(`revoke included codes failed: ${revoke.error.message}`);
   }
-
-  const codes = await db
-    .from("credit_ledger")
-    .select("code_id")
-    .eq("subscription_invoice_id", data.id)
-    .eq("reason", "code_created")
-    .returns<{ code_id: string | null }[]>();
-  if (codes.error) throw new Error(`list invoice codes failed: ${codes.error.message}`);
-  for (const { code_id } of codes.data ?? []) {
-    if (!code_id) continue;
-    if (status === "paid") await restoreDisputedCode(code_id);
-    else await stopCodeForPayment(code_id, status);
-  }
-  return true;
+  return lines;
 }
 
-async function restoreDisputedInvoiceCredits(invoiceRowId: string): Promise<void> {
-  const db = serviceSupabase();
-  const { data, error } = await db
-    .from("credit_ledger")
-    .select("user_id, delta")
-    .eq("subscription_invoice_id", invoiceRowId)
-    .in("reason", ["subscription_disputed", "dispute_won"])
-    .returns<{ user_id: string | null; delta: number }[]>();
-  if (error) throw new Error(`read dispute credits failed: ${error.message}`);
-  const owed = -(data ?? []).reduce((sum, r) => sum + r.delta, 0);
-  if (owed <= 0) return;
-  const insert = await db
-    .from("credit_ledger")
-    .insert({ user_id: data?.[0]?.user_id ?? null, subscription_invoice_id: invoiceRowId, delta: owed, reason: "dispute_won" });
-  if (insert.error) throw new Error(`restore included codes failed: ${insert.error.message}`);
+async function planOfPrice(priceId: string): Promise<InvoiceLine["plan"]> {
+  try {
+    return planFromLookupKey((await stripe().prices.retrieve(priceId)).lookup_key);
+  } catch (error) {
+    if (isMissing(error)) return null;
+    throw error;
+  }
 }

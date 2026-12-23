@@ -82,6 +82,8 @@ const fr = {
     "again": "Vérifier à nouveau",
     "missing": "Paiement introuvable",
     "missingBody": "Si vous avez payé, votre code est en sécurité. Connectez-vous avec l’adresse utilisée pour payer.",
+    "gone": "Cette page n’affiche plus le code",
+    "goneBody": "Le code a peut-être été transféré vers un autre compte, ou il a été arrêté parce que le paiement a été remboursé ou contesté, ou parce que le code est en cours de vérification. Connectez-vous pour voir vos codes et vos reçus.",
     "signIn": "Se connecter",
     "paid": "Payé. Merci !",
     "ready": "Votre QR code permanent est prêt",

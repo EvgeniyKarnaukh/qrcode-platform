@@ -57,6 +57,8 @@ A Stripe webhook failure alerts once per event (attempts in its first 15 minutes
 - Stripe → Developers → Webhooks → our endpoint → failed events → *Resend* after
   the fix (handling is idempotent). A paid customer without a code: the done page and the webhook both
   fulfil; resending the event is safe.
+- **Refund or dispute not applied:** resend any `charge.refunded` or `charge.dispute.*` event of that payment. We read the
+  payment's current state from Stripe, so an old event is as good as a new one.
 - **Sign-in emails not arriving:** Resend → Logs; Supabase → Auth → SMTP settings (Resend SMTP).
 
 ## S3: degraded

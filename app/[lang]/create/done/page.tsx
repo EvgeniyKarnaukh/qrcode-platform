@@ -7,7 +7,7 @@ import { format, formatParts } from "@/modules/i18n";
 import siteMessages from "@/messages/site";
 import generatorMessages from "@/messages/generator";
 import { getHref, getMessages } from "@/modules/i18n/server";
-import { fulfillCheckoutSession, sendPurchaseConfirmation } from "@/modules/billing/server";
+import { checkoutResult, sendPurchaseConfirmation } from "@/modules/billing/server";
 import { shortLinkPartsFor } from "@/modules/codes/server";
 import { conversionValue } from "@/modules/consent";
 import { PurchaseConversion } from "@/app/_components/consent/conversion";
@@ -42,7 +42,7 @@ async function Result({ searchParams }: { searchParams: PageProps<"/[lang]/creat
   const t = copy.doneUi;
   const { session_id } = await searchParams;
   const sessionId = typeof session_id === "string" ? session_id : "";
-  const result = sessionId ? await fulfillCheckoutSession(sessionId) : { state: "not-found" as const };
+  const result = sessionId ? await checkoutResult(sessionId) : { state: "not-found" as const };
   if (result.state === "paid" || result.state === "paid-pack") {
     // Fallback for the webhook (previews have none): sends the confirmation once, after the page is out.
     const origin = await requestOrigin();
@@ -68,11 +68,12 @@ async function Result({ searchParams }: { searchParams: PageProps<"/[lang]/creat
   // A pack has its own result page; packs never send buyers here, but an old link might.
   if (result.state === "paid-pack") redirect(`${(await getHref())("/packs/done")}?session_id=${encodeURIComponent(sessionId)}`);
 
-  if (result.state === "not-found") {
+  if (result.state === "not-found" || result.state === "unavailable") {
+    const gone = result.state === "unavailable";
     return (
-      <div className="flex flex-col gap-4">
-        <h1 className="font-display text-4xl font-semibold">{t.missing}</h1>
-        <p className="text-muted">{t.missingBody}</p>
+      <div className="flex flex-col gap-4" data-testid={gone ? "done-unavailable" : "done-missing"}>
+        <h1 className="font-display text-4xl font-semibold">{gone ? t.gone : t.missing}</h1>
+        <p className="text-muted">{gone ? t.goneBody : t.missingBody}</p>
         <Link href={to("/login")} className={buttonPrimary} data-testid="done-sign-in">
           {t.signIn}
         </Link>

@@ -82,6 +82,8 @@ const pl = {
     again: "Sprawdź ponownie",
     missing: "Nie udało się znaleźć tej płatności",
     missingBody: "Jeśli płatność została wykonana, kod jest bezpieczny. Zaloguj się adresem e-mail użytym przy płatności, aby go zobaczyć.",
+    gone: "Ta strona nie pokazuje już tego kodu",
+    goneBody: "Kod mógł zostać przeniesiony na inne konto albo został zatrzymany, ponieważ płatność zwrócono lub zakwestionowano albo kod jest właśnie sprawdzany. Zaloguj się, aby zobaczyć swoje kody i potwierdzenia.",
     signIn: "Zaloguj się",
     paid: "Zapłacono. Dziękujemy!",
     ready: "Twój stały kod QR jest gotowy",

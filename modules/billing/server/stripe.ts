@@ -19,6 +19,9 @@ export const isManagedPayments = () => isManagedValue(optionalEnv("STRIPE_MANAGE
 export const isMissing = (error: unknown) =>
   error instanceof Stripe.errors.StripeInvalidRequestError && error.code === "resource_missing";
 
+/** Stripe will never accept this request: a made-up or foreign id, not an outage worth a retry. */
+export const isBadRequest = (error: unknown) => error instanceof Stripe.errors.StripeInvalidRequestError;
+
 /**
  * End-to-end tests point Stripe at a local fake (e2e/fake-stripe.mjs) with STRIPE_API_BASE.
  * Ignored with a live key, so production can never be redirected.

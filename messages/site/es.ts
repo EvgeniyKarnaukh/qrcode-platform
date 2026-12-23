@@ -82,6 +82,8 @@ const es = {
     "again": "Comprobar de nuevo",
     "missing": "No hemos encontrado este pago",
     "missingBody": "Si ha pagado, su código está a salvo. Inicie sesión con el correo que utilizó al pagar para verlo.",
+    "gone": "Esta página ya no muestra el código",
+    "goneBody": "Es posible que el código se haya transferido a otra cuenta, o que se haya detenido porque el pago se reembolsó o se disputó, o porque el código está en revisión. Inicie sesión para ver sus códigos y recibos.",
     "signIn": "Iniciar sesión",
     "paid": "Pagado. ¡Gracias!",
     "ready": "Su código QR permanente está listo",

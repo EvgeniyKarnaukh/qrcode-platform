@@ -82,6 +82,8 @@ const de = {
     "again": "Erneut prüfen",
     "missing": "Zahlung nicht gefunden",
     "missingBody": "Wenn Sie bezahlt haben, ist Ihr Code sicher. Melden Sie sich mit der E-Mail-Adresse vom Kauf an.",
+    "gone": "Diese Seite zeigt den Code nicht mehr",
+    "goneBody": "Der Code wurde vielleicht an ein anderes Konto übertragen, oder er wurde gestoppt, weil die Zahlung erstattet oder angefochten wurde oder weil der Code gerade geprüft wird. Melden Sie sich an, um Ihre Codes und Belege zu sehen.",
     "signIn": "Anmelden",
     "paid": "Bezahlt. Vielen Dank!",
     "ready": "Ihr dauerhafter QR-Code ist bereit",

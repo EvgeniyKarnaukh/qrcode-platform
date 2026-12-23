@@ -82,6 +82,8 @@ const en = {
     "again": "Check again",
     "missing": "We could not find this payment",
     "missingBody": "If you paid, your code is safe. Sign in with the email you paid with to see it.",
+    "gone": "This page no longer shows the code",
+    "goneBody": "The code may have moved to another account, or it was stopped because the payment was refunded or disputed or because the code is under review. Sign in to see your codes and receipts.",
     "signIn": "Sign in",
     "paid": "Paid. Thank you!",
     "ready": "Your permanent QR code is ready",

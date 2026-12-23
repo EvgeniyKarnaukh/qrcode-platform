@@ -82,6 +82,8 @@ const pt = {
     again: "Verificar de novo",
     missing: "Não encontrámos este pagamento",
     missingBody: "Se pagou, o seu código está seguro. Inicie sessão com o email usado no pagamento para o ver.",
+    gone: "Esta página já não mostra o código",
+    goneBody: "O código pode ter sido transferido para outra conta, ou foi parado porque o pagamento foi reembolsado ou contestado, ou porque o código está em análise. Inicie sessão para ver os seus códigos e recibos.",
     signIn: "Iniciar sessão",
     paid: "Pago. Obrigado!",
     ready: "O seu código QR permanente está pronto",

@@ -1,5 +1,7 @@
 import "server-only";
+import { createHash } from "node:crypto";
 import { serviceSupabase } from "@/modules/core/server";
+import { creditsToRestore, type DisputeEntry } from "../domain/restoration.ts";
 
 /**
  * Code credits from packs. The ledger (table credit_ledger) is append-only and every
@@ -55,20 +57,28 @@ export async function codeIdsPaidWithCredits(userId: string, among: string[]): P
 
 const PAGE = 1000;
 
-/** Codes made from the credits of one pack order or invoice. */
-export async function codeIdsFromPack(orderId: string): Promise<string[]> {
+/** What paid for credits: a pack order (or a bank invoice, which is an order too) or a subscription invoice. */
+export type CreditSource = { order_id: string } | { subscription_invoice_id: string };
+
+const sourceColumn = (source: CreditSource): [string, string] =>
+  "order_id" in source ? ["order_id", source.order_id] : ["subscription_invoice_id", source.subscription_invoice_id];
+
+/** Codes made from the credits of one purchase. */
+export async function codeIdsPaidFrom(source: CreditSource): Promise<string[]> {
   const ids: string[] = [];
   // The API returns at most 1,000 rows at a time, and an invoice can cover more codes than that.
   for (let from = 0; ; from += PAGE) {
     const { data, error } = await serviceSupabase()
       .from("credit_ledger")
       .select("code_id")
-      .eq("order_id", orderId)
+      .eq(...sourceColumn(source))
       .eq("reason", "code_created")
       .order("id")
       .range(from, from + PAGE - 1)
+      // While a page renders, React answers a repeated GET with the first response. A signal opts out.
+      .abortSignal(new AbortController().signal)
       .returns<{ code_id: string | null }[]>();
-    if (error) throw new Error(`list pack codes failed: ${error.message}`);
+    if (error) throw new Error(`list codes of a purchase failed: ${error.message}`);
     ids.push(...(data ?? []).flatMap((r) => (r.code_id ? [r.code_id] : [])));
     if ((data ?? []).length < PAGE) return ids;
   }
@@ -80,20 +90,48 @@ export async function revokePackCredits(orderId: string, reason: "pack_refunded"
   if (error) throw new Error(`revoke credits failed: ${error.message}`);
 }
 
-/** A chargeback we won: give back exactly the credits the dispute took. */
-export async function restoreDisputedPackCredits(orderId: string): Promise<void> {
+/** Full refund or chargeback of a subscription invoice: its unused included codes go away. */
+export async function revokeInvoiceCredits(
+  invoiceId: string,
+  reason: "subscription_refunded" | "subscription_disputed",
+): Promise<void> {
+  const { error } = await serviceSupabase().rpc("billing_revoke_invoice_credits", { p_invoice: invoiceId, p_reason: reason });
+  if (error) throw new Error(`revoke included codes failed: ${error.message}`);
+}
+
+/**
+ * A chargeback we won: give back exactly the credits the dispute took. Safe to call any number of
+ * times, also at the same moment: the id of the new entry follows from the entry that took the
+ * credits, so the database accepts it once.
+ */
+export async function restoreDisputedCredits(source: CreditSource): Promise<void> {
   const db = serviceSupabase();
   const { data, error } = await db
     .from("credit_ledger")
-    .select("user_id, delta, reason")
-    .eq("order_id", orderId)
-    .in("reason", ["pack_disputed", "dispute_won"])
-    .returns<{ user_id: string | null; delta: number; reason: string }[]>();
+    .select("id, user_id, delta, reason")
+    .eq(...sourceColumn(source))
+    .in("reason", ["pack_disputed", "subscription_disputed", "dispute_won"])
+    .order("created_at")
+    .order("id")
+    .abortSignal(new AbortController().signal)
+    .returns<(DisputeEntry & { user_id: string | null })[]>();
   if (error) throw new Error(`read dispute credits failed: ${error.message}`);
-  const owed = -(data ?? []).reduce((sum, r) => sum + r.delta, 0);
-  if (owed <= 0) return;
-  const insert = await db
-    .from("credit_ledger")
-    .insert({ user_id: data?.[0]?.user_id ?? null, order_id: orderId, delta: owed, reason: "dispute_won" });
-  if (insert.error) throw new Error(`restore credits failed: ${insert.error.message}`);
+  const entries = data ?? [];
+  for (const { takenBy, delta } of creditsToRestore(entries)) {
+    const insert = await db.from("credit_ledger").insert({
+      id: restorationId(takenBy),
+      user_id: entries.find((entry) => entry.id === takenBy)?.user_id ?? null,
+      ...source,
+      delta,
+      reason: "dispute_won",
+    });
+    if (insert.error && insert.error.code !== "23505") throw new Error(`restore credits failed: ${insert.error.message}`);
+  }
+}
+
+/** A UUID that is always the same for one ledger entry. */
+function restorationId(entryId: string): string {
+  const hex = createHash("sha256").update(`dispute_won:${entryId}`).digest("hex");
+  // Version 8: a UUID with our own content.
+  return [hex.slice(0, 8), hex.slice(8, 12), `8${hex.slice(13, 16)}`, `8${hex.slice(17, 20)}`, hex.slice(20, 32)].join("-");
 }

@@ -280,8 +280,10 @@ export async function unfinishedBatchCodeIds(): Promise<string[]> {
   }
 }
 
+/** Throws when Supabase cannot answer, like getCodeBySlug. */
 export async function getCodeById(id: string): Promise<Code | null> {
-  const { data } = await serviceSupabase().from("codes").select(COLUMNS).eq("id", id).maybeSingle<CodeRow>();
+  const { data, error } = await serviceSupabase().from("codes").select(COLUMNS).eq("id", id).maybeSingle<CodeRow>();
+  if (error) throw new Error(`read code failed: ${error.message}`);
   return data ? fromRow(data) : null;
 }
 
@@ -380,15 +382,16 @@ export async function stopCodeForPayment(codeId: string, status: "refunded" | "d
   if (data) await syncEdge(fromRow(data));
 }
 
-/** A dispute won by us turns the code back on. */
+/** A dispute won by us turns the code back on. Throws if that failed, so the webhook is retried. */
 export async function restoreDisputedCode(codeId: string): Promise<void> {
-  const { data } = await serviceSupabase()
+  const { data, error } = await serviceSupabase()
     .from("codes")
     .update({ status: "active" })
     .eq("id", codeId)
     .eq("status", "disputed")
     .select(COLUMNS)
     .maybeSingle<CodeRow>();
+  if (error) throw new Error(`restore code failed: ${error.message}`);
   if (data) await syncEdge(fromRow(data));
 }
 

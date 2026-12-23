@@ -82,6 +82,8 @@ const tr = {
     again: "Tekrar kontrol et",
     missing: "Bu ödemeyi bulamadık",
     missingBody: "Ödeme yaptıysanız kodunuz güvende. Görmek için ödeme yaptığınız e-posta adresiyle giriş yapın.",
+    gone: "Bu sayfa kodu artık göstermiyor",
+    goneBody: "Kod başka bir hesaba aktarılmış olabilir ya da ödeme iade edildiği veya ödemeye itiraz edildiği için ya da kod incelendiği için durdurulmuş olabilir. Kodlarınızı ve makbuzlarınızı görmek için giriş yapın.",
     signIn: "Giriş yap",
     paid: "Ödendi. Teşekkürler!",
     ready: "Kalıcı QR kodunuz hazır",
