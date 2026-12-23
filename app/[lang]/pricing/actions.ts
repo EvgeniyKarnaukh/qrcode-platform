@@ -45,6 +45,9 @@ export async function joinWaitlistAction(_prev: WaitlistState, form: FormData): 
 export type SubscriptionState = { error?: "plan" | "consent" | "checkout-failed" };
 export type SubscriptionPaths = { successPath: string; cancelPath: string };
 
+const SUCCESS_PATH = "/pricing/done";
+const CANCEL_PATH = "/pricing?canceled=1";
+
 export async function subscribeAction(paths: SubscriptionPaths, _prev: SubscriptionState, form: FormData): Promise<SubscriptionState> {
   const plan = form.get("plan");
   const period = form.get("period");
@@ -52,9 +55,8 @@ export async function subscribeAction(paths: SubscriptionPaths, _prev: Subscript
   if (form.get("consent") !== "on") return { error: "consent" };
   // Bound paths come from getHref() on the page; accept only the two known routes
   // in one registered language, never a visitor-supplied external return URL.
-  if (!LOCALES.some((locale) => paths?.successPath === href(locale, "/pricing/done") && paths?.cancelPath === href(locale, "/pricing?canceled=1"))) {
-    return { error: "plan" };
-  }
+  const locale = LOCALES.find((l) => paths?.successPath === href(l, SUCCESS_PATH) && paths?.cancelPath === href(l, CANCEL_PATH));
+  if (!locale) return { error: "plan" };
   let url: string;
   try {
     const result = await startSubscriptionCheckout({
@@ -62,8 +64,10 @@ export async function subscribeAction(paths: SubscriptionPaths, _prev: Subscript
       siteOrigin: await requestOrigin(),
       user: await getCurrentUser(),
       consent: { termsVersion: site.termsVersion, acceptedAt: new Date().toISOString() },
-      successPath: paths.successPath,
-      cancelPath: paths.cancelPath,
+      // The payment page, the way back and the renewal reminder are all in the page's language.
+      locale,
+      successPath: SUCCESS_PATH,
+      cancelPath: CANCEL_PATH,
     });
     url = result.url;
   } catch (error) {
