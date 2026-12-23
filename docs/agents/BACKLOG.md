@@ -38,7 +38,7 @@ How to read it:
 | L-04 | Public API v1: keys, limits, docs, scan webhooks | claude | done | L-01, L-03 | 26 Dec | #28 |
 | L-05 | Paid dynamic codes of every type (vCard, text, etc. via hosted page) | claude | done | — | 24 Dec | #29 |
 | L-06 | Language prefix in Stripe return URLs and dashboard links | claude | done | C-02 | 23 Dec | #35 |
-| L-07 | Logos and print files in Cloudflare R2 | claude | done (production R2_BUCKET: founder) | C-15, founder: R2 bucket | 29 Dec | #68 |
+| L-07 | Logos and print files in Cloudflare R2 | claude | done (live on staging bucket; production bucket lifetimeqr-files (EU) created by founder 23 Dec; switch is in L-12) | C-15 | 29 Dec | #68 |
 | L-08 | Monitoring, alerts, incident runbook | claude | done | — | 24 Dec | #30 |
 | L-09 | Codex rules: honest statuses, analytics switch, ltqr.net handover plan | claude | done | — | 26 Dec | #32 |
 | L-10 | Legal texts for subscriptions, cookies, DPA; one support promise | claude | done | founder: wording | 26 Dec | #31 |
@@ -369,6 +369,12 @@ How to read it:
 - **L-10 legal and support promise** — `app/[lang]/terms|privacy|refund-policy|support`, `messages/support`, `messages/codex` (support line).
 - **L-11 security and load** — review across modules, staging Worker only.
 - **L-12 production switch** — env, Supabase, Stripe live, regression, go/no-go report.
+  - R2 step (with the switch to the production database): in Vercel Production set `R2_BUCKET` from
+    `lifetimeqr-files-staging` to `lifetimeqr-files`, add `R2_ENDPOINT` = the bucket's EU S3 endpoint
+    (`https://<account id>.eu.r2.cloudflarestorage.com`, shown in the bucket settings), redeploy. Apply
+    migration `logo_files` to the production database. Then: `/api/health` shows files "ok"; run
+    `/api/cron/files` once with a logo saved; `logo_files.r2_bucket` says `lifetimeqr-files`. The current
+    Cloudflare token is not yet tested on the EU bucket; if it fails, logos keep working from the database.
 - **L-13 custom domain** — Cloudflare for SaaS, `workers/redirect`.
 - **L-14 prerender clock bug** — `modules/auth/server/session.ts`: production logs show "unstable value
   Date.now() while prerendering" on /dashboard, /dashboard/bulk, /dashboard/receipts,
