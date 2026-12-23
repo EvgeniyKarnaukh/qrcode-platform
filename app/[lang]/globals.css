@@ -10,7 +10,7 @@
   --color-ink-soft: #2c4857;
   --color-muted: #435c69;
   --color-line: #d5e6e3;
-  --color-line-strong: #b3cfca;
+  --color-line-strong: #64817d;
   --color-evergreen: #0b6b66;
   --color-evergreen-deep: #08504c;
   --color-evergreen-ink: #143f3d;
@@ -28,6 +28,7 @@
 
 html {
   color-scheme: light;
+  scroll-padding-bottom: var(--cookie-banner-clearance, 0px);
 }
 
 body {
@@ -36,6 +37,7 @@ body {
   font-family: var(--font-sans);
   font-size: 16px;
   line-height: 1.5;
+  padding-bottom: var(--cookie-banner-clearance, 0px);
 }
 
 :focus-visible {

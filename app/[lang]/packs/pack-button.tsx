@@ -34,9 +34,10 @@ export function PackButton({
         <input
           type="checkbox"
           name="consent"
+          data-testid={`pack-consent-${sku}`}
           required
           aria-invalid={state.error === "consent"}
-          aria-describedby={errorId}
+          aria-describedby={state.error ? errorId : undefined}
           className="mt-0.5 size-5 flex-none accent-evergreen"
         />
         <span>
@@ -54,7 +55,7 @@ export function PackButton({
           })}
         </span>
       </label>
-      <button type="submit" disabled={pending} className={buttonPrimary}>
+      <button type="submit" data-testid={`pack-checkout-${sku}`} disabled={pending} className={buttonPrimary}>
         {pending ? t.opening : label}
       </button>
       {state.error ? (

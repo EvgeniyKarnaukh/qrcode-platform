@@ -176,7 +176,7 @@ export function CodeStylePanel({
       ) : null}
 
       <details className="border-t border-line pt-4">
-        <summary className="min-h-7 cursor-pointer font-medium">{t.moreSettings}</summary>
+        <summary data-testid="style-more-settings" className="min-h-7 cursor-pointer font-medium">{t.moreSettings}</summary>
         <div className="mt-4 flex flex-col gap-6">
           <fieldset className="flex flex-col gap-3">
             <legend className="mb-2 text-sm font-medium">{t.colours}</legend>
@@ -184,6 +184,7 @@ export function CodeStylePanel({
               <label className="flex min-h-11 items-center gap-3 text-[15px]">
                 <input
                   type="color"
+                  data-testid="style-foreground"
                   value={style.foreground.toLowerCase()}
                   onChange={(event) => set({ foreground: event.target.value.toUpperCase() })}
                   className="h-11 w-14 cursor-pointer rounded-lg border border-line-strong bg-surface p-1"

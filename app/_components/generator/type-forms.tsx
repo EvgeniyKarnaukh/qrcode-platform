@@ -180,12 +180,14 @@ export function TypeForm({
         <>
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
             <TextInput
+              testId="contact-firstName"
               label={f.firstName.label}
               autoComplete="given-name"
               value={c.firstName}
               onChange={(firstName) => setContact({ firstName })}
             />
             <TextInput
+              testId="contact-lastName"
               label={f.lastName.label}
               autoComplete="family-name"
               value={c.lastName}
@@ -193,6 +195,7 @@ export function TypeForm({
             />
           </div>
           <TextInput
+            testId="contact-contactPhone"
             label={f.contactPhone.label}
             type="tel"
             autoComplete="tel"
@@ -202,6 +205,7 @@ export function TypeForm({
             error={errorFor("phone-invalid")}
           />
           <TextInput
+            testId="contact-contactEmail"
             label={f.contactEmail.label}
             type="email"
             autoComplete="email"
@@ -211,12 +215,14 @@ export function TypeForm({
           />
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
             <TextInput
+              testId="contact-company"
               label={f.company.label}
               autoComplete="organization"
               value={c.company}
               onChange={(company) => setContact({ company })}
             />
             <TextInput
+              testId="contact-contactWebsite"
               label={f.contactWebsite.label}
               type="url"
               autoComplete="url"

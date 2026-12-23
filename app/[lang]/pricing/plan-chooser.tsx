@@ -203,13 +203,13 @@ function SubscriptionForm({
       <input type="hidden" name="period" value={period} />
       <label className="flex items-start gap-3 text-[15px] leading-snug text-ink-soft">
         <input type="checkbox" name="consent" required data-testid={`subscription-consent-${plan}`}
-          aria-invalid={state.error === "consent"} className="mt-0.5 size-5 flex-none accent-evergreen" />
+          aria-invalid={state.error === "consent"} aria-describedby={state.error ? `subscription-error-${plan}` : undefined} className="mt-0.5 size-5 flex-none accent-evergreen" />
         <span>{formatParts(t.consent, {
           terms: <Link key="terms" href={termsHref} className="text-evergreen-deep underline underline-offset-4">{t.terms}</Link>,
           refund: <Link key="refund" href={refundHref} className="text-evergreen-deep underline underline-offset-4">{t.refund}</Link>,
         })}</span>
       </label>
-      {state.error && <p role="alert" data-testid={`subscription-error-${plan}`} className="text-sm text-alert">{t.errors[state.error]}</p>}
+      {state.error && <p role="alert" id={`subscription-error-${plan}`} data-testid={`subscription-error-${plan}`} className="text-sm text-alert">{t.errors[state.error]}</p>}
       <button type="submit" data-testid={`subscribe-${plan}`} disabled={pending} className={buttonPrimary}>
         {pending ? t.opening : t.subscribe}
       </button>

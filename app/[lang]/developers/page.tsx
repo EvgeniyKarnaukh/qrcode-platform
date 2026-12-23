@@ -22,7 +22,7 @@ const ENDPOINTS = [
 
 function Code({ children }: { children: string }) {
   return (
-    <pre className="overflow-x-auto rounded-control border border-line bg-surface p-4 font-mono text-[13px] leading-relaxed">
+    <pre tabIndex={0} className="overflow-x-auto rounded-control border border-line bg-surface p-4 font-mono text-[13px] leading-relaxed">
       <code>{children}</code>
     </pre>
   );
