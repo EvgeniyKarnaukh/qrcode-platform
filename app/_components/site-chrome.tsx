@@ -52,7 +52,7 @@ export async function SiteHeader({ children, legal = false }: { children?: React
           <LogoMark />
           <span className="font-display text-lg font-semibold">{site.brandName}</span>
         </Link>
-        {children ? <div className="order-last -mx-2 flex flex-wrap items-center sm:order-none sm:mx-0 sm:gap-2">{children}</div> : null}
+        {children ? <div className="order-last -mx-2 flex basis-[calc(100%+1rem)] flex-wrap items-center lg:order-none lg:mx-0 lg:basis-auto xl:gap-2">{children}</div> : null}
         <LanguageSwitcher locale={locale} label={t.language} options={languageOptions} />
       </nav>
       {legal && locale !== "en" ? <p className="mx-auto max-w-[1200px] px-6 pb-3 text-sm text-muted">{t.legalNotice}</p> : null}
