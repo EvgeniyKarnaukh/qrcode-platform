@@ -73,7 +73,7 @@ const de = {
     errorsTitle: "Fehler",
     errorsText: "Fehler werden mit HTTP-Statuscodes und einem JSON-Body { error: { code, message } } ausgegeben. Codes: unauthorized (401), plan_required (403), not_found (404), invalid_request (400), not_enough_credits (402), conflict oder idempotency_conflict (409), unsafe_destination (422), rate_limited (429), server_error (500).",
     webhooksTitle: "Scan-Webhooks",
-    webhooksText: "Fügen Sie im Dashboard eine HTTPS-Adresse hinzu. Täglich nach 01:30 UTC senden wir ein scans.daily-Ereignis mit den Scan-Zahlen des Vortags pro Code. Jede Anfrage enthält den Header Ltqr-Signature: t=<unix time>,v1=<hex HMAC-SHA256 of \"t.body\" with your secret>. Lehnen Sie Anfragen ab, die älter als 5 Minuten sind. Eine Adresse, die 7 Tage in Folge nicht erreichbar ist oder fehlschlägt, wird deaktiviert. Aktivieren Sie sie im Dashboard wieder.",
+    webhooksText: "Fügen Sie im Dashboard eine HTTPS-Adresse hinzu. Täglich nach 01:30 UTC senden wir ein scans.daily-Ereignis mit den Scan-Zahlen des Vortags pro Code. Jede Anfrage enthält den Header Ltqr-Signature: t=<Unix-Zeitstempel>,v1=<HMAC-SHA256 von \"t.body\" mit Ihrem geheimen Schlüssel, hexadezimal>. Lehnen Sie Anfragen ab, die älter als 5 Minuten sind. Eine Adresse, die 7 Tage in Folge nicht erreichbar ist oder fehlschlägt, wird deaktiviert. Aktivieren Sie sie im Dashboard wieder.",
     verifyTitle: "Signatur prüfen (Node.js)",
     openapi: "OpenAPI-3.1-Beschreibung",
     cta: "Agency-Tarif wählen",

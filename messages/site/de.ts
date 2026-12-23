@@ -41,7 +41,7 @@ const de = {
     "subA": "Ja. Ein dauerhafter Code wird einmal bezahlt. Teams können einen Monatstarif mit zusätzlichen Funktionen wählen.",
     "moveQ": "Kann ich meinen kostenlosen Code dauerhaft machen?",
     "moveA": "Ein kostenloser Code enthält den Link selbst und ist daher nicht bearbeitbar. Für einen dauerhaften Code drucken Sie ein neues Bild.",
-    "footerTag": "Statische Codes funktionieren ohne uns. Keine Anmeldung nötig."
+    "footerTag": "Kostenlose statische Codes funktionieren ohne uns. Keine Anmeldung nötig."
   },
   "create": {
     "canceled": "Die Zahlung wurde abgebrochen, es wurde nichts abgebucht. Ihre Angaben stehen noch im Formular. Sie können weitermachen, wenn Sie so weit sind.",
@@ -51,7 +51,7 @@ const de = {
     "createPromise": "Ihr QR-Code funktioniert für immer. Auch wenn Sie uns nichts mehr bezahlen.",
     "createEdit": "Link nach dem Drucken beliebig oft ändern",
     "createNoSub": "Kein Abo, keine Verlängerung, kein Ablaufdatum",
-    "createDownload": "PNG, SVG und PDF direkt nach der Zahlung herunterladen",
+    "createDownload": "PNG, SVG und PDF für den Druck direkt nach der Zahlung herunterladen",
     "createManage": "Mit Ihrer E-Mail im Dashboard verwalten"
   },
   "formUi": {

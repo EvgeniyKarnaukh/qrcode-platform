@@ -29,7 +29,7 @@ const es = {
   noTags: "Sin etiquetas",
   save: "Guardar organización",
   saved: "Guardado.",
-  duplicate: "Ya existe una carpeta o etiqueta con ese nombre.",
+  duplicate: "Ya existe una carpeta o etiqueta del mismo tipo con ese nombre.",
   failed: "No se ha podido guardar. Actualice la página e inténtelo de nuevo.",
   invalid: "Revise los campos e inténtelo de nuevo.",
   forbidden: "No tiene permiso para modificar estas carpetas y etiquetas.",

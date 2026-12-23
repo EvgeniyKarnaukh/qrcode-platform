@@ -10,7 +10,7 @@ const es = {
   page: {
     metaTitle: "Las 10 reglas de los códigos QR honestos | Lifetime QR Code",
     metaDescription:
-      "Diez reglas públicas que seguimos, cada una con su estado real: códigos que nunca se apagan, sin pruebas ocultas, datos exportables y soporte de una persona.",
+      "Diez reglas públicas que seguimos, cada una con su estado real: códigos que nunca se apagan, sin periodos de prueba ocultos, datos exportables y soporte de una persona.",
     eyebrow: "Nuestro código de conducta, versión 1.0",
     title: "Las 10 reglas de los códigos QR honestos",
     lead: "No existe una norma común para las empresas de códigos QR. Por eso escribimos nuestras propias reglas y las hicimos públicas. Cada una indica con honestidad si ya se cumple y qué falta por hacer.",
@@ -49,7 +49,7 @@ const es = {
       next: "",
     },
     noHiddenTrials: {
-      title: "Sin pruebas ocultas",
+      title: "Sin periodos de prueba ocultos",
       text: "Ve el precio antes de crear un código. Nada se convierte en un plan de pago sin su consentimiento.",
       now: "Todos los precios se muestran antes de crear un código, y un código permanente se paga una sola vez.",
       next: "",

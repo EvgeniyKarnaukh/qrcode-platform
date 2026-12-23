@@ -113,11 +113,11 @@ const es = {
   },
   "/support": {
     title: "Ayuda y soporte para códigos QR | Lifetime QR Code",
-    description: "Ayuda con códigos QR gratis y de pago, inicio de sesión, compras, facturación y problemas técnicos.",
+    description: "Ayuda con códigos QR gratis y de pago, inicio de sesión, compras, facturación y problemas técnicos. Contacte con el equipo de Lifetime QR Code.",
   },
   "/terms": {
     title: "Términos del servicio | Lifetime QR Code",
-    description: "Los términos en inglés, que son los vinculantes, para códigos QR, paquetes, planes y API, con nuestra promesa sobre los códigos pagados.",
+    description: "Términos vinculantes en inglés: códigos QR gratis y permanentes, paquetes, planes y uso de la API, incluida nuestra promesa para códigos pagados.",
   },
   "/refund-policy": {
     title: "Política de reembolso | Lifetime QR Code",
@@ -125,7 +125,7 @@ const es = {
   },
   "/privacy": {
     title: "Política de privacidad | Lifetime QR Code",
-    description: "Qué datos de cuenta y de escaneos guardamos, las cookies y sus derechos. El texto está en inglés.",
+    description: "Lea la política de privacidad en inglés para saber qué datos de cuenta y de escaneos guardamos, cómo funcionan las cookies y cómo ejercer sus derechos.",
   },
   "/dpa": {
     title: "Acuerdo de tratamiento de datos | Lifetime QR Code",
@@ -253,7 +253,7 @@ const es = {
   },
   "/admin/invoices": {
     title: "Administración de códigos QR: facturas",
-    description: "Lista de facturas reservada a la administración.",
+    description: "Lista de facturas para pagos por transferencia bancaria reservada a la administración.",
   },
   "/admin/invoices/[id]": {
     title: "Administración de códigos QR: detalle de factura",

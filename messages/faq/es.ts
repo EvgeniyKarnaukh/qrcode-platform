@@ -31,7 +31,7 @@ const copy = {
         },
         {
           "q": "¿Qué significa «de por vida»?",
-          "a": "Un código permanente no tiene fecha de caducidad ni cuota de renovación. Sigue abriendo su último destino aunque finalice una suscripción o lo archive. Solo un uso abusivo, un reembolso o una disputa de pago pueden detenerlo."
+          "a": "Un código permanente no tiene fecha de caducidad ni cuota de renovación. Sigue abriendo su último destino aunque finalice una suscripción o lo archive. Solo un uso abusivo, un reembolso o una disputa del pago pueden detenerlo."
         },
         {
           "q": "¿Por qué puedo confiar en esa promesa?",
@@ -93,7 +93,7 @@ const copy = {
         },
         {
           "q": "¿Qué datos guardan de quienes escanean?",
-          "a": "Guardamos recuentos diarios agregados por país, dispositivo y sistema operativo, no direcciones IP individuales ni cookies de seguimiento. Excluimos bots y vistas previas de enlaces. Consulte la política de privacidad."
+          "a": "Guardamos recuentos diarios agregados por país y dispositivo o sistema operativo, no direcciones IP individuales ni cookies de seguimiento. Excluimos bots y vistas previas de enlaces. Consulte la política de privacidad."
         },
         {
           "q": "¿Puedo exportar mis códigos y enlaces?",

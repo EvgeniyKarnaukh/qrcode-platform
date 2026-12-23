@@ -25,7 +25,7 @@ const copy = {
       summary: "Pague una sola vez por un código que puede cambiar después de imprimirlo.",
       steps: [
         "Abra el formulario del código permanente y elija el tipo de contenido. Para un sitio web, introduzca un enlace HTTPS seguro.",
-        "Añada un nombre y un diseño si quiere. Lea y acepte los Términos y la entrega inmediata.",
+        "Añada un nombre si quiere y elija un diseño. Lea y acepte los Términos y dé su consentimiento para la entrega inmediata.",
         "Pague de forma segura o use un crédito disponible. Descargue el código e inicie sesión con el correo de la compra para gestionarlo.",
       ],
     },
@@ -60,7 +60,7 @@ const copy = {
       title: "Personalizar el aspecto de un código QR",
       summary: "Ajuste los colores, las formas, el logotipo y el marco sin cambiar el destino.",
       steps: [
-        "En el generador, elija un estilo ya preparado o abra «Más ajustes» para ver todas las opciones.",
+        "En el generador, elija un estilo ya preparado o abra «Más ajustes» para ver opciones individuales.",
         "Mantenga el código oscuro sobre un fondo claro. Añada un logotipo o un marco solo si la vista previa sigue siendo legible.",
         "Para un código permanente que ya tiene, elija «Cambiar diseño» en «Mis códigos», haga los ajustes, guarde y descargue la nueva imagen.",
       ],
@@ -97,7 +97,7 @@ const copy = {
       summary: "Añada a su cuenta créditos para códigos permanentes con un solo pago.",
       steps: [
         "Abra la página de paquetes y elija 10 o 50 códigos.",
-        "Lea el precio y los Términos, acepte la entrega y elija el botón de compra.",
+        "Lea el precio y los Términos, acepte la entrega inmediata y elija el botón de compra.",
         "Complete el pago. Inicie sesión con el correo del pago para ver sus créditos en «Mis códigos». Los créditos no caducan.",
       ],
     },

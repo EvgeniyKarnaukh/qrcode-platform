@@ -1,10 +1,10 @@
 const de = {
   meta: {
-    title: "Support: Antwort von einem Menschen in 2 Werktagen | Lifetime QR Code",
-    description: "Schreiben Sie dem Support von Lifetime QR Code. Ein echter Mensch antwortet innerhalb von 2 Werktagen. Auch schädliche QR-Codes können Sie hier melden.",
+    title: "Support: Antwort von einem Menschen innerhalb von 2 Arbeitstagen | Lifetime QR Code",
+    description: "Schreiben Sie dem Support von Lifetime QR Code. Ein echter Mensch antwortet innerhalb von 2 Arbeitstagen. Auch schädliche QR-Codes können Sie hier melden.",
   },
   title: "Sprechen Sie mit einem Menschen",
-  lead: "Ein echter Mensch liest jede Nachricht und antwortet innerhalb von 2 Werktagen, Montag bis Freitag, irische Zeit. Beim Entwurf einer Antwort kann uns Software helfen, aber ein Mensch prüft und sendet jede Antwort.",
+  lead: "Ein echter Mensch liest jede Nachricht und antwortet innerhalb von 2 Arbeitstagen, Montag bis Freitag, irische Zeit. Beim Entwurf einer Antwort kann uns Software helfen, aber ein Mensch prüft und sendet jede Antwort.",
   write: {
     title: "Schreiben Sie uns",
     text: "Nennen Sie uns den Kurzlink des Codes (er sieht so aus: ltqr.net/ABC123) und die E-Mail-Adresse, mit der Sie ihn gekauft haben. Das erspart Rückfragen.",

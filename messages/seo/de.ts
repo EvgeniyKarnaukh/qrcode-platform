@@ -161,7 +161,7 @@ const de = {
   },
   "/sms-qr-code-generator": {
     title: "Kostenloser SMS-QR-Code-Generator",
-    description: "Erstellen Sie einen kostenlosen QR-Code für eine SMS an Ihre Nummer, auf Wunsch mit fertigem Text.",
+    description: "Erstellen Sie einen kostenlosen QR-Code für eine SMS an eine gewählte Nummer, auf Wunsch mit fertigem Text.",
   },
   "/location-qr-code-generator": {
     title: "Kostenloser Standort-QR-Code-Generator",
@@ -253,7 +253,7 @@ const de = {
   },
   "/admin/invoices": {
     title: "QR-Code-Verwaltung: Rechnungen",
-    description: "Geschützte Verwaltungsübersicht über Rechnungen.",
+    description: "Geschützte Verwaltungsübersicht über Rechnungen für Banküberweisungen.",
   },
   "/admin/invoices/[id]": {
     title: "QR-Code-Verwaltung: Rechnungsdetails",

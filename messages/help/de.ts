@@ -16,7 +16,7 @@ const copy = {
       summary: "Erstellen Sie einen statischen Code ohne Konto und ohne Zahlung.",
       steps: [
         "Öffnen Sie den kostenlosen Generator und wählen Sie, was der Code öffnen soll.",
-        "Füllen Sie die Pflichtfelder aus. Die Vorschau aktualisiert sich beim Tippen.",
+        "Füllen Sie die abgefragten Felder aus. Die Vorschau aktualisiert sich beim Tippen.",
         "Testen Sie den Code mit Ihrem Handy und wählen Sie dann PNG, SVG, PDF oder „Drucken“. Ein statischer Code lässt sich nach dem Druck nicht mehr ändern.",
       ],
     },
@@ -25,7 +25,7 @@ const copy = {
       summary: "Zahlen Sie einmal für einen Code, den Sie nach dem Druck ändern können.",
       steps: [
         "Öffnen Sie das Formular für dauerhafte Codes und wählen Sie den Inhaltstyp. Geben Sie für eine Website einen sicheren HTTPS-Link ein.",
-        "Vergeben Sie auf Wunsch einen Namen und ein Design. Lesen und bestätigen Sie die AGB und die sofortige Lieferung.",
+        "Vergeben Sie auf Wunsch einen Namen und wählen Sie ein Design. Lesen und akzeptieren Sie die AGB und stimmen Sie der sofortigen Lieferung zu.",
         "Bezahlen Sie sicher oder lösen Sie vorhandenes Guthaben ein. Laden Sie den Code herunter und melden Sie sich mit der E-Mail-Adresse vom Kauf an, um ihn zu verwalten.",
       ],
     },
@@ -97,7 +97,7 @@ const copy = {
       summary: "Laden Sie Ihr Konto mit einer Zahlung mit Guthaben für dauerhafte Codes auf.",
       steps: [
         "Öffnen Sie die Seite mit den Paketen und wählen Sie 10 oder 50 Codes.",
-        "Lesen Sie Preis und AGB, stimmen Sie der Lieferung zu und wählen Sie die Kaufschaltfläche.",
+        "Lesen Sie Preis und AGB, stimmen Sie der sofortigen Lieferung zu und wählen Sie die Kaufschaltfläche.",
         "Schließen Sie die Zahlung ab. Melden Sie sich mit der E-Mail-Adresse vom Kauf an, um das Guthaben unter „Meine Codes“ zu sehen. Guthaben verfällt nicht.",
       ],
     },

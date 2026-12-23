@@ -18,7 +18,7 @@ const es = {
       nav: "Sitio web / URL",
       title: "Crear un código QR para un enlace, gratis y sin registro",
       description:
-        "Convierta cualquier enlace en un código QR gratis. Sin registro, sin marca de agua y sin caducidad. En PNG, SVG o PDF listo para imprimir.",
+        "Convierta cualquier enlace en un código QR gratis. Sin registro, sin marca de agua y sin caducidad. Descárguelo en PNG, SVG o PDF listo para imprimir y pruébelo antes de imprimir.",
       h1: "Generador de códigos QR para URL gratis",
       intro: "Pegue un enlace y obtenga un código QR que lo abre. Gratis, sin cuenta, y nunca caduca.",
       steps: [
@@ -145,7 +145,7 @@ const es = {
       nav: "WhatsApp",
       title: "Código QR de WhatsApp: abra un chat con un escaneo",
       description:
-        "Código QR de WhatsApp gratis que abre un chat con su número y un mensaje preparado. Para tiendas, restaurantes y servicios. Sin registro.",
+        "Código QR de WhatsApp gratis que abre un chat con su número y un mensaje preparado. Para tiendas, restaurantes y servicios. Sin registro ni marca de agua.",
       h1: "Generador de códigos QR de WhatsApp gratis",
       intro: "Sus clientes escanean y entran en un chat de WhatsApp con usted, con el mensaje ya escrito.",
       steps: [
@@ -170,7 +170,7 @@ const es = {
       faq: [
         {
           q: "¿Por qué dice que el número no está en WhatsApp?",
-          a: "Use el número internacional completo, con el prefijo del país delante, por ejemplo +34 612 y no solo 612.",
+          a: "Use el número internacional completo, con el prefijo del país y sin el cero inicial del formato local, si lo hay; por ejemplo, +34 612 y no solo 612.",
         },
         {
           q: "¿Puedo cambiar el número más adelante?",
@@ -223,7 +223,7 @@ const es = {
       nav: "Correo electrónico",
       title: "Código QR de correo gratis con asunto y mensaje",
       description:
-        "Código QR gratis que abre un correo nuevo con su dirección, el asunto y el mensaje ya escritos. Para opiniones, reservas y atención al cliente.",
+        "Código QR gratis que abre un correo nuevo con su dirección, el asunto y el mensaje ya escritos. Para opiniones, reservas y atención al cliente. Sin registro.",
       h1: "Generador de códigos QR de correo gratis",
       intro: "Un escaneo abre un correo nuevo a su dirección, con el asunto y el mensaje ya escritos.",
       steps: [
@@ -256,7 +256,7 @@ const es = {
       nav: "Llamada telefónica",
       title: "Código QR para un teléfono: llame con un escaneo",
       description:
-        "Código QR gratis que abre la aplicación Teléfono con su número listo para llamar. Para carteles, vehículos, folletos y escaparates. Sin registro.",
+        "Código QR gratis que abre la aplicación Teléfono con su número listo para llamar. Para carteles, vehículos, folletos y escaparates. Sin registro ni marca de agua, con PDF.",
       h1: "Generador de códigos QR de teléfono gratis",
       intro: "Un escaneo y el teléfono está listo para llamarle. Sin teclear y sin cifras equivocadas.",
       steps: [
@@ -289,7 +289,7 @@ const es = {
       nav: "SMS",
       title: "Código QR para SMS gratis: un mensaje con un escaneo",
       description:
-        "Código QR para SMS gratis que abre un mensaje con su número y el texto ya escritos. Para altas, votaciones, palabras clave y atención al cliente.",
+        "Código QR para SMS gratis que abre un mensaje con su número y el texto ya escritos. Para altas, votaciones, palabras clave y atención al cliente. No hace falta registrarse.",
       h1: "Generador de códigos QR para SMS gratis",
       intro: "Un escaneo y hay un SMS para usted listo para enviar, con el texto ya escrito.",
       steps: [
@@ -359,7 +359,7 @@ const es = {
       kind: "website",
       group: "use",
       nav: "Código QR dinámico",
-      title: "Código QR dinámico: cámbielo después de imprimir",
+      title: "Código QR dinámico: cámbielo después de imprimir, pague una sola vez",
       description:
         "Código QR dinámico que puede cambiar tras imprimirlo, con escaneos. {price} una sola vez, sin suscripción. Sigue funcionando aunque deje de pagar.",
       h1: "Códigos QR dinámicos que nunca dejan de funcionar",
@@ -405,7 +405,7 @@ const es = {
       nav: "Menús de restaurante",
       title: "Código QR para el menú: actualice sin reimprimir",
       description:
-        "Cree un código QR para su menú: gratis y estático, o permanente, para que lleve a un menú nuevo sin volver a imprimir las tarjetas de mesa.",
+        "Cree un código QR para su menú: gratis y estático, o permanente, para que lleve a un menú nuevo cuando quiera sin volver a imprimir las tarjetas de mesa.",
       h1: "Un código QR para el menú de su restaurante",
       intro: "Ponga el enlace a su menú en cada mesa. Con un código permanente no tiene que reimprimir nada cuando cambia el menú.",
       steps: [
@@ -479,7 +479,7 @@ const es = {
       nav: "Reseñas de Google",
       title: "Código QR para reseñas de Google: consiga más reseñas",
       description:
-        "Cree un código QR que abre su formulario de reseñas de Google con un escaneo. Para tiques, mesas y mostrador. Gratis, con PDF para imprimir.",
+        "Cree un código QR que abre su formulario de reseñas de Google con un escaneo. Para tiques, mesas y mostrador. Gratis, sin registro, con PDF para imprimir.",
       h1: "Un código QR para sus reseñas de Google",
       intro: "Los clientes satisfechos escanean y llegan directamente al formulario de reseñas. Sin buscar su negocio.",
       steps: [
@@ -554,7 +554,7 @@ const es = {
       nav: "GS1 Digital Link",
       title: "Generador de GS1 Digital Link, gratis y sin registro",
       description:
-        "Cree gratis un código QR con GS1 Digital Link para su producto. Escriba el GTIN y su sitio web, y descargue SVG, PNG o PDF para el envase.",
+        "Cree gratis un código QR con GS1 Digital Link para su producto. Escriba el GTIN y su sitio web, compruebe los dígitos y descargue SVG, PNG o PDF para el envase.",
       h1: "Generador gratis de códigos QR GS1 Digital Link",
       intro: "Ponga su número de producto en un código QR que los teléfonos abren como una página web y que las cajas preparadas leen como un código de barras.",
       steps: [

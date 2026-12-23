@@ -30,7 +30,7 @@ const es = {
     "restaurants": "Restaurantes",
     "restaurantText": "Actualice el menú sin reimprimir las tarjetas de mesa.",
     "packaging": "Envases",
-    "packagingText": "Un código en la caja, años en la estantería.",
+    "packagingText": "Un código en el envase, para productos con años de vida útil.",
     "agencies": "Agencias",
     "agencyText": "Un espacio separado para cada cliente y un informe de escaneos para enviarle.",
     "events": "Eventos y carteles",
