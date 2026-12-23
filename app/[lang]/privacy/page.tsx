@@ -79,7 +79,7 @@ export default async function PrivacyPage() {
       <ul>
         <li>Supabase: database and sign-in, hosted in the EU (Ireland).</li>
         <li>Vercel: hosting of this website.</li>
-        <li>Cloudflare: domains, protection and the redirects behind our short links.</li>
+        <li>Cloudflare: domains, protection, the redirects behind our short links and storage of the logos you upload.</li>
         <li>Stripe: payments.</li>
         <li>Resend: sending emails, from the EU (Ireland).</li>
         <li>Google: checking the links in codes against lists of harmful sites (only the link is sent).</li>
@@ -96,6 +96,7 @@ export default async function PrivacyPage() {
         <li>Account and codes: while your account exists.</li>
         <li>Purchase records: 6 years after the end of the tax year, as Irish tax law requires.</li>
         <li>Scan records: while the code exists in your account.</li>
+        <li>Logos you upload: while a design uses them, then up to 31 days.</li>
         <li>
           Team members, invitations, code transfer offers, clients, API keys, API request counts and webhooks: while
           the account exists, or until you remove them.
