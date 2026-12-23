@@ -23,7 +23,7 @@ const it = {
     comingSoon: "Non ancora disponibile",
     included: [
       "Modifica il link in qualsiasi momento dopo la stampa",
-      "Scarica PNG e SVG",
+      "Scarica PNG, SVG e PDF",
       "Nessun costo mensile, mai",
       "Non scade mai. Solo un abuso, un rimborso o una contestazione del pagamento possono fermarlo",
     ],

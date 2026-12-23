@@ -24,7 +24,7 @@ const en = {
     comingSoon: "Not available yet",
     included: [
       "Edit the link any time after printing",
-      "Download PNG and SVG",
+      "Download PNG, SVG and PDF",
       "No monthly fee, ever",
       "Never expires. Only abuse, a refund or a payment dispute can stop it",
     ],

@@ -23,7 +23,7 @@ const de = {
     comingSoon: "Noch nicht verfügbar",
     included: [
       "Link nach dem Druck jederzeit ändern",
-      "PNG und SVG herunterladen",
+      "PNG, SVG und PDF herunterladen",
       "Nie eine monatliche Gebühr",
       "Läuft nie ab. Nur Missbrauch, Rückerstattung oder Zahlungsanfechtung können ihn stoppen",
     ],

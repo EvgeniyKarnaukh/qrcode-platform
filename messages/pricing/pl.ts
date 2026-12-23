@@ -23,7 +23,7 @@ const pl = {
     comingSoon: "Jeszcze niedostępne",
     included: [
       "Zmiana linku po wydruku w każdej chwili",
-      "Pobieranie PNG i SVG",
+      "Pobieranie PNG, SVG i PDF",
       "Nigdy żadnych opłat miesięcznych",
       "Nigdy nie wygasa. Zatrzymać go może tylko nadużycie, zwrot pieniędzy lub spór o płatność",
     ],

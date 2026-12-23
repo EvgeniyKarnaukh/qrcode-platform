@@ -71,15 +71,15 @@ const copy = {
       steps: [
         "Oluşturucu formunu doldurun veya satın aldığınız bir kodu Kodlarım bölümünde açın.",
         "Görsel için PNG indir’i, ölçeklenebilir tasarım için SVG’yi seçin.",
-        "Ücretsiz kodlarda PDF ve Yazdır da vardır. PDF yalnızca renkleri korur. Şekiller, logo ve çerçeve için SVG veya Yazdır kullanın.",
+        "PDF ve Yazdır da vardır, gerçek baskı boyutlarıyla. PDF yalnızca renkleri korur. Şekiller, logo ve çerçeve için SVG veya Yazdır kullanın.",
       ],
     },
     "print-qr-code": {
       title: "QR kod basma",
       summary: "Afiş, masa kartı veya çıkartma sayfası için bir QR kod hazırlayın.",
       steps: [
-        "Ücretsiz oluşturucuda bir baskı boyutu seçin (A4, A5, kartvizit veya çıkartma), ardından Yazdır’ı seçin.",
-        "Satın alınmış bir kodun SVG veya PNG dosyasını indirip baskı tasarımınıza yerleştirin.",
+        "Ücretsiz oluşturucuda veya Kodlarım sayfasındaki bir kodun yanında Baskı boyutu’nu seçin (A4, A5, kartvizit veya çıkartma), ardından PDF veya Yazdır’ı seçin.",
+        "Kendi baskı tasarımınız için SVG veya PNG dosyasını indirip oraya yerleştirin.",
         "Kodun çevresindeki boş kenarı koruyun, gerçek boyutta bir deneme basın ve toplu baskıdan önce tarayın.",
       ],
     },

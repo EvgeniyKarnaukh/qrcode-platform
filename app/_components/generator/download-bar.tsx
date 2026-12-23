@@ -33,8 +33,6 @@ export function DownloadBar({
   filename: string;
   m: GeneratorMessages["download"];
 }) {
-  const [layoutId, setLayoutId] = useState<PrintLayoutId>("a4");
-  const layout = PRINT_LAYOUTS[layoutId];
   const ready = matrix !== null;
 
   return (
@@ -57,9 +55,35 @@ export function DownloadBar({
           {m.svg}
         </button>
       </div>
+      <PrintBar matrix={matrix} style={style} filename={filename} m={m} />
+    </div>
+  );
+}
+
+/** Vector PDF and print at a real size, for free and paid codes. Disabled until the code is ready. */
+export function PrintBar({
+  matrix,
+  style,
+  filename,
+  m,
+  hideLabel = false,
+}: {
+  matrix: QrMatrix | null;
+  style: QrStyle;
+  filename: string;
+  m: GeneratorMessages["download"];
+  /** When a heading next to the list already says what it is. */
+  hideLabel?: boolean;
+}) {
+  const [layoutId, setLayoutId] = useState<PrintLayoutId>("a4");
+  const layout = PRINT_LAYOUTS[layoutId];
+  const ready = matrix !== null;
+
+  return (
+    <div className="flex w-full flex-col gap-3">
       <div className="flex w-full flex-wrap items-end gap-3">
-        <label className="flex flex-[2_1_200px] flex-col gap-1.5 text-sm font-medium">
-          {m.layoutLabel}
+        <label className="flex min-w-0 flex-[2_1_200px] flex-col gap-1.5 text-sm font-medium">
+          <span className={hideLabel ? "sr-only" : ""}>{m.layoutLabel}</span>
           <select
             value={layoutId}
             onChange={(event) => setLayoutId(event.target.value as PrintLayoutId)}
@@ -75,6 +99,7 @@ export function DownloadBar({
         <button
           type="button"
           disabled={!ready}
+          data-testid="download-pdf"
           onClick={() => matrix && downloadPdf(matrix, { foreground: style.foreground, background: style.background }, layout, `${filename}-${layoutId}.pdf`)}
           className={secondary}
         >

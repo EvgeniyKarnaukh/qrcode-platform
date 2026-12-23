@@ -71,15 +71,15 @@ const copy = {
       steps: [
         "Remplissez le formulaire du générateur ou ouvrez un code acheté dans « Mes codes ».",
         "Choisissez « Télécharger PNG » pour une image ou SVG pour un dessin redimensionnable.",
-        "Les codes gratuits proposent aussi PDF et « Imprimer ». Le PDF ne garde que les couleurs. Pour les formes, le logo et le cadre, utilisez SVG ou « Imprimer ».",
+        "PDF et « Imprimer » sont aussi disponibles, aux vraies tailles d’impression. Le PDF ne garde que les couleurs. Pour les formes, le logo et le cadre, utilisez SVG ou « Imprimer ».",
       ],
     },
     "print-qr-code": {
       title: "Imprimer un QR code",
       summary: "Préparez un QR code pour une affiche, un chevalet ou une planche d’autocollants.",
       steps: [
-        "Dans le générateur gratuit, choisissez le « Format d’impression » (A4, A5, carte de visite ou autocollants), puis « Imprimer ».",
-        "Pour un code acheté, téléchargez le SVG ou le PNG et placez-le dans votre maquette.",
+        "Dans le générateur gratuit, ou à côté d’un code dans « Mes codes », choisissez le « Format d’impression » (A4, A5, carte de visite ou autocollants), puis PDF ou « Imprimer ».",
+        "Pour votre propre maquette, téléchargez le SVG ou le PNG et placez-le dedans.",
         "Gardez la marge vide autour du code, imprimez un essai en taille réelle et scannez-le avant le tirage.",
       ],
     },

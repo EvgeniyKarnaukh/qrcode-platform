@@ -71,15 +71,15 @@ const copy = {
       steps: [
         "Füllen Sie das Generatorformular aus oder öffnen Sie einen gekauften Code unter „Meine Codes“.",
         "Wählen Sie „PNG herunterladen“ für ein Bild oder SVG für eine frei skalierbare Grafik.",
-        "Für kostenlose Codes gibt es auch PDF und „Drucken“. Das PDF übernimmt nur die Farben. Für Formen, Logo und Rahmen nutzen Sie SVG oder „Drucken“.",
+        "PDF und „Drucken“ gibt es auch, in echten Druckgrößen. Das PDF übernimmt nur die Farben. Für Formen, Logo und Rahmen nutzen Sie SVG oder „Drucken“.",
       ],
     },
     "print-qr-code": {
       title: "QR-Code drucken",
       summary: "Bereiten Sie einen Code für ein Plakat, eine Tischkarte oder einen Aufkleberbogen vor.",
       steps: [
-        "Wählen Sie im kostenlosen Generator unter „Druckgröße“ A4, A5, Visitenkarte oder Aufkleber und dann „Drucken“.",
-        "Laden Sie einen gekauften Code als SVG oder PNG herunter und setzen Sie ihn in Ihre Druckvorlage ein.",
+        "Wählen Sie im kostenlosen Generator oder bei einem Code unter „Meine Codes“ die „Druckgröße“ (A4, A5, Visitenkarte oder Aufkleber) und dann PDF oder „Drucken“.",
+        "Für eine eigene Druckvorlage laden Sie den Code als SVG oder PNG herunter und setzen ihn dort ein.",
         "Lassen Sie den freien Rand um den Code stehen, drucken Sie ein Muster in Originalgröße und scannen Sie es vor der Auflage.",
       ],
     },

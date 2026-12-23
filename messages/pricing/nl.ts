@@ -23,7 +23,7 @@ const nl = {
     comingSoon: "Nog niet beschikbaar",
     included: [
       "Wijzig de link na het drukken wanneer je wilt",
-      "Download PNG en SVG",
+      "Download PNG, SVG en PDF",
       "Nooit een maandbedrag",
       "Verloopt nooit. Alleen misbruik, een terugbetaling of een betwiste betaling kan hem stoppen",
     ],

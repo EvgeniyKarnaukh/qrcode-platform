@@ -23,7 +23,7 @@ const tr = {
     comingSoon: "Henüz mevcut değil",
     included: [
       "Baskıdan sonra bağlantıyı istediğiniz zaman değiştirin",
-      "PNG ve SVG indirin",
+      "PNG, SVG ve PDF indirin",
       "Aylık ücret hiçbir zaman yok",
       "Süresi asla dolmaz. Yalnızca kötüye kullanım, para iadesi veya ödeme itirazı durdurabilir",
     ],

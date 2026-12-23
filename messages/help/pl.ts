@@ -71,15 +71,15 @@ const copy = {
       steps: [
         "Wypełnij formularz generatora lub otwórz kupiony kod w sekcji Moje kody.",
         "Wybierz Pobierz PNG, jeśli potrzebujesz obrazu, lub SVG, jeśli potrzebujesz skalowalnej grafiki.",
-        "Dla darmowego kodu dostępne są też PDF i Drukuj. PDF zachowuje tylko kolory. Aby zachować kształty, logo i ramkę, użyj SVG lub opcji Drukuj.",
+        "Dostępne są też PDF i Drukuj, w rzeczywistych formatach druku. PDF zachowuje tylko kolory. Aby zachować kształty, logo i ramkę, użyj SVG lub opcji Drukuj.",
       ],
     },
     "print-qr-code": {
       title: "Jak wydrukować kod QR",
       summary: "Przygotuj kod QR na plakat, kartę na stół lub arkusz naklejek.",
       steps: [
-        "W darmowym generatorze wybierz format druku (A4, A5, wizytówka lub naklejki), a potem Drukuj.",
-        "Dla kupionego kodu pobierz SVG lub PNG i umieść go w swoim projekcie do druku.",
+        "W darmowym generatorze lub przy kodzie w sekcji Moje kody wybierz Format druku (A4, A5, wizytówka lub naklejki), a potem PDF lub Drukuj.",
+        "Aby użyć własnego projektu, pobierz SVG lub PNG i umieść w nim kod.",
         "Zachowaj pusty margines wokół kodu, wydrukuj próbkę w docelowym rozmiarze i zeskanuj ją przed drukiem całego nakładu.",
       ],
     },

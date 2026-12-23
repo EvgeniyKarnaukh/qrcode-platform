@@ -31,12 +31,15 @@ test("buy → download → scan → sign in → edit → archive → refund", as
   const shortLink = (await page.getByTestId("short-link").innerText()).trim();
   expect(shortLink.toLowerCase()).toContain(slug);
 
-  // 3. Download PNG and SVG; the PNG must decode to the short link.
+  // 3. Download PNG, SVG and PDF; the PNG must decode to the short link.
   const [png] = await Promise.all([page.waitForEvent("download"), page.getByTestId("download-png").first().click()]);
   const decoded = await decodePng(page, await readFile((await png.path())!));
   expect(decoded.toLowerCase()).toBe(shortLink.toLowerCase());
   const [svg] = await Promise.all([page.waitForEvent("download"), page.getByTestId("download-svg").first().click()]);
   expect(await readFile((await svg.path())!, "utf8")).toContain("<svg");
+  const [pdf] = await Promise.all([page.waitForEvent("download"), ready.getByTestId("download-pdf").click()]);
+  expect(pdf.suggestedFilename()).toBe(`qr-${slug}-a4.pdf`);
+  expect((await readFile((await pdf.path())!)).subarray(0, 5).toString()).toBe("%PDF-");
 
   // 4. Scanning the decoded code opens the destination.
   const scanUrl = `/qr/${slug}`; // the app fallback; the Worker serves the same decision at the edge
@@ -48,6 +51,9 @@ test("buy → download → scan → sign in → edit → archive → refund", as
   await page.goto(await signInLinkFor(request, email));
   await expect(page).toHaveURL(/\/dashboard/);
   const card = page.locator(`[data-testid="code-card"][data-slug="${slug}"]`);
+  await card.getByTestId("print-sizes").click();
+  const [cardPdf] = await Promise.all([page.waitForEvent("download"), card.getByTestId("download-pdf").click()]);
+  expect(cardPdf.suggestedFilename()).toBe(`qr-${slug}-a4.pdf`);
   await expect(card).toBeVisible();
   const codeId = (await card.getAttribute("data-code-id"))!;
 
