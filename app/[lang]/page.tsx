@@ -45,7 +45,7 @@ export default async function Home() {
         <a href="#promise" className={navLinkClass}>{h.promise}</a>
         <a href="#uses" className={navLinkClass}>{h.business}</a>
         <a href="#faq" className={navLinkClass}>{h.questions}</a>
-        <Link href={to("/dashboard")} className={navLinkClass}>{h.codes}</Link>
+        <Link href={to("/dashboard")} prefetch={false} className={navLinkClass}>{h.codes}</Link>
       </SiteHeader>
 
       <main>

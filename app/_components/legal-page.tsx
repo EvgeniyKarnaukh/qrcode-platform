@@ -15,7 +15,7 @@ export async function LegalPage({ title, updated, children }: { title: string; u
         <Link href={to("/")} className={navLinkClass}>
           {copy.create.free}
         </Link>
-        <Link href={to("/dashboard")} className={navLinkClass}>
+        <Link href={to("/dashboard")} prefetch={false} className={navLinkClass}>
           {copy.create.codes}
         </Link>
       </SiteHeader>

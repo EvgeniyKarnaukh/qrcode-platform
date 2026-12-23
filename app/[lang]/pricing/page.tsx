@@ -1,6 +1,5 @@
 import { seoMetadata, SeoJsonLd } from "@/app/_lib/seo";
 import Link from "next/link";
-import { Suspense } from "react";
 import { SKUS } from "@/modules/billing";
 import { formatPrice } from "@/modules/i18n";
 import { getHref, getLocale, getMessages } from "@/modules/i18n/server";
@@ -8,6 +7,7 @@ import messages from "@/messages/pricing";
 import type { WaitlistPlan } from "@/modules/marketing";
 import { navLinkClass, SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
 import { ShieldIcon } from "@/app/_components/free-generator";
+import { CanceledNotice } from "@/app/_components/canceled-notice";
 import { PlanChooser } from "./plan-chooser";
 import { subscribeAction } from "./actions";
 import { planFeatures } from "./plans";
@@ -29,7 +29,7 @@ function packLinks(to: (path: string) => string): Partial<Record<WaitlistPlan, s
   return links;
 }
 
-export default async function PricingPage({ searchParams }: PageProps<"/[lang]/pricing">) {
+export default async function PricingPage() {
   const [t, to, locale] = await Promise.all([getMessages(messages), getHref(), getLocale()]);
   return (
     <div className="flex min-h-screen flex-col bg-ground">
@@ -41,7 +41,7 @@ export default async function PricingPage({ searchParams }: PageProps<"/[lang]/p
         <Link href={to("/")} className={navLinkClass}>
           {t.nav.freeGenerator}
         </Link>
-        <Link href={to("/dashboard")} className={navLinkClass}>
+        <Link href={to("/dashboard")} prefetch={false} className={navLinkClass}>
           {t.nav.myCodes}
         </Link>
       </SiteHeader>
@@ -56,9 +56,7 @@ export default async function PricingPage({ searchParams }: PageProps<"/[lang]/p
           </p>
         </div>
 
-        <Suspense>
-          <CanceledNotice searchParams={searchParams} label={t.checkout.canceled} />
-        </Suspense>
+        <CanceledNotice label={t.checkout.canceled} />
         <PlanChooser
           locale={locale}
           singlePrice={formatPrice(locale, single.amount, single.currency.toUpperCase())}
@@ -102,9 +100,4 @@ export default async function PricingPage({ searchParams }: PageProps<"/[lang]/p
       <SiteFooter />
     </div>
   );
-}
-
-async function CanceledNotice({ searchParams, label }: { searchParams: PageProps<"/[lang]/pricing">["searchParams"]; label: string }) {
-  const { canceled } = await searchParams;
-  return canceled === "1" ? <p role="status" className="rounded-control bg-alert-soft p-4 text-ink">{label}</p> : null;
 }
