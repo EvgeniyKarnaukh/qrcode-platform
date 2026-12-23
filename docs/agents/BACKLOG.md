@@ -31,20 +31,20 @@ How to read it:
 | C-12 | GS1 Digital Link generator (stretch) | claude | done | #59 | 28 Dec | |
 | C-13 | Rewrite de, fr, es catalogs to native quality | claude | done | C-05 | 29 Dec | #55 de, #56 fr, #57 es + honest pricing line in #60 |
 | C-14 | Credits paid by bank transfer (tender customers) | claude | done | #62 | 30 Dec | |
-| C-15 | Whole-site check as a buyer (phones, tablets, desktops) and fix every bug found | claude | in-progress | — | 25 Dec | |
+| C-15 | Whole-site check as a buyer (phones, tablets, desktops) and fix every bug found | claude | done | — | 25 Dec | #64, #67 |
 | L-01 | `entitlements` module and plan table | claude | done | founder: plan limits | 22 Dec | |
 | L-02 | Stripe subscriptions Business/Agency, portal, webhooks, multi-currency | claude | done | L-01 | 23 Dec | |
 | L-03 | Workspaces (agencies): teams, roles, clients, code transfer | claude | done | L-01 | 25 Dec | #27 |
 | L-04 | Public API v1: keys, limits, docs, scan webhooks | claude | done | L-01, L-03 | 26 Dec | #28 |
 | L-05 | Paid dynamic codes of every type (vCard, text, etc. via hosted page) | claude | done | — | 24 Dec | #29 |
 | L-06 | Language prefix in Stripe return URLs and dashboard links | claude | done | C-02 | 23 Dec | #35 |
-| L-07 | Logos and print files in Cloudflare R2 | claude | queued (back in launch scope, Yevhen 22 Dec; starts after C-15) | C-15, founder: R2 bucket | 29 Dec | |
+| L-07 | Logos and print files in Cloudflare R2 | claude | done (production R2_BUCKET: founder) | C-15, founder: R2 bucket | 29 Dec | #68 |
 | L-08 | Monitoring, alerts, incident runbook | claude | done | — | 24 Dec | #30 |
 | L-09 | Codex rules: honest statuses, analytics switch, ltqr.net handover plan | claude | done | — | 26 Dec | #32 |
 | L-10 | Legal texts for subscriptions, cookies, DPA; one support promise | claude | done | founder: wording | 26 Dec | #31 |
 | L-11 | Security review and load test on staging | claude | done | L-04 | 27 Dec | #33 |
 | L-12 | Production: Supabase Pro, live Stripe, regression, go/no-go | claude | queued | founder: spend 28–30 Dec | 30 Dec | |
-| L-13 | Custom domain for customers | claude | queued (in launch scope, Yevhen 22 Dec; starts after C-15) | L-03, C-15 | 29 Dec | |
+| L-13 | Custom domain for customers | claude | in-review (switch off until CUSTOM_DOMAINS_TARGET) | L-03, C-15 | 29 Dec | #69 |
 | L-14 | HIGH: Date.now() during prerender of signed-in pages (Supabase session) | claude | done | — | 20 Dec | #23, #26 |
 | L-15 | Tortoise brand character: logo, icons, palette, home and thank-you motion | claude | in-progress | founder: sketch chosen 22 Dec | 24 Dec | |
 
