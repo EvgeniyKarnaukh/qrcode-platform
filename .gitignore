@@ -50,3 +50,7 @@ next-env.d.ts
 /.lighthouseci
 # email previews (pnpm emails)
 /.email-preview/
+
+# Supabase CLI (local e2e)
+supabase/.branches
+supabase/.temp

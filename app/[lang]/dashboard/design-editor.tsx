@@ -68,7 +68,7 @@ export function DesignEditor({
           {state.error ? t.designErrors[state.error] : state.saved ? t.designSaved : t.designNote}
         </span>
         <div className="flex flex-wrap gap-3">
-          <button type="submit" disabled={busy} className={buttonPrimary}>{pending ? t.saving : t.saveDesign}</button>
+          <button type="submit" data-testid="save-design" disabled={busy} className={buttonPrimary}>{pending ? t.saving : t.saveDesign}</button>
           <button type="button" onClick={onClose} className={buttonSecondary}>{t.close}</button>
         </div>
       </form>
