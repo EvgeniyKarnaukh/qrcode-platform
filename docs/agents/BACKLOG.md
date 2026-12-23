@@ -47,7 +47,7 @@ How to read it:
 | L-13 | Custom domain for customers | claude | done (merged, off until founder setup: Cloudflare for SaaS, token, CUSTOM_DOMAINS_TARGET; real domain test pending) | L-03, C-15 | 29 Dec | #69 |
 | L-14 | HIGH: Date.now() during prerender of signed-in pages (Supabase session) | claude | done | — | 20 Dec | #23, #26 |
 | L-15 | Tortoise brand character: logo, icons, palette, home and thank-you motion | claude | done | founder: sketch chosen 22 Dec | 24 Dec | #63, #65 |
-| L-16 | Card payments through Stripe Managed Payments (switch STRIPE_MANAGED_PAYMENTS off by default; live mode needs founder's yes) | claude | in-review (merged, switch off; real Stripe test purchase pending) | founder: separate live Stripe account | 30 Dec | #66 |
+| L-16 | Card payments through Stripe Managed Payments (switch STRIPE_MANAGED_PAYMENTS off by default; live mode needs founder's yes) | claude | done (test-mode purchases verified 23 Dec; live mode is L-12, founder's yes) | founder: separate live Stripe account | 30 Dec | #66, #74 |
 
 ---
 
