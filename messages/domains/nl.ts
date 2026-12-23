@@ -1,0 +1,77 @@
+const copy = {
+  "nav": "Eigen domein",
+  "heading": "Je eigen domein",
+  "intro": "Codes kunnen openen op jouw adres, bijvoorbeeld go.brand.com, in plaats van ltqr.net.",
+  "promise": "Codes met je domein openen alleen zolang het domein van jou is en het record hieronder bestaat. Verloopt het domein of wordt het record verwijderd, dan openen codes die met dat adres zijn gedrukt niet meer en kunnen wij dat niet oplossen. Het ltqr.net-adres van elke code werkt altijd.",
+  "back": "Terug naar mijn codes",
+  "loading": "Domeinen laden…",
+  "upgrade": "Een eigen domein is beschikbaar met Business en Agency.",
+  "plans": "Bekijk abonnementen",
+  "used": "{used} van {limit} domeinen toegevoegd",
+  "full": "Je hebt de domeinlimiet van je abonnement bereikt.",
+  "readOnly": "Met jouw rol kun je domeinen bekijken, maar niet wijzigen.",
+  "label": "Subdomein",
+  "hint": "Gebruik een subdomein, bijvoorbeeld go.brand.com. Je website blijft zoals hij is.",
+  "add": "Domein toevoegen",
+  "adding": "Toevoegen…",
+  "recordTitle": "Voeg dit record toe waar je je domein beheert",
+  "recordType": "Type",
+  "recordName": "Naam",
+  "recordValue": "Waarde",
+  "recordNameHint": "Sommige aanbieders willen alleen het eerste deel van de naam, bijvoorbeeld ‘go’.",
+  "proxyNote": "Staat je domein bij Cloudflare, zet het record dan op ‘DNS only’.",
+  "autoCheck": "We controleren ook elke 10 minuten. Een nieuw record kan tot een dag nodig hebben.",
+  "copy": "Kopiëren",
+  "copied": "Gekopieerd",
+  "check": "Nu controleren",
+  "checking": "Controleren…",
+  "status": {
+    "waiting_dns": "Wacht op het record",
+    "issuing": "Certificaat wordt gemaakt",
+    "active": "Werkt",
+    "broken": "Antwoordt niet"
+  },
+  "notYet": "We zien het record nog niet. Controleer de naam en waarde en probeer het later opnieuw.",
+  "issuingHelp": "We zien het record. Het certificaat is meestal binnen een uur klaar.",
+  "brokenHelp": "Dit adres antwoordt niet, dus codes die ermee zijn gedrukt openen misschien niet. Controleer of het domein betaald is en het record er nog staat.",
+  "useAll": "Dit domein voor al mijn codes gebruiken",
+  "useOwn": "ltqr.net voor al mijn codes gebruiken",
+  "changed": {
+    "one": "{count} code gewijzigd. Download de afbeelding opnieuw om het nieuwe adres te drukken.",
+    "other": "{count} codes gewijzigd. Download de afbeeldingen opnieuw om het nieuwe adres te drukken."
+  },
+  "codesUsing": {
+    "one": "{count} code gebruikt dit adres",
+    "other": "{count} codes gebruiken dit adres"
+  },
+  "remove": "Ontkoppelen",
+  "removeConfirm": "Ik begrijp dat codes die al met dit adres zijn gedrukt daar niet meer openen.",
+  "addressLabel": "Adres in de QR-code",
+  "addressHelp": "Verandert alleen afbeeldingen die je vanaf nu downloadt. Gedrukte codes blijven werken.",
+  "addressSave": "Adres opslaan",
+  "addressSaved": "Adres opgeslagen. Download de afbeelding opnieuw om het te drukken.",
+  "errors": {
+    "signedOut": "Log opnieuw in.",
+    "notAllowed": "Jouw rol staat deze actie niet toe.",
+    "notIncluded": "Een eigen domein is beschikbaar met Business en Agency.",
+    "badHostname": "Vul een domein in zoals go.brand.com, maximaal 60 tekens.",
+    "needsSubdomain": "Zet er een eerste deel voor, bijvoorbeeld go.brand.com. Het hoofddomein kan niet worden gebruikt.",
+    "ourDomain": "Gebruik een domein dat van jou is.",
+    "limit": "Je hebt de domeinlimiet van je abonnement bereikt.",
+    "exists": "Je hebt dit domein al toegevoegd.",
+    "taken": "Dit domein is gekoppeld aan een ander account. Is het van jou, neem dan contact op met support.",
+    "notFound": "Dit domein staat niet meer in je account.",
+    "notActive": "Dit domein werkt nog niet.",
+    "inUse": "Er zijn nog codes met dit adres. Geef ze eerst een ander adres.",
+    "failed": "Het is niet gelukt. Probeer het opnieuw."
+  },
+  "email": {
+    "subject": "{hostname} antwoordt niet meer",
+    "heading": "Je domein antwoordt niet meer",
+    "what": "We hebben {hostname} drie keer gecontroleerd en het antwoordt niet. Codes die met dit adres zijn gedrukt openen misschien niet.",
+    "fix": "Controleer of het domein betaald is en dit record nog bestaat: CNAME, {hostname}, {target}.",
+    "still": "Het ltqr.net-adres van elke code werkt nog. Je kunt codes daarop terugzetten voordat je er meer drukt.",
+    "cta": "Mijn domeinen openen"
+  }
+};
+export default copy;

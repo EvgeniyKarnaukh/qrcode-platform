@@ -1,0 +1,77 @@
+const copy = {
+  "nav": "Own domain",
+  "heading": "Your own domain",
+  "intro": "Codes can open at your address, for example go.brand.com, instead of ltqr.net.",
+  "promise": "Codes with your domain open only while you own it and keep the record below. If the domain expires or the record is removed, codes printed with it stop opening and we cannot fix that. The ltqr.net address of every code always works.",
+  "back": "Back to my codes",
+  "loading": "Loading domains…",
+  "upgrade": "Your own domain is available with Business and Agency.",
+  "plans": "See plans",
+  "used": "{used} of {limit} domains added",
+  "full": "You have reached the domain limit of your plan.",
+  "readOnly": "Your role can view domains but cannot change them.",
+  "label": "Subdomain",
+  "hint": "Use a subdomain, for example go.brand.com. Your website stays as it is.",
+  "add": "Add domain",
+  "adding": "Adding…",
+  "recordTitle": "Add this record where you manage your domain",
+  "recordType": "Type",
+  "recordName": "Name",
+  "recordValue": "Value",
+  "recordNameHint": "Some providers want only the first part in the name, for example “go”.",
+  "proxyNote": "If your domain is on Cloudflare, set the record to “DNS only”.",
+  "autoCheck": "We also check every 10 minutes. A new record can take up to a day to appear.",
+  "copy": "Copy",
+  "copied": "Copied",
+  "check": "Check now",
+  "checking": "Checking…",
+  "status": {
+    "waiting_dns": "Waiting for the record",
+    "issuing": "Making the certificate",
+    "active": "Works",
+    "broken": "Not answering"
+  },
+  "notYet": "We do not see the record yet. Check the name and value, then try again later.",
+  "issuingHelp": "We see the record. The certificate is usually ready within an hour.",
+  "brokenHelp": "This address does not answer, so codes printed with it may not open. Check that the domain is paid for and the record is still there.",
+  "useAll": "Use this domain for all my codes",
+  "useOwn": "Use ltqr.net for all my codes",
+  "changed": {
+    "one": "Changed {count} code. Download its picture again to print the new address.",
+    "other": "Changed {count} codes. Download their pictures again to print the new address."
+  },
+  "codesUsing": {
+    "one": "{count} code uses this address",
+    "other": "{count} codes use this address"
+  },
+  "remove": "Disconnect",
+  "removeConfirm": "I understand that codes already printed with this address will stop opening at it.",
+  "addressLabel": "Address in the QR code",
+  "addressHelp": "Changes only the pictures you download from now on. Printed codes keep working.",
+  "addressSave": "Save address",
+  "addressSaved": "Address saved. Download the picture again to print it.",
+  "errors": {
+    "signedOut": "Sign in again.",
+    "notAllowed": "Your role does not allow this action.",
+    "notIncluded": "Your own domain is available with Business and Agency.",
+    "badHostname": "Enter a domain like go.brand.com, up to 60 characters.",
+    "needsSubdomain": "Add a first part, for example go.brand.com. The main domain cannot be used.",
+    "ourDomain": "Use a domain that belongs to you.",
+    "limit": "You have reached the domain limit of your plan.",
+    "exists": "You have already added this domain.",
+    "taken": "This domain is connected to another account. Contact support if it is yours.",
+    "notFound": "This domain is no longer in your account.",
+    "notActive": "This domain does not work yet.",
+    "inUse": "Codes still use this address. Give them another address first.",
+    "failed": "We could not complete this action. Please try again."
+  },
+  "email": {
+    "subject": "{hostname} stopped answering",
+    "heading": "Your domain stopped answering",
+    "what": "We checked {hostname} three times and it does not answer. Codes printed with this address may not open.",
+    "fix": "Check that the domain is paid for and that this record still exists: CNAME, {hostname}, {target}.",
+    "still": "The ltqr.net address of every code still works. You can switch codes back to it before you print more.",
+    "cta": "Open my domains"
+  }
+};
+export default copy;

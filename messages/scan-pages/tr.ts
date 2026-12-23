@@ -15,5 +15,9 @@ const tr = {
     title: "Bu QR kod henüz ayarlanmadı",
     text: "Kodun sahibi bu kodu henüz tamamlamadı.",
   },
+  wrongAddress: {
+    title: "Burada açılacak bir şey yok",
+    text: "Bu adres yalnızca kendi QR kodlarını açar. Lütfen kodu yeniden tarayın veya bağlantıyı kontrol edin.",
+  },
 };
 export default tr;

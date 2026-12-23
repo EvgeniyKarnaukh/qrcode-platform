@@ -81,7 +81,7 @@ async function digestFor(userId: string, week: DigestWeek, siteOrigin: string): 
   return buildDigest(
     codes.map((c) => ({
       name: c.name ?? c.slug,
-      link: shortLinkFor(siteOrigin, c.slug),
+      link: shortLinkFor(siteOrigin, c),
       scans: current.get(c.id) ?? 0,
       previous: previous.get(c.id) ?? 0,
     })),

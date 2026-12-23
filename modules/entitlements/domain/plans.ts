@@ -35,6 +35,8 @@ export interface PlanLimits {
   apiRequestsPerDay: number;
   /** Saved brand kits (logo + colours + style). */
   brandKits: number;
+  /** Own domains for short links (ADR 0015). */
+  customDomains: number;
 }
 export type LimitKey = keyof PlanLimits;
 export const LIMIT_KEYS: readonly LimitKey[] = [
@@ -43,6 +45,7 @@ export const LIMIT_KEYS: readonly LimitKey[] = [
   "clientWorkspaces",
   "apiRequestsPerDay",
   "brandKits",
+  "customDomains",
 ];
 
 export interface PlanDefinition {
@@ -60,17 +63,17 @@ export const DEFAULT_PLANS: Record<PlanId, PlanDefinition> = {
   free: {
     id: "free",
     features: [],
-    limits: { includedCodesPerMonth: 0, teamSeats: 1, clientWorkspaces: 0, apiRequestsPerDay: 0, brandKits: 0 },
+    limits: { includedCodesPerMonth: 0, teamSeats: 1, clientWorkspaces: 0, apiRequestsPerDay: 0, brandKits: 0, customDomains: 0 },
   },
   business: {
     id: "business",
     features: ["brand_kit", "advanced_stats", "full_export", "team", "custom_domain", "priority_support"],
-    limits: { includedCodesPerMonth: 2, teamSeats: 3, clientWorkspaces: 0, apiRequestsPerDay: 0, brandKits: 3 },
+    limits: { includedCodesPerMonth: 2, teamSeats: 3, clientWorkspaces: 0, apiRequestsPerDay: 0, brandKits: 3, customDomains: 1 },
   },
   agency: {
     id: "agency",
     features: [...FEATURES],
-    limits: { includedCodesPerMonth: 10, teamSeats: 10, clientWorkspaces: 25, apiRequestsPerDay: 10_000, brandKits: 50 },
+    limits: { includedCodesPerMonth: 10, teamSeats: 10, clientWorkspaces: 25, apiRequestsPerDay: 10_000, brandKits: 50, customDomains: 25 },
   },
 };
 

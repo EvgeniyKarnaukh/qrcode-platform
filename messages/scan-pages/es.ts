@@ -15,5 +15,9 @@ const es = {
     title: "Este código QR aún no está configurado",
     text: "El propietario todavía no ha terminado este código.",
   },
+  wrongAddress: {
+    title: "Aquí no se abre nada",
+    text: "Esta dirección solo abre sus propios códigos QR. Vuelva a escanear el código o revise el enlace.",
+  },
 };
 export default es;

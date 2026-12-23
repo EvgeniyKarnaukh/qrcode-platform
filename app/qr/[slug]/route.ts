@@ -4,8 +4,10 @@ import { scanEventFrom } from "@/modules/analytics";
 import { recordScans } from "@/modules/analytics/server";
 import { hostedContentFor } from "@/modules/codes";
 import { getCodeBySlug, syncEdge, toRedirectRecord } from "@/modules/codes/server";
+import { resolveLinkHost } from "@/modules/domains/server";
 import { localeFromAcceptLanguage } from "@/modules/i18n";
-import { resolveRedirect, scanPage } from "@/modules/redirect";
+import { LINK_HOST_HEADER, opensOnHost, resolveRedirect, scanPage } from "@/modules/redirect";
+import { publishLinkHost } from "@/modules/redirect/server";
 import hostedMessages from "@/messages/hosted";
 import scanPages from "@/messages/scan-pages/all";
 import { hostedPage, vcardFile } from "./hosted";
@@ -31,6 +33,19 @@ export async function GET(request: Request, { params }: RouteContext<"/qr/[slug]
   }
   const record = code ? toRedirectRecord(code) : null;
   const decision = resolveRedirect(record);
+
+  // Scanned on a customer's own domain (ADR 0015): the code must belong there.
+  const host = request.headers.get(LINK_HOST_HEADER);
+  if (host && record) {
+    try {
+      const domain = await resolveLinkHost(host);
+      if (domain) after(() => publishLinkHost(host, domain.accountId));
+      if (!opensOnHost(record, host, domain)) return scanPage(404, lang, t.wrongAddress);
+    } catch (error) {
+      console.error(`[qr] ${slug} on ${host}: database unavailable`, error);
+      return scanPage(503, lang, t.tryAgain, { "Retry-After": "5" });
+    }
+  }
 
   // The Worker sent this scan here because KV had no copy: refill it.
   if (code && record) after(() => syncEdge(code));

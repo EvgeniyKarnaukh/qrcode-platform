@@ -11,7 +11,7 @@ test("language switch keeps the page, query and fragment, with unprefixed Englis
   await switcher.selectOption("de");
   await expect(page).toHaveURL(/\/de\/pricing\?source=language-test#language-test$/);
   await switcher.selectOption("en");
-  await expect(page).toHaveURL(/\/pricing\?source=language-test#language-test$/);
+  await expect(page).toHaveURL(/localhost:3000\/pricing\?source=language-test#language-test$/);
   expect(await page.evaluate(() => document.documentElement.lang)).toBe("en");
 });
 
@@ -28,8 +28,31 @@ test("language switch preserves the home page and login parameters", async ({ pa
   await expect(switcher).toHaveCount(1);
   await switcher.selectOption("de");
   await expect(page).toHaveURL(/\/de\/login\?next=%2Fdashboard&email=test%40example.com$/);
+  // Anchored to the host: "/login" alone also matches "/de/login", before the switch.
   await switcher.selectOption("en");
-  await expect(page).toHaveURL(/\/login\?next=%2Fdashboard&email=test%40example.com$/);
+  await expect(page).toHaveURL(/localhost:3000\/login\?next=%2Fdashboard&email=test%40example.com$/);
+});
+
+test("a language picked before the page is interactive still applies, and Back returns", async ({ page }) => {
+  // Hold the scripts back, so the choice is made on plain HTML.
+  let release = () => {};
+  const held = new Promise<void>((resolve) => { release = resolve; });
+  await page.route(/\/_next\/static\/.*\.js/, async (route) => {
+    await held;
+    await route.continue();
+  });
+  await page.goto("/de/pricing", { waitUntil: "commit" });
+  await page.getByTestId("language-switcher").selectOption("en");
+  await expect(page).toHaveURL(/localhost:3000\/de\/pricing$/);
+  release();
+  await expect(page).toHaveURL(/localhost:3000\/pricing$/);
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+
+  await page.goBack();
+  await expect(page).toHaveURL(/localhost:3000\/de\/pricing$/);
+  await page.waitForLoadState("networkidle");
+  await expect(page).toHaveURL(/localhost:3000\/de\/pricing$/);
+  await expect(page.getByTestId("language-switcher")).toHaveValue("de");
 });
 
 test("new paid content and API pages render translated copy", async ({ page }) => {

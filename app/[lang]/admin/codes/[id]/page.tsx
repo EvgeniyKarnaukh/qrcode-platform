@@ -60,7 +60,7 @@ export default function AdminCodePage({ params, searchParams }: PageProps<"/[lan
 
             <section className={`${cardClass} grid grid-cols-[max-content_1fr] gap-x-6 gap-y-2`}>
               <span className="text-muted">{c.shortLink}</span>
-              <span className="font-mono break-all">{shortLinkFor(origin, code.slug)}</span>
+              <span className="font-mono break-all">{shortLinkFor(origin, code)}</span>
               <span className="text-muted">{c.opens}</span>
               <span className="break-all">{code.destination}</span>
               <span className="text-muted">{c.owner}</span>
