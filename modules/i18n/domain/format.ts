@@ -45,6 +45,8 @@ export function formatPrice(locale: Locale, amountMinor: number, currency = "EUR
   return new Intl.NumberFormat(intlLocale(locale), {
     style: "currency",
     currency,
+    // "29 €" in Ukrainian too: the default there is "29 EUR", unlike every price in our texts.
+    currencyDisplay: "narrowSymbol",
     minimumFractionDigits: Number.isInteger(value) ? 0 : 2,
     maximumFractionDigits: 2,
   }).format(value);

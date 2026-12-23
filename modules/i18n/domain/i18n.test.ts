@@ -37,6 +37,7 @@ test("plural picks the form by count", () => {
 
 test("prices drop cents only when whole", () => {
   assert.equal(formatPrice("en", 2900), "€29");
+  assert.equal(formatPrice("uk", 2900), "29\u00a0€");
   assert.equal(formatPrice("en", 1990), "€19.90");
   assert.equal(formatPrice("pt", 2900).replace(/\s/g, " "), "29 €");
 });

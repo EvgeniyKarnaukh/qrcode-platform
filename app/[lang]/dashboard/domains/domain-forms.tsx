@@ -49,7 +49,7 @@ function RecordRow({ label, value, copy, t }: { label: string; value: string; co
   const [copied, setCopied] = useState(false);
   return (
     <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-line py-2 last:border-0">
-      <dt className="w-24 text-sm text-muted">{label}</dt>
+      <dt className="w-full text-sm sm:w-24 text-muted">{label}</dt>
       <dd className="min-w-0 flex-1 font-mono text-[15px] break-all">{value}</dd>
       {copy && (
         <button
