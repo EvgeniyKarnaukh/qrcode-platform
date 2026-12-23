@@ -71,15 +71,15 @@ const copy = {
       "steps": [
         "Complete the generator form, or open a purchased code in My codes.",
         "Choose Download PNG for an image or SVG for scalable artwork.",
-        "For a free code, PDF or Print is also available. PDF retains colours only; for shapes, logo and frame use SVG or Print."
+        "PDF and Print are there too, in real print sizes. PDF retains colours only; for shapes, logo and frame use SVG or Print."
       ]
     },
     "print-qr-code": {
       "title": "Print a QR code",
       "summary": "Prepare a QR code for a poster, table card or sticker sheet.",
       "steps": [
-        "In the free generator choose a print size (A4, A5, business card or stickers), then select Print.",
-        "For a purchased code, download the SVG or PNG and place it in your print layout.",
+        "In the free generator, or under Print size next to a code in My codes, choose a size (A4, A5, business card or stickers), then select PDF or Print.",
+        "To use your own layout, download the SVG or PNG and place it there.",
         "Keep the clear margin around the code, print a sample at the intended size and scan it before producing copies."
       ]
     },

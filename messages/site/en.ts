@@ -51,7 +51,7 @@ const en = {
     "createPromise": "Your QR code will never stop working. Even if you stop paying us.",
     "createEdit": "Change the link after printing, as often as you like",
     "createNoSub": "No subscription, no renewal, no expiry date",
-    "createDownload": "Download PNG and SVG for print right after payment",
+    "createDownload": "Download PNG, SVG and PDF for print right after payment",
     "createManage": "Manage it from your dashboard with your email"
   },
   "formUi": {

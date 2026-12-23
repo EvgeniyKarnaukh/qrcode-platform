@@ -51,7 +51,7 @@ const nl = {
     createPromise: "Je QR-code stopt nooit met werken. Ook niet als je ons niet meer betaalt.",
     createEdit: "Wijzig de link na het drukken, zo vaak je wilt",
     createNoSub: "Geen abonnement, geen verlenging, geen vervaldatum",
-    createDownload: "Download PNG en SVG voor drukwerk direct na betaling",
+    createDownload: "Download PNG, SVG en PDF voor drukwerk direct na betaling",
     createManage: "Beheer hem in je dashboard met je e-mailadres",
   },
   formUi: {

@@ -71,15 +71,15 @@ const copy = {
       steps: [
         "Vul het formulier van de generator in of open een gekochte code in Mijn codes.",
         "Kies PNG downloaden voor een afbeelding of SVG voor een schaalbaar ontwerp.",
-        "Voor een gratis code zijn er ook PDF en Afdrukken. PDF bewaart alleen kleuren; gebruik SVG of Afdrukken voor vormen, logo en kader.",
+        "PDF en Afdrukken zijn er ook, in echte afdrukformaten. PDF bewaart alleen kleuren; gebruik SVG of Afdrukken voor vormen, logo en kader.",
       ],
     },
     "print-qr-code": {
       title: "Een QR-code drukken",
       summary: "Maak een QR-code klaar voor een poster, tafelkaart of stickervel.",
       steps: [
-        "Kies in de gratis generator een afdrukformaat (A4, A5, visitekaartje of stickers) en daarna Afdrukken.",
-        "Download voor een gekochte code de SVG of PNG en plaats die in je drukontwerp.",
+        "Kies in de gratis generator, of bij een code in Mijn codes, het Afdrukformaat (A4, A5, visitekaartje of stickers) en daarna PDF of Afdrukken.",
+        "Download voor een eigen drukontwerp de SVG of PNG en plaats die daarin.",
         "Houd de lege rand rond de code vrij, druk een proef op het echte formaat en scan die voordat je de oplage maakt.",
       ],
     },

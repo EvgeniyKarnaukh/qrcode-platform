@@ -71,15 +71,15 @@ const copy = {
       steps: [
         "Preencha o formulário do gerador ou abra um código comprado em Os meus códigos.",
         "Escolha Descarregar PNG para uma imagem ou SVG para um gráfico redimensionável.",
-        "Para um código gratuito também estão disponíveis PDF e Imprimir. O PDF mantém apenas as cores; para formas, logótipo e moldura use SVG ou Imprimir.",
+        "Também há PDF e Imprimir, em tamanhos de impressão reais. O PDF mantém apenas as cores; para formas, logótipo e moldura use SVG ou Imprimir.",
       ],
     },
     "print-qr-code": {
       title: "Imprimir um código QR",
       summary: "Prepare um código QR para um cartaz, um cartão de mesa ou uma folha de autocolantes.",
       steps: [
-        "No gerador gratuito, escolha um formato de impressão (A4, A5, cartão de visita ou autocolantes) e depois Imprimir.",
-        "Para um código comprado, descarregue o SVG ou o PNG e coloque-o no seu trabalho de impressão.",
+        "No gerador gratuito, ou junto a um código em Os meus códigos, escolha o Formato de impressão (A4, A5, cartão de visita ou autocolantes) e depois PDF ou Imprimir.",
+        "Para um trabalho de impressão próprio, descarregue o SVG ou o PNG e coloque-o lá.",
         "Mantenha a margem vazia à volta do código, imprima uma amostra no tamanho final e leia-a antes de produzir as cópias.",
       ],
     },

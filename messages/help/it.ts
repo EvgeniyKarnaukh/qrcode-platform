@@ -71,15 +71,15 @@ const copy = {
       steps: [
         "Compila il modulo del generatore oppure apri un codice acquistato in I miei codici.",
         "Scegli Scarica PNG per un’immagine o SVG per una grafica ridimensionabile.",
-        "Per un codice gratuito sono disponibili anche PDF e Stampa. Il PDF mantiene solo i colori; per forme, logo e cornice usa SVG o Stampa.",
+        "Ci sono anche PDF e Stampa, nei formati di stampa reali. Il PDF mantiene solo i colori; per forme, logo e cornice usa SVG o Stampa.",
       ],
     },
     "print-qr-code": {
       title: "Stampare un codice QR",
       summary: "Prepara un codice QR per un manifesto, un cartoncino da tavolo o un foglio di adesivi.",
       steps: [
-        "Nel generatore gratuito scegli un formato di stampa (A4, A5, biglietto da visita o adesivi), poi Stampa.",
-        "Per un codice acquistato scarica l’SVG o il PNG e inseriscilo nel tuo progetto di stampa.",
+        "Nel generatore gratuito, o accanto a un codice in I miei codici, scegli il Formato di stampa (A4, A5, biglietto da visita o adesivi), poi PDF o Stampa.",
+        "Per un tuo progetto di stampa, scarica l’SVG o il PNG e inseriscilo lì.",
         "Lascia il margine vuoto intorno al codice, stampa una prova nella dimensione prevista e scansionala prima di produrre le copie.",
       ],
     },

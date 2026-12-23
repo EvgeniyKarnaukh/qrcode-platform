@@ -51,7 +51,7 @@ const pt = {
     createPromise: "O seu código QR nunca deixará de funcionar. Mesmo que deixe de nos pagar.",
     createEdit: "Altere o link depois de imprimir, as vezes que quiser",
     createNoSub: "Sem subscrição, sem renovação, sem prazo de validade",
-    createDownload: "Descarregue PNG e SVG para impressão logo após o pagamento",
+    createDownload: "Descarregue PNG, SVG e PDF para impressão logo após o pagamento",
     createManage: "Faça a gestão no seu painel com o seu email",
   },
   formUi: {

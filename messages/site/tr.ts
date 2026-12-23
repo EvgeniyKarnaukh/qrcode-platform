@@ -51,7 +51,7 @@ const tr = {
     createPromise: "QR kodunuz asla çalışmayı bırakmaz. Bize ödeme yapmayı bıraksanız bile.",
     createEdit: "Baskıdan sonra bağlantıyı istediğiniz sıklıkta değiştirin",
     createNoSub: "Abonelik yok, yenileme yok, son kullanma tarihi yok",
-    createDownload: "Ödemeden hemen sonra baskı için PNG ve SVG indirin",
+    createDownload: "Ödemeden hemen sonra baskı için PNG, SVG ve PDF indirin",
     createManage: "E-posta adresinizle panelinizden yönetin",
   },
   formUi: {

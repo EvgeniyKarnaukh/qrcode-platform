@@ -23,7 +23,7 @@ const fr = {
     comingSoon: "Pas encore disponible",
     included: [
       "Changez le lien à tout moment après l’impression",
-      "Téléchargez en PNG et SVG",
+      "Téléchargez en PNG, SVG et PDF",
       "Jamais de frais mensuels",
       "N’expire jamais. Seuls un abus, un remboursement ou une contestation du paiement peuvent l’arrêter",
     ],
