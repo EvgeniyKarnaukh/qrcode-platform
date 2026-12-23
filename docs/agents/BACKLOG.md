@@ -34,6 +34,9 @@ How to read it:
 | C-15 | Whole-site check as a buyer (phones, tablets, desktops) and fix every bug found | claude | done | — | 25 Dec | #64, #67, #71–#75, #77 |
 | C-16 | Independent review of money, redirects and access rights (findings + failing tests) | codex | ready | — | 27 Dec | |
 | C-17 | Second reading of German and Spanish texts for meaning errors | codex | ready | — | 27 Dec | |
+| C-18 | Accessibility check (WCAG 2.2 AA) of every page with axe in e2e | codex | queued | a C-16/C-17 slot | 28 Dec | |
+| C-19 | Honest-claims and broken-link check of every public page in 10 languages | codex | queued | a C-16/C-17 slot | 28 Dec | |
+| C-20 | Second reading of fr, it, pt, nl, pl, tr texts for meaning errors | codex | queued | C-17 | 29 Dec | |
 | L-01 | `entitlements` module and plan table | claude | done | founder: plan limits | 22 Dec | |
 | L-02 | Stripe subscriptions Business/Agency, portal, webhooks, multi-currency | claude | done | L-01 | 23 Dec | |
 | L-03 | Workspaces (agencies): teams, roles, clients, code transfer | claude | done | L-01 | 25 Dec | #27 |
@@ -45,7 +48,7 @@ How to read it:
 | L-09 | Codex rules: honest statuses, analytics switch, ltqr.net handover plan | claude | done | — | 26 Dec | #32 |
 | L-10 | Legal texts for subscriptions, cookies, DPA; one support promise | claude | done | founder: wording | 26 Dec | #31 |
 | L-11 | Security review and load test on staging | claude | done | L-04 | 27 Dec | #33 |
-| L-12 | Production: Supabase Pro, live Stripe, regression, go/no-go | claude | queued | founder: spend 28–30 Dec | 30 Dec | |
+| L-12 | Production: Supabase Pro, live Stripe, regression, go/no-go | claude | on hold (founder's command 23 Dec: no paid services or live payments until he says go) | founder: go + spend | — | |
 | L-13 | Custom domain for customers | claude | done (live: founder setup done, real domain tested on production 23 Dec; codex rule 5 live) | L-03, C-15 | 29 Dec | #69, #76 |
 | L-14 | HIGH: Date.now() during prerender of signed-in pages (Supabase session) | claude | done | — | 20 Dec | #23, #26 |
 | L-15 | Tortoise brand character: logo, icons, palette, home and thank-you motion | claude | done | founder: sketch chosen 22 Dec | 24 Dec | #63, #65 |
@@ -410,6 +413,53 @@ How to read it:
   3. `pnpm check` and `pnpm build` pass; placeholders unchanged.
 - **Needs from Yevhen:** none (a native speaker check is still planned before ads).
 
+### C-18 · Accessibility check (WCAG 2.2 AA) of every page with axe in e2e
+- **Owner:** codex · **Status:** queued (becomes ready when C-16 or C-17 is merged) · **Due:** 28 Dec
+- **Goal:** the quality bar says WCAG 2.2 AA on every page. Prove it with an automatic test that keeps
+  guarding it, and fix what it finds.
+- **Do:** add `@axe-core/playwright` as a **dev** dependency (give the reason in the report) and a new
+  `e2e/accessibility.spec.ts` that runs axe with tags `wcag2a, wcag2aa, wcag21aa, wcag22aa` on: home,
+  /create, /pricing, /packs, /login, /codex, /faq, /help and one article, /terms, /privacy,
+  /refund-policy, /support, /developers, /gs1, one SEO landing page, a hosted page (`/qr/<slug>` of a
+  vCard code), signed-in /dashboard, /dashboard/receipts, the team and clients pages; in English plus
+  /de and /uk for home and /pricing; at 360 px and 1280 px. Also check by hand with the keyboard:
+  the cookie banner, the language switcher, the generator style panel and the checkout buttons can be
+  reached and used, and focus is always visible.
+- **Fix** every violation in the page or component (layout, labels, contrast, roles). Texts go in
+  catalogs. Do not disable an axe rule to get green; if a rule is a false positive, explain in the
+  report and exclude only that one element with a comment.
+- **May touch:** `e2e/accessibility.spec.ts`, `package.json`/`pnpm-lock.yaml` (dev dependency only),
+  page and component files under `app/` for the fixes, `messages/*` for new labels (all 10 languages).
+- **Must not touch:** `modules/billing`, `modules/redirect`, `workers/`, migrations, ADR 0003 tests,
+  Lighthouse thresholds.
+- **Acceptance:** the spec runs in CI and passes with zero violations; report lists each violation found
+  and its fix; Lighthouse mobile stays ≥ 0.95; `pnpm check` and `pnpm build` pass.
+
+### C-19 · Honest-claims and broken-link check of every public page in 10 languages
+- **Owner:** codex · **Status:** queued (becomes ready when C-16 or C-17 is merged) · **Due:** 28 Dec
+- **Goal:** ads send strangers to these pages from 1 Jan. Every claim must be a checkable fact
+  (AGENTS.md section 1) and no link may be dead.
+- **Do:**
+  1. A new e2e spec `e2e/links.spec.ts` that loads every URL in `/sitemap.xml` (all languages) and every
+     internal link found on those pages, and fails on any status other than 200 (or an intended
+     redirect), on a missing `<title>`/description, or on a wrong `hreflang`/canonical.
+  2. Read every public page in English and list each claim (numbers, "never", "always", "free",
+     comparisons, uptime, speed, "No. 1"-like wording). For each, say where in the code or ADR it is
+     proven, or mark it unproven. Fix wording only when it is clearly false or unproven, in `en.ts`
+     and all 9 other languages, with the same meaning; list the rest as questions.
+  3. Check that prices on every page and language match `app/_lib/price.ts` and the Terms.
+- **May touch:** `e2e/links.spec.ts`, `messages/*` (claim wording only), `docs/agents/reports/C-19.md`.
+- **Must not touch:** code outside `e2e/`, legal pages' structure (wording fixes in catalogs only, and
+  each listed in the report for Claude to check), ADR 0003 tests.
+- **Acceptance:** the link spec passes in CI; the report has the claims table (claim, page, proof or
+  "unproven", action); `pnpm check` and `pnpm build` pass.
+
+### C-20 · Second reading of fr, it, pt, nl, pl, tr texts for meaning errors
+- **Owner:** codex · **Status:** queued (after C-17, same method) · **Due:** 29 Dec
+- Same rules, scope and acceptance as C-17, for `messages/*/{fr,it,pt,nl,pl,tr}.ts` (pt = European
+  Portuguese, fr = vous; see glossary). One PR for all six is fine; the report has one table per
+  language. Uk is skipped: the founder has read it.
+
 ## Claude tasks (Codex: do not touch these areas while in progress)
 
 - **L-01 `entitlements`** — `modules/entitlements/`, its migration, plan table (in review; limits
@@ -427,7 +477,8 @@ How to read it:
 - **L-09 codex rules** — `app/_lib/codex.ts`, `messages/codex/`, analytics switch.
 - **L-10 legal and support promise** — `app/[lang]/terms|privacy|refund-policy|support`, `messages/support`, `messages/codex` (support line).
 - **L-11 security and load** — review across modules, staging Worker only.
-- **L-12 production switch** — env, Supabase, Stripe live, regression, go/no-go report.
+- **L-12 production switch** — env, Supabase, Stripe live, regression, go/no-go report. **On hold** since
+  23 Dec: the founder starts it with an explicit command; no paid services or live payments before that.
   - R2 step (with the switch to the production database): in Vercel Production set `R2_BUCKET` from
     `lifetimeqr-files-staging` to `lifetimeqr-files`, add `R2_ENDPOINT` = the bucket's EU S3 endpoint
     (`https://<account id>.eu.r2.cloudflarestorage.com`, shown in the bucket settings), redeploy. Apply
