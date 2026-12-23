@@ -64,6 +64,12 @@ export async function createApiKey(context: AccountContext, name: unknown): Prom
     .select("id, created_at")
     .single<{ id: string; created_at: string }>();
   if (error || !data) return { ok: false, error: "failed" };
+  // Two requests at once can both see the last free place. Whoever counts last sees both keys, so the
+  // limit holds; nobody was given this key yet, so it can go.
+  if ((await listApiKeys(context)).length > MAX_KEYS_PER_ACCOUNT) {
+    const undo = await serviceSupabase().from("api_keys").delete().eq("id", data.id);
+    return { ok: false, error: undo.error ? "failed" : "tooMany" };
+  }
   return {
     ok: true,
     key,

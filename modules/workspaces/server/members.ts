@@ -117,9 +117,13 @@ export async function inviteMember(
   const rows = await memberRows(context.accountId);
   const existing = rows.find((r) => r.email === email);
   if (existing?.accepted_at) return fail("alreadyMember");
-  const others = rows.filter((r) => r.id !== existing?.id);
-  const used = seatsUsed(others.map((r) => ({ acceptedAt: r.accepted_at, inviteExpiresAt: r.invite_expires_at })), now);
-  if (!hasRoomFor(entitlements, "teamSeats", used)) return fail("seatsFull");
+  /** A free seat for this person, whatever the row about them says. */
+  const hasSeat = (all: MemberRow[]) => {
+    const others = all.filter((r) => r.email !== email);
+    const used = seatsUsed(others.map((r) => ({ acceptedAt: r.accepted_at, inviteExpiresAt: r.invite_expires_at })), now);
+    return hasRoomFor(entitlements, "teamSeats", used);
+  };
+  if (!hasSeat(rows)) return fail("seatsFull");
 
   const { token, hash } = newToken();
   const values = {
@@ -139,6 +143,15 @@ export async function inviteMember(
   if (error || !data) {
     console.error("[workspaces] invite failed", error?.message);
     return fail("failed");
+  }
+  // Two invites at once can both see the last free seat. Whoever counts last sees both, so the limit
+  // holds. The link was not sent yet: a new invite goes away, a renewed one is expired again.
+  if (!hasSeat(await memberRows(context.accountId))) {
+    const own = existing
+      ? db.from("team_members").update({ invite_expires_at: existing.invite_expires_at })
+      : db.from("team_members").delete();
+    const undo = await own.eq("id", data.id).eq("invite_token_hash", hash);
+    return fail(undo.error ? "failed" : "seatsFull");
   }
 
   try {
@@ -235,13 +248,18 @@ export async function acceptInvite(
   // Seats may have shrunk since the invite (downgrade); joining needs a free one now.
   const entitlements = await getEntitlements(row.account_id);
   if (!can(entitlements, "team")) return { ok: false, error: "invalid" };
-  const { count: joined, error: countError } = await serviceSupabase()
-    .from("team_members")
-    .select("id", { count: "exact", head: true })
-    .eq("account_id", row.account_id)
-    .not("accepted_at", "is", null);
-  if (countError) return { ok: false, error: "failed" };
-  if (!hasRoomFor(entitlements, "teamSeats", 1 + (joined ?? 0))) return { ok: false, error: "seatsFull" };
+  const seatFor = async (): Promise<"free" | "seatsFull" | "failed"> => {
+    const { count: others, error: countError } = await serviceSupabase()
+      .from("team_members")
+      .select("id", { count: "exact", head: true })
+      .eq("account_id", row.account_id)
+      .neq("id", row.id)
+      .not("accepted_at", "is", null);
+    if (countError) return "failed";
+    return hasRoomFor(entitlements, "teamSeats", 1 + (others ?? 0)) ? "free" : "seatsFull";
+  };
+  const before = await seatFor();
+  if (before !== "free") return { ok: false, error: before };
   const { data, error } = await serviceSupabase()
     .from("team_members")
     .update({ user_id: user.id, accepted_at: new Date().toISOString(), invite_token_hash: null })
@@ -252,6 +270,17 @@ export async function acceptInvite(
   if (error || !data) {
     if (error) console.error("[workspaces] accept invite failed", error.message);
     return { ok: false, error: error ? "failed" : "invalid" };
+  }
+  // Two people joining at once can both see the last free seat. Whoever counts last sees both, so the
+  // limit holds. The invite is open again, and its link still works.
+  const after = await seatFor();
+  if (after !== "free") {
+    const undo = await serviceSupabase()
+      .from("team_members")
+      .update({ user_id: null, accepted_at: null, invite_token_hash: hashToken(String(token)) })
+      .eq("id", row.id)
+      .eq("user_id", user.id);
+    return { ok: false, error: undo.error ? "failed" : after };
   }
   return { ok: true, accountId: data.account_id };
 }
