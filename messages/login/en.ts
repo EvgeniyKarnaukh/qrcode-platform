@@ -2,6 +2,7 @@
 const en = {
   meta: { title: "Sign in | {brand}" },
   title: "Sign in to your codes",
+  intro: "Change where your codes lead, see how often people scan them and download them again for print.",
   linkExpired: "That sign-in link has expired or was already used. Ask for a new one below.",
   form: {
     email: "Email",

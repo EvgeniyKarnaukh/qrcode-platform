@@ -5,8 +5,12 @@ const it = {
   legal: "{brand} è gestito da {company}, società registrata in Irlanda, numero di registrazione {cro}, partita IVA {vat}. Sede legale: {office}.",
   legalNotice: "Fa fede il testo in inglese.",
   footer: {
+    product: "Prodotto",
+    help: "Aiuto",
+    rules: "Regole e condizioni",
+    licences: "Licenze open source",
+    trademark: "QR Code è un marchio registrato di DENSO WAVE INCORPORATED.",
     codex: "10 regole per codici QR onesti",
-    support: "Assistenza",
     terms: "Termini",
     refund: "Politica di rimborso",
     privacy: "Privacy",

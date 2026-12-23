@@ -1,6 +1,7 @@
 const de = {
   meta: { title: "Anmelden | {brand}" },
   title: "Anmelden und Codes verwalten",
+  intro: "Ändern Sie, wohin Ihre Codes führen, sehen Sie, wie oft sie gescannt werden, und laden Sie sie erneut für den Druck herunter.",
   linkExpired: "Dieser Anmeldelink ist abgelaufen oder wurde schon benutzt. Fordern Sie unten einen neuen an.",
   form: {
     email: "E-Mail",

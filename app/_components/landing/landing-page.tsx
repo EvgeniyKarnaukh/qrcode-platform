@@ -87,7 +87,7 @@ export async function LandingPage({
 
       <main>
         <section className="bg-aqua-soft">
-          <div className="mx-auto max-w-[1200px] px-6 pt-14 pb-18">
+          <div className="mx-auto max-w-[1200px] px-4 sm:px-6 pt-9 sm:pt-14 pb-12 sm:pb-18">
             {ownGenerator ?? (
               <FreeGenerator m={generator} styleMessages={styleMessages} createHref={to("/create")} price={price} initialKind={kind} heading={fill(content.h1)} intro={fill(content.intro)} />
             )}
@@ -95,7 +95,7 @@ export async function LandingPage({
         </section>
 
         <section aria-labelledby="steps" className="border-t border-line bg-surface">
-          <div className="mx-auto grid max-w-[1200px] grid-cols-1 gap-12 px-6 py-18 lg:grid-cols-[1fr_1fr]">
+          <div className="mx-auto grid max-w-[1200px] grid-cols-1 gap-12 px-4 sm:px-6 py-12 sm:py-18 lg:grid-cols-[1fr_1fr]">
             <div className="flex flex-col gap-5">
               <h2 id="steps" className="font-display text-[30px] font-semibold sm:text-4xl">
                 {landing.stepsHeading}
@@ -123,8 +123,8 @@ export async function LandingPage({
 
         {ownGenerator ? null : (
           <section className="border-t border-line">
-            <div className="mx-auto max-w-[1200px] px-6 py-14">
-              <div className="flex flex-col gap-4 rounded-card border-2 border-evergreen bg-surface p-7 sm:flex-row sm:items-center sm:justify-between">
+            <div className="mx-auto max-w-[1200px] px-4 sm:px-6 py-9 sm:py-14">
+              <div className="flex flex-col gap-4 rounded-card border-2 border-evergreen bg-surface p-5 sm:p-7 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex items-start gap-3">
                   <ShieldIcon />
                   <div className="flex flex-col gap-1">
@@ -144,7 +144,7 @@ export async function LandingPage({
         )}
 
         <section aria-labelledby="faq-title" className="border-t border-line bg-surface">
-          <div className="mx-auto flex max-w-[800px] flex-col gap-4 px-6 py-18">
+          <div className="mx-auto flex max-w-[800px] flex-col gap-4 px-4 sm:px-6 py-12 sm:py-18">
             <h2 id="faq-title" className="mb-2 font-display text-[30px] font-semibold sm:text-4xl">
               {landing.faqHeading}
             </h2>
@@ -158,7 +158,7 @@ export async function LandingPage({
         </section>
 
         <section className="border-t border-line">
-          <div className="mx-auto max-w-[1200px] px-6 py-18">
+          <div className="mx-auto max-w-[1200px] px-4 sm:px-6 py-12 sm:py-18">
             <LandingDirectory current={slug} />
           </div>
         </section>

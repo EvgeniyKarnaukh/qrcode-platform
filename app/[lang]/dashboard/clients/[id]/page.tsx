@@ -17,7 +17,7 @@ export default async function ClientPage({ params }: PageProps<"/[lang]/dashboar
   const [t, to] = await Promise.all([getMessages(copy), getHref()]);
   return <div className="flex min-h-screen flex-col bg-ground print:bg-white">
     <div className="print:hidden"><SiteHeader><Link className={navLinkClass} href={to("/dashboard/clients")}>{t.clients}</Link><Link href={to("/dashboard")} className={navLinkClass}>{t.back}</Link></SiteHeader></div>
-    <main className="mx-auto flex w-full max-w-[1000px] flex-col gap-6 px-6 py-12 print:p-0">
+    <main className="mx-auto flex w-full max-w-[1000px] flex-col gap-6 px-4 sm:px-6 py-8 sm:py-12 print:p-0">
       <Suspense fallback={<p className="text-muted">{t.loading}</p>}><ClientContent params={params} /></Suspense>
     </main>
     <div className="print:hidden"><SiteFooter /></div>

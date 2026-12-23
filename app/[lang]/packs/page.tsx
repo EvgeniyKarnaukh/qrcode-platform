@@ -31,7 +31,7 @@ export default async function PacksPage({ searchParams }: PageProps<"/[lang]/pac
           {t.nav.myCodes}
         </Link>
       </SiteHeader>
-      <main className="mx-auto flex w-full max-w-[1100px] flex-col gap-10 px-6 py-14">
+      <main className="mx-auto flex w-full max-w-[1100px] flex-col gap-10 px-4 sm:px-6 py-9 sm:py-14">
         <div className="flex max-w-[720px] flex-col gap-4">
           <h1 className="font-display text-[34px] leading-tight font-semibold sm:text-5xl">{t.packs.title}</h1>
           <p className="text-lg text-ink-soft">{t.packs.lead}</p>
@@ -45,7 +45,7 @@ export default async function PacksPage({ searchParams }: PageProps<"/[lang]/pac
             <section
               key={sku}
               id={sku}
-              className={`flex flex-col gap-5 rounded-card bg-surface p-7 ${sku === "pack_50" ? "border-2 border-evergreen" : "border border-line"}`}
+              className={`flex flex-col gap-5 rounded-card bg-surface p-5 sm:p-7 ${sku === "pack_50" ? "border-2 border-evergreen" : "border border-line"}`}
             >
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <h2 className="text-xl font-semibold">{t.packs[sku].title}</h2>
@@ -81,7 +81,7 @@ export default async function PacksPage({ searchParams }: PageProps<"/[lang]/pac
           ))}
         </div>
 
-        <aside className="flex flex-col gap-4 rounded-card border border-line bg-surface p-7">
+        <aside className="flex flex-col gap-4 rounded-card border border-line bg-surface p-5 sm:p-7">
           <div className="flex items-start gap-3">
             <ShieldIcon />
             <strong className="text-lg font-semibold text-evergreen-deep">{t.packs.promise}</strong>

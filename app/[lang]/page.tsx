@@ -4,7 +4,7 @@ import generatorCatalog from "@/messages/generator";
 import { FreeGenerator, ShieldIcon } from "@/app/_components/free-generator";
 import { LandingDirectory } from "@/app/_components/landing/landing-page";
 import { singlePrice } from "@/app/_lib/price";
-import { navLinkClass, SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
+import { navLinkClass, SiteFooter, SiteHeader, textLinkClass } from "@/app/_components/site-chrome";
 import { UseIcon } from "@/app/_components/use-icons";
 import { CODEX_RULES, RULE_STATUS_CLASS } from "@/app/_lib/codex";
 import { getHref, getLocale, getMessages } from "@/modules/i18n/server";
@@ -50,16 +50,16 @@ export default async function Home() {
 
       <main>
         <section className="bg-aqua-soft">
-          <div className="mx-auto max-w-[1200px] px-6 pt-14 pb-18">
+          <div className="mx-auto max-w-[1200px] px-4 sm:px-6 pt-9 sm:pt-14 pb-12 sm:pb-18">
             <FreeGenerator m={generatorMessages} styleMessages={styleMessages} createHref={to("/create")} price={price} />
           </div>
         </section>
 
         <section id="permanent" aria-labelledby="how" className="scroll-mt-4 border-t border-line bg-surface">
-          <div className="mx-auto flex max-w-[1200px] flex-col gap-8 px-6 py-18">
+          <div className="mx-auto flex max-w-[1200px] flex-col gap-8 px-4 sm:px-6 py-12 sm:py-18">
             <h2 id="how" className="font-display text-[30px] font-semibold sm:text-4xl">{h.choice}</h2>
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-              <div className="flex flex-col gap-3 rounded-card border border-line p-7">
+              <div className="flex flex-col gap-3 rounded-card border border-line p-5 sm:p-7">
                 <h3 className="text-xl font-semibold">{h.static}</h3>
                 <p className="text-muted">{h.staticText}</p>
                 <ul className="flex list-disc flex-col gap-1.5 pl-5">
@@ -68,7 +68,7 @@ export default async function Home() {
                   <li>{h.noEdit}</li>
                 </ul>
               </div>
-              <div className="flex flex-col gap-3 rounded-card border-2 border-evergreen p-7">
+              <div className="flex flex-col gap-3 rounded-card border-2 border-evergreen p-5 sm:p-7">
                 <h3 className="text-xl font-semibold">{format(h.permanent, { price: price })}</h3>
                 <p className="text-muted">{h.dynamicText}</p>
                 <ul className="flex list-disc flex-col gap-1.5 pl-5">
@@ -88,8 +88,8 @@ export default async function Home() {
         </section>
 
         <section id="promise" aria-labelledby="promise-title" className="scroll-mt-4 border-t border-line">
-          <div className="mx-auto flex max-w-[1200px] flex-col gap-10 px-6 py-18">
-            <div className="flex flex-col gap-4 rounded-card bg-evergreen-soft p-7 sm:flex-row sm:items-start sm:p-10">
+          <div className="mx-auto flex max-w-[1200px] flex-col gap-10 px-4 sm:px-6 py-12 sm:py-18">
+            <div className="flex flex-col gap-4 rounded-card bg-evergreen-soft p-5 sm:flex-row sm:items-start sm:p-10">
               <span className="flex-none text-evergreen-deep">
                 <ShieldIcon size={40} />
               </span>
@@ -107,7 +107,7 @@ export default async function Home() {
             </div>
             <ol className="grid grid-cols-1 gap-4 md:grid-cols-2">
               {CODEX_RULES.map((rule, index) => (
-                <li key={rule.id} className="flex gap-4 rounded-card border border-line bg-surface p-6">
+                <li key={rule.id} className="flex gap-4 rounded-card border border-line bg-surface p-5 sm:p-6">
                   <span aria-hidden="true" className="font-display text-2xl font-semibold text-muted">
                     {index + 1}
                   </span>
@@ -124,10 +124,10 @@ export default async function Home() {
               ))}
             </ol>
             <div className="flex flex-wrap gap-x-8 gap-y-2">
-              <Link href={to("/codex")} className="w-fit font-semibold text-evergreen">
+              <Link href={to("/codex")} className={`w-fit ${textLinkClass}`}>
                 {codex.readAll}
               </Link>
-              <Link href={to("/pricing")} className="w-fit font-semibold text-evergreen">
+              <Link href={to("/pricing")} className={`w-fit ${textLinkClass}`}>
                 {codex.seePrices}
               </Link>
             </div>
@@ -135,11 +135,11 @@ export default async function Home() {
         </section>
 
         <section id="uses" aria-labelledby="who" className="scroll-mt-4 border-t border-line">
-          <div className="mx-auto flex max-w-[1200px] flex-col gap-8 px-6 py-18">
+          <div className="mx-auto flex max-w-[1200px] flex-col gap-8 px-4 sm:px-6 py-12 sm:py-18">
             <h2 id="who" className="font-display text-[30px] font-semibold sm:text-4xl">{h.print}</h2>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {uses.map((use) => (
-                <div key={use.title} className="flex flex-col gap-2 rounded-card border border-line bg-surface p-6">
+                <div key={use.title} className="flex flex-col gap-2 rounded-card border border-line bg-surface p-5 sm:p-6">
                   <UseIcon name={use.icon} />
                   <strong className="font-semibold">{use.title}</strong>
                   <span className="text-muted">{use.text}</span>
@@ -150,13 +150,13 @@ export default async function Home() {
         </section>
 
         <section aria-label="QR code types" className="border-t border-line">
-          <div className="mx-auto max-w-[1200px] px-6 py-18">
+          <div className="mx-auto max-w-[1200px] px-4 sm:px-6 py-12 sm:py-18">
             <LandingDirectory />
           </div>
         </section>
 
         <section id="faq" aria-labelledby="faq-title" className="scroll-mt-4 border-t border-line bg-surface">
-          <div className="mx-auto flex max-w-[800px] flex-col gap-4 px-6 py-18">
+          <div className="mx-auto flex max-w-[800px] flex-col gap-4 px-4 sm:px-6 py-12 sm:py-18">
             <h2 id="faq-title" className="mb-2 font-display text-[30px] font-semibold sm:text-4xl">{h.questions}</h2>
             {faq.map((item) => (
               <details key={item.q} className="border-b border-line py-4">
@@ -164,7 +164,7 @@ export default async function Home() {
                 <p className="mt-3 text-muted">{item.a}</p>
               </details>
             ))}
-            <Link data-testid="home-all-questions" href={to("/faq")} prefetch={false} className="mt-2 w-fit font-semibold text-evergreen-deep">{faqCopy.allQuestions}</Link>
+            <Link data-testid="home-all-questions" href={to("/faq")} prefetch={false} className={`mt-2 w-fit ${textLinkClass}`}>{faqCopy.allQuestions}</Link>
           </div>
         </section>
       </main>

@@ -60,15 +60,15 @@ export function Gs1Generator({
     : undefined;
 
   return (
-    <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-2">
-      <div className="flex min-w-0 flex-col gap-7">
+    <div className="grid grid-cols-1 items-start gap-10 lg:gap-12 lg:grid-cols-2">
+      <div className="flex min-w-0 flex-col gap-6 sm:gap-7">
         <div className="flex flex-col gap-4">
           <h1 className="font-display text-[34px] font-semibold leading-[1.05] break-words min-[360px]:text-[40px] tracking-[-0.02em] sm:text-[56px]">{heading}</h1>
           <p className="max-w-[520px] text-lg text-muted">{intro}</p>
         </div>
 
         <form
-          className="flex flex-col gap-5 rounded-card border border-line bg-surface p-6"
+          className="flex flex-col gap-4 rounded-card border border-line bg-surface p-4 sm:gap-5 sm:p-6"
           onSubmit={(event) => event.preventDefault()}
           noValidate
         >
@@ -136,7 +136,7 @@ export function Gs1Generator({
       </div>
 
       <div className="mx-auto flex w-full max-w-[460px] min-w-0 flex-col items-center gap-4">
-        <Turtle className="max-w-[380px]" assembleKey={ready ? "gs1" : null}>
+        <Turtle className="max-w-[400px]" assembleKey={ready ? "gs1" : null}>
           <StyledPicture
             matrix={matrix ?? EXAMPLE}
             style={style}
@@ -159,7 +159,7 @@ export function Gs1Generator({
           </div>
         ) : null}
         <DownloadBar matrix={ready ? matrix : null} style={style} filename={result.ok ? `gs1-${result.gtin14}` : "gs1"} m={m.download} />
-        <div className="flex w-full flex-col gap-0.5 rounded-[14px] bg-surface p-5">
+        <div className="flex w-full flex-col gap-0.5 rounded-[14px] bg-surface p-4 sm:p-5">
           <strong className="font-semibold text-evergreen-deep">{t.serverNote.title}</strong>
           <span className="text-[15px] text-evergreen-ink">{t.serverNote.text}</span>
         </div>

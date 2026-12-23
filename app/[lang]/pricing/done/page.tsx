@@ -19,7 +19,7 @@ export default async function SubscriptionDonePage({ searchParams }: PageProps<"
   return (
     <div className="flex min-h-screen flex-col bg-ground">
       <SiteHeader />
-      <main className="mx-auto w-full max-w-[760px] px-6 py-14">
+      <main className="mx-auto w-full max-w-[760px] px-4 sm:px-6 py-9 sm:py-14">
         <Suspense fallback={<p role="status" className="text-muted">{t.done.confirming}</p>}>
           <Result searchParams={searchParams} t={t} locale={locale} to={to} />
         </Suspense>
@@ -61,7 +61,7 @@ async function Result({ searchParams, t, locale, to }: {
   const summary = t.subscription;
   const dateKey = subscriptionDateKey(sub.status, sub.cancelAtPeriodEnd);
   return (
-    <div className="flex flex-col gap-5 rounded-card border border-line bg-surface p-6 sm:p-8"
+    <div className="flex flex-col gap-5 rounded-card border border-line bg-surface p-5 sm:p-8"
       data-testid="subscription-ready" data-plan={sub.plan} data-period={sub.period}>
       <HappyTurtle />
       <h1 className="font-display text-3xl font-semibold">{t.done.title}</h1>

@@ -27,7 +27,7 @@ export default async function ReceiptPage({ params }: PageProps<"/[lang]/dashboa
           </Link>
         </SiteHeader>
       </div>
-      <main className="mx-auto flex w-full max-w-[860px] flex-col gap-6 px-6 py-12 print:max-w-none print:p-0">
+      <main className="mx-auto flex w-full max-w-[860px] flex-col gap-6 px-4 sm:px-6 py-8 sm:py-12 print:max-w-none print:p-0">
         <Suspense fallback={<p className="text-muted">{t.loading}</p>}>
           <Receipt params={params} />
         </Suspense>

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { seoMetadata, SeoJsonLd } from "@/app/_lib/seo";
-import { navLinkClass, SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
+import { navLinkClass, SiteFooter, SiteHeader, textLinkClass } from "@/app/_components/site-chrome";
 import helpCatalog from "@/messages/help";
 import { getHref, getMessages } from "@/modules/i18n/server";
 import { HELP_GROUPS } from "./articles";
@@ -19,7 +19,7 @@ export default async function HelpPage() {
         <Link href={to("/faq")} className={navLinkClass}>{t.faq}</Link>
         <Link href={to("/support")} className={navLinkClass}>{t.support}</Link>
       </SiteHeader>
-      <main className="mx-auto flex w-full max-w-[1000px] flex-col gap-10 px-6 py-12 sm:py-16">
+      <main className="mx-auto flex w-full max-w-[1000px] flex-col gap-10 px-4 sm:px-6 py-12 sm:py-16">
         <header className="flex flex-col gap-4">
           <h1 data-testid="help-title" className="font-display text-4xl font-semibold sm:text-5xl">{t.title}</h1>
           <p className="text-lg text-ink-soft">{t.lead}</p>
@@ -45,9 +45,9 @@ export default async function HelpPage() {
             </ul>
           </section>
         ))}
-        <section className="flex flex-wrap items-center justify-between gap-4 rounded-card bg-evergreen-soft p-6">
+        <section className="flex flex-wrap items-center justify-between gap-4 rounded-card bg-evergreen-soft p-5 sm:p-6">
           <h2 className="font-display text-xl font-semibold text-evergreen-deep">{t.moreHelp}</h2>
-          <Link href={to("/support")} className="font-semibold text-evergreen-deep">{t.support}</Link>
+          <Link href={to("/support")} className={textLinkClass}>{t.support}</Link>
         </section>
       </main>
       <SiteFooter />

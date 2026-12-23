@@ -27,7 +27,7 @@ export default async function ScansPage({ params, searchParams }: PageProps<"/[l
           {t.back}
         </Link>
       </SiteHeader>
-      <main className="mx-auto flex w-full max-w-[1000px] flex-col gap-8 px-6 py-12">
+      <main className="mx-auto flex w-full max-w-[1000px] flex-col gap-8 px-4 sm:px-6 py-8 sm:py-12">
         <Suspense fallback={<p className="text-muted">{t.loading}</p>}>
           <Stats params={params} searchParams={searchParams} t={t} />
         </Suspense>
@@ -80,7 +80,7 @@ async function Stats({
           : <p data-testid="advanced-stats-note" className="text-sm text-muted">{t.advancedNote} <Link href={to("/pricing")} className="underline">{t.seePlans}</Link></p>}
       </div>
 
-      <section className="flex flex-col gap-1 rounded-card border border-line bg-surface p-6">
+      <section className="flex flex-col gap-1 rounded-card border border-line bg-surface p-5 sm:p-6">
         <p className="font-display text-4xl font-semibold break-words sm:text-5xl">{plural(locale, stats.total, t.total)}</p>
         <p className="text-muted">{format(t.totalHint, { from: day(stats.from), to: day(stats.to) })}</p>
         {result.comparison ? <p data-testid="scans-comparison" className="text-muted">
@@ -91,7 +91,7 @@ async function Stats({
       </section>
 
       {stats.total === 0 ? (
-        <p className="rounded-card border border-line bg-surface p-6 text-muted">{t.noScans}</p>
+        <p className="rounded-card border border-line bg-surface p-5 sm:p-6 text-muted">{t.noScans}</p>
       ) : (
         <>
           <DayChart stats={stats} t={t} locale={locale} />
@@ -104,7 +104,7 @@ async function Stats({
       )}
 
       <section className="grid grid-cols-1 gap-6 md:grid-cols-2">
-        <div className="flex flex-col items-start gap-3 rounded-card border border-line bg-surface p-6">
+        <div className="flex flex-col items-start gap-3 rounded-card border border-line bg-surface p-5 sm:p-6">
           <h2 className="text-lg font-semibold">{code.analyticsEnabled ? t.countingOn : t.countingOff}</h2>
           <p className="text-muted">{code.analyticsEnabled ? t.privacyText : t.countingOffHint}</p>
           {hasPermission(account, "codes.edit") ? <form action={setCounting.bind(null, code.id, !code.analyticsEnabled)}>
@@ -113,7 +113,7 @@ async function Stats({
             </button>
           </form> : null}
         </div>
-        <div className="flex flex-col items-start gap-3 rounded-card border border-line bg-surface p-6">
+        <div className="flex flex-col items-start gap-3 rounded-card border border-line bg-surface p-5 sm:p-6">
           <h2 className="text-lg font-semibold">{t.digestTitle}</h2>
           <p className="text-muted">{digestOn ? t.digestOn : t.digestOff}</p>
           <form action={setWeeklyDigest.bind(null, !digestOn)}>
@@ -137,7 +137,7 @@ function DayChart({ stats, t, locale }: { stats: CodeStats; t: AnalyticsMessages
   const max = Math.max(1, ...stats.byDay.map((d) => d.scans));
   const day = (d: string) => formatDate(locale, d, { day: "numeric", month: "short", year: undefined });
   return (
-    <section className="flex flex-col gap-4 rounded-card border border-line bg-surface p-6">
+    <section className="flex flex-col gap-4 rounded-card border border-line bg-surface p-5 sm:p-6">
       <h2 className="text-lg font-semibold">{t.byDay}</h2>
       <div aria-hidden="true" className={`flex h-40 items-end ${stats.byDay.length > 90 ? "gap-0" : "gap-[2px]"}`}>
         {stats.byDay.map((d) => (
@@ -192,7 +192,7 @@ function ShareList<K extends string>({
   locale: Locale;
 }) {
   return (
-    <section className="flex flex-col gap-3 rounded-card border border-line bg-surface p-6">
+    <section className="flex flex-col gap-3 rounded-card border border-line bg-surface p-5 sm:p-6">
       <h2 className="text-lg font-semibold">{title}</h2>
       <ul className="flex flex-col gap-3">
         {rows.slice(0, 8).map((r) => (

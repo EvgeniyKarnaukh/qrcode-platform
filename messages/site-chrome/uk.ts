@@ -5,8 +5,12 @@ const uk = {
   legal: "{brand} належить {company}, компанії, зареєстрованій в Ірландії, номер компанії {cro}, ПДВ {vat}. Юридична адреса: {office}.",
   legalNotice: "Юридичну силу має англійський текст.",
   footer: {
+    product: "Сервіс",
+    help: "Допомога",
+    rules: "Правила й умови",
+    licences: "Ліцензії відкритого коду",
+    trademark: "QR Code є зареєстрованою торговельною маркою DENSO WAVE INCORPORATED.",
     codex: "10 правил чесних QR",
-    support: "Підтримка",
     terms: "Умови",
     refund: "Повернення коштів",
     privacy: "Конфіденційність",

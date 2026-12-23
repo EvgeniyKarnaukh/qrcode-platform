@@ -31,7 +31,7 @@ export default async function BulkPage({ searchParams }: PageProps<"/[lang]/dash
         </Link>
         <Suspense><BuyPackLink /></Suspense>
       </SiteHeader>
-      <main className="mx-auto flex w-full max-w-[860px] flex-col gap-6 px-6 py-12">
+      <main className="mx-auto flex w-full max-w-[860px] flex-col gap-6 px-4 sm:px-6 py-8 sm:py-12">
         <h1 className="font-display text-4xl font-semibold">{t.bulk.title}</h1>
         <Suspense fallback={<p className="text-muted">{t.bulk.loading}</p>}>
           <Content searchParams={searchParams} t={t.bulk} locale={locale} to={to} />
@@ -81,7 +81,7 @@ async function Content({
   return (
     <>
       {batchId && batchCount > 0 ? (
-        <section data-testid="bulk-ready" data-count={batchCount} className="flex flex-col gap-4 rounded-card border-2 border-evergreen bg-surface p-6">
+        <section data-testid="bulk-ready" data-count={batchCount} className="flex flex-col gap-4 rounded-card border-2 border-evergreen bg-surface p-5 sm:p-6">
           <h2 className="text-xl font-semibold text-evergreen-deep">{plural(locale, batchCount, t.readyTitle)}</h2>
           <p className="text-ink-soft">{d.readyBody}</p>
           <form action={to("/dashboard/export")} method="get" className="flex flex-col gap-4">
@@ -125,7 +125,7 @@ async function Content({
             })}
       </p>
 
-      <div className="rounded-card border border-line bg-surface p-6 sm:p-8">
+      <div className="rounded-card border border-line bg-surface p-5 sm:p-8">
         <BulkForm balance={balance} locale={locale} t={t.form} notAllowed={team.notAllowed} />
       </div>
 

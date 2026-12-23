@@ -5,8 +5,12 @@ const pt = {
   legal: "{brand} é operado por {company}, sociedade registada na Irlanda, número de registo {cro}, IVA {vat}. Sede social: {office}.",
   legalNotice: "O texto em inglês é o vinculativo.",
   footer: {
+    product: "Produto",
+    help: "Ajuda",
+    rules: "Regras e condições",
+    licences: "Licenças de código aberto",
+    trademark: "QR Code é uma marca registada da DENSO WAVE INCORPORATED.",
     codex: "10 regras para códigos QR honestos",
-    support: "Apoio",
     terms: "Termos",
     refund: "Política de reembolso",
     privacy: "Privacidade",

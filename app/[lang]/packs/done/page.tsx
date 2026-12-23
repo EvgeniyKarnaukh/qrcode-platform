@@ -22,7 +22,7 @@ export default async function PackDonePage({ searchParams }: PageProps<"/[lang]/
   return (
     <div className="flex min-h-screen flex-col bg-ground">
       <SiteHeader />
-      <main className="mx-auto w-full max-w-[760px] px-6 py-14">
+      <main className="mx-auto w-full max-w-[760px] px-4 sm:px-6 py-9 sm:py-14">
         <Suspense fallback={<p className="text-muted">{t.done.confirming}</p>}>
           <Result searchParams={searchParams} t={t.done} locale={locale} to={to} />
         </Suspense>

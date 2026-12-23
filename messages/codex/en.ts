@@ -14,7 +14,7 @@ const en = {
     metaTitle: "The 10 rules of honest QR codes | Lifetime QR Code",
     metaDescription:
       "Ten public rules we follow, with an honest status for each: codes that never switch off, no hidden trials, your data exportable, a person in support.",
-    eyebrow: "Our code of conduct, version 1.0 draft",
+    eyebrow: "Our code of conduct, version 1.0",
     title: "10 rules of honest QR codes",
     lead: "There is no common standard for QR code companies. So we wrote our own rules and put them in public. Each rule says honestly whether it is already in place, and what is still to come.",
     summary: "{live} of 10 rules are fully in place today.",

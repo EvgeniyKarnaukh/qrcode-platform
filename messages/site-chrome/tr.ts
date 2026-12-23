@@ -5,8 +5,12 @@ const tr = {
   legal: "{brand}, İrlanda’da kayıtlı {company} tarafından işletilir, şirket numarası {cro}, KDV {vat}. Kayıtlı adres: {office}.",
   legalNotice: "Bağlayıcı olan İngilizce metindir.",
   footer: {
+    product: "Ürün",
+    help: "Yardım",
+    rules: "Kurallar ve koşullar",
+    licences: "Açık kaynak lisansları",
+    trademark: "QR Code, DENSO WAVE INCORPORATED şirketinin tescilli markasıdır.",
     codex: "Dürüst QR için 10 kural",
-    support: "Destek",
     terms: "Koşullar",
     refund: "İade politikası",
     privacy: "Gizlilik",

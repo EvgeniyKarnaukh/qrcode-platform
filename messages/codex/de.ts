@@ -12,7 +12,7 @@ const de = {
     metaTitle: "Die 10 Regeln für ehrliche QR-Codes | Lifetime QR Code",
     metaDescription:
       "Zehn öffentliche Regeln, jede mit ehrlichem Status: Codes, die nie abgeschaltet werden, keine versteckten Probeabos, exportierbare Daten, ein Mensch im Support.",
-    eyebrow: "Unser Verhaltenskodex, Version 1.0 (Entwurf)",
+    eyebrow: "Unser Verhaltenskodex, Version 1.0",
     title: "10 Regeln für ehrliche QR-Codes",
     lead: "Für QR-Code-Anbieter gibt es keinen gemeinsamen Standard. Deshalb haben wir eigene Regeln aufgestellt und veröffentlicht. Bei jeder steht ehrlich, ob sie schon gilt und was noch fehlt.",
     summary: "{live} von 10 Regeln gelten heute vollständig.",

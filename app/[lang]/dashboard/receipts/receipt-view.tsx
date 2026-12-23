@@ -19,7 +19,7 @@ export function ReceiptView({
   const issued = receiptDateRow(receipt, m, locale);
   const money = receiptRows(receipt, m, locale);
   return (
-    <article className="flex flex-col gap-8 rounded-card border border-line bg-surface p-6 sm:p-10 print:border-0 print:p-0">
+    <article className="flex flex-col gap-8 rounded-card border border-line bg-surface p-5 sm:p-10 print:border-0 print:p-0">
       <header className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <h1 className="font-display text-3xl font-semibold">{m.title}</h1>
