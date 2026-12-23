@@ -82,6 +82,8 @@ const nl = {
     again: "Opnieuw controleren",
     missing: "We konden deze betaling niet vinden",
     missingBody: "Als je hebt betaald, is je code veilig. Log in met het e-mailadres waarmee je hebt betaald om hem te zien.",
+    gone: "Deze pagina toont de code niet meer",
+    goneBody: "De code is misschien overgedragen aan een ander account, of hij is gestopt omdat de betaling is terugbetaald of betwist, of omdat de code wordt gecontroleerd. Log in om je codes en bonnen te zien.",
     signIn: "Inloggen",
     paid: "Betaald. Bedankt!",
     ready: "Je permanente QR-code is klaar",

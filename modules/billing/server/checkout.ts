@@ -5,7 +5,6 @@ import { serviceSupabase } from "@/modules/core/server";
 import {
   activatePaidCode,
   createPendingCode,
-  getCodeById,
   isShortLinkBaseConfigured,
   type Code,
 } from "@/modules/codes/server";
@@ -15,7 +14,8 @@ import { isPackSku, SKUS, type PackSku } from "../domain/catalog.ts";
 import { sellerCheckoutParams, sellerOf } from "../domain/managed.ts";
 import { APP_TAG } from "./app-tag.ts";
 import { grantPackCredits } from "./credits.ts";
-import { isLiveMode, isManagedPayments, stripe } from "./stripe.ts";
+import { settleAfterDelivery } from "./settlement.ts";
+import { isBadRequest, isLiveMode, isManagedPayments, stripe } from "./stripe.ts";
 
 
 /**
@@ -178,6 +178,11 @@ export type FulfillResult =
   | { state: "paid"; code: Code; email: string; paid: PaidAmount }
   | { state: "paid-pack"; credits: number; email: string; userId: string; paid: PaidAmount }
   | { state: "processing" }
+  /**
+   * Paid once, but nothing to show: the code belongs to another account now, or it was refunded,
+   * disputed or paused. The new owner's link and design never leave this module.
+   */
+  | { state: "unavailable" }
   | { state: "not-found" };
 
 /**
@@ -191,8 +196,10 @@ export async function fulfillCheckoutSession(sessionId: string): Promise<Fulfill
   let session;
   try {
     session = await stripe().checkout.sessions.retrieve(sessionId);
-  } catch {
-    return { state: "not-found" };
+  } catch (error) {
+    if (isBadRequest(error)) return { state: "not-found" };
+    // An outage is not "no such payment": the webhook must answer with an error and be retried.
+    throw error;
   }
   // The Stripe account is shared with the old site: ignore sessions that are not ours.
   const codeId = session.metadata?.code_id;
@@ -203,11 +210,23 @@ export async function fulfillCheckoutSession(sessionId: string): Promise<Fulfill
 
   const email = session.customer_details?.email ?? session.customer_email ?? "";
   const paid: PaidAmount = { total: session.amount_total ?? null, currency: session.currency ?? null };
-  const ownerId = session.metadata?.user_id || (email ? await ensureAccountForEmail(email) : null);
+  const db = serviceSupabase();
+  const order = await db
+    .from("orders")
+    .select("status, user_id")
+    .eq("stripe_checkout_session_id", session.id)
+    .maybeSingle<{ status: string; user_id: string | null }>();
+  if (order.error) throw new Error(`load order failed: ${order.error.message}`);
+  // Delivered before: the buyer is on the order. Null once they deleted their account, and an old
+  // link must not make them a new one.
+  const delivered = order.data && order.data.status !== "open" && order.data.status !== "expired";
+  if (delivered && !order.data?.user_id) return { state: "unavailable" };
+  const ownerId =
+    (delivered && order.data?.user_id) || session.metadata?.user_id || (email ? await ensureAccountForEmail(email) : null);
   if (!ownerId) throw new Error(`session ${session.id} is paid but has no email`);
 
   const paymentIntentId = typeof session.payment_intent === "string" ? session.payment_intent : session.payment_intent?.id;
-  const { error } = await serviceSupabase()
+  const { error } = await db
     .from("orders")
     .update({
       status: "paid",
@@ -236,12 +255,34 @@ export async function fulfillCheckoutSession(sessionId: string): Promise<Fulfill
   if (packOrderId && isPackSku(sku)) {
     // Always run: the ledger credits a pack once, so a repeat call changes nothing.
     await grantPackCredits(packOrderId, ownerId, SKUS[sku].codes);
+    if ((await settleAfterDelivery(paymentIntentId)) !== "paid") return { state: "unavailable" };
     return { state: "paid-pack", credits: SKUS[sku].codes, email, userId: ownerId, paid };
   }
   if (!codeId) return { state: "not-found" };
 
   // Always run: it is a no-op once active, and it repairs a half-finished earlier call.
-  const code = (await activatePaidCode(codeId, ownerId)) ?? (await getCodeById(codeId));
+  const code = await activatePaidCode(codeId, ownerId);
   if (!code) return { state: "not-found" };
+  if ((await settleAfterDelivery(paymentIntentId)) !== "paid") return { state: "unavailable" };
+  // This link belongs to whoever paid. After a transfer the code is someone else's (ADR 0010).
+  if (code.ownerId !== ownerId || !isWorking(code)) return { state: "unavailable" };
   return { state: "paid", code, email, paid };
+}
+
+const isWorking = (code: Code) => code.status === "active" || code.status === "archived";
+
+/**
+ * fulfillCheckoutSession for the pages Stripe sends the buyer back to. A temporary Stripe or
+ * database problem must not look like a failed payment: the page says "processing", and the
+ * webhook finishes the purchase.
+ */
+export async function checkoutResult(sessionId: string): Promise<FulfillResult> {
+  // Outside the try: during prerender connection() rejects on purpose.
+  await connection();
+  try {
+    return await fulfillCheckoutSession(sessionId);
+  } catch (error) {
+    console.error("[billing] purchase confirmation failed", error);
+    return { state: "processing" };
+  }
 }

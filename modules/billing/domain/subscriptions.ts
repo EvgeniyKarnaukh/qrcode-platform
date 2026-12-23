@@ -63,6 +63,36 @@ export function codesForInvoice(input: {
   return perMonth * monthsInPeriod(input.period);
 }
 
+/** One line of a subscription invoice. `plan` is null for a price that is not ours. */
+export interface InvoiceLine {
+  plan: { plan: SubscriptionPlan; period: BillingPeriod } | null;
+  /** Negative for the unused time of the plan the customer left. */
+  amount: number;
+  proration: boolean;
+  /** Unix seconds: when the time this line covers begins. */
+  start: number;
+}
+
+/**
+ * Which plan and period an invoice charged, read from its own lines, and whether it started a new
+ * billing period: a change between monthly and yearly, or a full period that begins with the
+ * invoice. Stripe marks both lines of a change as prorations, so the credited period decides.
+ * Null when no line has a price of ours.
+ */
+export function billedPlanChange(
+  lines: InvoiceLine[],
+  invoiceCreated: number,
+): { plan: SubscriptionPlan; period: BillingPeriod; startedNewPeriod: boolean } | null {
+  const ours = lines.filter((line) => line.plan !== null);
+  const charged = ours.filter((line) => line.amount >= 0);
+  // A renewal can also carry prorations of an earlier change; its own line is the full one.
+  const main = charged.findLast((line) => !line.proration) ?? charged.at(-1);
+  if (!main?.plan) return null;
+  const left = ours.findLast((line) => line.amount < 0);
+  const startsNow = !main.proration && Math.abs(main.start - invoiceCreated) < 15 * 60;
+  return { ...main.plan, startedNewPeriod: startsNow || (left?.plan != null && left.plan.period !== main.plan.period) };
+}
+
 /** Stripe statuses in which a subscription still holds the customer's place (no second checkout). */
 const OPEN_STATUSES = new Set(["active", "trialing", "past_due", "incomplete", "unpaid", "paused"]);
 export const isOpenSubscriptionStatus = (status: string) => OPEN_STATUSES.has(status);

@@ -82,6 +82,8 @@ const it = {
     again: "Controlla di nuovo",
     missing: "Non abbiamo trovato questo pagamento",
     missingBody: "Se hai pagato, il tuo codice è al sicuro. Accedi con l’email usata per il pagamento per vederlo.",
+    gone: "Questa pagina non mostra più il codice",
+    goneBody: "Il codice potrebbe essere passato a un altro account, oppure è stato fermato perché il pagamento è stato rimborsato o contestato, o perché il codice è in fase di verifica. Accedi per vedere i tuoi codici e le tue ricevute.",
     signIn: "Accedi",
     paid: "Pagato. Grazie!",
     ready: "Il tuo codice QR permanente è pronto",

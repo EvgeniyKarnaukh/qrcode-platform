@@ -5,7 +5,7 @@ import { Suspense } from "react";
 import { conversionValue } from "@/modules/consent";
 import { PurchaseConversion } from "@/app/_components/consent/conversion";
 import { getCurrentUser } from "@/modules/auth/server";
-import { creditBalance, fulfillCheckoutSession, sendPurchaseConfirmation } from "@/modules/billing/server";
+import { checkoutResult, creditBalance, sendPurchaseConfirmation } from "@/modules/billing/server";
 import { format, formatParts, plural, type Locale } from "@/modules/i18n";
 import { getHref, getLocale, getMessages } from "@/modules/i18n/server";
 import messages, { type PacksMessages } from "@/messages/packs";
@@ -45,7 +45,7 @@ async function Result({
 }) {
   const { session_id } = await searchParams;
   const sessionId = typeof session_id === "string" ? session_id : "";
-  const result = sessionId ? await fulfillCheckoutSession(sessionId) : { state: "not-found" as const };
+  const result = sessionId ? await checkoutResult(sessionId) : { state: "not-found" as const };
   if (result.state === "paid" || result.state === "paid-pack") {
     // Fallback for the webhook (previews have none): sends the confirmation once, after the page is out.
     const origin = await requestOrigin();

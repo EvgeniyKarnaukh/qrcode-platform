@@ -24,8 +24,12 @@ the plans (brand kit, team, clients, API…) are built by different tasks and mu
   plan's codes come with the next renewal. A €0 invoice (100 % coupon) adds none, since nothing could be
   taken back from it. A code made from such a credit is a permanent
   code like any other.
+  The plan, the period and the change of period are read from the invoice's own lines, not from the subscription, which may
+  have moved on when a late event arrives.
 - **Refunds and chargebacks** follow the pack rule: a full refund or a chargeback of an invoice removes its
   unused credits and stops only the codes made from that invoice's credits; a won chargeback restores both.
+  The event only names the payment: whether it is paid, refunded or disputed is asked from Stripe at that moment, and again
+  after the change (`billing/server/settlement.ts`), so late, repeated and reordered events all end in the same state.
 - **Limits are configurable without a deploy.** Defaults live in `modules/entitlements/domain/plans.ts`;
   rows in `plan_limits` override them key by key. Bad values are ignored, so a typo can never lock anyone out.
   Included codes: Business 2, Agency 10 per month (founder's decision, 2026-12-20).

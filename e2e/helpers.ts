@@ -70,8 +70,25 @@ export async function paidSessionFor(request: APIRequestContext, codeId: string)
   return (await res.json()) as { id: string; payment_intent: string };
 }
 
-/** Sends a webhook event signed exactly like Stripe does (t=…,v1=HMAC-SHA256). */
-export async function sendStripeEvent(request: APIRequestContext, type: string, object: Record<string, unknown>) {
+/** Refunds or disputes a payment at the fake Stripe, without telling the app. */
+export async function setPayment(request: APIRequestContext, id: string, change: { refunded?: boolean; disputes?: string[] }) {
+  expect((await request.post(`${FAKE_STRIPE}/__payments`, { data: { id, ...change } })).ok()).toBe(true);
+}
+
+/**
+ * Sends a webhook event signed exactly like Stripe does (t=…,v1=HMAC-SHA256). A refund or a dispute
+ * also happens at the fake Stripe first, because the app asks there; `late` leaves out that step,
+ * for an event that is delivered after the payment has moved on.
+ */
+export async function sendStripeEvent(
+  request: APIRequestContext,
+  type: string,
+  object: Record<string, unknown>,
+  options: { late?: boolean } = {},
+) {
+  const payment = String(object.payment_intent ?? "");
+  if (!options.late && type === "charge.refunded") await setPayment(request, payment, { refunded: object.refunded === true });
+  if (!options.late && type.startsWith("charge.dispute.")) await setPayment(request, payment, { disputes: [String(object.status)] });
   const secret = process.env.STRIPE_WEBHOOK_SECRET ?? "whsec_e2e";
   const payload = JSON.stringify({
     id: `evt_e2e_${Date.now()}`,
@@ -88,6 +105,31 @@ export async function sendStripeEvent(request: APIRequestContext, type: string, 
     data: payload,
     headers: { "content-type": "application/json", "stripe-signature": `t=${t},v1=${v1}` },
   });
+}
+
+/** Local Supabase with full access, to prepare and inspect rows. Refuses any other host. */
+export function localDb() {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL!;
+  if (!["localhost", "127.0.0.1"].includes(new URL(url).hostname)) throw new Error("local Supabase required");
+  return createClient(url, process.env.SUPABASE_SECRET_KEY!, { auth: { persistSession: false } });
+}
+
+/** Fills in /create and goes to the fake checkout. Returns the checkout session id. */
+export async function startCodeCheckout(page: Page, destination: string): Promise<string> {
+  await page.goto(page$("/create"));
+  await page.locator('input[name="destination"]').fill(destination);
+  await page.locator('input[name="consent"]').check();
+  await page.locator('form button[type="submit"]').click();
+  await expect(page.getByTestId("fake-email")).toBeVisible();
+  return new URL(page.url()).pathname.split("/").pop()!;
+}
+
+/** Buys one code as a guest. Returns its slug; the page shows the success page. */
+export async function buyCode(page: Page, destination: string, email: string): Promise<string> {
+  await startCodeCheckout(page, destination);
+  await page.getByTestId("fake-email").fill(email);
+  await page.getByTestId("fake-pay").click();
+  return (await page.getByTestId("code-ready").getAttribute("data-slug"))!;
 }
 
 /** Sign in a test buyer via local Supabase, without going through

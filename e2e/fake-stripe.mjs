@@ -12,6 +12,8 @@ const prices = new Map();
 const portals = new Map();
 const invoices = new Map();
 const missing = (message) => ({ error: { type: "invalid_request_error", code: "resource_missing", message } });
+/** Refunds and disputes per payment intent, set by /__payments. */
+const payments = new Map();
 const emails = [];
 const subscriptionAmounts = {
   ltqr_business_monthly_eur: 2900, ltqr_business_yearly_eur: 29000,
@@ -104,7 +106,7 @@ const server = createServer(async (req, res) => {
   const retrieve = /^\/v1\/checkout\/sessions\/([^/]+)$/.exec(path);
   if (req.method === "GET" && retrieve) {
     const session = sessions.get(decodeURIComponent(retrieve[1]));
-    if (!session) return json(res, 404, { error: { type: "invalid_request_error", message: "No such checkout.session" } });
+    if (!session) return json(res, 404, missing("No such checkout.session"));
     return json(res, 200, session);
   }
 
@@ -120,6 +122,7 @@ const server = createServer(async (req, res) => {
       session.payment_status = "paid";
       session.status = "complete";
       session.payment_intent = `pi_e2e_${counter}_${Date.now()}`;
+      payments.set(session.payment_intent, { refunded: false, disputes: [] });
       session.customer_details = { email: form.email || session.customer_email };
       if (session.mode === "subscription" && !session.subscription) {
         const id = `sub_e2e_${session.id}`;
@@ -146,6 +149,23 @@ const server = createServer(async (req, res) => {
       <input name="email" data-testid="fake-email" value="${session.customer_email ?? ""}">
       <button data-testid="fake-pay">Pay</button></form>`);
     return;
+  }
+
+  const intent = /^\/v1\/payment_intents\/([^/]+)$/.exec(path);
+  if (req.method === "GET" && intent) {
+    const payment = payments.get(intent[1]);
+    if (!payment) return json(res, 404, missing("No such payment_intent"));
+    return json(res, 200, { id: intent[1], object: "payment_intent", latest_charge: { object: "charge", refunded: payment.refunded } });
+  }
+  if (req.method === "GET" && path === "/v1/disputes") {
+    const { disputes = [] } = payments.get(url.searchParams.get("payment_intent")) ?? {};
+    return json(res, 200, { object: "list", has_more: false, url: path, data: disputes.map((status) => ({ object: "dispute", status })) });
+  }
+  // Test helper: what happened to a payment at Stripe, as the bank or the dashboard would do it.
+  if (req.method === "POST" && path === "/__payments") {
+    const { id, ...change } = JSON.parse(await readBody(req));
+    if (!payments.has(id)) return json(res, 404, {});
+    return json(res, 200, Object.assign(payments.get(id), change));
   }
 
   const subscription = /^\/v1\/subscriptions\/([^/]+)$/.exec(path);

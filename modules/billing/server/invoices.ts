@@ -4,7 +4,7 @@ import { stopCodeForPayment } from "@/modules/codes/server";
 import { optionalEnv, serviceSupabase } from "@/modules/core/server";
 import { bankDetailLines, INVOICE_SKU, type InvoiceInput } from "../domain/invoice.ts";
 import { addressLines, splitVat, VAT_RATE_PERCENT, type StoredAddress } from "../domain/receipt.ts";
-import { codeIdsFromPack } from "./credits.ts";
+import { codeIdsPaidFrom } from "./credits.ts";
 import { isLiveMode } from "./stripe.ts";
 
 /**
@@ -220,7 +220,7 @@ export async function refundInvoice(orderId: string, adminId: string, note: stri
     if (readError) throw new Error(`load invoice failed: ${readError.message}`);
     if (data?.status !== "refunded") return false;
   }
-  const codeIds = await codeIdsFromPack(orderId);
+  const codeIds = await codeIdsPaidFrom({ order_id: orderId });
   for (let i = 0; i < codeIds.length; i += 10) {
     await Promise.all(codeIds.slice(i, i + 10).map((id) => stopCodeForPayment(id, "refunded")));
   }
