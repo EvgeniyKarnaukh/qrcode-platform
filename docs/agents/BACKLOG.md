@@ -33,9 +33,9 @@ How to read it:
 | C-14 | Credits paid by bank transfer (tender customers) | claude | done | C-11 | 30 Dec | #62 |
 | C-15 | Whole-site check as a buyer (phones, tablets, desktops) and fix every bug found | claude | done | — | 25 Dec | #64, #67, #71–#75, #77 |
 | C-16 | Independent review of money, redirects and access rights (findings + failing tests) | codex | done (10 findings, fixes in L-17) | — | 27 Dec | #78 |
-| C-17 | Second reading of German and Spanish texts for meaning errors | codex | ready | — | 27 Dec | |
+| C-17 | Second reading of German and Spanish texts for meaning errors | codex | done (61 fixes; open questions for a native speaker in report) | — | 27 Dec | #84 |
 | C-18 | Accessibility check (WCAG 2.2 AA) of every page with axe in e2e | codex | ready | — | 28 Dec | |
-| C-19 | Honest-claims and broken-link check of every public page in 10 languages | codex | queued | a C-16/C-17 slot | 28 Dec | |
+| C-19 | Honest-claims and broken-link check of every public page in 10 languages | codex | ready | — | 28 Dec | |
 | C-20 | Second reading of fr, it, pt, nl, pl, tr texts for meaning errors | codex | queued | C-17 | 29 Dec | |
 | L-01 | `entitlements` module and plan table | claude | done | founder: plan limits | 22 Dec | |
 | L-02 | Stripe subscriptions Business/Agency, portal, webhooks, multi-currency | claude | done | L-01 | 23 Dec | |
@@ -393,7 +393,7 @@ How to read it:
 - **Needs from Yevhen:** none.
 
 ### C-17 · Second reading of German and Spanish texts for meaning errors
-- **Owner:** codex · **Status:** ready · **Due:** 27 Dec
+- **Owner:** codex · **Status:** done (#84; report `docs/agents/reports/C-17.md`) · **Due:** 27 Dec
 - **Goal:** Ads in Germany and Spain start 1 Jan. The de and es texts were rewritten by Claude (C-13)
   but no native speaker has read them yet. Find wrong meanings before customers do.
 - **Read first:** `docs/i18n/glossary.md` (terms, Sie for de, usted for es, European Spanish).
@@ -437,7 +437,7 @@ How to read it:
   and its fix; Lighthouse mobile stays ≥ 0.95; `pnpm check` and `pnpm build` pass.
 
 ### C-19 · Honest-claims and broken-link check of every public page in 10 languages
-- **Owner:** codex · **Status:** queued (becomes ready when C-16 or C-17 is merged) · **Due:** 28 Dec
+- **Owner:** codex · **Status:** ready · **Due:** 28 Dec
 - **Goal:** ads send strangers to these pages from 1 Jan. Every claim must be a checkable fact
   (AGENTS.md section 1) and no link may be dead.
 - **Do:**
@@ -452,6 +452,9 @@ How to read it:
 - **May touch:** `e2e/links.spec.ts`, `messages/*` (claim wording only), `docs/agents/reports/C-19.md`.
 - **Must not touch:** code outside `e2e/`, legal pages' structure (wording fixes in catalogs only, and
   each listed in the report for Claude to check), ADR 0003 tests.
+- **From C-17:** the English meta description of `landing.pages.qr-code-for-packaging` says "never
+  switched off" without the ADR 0003 exceptions; de/es left it out. Fix the English source honestly and
+  carry the same meaning into all 9 languages.
 - **Acceptance:** the link spec passes in CI; the report has the claims table (claim, page, proof or
   "unproven", action); `pnpm check` and `pnpm build` pass.
 
