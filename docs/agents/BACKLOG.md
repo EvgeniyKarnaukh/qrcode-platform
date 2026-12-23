@@ -34,9 +34,9 @@ How to read it:
 | C-15 | Whole-site check as a buyer (phones, tablets, desktops) and fix every bug found | claude | done | — | 25 Dec | #64, #67, #71–#75, #77 |
 | C-16 | Independent review of money, redirects and access rights (findings + failing tests) | codex | done (10 findings, fixes in L-17) | — | 27 Dec | #78 |
 | C-17 | Second reading of German and Spanish texts for meaning errors | codex | done (61 fixes; open questions for a native speaker in report) | — | 27 Dec | #84 |
-| C-18 | Accessibility check (WCAG 2.2 AA) of every page with axe in e2e | codex | ready | — | 28 Dec | |
+| C-18 | Accessibility check (WCAG 2.2 AA) of every page with axe in e2e | codex | done (axe spec in CI, 4 fixes) | — | 28 Dec | #85 |
 | C-19 | Honest-claims and broken-link check of every public page in 10 languages | codex | ready | — | 28 Dec | |
-| C-20 | Second reading of fr, it, pt, nl, pl, tr texts for meaning errors | codex | queued | C-17 | 29 Dec | |
+| C-20 | Second reading of fr, it, pt, nl, pl, tr texts for meaning errors | codex | ready | — | 29 Dec | |
 | L-01 | `entitlements` module and plan table | claude | done | founder: plan limits | 22 Dec | |
 | L-02 | Stripe subscriptions Business/Agency, portal, webhooks, multi-currency | claude | done | L-01 | 23 Dec | |
 | L-03 | Workspaces (agencies): teams, roles, clients, code transfer | claude | done | L-01 | 25 Dec | #27 |
@@ -415,7 +415,7 @@ How to read it:
 - **Needs from Yevhen:** none (a native speaker check is still planned before ads).
 
 ### C-18 · Accessibility check (WCAG 2.2 AA) of every page with axe in e2e
-- **Owner:** codex · **Status:** ready · **Due:** 28 Dec
+- **Owner:** codex · **Status:** done (#85) · **Due:** 28 Dec
 - **Goal:** the quality bar says WCAG 2.2 AA on every page. Prove it with an automatic test that keeps
   guarding it, and fix what it finds.
 - **Do:** add `@axe-core/playwright` as a **dev** dependency (give the reason in the report) and a new
@@ -459,7 +459,7 @@ How to read it:
   "unproven", action); `pnpm check` and `pnpm build` pass.
 
 ### C-20 · Second reading of fr, it, pt, nl, pl, tr texts for meaning errors
-- **Owner:** codex · **Status:** queued (after C-17, same method) · **Due:** 29 Dec
+- **Owner:** codex · **Status:** ready · **Due:** 29 Dec
 - Same rules, scope and acceptance as C-17, for `messages/*/{fr,it,pt,nl,pl,tr}.ts` (pt = European
   Portuguese, fr = vous; see glossary). One PR for all six is fine; the report has one table per
   language. Uk is skipped: the founder has read it.
