@@ -1,4 +1,8 @@
 const it = {
+  searchFilters: "Ricerca e filtri",
+  clearShort: "Cancella",
+  folderTags: "Cartella e tag",
+  saveShort: "Salva",
   search: "Cerca codici",
   searchPlaceholder: "Nome, codice breve o destinazione",
   folderFilter: "Cartella",

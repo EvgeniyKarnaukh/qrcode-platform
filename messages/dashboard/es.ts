@@ -1,4 +1,8 @@
 const es = {
+  searchFilters: "Búsqueda y filtros",
+  clearShort: "Borrar",
+  folderTags: "Carpeta y etiquetas",
+  saveShort: "Guardar",
   search: "Buscar códigos",
   searchPlaceholder: "Nombre, código corto o destino",
   folderFilter: "Carpeta",

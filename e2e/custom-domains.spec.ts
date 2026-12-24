@@ -1,6 +1,6 @@
 import { expect, test, type APIRequestContext, type Page } from "@playwright/test";
 import { createClient } from "@supabase/supabase-js";
-import { signInBuyer, uniqueEmail } from "./helpers";
+import { openCardRow, openDashboardCard, signInBuyer, uniqueEmail } from "./helpers";
 
 /** Own domains (ADR 0015): connect, use, move, disconnect. The outside world is e2e/fake-domains.mjs. */
 const FAKE = "http://localhost:12113";
@@ -90,6 +90,8 @@ test("Business connects a domain, puts it on codes, and disconnects it", async (
 
   // One code, then all.
   await page.goto("/dashboard");
+  await openDashboardCard(cardOf(page, menu.slug));
+  await openCardRow(cardOf(page, menu.slug), "code-address-toggle");
   await cardOf(page, menu.slug).getByTestId("code-address").selectOption(host);
   await cardOf(page, menu.slug).getByTestId("code-address-save").click();
   await expect(cardOf(page, menu.slug)).toContainText(`https://${host}/${menu.slug}`);

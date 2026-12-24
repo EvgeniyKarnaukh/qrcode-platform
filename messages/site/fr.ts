@@ -93,6 +93,13 @@ const fr = {
     "dashboard": "Ouvrir mon tableau de bord"
   },
   "dashboardUi": {
+    downloadAll: "Tout télécharger",
+    design: "Design",
+    pdfPrint: "PDF et impression",
+    copyLink: "Copier le lien court",
+    copied: "Copié",
+    copyFailed: "Impossible de copier. Sélectionnez le lien et copiez-le vous-même.",
+    editContent: "Modifier le contenu",
     "notEditable": "Ce code ne peut pas être modifié. Si cela vous surprend, contactez l’assistance.",
     "codeAlt": "QR code pour {link}",
     "changeContent": "Modifier le contenu",

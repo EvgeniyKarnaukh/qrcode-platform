@@ -43,7 +43,7 @@ const copy = {
       summary: "Cambie el destino sin sustituir el código QR impreso.",
       steps: [
         "Inicie sesión y busque el código permanente de sitio web en «Mis códigos».",
-        "Elija «Cambiar enlace», introduzca la nueva dirección HTTPS y elija «Guardar».",
+        "Abra el código. Elija «Cambiar enlace», introduzca la nueva dirección HTTPS y elija «Guardar».",
         "Espere alrededor de un minuto y escanee el código impreso para comprobar el nuevo destino.",
       ],
     },
@@ -52,7 +52,7 @@ const copy = {
       summary: "Actualice un código permanente que abre un contacto, un texto u otro contenido alojado.",
       steps: [
         "Busque en «Mis códigos» el código permanente que abre contenido alojado.",
-        "Elija «Cambiar contenido» y actualice los campos de ese tipo.",
+        "Abra el código. Elija «Cambiar contenido» y actualice los campos de ese tipo.",
         "Guarde y pruebe el código original. La imagen no cambia y quienes lo escanean ven el contenido actualizado.",
       ],
     },
@@ -62,7 +62,7 @@ const copy = {
       steps: [
         "En el generador, elija un estilo ya preparado o abra «Más ajustes» para ver opciones individuales.",
         "Mantenga el código oscuro sobre un fondo claro. Añada un logotipo o un marco solo si la vista previa sigue siendo legible.",
-        "Para un código permanente que ya tiene, elija «Cambiar diseño» en «Mis códigos», haga los ajustes, guarde y descargue la nueva imagen.",
+        "Para un código permanente que ya tiene, ábralo en «Mis códigos», elija «Diseño», haga los ajustes, guarde y descargue la nueva imagen.",
       ],
     },
     "download-qr-code": {
@@ -71,14 +71,14 @@ const copy = {
       steps: [
         "Rellene el formulario del generador o abra un código comprado en «Mis códigos».",
         "Elija «Descargar PNG» para una imagen o SVG para un gráfico que se puede ampliar.",
-        "También hay PDF e «Imprimir», en tamaños de impresión reales. El PDF solo conserva los colores. Para las formas, el logotipo y el marco, use SVG o «Imprimir».",
+        "Para PDF e Imprimir, abra «PDF e impresión» en un código comprado. El PDF solo conserva los colores. Para las formas, el logotipo y el marco, use SVG o Imprimir.",
       ],
     },
     "print-qr-code": {
       title: "Imprimir un código QR",
       summary: "Prepare un código QR para un cartel, una tarjeta de mesa o una hoja de pegatinas.",
       steps: [
-        "En el generador gratis, o junto a un código en «Mis códigos», elija el «Tamaño de impresión» (A4, A5, tarjeta de visita o pegatinas) y después PDF o «Imprimir».",
+        "En el generador gratis, o tras abrir un código y «PDF e impresión» en «Mis códigos», elija el tamaño de impresión (A4, A5, tarjeta de visita o pegatinas) y después PDF o «Imprimir».",
         "Para usar su propio diseño, descargue el SVG o el PNG y colóquelo en él.",
         "Conserve el margen vacío alrededor del código, imprima una prueba a tamaño real y escanéela antes de imprimir la tirada.",
       ],
@@ -123,9 +123,9 @@ const copy = {
       title: "Encontrar códigos en el panel",
       summary: "Busque y filtre rápidamente sus códigos permanentes, también los archivados.",
       steps: [
-        "Inicie sesión y abra «Mis códigos».",
+        "Inicie sesión, abra «Mis códigos» y después «Búsqueda y filtros».",
         "Escriba un nombre, un código corto o un destino en «Buscar códigos». Los resultados se actualizan mientras escribe.",
-        "Filtre por carpeta, etiqueta o estado. Elija «Borrar filtros» para volver a ver toda la lista. Despliegue la sección «Archivados» si la necesita.",
+        "Filtre por carpeta, etiqueta o estado. Elija «Borrar» para volver a ver toda la lista. Despliegue la sección «Archivados» si la necesita.",
       ],
     },
     "organize-codes": {
@@ -134,14 +134,14 @@ const copy = {
       steps: [
         "Abra «Mis códigos» y despliegue «Gestionar carpetas y etiquetas».",
         "Cree una carpeta o una etiqueta. Use «Cambiar nombre» o «Eliminar» para gestionar las que ya tiene.",
-        "En un código, elija «Organizar código», seleccione una carpeta como máximo y todas las etiquetas que quiera, y después «Guardar organización». Eliminar una carpeta o una etiqueta no elimina ningún código.",
+        "Abra el código, elija «Carpeta y etiquetas», seleccione una carpeta como máximo y todas las etiquetas que quiera, y después «Guardar». Eliminar una carpeta o una etiqueta no elimina ningún código.",
       ],
     },
     "archive-code": {
       title: "Archivar o reactivar un código",
       summary: "Oculte un código de la lista activa sin detenerlo.",
       steps: [
-        "Busque el código en «Mis códigos» y elija «Archivar».",
+        "Busque y abra el código en «Mis códigos» y elija «Archivar».",
         "El código sigue redirigiendo. Lo encontrará en la sección «Archivados» o con el filtro de estado «Archivados».",
         "Elija «Reactivar» para devolverlo a la lista de códigos activos.",
       ],
@@ -150,9 +150,9 @@ const copy = {
       title: "Exportar sus códigos y sus datos",
       summary: "Guarde su propia copia de los enlaces cortos, los destinos y los pedidos.",
       steps: [
-        "Inicie sesión y abra «Mis códigos». Baje hasta «Sus datos».",
-        "Elija «Descargar CSV» para una hoja de cálculo o «Descargar JSON» para los códigos y los pedidos.",
-        "Si también quiere las imágenes de los códigos y la tabla de enlaces, use «Descargar todo en ZIP».",
+        "Inicie sesión, abra «Mis códigos» y despliegue «Sus datos».",
+        "Elija «Códigos, CSV» para una hoja de cálculo o «Códigos y pedidos, JSON» para los códigos y los pedidos.",
+        "Si también quiere las imágenes de los códigos y la tabla de enlaces en ZIP, use «Descargar todo» encima de los códigos.",
       ],
     },
     receipts: {
@@ -177,8 +177,8 @@ const copy = {
       title: "Gestionar o cancelar una suscripción",
       summary: "Cambie de plan Business o Agency sin perder sus códigos.",
       steps: [
-        "Inicie sesión y vaya a la sección «Suscripción» en «Mis códigos».",
-        "Elija «Gestionar suscripción» para abrir el portal de facturación. Revise allí el cambio o la cancelación y confirme.",
+        "Inicie sesión y busque su plan en «Mis códigos».",
+        "Elija «Gestionar» junto a su plan para abrir el portal de facturación. Revise allí el cambio o la cancelación y confirme.",
         "Si cancela, las herramientas del plan siguen disponibles hasta el final del periodo pagado. Sus códigos y los créditos sin usar siguen siendo suyos.",
       ],
     },

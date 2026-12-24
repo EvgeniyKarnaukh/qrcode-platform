@@ -85,7 +85,7 @@ const copy = {
       items: [
         {
           q: "Jak zmienić adres docelowy po wydruku?",
-          a: "Zaloguj się adresem e-mail użytym przy zakupie. W sekcji Moje kody wybierz Zmień link, wpisz bezpieczny adres HTTPS i zapisz. Zmiana dociera wszędzie w około minutę, a wydrukowany kod pozostaje ten sam.",
+          a: "Zaloguj się adresem e-mail użytym przy zakupie. W sekcji Moje kody otwórz kod i wybierz Zmień link, wpisz bezpieczny adres HTTPS i zapisz. Zmiana dociera wszędzie w około minutę, a wydrukowany kod pozostaje ten sam.",
         },
         {
           q: "Czy mogę liczyć skany?",

@@ -85,7 +85,7 @@ const copy = {
       "items": [
         {
           "q": "¿Cómo cambio un destino tras imprimirlo?",
-          "a": "Inicie sesión con el correo usado en la compra. En «Mis códigos», elija «Cambiar enlace», introduzca una dirección HTTPS segura y guarde. Espere aproximadamente un minuto para que se propague el cambio; el código impreso no cambia."
+          "a": "Inicie sesión con el correo usado en la compra. En «Mis códigos», abra el código y elija «Cambiar enlace», introduzca una dirección HTTPS segura y guarde. Espere aproximadamente un minuto para que se propague el cambio; el código impreso no cambia."
         },
         {
           "q": "¿Puedo contar los escaneos?",

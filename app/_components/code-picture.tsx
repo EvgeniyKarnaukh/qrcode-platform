@@ -6,6 +6,8 @@ import type { GeneratorMessages } from "@/messages/generator";
 import { downloadStyledPng, downloadStyledSvg } from "../_lib/styled-download";
 import { PrintBar } from "./generator/download-bar";
 import { StyledPicture } from "./style/styled-code";
+import { Icon } from "./icon";
+import { buttonPrimary, quietLinkClass } from "./chrome-classes";
 import { Turtle } from "./turtle";
 
 /**
@@ -23,6 +25,7 @@ export function CodePicture({
   alt,
   m,
   foldPrint = false,
+  compact = false,
 }: {
   text: string;
   filename: string;
@@ -36,10 +39,25 @@ export function CodePicture({
   m: GeneratorMessages["download"];
   /** In a list of codes the print sizes wait behind one line. */
   foldPrint?: boolean;
+  /** Dashboard: responsive size, compact download actions; print lives in its own row. */
+  compact?: boolean;
 }) {
   const level = styleEcc(style, ecc);
   const matrix = useMemo(() => createMatrix(text, level), [text, level]);
   const picture = <StyledPicture matrix={matrix} style={style} label={alt} maxWidth={size} className="rounded-lg" />;
+  if (compact) return (
+    <div className="flex min-w-0 flex-col items-center gap-3">
+      <div data-testid="compact-qr" className="w-full max-w-[300px] sm:max-w-[180px]">
+        <StyledPicture matrix={matrix} style={style} label={alt} maxWidth={300} className="rounded-lg" />
+      </div>
+      <div className="flex w-full flex-wrap items-center justify-center gap-x-5 gap-y-1 sm:flex-col sm:flex-nowrap">
+        <button type="button" data-testid="download-png" onClick={() => void downloadStyledPng(matrix, style, `${filename}.png`)}
+          className={`${buttonPrimary} min-h-12! min-w-0 flex-1 sm:w-full sm:flex-none gap-2 px-3! break-words`}><Icon name="download" />{m.png}</button>
+        <button type="button" data-testid="download-svg" onClick={() => downloadStyledSvg(matrix, style, `${filename}.svg`)}
+          className={quietLinkClass}><Icon name="download" />{m.svg}</button>
+      </div>
+    </div>
+  );
   return (
     <div className="flex flex-col items-center gap-4">
       {celebrate ? <Turtle mood="happy">{picture}</Turtle> : picture}

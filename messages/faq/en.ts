@@ -86,7 +86,7 @@ const copy = {
       "items": [
         {
           "q": "How do I change a destination after printing?",
-          "a": "Sign in with the email used at purchase. In My codes choose Change link, enter a secure HTTPS address and save. Allow about a minute for the update to reach the edge network; the printed code stays the same."
+          "a": "Sign in with the email used at purchase. In My codes, open the code, then choose Edit link, enter a secure HTTPS address and save. Allow about a minute for the update to reach the edge network; the printed code stays the same."
         },
         {
           "q": "Can I count scans?",

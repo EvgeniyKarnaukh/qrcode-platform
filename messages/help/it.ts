@@ -43,7 +43,7 @@ const copy = {
       summary: "Aggiorna la destinazione senza sostituire il codice QR stampato.",
       steps: [
         "Accedi e trova il codice permanente del sito in I miei codici.",
-        "Scegli Cambia link, inserisci il nuovo indirizzo HTTPS e premi Salva.",
+        "Apri il codice. Scegli Cambia link, inserisci il nuovo indirizzo HTTPS e premi Salva.",
         "Attendi circa un minuto, poi scansiona il codice stampato per verificare la nuova destinazione.",
       ],
     },
@@ -52,7 +52,7 @@ const copy = {
       summary: "Aggiorna i dati di un codice permanente con contatto, testo o altro contenuto ospitato.",
       steps: [
         "In I miei codici trova il codice permanente con contenuto ospitato.",
-        "Scegli Cambia contenuto e modifica i campi mostrati per quel tipo di codice.",
+        "Apri il codice. Scegli Cambia contenuto e modifica i campi mostrati per quel tipo di codice.",
         "Salva e prova il codice originale. L’immagine resta la stessa; chiunque lo scansioni vede il contenuto aggiornato.",
       ],
     },
@@ -62,7 +62,7 @@ const copy = {
       steps: [
         "Nel generatore scegli uno stile pronto oppure apri Altre impostazioni per le singole opzioni.",
         "Tieni il codice scuro su sfondo chiaro. Aggiungi un logo o una cornice solo se l’anteprima resta leggibile.",
-        "Per un codice permanente già esistente scegli Cambia design in I miei codici, modifica e salva il design, poi scarica la nuova immagine.",
+        "Per un codice permanente già esistente, aprilo in I miei codici, scegli Design, modifica e salva il design, poi scarica la nuova immagine.",
       ],
     },
     "download-qr-code": {
@@ -71,14 +71,14 @@ const copy = {
       steps: [
         "Compila il modulo del generatore oppure apri un codice acquistato in I miei codici.",
         "Scegli Scarica PNG per un’immagine o SVG per una grafica ridimensionabile.",
-        "Ci sono anche PDF e Stampa, nei formati di stampa reali. Il PDF mantiene solo i colori; per forme, logo e cornice usa SVG o Stampa.",
+        "Per PDF e Stampa, apri PDF e stampa in un codice acquistato. Il PDF mantiene solo i colori; per forme, logo e cornice usa SVG o Stampa.",
       ],
     },
     "print-qr-code": {
       title: "Stampare un codice QR",
       summary: "Prepara un codice QR per un manifesto, un cartoncino da tavolo o un foglio di adesivi.",
       steps: [
-        "Nel generatore gratuito, o accanto a un codice in I miei codici, scegli il Formato di stampa (A4, A5, biglietto da visita o adesivi), poi PDF o Stampa.",
+        "Nel generatore gratuito, o dopo aver aperto un codice e PDF e stampa in I miei codici, scegli il formato di stampa (A4, A5, biglietto da visita o adesivi), poi PDF o Stampa.",
         "Per un tuo progetto di stampa, scarica l’SVG o il PNG e inseriscilo lì.",
         "Lascia il margine vuoto intorno al codice, stampa una prova nella dimensione prevista e scansionala prima di produrre le copie.",
       ],
@@ -123,9 +123,9 @@ const copy = {
       title: "Trovare un codice nel pannello",
       summary: "Cerca e filtra rapidamente i codici permanenti, anche quelli archiviati.",
       steps: [
-        "Accedi e apri I miei codici.",
+        "Accedi, apri I miei codici e poi Ricerca e filtri.",
         "Inserisci un nome, un codice breve o una destinazione in Cerca codici. I risultati si aggiornano mentre scrivi.",
-        "Filtra per cartella, tag o stato; scegli Cancella filtri per tornare all’elenco completo. Se serve, espandi Archiviati.",
+        "Filtra per cartella, tag o stato; scegli Cancella per tornare all’elenco completo. Se serve, espandi Archiviati.",
       ],
     },
     "organize-codes": {
@@ -134,14 +134,14 @@ const copy = {
       steps: [
         "Apri I miei codici ed espandi Gestisci cartelle e tag.",
         "Crea una cartella o un tag. Usa Rinomina o Elimina per gestire le etichette esistenti.",
-        "Su un codice scegli Organizza codice, seleziona al massimo una cartella e i tag che vuoi, poi Salva organizzazione. Eliminare un’etichetta non elimina i codici.",
+        "Apri il codice, scegli Cartella e tag, seleziona al massimo una cartella e i tag che vuoi, poi Salva. Eliminare un’etichetta non elimina i codici.",
       ],
     },
     "archive-code": {
       title: "Archiviare o ripristinare un codice",
       summary: "Nascondi un codice dall’elenco degli attivi senza fermarlo.",
       steps: [
-        "Trova il codice in I miei codici e scegli Archivia.",
+        "Trova e apri il codice in I miei codici, poi scegli Archivia.",
         "Il codice continua a reindirizzare. Lo trovi nella sezione Archiviati o con il filtro di stato Archiviati.",
         "Scegli Riporta tra gli attivi per rimetterlo nell’elenco degli attivi.",
       ],
@@ -150,9 +150,9 @@ const copy = {
       title: "Esportare i tuoi codici e dati",
       summary: "Conserva una tua copia di link brevi, destinazioni e ordini.",
       steps: [
-        "Accedi e apri I miei codici. Scorri fino a I tuoi dati.",
-        "Scegli Scarica CSV per usarlo in un foglio di calcolo o Scarica JSON per codici e ordini.",
-        "Usa Scarica tutto in ZIP se vuoi anche le immagini dei codici e il foglio di calcolo dei link.",
+        "Accedi, apri I miei codici ed espandi I tuoi dati.",
+        "Scegli Codici, CSV per un foglio di calcolo o Codici e ordini, JSON per codici e ordini.",
+        "Usa Scarica tutto sopra i codici se vuoi anche le immagini e il foglio di calcolo dei link in ZIP.",
       ],
     },
     receipts: {
@@ -177,8 +177,8 @@ const copy = {
       title: "Gestire o disdire un abbonamento",
       summary: "Cambia il piano Business o Agency senza perdere i tuoi codici.",
       steps: [
-        "Accedi e trova Abbonamento in I miei codici.",
-        "Scegli Gestisci abbonamento per aprire il portale di fatturazione. Controlla la modifica o la disdetta e confermala lì.",
+        "Accedi e trova il tuo piano in I miei codici.",
+        "Scegli Gestisci accanto al piano per aprire il portale di fatturazione. Controlla la modifica o la disdetta e confermala lì.",
         "Se disdici, gli strumenti del piano restano disponibili fino alla fine del periodo pagato. I tuoi codici e i crediti non usati restano tuoi.",
       ],
     },

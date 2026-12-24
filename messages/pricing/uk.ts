@@ -126,6 +126,8 @@ const uk = {
     confirming: "Перевіряємо ваш тариф…",
   },
   subscription: {
+    manageShort: "Керувати",
+    dateLines: { renews: "{period}, наступне поновлення {date}", ends: "{period}, закінчується {date}", periodEnd: "{period}, розрахунковий період закінчується {date}" },
     title: "Підписка",
     plan: "Тариф",
     period: "Платіжний період",

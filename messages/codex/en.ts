@@ -67,7 +67,7 @@ const en = {
     easyCancel: {
       title: "Cancel in two clicks",
       text: "No phone calls, no chain of retention offers.",
-      now: "In My codes, \"Manage subscription\" opens the billing page where you cancel in two clicks. No calls, no retention offers, and your codes keep working.",
+      now: "In My codes, \"Manage\" next to your plan opens the billing page where you cancel in two clicks. No calls, no retention offers, and your codes keep working.",
       next: "",
     },
     yourCodes: {

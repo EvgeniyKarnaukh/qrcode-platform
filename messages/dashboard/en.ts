@@ -1,4 +1,8 @@
 const en = {
+  searchFilters: "Search and filters",
+  clearShort: "Clear",
+  folderTags: "Folder and tags",
+  saveShort: "Save",
   search: "Search codes",
   searchPlaceholder: "Name, short code or destination",
   folderFilter: "Folder",

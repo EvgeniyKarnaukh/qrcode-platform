@@ -1,4 +1,8 @@
 const nl = {
+  searchFilters: "Zoeken en filteren",
+  clearShort: "Wissen",
+  folderTags: "Map en tags",
+  saveShort: "Opslaan",
   search: "Codes zoeken",
   searchPlaceholder: "Naam, korte code of bestemming",
   folderFilter: "Map",

@@ -85,7 +85,7 @@ const copy = {
       items: [
         {
           q: "Baskıdan sonra hedefi nasıl değiştiririm?",
-          a: "Satın alırken kullandığınız e-posta adresiyle giriş yapın. Kodlarım bölümünde Bağlantıyı değiştir’i seçin, güvenli bir HTTPS adresi girin ve kaydedin. Değişikliğin her yere ulaşması yaklaşık bir dakika sürer, basılı kod aynı kalır.",
+          a: "Satın alırken kullandığınız e-posta adresiyle giriş yapın. Kodlarım bölümünde kodu açın ve Bağlantıyı değiştir’i seçin, güvenli bir HTTPS adresi girin ve kaydedin. Değişikliğin her yere ulaşması yaklaşık bir dakika sürer, basılı kod aynı kalır.",
         },
         {
           q: "Taramaları sayabilir miyim?",

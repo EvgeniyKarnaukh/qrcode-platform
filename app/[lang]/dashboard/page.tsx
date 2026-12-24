@@ -21,6 +21,9 @@ import { parseQrStyle } from "@/modules/qr-render";
 import codeStyle from "@/messages/code-style";
 import { buttonPrimary, navLinkClass, SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
 import { requestOrigin } from "@/app/_lib/origin";
+import { Icon } from "@/app/_components/icon";
+import { quietLinkClass } from "@/app/_components/chrome-classes";
+import { CompactRow } from "./compact-row";
 import { CodeCard } from "./code-card";
 import { YourData } from "./your-data";
 import { CreditsBar, MakeManyLink } from "./credits-bar";
@@ -56,7 +59,7 @@ export default async function DashboardPage({ searchParams }: PageProps<"/[lang]
           </button>
         </form>
       </SiteHeader>
-      <main className="mx-auto flex w-full max-w-[1000px] flex-col gap-6 px-4 sm:px-6 py-8 sm:py-12">
+      <main className="mx-auto flex w-full max-w-[1000px] flex-col gap-3.5 px-4 sm:px-6 py-6 sm:py-12">
         <h1 className="font-display text-4xl font-semibold">{t.title}</h1>
         <Suspense fallback={<p className="text-muted">{t.loading}</p>}>
           <Codes searchParams={searchParams} />
@@ -142,8 +145,12 @@ async function Codes({ searchParams }: { searchParams: Promise<Record<string, st
       <>
       {accountHeader}
       {account.isOwner && <Suspense><SubscriptionBlock userId={user.id} /></Suspense>}
-      <CreditsBar userId={account.accountId} hasCodes={false} canCreate={canCreate} isOwner={account.isOwner} />
-      {canEdit && <ManageLabels labels={labels} t={organizationCopy} />}
+      <CreditsBar userId={account.accountId} canCreate={canCreate} isOwner={account.isOwner} />
+      <p className="break-all text-sm text-muted">{format(copy.signedIn, { email: user.email })}</p>
+      <div className="min-w-0 rounded-card border border-line bg-surface">
+        <CodeFilterBar key={account.accountId} filters={filters} labels={labels} href={to("/dashboard")} t={organizationCopy} />
+        {canEdit && <ManageLabels labels={labels} t={organizationCopy} />}
+      </div>
       <div className="flex flex-col items-start gap-4 rounded-card border border-line bg-surface p-5 sm:p-8">
         <p className="text-muted">
           {formatParts(copy.empty, { email: <strong key="email" className="text-ink">{accountEmail}</strong> })}
@@ -152,6 +159,7 @@ async function Codes({ searchParams }: { searchParams: Promise<Record<string, st
           {copy.make}
         </Link>}
       </div>
+      <YourData />
       </>
     );
   }
@@ -172,7 +180,8 @@ async function Codes({ searchParams }: { searchParams: Promise<Record<string, st
     style: styles.get(c.id)!,
     createdAt: c.createdAt,
     scans: {
-      label: c.analyticsEnabled ? plural(locale, scans.get(c.id) ?? 0, ta.cardScans) : ta.cardCountingOff,
+      label: c.analyticsEnabled ? plural(locale, scans.get(c.id) ?? 0, ta.compactScanPeriod) : ta.cardCountingOff,
+      summary: c.analyticsEnabled ? plural(locale, scans.get(c.id) ?? 0, ta.compactScans) : ta.cardCountingOff,
       href: to(`/dashboard/scans/${c.id}`),
       linkText: ta.cardStats,
     },
@@ -183,14 +192,13 @@ async function Codes({ searchParams }: { searchParams: Promise<Record<string, st
     <CodeCard key={c.id} code={toCard(c)} styleMessages={styleMessages} copy={copy} generator={generator} pictureAlt={format(copy.codeAlt, { link: shortLinkPartsFor(origin, c).link })} canEdit={canEdit}>
       <CodeOrganization codeId={c.id} assigned={{ folderId: c.folderId, folderName: c.folderName, tagIds: c.tagIds, tagNames: c.tagNames }}
         labels={labels} editable={canEdit} t={organizationCopy} />
-      {(clientsIncluded || c.clientId) && <div className="flex flex-col gap-2 border-t border-line pt-3">
-        <p data-testid="code-client" className="text-sm break-words"><span className="text-muted">{team.clientLabel}: </span>
-          {clients.find(client => client.id === c.clientId)?.name ?? team.noClient}</p>
+      {(clientsIncluded || c.clientId) && <CompactRow icon="folder" title={team.clientLabel} testId="code-client-toggle"
+        value={<span data-testid="code-client">{clients.find(client => client.id === c.clientId)?.name ?? team.noClient}</span>}>
         {canEdit && (c.status === "active" || c.status === "archived") && (clientsIncluded || c.clientId) &&
           <AssignClient key={`${c.id}:${c.clientId}`} codeId={c.id} current={c.clientId} clients={clientOptions} included={clientsIncluded} t={team} />}
-      </div>}
+      </CompactRow>}
       {canEdit && (hosts.length > 0 || c.linkHost) && (c.status === "active" || c.status === "archived") &&
-        <CodeAddress codeId={c.id} current={c.linkHost} hosts={hosts} t={domainText} />}
+        <CompactRow icon="link" title={domainText.addressLabel} testId="code-address-toggle"><CodeAddress codeId={c.id} current={c.linkHost} hosts={hosts} t={domainText} saveText={copy.save} /></CompactRow>}
       {hasPermission(account, "codes.transfer") && (c.status === "active" || c.status === "archived") &&
         !transfers.some(transfer => transfer.codeId === c.id) && <TransferForm codeId={c.id} t={team} />}
     </CodeCard>
@@ -200,14 +208,21 @@ async function Codes({ searchParams }: { searchParams: Promise<Record<string, st
     <>
       {accountHeader}
       {account.isOwner && <Suspense><SubscriptionBlock userId={user.id} /></Suspense>}
-      <CreditsBar userId={account.accountId} hasCodes={hasCodes} canCreate={canCreate} isOwner={account.isOwner} />
-      <p className="text-muted">{format(copy.signedIn, { email: user.email })}</p>
+      <CreditsBar userId={account.accountId} canCreate={canCreate} isOwner={account.isOwner} />
+      <p className="break-all text-sm text-muted">{format(copy.signedIn, { email: user.email })}</p>
+      <div className="min-w-0 rounded-card border border-line bg-surface">
       <CodeFilterBar key={account.accountId} filters={filters} labels={labels} href={to("/dashboard")} t={organizationCopy}
         clientFilter={clientsIncluded || clientFilter || clients.length ? { value: clientFilter, clients: clientOptions, label: team.clientLabel, all: team.allClients } : undefined} />
       {canEdit && <ManageLabels labels={labels} t={organizationCopy} />}
-      <p role="status" data-testid="code-results" data-count={codes.length} className="text-muted">
+      </div>
+      <div className="flex min-w-0 items-center justify-between gap-2">
+      <p role="status" data-testid="code-results" data-count={codes.length} className="text-sm text-muted">
         {codes.length === 0 ? organizationCopy.noResults : format(organizationCopy.results, { count: codes.length })}
       </p>
+      {hasCodes && <a data-testid="download-all" href={to("/dashboard/export")} className={quietLinkClass} download>
+        <Icon name="download" /><span>{copy.downloadAll}<span className="sr-only"> (ZIP)</span></span>
+      </a>}
+      </div>
       {transfers.length > 0 && <section className="flex flex-col gap-3 rounded-card border border-line bg-surface p-5">
         <h2 className="text-lg font-semibold">{team.openTransfers}</h2>
         {transfers.map(transfer => <div key={transfer.id} className="flex flex-col gap-1">
@@ -219,12 +234,12 @@ async function Codes({ searchParams }: { searchParams: Promise<Record<string, st
       {archived.length > 0 ? (
         <details open={filtered || undefined} className="flex flex-col gap-4">
           <summary className="cursor-pointer py-2 font-medium">{format(copy.archived, { count: archived.length })}</summary>
-          <div className="mt-4 flex flex-col gap-6">
+          <div className="mt-3.5 flex flex-col gap-3.5">
             {archived.map(renderCard)}
           </div>
         </details>
       ) : null}
-      {account.isOwner && <YourData />}
+      <YourData />
     </>
   );
 }

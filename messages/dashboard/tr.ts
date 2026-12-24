@@ -1,4 +1,8 @@
 const tr = {
+  searchFilters: "Arama ve filtreler",
+  clearShort: "Temizle",
+  folderTags: "Klasör ve etiketler",
+  saveShort: "Kaydet",
   search: "Kod ara",
   searchPlaceholder: "Ad, kısa kod veya hedef",
   folderFilter: "Klasör",

@@ -2,9 +2,10 @@
 
 import { useActionState } from "react";
 import type { CustomerSubscription } from "@/modules/billing/server";
-import { formatDate, type Locale } from "@/modules/i18n";
+import { format, formatDate, type Locale } from "@/modules/i18n";
 import type { PricingMessages } from "@/messages/pricing";
-import { buttonSecondary } from "@/app/_components/chrome-classes";
+import { quietLinkClass } from "@/app/_components/chrome-classes";
+import { Icon } from "@/app/_components/icon";
 import { subscriptionDateKey, subscriptionStatusLabel } from "../pricing/plans";
 import type { PortalState } from "./billing-actions";
 
@@ -17,22 +18,28 @@ export function SubscriptionCard({ sub, name, t, locale, action }: {
 }) {
   const [state, submit, pending] = useActionState<PortalState, FormData>(action, {});
   const dateKey = subscriptionDateKey(sub.status, sub.cancelAtPeriodEnd);
+  const good = sub.status === "active" || sub.status === "trialing";
   return (
     <section aria-labelledby="subscription-heading" data-testid="subscription-card"
-      data-plan={sub.plan} data-status={sub.status} className="flex flex-col gap-4 rounded-card border border-line bg-surface p-5 sm:p-6">
-      <h2 id="subscription-heading" className="font-display text-2xl font-semibold">{t.title}</h2>
-      <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <div><dt className="text-sm text-muted">{t.plan}</dt><dd className="font-semibold">{name}</dd></div>
-        <div><dt className="text-sm text-muted">{t.period}</dt><dd>{t.periods[sub.period]}</dd></div>
-        <div><dt className="text-sm text-muted">{t.status}</dt><dd>{subscriptionStatusLabel(sub.status, t.statuses)}</dd></div>
-        <div><dt className="text-sm text-muted">{t[dateKey]}</dt><dd>{sub.currentPeriodEnd ? formatDate(locale, sub.currentPeriodEnd) : t.dateUnavailable}</dd></div>
-      </dl>
-      {sub.status === "past_due" && <p className="rounded-control bg-alert-soft p-3 text-ink" role="status" data-testid="subscription-past-due">{t.pastDue}</p>}
-      <form action={submit} className="flex flex-col items-start gap-2">
-        <button type="submit" data-testid="manage-subscription" disabled={pending} className={buttonSecondary}>
-          {pending ? t.opening : t.manage}
-        </button>
-        {state.error && <p role="alert" className="text-sm text-alert">{t.errors[state.error]}</p>}
+      data-plan={sub.plan} data-status={sub.status} className="flex flex-col rounded-card border border-line bg-surface px-4 pb-3 pt-1.5">
+      <h2 id="subscription-heading" className="sr-only">{t.title}</h2>
+      <form action={submit}>
+        <div className="flex flex-wrap items-center justify-between gap-x-2">
+          <div className="flex flex-wrap items-center gap-x-1.5">
+            <span className="font-semibold">{name}</span>
+            <span className={`text-sm ${good ? "text-evergreen-deep" : "text-alert"}`}>
+              <span aria-hidden="true" className={`me-1.5 inline-block size-2 rounded-full ${good ? "bg-evergreen" : "bg-alert"}`} />
+              {subscriptionStatusLabel(sub.status, t.statuses)}
+            </span>
+          </div>
+          <button type="submit" data-testid="manage-subscription" disabled={pending} className={`${quietLinkClass} min-w-0`}
+            aria-label={pending ? t.opening : t.manage}>
+            {pending ? t.opening : t.manageShort}<Icon name="chevron-right" />
+          </button>
+        </div>
+        <p className="text-sm text-muted">{sub.currentPeriodEnd ? format(t.dateLines[dateKey], { period: t.periods[sub.period], date: formatDate(locale, sub.currentPeriodEnd) }) : t.periods[sub.period]}</p>
+        {sub.status === "past_due" && <p className="mt-2 rounded-control bg-alert-soft p-3 text-ink" role="status" data-testid="subscription-past-due">{t.pastDue}</p>}
+        {state.error && <p role="alert" className="mt-2 text-sm text-alert">{t.errors[state.error]}</p>}
       </form>
     </section>
   );

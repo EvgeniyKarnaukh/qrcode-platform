@@ -1,4 +1,8 @@
 const de = {
+  searchFilters: "Suche und Filter",
+  clearShort: "Zurücksetzen",
+  folderTags: "Ordner und Tags",
+  saveShort: "Speichern",
   search: "Codes suchen",
   searchPlaceholder: "Name, Kurzcode oder Ziel",
   folderFilter: "Ordner",

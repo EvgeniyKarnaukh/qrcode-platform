@@ -85,7 +85,7 @@ const copy = {
       "items": [
         {
           "q": "Wie ändere ich das Ziel nach dem Druck?",
-          "a": "Melden Sie sich mit der beim Kauf verwendeten E-Mail-Adresse an. Wählen Sie unter „Meine Codes“ die Schaltfläche „Link ändern“, geben Sie eine sichere HTTPS-Adresse ein und speichern Sie. Warten Sie etwa eine Minute auf die Verteilung der Änderung; der gedruckte Code bleibt gleich."
+          "a": "Melden Sie sich mit der beim Kauf verwendeten E-Mail-Adresse an. Öffnen Sie unter „Meine Codes“ den Code, wählen Sie „Link ändern“, geben Sie eine sichere HTTPS-Adresse ein und speichern Sie. Warten Sie etwa eine Minute auf die Verteilung der Änderung; der gedruckte Code bleibt gleich."
         },
         {
           "q": "Kann ich Scans zählen?",

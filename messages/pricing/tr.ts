@@ -124,6 +124,8 @@ const tr = {
     confirming: "Planınız kontrol ediliyor…",
   },
   subscription: {
+    manageShort: "Yönetin",
+    dateLines: { renews: "{period}, sonraki yenileme {date}", ends: "{period}, bitiş {date}", periodEnd: "{period}, fatura dönemi bitişi {date}" },
     title: "Abonelik",
     plan: "Plan",
     period: "Faturalama dönemi",

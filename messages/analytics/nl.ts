@@ -34,6 +34,8 @@ const analytics = {
   digestTurnOff: "Stop de wekelijkse e-mails",
   digestTurnOn: "Stuur mij wekelijkse e-mails",
   cardScans: { one: "{count} scan in 30 dagen", other: "{count} scans in 30 dagen" },
+  compactScans: { one: "{count} scan", other: "{count} scans" },
+  compactScanPeriod: { one: "{count} in 30 dagen", other: "{count} in 30 dagen" },
   cardStats: "Scans",
   cardCountingOff: "Tellen staat uit",
   unsubscribeTitle: "Wekelijkse e-mails",

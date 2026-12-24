@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { createClient } from "@supabase/supabase-js";
-import { signInEmailFor, signInLinkFor, uniqueEmail } from "./helpers";
+import { openDashboardCard, signInEmailFor, signInLinkFor, uniqueEmail } from "./helpers";
 
 const db = () => createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SECRET_KEY!, { auth: { persistSession: false } });
 
@@ -55,6 +55,7 @@ test("a Ukrainian buyer stays in Ukrainian from the first error to sign-out", as
   await expect(page).toHaveURL(/\/uk\/dashboard/);
 
   const card = page.getByTestId("code-card");
+  await openDashboardCard(card);
   await card.getByTestId("edit-code").click();
   await card.getByTestId("code-destination").fill("http://example.com");
   await card.getByTestId("save-code").click();

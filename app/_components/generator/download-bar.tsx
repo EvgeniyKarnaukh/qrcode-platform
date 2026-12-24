@@ -1,5 +1,7 @@
 "use client";
 
+import { Icon } from "../icon";
+import { quietLinkClass } from "../chrome-classes";
 import { useState } from "react";
 import {
   PRINT_LAYOUTS,
@@ -67,6 +69,7 @@ export function PrintBar({
   filename,
   m,
   hideLabel = false,
+  compact = false,
 }: {
   matrix: QrMatrix | null;
   style: QrStyle;
@@ -74,6 +77,7 @@ export function PrintBar({
   m: GeneratorMessages["download"];
   /** When a heading next to the list already says what it is. */
   hideLabel?: boolean;
+  compact?: boolean;
 }) {
   const [layoutId, setLayoutId] = useState<PrintLayoutId>("a4");
   const layout = PRINT_LAYOUTS[layoutId];
@@ -81,8 +85,8 @@ export function PrintBar({
 
   return (
     <div className="flex w-full flex-col gap-3">
-      <div className="flex w-full flex-wrap items-end gap-3">
-        <label className="flex min-w-0 flex-[2_1_200px] flex-col gap-1.5 text-sm font-medium">
+      <div className={compact ? "flex w-full flex-wrap items-center gap-x-6 gap-y-1" : "flex w-full flex-wrap items-end gap-3"}>
+        <label className={`flex min-w-0 flex-col gap-1.5 text-sm font-medium ${compact ? "w-full" : "flex-[2_1_200px]"}`}>
           <span className={hideLabel ? "sr-only" : ""}>{m.layoutLabel}</span>
           <select
             value={layoutId}
@@ -101,20 +105,20 @@ export function PrintBar({
           disabled={!ready}
           data-testid="download-pdf"
           onClick={() => matrix && downloadPdf(matrix, { foreground: style.foreground, background: style.background }, layout, `${filename}-${layoutId}.pdf`)}
-          className={secondary}
+          className={compact ? quietLinkClass : secondary}
         >
-          {m.pdf}
+          {compact && <Icon name="download" />}{m.pdf}
         </button>
         <button
           type="button"
           disabled={!ready}
           onClick={() => matrix && printStyledQr(matrix, style, layout, m.printTitle)}
-          className={secondary}
+          className={compact ? quietLinkClass : secondary}
         >
-          {m.print}
+          {compact && <Icon name="print" />}{m.print}
         </button>
       </div>
-      <span className="text-center text-xs text-muted">
+      <span className={compact ? "text-sm text-muted" : "text-center text-xs text-muted"}>
         {plainShapes(style) ? m.formatsNote : m.pdfPlainNote}
       </span>
     </div>

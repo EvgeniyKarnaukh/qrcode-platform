@@ -93,6 +93,13 @@ const en = {
     "dashboard": "Open my dashboard"
   },
   "dashboardUi": {
+    downloadAll: "Download all",
+    design: "Design",
+    pdfPrint: "PDF and print",
+    copyLink: "Copy short link",
+    copied: "Copied",
+    copyFailed: "Could not copy. Select the link and copy it yourself.",
+    editContent: "Edit content",
     "notEditable": "This code cannot be changed. Contact support if this is unexpected.",
     "codeAlt": "QR code for {link}",
     "changeContent": "Change content",
@@ -118,7 +125,7 @@ const en = {
     "saving": "Saving…",
     "save": "Save",
     "close": "Close",
-    "change": "Change link",
+    "change": "Edit link",
     "archive": "Archive",
     "restore": "Move back to active"
   }

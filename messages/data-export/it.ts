@@ -1,4 +1,8 @@
 const it = {
+  codesCsv: "Codici, CSV",
+  codesJson: "Codici, JSON",
+  ordersJson: "Codici e ordini, JSON",
+  scanHistoryCsv: "Cronologia delle scansioni, CSV",
   title: "I tuoi dati",
   text: "I tuoi codici appartengono a te. Scarica in qualsiasi momento tutti i codici, con il link breve e la destinazione, e i tuoi ordini.",
   csv: "Scarica CSV",

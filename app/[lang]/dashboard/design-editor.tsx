@@ -5,7 +5,8 @@ import { splitLocale } from "@/modules/i18n";
 import type { QrStyle } from "@/modules/qr-render";
 import { KIT_NAME_MAX } from "@/modules/brand-kits";
 import type { CodeStyleMessages } from "@/messages/code-style";
-import { buttonPrimary, buttonSecondary, inputClass } from "@/app/_components/chrome-classes";
+import { buttonPrimary, buttonSecondary, inputClass, quietLinkClass } from "@/app/_components/chrome-classes";
+import { Icon } from "@/app/_components/icon";
 import { CodeStyleField } from "@/app/_components/style/code-style-field";
 import {
   applyKit, loadBrandKitOptions, saveKitFromDesign, saveDesign,
@@ -68,8 +69,8 @@ export function DesignEditor({
           {state.error ? t.designErrors[state.error] : state.saved ? t.designSaved : t.designNote}
         </span>
         <div className="flex flex-wrap gap-3">
-          <button type="submit" data-testid="save-design" disabled={busy} className={buttonPrimary}>{pending ? t.saving : t.saveDesign}</button>
-          <button type="button" onClick={onClose} className={buttonSecondary}>{t.close}</button>
+          <button type="submit" data-testid="save-design" disabled={busy} className={`${buttonPrimary} gap-2`}><Icon name="save" />{pending ? t.saving : t.saveDesign}</button>
+          <button type="button" onClick={onClose} className={quietLinkClass}><Icon name="close" />{t.close}</button>
         </div>
       </form>
     </div>

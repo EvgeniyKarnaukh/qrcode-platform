@@ -63,7 +63,7 @@ const es = {
     easyCancel: {
       title: "Cancelar en dos clics",
       text: "Sin llamadas y sin una cadena de ofertas para retenerle.",
-      now: "En «Mis códigos», «Gestionar suscripción» abre la página de facturación, donde puede cancelar en dos clics. Sin llamadas ni ofertas de retención, y sus códigos siguen funcionando.",
+      now: "En «Mis códigos», «Gestionar» junto a su plan abre la página de facturación, donde puede cancelar en dos clics. Sin llamadas ni ofertas de retención, y sus códigos siguen funcionando.",
       next: "",
     },
     yourCodes: {

@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { deflateSync, crc32 } from "node:zlib";
 import { expect, test } from "@playwright/test";
 import { createClient } from "@supabase/supabase-js";
-import { decodePng, signInBuyer, uniqueEmail } from "./helpers";
+import { openDashboardCard, decodePng, signInBuyer, uniqueEmail } from "./helpers";
 
 const R2 = "http://localhost:12112";
 
@@ -65,6 +65,7 @@ test("logos live in R2, survive an R2 outage, and unused ones are cleaned up", a
 
   // 2. Upload a logo in the design editor: the design keeps only the id, the file is in both places.
   const card = cardOf(uploaded.id);
+  await openDashboardCard(card);
   await card.getByRole("button", { name: "Change design" }).click();
   await card.getByTestId("logo-upload").setInputFiles({ name: "logo.png", mimeType: "image/png", buffer: png() });
   await expect(card.locator('input[name="style"]')).toHaveValue(/data:image\/png/);
@@ -77,6 +78,7 @@ test("logos live in R2, survive an R2 outage, and unused ones are cleaned up", a
   await showsLogo(uploaded.id, "data:image/png;base64,");
 
   // 3. The downloaded picture still scans and still leads to the same printed link.
+  await openDashboardCard(card);
   const [download] = await Promise.all([page.waitForEvent("download"), card.getByTestId("download-png").click()]);
   const chunks: Buffer[] = [];
   for await (const part of await download.createReadStream()) chunks.push(part as Buffer);

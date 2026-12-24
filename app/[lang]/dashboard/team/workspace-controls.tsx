@@ -1,5 +1,7 @@
 "use client";
 
+import { Icon } from "@/app/_components/icon";
+import { CompactRow } from "../compact-row";
 import { useActionState } from "react";
 import { useRouter } from "next/navigation";
 import { format } from "@/modules/i18n";
@@ -114,7 +116,7 @@ export function AssignClient({ codeId, current, clients, included, t }: {
     form.has("client") ? assignCodeToClientAction(codeId, String(form.get("client") ?? "") || null) : { error: t.notAllowed }, {});
   const choices = clients.filter(c => included && !c.archived || c.id === current);
   return <form action={action} className="flex flex-wrap items-end gap-2">
-    <label className="flex min-w-48 flex-1 flex-col gap-1 text-sm font-medium">{t.clientLabel}
+    <label className="flex min-w-0 flex-[1_1_12rem] flex-col gap-1 text-sm font-medium">{t.clientLabel}
       <select data-testid="assign-client" name="client" defaultValue={current ?? ""} className={inputClass}>
         <option value="">{t.noClient}</option>
         {current && !choices.some(c => c.id === current) && <option value={current} disabled>{t.clientLabel}</option>}
@@ -128,17 +130,16 @@ export function AssignClient({ codeId, current, clients, included, t }: {
 
 export function TransferForm({ codeId, t }: { codeId: string; t: Copy }) {
   const [state, action, pending] = useActionState(startTransferAction.bind(null, codeId), {});
-  return <details className="border-t border-line pt-3">
-    <summary data-testid="transfer-code" className="cursor-pointer py-2 font-medium">{t.transfer}</summary>
-    <form action={action} className="mt-2 flex flex-col gap-3">
+  return <CompactRow icon="send" title={t.transfer} testId="transfer-code">
+    <form action={action} className="flex flex-col gap-3 [&_input]:min-h-12">
       <p className="text-sm text-muted">{t.transferNote}</p>
       <label className="flex flex-col gap-1 text-sm font-medium">{t.email}
         <input data-testid="transfer-email" name="email" type="email" required maxLength={254} className={inputClass} />
       </label>
-      <button data-testid="send-transfer" type="submit" disabled={pending} className={buttonSecondary}>{t.sendTransfer}</button>
+      <button data-testid="send-transfer" type="submit" disabled={pending} className={`${buttonSecondary} gap-2 w-full`}><Icon name="send" />{t.sendTransfer}</button>
       <Feedback state={state} t={t} />
     </form>
-  </details>;
+  </CompactRow>;
 }
 
 export function CancelTransfer({ transfer, date, t }: { transfer: Pick<OpenTransfer, "id" | "toEmail">; date: string; t: Copy }) {

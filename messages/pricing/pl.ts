@@ -126,6 +126,8 @@ const pl = {
     confirming: "Sprawdzanie twojego planu…",
   },
   subscription: {
+    manageShort: "Zarządzaj",
+    dateLines: { renews: "{period}, następne odnowienie {date}", ends: "{period}, kończy się {date}", periodEnd: "{period}, okres rozliczeniowy kończy się {date}" },
     title: "Abonament",
     plan: "Plan",
     period: "Okres rozliczeniowy",

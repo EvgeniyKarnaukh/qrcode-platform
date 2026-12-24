@@ -85,7 +85,7 @@ const copy = {
       "items": [
         {
           "q": "Comment modifier une destination après impression ?",
-          "a": "Connectez-vous avec l’adresse e-mail utilisée à l’achat. Dans « Mes codes », choisissez « Modifier le lien », saisissez une adresse HTTPS sécurisée et enregistrez. Comptez environ une minute pour la diffusion de la modification ; le code imprimé reste le même."
+          "a": "Connectez-vous avec l’adresse e-mail utilisée à l’achat. Dans « Mes codes », ouvrez le code, puis choisissez « Modifier le lien », saisissez une adresse HTTPS sécurisée et enregistrez. Comptez environ une minute pour la diffusion de la modification ; le code imprimé reste le même."
         },
         {
           "q": "Puis-je compter les scans ?",

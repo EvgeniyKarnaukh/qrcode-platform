@@ -93,6 +93,13 @@ const de = {
     "dashboard": "Dashboard öffnen"
   },
   "dashboardUi": {
+    downloadAll: "Alle herunterladen",
+    design: "Design",
+    pdfPrint: "PDF und Druck",
+    copyLink: "Kurzlink kopieren",
+    copied: "Kopiert",
+    copyFailed: "Kopieren nicht möglich. Markieren Sie den Link und kopieren Sie ihn selbst.",
+    editContent: "Inhalt ändern",
     "notEditable": "Dieser Code kann nicht geändert werden. Wenn Sie das nicht erwartet haben, wenden Sie sich an den Support.",
     "codeAlt": "QR-Code für {link}",
     "changeContent": "Inhalt ändern",
