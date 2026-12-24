@@ -50,9 +50,9 @@ export function CodePicture({
       <div data-testid="compact-qr" className="w-full max-w-[300px] sm:max-w-[180px]">
         <StyledPicture matrix={matrix} style={style} label={alt} maxWidth={300} className="rounded-lg" />
       </div>
-      <div className="flex w-full flex-wrap items-center justify-center gap-x-5 gap-y-1">
+      <div className="flex w-full flex-wrap items-center justify-center gap-x-5 gap-y-1 sm:flex-col sm:flex-nowrap">
         <button type="button" data-testid="download-png" onClick={() => void downloadStyledPng(matrix, style, `${filename}.png`)}
-          className={`${buttonPrimary} min-h-12! min-w-0 flex-1 gap-2 px-3! break-words`}><Icon name="download" />{m.png}</button>
+          className={`${buttonPrimary} min-h-12! min-w-0 flex-1 sm:w-full sm:flex-none gap-2 px-3! break-words`}><Icon name="download" />{m.png}</button>
         <button type="button" data-testid="download-svg" onClick={() => downloadStyledSvg(matrix, style, `${filename}.svg`)}
           className={quietLinkClass}><Icon name="download" />{m.svg}</button>
       </div>

@@ -44,7 +44,7 @@ export function CodeFilterBar({ filters, labels, href, t, clientFilter }: {
       </button>
       <div className="hidden sm:flex items-center gap-3 px-4 pt-3 font-medium"><Icon name="search" />{t.searchFilters}</div>
     <form id="code-filters" action={href} method="get" onSubmit={(event) => { event.preventDefault(); update(values); }}
-      className={`min-w-0 flex-col gap-3 px-4 pb-4 pt-1 ${open ? "flex" : "hidden"} sm:flex [&_input]:min-h-12 [&_select]:min-h-12`} aria-busy={pending}>
+      className={`min-w-0 flex-col gap-3 px-4 pb-4 pt-1 sm:pt-3 ${open ? "flex" : "hidden"} sm:flex [&_input]:min-h-12 [&_select]:min-h-12`} aria-busy={pending}>
       <label className="flex flex-col gap-1 text-[15px] font-medium">
         {t.search}
         <input data-testid="code-search" name="q" type="search" maxLength={SEARCH_MAX_LENGTH}

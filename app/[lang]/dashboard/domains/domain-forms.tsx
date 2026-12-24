@@ -172,7 +172,7 @@ export function CodeAddress({ codeId, current, hosts, t, saveText }: { codeId: s
   const options = current && !hosts.includes(current) ? [current, ...hosts] : hosts;
   return (
     <form action={action} className="flex flex-col gap-2">
-      <label htmlFor={`a-${codeId}`} className="text-sm font-medium">{t.addressLabel}</label>
+      <label htmlFor={`a-${codeId}`} className="sr-only">{t.addressLabel}</label>
       <select key={current ?? ""} id={`a-${codeId}`} data-testid="code-address" name="linkHost" defaultValue={current ?? ""} className={`${inputClass} min-w-0 min-h-12!`}>
         <option value="">ltqr.net</option>
         {options.map((host) => <option key={host} value={host}>{host}</option>)}

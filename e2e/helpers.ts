@@ -165,11 +165,20 @@ export async function openDashboardCard(card: Locator) {
   await expect(card).toBeAttached();
   let toggle = card.getByTestId("code-toggle");
   if (!(await toggle.count())) toggle = card.page().getByTestId("code-card").filter({ has: card }).getByTestId("code-toggle");
+  // The list streams in hidden first: wait until its card is shown, then look at the toggle.
+  await expect(toggle.locator("xpath=ancestor::article")).toBeVisible();
   if (await toggle.isVisible() && await toggle.getAttribute("aria-expanded") === "false") await toggle.click();
 }
 
 export async function openDashboardSearch(page: Page) {
-  await expect(page.getByTestId("code-results")).toBeAttached();
+  await expect(page.getByTestId("code-results")).toBeVisible();
   const toggle = page.getByTestId("search-toggle");
   if (await toggle.isVisible() && await toggle.getAttribute("aria-expanded") === "false") await toggle.click();
+}
+
+/** Compact dashboard: open a nested row of a card (client, address…) only if it is closed. */
+export async function openCardRow(card: Locator, testId: string) {
+  const summary = card.getByTestId(testId);
+  await expect(summary).toBeVisible();
+  if (!(await summary.evaluate(el => (el.closest("details") as HTMLDetailsElement | null)?.open ?? false))) await summary.click();
 }

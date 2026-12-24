@@ -121,7 +121,7 @@ export function CodeCard({
         <div className="px-4 pb-3 sm:col-start-1 sm:row-start-1 sm:row-span-2 sm:px-0">
           <CodePicture text={code.qrText} filename={`qr-${code.slug}`} style={code.style} alt={pictureAlt} m={generator.download} compact />
         </div>
-        <div data-testid={`code-details-${code.id}`} className="flex min-w-0 flex-col gap-3 sm:col-start-2 sm:row-start-2">
+        <div data-testid={`code-details-${code.id}`} className="flex min-w-0 flex-col gap-3 sm:col-start-2 sm:row-start-2 sm:pt-3">
           <div className="flex min-w-0 flex-col gap-3 px-4 sm:px-0">
             <dl className="min-w-0">
               <dt className="text-sm text-muted">{copy.opens}</dt>

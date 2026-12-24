@@ -1,6 +1,6 @@
 import { expect, test, type APIRequestContext, type Page } from "@playwright/test";
 import { createClient } from "@supabase/supabase-js";
-import { openDashboardCard, openDashboardSearch, signInLinkFor, uniqueEmail } from "./helpers";
+import { openCardRow, openDashboardCard, openDashboardSearch, signInLinkFor, uniqueEmail } from "./helpers";
 
 const FAKE = "http://localhost:12111";
 
@@ -85,7 +85,7 @@ test("Agency manages clients, invites a viewer and enforces the selected account
   await page.goto("/dashboard");
   const card = page.getByTestId(`code-details-${codeId}`);
   await openDashboardCard(card);
-  await card.getByTestId("code-client-toggle").click();
+  await openCardRow(card, "code-client-toggle");
   await card.getByTestId("assign-client").selectOption(clientId);
   await card.getByTestId("save-client-assignment").click();
   await expect(card.getByTestId("code-client")).toContainText("Cafe");

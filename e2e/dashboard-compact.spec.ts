@@ -61,6 +61,7 @@ test("compact My codes: phone disclosures, desktop layout, actions and reference
   await page.setViewportSize({ width, height: 800 });
   await page.goto("/dashboard");
   await expect(page.getByTestId("code-card")).toHaveCount(3);
+  await expect(page.getByTestId("code-card").first()).toBeVisible();
   const cookie = page.getByTestId("cookie-reject");
   await expect(cookie).toBeVisible();
   await cookie.click();
@@ -152,6 +153,7 @@ test("compact My codes: phone disclosures, desktop layout, actions and reference
     await page.goto("/dashboard");
     await page.reload();
     await expect(cards).toHaveCount(1);
+    await expect(cards).toBeVisible();
     await capture(page, `${w}-2-${mobile ? "closed-one-code" : "one-code"}`);
     await openDashboardCard(card);
     await capture(page, `${w}-3-code-open`);
@@ -171,6 +173,7 @@ test("compact My codes: phone disclosures, desktop layout, actions and reference
     await page.setViewportSize({ width: 360, height: 800 });
     await page.goto(`/${lang}/dashboard`);
     await expect(cards).toHaveCount(1);
+    await expect(cards).toBeVisible();
     await expect(toggle).toHaveAttribute("aria-expanded", "false");
     await capture(page, `360-${lang}-closed`);
     await openDashboardCard(card);
