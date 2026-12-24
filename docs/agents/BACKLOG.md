@@ -38,8 +38,8 @@ How to read it:
 | C-19 | Honest-claims and broken-link check of every public page in 10 languages | codex | done (link spec in CI, claims fixed in 10 languages) | — | 28 Dec | #86 |
 | C-21 | Admin tables on phones: emails and links on one line; drop the cancel note in the dashboard subscription block; rename "Manage or cancel" (founder's requests 24 Dec) | codex | done (note also removed from /pricing/done by Claude) | — | 26 Dec | #88 |
 | C-20 | Second reading of fr, it, pt, nl, pl, tr texts for meaning errors | codex | done (112 fixes) | — | 29 Dec | #87 |
-| C-22 | Compact "My codes" on phones, exactly as the approved mockup, plus the shared icons and quiet links (founder's request 24 Dec) | codex | in-review (round 2 by Claude) | — | 27 Dec | #89 |
-| C-23 | The same compact style on every other signed-in page and in admin | codex | queued | C-22 | 29 Dec | |
+| C-22 | Compact "My codes" on phones, exactly as the approved mockup, plus the shared icons and quiet links (founder's request 24 Dec) | codex | done (round 2 by Claude) | — | 27 Dec | #89 |
+| C-23 | The same compact style on every other signed-in page and in admin | codex | ready | C-22 | 29 Dec | |
 | C-24 | The same compact style on every public page | codex | queued | C-23 | 30 Dec | |
 | L-01 | `entitlements` module and plan table | claude | done | founder: plan limits | 22 Dec | |
 | L-02 | Stripe subscriptions Business/Agency, portal, webhooks, multi-currency | claude | done | L-01 | 23 Dec | |
@@ -510,7 +510,7 @@ How to read it:
 - **Needs from Yevhen:** none.
 
 ### C-22 · Compact "My codes", exactly as the approved mockup
-- **Owner:** codex · **Status:** ready · **Due:** 27 Dec · **Asked by:** Yevhen, 24 Dec. He went through
+- **Owner:** codex · **Status:** done (#89) · **Due:** 27 Dec · **Asked by:** Yevhen, 24 Dec. He went through
   the mockup round by round, approved it, and wants it built **exactly**.
 - **Why:** with one code the page is almost four phone screens long, the first code starts after nearly
   two screens, and one code card is taller than a screen. In the mockup the same page is about 3.5 times
@@ -538,7 +538,7 @@ How to read it:
 - **Needs from Yevhen:** none.
 
 ### C-23 · The same compact style on every other signed-in page and in admin
-- **Owner:** codex · **Status:** queued (after C-22 is merged) · **Due:** 29 Dec · **Asked by:** Yevhen,
+- **Owner:** codex · **Status:** ready · **Due:** 29 Dec · **Asked by:** Yevhen,
   24 Dec: "not only here but on all pages in this style".
 - **Goal:** a customer moving between the pages of the account, and Yevhen in admin, see one style.
 - **Rules:** `docs/design/compact-style.md`, and the merged C-22 as the example. Use its `Icon` and
