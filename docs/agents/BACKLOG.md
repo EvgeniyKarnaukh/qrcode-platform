@@ -36,7 +36,7 @@ How to read it:
 | C-17 | Second reading of German and Spanish texts for meaning errors | codex | done (61 fixes; open questions for a native speaker in report) | — | 27 Dec | #84 |
 | C-18 | Accessibility check (WCAG 2.2 AA) of every page with axe in e2e | codex | done (axe spec in CI, 4 fixes) | — | 28 Dec | #85 |
 | C-19 | Honest-claims and broken-link check of every public page in 10 languages | codex | done (link spec in CI, claims fixed in 10 languages) | — | 28 Dec | #86 |
-| C-21 | Admin tables on phones: emails and links on one line; drop the cancel note in the dashboard subscription block (founder's requests 24 Dec) | codex | ready | — | 26 Dec | |
+| C-21 | Admin tables on phones: emails and links on one line; drop the cancel note in the dashboard subscription block; rename "Manage or cancel" (founder's requests 24 Dec) | codex | ready | — | 26 Dec | |
 | C-20 | Second reading of fr, it, pt, nl, pl, tr texts for meaning errors | codex | ready | — | 29 Dec | |
 | L-01 | `entitlements` module and plan table | claude | done | founder: plan limits | 22 Dec | |
 | L-02 | Stripe subscriptions Business/Agency, portal, webhooks, multi-currency | claude | done | L-01 | 23 Dec | |
@@ -482,8 +482,16 @@ How to read it:
      subscribed should not be nudged to think about cancelling. Delete the paragraph and the
      `promise` key of that block in `messages/pricing/*.ts` in all 10 languages. Keep the "Manage or
      cancel" button and every other promise text (/pricing, /pricing/done, help, codex, domains page).
+  6. **Also (Yevhen's yes, 24 Dec):** rename the button "Manage or cancel" to "Manage subscription" in
+     all 10 languages: `pricing` (`manage`), `emails` (`cta`), and the texts that name the button:
+     `codex.rules.easyCancel.now` (must still say where to cancel and that it takes two clicks, e.g.
+     "In My codes, "Manage subscription" opens the billing page where you cancel in two clicks. …") and
+     the steps of the help article. The help article title and its SEO title keep the word "cancel"
+     ("Manage or cancel a subscription") so people searching for it find it. In the renewal reminder
+     email the body text must still say plainly that the customer can cancel there (EU auto-renewal
+     rules); only the button label changes. Update any e2e test that clicks the button by its text.
 - **May touch:** `app/[lang]/admin/**` page and component files (layout classes only), shared admin
-  table styles if any, `app/[lang]/dashboard/subscription-card.tsx` and `messages/pricing/*.ts` (item 5
+  table styles if any, `app/[lang]/dashboard/subscription-card.tsx`, `messages/{pricing,emails,codex,help}/*.ts` (items 5–6
   only), `e2e/` (new spec), `docs/agents/reports/C-21.md`.
 - **Must not touch:** admin actions and data loading (`actions.ts`, `_lib` data functions), the printed
   invoice document (`invoices/[id]/invoice-document.tsx`), modules, migrations, other pages.
