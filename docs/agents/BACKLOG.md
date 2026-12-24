@@ -36,6 +36,7 @@ How to read it:
 | C-17 | Second reading of German and Spanish texts for meaning errors | codex | done (61 fixes; open questions for a native speaker in report) | — | 27 Dec | #84 |
 | C-18 | Accessibility check (WCAG 2.2 AA) of every page with axe in e2e | codex | done (axe spec in CI, 4 fixes) | — | 28 Dec | #85 |
 | C-19 | Honest-claims and broken-link check of every public page in 10 languages | codex | done (link spec in CI, claims fixed in 10 languages) | — | 28 Dec | #86 |
+| C-21 | Admin tables on phones: emails and links on one line (founder's request 24 Dec) | codex | ready | — | 26 Dec | |
 | C-20 | Second reading of fr, it, pt, nl, pl, tr texts for meaning errors | codex | ready | — | 29 Dec | |
 | L-01 | `entitlements` module and plan table | claude | done | founder: plan limits | 22 Dec | |
 | L-02 | Stripe subscriptions Business/Agency, portal, webhooks, multi-currency | claude | done | L-01 | 23 Dec | |
@@ -457,6 +458,38 @@ How to read it:
   carry the same meaning into all 9 languages.
 - **Acceptance:** the link spec passes in CI; the report has the claims table (claim, page, proof or
   "unproven", action); `pnpm check` and `pnpm build` pass.
+
+### C-21 · Admin tables on phones: emails and links on one line
+- **Owner:** codex · **Status:** ready · **Due:** 26 Dec · **Asked by:** Yevhen, 24 Dec (screenshots
+  from a 360–400 px phone: in Admin → Users, Orders and Codes the email and link columns are squeezed
+  to a few characters and break every 4–5 letters, so one row takes up to nine lines).
+- **Goal:** on a phone, every email address and link in the admin tables reads on one line, and the
+  tables stay usable with one thumb.
+- **Do:**
+  1. In every admin table (Users, Orders, Codes, Invoices, Waitlist, Reports, and the Overview lists if
+     they hold emails or links) stop emails, links, slugs and ids from breaking inside the value
+     (`whitespace-nowrap`, no `break-all`/`break-words` on those cells).
+  2. Let the table scroll sideways inside its own box (`overflow-x-auto` wrapper) instead of squeezing
+     columns; the page itself must not scroll sideways. Keep the first column readable, for example
+     sticky, if that is simple.
+  3. A very long link or destination may be shortened with an ellipsis (`truncate` with a sensible
+     max width), but the full value must stay reachable: as the link's `href`, and in a `title`
+     attribute so it can be read on long-press or hover. Never shorten an email.
+  4. Dates may wrap between date and time if that saves space; values themselves may not.
+- **May touch:** `app/[lang]/admin/**` page and component files (layout classes only), shared admin
+  table styles if any, `e2e/` (new spec), `docs/agents/reports/C-21.md`.
+- **Must not touch:** admin actions and data loading (`actions.ts`, `_lib` data functions), the printed
+  invoice document (`invoices/[id]/invoice-document.tsx`), modules, migrations, other pages.
+- **Acceptance criteria:**
+  1. New e2e test at 360 px width that signs in as an admin (use the existing admin e2e helpers) and,
+     on Users, Orders and Codes, checks that an email cell and a link cell each render on one line
+     (element height equal to one line height) and that `document.documentElement.scrollWidth` is not
+     wider than the viewport.
+  2. Screenshots at 360 px of Users, Orders, Codes, Invoices and Waitlist before and after, listed in
+     the report.
+  3. Desktop (1280 px) layout unchanged apart from no-wrap values.
+  4. The axe accessibility spec (C-18) still passes; `pnpm check` and `pnpm build` pass.
+- **Needs from Yevhen:** none.
 
 ### C-20 · Second reading of fr, it, pt, nl, pl, tr texts for meaning errors
 - **Owner:** codex · **Status:** ready · **Due:** 29 Dec
