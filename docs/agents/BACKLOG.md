@@ -1,7 +1,7 @@
 # Backlog
 
 Written by **Claude** (management). **Codex reads it and never edits it.** Rules: `AGENTS.md`
-section 3. Last updated: 2026-12-23.
+section 3. Last updated: 2026-12-24.
 
 How to read it:
 - Owner `codex` = Codex does it; owner `claude` = Claude does it (payments, database security,
@@ -38,6 +38,9 @@ How to read it:
 | C-19 | Honest-claims and broken-link check of every public page in 10 languages | codex | done (link spec in CI, claims fixed in 10 languages) | — | 28 Dec | #86 |
 | C-21 | Admin tables on phones: emails and links on one line; drop the cancel note in the dashboard subscription block; rename "Manage or cancel" (founder's requests 24 Dec) | codex | done (note also removed from /pricing/done by Claude) | — | 26 Dec | #88 |
 | C-20 | Second reading of fr, it, pt, nl, pl, tr texts for meaning errors | codex | done (112 fixes) | — | 29 Dec | #87 |
+| C-22 | Compact "My codes" on phones, exactly as the approved mockup, plus the shared icons and quiet links (founder's request 24 Dec) | codex | ready | — | 27 Dec | |
+| C-23 | The same compact style on every other signed-in page and in admin | codex | queued | C-22 | 29 Dec | |
+| C-24 | The same compact style on every public page | codex | queued | C-23 | 30 Dec | |
 | L-01 | `entitlements` module and plan table | claude | done | founder: plan limits | 22 Dec | |
 | L-02 | Stripe subscriptions Business/Agency, portal, webhooks, multi-currency | claude | done | L-01 | 23 Dec | |
 | L-03 | Workspaces (agencies): teams, roles, clients, code transfer | claude | done | L-01 | 25 Dec | #27 |
@@ -505,6 +508,104 @@ How to read it:
   3. Desktop (1280 px) layout unchanged apart from no-wrap values.
   4. The axe accessibility spec (C-18) still passes; `pnpm check` and `pnpm build` pass.
 - **Needs from Yevhen:** none.
+
+### C-22 · Compact "My codes", exactly as the approved mockup
+- **Owner:** codex · **Status:** ready · **Due:** 27 Dec · **Asked by:** Yevhen, 24 Dec. He went through
+  the mockup round by round, approved it, and wants it built **exactly**.
+- **Why:** with one code the page is almost four phone screens long, the first code starts after nearly
+  two screens, and one code card is taller than a screen. In the mockup the same page is about 3.5 times
+  shorter.
+- **Read first, in this order:**
+  1. `docs/design/compact-style.md`: rules for buttons, quiet links, icons and rows.
+  2. `docs/agents/specs/C-22/README.md`: the exact specification. It is part of this card.
+  3. `docs/agents/specs/C-22/mockup.html` (open it in a browser at 393 and 360 px) and `screens/`.
+- **Do:** build the shared parts (`app/_components/icon.tsx`, `quietLinkClass` in `chrome-classes.ts`),
+  then the page as the specification says, section by section.
+- **The founder's own decisions, not open for change:** block order as today; no download button on a
+  closed card; inside an open card "Download PNG", "SVG" and the "PDF and print" row, no format menu; a
+  large QR (300 px); links without underline, short and calm; nothing about cancelling in the plan block.
+- **May touch:** `app/[lang]/dashboard/{page,code-card,credits-bar,organization,subscription-card,your-data,design-editor}.tsx`,
+  the form components shown inside a code card (`dashboard/team/workspace-controls.tsx`,
+  `dashboard/domains/domain-forms.tsx`: layout only), new files next to them, `app/_components/icon.tsx`,
+  `app/_components/chrome-classes.ts`, `app/_components/code-picture.tsx` and
+  `generator/download-bar.tsx` (only optional props, default look unchanged), `messages/**` (new keys and
+  the texts that name the changed buttons, 10 languages), `e2e/`, `docs/agents/reports/C-22.md`.
+- **Must not touch:** server actions and data loading, `modules/`, `workers/`, `supabase/`, other pages
+  (they are C-23 and C-24), the specification files.
+- **Acceptance criteria:** section 12 of the specification, every point, and all existing e2e specs. The
+  report goes through sections 1–11 of the specification one by one with "done" and the proof, and lists
+  every visible difference from `screens/`.
+- **Needs from Yevhen:** none.
+
+### C-23 · The same compact style on every other signed-in page and in admin
+- **Owner:** codex · **Status:** queued (after C-22 is merged) · **Due:** 29 Dec · **Asked by:** Yevhen,
+  24 Dec: "not only here but on all pages in this style".
+- **Goal:** a customer moving between the pages of the account, and Yevhen in admin, see one style.
+- **Rules:** `docs/design/compact-style.md`, and the merged C-22 as the example. Use its `Icon` and
+  `quietLinkClass`; do not make a second version of anything.
+- **Pages and what to do:**
+  1. `/dashboard/team`: invite is the main button. Members, invitations and roles as compact lines; actions
+     on a person (change role, remove, cancel invitation) as quiet links.
+  2. `/dashboard/clients` and `/dashboard/clients/[id]`: each client one closed row on a phone (name, number of
+     codes, chevron); rename, archive and report inside.
+  3. `/dashboard/domains`: each domain one row with status dot and word; DNS instructions open by
+     themselves while the domain is not connected, and close once it works. An error is always visible.
+  4. `/dashboard/brand-kits`: each kit one row with its colours; the edit form inside.
+  5. `/dashboard/api`: each key and webhook one row; a newly created secret is always fully visible with a copy
+     button and its warning.
+  6. `/dashboard/bulk`: the form stays open; format help and the example file behind a row.
+  7. `/dashboard/receipts`, a receipt, `/dashboard/scans/[id]`: downloads, print, back and period links as quiet
+     links with icons; numbers and charts stay visible. The printed receipt does not change.
+  8. `/create/done`, `/packs/done`, `/pricing/done`, `/invite/[token]`, `/transfer/[token]`: one main button, the rest
+     quiet links.
+  9. `/admin/**`: icons and quiet links for row actions and filters. Keep what C-21 fixed (one-line values,
+     tables scrolling in their own box). Block, pause, refund and other actions that affect a customer stay
+     bordered buttons with their full words and confirmations.
+- **May touch:** the page and component files of these routes, `app/_components/` (optional props only),
+  `messages/**` (labels, and texts that name them), `e2e/`, `docs/agents/reports/C-23.md`.
+- **Must not touch:** server actions, data loading, `modules/`, `workers/`, `supabase/`, the printed invoice and
+  receipt documents, public pages (C-24).
+- **Acceptance criteria:**
+  1. No page has two filled buttons in one block, a quiet link without an icon or chevron, or an icon
+     without a word other than "copy".
+  2. Everything possible before is still possible, for every role; no error, warning, price or consent is
+     hidden behind a row.
+  3. The axe spec covers every page above with its rows closed and open; no sideways scroll at 360 px in
+     en, de and uk; existing e2e specs keep every check.
+  4. **Before and after screenshots of every page** at 360 and 1280 px in the PR and the report. The founder
+     has not seen these pages in the new style: Claude shows him the pictures before merging.
+  5. Labels changed in all 10 languages, help and FAQ name them as they look; `pnpm check` and `pnpm build` pass.
+- **Needs from Yevhen:** his look at the screenshots (Claude asks him).
+
+### C-24 · The same compact style on every public page
+- **Owner:** codex · **Status:** queued (after C-23 is merged) · **Due:** 30 Dec · **Asked by:** Yevhen, 24 Dec.
+- **Goal:** the public site uses the same buttons, quiet links, icons and rows, and sells at least as well as now.
+- **Rules:** `docs/design/compact-style.md`; components from C-22.
+- **Pages and what to do:**
+  1. `/`, the 16 generator and use-case pages, `/gs1-digital-link-generator`: in the generator "Download PNG" is the main
+     button, SVG, PDF and Print are quiet links with icons; "More settings" and print size are rows. The code
+     type picker, the form and the QR picture stay open.
+  2. `/create`, `/packs`, `/pricing`: one main button per plan or form. Prices, VAT, what is included, terms,
+     consent and refund texts stay visible. No change to the order of steps or to checkout.
+  3. `/login`, `/support`, `/report`, `/developers`: icons and quiet links; forms stay open.
+  4. `/faq`, `/help`, `/help/[slug]`: questions as rows with the shared chevron; article lists as quiet rows.
+     The full text stays in the HTML for search engines.
+  5. `/terms`, `/privacy`, `/refund-policy`, `/dpa`, `/codex`: only shared icons on stand-alone links. The words and the
+     layout of the text do not change.
+- **Stays as it is:** links inside sentences (underlined), the footer (the founder asked on 23 Dec for its links to
+  look like links), the cookie banner with its two equal buttons, the tortoise, headings and all sales texts.
+- **May touch:** the page and component files of these routes, `app/_components/`, `messages/**` (labels, and texts that
+  name them), `e2e/`, `docs/agents/reports/C-24.md`.
+- **Must not touch:** checkout and server actions, `modules/`, `workers/`, `supabase/`, structured data, URLs, titles and
+  descriptions for search engines, consent logic.
+- **Acceptance criteria:**
+  1. Points 1, 2, 3 and 5 of C-23, for these pages.
+  2. Lighthouse mobile stays at 0.95 or higher on the five pages in CI, with no lower threshold. No new
+     dependency; the page weight of `/` does not grow by more than 5 KB compressed (numbers in the report).
+  3. Conversion events, consent and all checkout e2e specs work unchanged.
+  4. Before and after screenshots of every page type at 360 and 1280 px; Claude shows them to the founder
+     before merging.
+- **Needs from Yevhen:** his look at the screenshots (Claude asks him).
 
 ### C-20 · Second reading of fr, it, pt, nl, pl, tr texts for meaning errors
 - **Owner:** codex · **Status:** done (#87) · **Due:** 29 Dec
