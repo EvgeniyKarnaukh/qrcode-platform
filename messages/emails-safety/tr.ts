@@ -1,7 +1,7 @@
 const tr = {
   ownerPausedSubject: "{slug} QR kodunuz güvenlik incelemesi için duraklatıldı",
   ownerPausedBody:
-    "Merhaba,\n\nKalıcı QR kodunuz {link} duraklatıldı. Neden: {reason}.\n\nDuraklatıldığı sürece kodu tarayanlar sayfanız yerine bir güvenlik uyarısı görür. Her duraklatmayı 24 saat içinde inceleriz. Bağlantı güvenliyse bu e-postayı yanıtlayıp bize bildirin. Sayfa ele geçirildiyse veya değiştirildiyse düzeltip yanıtlayın, kodu yeniden açalım.\n\nKodunuz, basılı çıkartmalarınız ve kısa bağlantınız sizin kalır. Hiçbir şey silinmedi.\n\n{brand}",
+    "Merhaba,\n\nKalıcı QR kodunuz {link} duraklatıldı. Neden: {reason}.\n\nDuraklatıldığı sürece kodu tarayanlar sayfanız yerine bir güvenlik uyarısı görür. Her duraklatmayı 24 saat içinde inceleriz. Bağlantı güvenliyse bu e-postayı yanıtlayıp bize bildirin. Sayfa ele geçirildiyse veya değiştirildiyse düzeltip yanıtlayın, kodu yeniden açarız.\n\nKodunuz, basılı çıkartmalarınız ve kısa bağlantınız sizin kalır. Hiçbir şey silinmedi.\n\n{brand}",
   ownerRestoredSubject: "{slug} QR kodunuz yeniden çalışıyor",
   ownerRestoredBody: "Merhaba,\n\nQR kodunuz {link} için güvenlik incelemesi tamamlandı. Sayfanızı yeniden açıyor.\n\n{brand}",
   reasonLinkCheck: "Google açtığı sayfayı güvensiz olarak işaretledi ({threats})",

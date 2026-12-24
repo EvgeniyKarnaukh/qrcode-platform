@@ -16,7 +16,7 @@ const copy = {
       summary: "Utwórz statyczny kod bez konta i bez płacenia.",
       steps: [
         "Otwórz darmowy generator i wybierz, co ma otwierać kod.",
-        "Wypełnij wymagane pola. Podgląd zmienia się podczas pisania.",
+        "Wypełnij wskazane pola. Podgląd zmienia się podczas pisania.",
         "Przetestuj kod telefonem, a potem wybierz PNG, SVG, PDF lub Drukuj. Kodu statycznego nie można zmienić po wydruku.",
       ],
     },
@@ -97,7 +97,7 @@ const copy = {
       summary: "Dodaj do konta kredyty na stałe kody jedną płatnością.",
       steps: [
         "Otwórz Pakiety i wybierz pakiet 10 lub 50 kodów.",
-        "Przeczytaj cenę i regulamin, zaakceptuj zgodę na dostarczenie i wybierz przycisk zakupu.",
+        "Przeczytaj cenę i regulamin, zaakceptuj zgodę na natychmiastowe dostarczenie i wybierz przycisk zakupu.",
         "Dokończ płatność. Zaloguj się adresem e-mail podanym przy płatności, aby zobaczyć kredyty w sekcji Moje kody. Nie wygasają.",
       ],
     },
@@ -188,7 +188,7 @@ const copy = {
       steps: [
         "Otwórz Zgłoś kod QR w stopce. Wpisz krótki link wydrukowany pod kodem.",
         "Wybierz powód i opcjonalnie opisz, co się stało. Dodaj adres e-mail, jeśli chcesz dostać odpowiedź.",
-        "Wybierz Wyślij zgłoszenie. Człowiek sprawdza zgłoszenia w ciągu 24 godzin. Jeśli na szkodliwej stronie podano dane logowania, zmień hasło. Jeśli podano dane karty, zadzwoń do banku.",
+        "Wybierz Wyślij zgłoszenie. Człowiek sprawdza zgłoszenia w ciągu 24 godzin. Jeśli na szkodliwej stronie podano dane logowania, zmień hasło. Jeśli podano dane płatnicze, zadzwoń do banku.",
       ],
     },
   },

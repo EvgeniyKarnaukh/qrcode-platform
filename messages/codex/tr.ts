@@ -1,13 +1,13 @@
 const tr = {
   promiseTitle: "QR kodunuz asla çalışmayı bırakmaz. Bize ödeme yapmayı bıraksanız bile.",
   promiseText:
-    "Ödenmiş bir kod, bize ödeme yapmayı bıraksanız bile çalışmaya devam eder. Koşullarımızda açıklandığı gibi yalnızca kötüye kullanım, tam iade veya ödeme itirazı kodu durdurabilir.",
+    "Ödenmiş bir kod, bize ödeme yapmayı bıraksanız bile çalışmaya devam eder. Koşullarımızda açıklandığı gibi yalnızca kötüye kullanım, tam para iadesi veya ödeme itirazı kodu durdurabilir.",
   rulesTitle: "Uymayı taahhüt ettiğimiz 10 kural",
   rulesLead:
     "Kendi kurallarımızı yayımlıyoruz. Her kural uygulanıp uygulanmadığını ve nelerin henüz yapılacağını gösterir.",
   readAll: "Kuralların tamamını okuyun",
   seePrices: "Fiyatları görün: bir kez ödeyin, €29’dan başlar",
-  status: { live: "Yürürlükte", partly: "Kısmen yürürlükte", "with-plans": "Planların ilk gününden itibaren", building: "Hazırlanıyor" },
+  status: { live: "Uygulanıyor", partly: "Kısmen uygulanıyor", "with-plans": "Planların ilk gününden itibaren", building: "Hazırlanıyor" },
   page: {
     metaTitle: "Dürüst QR kodlar için 10 kural | Lifetime QR Code",
     metaDescription:
@@ -15,9 +15,9 @@ const tr = {
     eyebrow: "Davranış kurallarımız, sürüm 1.0",
     title: "Dürüst QR kodlar için 10 kural",
     lead: "Kendi kurallarımızı yayımlıyoruz. Her kural uygulanıp uygulanmadığını ve nelerin henüz yapılacağını gösterir.",
-    summary: "Bugün 10 kuraldan tam olarak yürürlükte olanlar: {live}.",
+    summary: "Bugün 10 kuraldan tam olarak uygulananlar: {live}.",
     updated: "Son güncelleme: {date}.",
-    nowLabel: "Şu anda yürürlükte",
+    nowLabel: "Şu anda uygulanıyor",
     nextLabel: "Sırada olan",
     whyTitle: "Bunu neden yayınlıyoruz",
     whyText:
@@ -46,7 +46,7 @@ const tr = {
     neverOff: {
       title: "Basılı bir kod asla kapanmaz",
       text: "Ödeme yapmayı bıraksanız bile. Plan bittikten sonra kod son bağlantınızı açmaya devam eder.",
-      now: "Koşullarımızda yazılıdır ve her değişiklikte test edilir. Ödenmiş bir kodu yalnızca kötüye kullanım, tam iade veya ödeme itirazı durdurabilir.",
+      now: "Koşullarımızda yazılıdır ve her değişiklikte test edilir. Ödenmiş bir kodu yalnızca kötüye kullanım, tam para iadesi veya ödeme itirazı durdurabilir.",
       next: "",
     },
     noHiddenTrials: {
@@ -100,7 +100,7 @@ const tr = {
     humanSupport: {
       title: "Bir insandan destek",
       text: "Gerçek bir kişi 2 iş günü içinde yanıtlar.",
-      now: "Desteğe yazın, bir insan 2 iş günü içinde yanıtlasın.",
+      now: "Desteğe yazın, bir insan 2 iş günü içinde size yanıt verir.",
       next: "",
     },
   },

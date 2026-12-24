@@ -2,7 +2,7 @@ const pl = {
   language: "Język",
   main: "Menu główne",
   about: "O nas",
-  legal: "Serwis {brand} prowadzi {company}, spółka zarejestrowana w Irlandii, numer spółki {cro}, VAT {vat}. Siedziba: {office}.",
+  legal: "Serwis {brand} prowadzi {company}, spółka zarejestrowana w Irlandii, numer spółki {cro}, numer VAT {vat}. Siedziba: {office}.",
   legalNotice: "Wiążąca jest wersja angielska.",
   footer: {
     product: "Produkt",

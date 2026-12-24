@@ -23,7 +23,7 @@ const pl = {
     once: "jednorazowo, z VAT",
     perCode: "{perCode} za kod zamiast {single}.",
     pack_10: { title: "10 stałych kodów", fit: "Stoliki, pokoje, mały sklep lub kilka reklam." },
-    pack_50: { title: "50 stałych kodów", fit: "Oddziały, agenci, produkty, wydarzenia." },
+    pack_50: { title: "50 stałych kodów", fit: "Lokale, agenci nieruchomości, produkty, wydarzenia." },
     buy: "Kup {count} kodów",
     opening: "Otwieranie bezpiecznej płatności…",
     consent:
@@ -35,7 +35,7 @@ const pl = {
       consent: "Zaznacz pole, aby potwierdzić. Potrzebujemy twojej zgody, aby dostarczać kody od razu.",
       "checkout-failed": "Nie udało się otworzyć strony płatności. Spróbuj ponownie za minutę.",
     },
-    promise: "Opłacony kod działa nadal, nawet jeśli przestaniesz nam płacić. Mogą go zatrzymać jedynie nadużycie, pełny zwrot płatności lub spór płatniczy, zgodnie z naszym regulaminem.",
+    promise: "Opłacony kod działa nadal, nawet jeśli przestaniesz nam płacić. Mogą go zatrzymać jedynie nadużycie, pełny zwrot pieniędzy lub spór dotyczący płatności, zgodnie z naszym regulaminem.",
     points: [
       "Zmieniaj link każdego kodu po wydruku tak często, jak chcesz",
       "Twórz wiele kodów naraz i pobieraj je w jednym pliku ZIP z SVG gotowymi do druku",

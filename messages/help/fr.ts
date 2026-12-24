@@ -16,7 +16,7 @@ const copy = {
       summary: "Créez un code statique sans compte ni paiement.",
       steps: [
         "Ouvrez le générateur gratuit et choisissez ce que le code doit ouvrir.",
-        "Remplissez les champs nécessaires. L’aperçu se met à jour pendant la saisie.",
+        "Remplissez les champs demandés. L’aperçu se met à jour pendant la saisie.",
         "Testez le code avec votre téléphone, puis choisissez PNG, SVG, PDF ou « Imprimer ». Un code statique ne peut plus être modifié après l’impression.",
       ],
     },
@@ -25,7 +25,7 @@ const copy = {
       summary: "Payez une seule fois pour un code modifiable après l’impression.",
       steps: [
         "Ouvrez le formulaire de code permanent et choisissez le type de contenu. Pour un site web, saisissez un lien HTTPS sécurisé.",
-        "Ajoutez un nom et un design si vous le souhaitez. Lisez et acceptez les Conditions et la livraison immédiate.",
+        "Ajoutez un nom si vous le souhaitez et choisissez un design. Lisez et acceptez les Conditions et consentez à la livraison immédiate.",
         "Payez en toute sécurité ou utilisez un crédit disponible. Téléchargez le code, puis connectez-vous avec l’adresse e-mail de l’achat pour le gérer.",
       ],
     },
@@ -97,7 +97,7 @@ const copy = {
       summary: "Ajoutez en un seul paiement des crédits de codes permanents à votre compte.",
       steps: [
         "Ouvrez la page des packs et choisissez 10 ou 50 codes.",
-        "Lisez le prix et les Conditions, acceptez la livraison et choisissez le bouton d’achat.",
+        "Lisez le prix et les Conditions, consentez à la livraison immédiate et choisissez le bouton d’achat.",
         "Terminez le paiement. Connectez-vous avec l’adresse e-mail du paiement pour voir vos crédits dans « Mes codes ». Les crédits n’expirent pas.",
       ],
     },
@@ -188,7 +188,7 @@ const copy = {
       steps: [
         "Ouvrez « Signaler un QR code » en bas de page. Saisissez le lien court imprimé sous le code.",
         "Choisissez un motif et décrivez ce qui s’est passé si vous le souhaitez. Ajoutez votre e-mail si vous voulez une réponse.",
-        "Choisissez « Envoyer le signalement ». Une personne examine les signalements sous 24 heures. Si vous avez saisi vos identifiants sur le site dangereux, changez votre mot de passe. Pour des données de carte, appelez votre banque.",
+        "Choisissez « Envoyer le signalement ». Une personne examine les signalements sous 24 heures. Si vous avez saisi vos identifiants sur le site dangereux, changez votre mot de passe. Si vous avez saisi des données de paiement, contactez votre banque.",
       ],
     },
   },

@@ -209,7 +209,7 @@ const pt = {
       faq: [
         {
           q: "Quanto texto cabe num código QR?",
-          a: "Até cerca de 2300 bytes com correção M padrão (menos com logótipo; um carácter pode ocupar vários bytes). Teste o seu código. Para textos longos, use um link para uma página.",
+          a: "Até cerca de 2300 bytes com correção de erros M predefinida (menos com logótipo; um carácter pode ocupar vários bytes). Teste o seu código. Para textos longos, use um link para uma página.",
         },
         {
           q: "O telemóvel precisa de internet?",
@@ -518,7 +518,7 @@ const pt = {
       nav: "Embalagens e rótulos",
       title: "Código QR para embalagens e rótulos que duram",
       description:
-        "Códigos QR para embalagens: altere o link após imprimir, um só pagamento. Só são desativados por abuso, reembolso total ou contestação do pagamento. Packs de 10 e 50.",
+        "Códigos QR para embalagens: altere o link após imprimir, um só pagamento. Só são desativados por abuso, reembolso total ou contestação do pagamento. Pacotes de 10 e 50.",
       h1: "Códigos QR para embalagens e rótulos",
       intro: "Uma caixa pode ficar anos numa prateleira. O código impresso nela tem de funcionar durante o mesmo tempo.",
       steps: [

@@ -1,27 +1,27 @@
 const nl = {
   promiseTitle: "Je QR-code stopt nooit met werken. Ook niet als je ons niet meer betaalt.",
   promiseText:
-    "Een betaalde code blijft werken, ook als u ons niets meer betaalt. Alleen misbruik, volledige terugbetaling of een betalingsgeschil kunnen hem stoppen, zoals onze voorwaarden uitleggen.",
+    "Een betaalde code blijft werken, ook als je ons niets meer betaalt. Alleen misbruik, volledige terugbetaling of een betwiste betaling kunnen hem stoppen, zoals onze voorwaarden uitleggen.",
   rulesTitle: "10 regels waar we ons aan houden",
   rulesLead:
-    "We publiceren onze eigen regels. Elke regel laat zien of deze al geldt en wat nog moet gebeuren.",
+    "We publiceren onze eigen regels. Elke regel laat zien of deze al is ingevoerd en wat nog moet gebeuren.",
   readAll: "Lees alle regels",
   seePrices: "Bekijk de prijzen: eenmalig betalen, vanaf € 29",
-  status: { live: "Geldt nu", partly: "Geldt deels", "with-plans": "Vanaf dag één van de abonnementen", building: "In de maak" },
+  status: { live: "Ingevoerd", partly: "Gedeeltelijk ingevoerd", "with-plans": "Vanaf dag één van de abonnementen", building: "In de maak" },
   page: {
     metaTitle: "De 10 regels voor eerlijke QR-codes | Lifetime QR Code",
     metaDescription:
       "Tien openbare regels met hun status: betaalde codes zonder verlengingskosten, geen verborgen proefperiodes, gegevensexport en menselijke ondersteuning.",
     eyebrow: "Onze gedragscode, versie 1.0",
     title: "10 regels voor eerlijke QR-codes",
-    lead: "We publiceren onze eigen regels. Elke regel laat zien of deze al geldt en wat nog moet gebeuren.",
-    summary: "{live} van de 10 regels gelden vandaag volledig.",
+    lead: "We publiceren onze eigen regels. Elke regel laat zien of deze al is ingevoerd en wat nog moet gebeuren.",
+    summary: "{live} van de 10 regels zijn vandaag volledig ingevoerd.",
     updated: "Laatst bijgewerkt op {date}.",
-    nowLabel: "Geldt nu",
+    nowLabel: "Al ingevoerd",
     nextLabel: "Moet nog komen",
     whyTitle: "Waarom we dit publiceren",
     whyText:
-      "Een gedrukte code kan langer meegaan dan een abonnement. We publiceren controleerbare regels hierover. Zodra alle 10 regels gelden, publiceren we ze als open standaard die elk bedrijf kan ondertekenen.",
+      "Een gedrukte code kan langer meegaan dan een abonnement. We publiceren controleerbare regels hierover. Zodra alle 10 regels zijn ingevoerd, publiceren we ze als open standaard die elk bedrijf kan ondertekenen.",
     checkTitle: "Houd ons eraan",
     checkText: "Zie je dat we een regel breken, schrijf ons dan. Een mens leest elk bericht.",
     support: "Neem contact op",
@@ -46,7 +46,7 @@ const nl = {
     neverOff: {
       title: "Een gedrukte code gaat nooit uit",
       text: "Ook niet als je stopt met betalen. Na het einde van een abonnement blijft de code je laatste link openen.",
-      now: "Vastgelegd in onze voorwaarden en getest bij elke wijziging. Alleen misbruik, volledige terugbetaling of een betalingsgeschil kunnen een betaalde code stoppen.",
+      now: "Vastgelegd in onze voorwaarden en getest bij elke wijziging. Alleen misbruik, volledige terugbetaling of een betwiste betaling kunnen een betaalde code stoppen.",
       next: "",
     },
     noHiddenTrials: {

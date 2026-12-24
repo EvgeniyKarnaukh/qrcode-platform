@@ -74,7 +74,7 @@ const tr = {
     errorsTitle: "Hatalar",
     errorsText: "Hatalar HTTP durum kodları ve { error: { code, message } } JSON gövdesi kullanır. Kodlar: unauthorized (401), plan_required (403), not_found (404), invalid_request (400), not_enough_credits (402), conflict veya idempotency_conflict (409), unsafe_destination (422), rate_limited (429), server_error (500).",
     webhooksTitle: "Tarama webhook’ları",
-    webhooksText: "Panelde bir HTTPS adresi ekleyin. Her gün 01:30 UTC’den sonra dünün taramalarını kod bazında içeren bir scans.daily olayı göndeririz. Her istekte şu üst bilgi bulunur: Ltqr-Signature: t=<unix time>,v1=<hex HMAC-SHA256 of \"t.body\" with your secret>. 5 dakikadan eski istekleri reddedin. Üst üste 7 gün başarısız olan adres kapatılır. Panelden yeniden açabilirsiniz.",
+    webhooksText: "Panelde bir HTTPS adresi ekleyin. Her gün 01:30 UTC’den sonra dünün taramalarını kod bazında içeren bir scans.daily olayı göndeririz. Her istekte şu üst bilgi bulunur: Ltqr-Signature: t=<Unix zaman damgası>,v1=<\"t.body\" verisinin gizli anahtarınızla hesaplanan onaltılık HMAC-SHA256 değeri>. 5 dakikadan eski istekleri reddedin. Üst üste 7 gün başarısız olan adres kapatılır. Panelden yeniden açabilirsiniz.",
     verifyTitle: "İmza doğrulama (Node.js)",
     openapi: "OpenAPI 3.1 açıklaması",
     cta: "Agency planını alın",

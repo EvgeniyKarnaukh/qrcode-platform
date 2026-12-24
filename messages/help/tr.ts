@@ -16,7 +16,7 @@ const copy = {
       summary: "Hesap açmadan ve ödeme yapmadan statik bir kod oluşturun.",
       steps: [
         "Ücretsiz oluşturucuyu açın ve kodun neyi açacağını seçin.",
-        "Gerekli alanları doldurun. Siz yazdıkça önizleme güncellenir.",
+        "İstenen alanları doldurun. Siz yazdıkça önizleme güncellenir.",
         "Kodu telefonunuzla test edin, ardından PNG, SVG, PDF veya Yazdır’ı seçin. Statik bir kod baskıdan sonra değiştirilemez.",
       ],
     },
@@ -97,7 +97,7 @@ const copy = {
       summary: "Tek ödemeyle hesabınıza kalıcı kod kredisi ekleyin.",
       steps: [
         "Paketler sayfasını açın ve 10’lu veya 50’li paketi seçin.",
-        "Fiyatı ve koşulları okuyun, teslim onayını verin ve satın alma düğmesini seçin.",
+        "Fiyatı ve koşulları okuyun, hemen teslim onayını verin ve satın alma düğmesini seçin.",
         "Ödemeyi tamamlayın. Kodlarım bölümünde kredileri görmek için ödeme e-postasıyla giriş yapın. Kredilerin süresi dolmaz.",
       ],
     },
@@ -188,7 +188,7 @@ const copy = {
       steps: [
         "Sayfanın altındaki QR kod bildir’i açın. Kodun altında yazan kısa bağlantıyı girin.",
         "Bir neden seçin ve isterseniz ne olduğunu anlatın. Yanıt istiyorsanız e-posta adresinizi ekleyin.",
-        "Bildirimi gönder’i seçin. Bir insan bildirimleri 24 saat içinde inceler. Zararlı siteye giriş bilgisi girdiyseniz şifrenizi değiştirin. Kart bilgisi girdiyseniz bankanızı arayın.",
+        "Bildirimi gönder’i seçin. Bir insan bildirimleri 24 saat içinde inceler. Zararlı siteye giriş bilgisi girdiyseniz şifrenizi değiştirin. Ödeme bilgileri girdiyseniz bankanızı arayın.",
       ],
     },
   },

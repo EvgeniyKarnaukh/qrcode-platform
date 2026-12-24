@@ -41,7 +41,7 @@ const fr = {
     "subA": "Oui. Un code permanent se paie une seule fois. Les équipes peuvent choisir une offre mensuelle avec des outils supplémentaires.",
     "moveQ": "Puis-je rendre mon code gratuit permanent ?",
     "moveA": "Un code gratuit contient le lien lui-même et ne peut donc pas être modifié. Un code permanent est une nouvelle image à imprimer une fois.",
-    "footerTag": "Les codes statiques fonctionnent sans nous. Aucune inscription nécessaire."
+    "footerTag": "Les codes statiques gratuits fonctionnent sans nous. Aucune inscription nécessaire."
   },
   "create": {
     "canceled": "Le paiement a été annulé, rien n’a été débité. Vos informations sont toujours dans le formulaire : continuez quand vous le souhaitez.",
@@ -51,7 +51,7 @@ const fr = {
     "createPromise": "Votre QR code fonctionnera toujours. Même si vous cessez de nous payer. Seuls un abus, un remboursement intégral ou une contestation du paiement peuvent l'arrêter, comme l'expliquent nos conditions.",
     "createEdit": "Modifier le lien après impression autant de fois que souhaité",
     "createNoSub": "Sans abonnement, renouvellement ni date d’expiration",
-    "createDownload": "Télécharger en PNG, SVG et PDF dès le paiement",
+    "createDownload": "Télécharger en PNG, SVG et PDF pour l’impression dès le paiement",
     "createManage": "Gérer le code dans votre tableau de bord avec votre e-mail"
   },
   "formUi": {

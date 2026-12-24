@@ -97,7 +97,7 @@ const copy = {
       summary: "Aggiungi al tuo account crediti per codici permanenti con un solo pagamento.",
       steps: [
         "Apri Pacchetti e scegli il pacchetto da 10 o da 50 codici.",
-        "Leggi il prezzo e i termini, accetta il consenso alla consegna e premi il pulsante di acquisto.",
+        "Leggi il prezzo e i termini, accetta il consenso alla consegna immediata e premi il pulsante di acquisto.",
         "Completa il pagamento. Accedi con l’email usata per pagare per vedere i crediti in I miei codici. Non scadono.",
       ],
     },

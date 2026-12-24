@@ -30,7 +30,7 @@ const nl = {
       consent: "Vink het vakje aan om te bevestigen. We hebben je akkoord nodig om codes direct te leveren.",
       "checkout-failed": "We konden de betaalpagina niet openen. Probeer het over een minuut opnieuw.",
     },
-    promise: "Een betaalde code blijft werken, ook als u ons niets meer betaalt. Alleen misbruik, volledige terugbetaling of een betalingsgeschil kunnen hem stoppen, zoals onze voorwaarden uitleggen.",
+    promise: "Een betaalde code blijft werken, ook als je ons niets meer betaalt. Alleen misbruik, volledige terugbetaling of een betwiste betaling kunnen hem stoppen, zoals onze voorwaarden uitleggen.",
     points: [
       "Wijzig na het drukken de link van elke code, zo vaak je wilt",
       "Maak veel codes tegelijk en download ze in één ZIP met drukklare SVG-bestanden",

@@ -25,7 +25,7 @@ const pl = {
       "Zmiana linku po wydruku w każdej chwili",
       "Pobieranie PNG, SVG i PDF",
       "Nigdy żadnych opłat miesięcznych",
-      "Nigdy nie wygasa. Zatrzymać go może tylko nadużycie, zwrot pieniędzy lub spór o płatność",
+      "Nigdy nie wygasa. Zatrzymać go może tylko nadużycie, zwrot pieniędzy lub spór dotyczący płatności",
     ],
   },
   subs: {
@@ -160,7 +160,7 @@ const pl = {
   },
   promise: {
     title: "Twój kod QR nigdy nie przestanie działać. Nawet jeśli przestaniesz nam płacić.",
-    text: "Opłacony kod działa nadal, nawet jeśli przestaniesz nam płacić. Mogą go zatrzymać jedynie nadużycie, pełny zwrot płatności lub spór płatniczy, zgodnie z naszym regulaminem.",
+    text: "Opłacony kod działa nadal, nawet jeśli przestaniesz nam płacić. Mogą go zatrzymać jedynie nadużycie, pełny zwrot pieniędzy lub spór dotyczący płatności, zgodnie z naszym regulaminem.",
     rulesLink: "Przeczytaj 10 zasad, których się trzymamy",
   },
   faq: {

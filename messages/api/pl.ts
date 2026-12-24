@@ -74,7 +74,7 @@ const pl = {
     errorsTitle: "Błędy",
     errorsText: "Błędy używają kodów statusu HTTP i treści JSON { error: { code, message } }. Kody: unauthorized (401), plan_required (403), not_found (404), invalid_request (400), not_enough_credits (402), conflict lub idempotency_conflict (409), unsafe_destination (422), rate_limited (429), server_error (500).",
     webhooksTitle: "Webhooki skanów",
-    webhooksText: "Dodaj adres HTTPS w panelu. Codziennie po 01:30 UTC wysyłamy zdarzenie scans.daily z wczorajszymi skanami każdego kodu. Każde żądanie ma nagłówek Ltqr-Signature: t=<unix time>,v1=<hex HMAC-SHA256 of \"t.body\" with your secret>. Odrzucaj żądania starsze niż 5 minut. Adres, który nie odpowiada poprawnie przez 7 dni z rzędu, zostaje wyłączony. Możesz włączyć go ponownie w panelu.",
+    webhooksText: "Dodaj adres HTTPS w panelu. Codziennie po 01:30 UTC wysyłamy zdarzenie scans.daily z wczorajszymi skanami każdego kodu. Każde żądanie ma nagłówek Ltqr-Signature: t=<znacznik czasu Unix>,v1=<HMAC-SHA256 z \"t.body\" z twoim sekretem, szesnastkowo>. Odrzucaj żądania starsze niż 5 minut. Adres, który nie odpowiada poprawnie przez 7 dni z rzędu, zostaje wyłączony. Możesz włączyć go ponownie w panelu.",
     verifyTitle: "Sprawdzanie podpisu (Node.js)",
     openapi: "Opis OpenAPI 3.1",
     cta: "Wybierz plan Agency",

@@ -2,7 +2,7 @@ const fr = {
   "language": "Langue",
   "main": "Navigation principale",
   "about": "À propos",
-  "legal": "{brand} est exploité par {company}, enregistré en Irlande, numéro {cro}, TVA {vat}. Siège social : {office}.",
+  "legal": "{brand} est exploité par {company}, société enregistrée en Irlande, numéro d’entreprise {cro}, numéro de TVA {vat}. Siège social : {office}.",
   "legalNotice": "Le texte anglais fait foi.",
   "footer": {
     "product": "Produit",

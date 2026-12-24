@@ -7,17 +7,17 @@ const it = {
     "Pubblichiamo le nostre regole. Ognuna indica se è già attuata e cosa resta da fare.",
   readAll: "Leggi tutte le regole",
   seePrices: "Vedi i prezzi: paghi una volta sola, da 29 €",
-  status: { live: "In vigore", partly: "In vigore in parte", "with-plans": "Dal primo giorno dei piani", building: "In corso" },
+  status: { live: "Attuata", partly: "Attuata in parte", "with-plans": "Dal primo giorno dei piani", building: "In corso" },
   page: {
     metaTitle: "Le 10 regole per codici QR onesti | Lifetime QR Code",
     metaDescription:
-      "Dieci regole pubbliche con il loro stato: codici pagati senza costi di rinnovo, nessuna prova nascosta, esportazione dati e assistenza umana.",
+      "Dieci regole pubbliche con il loro stato: codici pagati senza costi di rinnovo, nessun periodo di prova nascosto, esportazione dati e assistenza umana.",
     eyebrow: "Il nostro codice di condotta, versione 1.0",
     title: "10 regole per codici QR onesti",
     lead: "Pubblichiamo le nostre regole. Ognuna indica se è già attuata e cosa resta da fare.",
-    summary: "Oggi {live} regole su 10 sono pienamente in vigore.",
+    summary: "Oggi {live} regole su 10 sono pienamente attuate.",
     updated: "Ultimo aggiornamento: {date}.",
-    nowLabel: "Già in vigore",
+    nowLabel: "Già attuato",
     nextLabel: "Ancora da fare",
     whyTitle: "Perché le pubblichiamo",
     whyText:
@@ -50,7 +50,7 @@ const it = {
       next: "",
     },
     noHiddenTrials: {
-      title: "Nessuna prova nascosta",
+      title: "Nessun periodo di prova nascosto",
       text: "Vedi il prezzo prima di creare un codice. Niente diventa un piano a pagamento senza il tuo sì.",
       now: "Ogni prezzo è mostrato prima che tu crei un codice, e un codice permanente si paga una volta sola.",
       next: "",
