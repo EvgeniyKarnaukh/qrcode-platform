@@ -362,7 +362,7 @@ const fr = {
       title: "QR code dynamique : modifiable après impression",
       description:
         "QR code dynamique modifiable après impression, avec statistiques. {price} une seule fois, sans abonnement. Il fonctionne même si vous cessez de payer.",
-      h1: "QR codes dynamiques sans frais de renouvellement",
+      h1: "Des QR codes dynamiques qui fonctionnent toujours",
       intro: "Changez la destination du code après l’impression et voyez les scans. Payez une seule fois. Essayez d’abord la version statique gratuite, ici même.",
       steps: [
         "Créez et testez un code gratuit ci-dessous pour voir le résultat.",
@@ -374,7 +374,7 @@ const fr = {
           heading: "Que se passe-t-il lorsque les paiements cessent ?",
           paragraphs: [
             "Avant d'imprimer un code sur abonnement, vérifiez ce qui se passe si les paiements cessent. Si la redirection est désactivée, il faudra peut-être renouveler ou réimprimer.",
-            "Nos codes permanents se paient une seule fois. Archiver un code ou mettre fin à une offre ne l’arrête jamais. C’est écrit dans nos conditions, et des tests automatiques dans notre logiciel font respecter cette règle.",
+            "Nos codes permanents se paient une seule fois. Archiver un code ou mettre fin à une offre ne l’arrête jamais. C’est écrit dans nos conditions, et des tests automatiques dans notre logiciel font respecter cette règle. Seuls un abus, un remboursement intégral ou une contestation du paiement peuvent arrêter un code payé.",
           ],
         },
         {

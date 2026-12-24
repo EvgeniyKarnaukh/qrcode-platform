@@ -362,7 +362,7 @@ const nl = {
       title: "Dynamische QR-code: na het drukken nog te wijzigen",
       description:
         "Een dynamische QR-code die je na het drukken kunt wijzigen, met scanstatistieken. Eenmalig {price}, en hij blijft werken, ook als je niet meer betaalt.",
-      h1: "Dynamische QR-codes zonder verlengingskosten",
+      h1: "Dynamische QR-codes die nooit stoppen met werken",
       intro: "Wijzig na het drukken waar de code heen gaat en bekijk de scans. Betaal één keer. Probeer eerst de gratis statische versie, hier op deze pagina.",
       steps: [
         "Maak en test hieronder een gratis code om te zien hoe hij eruitziet.",
@@ -374,7 +374,7 @@ const nl = {
           heading: "Wat gebeurt er als betalingen stoppen?",
           paragraphs: [
             "Controleer vóór het drukken van een abonnementscode wat er gebeurt als betalingen stoppen. Als de omleiding wordt uitgeschakeld, moet u mogelijk verlengen of opnieuw drukken.",
-            "Onze permanente codes betaal je één keer. Een code archiveren of een abonnement beëindigen stopt hem nooit. Dat staat in onze voorwaarden, en geautomatiseerde tests in onze code bewaken de regel.",
+            "Onze permanente codes betaal je één keer. Een code archiveren of een abonnement beëindigen stopt hem nooit. Dat staat in onze voorwaarden, en geautomatiseerde tests in onze code bewaken de regel. Alleen misbruik, volledige terugbetaling of een betalingsgeschil kunnen een betaalde code stoppen.",
           ],
         },
         {

@@ -362,7 +362,7 @@ const tr = {
       title: "Dinamik QR kod: baskıdan sonra değiştirin, bir kez ödeyin",
       description:
         "Baskıdan sonra değiştirebileceğiniz, istatistikli dinamik QR kod. Tek seferlik {price}, abonelik yok, ödemeyi bıraksanız bile çalışır.",
-      h1: "Yenileme ücreti olmayan dinamik QR kodları",
+      h1: "Asla çalışmayı bırakmayan dinamik QR kodlar",
       intro: "Baskıdan sonra kodun nereye gittiğini değiştirin ve taramaları görün. Bir kez ödeyin. Önce ücretsiz statik sürümü hemen burada deneyin.",
       steps: [
         "Nasıl göründüğünü görmek için aşağıda ücretsiz bir kod oluşturup test edin.",
@@ -374,7 +374,7 @@ const tr = {
           heading: "Ödemeler durduğunda ne olur?",
           paragraphs: [
             "Abonelikli bir kodu basmadan önce ödemeler durursa ne olacağını kontrol edin. Yönlendirme devre dışı kalırsa yenilemeniz veya yeniden basmanız gerekebilir.",
-            "Kalıcı kodlarımız tek seferlik ödemedir. Bir kodu arşivlemek veya planı bitirmek onu asla durdurmaz. Bunu koşullarımıza yazdık ve kural, kodumuzdaki otomatik testlerle korunur.",
+            "Kalıcı kodlarımız tek seferlik ödemedir. Bir kodu arşivlemek veya planı bitirmek onu asla durdurmaz. Bunu koşullarımıza yazdık ve kural, kodumuzdaki otomatik testlerle korunur. Ödenmiş bir kodu yalnızca kötüye kullanım, tam iade veya ödeme itirazı durdurabilir.",
           ],
         },
         {

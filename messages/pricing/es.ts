@@ -95,7 +95,7 @@ const es = {
     },
   },
   promise: {
-    title: "Tu código pagado no tiene cuota de renovación.",
+    title: "Su código QR nunca dejará de funcionar. Aunque deje de pagarnos.",
     text: "Un código pagado sigue funcionando aunque dejes de pagarnos. Solo el abuso, un reembolso total o una disputa de pago pueden detenerlo, como explican nuestras condiciones.",
     rulesLink: "Lea las 10 reglas que nos imponemos",
   },

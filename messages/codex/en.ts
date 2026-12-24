@@ -49,7 +49,7 @@ const en = {
     neverOff: {
       title: "A printed code never switches off",
       text: "Even if you stop paying. After a plan ends, the code keeps opening your last link.",
-      now: "A paid code keeps working even if you stop paying us. Only abuse, a full refund or a payment dispute can stop it, as our terms explain.",
+      now: "Written into our terms and tested on every change. Only abuse, a full refund or a payment dispute stops a paid code.",
       next: "",
     },
     noHiddenTrials: {

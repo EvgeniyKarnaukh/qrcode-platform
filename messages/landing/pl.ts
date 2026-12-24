@@ -362,7 +362,7 @@ const pl = {
       title: "Dynamiczny kod QR: zmiana po wydruku, jedna opłata",
       description:
         "Dynamiczny kod QR, który możesz zmieniać po wydruku, ze statystykami skanów. {price} jednorazowo, bez abonamentu. Działa, nawet jeśli przestaniesz płacić.",
-      h1: "Dynamiczne kody QR bez opłat za odnowienie",
+      h1: "Dynamiczne kody QR, które nigdy nie przestają działać",
       intro: "Zmień po wydruku, dokąd prowadzi kod, i sprawdzaj skany. Płacisz raz. Najpierw wypróbuj tutaj darmową wersję statyczną.",
       steps: [
         "Utwórz i przetestuj poniżej darmowy kod, aby zobaczyć, jak wygląda.",
@@ -374,7 +374,7 @@ const pl = {
           heading: "Co się dzieje, gdy przestajesz płacić?",
           paragraphs: [
             "Przed wydrukowaniem kodu w abonamencie sprawdź, co się stanie po zaprzestaniu płatności. Gdy przekierowanie zostanie wyłączone, może być konieczne odnowienie lub ponowny druk.",
-            "Za nasze stałe kody płacisz raz. Archiwizacja kodu lub zakończenie planu nigdy go nie zatrzymuje. Zapisaliśmy to w regulaminie, a reguły pilnują automatyczne testy w naszym kodzie.",
+            "Za nasze stałe kody płacisz raz. Archiwizacja kodu lub zakończenie planu nigdy go nie zatrzymuje. Zapisaliśmy to w regulaminie, a reguły pilnują automatyczne testy w naszym kodzie. Opłacony kod mogą zatrzymać jedynie nadużycie, pełny zwrot płatności lub spór płatniczy.",
           ],
         },
         {

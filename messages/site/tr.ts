@@ -48,7 +48,7 @@ const tr = {
     free: "Ücretsiz oluşturucu",
     codes: "Kodlarım",
     createTitle: "Kalıcı QR kod, tek seferlik {price}",
-    createPromise: "Ödenmiş bir kod, bize ödeme yapmayı bıraksanız bile çalışmaya devam eder. Koşullarımızda açıklandığı gibi yalnızca kötüye kullanım, tam iade veya ödeme itirazı kodu durdurabilir.",
+    createPromise: "QR kodunuz asla çalışmayı bırakmaz. Bize ödeme yapmayı bıraksanız bile. Koşullarımızda açıklandığı gibi yalnızca kötüye kullanım, tam iade veya ödeme itirazı kodu durdurabilir.",
     createEdit: "Baskıdan sonra bağlantıyı istediğiniz sıklıkta değiştirin",
     createNoSub: "Abonelik yok, yenileme yok, son kullanma tarihi yok",
     createDownload: "Ödemeden hemen sonra baskı için PNG, SVG ve PDF indirin",

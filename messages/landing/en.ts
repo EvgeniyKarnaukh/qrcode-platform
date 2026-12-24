@@ -391,7 +391,7 @@ const en = {
       title: "Dynamic QR code: edit after printing, pay once",
       description:
         "A dynamic QR code you can edit after printing, with scan stats. One payment of {price}, no subscription, and it keeps working even if you stop paying us.",
-      h1: "Dynamic QR codes without renewal fees",
+      h1: "Dynamic QR codes that never stop working",
       intro: "Change where the code goes after printing and see scans. Pay once. Try the free static version first, right here.",
       steps: [
         "Make and test a free code below to see how it looks.",
@@ -403,7 +403,7 @@ const en = {
           heading: "What happens when payments stop?",
           paragraphs: [
             "Before printing a subscription-based code, check what happens if payments stop. If the redirect is disabled, you may need to renew or reprint.",
-            "Our permanent codes are a one-time payment. Archiving a code or ending a plan never stops it. We write this into our terms, and the rule is enforced by automated tests in our code.",
+            "Our permanent codes are a one-time payment. Archiving a code or ending a plan never stops it. We write this into our terms, and the rule is enforced by automated tests in our code. Only abuse, a full refund or a payment dispute stops a paid code.",
           ],
         },
         {

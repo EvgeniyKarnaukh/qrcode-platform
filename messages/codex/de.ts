@@ -46,7 +46,7 @@ const de = {
     neverOff: {
       title: "Ein gedruckter Code wird nie abgeschaltet",
       text: "Auch wenn Sie nicht mehr zahlen. Nach dem Ende eines Tarifs öffnet der Code weiter Ihren letzten Link.",
-      now: "Ein bezahlter Code funktioniert auch dann weiter, wenn Sie uns nichts mehr bezahlen. Nur Missbrauch, eine vollständige Rückerstattung oder ein Zahlungsstreit können ihn stoppen, wie in unseren Bedingungen erklärt.",
+      now: "In unseren Bedingungen festgeschrieben und bei jeder Änderung geprüft. Nur Missbrauch, eine vollständige Rückerstattung oder ein Zahlungsstreit können einen bezahlten Code stoppen.",
       next: "",
     },
     noHiddenTrials: {

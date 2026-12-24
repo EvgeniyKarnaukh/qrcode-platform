@@ -48,7 +48,7 @@ const nl = {
     free: "Gratis generator",
     codes: "Mijn codes",
     createTitle: "Een permanente QR-code, eenmalig {price}",
-    createPromise: "Een betaalde code blijft werken, ook als u ons niets meer betaalt. Alleen misbruik, volledige terugbetaling of een betalingsgeschil kunnen hem stoppen, zoals onze voorwaarden uitleggen.",
+    createPromise: "Je QR-code stopt nooit met werken. Ook niet als je ons niet meer betaalt. Alleen misbruik, volledige terugbetaling of een betalingsgeschil kunnen hem stoppen, zoals onze voorwaarden uitleggen.",
     createEdit: "Wijzig de link na het drukken, zo vaak je wilt",
     createNoSub: "Geen abonnement, geen verlenging, geen vervaldatum",
     createDownload: "Download PNG, SVG en PDF voor drukwerk direct na betaling",

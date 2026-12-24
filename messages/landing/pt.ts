@@ -362,7 +362,7 @@ const pt = {
       title: "Código QR dinâmico: edite depois de imprimir",
       description:
         "Um código QR dinâmico que edita depois de imprimir, com leituras. Um só pagamento de {price}, sem subscrição: funciona mesmo que deixe de nos pagar.",
-      h1: "Códigos QR dinâmicos sem taxas de renovação",
+      h1: "Códigos QR dinâmicos que nunca deixam de funcionar",
       intro: "Altere o destino do código depois de imprimir e veja as leituras. Pague uma única vez. Experimente primeiro a versão estática gratuita, aqui mesmo.",
       steps: [
         "Crie e teste abaixo um código gratuito para ver como fica.",
@@ -374,7 +374,7 @@ const pt = {
           heading: "O que acontece quando os pagamentos terminam?",
           paragraphs: [
             "Antes de imprimir um código por subscrição, verifique o que acontece se deixar de pagar. Se o redirecionamento for desativado, poderá ter de renovar ou reimprimir.",
-            "Os nossos códigos permanentes são um pagamento único. Arquivar um código ou terminar um plano nunca o desativa. Escrevemo-lo nos nossos termos, e a regra é garantida por testes automáticos no nosso código.",
+            "Os nossos códigos permanentes são um pagamento único. Arquivar um código ou terminar um plano nunca o desativa. Escrevemo-lo nos nossos termos, e a regra é garantida por testes automáticos no nosso código. Só o abuso, um reembolso total ou uma contestação do pagamento podem interromper um código pago.",
           ],
         },
         {

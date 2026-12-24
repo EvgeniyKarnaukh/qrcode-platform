@@ -48,7 +48,7 @@ const es = {
     "free": "Generador gratis",
     "codes": "Mis códigos",
     "createTitle": "Un código QR permanente, {price} una sola vez",
-    "createPromise": "Un código pagado sigue funcionando aunque dejes de pagarnos. Solo el abuso, un reembolso total o una disputa de pago pueden detenerlo, como explican nuestras condiciones.",
+    "createPromise": "Su código QR nunca dejará de funcionar. Aunque deje de pagarnos. Solo el abuso, un reembolso total o una disputa de pago pueden detenerlo, como explican nuestras condiciones.",
     "createEdit": "Cambie el enlace después de imprimirlo, tantas veces como quiera",
     "createNoSub": "Sin suscripción, sin renovación y sin fecha de caducidad",
     "createDownload": "Descargue el PNG, el SVG y el PDF para imprimir justo después del pago",

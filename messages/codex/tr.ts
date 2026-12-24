@@ -46,7 +46,7 @@ const tr = {
     neverOff: {
       title: "Basılı bir kod asla kapanmaz",
       text: "Ödeme yapmayı bıraksanız bile. Plan bittikten sonra kod son bağlantınızı açmaya devam eder.",
-      now: "Ödenmiş bir kod, bize ödeme yapmayı bıraksanız bile çalışmaya devam eder. Koşullarımızda açıklandığı gibi yalnızca kötüye kullanım, tam iade veya ödeme itirazı kodu durdurabilir.",
+      now: "Koşullarımızda yazılıdır ve her değişiklikte test edilir. Ödenmiş bir kodu yalnızca kötüye kullanım, tam iade veya ödeme itirazı durdurabilir.",
       next: "",
     },
     noHiddenTrials: {

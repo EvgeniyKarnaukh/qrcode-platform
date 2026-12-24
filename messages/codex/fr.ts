@@ -46,7 +46,7 @@ const fr = {
     neverOff: {
       title: "Un code imprimé n’est jamais désactivé",
       text: "Même si vous cessez de payer. À la fin d’une offre, le code continue d’ouvrir votre dernier lien.",
-      now: "Un code payé continue de fonctionner même si vous cessez de nous payer. Seuls un abus, un remboursement intégral ou une contestation du paiement peuvent l'arrêter, comme l'expliquent nos conditions.",
+      now: "Inscrit dans nos conditions et testé à chaque modification. Seuls un abus, un remboursement intégral ou une contestation du paiement peuvent arrêter un code payé.",
       next: "",
     },
     noHiddenTrials: {

@@ -362,7 +362,7 @@ const it = {
       title: "Codice QR dinamico: modifica dopo la stampa",
       description:
         "Un codice QR dinamico che modifichi dopo la stampa, con le scansioni. Un solo pagamento di {price}, nessun abbonamento: funziona anche se smetti di pagarci.",
-      h1: "Codici QR dinamici senza costi di rinnovo",
+      h1: "Codici QR dinamici che non smettono mai di funzionare",
       intro: "Cambia la destinazione del codice dopo la stampa e guarda le scansioni. Paghi una volta sola. Prima prova la versione statica gratuita, proprio qui.",
       steps: [
         "Crea e prova qui sotto un codice gratuito per vedere come appare.",
@@ -374,7 +374,7 @@ const it = {
           heading: "Cosa succede quando smetti di pagare?",
           paragraphs: [
             "Prima di stampare un codice in abbonamento, verifica cosa succede se interrompi i pagamenti. Se il reindirizzamento viene disattivato, potresti dover rinnovare o ristampare.",
-            "I nostri codici permanenti si pagano una volta sola. Archiviare un codice o terminare un piano non lo ferma mai. Lo scriviamo nei nostri termini e la regola è garantita da test automatici nel nostro codice.",
+            "I nostri codici permanenti si pagano una volta sola. Archiviare un codice o terminare un piano non lo ferma mai. Lo scriviamo nei nostri termini e la regola è garantita da test automatici nel nostro codice. Solo abuso, rimborso integrale o contestazione del pagamento possono fermare un codice pagato.",
           ],
         },
         {

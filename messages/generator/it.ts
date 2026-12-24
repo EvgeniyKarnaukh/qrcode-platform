@@ -1,5 +1,5 @@
 const it = {
-  defaultHeading: "Generatore di codici QR gratuito. Codici permanenti senza costi di rinnovo.",
+  defaultHeading: "Generatore di codici QR gratis. Codici che non smettono mai di funzionare.",
   defaultIntro: "Crea un codice gratuito nel browser. Paga una volta per modificare il link in seguito e vedere le scansioni. Nessun abbonamento.",
   kindLegend: "Che cosa deve aprire?",
   kinds: {

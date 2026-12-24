@@ -48,7 +48,7 @@ const de = {
     "free": "Kostenloser Generator",
     "codes": "Meine Codes",
     "createTitle": "Ein dauerhafter QR-Code, einmalig {price}",
-    "createPromise": "Ein bezahlter Code funktioniert auch dann weiter, wenn Sie uns nichts mehr bezahlen. Nur Missbrauch, eine vollständige Rückerstattung oder ein Zahlungsstreit können ihn stoppen, wie in unseren Bedingungen erklärt.",
+    "createPromise": "Ihr QR-Code funktioniert für immer. Auch wenn Sie uns nichts mehr bezahlen. Nur Missbrauch, eine vollständige Rückerstattung oder ein Zahlungsstreit können ihn stoppen, wie in unseren Bedingungen erklärt.",
     "createEdit": "Link nach dem Drucken beliebig oft ändern",
     "createNoSub": "Kein Abo, keine Verlängerung, kein Ablaufdatum",
     "createDownload": "PNG, SVG und PDF für den Druck direkt nach der Zahlung herunterladen",

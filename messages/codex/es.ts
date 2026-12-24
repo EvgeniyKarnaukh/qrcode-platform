@@ -45,7 +45,7 @@ const es = {
     neverOff: {
       title: "Un código impreso nunca se apaga",
       text: "Aunque deje de pagar. Cuando termina un plan, el código sigue abriendo su último enlace.",
-      now: "Un código pagado sigue funcionando aunque dejes de pagarnos. Solo el abuso, un reembolso total o una disputa de pago pueden detenerlo, como explican nuestras condiciones.",
+      now: "Recogido en nuestras condiciones y probado con cada cambio. Solo el abuso, un reembolso total o una disputa de pago pueden detener un código pagado.",
       next: "",
     },
     noHiddenTrials: {

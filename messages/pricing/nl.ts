@@ -157,7 +157,7 @@ const nl = {
     },
   },
   promise: {
-    title: "Uw betaalde code heeft geen verlengingskosten.",
+    title: "Je QR-code stopt nooit met werken. Ook niet als je ons niet meer betaalt.",
     text: "Een betaalde code blijft werken, ook als u ons niets meer betaalt. Alleen misbruik, volledige terugbetaling of een betalingsgeschil kunnen hem stoppen, zoals onze voorwaarden uitleggen.",
     rulesLink: "Lees de 10 regels waar we ons aan houden",
   },

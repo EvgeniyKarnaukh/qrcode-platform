@@ -362,7 +362,7 @@ const de = {
       title: "Dynamischer QR-Code: nach dem Druck änderbar, einmal zahlen",
       description:
         "Dynamischer QR-Code, nach dem Druck änderbar, mit Scan-Statistik. Einmalig {price}, kein Abo. Funktioniert weiter, auch wenn Sie nichts mehr zahlen.",
-      h1: "Dynamische QR-Codes ohne Verlängerungsgebühren",
+      h1: "Dynamische QR-Codes, die immer funktionieren",
       intro: "Ändern Sie nach dem Druck, wohin der Code führt, und sehen Sie die Scans. Einmal zahlen. Probieren Sie gleich hier zuerst die kostenlose statische Version aus.",
       steps: [
         "Erstellen und testen Sie unten einen kostenlosen Code, um zu sehen, wie er aussieht.",
@@ -374,7 +374,7 @@ const de = {
           heading: "Was passiert, wenn Zahlungen enden?",
           paragraphs: [
             "Prüfen Sie vor dem Druck eines Abo-Codes, was bei ausbleibenden Zahlungen passiert. Wird die Weiterleitung deaktiviert, müssen Sie eventuell verlängern oder neu drucken.",
-            "Unsere dauerhaften Codes bezahlen Sie einmal. Archivieren oder ein beendeter Tarif stoppen niemals einen Code. Das steht in unseren AGB, und automatische Tests in unserer Software sichern diese Regel ab.",
+            "Unsere dauerhaften Codes bezahlen Sie einmal. Archivieren oder ein beendeter Tarif stoppen niemals einen Code. Das steht in unseren AGB, und automatische Tests in unserer Software sichern diese Regel ab. Nur Missbrauch, eine vollständige Rückerstattung oder ein Zahlungsstreit können einen bezahlten Code stoppen.",
           ],
         },
         {

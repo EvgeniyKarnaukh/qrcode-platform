@@ -46,7 +46,7 @@ const nl = {
     neverOff: {
       title: "Een gedrukte code gaat nooit uit",
       text: "Ook niet als je stopt met betalen. Na het einde van een abonnement blijft de code je laatste link openen.",
-      now: "Een betaalde code blijft werken, ook als u ons niets meer betaalt. Alleen misbruik, volledige terugbetaling of een betalingsgeschil kunnen hem stoppen, zoals onze voorwaarden uitleggen.",
+      now: "Vastgelegd in onze voorwaarden en getest bij elke wijziging. Alleen misbruik, volledige terugbetaling of een betalingsgeschil kunnen een betaalde code stoppen.",
       next: "",
     },
     noHiddenTrials: {

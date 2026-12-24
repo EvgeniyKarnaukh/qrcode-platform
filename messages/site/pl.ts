@@ -48,7 +48,7 @@ const pl = {
     free: "Darmowy generator",
     codes: "Moje kody",
     createTitle: "Stały kod QR, {price} jednorazowo",
-    createPromise: "Opłacony kod działa nadal, nawet jeśli przestaniesz nam płacić. Mogą go zatrzymać jedynie nadużycie, pełny zwrot płatności lub spór płatniczy, zgodnie z naszym regulaminem.",
+    createPromise: "Twój kod QR nigdy nie przestanie działać. Nawet jeśli przestaniesz nam płacić. Mogą go zatrzymać jedynie nadużycie, pełny zwrot płatności lub spór płatniczy, zgodnie z naszym regulaminem.",
     createEdit: "Zmieniaj link po wydruku tak często, jak chcesz",
     createNoSub: "Bez abonamentu, bez odnawiania, bez daty ważności",
     createDownload: "Pobierz PNG, SVG i PDF do druku od razu po płatności",

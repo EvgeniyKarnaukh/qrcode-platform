@@ -1,5 +1,5 @@
 const pl = {
-  defaultHeading: "Darmowy generator kodów QR. Stałe kody bez opłat za odnowienie.",
+  defaultHeading: "Darmowy generator kodów QR. Kody, które nigdy nie przestają działać.",
   defaultIntro: "Utwórz darmowy kod w przeglądarce. Zapłać raz, aby później zmieniać link i widzieć skany. Bez abonamentu.",
   kindLegend: "Co ma otwierać kod?",
   kinds: {

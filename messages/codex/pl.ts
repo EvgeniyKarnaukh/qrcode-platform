@@ -46,7 +46,7 @@ const pl = {
     neverOff: {
       title: "Wydrukowany kod nigdy się nie wyłącza",
       text: "Nawet jeśli przestaniesz płacić. Po zakończeniu planu kod nadal otwiera twój ostatni link.",
-      now: "Opłacony kod działa nadal, nawet jeśli przestaniesz nam płacić. Mogą go zatrzymać jedynie nadużycie, pełny zwrot płatności lub spór płatniczy, zgodnie z naszym regulaminem.",
+      now: "Zapisane w naszym regulaminie i testowane przy każdej zmianie. Opłacony kod mogą zatrzymać jedynie nadużycie, pełny zwrot płatności lub spór płatniczy.",
       next: "",
     },
     noHiddenTrials: {

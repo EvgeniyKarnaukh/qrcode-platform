@@ -46,7 +46,7 @@ const it = {
     neverOff: {
       title: "Un codice stampato non si spegne mai",
       text: "Anche se smetti di pagare. Dopo la fine di un piano, il codice continua ad aprire il tuo ultimo link.",
-      now: "Un codice pagato continua a funzionare anche se smetti di pagarci. Solo abuso, rimborso integrale o contestazione del pagamento possono fermarlo, come spiegato nelle nostre condizioni.",
+      now: "Previsto dalle nostre condizioni e verificato a ogni modifica. Solo abuso, rimborso integrale o contestazione del pagamento possono fermare un codice pagato.",
       next: "",
     },
     noHiddenTrials: {

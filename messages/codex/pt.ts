@@ -46,7 +46,7 @@ const pt = {
     neverOff: {
       title: "Um código impresso nunca se desliga",
       text: "Mesmo que deixe de pagar. Depois de um plano terminar, o código continua a abrir o seu último link.",
-      now: "Um código pago continua a funcionar mesmo que deixe de nos pagar. Só o abuso, um reembolso total ou uma contestação do pagamento podem interrompê-lo, como explicam os nossos termos.",
+      now: "Está nos nossos termos e é testado a cada alteração. Só o abuso, um reembolso total ou uma contestação do pagamento podem interromper um código pago.",
       next: "",
     },
     noHiddenTrials: {
