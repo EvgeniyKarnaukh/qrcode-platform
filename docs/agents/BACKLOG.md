@@ -35,7 +35,7 @@ How to read it:
 | C-16 | Independent review of money, redirects and access rights (findings + failing tests) | codex | done (10 findings, fixes in L-17) | — | 27 Dec | #78 |
 | C-17 | Second reading of German and Spanish texts for meaning errors | codex | done (61 fixes; open questions for a native speaker in report) | — | 27 Dec | #84 |
 | C-18 | Accessibility check (WCAG 2.2 AA) of every page with axe in e2e | codex | done (axe spec in CI, 4 fixes) | — | 28 Dec | #85 |
-| C-19 | Honest-claims and broken-link check of every public page in 10 languages | codex | ready | — | 28 Dec | |
+| C-19 | Honest-claims and broken-link check of every public page in 10 languages | codex | changes-requested (restore the promise headline; see PR review) | — | 28 Dec | #86 |
 | C-20 | Second reading of fr, it, pt, nl, pl, tr texts for meaning errors | codex | ready | — | 29 Dec | |
 | L-01 | `entitlements` module and plan table | claude | done | founder: plan limits | 22 Dec | |
 | L-02 | Stripe subscriptions Business/Agency, portal, webhooks, multi-currency | claude | done | L-01 | 23 Dec | |
@@ -437,7 +437,7 @@ How to read it:
   and its fix; Lighthouse mobile stays ≥ 0.95; `pnpm check` and `pnpm build` pass.
 
 ### C-19 · Honest-claims and broken-link check of every public page in 10 languages
-- **Owner:** codex · **Status:** ready · **Due:** 28 Dec
+- **Owner:** codex · **Status:** changes-requested (#86 review, round 1) · **Due:** 28 Dec
 - **Goal:** ads send strangers to these pages from 1 Jan. Every claim must be a checkable fact
   (AGENTS.md section 1) and no link may be dead.
 - **Do:**
