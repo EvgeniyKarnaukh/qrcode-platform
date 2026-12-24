@@ -114,7 +114,6 @@ const de = {
     },
   },
   done: {
-    promise: "Eine Kündigung stoppt niemals einen Code. Ungenutztes Guthaben bleibt Ihnen erhalten. Nur die Werkzeuge des Tarifs entfallen.",
     title: "Details zu Ihrem Abo",
     processingTitle: "Ihr Abo wird noch verarbeitet",
     processingBody: "Laden Sie die Seite in einer Minute neu, um es erneut zu prüfen. Wenn Sie nicht bezahlt haben, gehen Sie zurück zu den Preisen.",

@@ -114,7 +114,6 @@ const fr = {
     },
   },
   done: {
-    promise: "Une résiliation n’arrête jamais un code. Vous gardez vos crédits non utilisés ; seuls les outils de l’offre s’arrêtent.",
     title: "Détails de votre abonnement",
     processingTitle: "Votre abonnement est encore en cours de traitement",
     processingBody: "Actualisez la page dans une minute pour vérifier. Si vous n’avez pas terminé le paiement, retournez aux tarifs.",

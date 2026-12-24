@@ -114,7 +114,6 @@ const pt = {
     },
   },
   done: {
-    promise: "O cancelamento nunca desativa um código. Os créditos não usados continuam a ser seus; só param as ferramentas do plano.",
     title: "Os detalhes da sua subscrição",
     processingTitle: "A sua subscrição ainda está a ser processada",
     processingBody: "Atualize a página dentro de um minuto para verificar de novo. Se não concluiu o pagamento, volte aos preços.",

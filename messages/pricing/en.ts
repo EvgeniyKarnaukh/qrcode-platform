@@ -115,7 +115,6 @@ const en = {
     }
   },
   done: {
-    "promise": "Cancelling never stops a code. Your unused credits stay yours; only plan tools stop.",
     "title": "Your subscription details",
     "processingTitle": "Your subscription is still processing",
     "processingBody": "Refresh in a minute to check again. If you did not complete payment, return to pricing.",

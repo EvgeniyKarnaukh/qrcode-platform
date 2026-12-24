@@ -114,7 +114,6 @@ const nl = {
     },
   },
   done: {
-    promise: "Opzeggen stopt nooit een code. Ongebruikte credits blijven van jou; alleen de extra functies stoppen.",
     title: "De gegevens van je abonnement",
     processingTitle: "Je abonnement wordt nog verwerkt",
     processingBody: "Vernieuw de pagina over een minuut om het opnieuw te controleren. Heb je de betaling niet afgerond, ga dan terug naar de prijzen.",

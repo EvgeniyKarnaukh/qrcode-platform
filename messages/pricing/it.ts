@@ -114,7 +114,6 @@ const it = {
     },
   },
   done: {
-    promise: "La disdetta non ferma mai un codice. I crediti non usati restano tuoi; si fermano solo gli strumenti del piano.",
     title: "I dettagli del tuo abbonamento",
     processingTitle: "Il tuo abbonamento è ancora in elaborazione",
     processingBody: "Ricarica la pagina tra un minuto per controllare di nuovo. Se non hai completato il pagamento, torna ai prezzi.",

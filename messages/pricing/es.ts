@@ -128,7 +128,6 @@ const es = {
     },
   },
   done: {
-    promise: "Cancelar nunca detiene un código. Conserva los créditos sin usar; solo dejan de estar disponibles las herramientas del plan.",
     title: "Detalles de su suscripción",
     processingTitle: "Su suscripción aún se está procesando",
     processingBody: "Actualice la página en un minuto para comprobarlo. Si no completó el pago, vuelva a los precios.",
