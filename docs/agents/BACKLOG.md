@@ -36,8 +36,8 @@ How to read it:
 | C-17 | Second reading of German and Spanish texts for meaning errors | codex | done (61 fixes; open questions for a native speaker in report) | — | 27 Dec | #84 |
 | C-18 | Accessibility check (WCAG 2.2 AA) of every page with axe in e2e | codex | done (axe spec in CI, 4 fixes) | — | 28 Dec | #85 |
 | C-19 | Honest-claims and broken-link check of every public page in 10 languages | codex | done (link spec in CI, claims fixed in 10 languages) | — | 28 Dec | #86 |
-| C-21 | Admin tables on phones: emails and links on one line; drop the cancel note in the dashboard subscription block; rename "Manage or cancel" (founder's requests 24 Dec) | codex | ready | — | 26 Dec | |
-| C-20 | Second reading of fr, it, pt, nl, pl, tr texts for meaning errors | codex | ready | — | 29 Dec | |
+| C-21 | Admin tables on phones: emails and links on one line; drop the cancel note in the dashboard subscription block; rename "Manage or cancel" (founder's requests 24 Dec) | codex | in-review | — | 26 Dec | |
+| C-20 | Second reading of fr, it, pt, nl, pl, tr texts for meaning errors | codex | done (112 fixes) | — | 29 Dec | #87 |
 | L-01 | `entitlements` module and plan table | claude | done | founder: plan limits | 22 Dec | |
 | L-02 | Stripe subscriptions Business/Agency, portal, webhooks, multi-currency | claude | done | L-01 | 23 Dec | |
 | L-03 | Workspaces (agencies): teams, roles, clients, code transfer | claude | done | L-01 | 25 Dec | #27 |
@@ -507,7 +507,7 @@ How to read it:
 - **Needs from Yevhen:** none.
 
 ### C-20 · Second reading of fr, it, pt, nl, pl, tr texts for meaning errors
-- **Owner:** codex · **Status:** ready · **Due:** 29 Dec
+- **Owner:** codex · **Status:** done (#87) · **Due:** 29 Dec
 - Same rules, scope and acceptance as C-17, for `messages/*/{fr,it,pt,nl,pl,tr}.ts` (pt = European
   Portuguese, fr = vous; see glossary). One PR for all six is fine; the report has one table per
   language. Uk is skipped: the founder has read it.
