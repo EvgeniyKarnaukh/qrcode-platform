@@ -1,4 +1,8 @@
 const fr = {
+  codesCsv: "Codes, CSV",
+  codesJson: "Codes, JSON",
+  ordersJson: "Codes et commandes, JSON",
+  scanHistoryCsv: "Historique des scans, CSV",
   title: "Vos données",
   text: "Vos codes vous appartiennent. Téléchargez à tout moment chaque code, son lien court et sa destination, ainsi que vos commandes.",
   csv: "Télécharger en CSV",

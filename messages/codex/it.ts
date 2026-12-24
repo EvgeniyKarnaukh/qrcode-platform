@@ -64,7 +64,7 @@ const it = {
     easyCancel: {
       title: "Disdici in due clic",
       text: "Nessuna telefonata, nessuna sfilza di offerte per trattenerti.",
-      now: "In I miei codici, \"Gestisci abbonamento\" apre la pagina di fatturazione, dove disdici in due clic. Nessuna telefonata, nessuna offerta per trattenerti, e i tuoi codici continuano a funzionare.",
+      now: "In I miei codici, \"Gestisci\" accanto al piano apre la pagina di fatturazione, dove disdici in due clic. Nessuna telefonata, nessuna offerta per trattenerti, e i tuoi codici continuano a funzionare.",
       next: "",
     },
     yourCodes: {

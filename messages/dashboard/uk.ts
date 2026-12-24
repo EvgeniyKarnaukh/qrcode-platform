@@ -1,4 +1,8 @@
 const uk = {
+  searchFilters: "Пошук і фільтри",
+  clearShort: "Скинути",
+  folderTags: "Папка й теги",
+  saveShort: "Зберегти",
   search: "Пошук кодів",
   searchPlaceholder: "Назва, короткий код або адреса",
   folderFilter: "Папка",

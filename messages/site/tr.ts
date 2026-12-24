@@ -93,6 +93,13 @@ const tr = {
     dashboard: "Panelimi aç",
   },
   dashboardUi: {
+    downloadAll: "Tümünü indir",
+    design: "Tasarım",
+    pdfPrint: "PDF ve baskı",
+    copyLink: "Kısa bağlantıyı kopyala",
+    copied: "Kopyalandı",
+    copyFailed: "Kopyalanamadı. Bağlantıyı seçip kendiniz kopyalayın.",
+    editContent: "İçeriği değiştir",
     "notEditable": "Bu kod değiştirilemez. Bunu beklemiyorsanız destekle iletişime geçin.",
     "codeAlt": "{link} için QR kodu",
     changeContent: "İçeriği değiştir",

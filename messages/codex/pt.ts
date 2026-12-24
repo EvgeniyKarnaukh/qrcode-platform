@@ -64,7 +64,7 @@ const pt = {
     easyCancel: {
       title: "Cancele em dois cliques",
       text: "Sem telefonemas, sem uma série de ofertas para que fique.",
-      now: "Em Os meus códigos, \"Gerir subscrição\" abre a página de faturação, onde cancela em dois cliques. Sem telefonemas, sem ofertas de retenção, e os seus códigos continuam a funcionar.",
+      now: "Em Os meus códigos, \"Gerir\" junto ao seu plano abre a página de faturação, onde cancela em dois cliques. Sem telefonemas, sem ofertas de retenção, e os seus códigos continuam a funcionar.",
       next: "",
     },
     yourCodes: {

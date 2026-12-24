@@ -34,6 +34,8 @@ const analytics = {
   digestTurnOff: "Parar os emails semanais",
   digestTurnOn: "Enviar-me emails semanais",
   cardScans: { one: "{count} leitura em 30 dias", other: "{count} leituras em 30 dias" },
+  compactScans: { one: "{count} leitura", other: "{count} leituras" },
+  compactScanPeriod: { one: "{count} em 30 dias", other: "{count} em 30 dias" },
   cardStats: "Leituras",
   cardCountingOff: "Contagem desativada",
   unsubscribeTitle: "Emails semanais",

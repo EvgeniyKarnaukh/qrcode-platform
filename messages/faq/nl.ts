@@ -85,7 +85,7 @@ const copy = {
       items: [
         {
           q: "Hoe wijzig ik een bestemming na het drukken?",
-          a: "Log in met het e-mailadres waarmee je hebt gekocht. Kies in Mijn codes Link wijzigen, vul een beveiligd HTTPS-adres in en sla op. Het duurt ongeveer een minuut voordat de wijziging overal is doorgevoerd; de gedrukte code blijft hetzelfde.",
+          a: "Log in met het e-mailadres waarmee je hebt gekocht. Open de code in Mijn codes en kies Link wijzigen, vul een beveiligd HTTPS-adres in en sla op. Het duurt ongeveer een minuut voordat de wijziging overal is doorgevoerd; de gedrukte code blijft hetzelfde.",
         },
         {
           q: "Kan ik scans tellen?",

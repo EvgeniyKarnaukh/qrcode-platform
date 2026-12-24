@@ -1,4 +1,8 @@
 const pl = {
+  searchFilters: "Wyszukiwanie i filtry",
+  clearShort: "Wyczyść",
+  folderTags: "Folder i tagi",
+  saveShort: "Zapisz",
   search: "Szukaj kodów",
   searchPlaceholder: "Nazwa, krótki kod lub adres docelowy",
   folderFilter: "Folder",

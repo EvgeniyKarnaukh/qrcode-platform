@@ -1,4 +1,8 @@
 const fr = {
+  searchFilters: "Recherche et filtres",
+  clearShort: "Effacer",
+  folderTags: "Dossier et étiquettes",
+  saveShort: "Enregistrer",
   search: "Rechercher des codes",
   searchPlaceholder: "Nom, code court ou destination",
   folderFilter: "Dossier",

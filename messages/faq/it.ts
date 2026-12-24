@@ -85,7 +85,7 @@ const copy = {
       items: [
         {
           q: "Come cambio la destinazione dopo la stampa?",
-          a: "Accedi con l’email usata per l’acquisto. In I miei codici scegli Cambia link, inserisci un indirizzo HTTPS sicuro e salva. L’aggiornamento raggiunge la rete in circa un minuto; il codice stampato resta lo stesso.",
+          a: "Accedi con l’email usata per l’acquisto. In I miei codici apri il codice e scegli Cambia link, inserisci un indirizzo HTTPS sicuro e salva. L’aggiornamento raggiunge la rete in circa un minuto; il codice stampato resta lo stesso.",
         },
         {
           q: "Posso contare le scansioni?",

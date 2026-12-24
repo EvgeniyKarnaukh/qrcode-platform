@@ -1,4 +1,8 @@
 const pt = {
+  searchFilters: "Pesquisa e filtros",
+  clearShort: "Limpar",
+  folderTags: "Pasta e etiquetas",
+  saveShort: "Guardar",
   search: "Pesquisar códigos",
   searchPlaceholder: "Nome, código curto ou destino",
   folderFilter: "Pasta",

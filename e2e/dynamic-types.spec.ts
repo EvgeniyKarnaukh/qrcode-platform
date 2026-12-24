@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { page$, signInLinkFor, uniqueEmail } from "./helpers";
+import { openDashboardCard, page$, signInLinkFor, uniqueEmail } from "./helpers";
 
 /**
  * A paid code of a non-link type (ADR 0012): it opens a hosted page, and its content can be
@@ -31,6 +31,7 @@ test("paid text code opens a hosted page and can be changed", async ({ page, req
   await page.goto(await signInLinkFor(request, email));
   const card = page.locator(`[data-testid="code-card"][data-slug="${slug}"]`);
   await expect(card).toBeVisible();
+  await openDashboardCard(card);
   await card.getByTestId("edit-code").click();
   await card.locator("textarea").fill(second);
   await card.getByTestId("save-code").click();

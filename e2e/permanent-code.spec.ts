@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { expect, test } from "@playwright/test";
-import { decodePng, page$, paidSessionFor, scan, sendStripeEvent, signInLinkFor, uniqueEmail } from "./helpers";
+import { openDashboardCard, decodePng, page$, paidSessionFor, scan, sendStripeEvent, signInLinkFor, uniqueEmail } from "./helpers";
 
 /**
  * The core promise, end to end: a buyer pays €29, downloads a code that scans,
@@ -51,6 +51,7 @@ test("buy → download → scan → sign in → edit → archive → refund", as
   await page.goto(await signInLinkFor(request, email));
   await expect(page).toHaveURL(/\/dashboard/);
   const card = page.locator(`[data-testid="code-card"][data-slug="${slug}"]`);
+  await openDashboardCard(card);
   await card.getByTestId("print-sizes").click();
   const [cardPdf] = await Promise.all([page.waitForEvent("download"), card.getByTestId("download-pdf").click()]);
   expect(cardPdf.suggestedFilename()).toBe(`qr-${slug}-a4.pdf`);

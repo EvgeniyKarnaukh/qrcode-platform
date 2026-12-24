@@ -43,7 +43,7 @@ const copy = {
       summary: "Zmień adres docelowy bez wymiany wydrukowanego kodu QR.",
       steps: [
         "Zaloguj się i znajdź stały kod do strony w sekcji Moje kody.",
-        "Wybierz Zmień link, wpisz nowy adres HTTPS i wybierz Zapisz.",
+        "Otwórz kod. Wybierz Zmień link, wpisz nowy adres HTTPS i wybierz Zapisz.",
         "Odczekaj około minuty, a potem zeskanuj wydrukowany kod, aby sprawdzić nowy adres.",
       ],
     },
@@ -52,7 +52,7 @@ const copy = {
       summary: "Zaktualizuj dane stałego kodu z wizytówką, tekstem lub inną hostowaną treścią.",
       steps: [
         "W sekcji Moje kody znajdź stały kod z hostowaną treścią.",
-        "Wybierz Zmień treść i popraw pola właściwe dla tego typu.",
+        "Otwórz kod. Wybierz Zmień treść i popraw pola właściwe dla tego typu.",
         "Zapisz i przetestuj pierwotny kod. Jego obraz się nie zmienia, a osoby skanujące widzą nową treść.",
       ],
     },
@@ -62,7 +62,7 @@ const copy = {
       steps: [
         "W generatorze wybierz gotowy styl lub otwórz Więcej ustawień, aby zmienić pojedyncze opcje.",
         "Zachowaj ciemny kod na jasnym tle. Dodaj logo lub ramkę tylko wtedy, gdy podgląd pozostaje czytelny.",
-        "W istniejącym stałym kodzie wybierz Zmień wygląd w sekcji Moje kody, popraw wygląd, zapisz go i pobierz nowy obraz.",
+        "Otwórz istniejący stały kod w sekcji Moje kody, wybierz Wygląd, popraw wygląd, zapisz go i pobierz nowy obraz.",
       ],
     },
     "download-qr-code": {
@@ -71,14 +71,14 @@ const copy = {
       steps: [
         "Wypełnij formularz generatora lub otwórz kupiony kod w sekcji Moje kody.",
         "Wybierz Pobierz PNG, jeśli potrzebujesz obrazu, lub SVG, jeśli potrzebujesz skalowalnej grafiki.",
-        "Dostępne są też PDF i Drukuj, w rzeczywistych formatach druku. PDF zachowuje tylko kolory. Aby zachować kształty, logo i ramkę, użyj SVG lub opcji Drukuj.",
+        "Aby użyć PDF i Drukuj, otwórz PDF i druk przy kupionym kodzie. PDF zachowuje tylko kolory. Aby zachować kształty, logo i ramkę, użyj SVG lub Drukuj.",
       ],
     },
     "print-qr-code": {
       title: "Jak wydrukować kod QR",
       summary: "Przygotuj kod QR na plakat, kartę na stół lub arkusz naklejek.",
       steps: [
-        "W darmowym generatorze lub przy kodzie w sekcji Moje kody wybierz Format druku (A4, A5, wizytówka lub naklejki), a potem PDF lub Drukuj.",
+        "W darmowym generatorze lub po otwarciu kodu i sekcji PDF i druk w Moje kody wybierz format druku (A4, A5, wizytówka lub naklejki), a potem PDF lub Drukuj.",
         "Aby użyć własnego projektu, pobierz SVG lub PNG i umieść w nim kod.",
         "Zachowaj pusty margines wokół kodu, wydrukuj próbkę w docelowym rozmiarze i zeskanuj ją przed drukiem całego nakładu.",
       ],
@@ -123,9 +123,9 @@ const copy = {
       title: "Jak znaleźć kod w panelu",
       summary: "Szybko wyszukuj i filtruj stałe kody, także zarchiwizowane.",
       steps: [
-        "Zaloguj się i otwórz Moje kody.",
+        "Zaloguj się, otwórz Moje kody, a potem Wyszukiwanie i filtry.",
         "W polu Szukaj kodów wpisz nazwę, krótki kod lub adres docelowy. Wyniki zmieniają się podczas pisania.",
-        "Filtruj według folderu, tagu lub statusu. Wybierz Wyczyść filtry, aby wrócić do pełnej listy. W razie potrzeby rozwiń sekcję Zarchiwizowane.",
+        "Filtruj według folderu, tagu lub statusu. Wybierz Wyczyść, aby wrócić do pełnej listy. W razie potrzeby rozwiń sekcję Zarchiwizowane.",
       ],
     },
     "organize-codes": {
@@ -134,14 +134,14 @@ const copy = {
       steps: [
         "Otwórz Moje kody i rozwiń Zarządzaj folderami i tagami.",
         "Utwórz folder lub tag. Istniejące etykiety zmienisz opcjami Zmień nazwę lub Usuń.",
-        "Przy kodzie wybierz Uporządkuj kod, zaznacz najwyżej jeden folder i dowolną liczbę tagów, a potem wybierz Zapisz układ. Usunięcie etykiety nie usuwa kodów.",
+        "Otwórz kod, wybierz Folder i tagi, zaznacz najwyżej jeden folder i dowolną liczbę tagów, a potem wybierz Zapisz. Usunięcie etykiety nie usuwa kodów.",
       ],
     },
     "archive-code": {
       title: "Jak zarchiwizować lub przywrócić kod",
       summary: "Ukryj kod na liście aktywnych bez zatrzymywania go.",
       steps: [
-        "Znajdź kod w sekcji Moje kody i wybierz Archiwizuj.",
+        "Znajdź i otwórz kod w sekcji Moje kody, a potem wybierz Archiwizuj.",
         "Kod nadal przekierowuje. Znajdziesz go w części Zarchiwizowane lub z filtrem statusu Zarchiwizowane.",
         "Wybierz Przywróć do aktywnych, aby wrócił na listę aktywnych kodów.",
       ],
@@ -150,9 +150,9 @@ const copy = {
       title: "Jak wyeksportować kody i dane",
       summary: "Zachowaj własną kopię krótkich linków, adresów docelowych i zamówień.",
       steps: [
-        "Zaloguj się i otwórz Moje kody. Przewiń do części Twoje dane.",
-        "Wybierz Pobierz CSV, aby dostać arkusz, lub Pobierz JSON, aby dostać kody i zamówienia.",
-        "Użyj opcji Pobierz wszystko jako ZIP, jeśli chcesz też mieć obrazy kodów i arkusz linków.",
+        "Zaloguj się, otwórz Moje kody i rozwiń Twoje dane.",
+        "Wybierz Kody, CSV, aby dostać arkusz, lub Kody i zamówienia, JSON, aby dostać kody i zamówienia.",
+        "Użyj Pobierz wszystko nad kodami, jeśli chcesz też mieć obrazy kodów i arkusz linków w ZIP.",
       ],
     },
     receipts: {
@@ -177,8 +177,8 @@ const copy = {
       title: "Jak zmienić lub anulować abonament",
       summary: "Zmień plan Business lub Agency bez utraty kodów.",
       steps: [
-        "Zaloguj się i przejdź do części Abonament w sekcji Moje kody.",
-        "Wybierz Zarządzaj abonamentem, aby otworzyć portal rozliczeń. Sprawdź i potwierdź tam zmianę lub anulowanie.",
+        "Zaloguj się i znajdź swój plan w sekcji Moje kody.",
+        "Wybierz Zarządzaj obok planu, aby otworzyć portal rozliczeń. Sprawdź i potwierdź tam zmianę lub anulowanie.",
         "Po anulowaniu narzędzia planu działają do końca opłaconego okresu. Istniejące kody i niewykorzystane kredyty pozostają twoje.",
       ],
     },

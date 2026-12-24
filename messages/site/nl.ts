@@ -93,6 +93,13 @@ const nl = {
     dashboard: "Mijn dashboard openen",
   },
   dashboardUi: {
+    downloadAll: "Alles downloaden",
+    design: "Ontwerp",
+    pdfPrint: "PDF en afdrukken",
+    copyLink: "Korte link kopiëren",
+    copied: "Gekopieerd",
+    copyFailed: "Kopiëren is niet gelukt. Selecteer de link en kopieer deze zelf.",
+    editContent: "Inhoud wijzigen",
     "notEditable": "Deze code kan niet worden gewijzigd. Had je dit niet verwacht? Neem contact op met support.",
     "codeAlt": "QR-code voor {link}",
     changeContent: "Inhoud wijzigen",

@@ -1,7 +1,7 @@
 import { expect, test, type BrowserContext, type Locator } from "@playwright/test";
 import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { createClient } from "@supabase/supabase-js";
-import { uniqueEmail } from "./helpers";
+import { openDashboardCard, uniqueEmail } from "./helpers";
 
 async function signIn(context: BrowserContext, email: string) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL!;
@@ -71,6 +71,7 @@ test("Business can create, apply and manage a kit, compare scans and export hist
 
   await page.goto("/dashboard");
   const card = page.getByTestId(`code-details-${id}`);
+  await openDashboardCard(card);
   await openDesign(card, "brand-kit-select");
   await card.getByTestId("brand-kit-apply").click();
   await expect(card.getByTestId("brand-kit-applied")).toContainText("Brand kit applied");
@@ -129,6 +130,7 @@ test("free buyer keeps styling, regular periods and exports but sees plan notes"
   await expect(page.getByTestId("brand-kit-create-form")).toHaveCount(0);
   await page.goto("/dashboard");
   const card = page.getByTestId(`code-details-${id}`);
+  await openDashboardCard(card);
   await openDesign(card, "brand-kits-note");
   await expect(card.getByTestId("brand-kit-save")).toHaveCount(0);
   await page.goto(`/dashboard/scans/${id}?days=365`);

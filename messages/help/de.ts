@@ -43,7 +43,7 @@ const copy = {
       summary: "Ändern Sie das Ziel, ohne den gedruckten QR-Code auszutauschen.",
       steps: [
         "Melden Sie sich an und suchen Sie den dauerhaften Website-Code unter „Meine Codes“.",
-        "Wählen Sie „Link ändern“, geben Sie die neue HTTPS-Adresse ein und wählen Sie „Speichern“.",
+        "Öffnen Sie den Code. Wählen Sie „Link ändern“, geben Sie die neue HTTPS-Adresse ein und wählen Sie „Speichern“.",
         "Warten Sie etwa eine Minute und scannen Sie dann den gedruckten Code, um das neue Ziel zu prüfen.",
       ],
     },
@@ -52,7 +52,7 @@ const copy = {
       summary: "Aktualisieren Sie die Angaben eines dauerhaften Codes, der einen Kontakt, einen Text oder andere gehostete Inhalte öffnet.",
       steps: [
         "Suchen Sie unter „Meine Codes“ den dauerhaften Code, der gehostete Inhalte öffnet.",
-        "Wählen Sie „Inhalt ändern“ und aktualisieren Sie die Felder für diesen Typ.",
+        "Öffnen Sie den Code. Wählen Sie „Inhalt ändern“ und aktualisieren Sie die Felder für diesen Typ.",
         "Speichern Sie und testen Sie den ursprünglichen Code. Das Bild bleibt gleich, und wer scannt, sieht den aktualisierten Inhalt.",
       ],
     },
@@ -62,7 +62,7 @@ const copy = {
       steps: [
         "Wählen Sie im Generator einen fertigen Stil oder öffnen Sie „Weitere Einstellungen“ für einzelne Optionen.",
         "Halten Sie den Code dunkel auf hellem Hintergrund. Fügen Sie Logo oder Rahmen nur hinzu, wenn die Vorschau lesbar bleibt.",
-        "Für einen bestehenden dauerhaften Code wählen Sie unter „Meine Codes“ die Schaltfläche „Design ändern“, passen das Design an, speichern es und laden das neue Bild herunter.",
+        "Öffnen Sie einen bestehenden dauerhaften Code unter „Meine Codes“, wählen Sie „Design“, passen Sie das Design an, speichern Sie es und laden Sie das neue Bild herunter.",
       ],
     },
     "download-qr-code": {
@@ -71,14 +71,14 @@ const copy = {
       steps: [
         "Füllen Sie das Generatorformular aus oder öffnen Sie einen gekauften Code unter „Meine Codes“.",
         "Wählen Sie „PNG herunterladen“ für ein Bild oder SVG für eine frei skalierbare Grafik.",
-        "PDF und „Drucken“ gibt es auch, in echten Druckgrößen. Das PDF übernimmt nur die Farben. Für Formen, Logo und Rahmen nutzen Sie SVG oder „Drucken“.",
+        "Öffnen Sie bei einem gekauften Code „PDF und Druck“ für PDF und „Drucken“. Das PDF übernimmt nur die Farben. Für Formen, Logo und Rahmen nutzen Sie SVG oder „Drucken“.",
       ],
     },
     "print-qr-code": {
       title: "QR-Code drucken",
       summary: "Bereiten Sie einen Code für ein Plakat, eine Tischkarte oder einen Aufkleberbogen vor.",
       steps: [
-        "Wählen Sie im kostenlosen Generator oder bei einem Code unter „Meine Codes“ die „Druckgröße“ (A4, A5, Visitenkarte oder Aufkleber) und dann PDF oder „Drucken“.",
+        "Wählen Sie im kostenlosen Generator oder nach dem Öffnen eines Codes und „PDF und Druck“ unter „Meine Codes“ die Druckgröße (A4, A5, Visitenkarte oder Aufkleber) und dann PDF oder „Drucken“.",
         "Für eine eigene Druckvorlage laden Sie den Code als SVG oder PNG herunter und setzen ihn dort ein.",
         "Lassen Sie den freien Rand um den Code stehen, drucken Sie ein Muster in Originalgröße und scannen Sie es vor der Auflage.",
       ],
@@ -123,9 +123,9 @@ const copy = {
       title: "Codes im Dashboard finden",
       summary: "Suchen und filtern Sie dauerhafte Codes, auch archivierte.",
       steps: [
-        "Melden Sie sich an und öffnen Sie „Meine Codes“.",
+        "Melden Sie sich an, öffnen Sie „Meine Codes“ und dann „Suche und Filter“.",
         "Geben Sie unter „Codes suchen“ einen Namen, einen Kurzcode oder ein Ziel ein. Die Ergebnisse aktualisieren sich beim Tippen.",
-        "Filtern Sie nach Ordner, Tag oder Status. Mit „Filter zurücksetzen“ sehen Sie wieder alle Codes. Klappen Sie bei Bedarf den Bereich „Archiviert“ auf.",
+        "Filtern Sie nach Ordner, Tag oder Status. Mit „Zurücksetzen“ sehen Sie wieder alle Codes. Klappen Sie bei Bedarf den Bereich „Archiviert“ auf.",
       ],
     },
     "organize-codes": {
@@ -134,14 +134,14 @@ const copy = {
       steps: [
         "Öffnen Sie „Meine Codes“ und klappen Sie „Ordner und Tags verwalten“ auf.",
         "Erstellen Sie einen Ordner oder Tag. Vorhandene ändern Sie mit „Umbenennen“ oder „Löschen“.",
-        "Wählen Sie bei einem Code „Code organisieren“, dann höchstens einen Ordner und beliebig viele Tags und zuletzt „Zuordnung speichern“. Wenn Sie einen Ordner oder Tag löschen, bleiben die Codes erhalten.",
+        "Öffnen Sie den Code, wählen Sie „Ordner und Tags“, dann höchstens einen Ordner und beliebig viele Tags und zuletzt „Speichern“. Wenn Sie einen Ordner oder Tag löschen, bleiben die Codes erhalten.",
       ],
     },
     "archive-code": {
       title: "Code archivieren oder zurückholen",
       summary: "Blenden Sie einen Code aus der aktiven Liste aus, ohne ihn zu stoppen.",
       steps: [
-        "Suchen Sie den Code unter „Meine Codes“ und wählen Sie „Archivieren“.",
+        "Suchen und öffnen Sie den Code unter „Meine Codes“ und wählen Sie „Archivieren“.",
         "Der Code leitet weiterhin weiter. Sie finden ihn im Bereich „Archiviert“ oder über den Statusfilter „Archiviert“.",
         "Mit „Wieder aktivieren“ kehrt er in die Liste der aktiven Codes zurück.",
       ],
@@ -150,9 +150,9 @@ const copy = {
       title: "Codes und Daten exportieren",
       summary: "Sichern Sie Kurzlinks, Ziele und Bestellungen als eigene Kopie.",
       steps: [
-        "Melden Sie sich an und öffnen Sie „Meine Codes“. Scrollen Sie zu „Ihre Daten“.",
-        "Wählen Sie „CSV herunterladen“ für eine Tabelle oder „JSON herunterladen“ für Codes und Bestellungen.",
-        "Wenn Sie auch die Code-Bilder und die Link-Tabelle möchten, nutzen Sie „Alle als ZIP herunterladen“.",
+        "Melden Sie sich an, öffnen Sie „Meine Codes“ und klappen Sie „Ihre Daten“ auf.",
+        "Wählen Sie „Codes, CSV“ für eine Tabelle oder „Codes und Bestellungen, JSON“ für Codes und Bestellungen.",
+        "Wenn Sie auch die Code-Bilder und die Link-Tabelle als ZIP möchten, wählen Sie „Alle herunterladen“ oberhalb der Codes.",
       ],
     },
     receipts: {
@@ -177,8 +177,8 @@ const copy = {
       title: "Abonnement verwalten oder kündigen",
       summary: "Ändern Sie Business oder Agency, ohne Ihre Codes zu verlieren.",
       steps: [
-        "Melden Sie sich an und gehen Sie unter „Meine Codes“ zum Bereich „Abonnement“.",
-        "Wählen Sie „Abonnement verwalten“, um das Abrechnungsportal zu öffnen. Prüfen und bestätigen Sie dort die Änderung oder Kündigung.",
+        "Melden Sie sich an und suchen Sie Ihren Tarif unter „Meine Codes“.",
+        "Wählen Sie „Verwalten“ neben Ihrem Tarif, um das Abrechnungsportal zu öffnen. Prüfen und bestätigen Sie dort die Änderung oder Kündigung.",
         "Nach einer Kündigung bleiben die Werkzeuge des Tarifs bis zum Ende des bezahlten Zeitraums verfügbar. Ihre Codes und Ihr ungenutztes Guthaben behalten Sie.",
       ],
     },

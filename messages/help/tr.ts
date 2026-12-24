@@ -43,7 +43,7 @@ const copy = {
       summary: "Basılı QR kodu değiştirmeden hedefi güncelleyin.",
       steps: [
         "Giriş yapın ve kalıcı web sitesi kodunu Kodlarım bölümünde bulun.",
-        "Bağlantıyı değiştir’i seçin, yeni HTTPS adresini girin ve Kaydet’i seçin.",
+        "Kodu açın. Bağlantıyı değiştir’i seçin, yeni HTTPS adresini girin ve Kaydet’i seçin.",
         "Yaklaşık bir dakika bekleyin, ardından yeni hedefi kontrol etmek için basılı kodu tarayın.",
       ],
     },
@@ -52,7 +52,7 @@ const copy = {
       summary: "Kişi, metin veya bizde barındırılan başka içerik açan kalıcı bir kodun bilgilerini güncelleyin.",
       steps: [
         "Bizde barındırılan içeriği açan kalıcı kodu Kodlarım bölümünde bulun.",
-        "İçeriği değiştir’i seçin ve o türe ait alanları güncelleyin.",
+        "Kodu açın. İçeriği değiştir’i seçin ve o türe ait alanları güncelleyin.",
         "Kaydedin ve asıl kodu test edin. Görseli aynı kalır, tarayanlar güncel içeriği görür.",
       ],
     },
@@ -62,7 +62,7 @@ const copy = {
       steps: [
         "Oluşturucuda hazır bir stil seçin veya tek tek seçenekler için Diğer ayarlar’ı açın.",
         "Kodu açık zemin üzerinde koyu tutun. Logo veya çerçeveyi yalnızca önizleme okunaklı kalıyorsa ekleyin.",
-        "Mevcut bir kalıcı kod için Kodlarım bölümünde Tasarımı değiştir’i seçin, ayarlayın, kaydedin ve yeni görseli indirin.",
+        "Mevcut bir kalıcı kod için Kodlarım bölümünde kodu açın, Tasarım’ı seçin, ayarlayın, kaydedin ve yeni görseli indirin.",
       ],
     },
     "download-qr-code": {
@@ -71,14 +71,14 @@ const copy = {
       steps: [
         "Oluşturucu formunu doldurun veya satın aldığınız bir kodu Kodlarım bölümünde açın.",
         "Görsel için PNG indir’i, ölçeklenebilir tasarım için SVG’yi seçin.",
-        "PDF ve Yazdır da vardır, gerçek baskı boyutlarıyla. PDF yalnızca renkleri korur. Şekiller, logo ve çerçeve için SVG veya Yazdır kullanın.",
+        "PDF ve Yazdır için satın alınmış kodda PDF ve baskı’yı açın. PDF yalnızca renkleri korur. Şekiller, logo ve çerçeve için SVG veya Yazdır kullanın.",
       ],
     },
     "print-qr-code": {
       title: "QR kod basma",
       summary: "Afiş, masa kartı veya çıkartma sayfası için bir QR kod hazırlayın.",
       steps: [
-        "Ücretsiz oluşturucuda veya Kodlarım sayfasındaki bir kodun yanında Baskı boyutu’nu seçin (A4, A5, kartvizit veya çıkartma), ardından PDF veya Yazdır’ı seçin.",
+        "Ücretsiz oluşturucuda veya Kodlarım bölümünde kodu ve PDF ve baskı’yı açtıktan sonra baskı boyutunu seçin (A4, A5, kartvizit veya çıkartma), ardından PDF veya Yazdır’ı seçin.",
         "Kendi baskı tasarımınız için SVG veya PNG dosyasını indirip oraya yerleştirin.",
         "Kodun çevresindeki boş kenarı koruyun, gerçek boyutta bir deneme basın ve toplu baskıdan önce tarayın.",
       ],
@@ -123,9 +123,9 @@ const copy = {
       title: "Panelde kod bulma",
       summary: "Arşivdekiler dahil kalıcı kodları hızla arayın ve filtreleyin.",
       steps: [
-        "Giriş yapın ve Kodlarım’ı açın.",
+        "Giriş yapın, Kodlarım’ı ve ardından Arama ve filtreler’i açın.",
         "Kod ara alanına bir ad, kısa kod veya hedef yazın. Siz yazdıkça sonuçlar güncellenir.",
-        "Klasör, etiket veya duruma göre filtreleyin. Tam listeye dönmek için Filtreleri temizle’yi seçin. Gerekirse Arşivde bölümünü genişletin.",
+        "Klasör, etiket veya duruma göre filtreleyin. Tam listeye dönmek için Temizle’yi seçin. Gerekirse Arşivde bölümünü genişletin.",
       ],
     },
     "organize-codes": {
@@ -134,14 +134,14 @@ const copy = {
       steps: [
         "Kodlarım’ı açın ve Klasör ve etiketleri yönet’i genişletin.",
         "Klasör veya etiket oluşturun. Mevcut olanları yönetmek için Yeniden adlandır veya Sil’i kullanın.",
-        "Bir kodda Kodu düzenle’yi seçin, en fazla bir klasör ve istediğiniz kadar etiket işaretleyin, ardından Düzeni kaydet’i seçin. Klasör veya etiket silmek kodları silmez.",
+        "Kodu açın, Klasör ve etiketler’i seçin, en fazla bir klasör ve istediğiniz kadar etiket işaretleyin, ardından Kaydet’i seçin. Klasör veya etiket silmek kodları silmez.",
       ],
     },
     "archive-code": {
       title: "Kodu arşivleme veya geri alma",
       summary: "Bir kodu durdurmadan etkin listeden gizleyin.",
       steps: [
-        "Kodu Kodlarım bölümünde bulun ve Arşivle’yi seçin.",
+        "Kodu Kodlarım bölümünde bulun, açın ve Arşivle’yi seçin.",
         "Kod yönlendirmeye devam eder. Onu Arşivde bölümünde veya Arşivde durum filtresiyle bulun.",
         "Etkin kod listesine döndürmek için Etkin kodlara geri al’ı seçin.",
       ],
@@ -150,9 +150,9 @@ const copy = {
       title: "Kodlarınızı ve verilerinizi dışa aktarma",
       summary: "Kısa bağlantıların, hedeflerin ve siparişlerin kendi kopyanızı saklayın.",
       steps: [
-        "Giriş yapın ve Kodlarım’ı açın. Verileriniz bölümüne kaydırın.",
-        "Tablo için CSV indir’i, kodlar ve siparişler için JSON indir’i seçin.",
-        "Kod görsellerini ve bağlantı tablosunu da istiyorsanız Tümünü ZIP olarak indir’i kullanın.",
+        "Giriş yapın, Kodlarım’ı açın ve Verileriniz bölümünü genişletin.",
+        "Tablo için Kodlar, CSV’yi, kodlar ve siparişler için Kodlar ve siparişler, JSON’u seçin.",
+        "Kod görsellerini ve bağlantı tablosunu ZIP olarak istiyorsanız kodların üzerindeki Tümünü indir’i kullanın.",
       ],
     },
     receipts: {
@@ -177,8 +177,8 @@ const copy = {
       title: "Aboneliği yönetme veya iptal etme",
       summary: "Kodlarınızı kaybetmeden Business veya Agency planınızı değiştirin.",
       steps: [
-        "Giriş yapın ve Kodlarım bölümünde Abonelik kısmına gidin.",
-        "Faturalama portalını açmak için “Aboneliği yönetin” seçeneğini seçin. Değişikliği veya iptali orada inceleyip onaylayın.",
+        "Giriş yapın ve Kodlarım bölümünde planınızı bulun.",
+        "Faturalama portalını açmak için planınızın yanındaki Yönetin’i seçin. Değişikliği veya iptali orada inceleyip onaylayın.",
         "İptal ederseniz plan araçları ödenmiş dönemin sonuna kadar açık kalır. Mevcut kodlarınız ve kullanılmayan kredileriniz sizin kalır.",
       ],
     },

@@ -2,8 +2,10 @@
 
 import { useRouter } from "next/navigation";
 import { useActionState, useEffect, useRef, useState, useTransition } from "react";
-import { buttonPrimary, buttonSecondary, inputClass } from "@/app/_components/chrome-classes";
-import { LABEL_MAX_LENGTH, SEARCH_MAX_LENGTH, type CodeFilters, type CodeLabel, type CodeLabels, type LabelKind } from "@/modules/codes";
+import { buttonSecondary, inputClass, quietLinkClass } from "@/app/_components/chrome-classes";
+import { Icon } from "@/app/_components/icon";
+import { CompactRow, RowTitle, summaryClass } from "./compact-row";
+import { filtersActive, LABEL_MAX_LENGTH, SEARCH_MAX_LENGTH, type CodeFilters, type CodeLabel, type CodeLabels, type LabelKind } from "@/modules/codes";
 import type { DashboardMessages } from "@/messages/dashboard";
 import { saveLabel, saveOrganization, type OrganizationState } from "./organization-actions";
 
@@ -12,6 +14,7 @@ export function CodeFilterBar({ filters, labels, href, t, clientFilter }: {
   clientFilter?: { value: string; clients: { id: string; name: string }[]; label: string; all: string };
 }) {
   const router = useRouter();
+  const [open, setOpen] = useState(() => filtersActive(filters) || Boolean(clientFilter?.value));
   const [values, setValues] = useState({ ...filters, client: clientFilter?.value ?? "" });
   const [pending, startTransition] = useTransition();
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -34,9 +37,15 @@ export function CodeFilterBar({ filters, labels, href, t, clientFilter }: {
   }
 
   return (
-    <form action={href} method="get" onSubmit={(event) => { event.preventDefault(); update(values); }}
-      className="flex flex-col gap-3 rounded-card border border-line bg-surface p-4" aria-busy={pending}>
-      <label className="flex flex-col gap-1 font-medium">
+    <div>
+      <button type="button" data-testid="search-toggle" aria-expanded={open} aria-controls="code-filters"
+        onClick={() => setOpen(value => !value)} className={`${summaryClass} sm:hidden`}>
+        <Icon name="search" /><span>{t.searchFilters}</span><Icon name="chevron-down" className={`ms-auto text-muted ${open ? "rotate-180" : ""}`} />
+      </button>
+      <div className="hidden sm:flex items-center gap-3 px-4 pt-3 font-medium"><Icon name="search" />{t.searchFilters}</div>
+    <form id="code-filters" action={href} method="get" onSubmit={(event) => { event.preventDefault(); update(values); }}
+      className={`min-w-0 flex-col gap-3 px-4 pb-4 pt-1 ${open ? "flex" : "hidden"} sm:flex [&_input]:min-h-12 [&_select]:min-h-12`} aria-busy={pending}>
+      <label className="flex flex-col gap-1 text-[15px] font-medium">
         {t.search}
         <input data-testid="code-search" name="q" type="search" maxLength={SEARCH_MAX_LENGTH}
           className={inputClass} value={values.q} placeholder={t.searchPlaceholder}
@@ -44,7 +53,7 @@ export function CodeFilterBar({ filters, labels, href, t, clientFilter }: {
       </label>
       <div className="grid min-w-0 gap-3 sm:grid-cols-3">
         {(["folder", "tag"] as const).map((kind) => (
-          <label key={kind} className="flex min-w-0 flex-col gap-1 font-medium">
+          <label key={kind} className="flex min-w-0 flex-col gap-1 text-[15px] font-medium">
             {kind === "folder" ? t.folderFilter : t.tagFilter}
             <select data-testid={`filter-${kind}`} name={kind} className={inputClass} value={values[kind]}
               onChange={(event) => update({ ...values, [kind]: event.target.value })}>
@@ -55,7 +64,7 @@ export function CodeFilterBar({ filters, labels, href, t, clientFilter }: {
             </select>
           </label>
         ))}
-        <label className="flex min-w-0 flex-col gap-1 font-medium">
+        <label className="flex min-w-0 flex-col gap-1 text-[15px] font-medium">
           {t.statusFilter}
           <select data-testid="filter-status" name="status" className={inputClass} value={values.status}
             onChange={(event) => update({ ...values, status: event.target.value as CodeFilters["status"] })}>
@@ -65,7 +74,7 @@ export function CodeFilterBar({ filters, labels, href, t, clientFilter }: {
           </select>
         </label>
       </div>
-      {clientFilter && <label className="flex min-w-0 flex-col gap-1 font-medium">
+      {clientFilter && <label className="flex min-w-0 flex-col gap-1 text-[15px] font-medium">
         {clientFilter.label}
         <select data-testid="filter-client" name="client" className={inputClass} value={values.client}
           onChange={event => update({ ...values, client: event.target.value })}>
@@ -75,11 +84,12 @@ export function CodeFilterBar({ filters, labels, href, t, clientFilter }: {
         </select>
       </label>}
       <div className="flex flex-wrap items-center gap-3">
-        <button data-testid="clear-filters" type="button" className={buttonSecondary}
-          onClick={() => update({ q: "", folder: "", tag: "", status: "all", client: "" })}>{t.clear}</button>
+        <button data-testid="clear-filters" type="button" className={quietLinkClass} aria-label={t.clear}
+          onClick={() => update({ q: "", folder: "", tag: "", status: "all", client: "" })}><Icon name="close" />{t.clearShort}</button>
         <span role="status" className="text-sm text-muted">{pending ? t.searching : ""}</span>
       </div>
     </form>
+    </div>
   );
 }
 
@@ -93,14 +103,14 @@ function Feedback({ state, t }: { state: OrganizationState; t: DashboardMessages
 function LabelForm({ label, kind, t }: { label?: CodeLabel; kind: LabelKind; t: DashboardMessages }) {
   const [state, action, pending] = useActionState(saveLabel.bind(null, kind, label?.id ?? null), {});
   return (
-    <form action={action} data-testid={label ? `label-${label.id}` : `create-${kind}`} className="flex flex-col gap-2">
+    <form action={action} data-testid={label ? `label-${label.id}` : `create-${kind}`} className="flex flex-col gap-3 [&_input]:min-h-12">
       <label className="flex flex-col gap-1 text-sm font-medium">
         {kind === "folder" ? t.folderName : t.tagName}
         <input data-testid="label-name" name="name" className={inputClass} required maxLength={LABEL_MAX_LENGTH} defaultValue={label?.name ?? ""} />
       </label>
       <div className="flex flex-wrap gap-2">
-        <button data-testid="save-label" name="intent" value="save" type="submit" disabled={pending} className={buttonSecondary}>
-          {label ? t.rename : kind === "folder" ? t.createFolder : t.createTag}
+        <button data-testid="save-label" name="intent" value="save" type="submit" disabled={pending} className={`${buttonSecondary} gap-2 ${label ? "" : "w-full"}`}>
+          {!label && <Icon name="plus" />}{label ? t.rename : kind === "folder" ? t.createFolder : t.createTag}
         </button>
         {label && <button data-testid="delete-label" name="intent" value="delete" formNoValidate type="submit" disabled={pending}
           className={buttonSecondary}>{t.remove}</button>}
@@ -112,13 +122,14 @@ function LabelForm({ label, kind, t }: { label?: CodeLabel; kind: LabelKind; t: 
 
 export function ManageLabels({ labels, t }: { labels: CodeLabel[]; t: DashboardMessages }) {
   return (
-    <details className="rounded-card border border-line bg-surface p-4">
-      <summary data-testid="manage-labels" className="cursor-pointer py-2 font-semibold">{t.manage}</summary>
-      <p className="my-3 text-sm text-muted">{t.deleteHint}</p>
-      <div className="grid min-w-0 gap-6 sm:grid-cols-2">
+    <details className="group/row border-t border-line first:border-t-0">
+      <summary data-testid="manage-labels" className={summaryClass}><RowTitle icon="folder" title={t.manage} /></summary>
+      <div className="px-4 pb-4 pt-1">
+      {labels.length > 0 && <p className="mb-3 text-sm text-muted">{t.deleteHint}</p>}
+      <div className="grid min-w-0 gap-3 sm:grid-cols-2">
         {(["folder", "tag"] as const).map((kind) => (
           <section key={kind} className="flex min-w-0 flex-col gap-4">
-            <h2 className="font-semibold">{kind === "folder" ? t.folders : t.tags}</h2>
+            <h2 className="sr-only">{kind === "folder" ? t.folders : t.tags}</h2>
             <LabelForm kind={kind} t={t} />
             {labels.filter((label) => label.kind === kind).map((label) =>
               <div key={label.id + label.name} className="border-t border-line pt-3">
@@ -126,6 +137,7 @@ export function ManageLabels({ labels, t }: { labels: CodeLabel[]; t: DashboardM
               </div>)}
           </section>
         ))}
+      </div>
       </div>
     </details>
   );
@@ -136,7 +148,7 @@ function AssignLabels({ codeId, assigned, labels, t }: {
 }) {
   const [state, action, pending] = useActionState(saveOrganization.bind(null, codeId), {});
   return (
-    <form action={action} data-testid="assign-labels" className="mt-3 flex flex-col gap-3">
+    <form action={action} data-testid="assign-labels" className="flex flex-col gap-3 [&_select]:min-h-12">
       <label className="flex flex-col gap-1 text-sm font-medium">
         {t.folderFilter}
         <select data-testid="assign-folder" name="folder" className={inputClass} defaultValue={assigned.folderId ?? ""}>
@@ -144,7 +156,7 @@ function AssignLabels({ codeId, assigned, labels, t }: {
           {labels.filter((label) => label.kind === "folder").map((label) => <option key={label.id} value={label.id}>{label.name}</option>)}
         </select>
       </label>
-      <fieldset className="min-w-0">
+      {labels.some(label => label.kind === "tag") && <fieldset className="min-w-0">
         <legend className="mb-1 text-sm font-medium">{t.tags}</legend>
         {labels.filter((label) => label.kind === "tag").map((label) => (
           <label key={label.id} className="flex min-h-12 cursor-pointer items-center gap-3">
@@ -153,8 +165,8 @@ function AssignLabels({ codeId, assigned, labels, t }: {
             <span className="min-w-0 break-all">{label.name}</span>
           </label>
         ))}
-      </fieldset>
-      <button data-testid="save-organization" type="submit" disabled={pending} className={buttonPrimary}>{t.save}</button>
+      </fieldset>}
+      <button data-testid="save-organization" type="submit" disabled={pending} className={`${buttonSecondary} gap-2 w-full`} aria-label={t.save}><Icon name="save" />{t.saveShort}</button>
       <Feedback state={state} t={t} />
     </form>
   );
@@ -164,21 +176,17 @@ export function CodeOrganization({ codeId, assigned, labels, editable, t }: {
   codeId: string; assigned: CodeLabels; labels: CodeLabel[]; editable: boolean; t: DashboardMessages;
 }) {
   return (
-    <div className="flex min-w-0 flex-col gap-2 border-t border-line pt-3">
+    <CompactRow icon="folder" title={t.folderTags} testId="organize-code"
+      value={<span data-testid="code-folder">{assigned.folderName ?? t.noFolder}</span>}>
       <dl className="grid min-w-0 gap-1 text-sm">
-        <dt className="text-muted">{t.folderFilter}</dt>
-        <dd data-testid="code-folder" className="break-all">{assigned.folderName ?? t.noFolder}</dd>
         <dt className="text-muted">{t.tags}</dt>
         <dd data-testid="code-tags" className="flex flex-wrap gap-1">
           {assigned.tagNames.length ? assigned.tagNames.map((name) =>
             <span key={name} className="max-w-full break-all rounded-control bg-ground px-2 py-1">{name}</span>) : t.noTags}
         </dd>
       </dl>
-      {editable && labels.length > 0 && <details>
-        <summary data-testid="organize-code" className="cursor-pointer py-2 font-medium">{t.organize}</summary>
-        <AssignLabels key={JSON.stringify([assigned.folderId, assigned.tagIds, labels.map((l) => l.id)])}
-          codeId={codeId} assigned={assigned} labels={labels} t={t} />
-      </details>}
-    </div>
+      {editable && labels.length > 0 && <AssignLabels key={JSON.stringify([assigned.folderId, assigned.tagIds, labels.map((l) => l.id)])}
+        codeId={codeId} assigned={assigned} labels={labels} t={t} />}
+    </CompactRow>
   );
 }

@@ -93,6 +93,13 @@ const pt = {
     dashboard: "Abrir o meu painel",
   },
   dashboardUi: {
+    downloadAll: "Descarregar tudo",
+    design: "Design",
+    pdfPrint: "PDF e impressão",
+    copyLink: "Copiar link curto",
+    copied: "Copiado",
+    copyFailed: "Não foi possível copiar. Selecione o link e copie-o manualmente.",
+    editContent: "Alterar conteúdo",
     "notEditable": "Este código não pode ser alterado. Se não esperava isto, contacte o suporte.",
     "codeAlt": "Código QR de {link}",
     changeContent: "Alterar conteúdo",

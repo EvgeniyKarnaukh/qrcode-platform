@@ -43,7 +43,7 @@ const copy = {
       "summary": "Update the destination without replacing the printed QR code.",
       "steps": [
         "Sign in and find the permanent website code in My codes.",
-        "Choose Change link, enter the new HTTPS address and select Save.",
+        "Open the code. Choose Edit link, enter the new HTTPS address and select Save.",
         "Give the update about a minute, then scan the printed code to verify the new destination."
       ]
     },
@@ -52,7 +52,7 @@ const copy = {
       "summary": "Update the details on a permanent contact, text or other hosted code.",
       "steps": [
         "In My codes find the permanent code with hosted content.",
-        "Choose Change content and edit the fields shown for its existing type.",
+        "Open the code. Choose Edit content and edit the fields shown for its existing type.",
         "Save and test the original code. The picture stays the same; anyone who scans can see the updated content."
       ]
     },
@@ -62,7 +62,7 @@ const copy = {
       "steps": [
         "In the generator choose a style preset, or open More settings for individual options.",
         "Keep the code dark on a light background. Add a logo or frame only if the preview remains readable.",
-        "For an existing permanent code, choose Change design in My codes, edit and save the design, then download the new picture."
+        "For an existing permanent code, open it in My codes, choose Design, edit and save the design, then download the new picture."
       ]
     },
     "download-qr-code": {
@@ -71,14 +71,14 @@ const copy = {
       "steps": [
         "Complete the generator form, or open a purchased code in My codes.",
         "Choose Download PNG for an image or SVG for scalable artwork.",
-        "PDF and Print are there too, in real print sizes. PDF retains colours only; for shapes, logo and frame use SVG or Print."
+        "For PDF and Print, open PDF and print on a purchased code. PDF retains colours only; for shapes, logo and frame use SVG or Print."
       ]
     },
     "print-qr-code": {
       "title": "Print a QR code",
       "summary": "Prepare a QR code for a poster, table card or sticker sheet.",
       "steps": [
-        "In the free generator, or under Print size next to a code in My codes, choose a size (A4, A5, business card or stickers), then select PDF or Print.",
+        "In the free generator, or after opening a code and PDF and print in My codes, choose a size (A4, A5, business card or stickers), then select PDF or Print.",
         "To use your own layout, download the SVG or PNG and place it there.",
         "Keep the clear margin around the code, print a sample at the intended size and scan it before producing copies."
       ]
@@ -123,9 +123,9 @@ const copy = {
       "title": "Find a code in the dashboard",
       "summary": "Search and filter permanent codes quickly, including archived codes.",
       "steps": [
-        "Sign in and open My codes.",
+        "Sign in, open My codes, then open Search and filters.",
         "Enter a name, short code or destination in Search codes. Results update as you type.",
-        "Filter by folder, tag or status; choose Clear filters to return to the full list. Expand Archived when needed."
+        "Filter by folder, tag or status; choose Clear to return to the full list. Expand Archived when needed."
       ]
     },
     "organize-codes": {
@@ -134,14 +134,14 @@ const copy = {
       "steps": [
         "Open My codes and expand Manage folders and tags.",
         "Create a folder or tag. Use Rename or Delete to manage existing labels.",
-        "On a code choose Organize code, select at most one folder and any tags, then Save organization. Deleting a label does not delete codes."
+        "Open the code, choose Folder and tags, select at most one folder and any tags, then Save. Deleting a label does not delete codes."
       ]
     },
     "archive-code": {
       "title": "Archive or restore a code",
       "summary": "Hide a code from the active list without stopping it.",
       "steps": [
-        "Find the code in My codes and choose Archive.",
+        "Find and open the code in My codes, then choose Archive.",
         "The code keeps redirecting. Find it in the Archived section or select the archived status filter.",
         "Choose Move back to active to return it to the active list."
       ]
@@ -150,9 +150,9 @@ const copy = {
       "title": "Export your codes and data",
       "summary": "Keep your own copy of short links, destinations and orders.",
       "steps": [
-        "Sign in and open My codes. Scroll to Your data.",
-        "Choose Download CSV for spreadsheet use or Download JSON for codes and orders.",
-        "Use Download all as ZIP if you also want the code images and link spreadsheet."
+        "Sign in and open My codes. Scroll to and open Your data.",
+        "Choose Codes, CSV for spreadsheet use or Codes and orders, JSON for codes and orders.",
+        "Use Download all above the codes if you also want the code images and link spreadsheet in a ZIP."
       ]
     },
     "receipts": {
@@ -177,8 +177,8 @@ const copy = {
       "title": "Manage or cancel a subscription",
       "summary": "Change your Business or Agency plan without losing your codes.",
       "steps": [
-        "Sign in and find Subscription in My codes.",
-        "Choose Manage subscription to open the billing portal. Review the change or cancellation and confirm there.",
+        "Sign in and find your plan in My codes.",
+        "Choose Manage next to your plan to open the billing portal. Review the change or cancellation and confirm there.",
         "If you cancel, plan tools remain available through the paid period. Your existing codes and unused credits stay yours."
       ]
     },

@@ -10,3 +10,7 @@ export const inputClass =
 /** A link that stands alone or in a list: always coloured and underlined, so it never looks like plain text. */
 export const textLinkClass =
   "font-medium text-evergreen-deep underline decoration-line-strong underline-offset-4 hover:decoration-evergreen-deep";
+
+/** Standalone compact action; pair with an icon or a navigation chevron. */
+export const quietLinkClass =
+  "inline-flex min-h-11 cursor-pointer items-center gap-[7px] text-[15px] font-medium text-ink-soft no-underline hover:text-evergreen active:text-evergreen disabled:cursor-not-allowed disabled:opacity-50 [&>svg]:size-[18px] [&>svg]:text-muted";

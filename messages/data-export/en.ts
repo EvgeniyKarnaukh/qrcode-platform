@@ -1,5 +1,9 @@
 /** Data export: the block in My codes and the downloaded files. */
 const en = {
+  codesCsv: "Codes, CSV",
+  codesJson: "Codes, JSON",
+  ordersJson: "Codes and orders, JSON",
+  scanHistoryCsv: "Scan history, CSV",
   title: "Your data",
   text: "Your codes belong to you. Download every code, its short link and where it leads, plus your orders, at any time.",
   csv: "Download CSV",

@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { createClient } from "@supabase/supabase-js";
-import { page$, scan, uniqueEmail } from "./helpers";
+import { openDashboardCard, openDashboardSearch, page$, scan, uniqueEmail } from "./helpers";
 
 test("search, organize, filter and export codes without changing an archived redirect", async ({ page, context, request }, info) => {
   test.slow();
@@ -47,15 +47,18 @@ test("search, organize, filter and export codes without changing an archived red
   const results = page.getByTestId("code-results");
   const card = page.getByTestId(`code-details-${id}`);
   await expect(results).toHaveAttribute("data-count", "2");
+  await openDashboardSearch(page);
   await search.fill("50%_off");
   await expect(results).toHaveAttribute("data-count", "1");
-  await expect(card).toBeVisible();
   await expect(search).toBeFocused();
+  await openDashboardCard(card);
+  await expect(card).toBeVisible();
   await search.fill(slug.toUpperCase());
   await expect(page).toHaveURL(/q=MENU-/);
   await expect(results).toHaveAttribute("data-count", "1");
   await search.fill("unique-destination");
   await expect(page).toHaveURL(/q=unique-destination/);
+  await openDashboardCard(card);
   await expect(card).toBeVisible();
   await search.fill("no-match-for-this-code");
   await expect(results).toHaveAttribute("data-count", "0");
@@ -79,6 +82,7 @@ test("search, organize, filter and export codes without changing an archived red
 
   await page.getByTestId("filter-status").selectOption("archived");
   await expect(results).toHaveAttribute("data-count", "1");
+  await openDashboardCard(card);
   await card.getByTestId("organize-code").press("Enter");
   await card.getByTestId("assign-folder").selectOption(folderId);
   await card.getByTestId(`assign-tag-${tagId}`).press("Space");
@@ -92,9 +96,11 @@ test("search, organize, filter and export codes without changing an archived red
   await page.getByTestId("filter-tag").selectOption(tagId);
   await expect(page).toHaveURL(new RegExp(`tag=${tagId}`));
   await expect(results).toHaveAttribute("data-count", "1");
+  await openDashboardCard(card);
   await expect(card).toBeVisible();
   await page.getByTestId("filter-folder").selectOption(folderId);
   await expect(page).toHaveURL(new RegExp(`folder=${folderId}`));
+  await openDashboardCard(card);
   await expect(card).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   expect(await scan(request, `/qr/${slug}`)).toEqual({ status: 302, location: destination });
@@ -121,6 +127,7 @@ test("search, organize, filter and export codes without changing an archived red
   await expect(results).toHaveAttribute("data-count", "0");
   await page.getByTestId("clear-filters").click();
   await page.getByTestId("filter-status").selectOption("archived");
+  await openDashboardCard(card);
   await expect(card.getByTestId("code-folder")).not.toHaveText("Restaurant menus");
   await page.getByTestId(`label-${tagId}`).getByTestId("delete-label").click();
   await expect(card.getByTestId("code-tags")).not.toContainText("Lunch service");

@@ -39,6 +39,8 @@ const uk = {
     many: "{count} сканувань за 30 днів",
     other: "{count} сканування за 30 днів",
   },
+  compactScans: { one: "{count} сканування", few: "{count} сканування", many: "{count} сканувань", other: "{count} сканування" },
+  compactScanPeriod: { one: "{count} за 30 днів", few: "{count} за 30 днів", many: "{count} за 30 днів", other: "{count} за 30 днів" },
   cardStats: "Сканування",
   cardCountingOff: "Підрахунок вимкнено",
   unsubscribeTitle: "Щотижневі листи",

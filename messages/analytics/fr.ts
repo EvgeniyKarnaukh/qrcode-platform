@@ -34,6 +34,8 @@ const fr = {
   digestTurnOff: "Arrêter les e-mails hebdomadaires",
   digestTurnOn: "Recevoir les e-mails hebdomadaires",
   cardScans: { one: "{count} scan en 30 jours", other: "{count} scans en 30 jours" },
+  compactScans: { one: "{count} scan", other: "{count} scans" },
+  compactScanPeriod: { one: "{count} en 30 jours", other: "{count} en 30 jours" },
   cardStats: "Scans",
   cardCountingOff: "Comptage désactivé",
   unsubscribeTitle: "E-mails hebdomadaires",

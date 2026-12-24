@@ -1,4 +1,8 @@
 const tr = {
+  codesCsv: "Kodlar, CSV",
+  codesJson: "Kodlar, JSON",
+  ordersJson: "Kodlar ve siparişler, JSON",
+  scanHistoryCsv: "Tarama geçmişi, CSV",
   title: "Verileriniz",
   text: "Kodlarınız size aittir. Tüm kodlarınızı, kısa bağlantılarını, hedeflerini ve siparişlerinizi istediğiniz zaman indirin.",
   csv: "CSV indir",

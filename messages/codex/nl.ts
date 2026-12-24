@@ -64,7 +64,7 @@ const nl = {
     easyCancel: {
       title: "Opzeggen in twee klikken",
       text: "Geen telefoontjes, geen reeks aanbiedingen om je te houden.",
-      now: "In Mijn codes opent \"Abonnement beheren\" de facturatiepagina, waar je in twee klikken opzegt. Geen telefoontjes, geen aanbiedingen om je te houden, en je codes blijven werken.",
+      now: "In Mijn codes opent \"Beheren\" naast je abonnement de facturatiepagina, waar je in twee klikken opzegt. Geen telefoontjes, geen aanbiedingen om je te houden, en je codes blijven werken.",
       next: "",
     },
     yourCodes: {

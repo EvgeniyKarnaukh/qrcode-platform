@@ -93,6 +93,13 @@ const es = {
     "dashboard": "Abrir mi panel"
   },
   "dashboardUi": {
+    downloadAll: "Descargar todo",
+    design: "Diseño",
+    pdfPrint: "PDF e impresión",
+    copyLink: "Copiar enlace corto",
+    copied: "Copiado",
+    copyFailed: "No se pudo copiar. Seleccione el enlace y cópielo usted mismo.",
+    editContent: "Cambiar contenido",
     "notEditable": "Este código no se puede cambiar. Si no lo esperaba, contacte con soporte.",
     "codeAlt": "Código QR de {link}",
     "changeContent": "Cambiar contenido",

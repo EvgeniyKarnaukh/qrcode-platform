@@ -125,6 +125,8 @@ const en = {
     "confirming": "Checking your subscription…"
   },
   subscription: {
+    manageShort: "Manage",
+    dateLines: { renews: "{period}, next renewal {date}", ends: "{period}, ends on {date}", periodEnd: "{period}, billing period ends {date}" },
     "title": "Subscription",
     "plan": "Plan",
     "period": "Billing period",

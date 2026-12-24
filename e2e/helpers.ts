@@ -1,5 +1,5 @@
 import { createHmac } from "node:crypto";
-import { expect, type APIRequestContext, type BrowserContext, type Page } from "@playwright/test";
+import { expect, type APIRequestContext, type BrowserContext, type Locator, type Page } from "@playwright/test";
 import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { createClient } from "@supabase/supabase-js";
 import jsQR from "jsqr";
@@ -158,4 +158,18 @@ export async function signInBuyer(context: BrowserContext, email: string) {
   await context.addCookies([...cookies.values()].filter((cookie) => cookie.value).map(({ name, value }) => ({
     name, value, url: "http://localhost:3000",
   })));
+}
+
+/** Compact dashboard: the desktop has no disclosure; at phone widths reveal the single card. */
+export async function openDashboardCard(card: Locator) {
+  await expect(card).toBeAttached();
+  let toggle = card.getByTestId("code-toggle");
+  if (!(await toggle.count())) toggle = card.page().getByTestId("code-card").filter({ has: card }).getByTestId("code-toggle");
+  if (await toggle.isVisible() && await toggle.getAttribute("aria-expanded") === "false") await toggle.click();
+}
+
+export async function openDashboardSearch(page: Page) {
+  await expect(page.getByTestId("code-results")).toBeAttached();
+  const toggle = page.getByTestId("search-toggle");
+  if (await toggle.isVisible() && await toggle.getAttribute("aria-expanded") === "false") await toggle.click();
 }

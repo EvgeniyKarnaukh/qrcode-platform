@@ -85,7 +85,7 @@ const copy = {
       items: [
         {
           q: "Como altero o destino depois de imprimir?",
-          a: "Inicie sessão com o email usado na compra. Em Os meus códigos escolha Alterar link, introduza um endereço HTTPS seguro e guarde. A atualização demora cerca de um minuto a chegar à rede; o código impresso continua o mesmo.",
+          a: "Inicie sessão com o email usado na compra. Em Os meus códigos abra o código e escolha Alterar link, introduza um endereço HTTPS seguro e guarde. A atualização demora cerca de um minuto a chegar à rede; o código impresso continua o mesmo.",
         },
         {
           q: "Posso contar as leituras?",

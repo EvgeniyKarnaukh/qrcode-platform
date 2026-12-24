@@ -43,7 +43,7 @@ const copy = {
       summary: "Wijzig de bestemming zonder de gedrukte QR-code te vervangen.",
       steps: [
         "Log in en zoek de permanente websitecode in Mijn codes.",
-        "Kies Link wijzigen, vul het nieuwe HTTPS-adres in en kies Opslaan.",
+        "Open de code. Kies Link wijzigen, vul het nieuwe HTTPS-adres in en kies Opslaan.",
         "Wacht ongeveer een minuut en scan dan de gedrukte code om de nieuwe bestemming te controleren.",
       ],
     },
@@ -52,7 +52,7 @@ const copy = {
       summary: "Werk de gegevens bij van een permanente code met contact, tekst of andere gehoste inhoud.",
       steps: [
         "Zoek in Mijn codes de permanente code met gehoste inhoud.",
-        "Kies Inhoud wijzigen en pas de velden aan die bij dit type horen.",
+        "Open de code. Kies Inhoud wijzigen en pas de velden aan die bij dit type horen.",
         "Sla op en test de oorspronkelijke code. De afbeelding blijft hetzelfde; iedereen die scant ziet de bijgewerkte inhoud.",
       ],
     },
@@ -62,7 +62,7 @@ const copy = {
       steps: [
         "Kies in de generator een kant-en-klare stijl of open Meer instellingen voor losse opties.",
         "Houd de code donker op een lichte achtergrond. Voeg alleen een logo of kader toe als het voorbeeld leesbaar blijft.",
-        "Kies voor een bestaande permanente code Ontwerp wijzigen in Mijn codes, pas het ontwerp aan, sla het op en download de nieuwe afbeelding.",
+        "Open een bestaande permanente code in Mijn codes, kies Ontwerp, pas het ontwerp aan, sla het op en download de nieuwe afbeelding.",
       ],
     },
     "download-qr-code": {
@@ -71,14 +71,14 @@ const copy = {
       steps: [
         "Vul het formulier van de generator in of open een gekochte code in Mijn codes.",
         "Kies PNG downloaden voor een afbeelding of SVG voor een schaalbaar ontwerp.",
-        "PDF en Afdrukken zijn er ook, in echte afdrukformaten. PDF bewaart alleen kleuren; gebruik SVG of Afdrukken voor vormen, logo en kader.",
+        "Open PDF en afdrukken op een gekochte code voor PDF en Afdrukken. PDF bewaart alleen kleuren; gebruik SVG of Afdrukken voor vormen, logo en kader.",
       ],
     },
     "print-qr-code": {
       title: "Een QR-code drukken",
       summary: "Maak een QR-code klaar voor een poster, tafelkaart of stickervel.",
       steps: [
-        "Kies in de gratis generator, of bij een code in Mijn codes, het Afdrukformaat (A4, A5, visitekaartje of stickers) en daarna PDF of Afdrukken.",
+        "Kies in de gratis generator, of na het openen van een code en PDF en afdrukken in Mijn codes, het afdrukformaat (A4, A5, visitekaartje of stickers) en daarna PDF of Afdrukken.",
         "Download voor een eigen drukontwerp de SVG of PNG en plaats die daarin.",
         "Houd de lege rand rond de code vrij, druk een proef op het echte formaat en scan die voordat je de oplage maakt.",
       ],
@@ -123,9 +123,9 @@ const copy = {
       title: "Een code vinden in het dashboard",
       summary: "Zoek en filter snel permanente codes, ook gearchiveerde.",
       steps: [
-        "Log in en open Mijn codes.",
+        "Log in, open Mijn codes en daarna Zoeken en filteren.",
         "Vul bij Codes zoeken een naam, korte code of bestemming in. De resultaten veranderen mee terwijl je typt.",
-        "Filter op map, tag of status; kies Filters wissen om terug te gaan naar de volledige lijst. Klap zo nodig Gearchiveerd uit.",
+        "Filter op map, tag of status; kies Wissen om terug te gaan naar de volledige lijst. Klap zo nodig Gearchiveerd uit.",
       ],
     },
     "organize-codes": {
@@ -134,14 +134,14 @@ const copy = {
       steps: [
         "Open Mijn codes en klap Mappen en tags beheren uit.",
         "Maak een map of tag. Gebruik Naam wijzigen of Verwijderen om bestaande labels te beheren.",
-        "Kies bij een code Code ordenen, selecteer hoogstens één map en zoveel tags als je wilt en kies Indeling opslaan. Een label verwijderen verwijdert geen codes.",
+        "Open de code, kies Map en tags, selecteer hoogstens één map en zoveel tags als je wilt en kies Opslaan. Een label verwijderen verwijdert geen codes.",
       ],
     },
     "archive-code": {
       title: "Een code archiveren of terugzetten",
       summary: "Verberg een code uit de lijst met actieve codes zonder hem te stoppen.",
       steps: [
-        "Zoek de code in Mijn codes en kies Archiveren.",
+        "Zoek en open de code in Mijn codes en kies Archiveren.",
         "De code blijft doorsturen. Je vindt hem in het onderdeel Gearchiveerd of met het statusfilter Gearchiveerd.",
         "Kies Terugzetten naar actief om hem weer in de lijst met actieve codes te zetten.",
       ],
@@ -150,9 +150,9 @@ const copy = {
       title: "Je codes en gegevens exporteren",
       summary: "Bewaar je eigen kopie van korte links, bestemmingen en bestellingen.",
       steps: [
-        "Log in en open Mijn codes. Scrol naar Je gegevens.",
-        "Kies CSV downloaden voor een spreadsheet of JSON downloaden voor codes en bestellingen.",
-        "Gebruik Alles downloaden als ZIP als je ook de afbeeldingen van je codes en de spreadsheet met links wilt.",
+        "Log in, open Mijn codes en klap Je gegevens uit.",
+        "Kies Codes, CSV voor een spreadsheet of Codes en bestellingen, JSON voor codes en bestellingen.",
+        "Gebruik Alles downloaden boven de codes als je ook de afbeeldingen en de spreadsheet met links in ZIP wilt.",
       ],
     },
     receipts: {
@@ -177,8 +177,8 @@ const copy = {
       title: "Een abonnement beheren of opzeggen",
       summary: "Wijzig je abonnement Business of Agency zonder je codes te verliezen.",
       steps: [
-        "Log in en ga in Mijn codes naar Abonnement.",
-        "Kies Abonnement beheren om het facturatieportaal te openen. Controleer de wijziging of opzegging en bevestig die daar.",
+        "Log in en zoek je abonnement in Mijn codes.",
+        "Kies Beheren naast je abonnement om het facturatieportaal te openen. Controleer de wijziging of opzegging en bevestig die daar.",
         "Zeg je op, dan blijven de extra functies beschikbaar tot het einde van de betaalde periode. Je bestaande codes en ongebruikte credits blijven van jou.",
       ],
     },

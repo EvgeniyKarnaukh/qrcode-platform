@@ -34,6 +34,8 @@ const analytics = {
   digestTurnOff: "Interrompi le email settimanali",
   digestTurnOn: "Inviami le email settimanali",
   cardScans: { one: "{count} scansione in 30 giorni", other: "{count} scansioni in 30 giorni" },
+  compactScans: { one: "{count} scansione", other: "{count} scansioni" },
+  compactScanPeriod: { one: "{count} in 30 giorni", other: "{count} in 30 giorni" },
   cardStats: "Scansioni",
   cardCountingOff: "Conteggio disattivato",
   unsubscribeTitle: "Email settimanali",

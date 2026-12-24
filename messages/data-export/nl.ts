@@ -1,4 +1,8 @@
 const nl = {
+  codesCsv: "Codes, CSV",
+  codesJson: "Codes, JSON",
+  ordersJson: "Codes en bestellingen, JSON",
+  scanHistoryCsv: "Scangeschiedenis, CSV",
   title: "Je gegevens",
   text: "Je codes zijn van jou. Download op elk moment al je codes, met de korte link en de bestemming, plus je bestellingen.",
   csv: "CSV downloaden",

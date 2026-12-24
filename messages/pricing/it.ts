@@ -124,6 +124,8 @@ const it = {
     confirming: "Verifica del tuo abbonamento…",
   },
   subscription: {
+    manageShort: "Gestisci",
+    dateLines: { renews: "{period}, prossimo rinnovo {date}", ends: "{period}, termina il {date}", periodEnd: "{period}, fine periodo di fatturazione il {date}" },
     title: "Abbonamento",
     plan: "Piano",
     period: "Periodo di fatturazione",

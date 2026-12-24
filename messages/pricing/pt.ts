@@ -124,6 +124,8 @@ const pt = {
     confirming: "A verificar a sua subscrição…",
   },
   subscription: {
+    manageShort: "Gerir",
+    dateLines: { renews: "{period}, próxima renovação {date}", ends: "{period}, termina em {date}", periodEnd: "{period}, período de faturação termina em {date}" },
     title: "Subscrição",
     plan: "Plano",
     period: "Período de faturação",

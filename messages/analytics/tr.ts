@@ -34,6 +34,8 @@ const tr = {
   digestTurnOff: "Haftalık e-postaları durdur",
   digestTurnOn: "Bana haftalık e-posta gönder",
   cardScans: { one: "30 günde {count} tarama", other: "30 günde {count} tarama" },
+  compactScans: { one: "{count} tarama", other: "{count} tarama" },
+  compactScanPeriod: { one: "30 günde {count}", other: "30 günde {count}" },
   cardStats: "Taramalar",
   cardCountingOff: "Sayım kapalı",
   unsubscribeTitle: "Haftalık e-postalar",

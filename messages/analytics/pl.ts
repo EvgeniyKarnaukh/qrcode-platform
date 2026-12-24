@@ -39,6 +39,8 @@ const pl = {
     many: "{count} skanów w ciągu 30 dni",
     other: "{count} skanu w ciągu 30 dni",
   },
+  compactScans: { one: "{count} skan", few: "{count} skany", many: "{count} skanów", other: "{count} skanu" },
+  compactScanPeriod: { one: "{count} w ciągu 30 dni", few: "{count} w ciągu 30 dni", many: "{count} w ciągu 30 dni", other: "{count} w ciągu 30 dni" },
   cardStats: "Skany",
   cardCountingOff: "Liczenie wyłączone",
   unsubscribeTitle: "Cotygodniowe e-maile",

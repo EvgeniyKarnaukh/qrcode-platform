@@ -1,6 +1,6 @@
 import { expect, test, type APIRequestContext, type Page } from "@playwright/test";
 import { createClient } from "@supabase/supabase-js";
-import { signInLinkFor, uniqueEmail } from "./helpers";
+import { openDashboardCard, openDashboardSearch, signInLinkFor, uniqueEmail } from "./helpers";
 
 const FAKE = "http://localhost:12111";
 
@@ -84,9 +84,12 @@ test("Agency manages clients, invites a viewer and enforces the selected account
   const clientId = detail.split("/").pop()!;
   await page.goto("/dashboard");
   const card = page.getByTestId(`code-details-${codeId}`);
+  await openDashboardCard(card);
+  await card.getByTestId("code-client-toggle").click();
   await card.getByTestId("assign-client").selectOption(clientId);
   await card.getByTestId("save-client-assignment").click();
   await expect(card.getByTestId("code-client")).toContainText("Cafe");
+  await openDashboardSearch(page);
   await page.getByTestId("filter-client").selectOption(clientId);
   await expect(page).toHaveURL(new RegExp(`client=${clientId}`));
   await expect(page.getByTestId("code-results")).toHaveAttribute("data-count", "1");
@@ -116,6 +119,7 @@ test("Agency manages clients, invites a viewer and enforces the selected account
   await expect(client.getByTestId("client-code-count")).toHaveText("Codes: 1");
 
   await page.goto("/dashboard");
+  await openDashboardCard(card);
   await card.getByTestId("transfer-code").click();
   const recipient = uniqueEmail("transfer-recipient");
   await card.getByTestId("transfer-email").fill(recipient);
@@ -161,6 +165,7 @@ test("Agency manages clients, invites a viewer and enforces the selected account
     await expect(viewer.getByTestId("invite-accept")).toBeVisible();
     await viewer.getByTestId("invite-accept").click();
     await expect(viewer.getByTestId("account-switcher")).toHaveValue(ownerId);
+    await openDashboardCard(viewer.getByTestId(`code-details-${codeId}`));
     await expect(viewer.getByTestId(`code-details-${codeId}`)).toBeVisible();
     expect(await viewer.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 
@@ -172,6 +177,7 @@ test("Agency manages clients, invites a viewer and enforces the selected account
     await viewer.getByTestId("account-switcher").selectOption(ownerId);
     await viewer.getByTestId("switch-account").click();
     const sharedCard = viewer.getByTestId(`code-details-${codeId}`);
+    await openDashboardCard(sharedCard);
     await expect(sharedCard).toBeVisible();
     await expect(viewer.getByTestId("credits-balance")).toHaveAttribute("data-balance", credits);
     await expect(viewer.getByTestId("buy-code-packs")).toHaveCount(0);
@@ -213,6 +219,7 @@ test("Agency manages clients, invites a viewer and enforces the selected account
     await member.getByTestId("change-member-role").click();
     await expect(member).toHaveAttribute("data-role", "editor");
     await viewer.goto("/dashboard");
+    await openDashboardCard(sharedCard);
     await expect(sharedCard.getByTestId("edit-code")).toBeVisible();
     await viewer.goto("/dashboard/team");
     await expect(viewer.getByTestId("invite-member-form")).toHaveCount(0);
