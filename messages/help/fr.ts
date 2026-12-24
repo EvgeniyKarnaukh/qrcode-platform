@@ -178,7 +178,7 @@ const copy = {
       summary: "Changez d’offre Business ou Agency sans perdre vos codes.",
       steps: [
         "Connectez-vous et allez à la section « Abonnement » dans « Mes codes ».",
-        "Choisissez « Gérer ou résilier » pour ouvrir le portail de facturation. Vérifiez-y le changement ou la résiliation, puis confirmez.",
+        "Choisissez « Gérer l’abonnement » pour ouvrir le portail de facturation. Vérifiez-y le changement ou la résiliation, puis confirmez.",
         "Si vous résiliez, les outils de l’offre restent disponibles jusqu’à la fin de la période payée. Vos codes et vos crédits non utilisés restent à vous.",
       ],
     },

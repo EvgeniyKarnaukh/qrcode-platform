@@ -178,7 +178,7 @@ const copy = {
       summary: "Zmień plan Business lub Agency bez utraty kodów.",
       steps: [
         "Zaloguj się i przejdź do części Abonament w sekcji Moje kody.",
-        "Wybierz Zarządzaj lub anuluj, aby otworzyć portal rozliczeń. Sprawdź i potwierdź tam zmianę lub anulowanie.",
+        "Wybierz Zarządzaj abonamentem, aby otworzyć portal rozliczeń. Sprawdź i potwierdź tam zmianę lub anulowanie.",
         "Po anulowaniu narzędzia planu działają do końca opłaconego okresu. Istniejące kody i niewykorzystane kredyty pozostają twoje.",
       ],
     },

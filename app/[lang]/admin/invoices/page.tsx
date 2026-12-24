@@ -5,7 +5,7 @@ import { invoiceBankDetails, listInvoices } from "@/modules/billing/server";
 import { format, formatPrice } from "@/modules/i18n";
 import { getMessages } from "@/modules/i18n/server";
 import invoiceMessages from "@/messages/admin-invoices";
-import { AdminPage, cardClass, Pager, pageNumber, tableClass } from "../_lib/frame";
+import { AdminPage, cardClass, Pager, pageNumber, tableClass, tableScrollClass } from "../_lib/frame";
 import { InvoiceForm } from "./invoice-form";
 import { InvoiceNotice } from "./notice";
 
@@ -48,7 +48,7 @@ export default function AdminInvoicesPage({ searchParams }: PageProps<"/[lang]/a
             {invoices.length === 0 ? (
               <p className="text-muted">{t.empty}</p>
             ) : (
-              <div className="overflow-x-auto rounded-card border border-line bg-surface">
+              <div className={tableScrollClass} role="region" aria-label={t.title} tabIndex={0} data-testid="admin-table">
                 <table className={tableClass}>
                   <thead>
                     <tr>
@@ -63,16 +63,16 @@ export default function AdminInvoicesPage({ searchParams }: PageProps<"/[lang]/a
                   </thead>
                   <tbody>
                     {invoices.map((i) => (
-                      <tr key={i.orderId}>
+                      <tr key={i.orderId} data-testid={`admin-row-${i.orderId}`}>
                         <td className="whitespace-nowrap">
-                          <Link href={`/admin/invoices/${i.orderId}`} className="font-mono">
+                          <Link href={`/admin/invoices/${i.orderId}`} className="font-mono whitespace-nowrap" data-testid="admin-link">
                             {i.number}
                           </Link>
                         </td>
                         <td className="whitespace-nowrap">{dublinDate(new Date(i.issuedAt))}</td>
                         <td>
                           {i.buyer.name}
-                          <span className="block text-sm break-all text-muted">{i.buyer.email}</span>
+                          <span className="block whitespace-nowrap text-sm text-muted" data-testid="admin-invoice-email">{i.buyer.email}</span>
                         </td>
                         <td className="tabular-nums">{i.codes}</td>
                         <td className="whitespace-nowrap tabular-nums">{formatPrice("en", i.total, i.currency.toUpperCase())}</td>

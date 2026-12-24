@@ -114,6 +114,7 @@ const tr = {
     },
   },
   done: {
+    promise: "İptal etmek bir kodu asla durdurmaz. Kullanılmayan krediler sizin kalır. Yalnızca plan araçları durur.",
     title: "Plan bilgileriniz",
     processingTitle: "Planınız hâlâ işleniyor",
     processingBody: "Tekrar kontrol etmek için sayfayı bir dakika sonra yenileyin. Ödemeyi tamamlamadıysanız fiyatlar sayfasına dönün.",
@@ -136,10 +137,9 @@ const tr = {
     ends: "Bitiş",
     periodEnd: "Faturalama dönemi sonu",
     dateUnavailable: "Henüz mevcut değil",
-    manage: "Yönet veya iptal et",
+    manage: "Aboneliği yönetin",
     opening: "Faturalama portalı açılıyor…",
     pastDue: "Son ödemeniz gerçekleşmedi. Faturalama portalında kartınızı güncelleyin.",
-    promise: "İptal etmek bir kodu asla durdurmaz. Kullanılmayan krediler sizin kalır. Yalnızca plan araçları durur.",
     statuses: {
       active: "Etkin",
       trialing: "Deneme süresi",

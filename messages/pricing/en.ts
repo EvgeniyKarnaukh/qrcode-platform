@@ -115,6 +115,7 @@ const en = {
     }
   },
   done: {
+    "promise": "Cancelling never stops a code. Your unused credits stay yours; only plan tools stop.",
     "title": "Your subscription details",
     "processingTitle": "Your subscription is still processing",
     "processingBody": "Refresh in a minute to check again. If you did not complete payment, return to pricing.",
@@ -137,10 +138,9 @@ const en = {
     "ends": "Ends on",
     "periodEnd": "Billing period end",
     "dateUnavailable": "Not available yet",
-    "manage": "Manage or cancel",
+    "manage": "Manage subscription",
     "opening": "Opening billing portal…",
     "pastDue": "Your latest payment has not gone through. Update your payment card in the billing portal.",
-    "promise": "Cancelling never stops a code. Your unused credits stay yours; only plan tools stop.",
     "statuses": {
       "active": "Active",
       "trialing": "Trial",

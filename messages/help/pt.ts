@@ -178,7 +178,7 @@ const copy = {
       summary: "Altere o seu plano Business ou Agency sem perder os seus códigos.",
       steps: [
         "Inicie sessão e encontre Subscrição em Os meus códigos.",
-        "Escolha Gerir ou cancelar para abrir o portal de faturação. Reveja a alteração ou o cancelamento e confirme aí.",
+        "Escolha Gerir subscrição para abrir o portal de faturação. Reveja a alteração ou o cancelamento e confirme aí.",
         "Se cancelar, as ferramentas do plano continuam disponíveis até ao fim do período pago. Os seus códigos e os créditos não usados continuam a ser seus.",
       ],
     },

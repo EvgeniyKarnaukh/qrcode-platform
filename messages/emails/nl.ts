@@ -77,7 +77,7 @@ const nl = {
     dateLabel: "Datum van afschrijving",
     periods: { monthly: "maandelijks", yearly: "jaarlijks" },
     plans: { business: "Business", agency: "Agency" },
-    cta: "Beheren of opzeggen",
+    cta: "Abonnement beheren",
   },
   auth: {
     magicLinkSubject: "Je inloglink voor Lifetime QR Code",

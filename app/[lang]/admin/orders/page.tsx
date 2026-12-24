@@ -3,7 +3,7 @@ import Link from "next/link";
 import { INVOICE_SKU } from "@/modules/billing";
 import { listOrdersForAdmin, type AdminOrder } from "@/modules/billing/server";
 import { format, formatPrice } from "@/modules/i18n";
-import { AdminPage, fieldClass, formatWhen, Pager, pageNumber, searchValue, smallButton, tableClass } from "../_lib/frame";
+import { AdminPage, fieldClass, formatWhen, Pager, pageNumber, searchValue, smallButton, tableClass, tableScrollClass } from "../_lib/frame";
 
 export function generateMetadata() {
   return seoMetadata("/admin/orders");
@@ -45,7 +45,7 @@ export default function AdminOrdersPage({ searchParams }: PageProps<"/[lang]/adm
             {orders.length === 0 ? (
               <p className="text-muted">{o.empty}</p>
             ) : (
-              <div className="overflow-x-auto rounded-card border border-line bg-surface">
+              <div className={tableScrollClass} role="region" aria-label={o.title} tabIndex={0} data-testid="admin-table">
                 <table className={tableClass}>
                   <thead>
                     <tr>
@@ -58,14 +58,14 @@ export default function AdminOrdersPage({ searchParams }: PageProps<"/[lang]/adm
                   </thead>
                   <tbody>
                     {orders.map((order) => (
-                      <tr key={order.id}>
+                      <tr key={order.id} data-testid={`admin-row-${order.id}`}>
                         <td className="whitespace-nowrap">{formatWhen(order.createdAt)}</td>
-                        <td className="break-all">{order.email ?? "—"}</td>
-                        <td>
+                        <td className="whitespace-nowrap" data-testid="admin-email">{order.email ?? "—"}</td>
+                        <td className="whitespace-nowrap" data-testid="admin-link-cell">
                           {order.codeId ? (
-                            <Link href={`/admin/codes/${order.codeId}`}>{order.sku}</Link>
+                            <Link href={`/admin/codes/${order.codeId}`} data-testid="admin-link">{order.sku}</Link>
                           ) : order.sku === INVOICE_SKU ? (
-                            <Link href={`/admin/invoices/${order.id}`}>{order.sku}</Link>
+                            <Link href={`/admin/invoices/${order.id}`} data-testid="admin-link">{order.sku}</Link>
                           ) : (
                             order.sku
                           )} ×{order.quantity}
@@ -73,7 +73,7 @@ export default function AdminOrdersPage({ searchParams }: PageProps<"/[lang]/adm
                         <td className="whitespace-nowrap">
                           {order.amountTotal != null ? formatPrice("en", order.amountTotal, (order.currency ?? "eur").toUpperCase()) : "—"}
                         </td>
-                        <td>
+                        <td className="whitespace-nowrap" data-testid="admin-order-status">
                           {o.statuses[order.status]} <span className="text-sm text-muted">· {order.livemode ? o.live : o.test}</span>
                         </td>
                       </tr>

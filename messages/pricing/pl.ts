@@ -116,6 +116,7 @@ const pl = {
     },
   },
   done: {
+    promise: "Anulowanie nigdy nie zatrzymuje kodu. Niewykorzystane kredyty pozostają twoje. Kończą się tylko narzędzia planu.",
     title: "Szczegóły twojego planu",
     processingTitle: "Twój plan jest jeszcze przetwarzany",
     processingBody: "Odśwież stronę za minutę, aby sprawdzić ponownie. Jeśli płatność nie została dokończona, wróć do cennika.",
@@ -138,10 +139,9 @@ const pl = {
     ends: "Kończy się",
     periodEnd: "Koniec okresu rozliczeniowego",
     dateUnavailable: "Jeszcze niedostępne",
-    manage: "Zarządzaj lub anuluj",
+    manage: "Zarządzaj abonamentem",
     opening: "Otwieranie portalu rozliczeń…",
     pastDue: "Ostatnia płatność nie powiodła się. Zaktualizuj kartę w portalu rozliczeń.",
-    promise: "Anulowanie nigdy nie zatrzymuje kodu. Niewykorzystane kredyty pozostają twoje. Kończą się tylko narzędzia planu.",
     statuses: {
       active: "Aktywny",
       trialing: "Okres próbny",

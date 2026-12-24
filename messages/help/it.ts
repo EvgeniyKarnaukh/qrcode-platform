@@ -178,7 +178,7 @@ const copy = {
       summary: "Cambia il piano Business o Agency senza perdere i tuoi codici.",
       steps: [
         "Accedi e trova Abbonamento in I miei codici.",
-        "Scegli Gestisci o disdici per aprire il portale di fatturazione. Controlla la modifica o la disdetta e confermala lì.",
+        "Scegli Gestisci abbonamento per aprire il portale di fatturazione. Controlla la modifica o la disdetta e confermala lì.",
         "Se disdici, gli strumenti del piano restano disponibili fino alla fine del periodo pagato. I tuoi codici e i crediti non usati restano tuoi.",
       ],
     },

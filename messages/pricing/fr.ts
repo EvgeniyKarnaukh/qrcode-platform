@@ -114,6 +114,7 @@ const fr = {
     },
   },
   done: {
+    promise: "Une résiliation n’arrête jamais un code. Vous gardez vos crédits non utilisés ; seuls les outils de l’offre s’arrêtent.",
     title: "Détails de votre abonnement",
     processingTitle: "Votre abonnement est encore en cours de traitement",
     processingBody: "Actualisez la page dans une minute pour vérifier. Si vous n’avez pas terminé le paiement, retournez aux tarifs.",
@@ -136,10 +137,9 @@ const fr = {
     ends: "Se termine le",
     periodEnd: "Fin de la période de facturation",
     dateUnavailable: "Pas encore disponible",
-    manage: "Gérer ou résilier",
+    manage: "Gérer l’abonnement",
     opening: "Ouverture du portail de facturation…",
     pastDue: "Votre dernier paiement a échoué. Mettez à jour votre carte dans le portail de facturation.",
-    promise: "Une résiliation n’arrête jamais un code. Vous gardez vos crédits non utilisés ; seuls les outils de l’offre s’arrêtent.",
     statuses: {
       active: "Actif",
       trialing: "Période d’essai",

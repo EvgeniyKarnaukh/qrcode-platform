@@ -77,7 +77,7 @@ const de = {
     dateLabel: "Abbuchung am",
     periods: { monthly: "monatlich", yearly: "jährlich" },
     plans: { business: "Business", agency: "Agency" },
-    cta: "Verwalten oder kündigen",
+    cta: "Abonnement verwalten",
   },
   auth: {
     magicLinkSubject: "Ihr Anmeldelink für Lifetime QR Code",

@@ -114,6 +114,7 @@ const pt = {
     },
   },
   done: {
+    promise: "O cancelamento nunca desativa um código. Os créditos não usados continuam a ser seus; só param as ferramentas do plano.",
     title: "Os detalhes da sua subscrição",
     processingTitle: "A sua subscrição ainda está a ser processada",
     processingBody: "Atualize a página dentro de um minuto para verificar de novo. Se não concluiu o pagamento, volte aos preços.",
@@ -136,10 +137,9 @@ const pt = {
     ends: "Termina em",
     periodEnd: "Fim do período de faturação",
     dateUnavailable: "Ainda não disponível",
-    manage: "Gerir ou cancelar",
+    manage: "Gerir subscrição",
     opening: "A abrir o portal de faturação…",
     pastDue: "O seu último pagamento não foi concluído. Atualize o cartão no portal de faturação.",
-    promise: "O cancelamento nunca desativa um código. Os créditos não usados continuam a ser seus; só param as ferramentas do plano.",
     statuses: {
       active: "Ativa",
       trialing: "Em período de teste",

@@ -28,7 +28,6 @@ export function SubscriptionCard({ sub, name, t, locale, action }: {
         <div><dt className="text-sm text-muted">{t[dateKey]}</dt><dd>{sub.currentPeriodEnd ? formatDate(locale, sub.currentPeriodEnd) : t.dateUnavailable}</dd></div>
       </dl>
       {sub.status === "past_due" && <p className="rounded-control bg-alert-soft p-3 text-ink" role="status" data-testid="subscription-past-due">{t.pastDue}</p>}
-      <p className="text-sm text-muted">{t.promise}</p>
       <form action={submit} className="flex flex-col items-start gap-2">
         <button type="submit" data-testid="manage-subscription" disabled={pending} className={buttonSecondary}>
           {pending ? t.opening : t.manage}

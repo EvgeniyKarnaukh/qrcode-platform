@@ -114,6 +114,7 @@ const it = {
     },
   },
   done: {
+    promise: "La disdetta non ferma mai un codice. I crediti non usati restano tuoi; si fermano solo gli strumenti del piano.",
     title: "I dettagli del tuo abbonamento",
     processingTitle: "Il tuo abbonamento è ancora in elaborazione",
     processingBody: "Ricarica la pagina tra un minuto per controllare di nuovo. Se non hai completato il pagamento, torna ai prezzi.",
@@ -136,10 +137,9 @@ const it = {
     ends: "Termina il",
     periodEnd: "Fine del periodo di fatturazione",
     dateUnavailable: "Non ancora disponibile",
-    manage: "Gestisci o disdici",
+    manage: "Gestisci abbonamento",
     opening: "Apertura del portale di fatturazione…",
     pastDue: "Il tuo ultimo pagamento non è andato a buon fine. Aggiorna la carta nel portale di fatturazione.",
-    promise: "La disdetta non ferma mai un codice. I crediti non usati restano tuoi; si fermano solo gli strumenti del piano.",
     statuses: {
       active: "Attivo",
       trialing: "In prova",

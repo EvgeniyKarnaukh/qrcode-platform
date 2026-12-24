@@ -178,7 +178,7 @@ const copy = {
       summary: "Ändern Sie Business oder Agency, ohne Ihre Codes zu verlieren.",
       steps: [
         "Melden Sie sich an und gehen Sie unter „Meine Codes“ zum Bereich „Abonnement“.",
-        "Wählen Sie „Verwalten oder kündigen“, um das Abrechnungsportal zu öffnen. Prüfen und bestätigen Sie dort die Änderung oder Kündigung.",
+        "Wählen Sie „Abonnement verwalten“, um das Abrechnungsportal zu öffnen. Prüfen und bestätigen Sie dort die Änderung oder Kündigung.",
         "Nach einer Kündigung bleiben die Werkzeuge des Tarifs bis zum Ende des bezahlten Zeitraums verfügbar. Ihre Codes und Ihr ungenutztes Guthaben behalten Sie.",
       ],
     },

@@ -77,7 +77,7 @@ const it = {
     dateLabel: "Data dell’addebito",
     periods: { monthly: "mensile", yearly: "annuale" },
     plans: { business: "Business", agency: "Agency" },
-    cta: "Gestisci o disdici",
+    cta: "Gestisci abbonamento",
   },
   auth: {
     magicLinkSubject: "Il tuo link di accesso a Lifetime QR Code",
