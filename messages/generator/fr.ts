@@ -1,6 +1,6 @@
 const fr = {
   defaultHeading: "Générateur de QR codes gratuit. Des codes qui fonctionnent toujours.",
-  defaultIntro: "Créez-en un gratuitement en quelques secondes. Payez une seule fois pour pouvoir changer le lien plus tard et voir les scans. Sans abonnement.",
+  defaultIntro: "Créez un code gratuit dans votre navigateur. Payez une fois pour modifier le lien plus tard et voir les scans. Sans abonnement.",
   kindLegend: "Que doit ouvrir le code ?",
   kinds: {
     website: "Site web",

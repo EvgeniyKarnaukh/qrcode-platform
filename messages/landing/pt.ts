@@ -106,9 +106,9 @@ const pt = {
       nav: "Contacto (vCard)",
       title: "Código QR vCard para cartões de visita, grátis",
       description:
-        "Coloque os seus contactos num código QR vCard grátis. Uma leitura guarda nome, telefone, email e site no telemóvel. Sem registo, PDF para impressão.",
+        "Crie um código vCard gratuito com os seus contactos. Um telemóvel compatível oferece a opção de os guardar. Sem inscrição; PDF para impressão.",
       h1: "Gerador gratuito de códigos QR vCard",
-      intro: "Uma leitura guarda o seu nome, número, email e site diretamente nos contactos do telemóvel.",
+      intro: "Um telemóvel compatível oferece a opção de guardar os seus contactos após a leitura, sem os voltar a escrever.",
       steps: [
         "Preencha os dados que quer que as pessoas guardem. Deixe o resto vazio.",
         "Leia a pré-visualização: o telemóvel deve propor a criação de um novo contacto.",
@@ -155,7 +155,7 @@ const pt = {
       ],
       sections: [
         {
-          heading: "Com uma mensagem já escrita é mais fácil começar",
+          heading: "Comece com uma mensagem pré-preenchida",
           paragraphs: [
             "Muitas pessoas não sabem o que escrever primeiro. Uma mensagem curta e pronta, como um pedido de reserva ou uma pergunta sobre um produto, põe a conversa em andamento. A pessoa pode sempre editá-la antes de enviar.",
           ],
@@ -163,7 +163,7 @@ const pt = {
         {
           heading: "Funciona com o WhatsApp Business",
           paragraphs: [
-            "O código usa o link wa.me do próprio WhatsApp, por isso funciona com contas pessoais e Business em qualquer telemóvel com WhatsApp.",
+            "O código usa o link wa.me do WhatsApp para contas pessoais e Business. Teste-o num telemóvel com WhatsApp.",
           ],
         },
       ],
@@ -209,7 +209,7 @@ const pt = {
       faq: [
         {
           q: "Quanto texto cabe num código QR?",
-          a: "Até cerca de 2300 caracteres latinos, mas acima de algumas centenas o código fica denso. Para conteúdos longos, use antes um link para uma página.",
+          a: "Até cerca de 2300 bytes com correção M padrão (menos com logótipo; um carácter pode ocupar vários bytes). Teste o seu código. Para textos longos, use um link para uma página.",
         },
         {
           q: "O telemóvel precisa de internet?",
@@ -268,14 +268,14 @@ const pt = {
         {
           heading: "Bom para locais onde as pessoas têm pressa",
           paragraphs: [
-            "É fácil ler mal um número numa carrinha ou num letreiro Arrenda-se. Um código acerta sempre, e continua a ser a pessoa a decidir quando carrega em Ligar.",
+            "Um código telefónico preenche o número introduzido. A pessoa decide quando ligar; teste o número antes da impressão.",
           ],
         },
       ],
       faq: [
         {
           q: "Liga logo?",
-          a: "Não. Os telemóveis mostram sempre primeiro o número e esperam que a pessoa carregue em Ligar.",
+          a: "Num telemóvel compatível abre o marcador com o número; a pessoa escolhe se liga.",
         },
         {
           q: "Posso usar um número fixo?",
@@ -301,7 +301,7 @@ const pt = {
         {
           heading: "Palavras-chave sem erros",
           paragraphs: [
-            "As campanhas de SMS dependem de as pessoas escreverem a palavra-chave exata. Um código escreve-a por elas, por isso perdem-se menos mensagens.",
+            "Um código pode preencher a palavra-chave exata sem a pessoa ter de a escrever.",
           ],
         },
       ],
@@ -334,13 +334,13 @@ const pt = {
         {
           heading: "Porquê um link de mapa e não geo:",
           paragraphs: [
-            "Alguns geradores escrevem um código geo:. As câmaras do iPhone não os abrem. Nós escrevemos antes um link normal do Google Maps, que abre um mapa em qualquer telemóvel, na aplicação Maps ou no navegador.",
+            "O gerador utiliza um link web do Google Maps com as suas coordenadas, que pode abrir na aplicação ou no navegador em dispositivos compatíveis.",
           ],
         },
         {
-          heading: "Melhor do que uma morada",
+          heading: "Escolha um ponto no mapa",
           paragraphs: [
-            "Uma morada leva ao meio de um edifício. As coordenadas levam à porta, ao cais de carga ou ao portão que escolher, com uma precisão de cerca de 10 cm.",
+            "As coordenadas permitem escolher uma porta, cais ou portão. A precisão depende das coordenadas inseridas e do mapa; teste o marcador antes de imprimir.",
           ],
         },
       ],
@@ -371,10 +371,10 @@ const pt = {
       ],
       sections: [
         {
-          heading: "O problema da maioria dos códigos QR dinâmicos",
+          heading: "O que acontece quando os pagamentos terminam?",
           paragraphs: [
-            "Muitos serviços vendem códigos dinâmicos por subscrição e desligam-nos quando deixa de pagar. O código já está impresso em ementas, caixas ou letreiros, por isso só lhe resta pagar ou voltar a imprimir.",
-            "Os nossos códigos permanentes são um pagamento único. Arquivar um código ou terminar um plano nunca o desativa. Escrevemo-lo nos nossos termos, e a regra é garantida por testes automáticos no nosso código.",
+            "Antes de imprimir um código por subscrição, verifique o que acontece se deixar de pagar. Se o redirecionamento for desativado, poderá ter de renovar ou reimprimir.",
+            "Os nossos códigos permanentes são um pagamento único. Arquivar um código ou terminar um plano nunca o desativa. Escrevemo-lo nos nossos termos, e a regra é garantida por testes automáticos no nosso código. Só o abuso, um reembolso total ou uma contestação do pagamento podem interromper um código pago.",
           ],
         },
         {
@@ -417,7 +417,7 @@ const pt = {
         {
           heading: "As ementas mudam. Os cartões de mesa não deviam.",
           paragraphs: [
-            "Pratos da época, novos preços e novos links de PDF tornam inúteis os códigos gratuitos das ementas. Com um código permanente, aponta o mesmo cartão impresso para a nova ementa em poucos segundos.",
+            "Se o endereço do menu mudar, um código estático continua a abrir o anterior. Com um código permanente pode atualizar o destino sem substituir o cartão de mesa.",
           ],
         },
         {
@@ -446,7 +446,7 @@ const pt = {
       description:
         "Adicione um código QR ao cartão de visita para guardarem os seus dados com uma leitura. vCard grátis, PDF pronto a imprimir, sem registo.",
       h1: "Código QR para o seu cartão de visita",
-      intro: "As pessoas leem o cartão e os seus dados ficam nos contactos delas. Sem copiar, sem erros.",
+      intro: "Um telemóvel compatível oferece a opção de guardar os seus contactos após a leitura, sem os voltar a escrever.",
       steps: [
         "Preencha os dados que quer que fiquem guardados.",
         "Em Formato de impressão escolha Cartão de visita e descarregue o PDF ou o SVG.",
@@ -462,7 +462,7 @@ const pt = {
         {
           heading: "Tamanho no cartão",
           paragraphs: [
-            "Para um código de contacto com quatro campos, 2 cm é o mínimo prático. O nosso formato de cartão de visita usa 3,5 cm, para se ler depressa com qualquer luz.",
+            "O nosso formato de cartão de visita usa um código de 3,5 cm. A leitura depende dos dados, impressão e luz; teste uma amostra no tamanho final.",
           ],
         },
       ],
@@ -477,7 +477,7 @@ const pt = {
       kind: "website",
       group: "use",
       nav: "Avaliações Google",
-      title: "Código QR para obter mais avaliações Google",
+      title: "Código QR para avaliações Google: abra o formulário de avaliação",
       description:
         "Crie um código QR que abre o seu formulário de avaliação Google. Coloque-o em recibos, mesas e no balcão. Grátis, sem registo, PDF para impressão.",
       h1: "Código QR para avaliações Google",
@@ -518,7 +518,7 @@ const pt = {
       nav: "Embalagens e rótulos",
       title: "Código QR para embalagens e rótulos que duram",
       description:
-        "Códigos QR para embalagens que funcionam durante toda a vida do produto. Altere o link quando quiser, um pagamento, nunca desligados. Pacotes de 10 e 50.",
+        "Códigos QR para embalagens: altere o link após imprimir, um só pagamento. Só são desativados por abuso, reembolso total ou contestação do pagamento. Packs de 10 e 50.",
       h1: "Códigos QR para embalagens e rótulos",
       intro: "Uma caixa pode ficar anos numa prateleira. O código impresso nela tem de funcionar durante o mesmo tempo.",
       steps: [
@@ -530,8 +530,8 @@ const pt = {
         {
           heading: "Porque é que as embalagens precisam de códigos permanentes",
           paragraphs: [
-            "Os sites são redesenhados e as páginas mudam de sítio. Um código gratuito leva então a uma página de erro em cada caixa que ainda está nas lojas e nas casas. Um código permanente pode ser apontado para a nova página em segundos.",
-            "Nunca desligamos um código pago, mesmo que deixe de nos pagar. Essa promessa está nos nossos termos.",
+            "Se um endereço web mudar, um código estático continua a abrir o anterior. Com um código permanente pode atualizar o destino sem substituir a etiqueta.",
+            "Um código pago continua a funcionar mesmo que deixe de nos pagar. Só o abuso, um reembolso total ou uma contestação do pagamento podem interrompê-lo, como explicam os nossos termos.",
           ],
         },
         {

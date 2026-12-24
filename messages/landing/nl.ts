@@ -106,9 +106,9 @@ const nl = {
       nav: "Contactkaart (vCard)",
       title: "vCard-QR-code maken voor je visitekaartje, gratis",
       description:
-        "Zet je contactgegevens in een gratis vCard-QR-code. Eén scan bewaart je naam, telefoon, e-mail en website in de contacten. Zonder registratie, met PDF.",
+        "Maak een gratis vCard-code met uw contactgegevens. Een compatibele telefoon biedt aan ze op te slaan. Geen registratie; PDF om te drukken.",
       h1: "Gratis generator voor vCard-QR-codes",
-      intro: "Eén scan bewaart je naam, nummer, e-mail en website direct in de contacten van de telefoon.",
+      intro: "Een compatibele telefoon biedt na het scannen aan uw contactgegevens op te slaan, zonder overtypen.",
       steps: [
         "Vul de gegevens in die mensen moeten bewaren. Laat de rest leeg.",
         "Scan het voorbeeld: je telefoon hoort aan te bieden een nieuw contact te maken.",
@@ -155,7 +155,7 @@ const nl = {
       ],
       sections: [
         {
-          heading: "Een klaargezet bericht levert meer reacties op",
+          heading: "Begin met een vooraf ingevuld bericht",
           paragraphs: [
             "Mensen weten zelden wat ze als eerste moeten schrijven. Een kort klaargezet bericht, zoals een reserveringsaanvraag of een vraag over een product, brengt het gesprek op gang. Ze kunnen het nog aanpassen voordat ze het versturen.",
           ],
@@ -163,7 +163,7 @@ const nl = {
         {
           heading: "Werkt met WhatsApp Business",
           paragraphs: [
-            "De code gebruikt de eigen wa.me-link van WhatsApp en werkt dus met persoonlijke en Business-accounts op elke telefoon met WhatsApp.",
+            "De code gebruikt de wa.me-link van WhatsApp voor persoonlijke en Business-accounts. Test hem op een telefoon met WhatsApp.",
           ],
         },
       ],
@@ -209,7 +209,7 @@ const nl = {
       faq: [
         {
           q: "Hoeveel tekst past er in een QR-code?",
-          a: "Tot ongeveer 2.300 tekens in Latijns schrift, maar meer dan een paar honderd geeft een dichte code. Link voor lange inhoud liever naar een pagina.",
+          a: "Tot circa 2.300 bytes bij standaard foutcorrectie M (minder met een logo; één teken kan meerdere bytes gebruiken). Test uw code. Gebruik voor lange tekst een link naar een pagina.",
         },
         {
           q: "Heeft de telefoon internet nodig?",
@@ -268,14 +268,14 @@ const nl = {
         {
           heading: "Handig op plekken waar mensen haast hebben",
           paragraphs: [
-            "Een nummer op een busje of een bord Te huur is snel verkeerd gelezen. Met een telefooncode klopt het elke keer, en de persoon beslist nog steeds zelf wanneer die op Bel tikt.",
+            "Een telefooncode vult het ingevoerde nummer in. De persoon kiest wanneer te bellen; test het nummer vóór het drukken.",
           ],
         },
       ],
       faq: [
         {
           q: "Belt hij meteen?",
-          a: "Nee. Telefoons tonen altijd eerst het nummer en wachten tot de persoon op Bel tikt.",
+          a: "Op een compatibele telefoon opent de kiezer met het nummer; de persoon kiest of hij belt.",
         },
         {
           q: "Kan ik een vast nummer gebruiken?",
@@ -301,7 +301,7 @@ const nl = {
         {
           heading: "Trefwoorden zonder typefouten",
           paragraphs: [
-            "Sms-acties werken alleen als mensen het exacte trefwoord typen. Een code vult het voor ze in, zodat er minder berichten verloren gaan.",
+            "Een code kan het exacte trefwoord vooraf invullen, zodat de persoon het niet hoeft te typen.",
           ],
         },
       ],
@@ -334,13 +334,13 @@ const nl = {
         {
           heading: "Waarom een kaartlink en geen geo:",
           paragraphs: [
-            "Sommige generators maken een geo:-code. De camera van een iPhone opent die niet. Wij gebruiken een standaardlink van Google Maps, die op elke telefoon een kaart opent, in de Maps-app of in de browser.",
+            "De generator gebruikt een Google Maps-weblink met uw coördinaten, die op compatibele apparaten in de app of browser kan openen.",
           ],
         },
         {
-          heading: "Beter dan een straatadres",
+          heading: "Kies een punt op de kaart",
           paragraphs: [
-            "Adressen leiden naar het midden van een gebouw. Coördinaten leiden naar de deur, het laadperron of de poort die jij kiest, tot op ongeveer 10 cm nauwkeurig.",
+            "Met coördinaten kiest u een deur, laadperron of poort. De nauwkeurigheid hangt af van uw coördinaten en de kaart; test de markering vóór het drukken.",
           ],
         },
       ],
@@ -371,10 +371,10 @@ const nl = {
       ],
       sections: [
         {
-          heading: "Het probleem met de meeste dynamische QR-codes",
+          heading: "Wat gebeurt er als betalingen stoppen?",
           paragraphs: [
-            "Veel diensten verkopen dynamische codes met een abonnement en zetten ze uit zodra je niet meer betaalt. De code staat dan al op menukaarten, dozen of borden, dus je zit vast aan betalen of opnieuw drukken.",
-            "Onze permanente codes betaal je één keer. Een code archiveren of een abonnement beëindigen stopt hem nooit. Dat staat in onze voorwaarden, en geautomatiseerde tests in onze code bewaken de regel.",
+            "Controleer vóór het drukken van een abonnementscode wat er gebeurt als betalingen stoppen. Als de omleiding wordt uitgeschakeld, moet u mogelijk verlengen of opnieuw drukken.",
+            "Onze permanente codes betaal je één keer. Een code archiveren of een abonnement beëindigen stopt hem nooit. Dat staat in onze voorwaarden, en geautomatiseerde tests in onze code bewaken de regel. Alleen misbruik, volledige terugbetaling of een betalingsgeschil kunnen een betaalde code stoppen.",
           ],
         },
         {
@@ -417,7 +417,7 @@ const nl = {
         {
           heading: "Menu’s veranderen. Tafelkaarten hoeven dat niet.",
           paragraphs: [
-            "Seizoensgerechten, nieuwe prijzen en nieuwe PDF-links maken gratis menucodes onbruikbaar. Met een permanente code laat je dezelfde gedrukte kaart in een paar seconden naar het nieuwe menu verwijzen.",
+            "Als het menuadres verandert, opent een statische code nog het oude adres. Met een permanente code wijzigt u de bestemming zonder het tafelkaartje te vervangen.",
           ],
         },
         {
@@ -446,7 +446,7 @@ const nl = {
       description:
         "Zet een QR-code op je visitekaartje, zodat mensen je gegevens met één scan bewaren. Gratis vCard-code, drukklare PDF, zonder registratie.",
       h1: "QR-code voor je visitekaartje",
-      intro: "Mensen scannen het kaartje en je gegevens staan in hun contacten. Niets overtypen, geen typefouten.",
+      intro: "Een compatibele telefoon biedt na het scannen aan uw contactgegevens op te slaan, zonder overtypen.",
       steps: [
         "Vul de gegevens in die bewaard moeten worden.",
         "Kies Visitekaartje bij Afdrukformaat en download de PDF of SVG.",
@@ -462,7 +462,7 @@ const nl = {
         {
           heading: "Formaat op het kaartje",
           paragraphs: [
-            "2 cm is in de praktijk het minimum voor een contactcode met vier velden. Ons formaat voor visitekaartjes gebruikt 3,5 cm, zodat de code bij elk licht snel scant.",
+            "Onze visitekaartindeling gebruikt een code van 3,5 cm. Leesbaarheid hangt af van gegevens, druk en licht; test een exemplaar op het uiteindelijke formaat.",
           ],
         },
       ],
@@ -477,7 +477,7 @@ const nl = {
       kind: "website",
       group: "use",
       nav: "Google-reviews",
-      title: "QR-code voor Google-reviews: krijg meer reviews",
+      title: "QR-code voor Google-reviews: open het beoordelingsformulier",
       description:
         "Maak een QR-code die je Google-reviewformulier met één scan opent. Zet hem op bonnen, tafels en de balie. Gratis, zonder registratie, drukklare PDF.",
       h1: "QR-code voor Google-reviews",
@@ -518,7 +518,7 @@ const nl = {
       nav: "Verpakkingen en etiketten",
       title: "QR-code voor verpakkingen die jaren meegaan",
       description:
-        "QR-codes voor verpakkingen die zolang werken als je product in het schap ligt. Wijzig de link wanneer je wilt, betaal één keer. Pakketten van 10 en 50.",
+        "QR-codes voor verpakkingen: wijzig de link na het drukken, betaal één keer. Codes stoppen alleen bij misbruik, volledige terugbetaling of een betalingsgeschil. Pakketten van 10 en 50.",
       h1: "QR-codes voor verpakkingen en etiketten",
       intro: "Een doos kan jaren in een schap staan. De code erop moet net zo lang werken.",
       steps: [
@@ -530,8 +530,8 @@ const nl = {
         {
           heading: "Waarom verpakkingen permanente codes nodig hebben",
           paragraphs: [
-            "Websites worden vernieuwd en pagina’s verhuizen. Een gratis code leidt dan naar een foutpagina op elke doos die nog in winkels en huizen staat. Een permanente code laat je in een paar seconden naar de nieuwe pagina verwijzen.",
-            "We zetten een betaalde code nooit uit, ook niet als je ons niet meer betaalt. Die belofte staat in onze voorwaarden.",
+            "Als een webadres verandert, opent een statische code nog het oude adres. Met een permanente code wijzigt u de bestemming zonder het etiket te vervangen.",
+            "Een betaalde code blijft werken, ook als u ons niets meer betaalt. Alleen misbruik, volledige terugbetaling of een betalingsgeschil kunnen hem stoppen, zoals onze voorwaarden uitleggen.",
           ],
         },
         {

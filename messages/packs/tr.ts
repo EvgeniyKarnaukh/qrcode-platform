@@ -2,7 +2,7 @@ const tr = {
   meta: {
     title: "QR kod paketleri: 10 adet {price10}, 50 adet {price50} | {brand}",
     description:
-      "Kalıcı dinamik QR kodları paket olarak satın alın, tek tek, bir listeden veya CSV dosyasından oluşturun. Tek ödeme, abonelik yok, asla çalışmayı bırakmayan kodlar.",
+      "Kalıcı dinamik QR kodlarını paket halinde alın; tek tek, listeden veya CSV'den oluşturun. Tek ödeme, abonelik veya yenileme yok.",
     doneTitle: "Kod paketiniz | {brand}",
     bulkTitle: "Toplu kod oluşturma | {brand}",
   },
@@ -30,7 +30,7 @@ const tr = {
       consent: "Onaylamak için kutuyu işaretleyin. Kodları hemen teslim etmek için onayınız gerekir.",
       "checkout-failed": "Ödeme sayfasını açamadık. Lütfen bir dakika sonra tekrar deneyin.",
     },
-    promise: "Paketteki hiçbir kod asla çalışmayı bırakmaz. Bize ödeme yapmayı bıraksanız bile.",
+    promise: "Ödenmiş bir kod, bize ödeme yapmayı bıraksanız bile çalışmaya devam eder. Koşullarımızda açıklandığı gibi yalnızca kötüye kullanım, tam iade veya ödeme itirazı kodu durdurabilir.",
     points: [
       "Baskıdan sonra her kodun bağlantısını istediğiniz sıklıkta değiştirin",
       "Birçok kodu aynı anda oluşturun ve baskıya hazır SVG dosyalarıyla tek ZIP olarak indirin",

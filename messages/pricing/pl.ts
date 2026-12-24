@@ -160,7 +160,7 @@ const pl = {
   },
   promise: {
     title: "Twój kod QR nigdy nie przestanie działać. Nawet jeśli przestaniesz nam płacić.",
-    text: "Opłacony kod przestaje działać tylko wtedy, gdy służy do oszustwa albo gdy płatność została zwrócona lub zakwestionowana.",
+    text: "Opłacony kod działa nadal, nawet jeśli przestaniesz nam płacić. Mogą go zatrzymać jedynie nadużycie, pełny zwrot płatności lub spór płatniczy, zgodnie z naszym regulaminem.",
     rulesLink: "Przeczytaj 10 zasad, których się trzymamy",
   },
   faq: {

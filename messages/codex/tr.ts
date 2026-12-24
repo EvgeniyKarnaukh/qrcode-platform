@@ -1,27 +1,27 @@
 const tr = {
   promiseTitle: "QR kodunuz asla çalışmayı bırakmaz. Bize ödeme yapmayı bıraksanız bile.",
   promiseText:
-    "Diğer oluşturucular, menü veya kutu çoktan basılmışken abonelik bitince kodları kapatır. Biz kapatmayız. Ücreti ödenmiş bir kod yalnızca dolandırıcılık için kullanılırsa ya da ödeme iade edilirse veya ödemeye itiraz edilirse durur.",
+    "Ödenmiş bir kod, bize ödeme yapmayı bıraksanız bile çalışmaya devam eder. Koşullarımızda açıklandığı gibi yalnızca kötüye kullanım, tam iade veya ödeme itirazı kodu durdurabilir.",
   rulesTitle: "Uymayı taahhüt ettiğimiz 10 kural",
   rulesLead:
-    "QR kod şirketleri için ortak bir standart yok, bu yüzden kendi standardımızı yazdık. Her kural, yürürlükte olup olmadığını dürüstçe gösterir.",
+    "Kendi kurallarımızı yayımlıyoruz. Her kural uygulanıp uygulanmadığını ve nelerin henüz yapılacağını gösterir.",
   readAll: "Kuralların tamamını okuyun",
   seePrices: "Fiyatları görün: bir kez ödeyin, €29’dan başlar",
   status: { live: "Yürürlükte", partly: "Kısmen yürürlükte", "with-plans": "Planların ilk gününden itibaren", building: "Hazırlanıyor" },
   page: {
     metaTitle: "Dürüst QR kodlar için 10 kural | Lifetime QR Code",
     metaDescription:
-      "Uyduğumuz, her birinin durumu dürüstçe belirtilen on açık kural: asla kapanmayan kodlar, gizli deneme süresi yok, dışa aktarılabilir veriler, destekte bir insan.",
+      "Her biri durumuyla birlikte on açık kural: yenileme ücreti olmayan ödenmiş kodlar, gizli deneme yok, veri dışa aktarma ve insan desteği.",
     eyebrow: "Davranış kurallarımız, sürüm 1.0",
     title: "Dürüst QR kodlar için 10 kural",
-    lead: "QR kod şirketleri için ortak bir standart yok. Bu yüzden kendi kurallarımızı yazdık ve herkese açtık. Her kural, yürürlükte olup olmadığını ve geriye ne kaldığını dürüstçe söyler.",
+    lead: "Kendi kurallarımızı yayımlıyoruz. Her kural uygulanıp uygulanmadığını ve nelerin henüz yapılacağını gösterir.",
     summary: "Bugün 10 kuraldan tam olarak yürürlükte olanlar: {live}.",
     updated: "Son güncelleme: {date}.",
     nowLabel: "Şu anda yürürlükte",
     nextLabel: "Sırada olan",
     whyTitle: "Bunu neden yayınlıyoruz",
     whyText:
-      "Birçok QR hizmeti, menü veya kutu çoktan basılmışken abonelik bitince kodları kapatır. Denetleyebileceğiniz bir kural, bir slogandan daha değerlidir. 10 kuralın tümü yürürlüğe girdiğinde bunları her şirketin imzalayabileceği açık bir standart olarak yayınlayacağız.",
+      "Basılı kod abonelikten daha uzun süre kullanılabilir. Buna ilişkin doğrulanabilir kurallar yayımlıyoruz. 10 kuralın tamamı uygulandığında, onları her şirketin imzalayabileceği açık standart olarak yayımlayacağız.",
     checkTitle: "Bizi denetleyin",
     checkText: "Bir kuralı çiğnediğimizi görürseniz bize yazın. Her mesajı bir insan okur.",
     support: "Desteğe ulaşın",
@@ -46,7 +46,7 @@ const tr = {
     neverOff: {
       title: "Basılı bir kod asla kapanmaz",
       text: "Ödeme yapmayı bıraksanız bile. Plan bittikten sonra kod son bağlantınızı açmaya devam eder.",
-      now: "Kurallarımızda yazılıdır ve her değişiklikte test edilir. Ücreti ödenmiş bir kodu yalnızca dolandırıcılık, para iadesi veya ters ibraz durdurur.",
+      now: "Koşullarımızda yazılıdır ve her değişiklikte test edilir. Ödenmiş bir kodu yalnızca kötüye kullanım, tam iade veya ödeme itirazı durdurabilir.",
       next: "",
     },
     noHiddenTrials: {
@@ -70,7 +70,7 @@ const tr = {
     yourCodes: {
       title: "Kodlarınız size aittir",
       text: "Kendi alan adınızı kullanın, her kodu ve bağlantıyı CSV veya JSON olarak dışa aktarın.",
-      now: "Tüm kodları, bağlantıları ve siparişleri Kodlarım bölümünden istediğiniz zaman, ücretsiz olarak CSV veya JSON biçiminde indirin. Business ve Agency ile kodlarınız kendi alan adınızı da taşıyabilir. Alan adını ve DNS kaydını koruduğunuz sürece plan bittikten sonra da çalışır. Her kodun ltqr.net adresi her zaman çalışır.",
+      now: "Kodları ve bağlantıları Kodlarım'dan CSV veya JSON, siparişleri JSON olarak ücretsiz dışa aktarın. Business ve Agency kendi alan adlarını kullanabilir; adres, alan adının bağlı, size ait ve doğru yapılandırılmış kalmasına bağlıdır. Planın sona ermesi bağlantıyı kesmez. Ödenmiş kod vaadi ltqr.net için geçerlidir.",
       next: "",
     },
     outliveUs: {
@@ -94,7 +94,7 @@ const tr = {
     correctCodes: {
       title: "Teknik olarak doğru kodlar",
       text: "ISO/IEC 18004 standardına göre, güçlü hata düzeltme ve indirmeden önce kontrast kontrolüyle oluşturulur.",
-      now: "Kodlar Q düzeyinde hata düzeltme ve tam boş kenar alanıyla ISO/IEC 18004 standardına uyar. Oluşturucu zayıf kontrast konusunda uyarır ve özel tasarımlı kodun hâlâ okunduğunu kontrol eder. Ücretsiz bir araç, ürünler için GS1 Digital Link kodları oluşturur.",
+      now: "QR kodları sessiz bölge ve hata düzeltmesi kullanır: varsayılan olarak ücretsiz kodlarda M, ödenmiş kodlarda Q, logoyla H. Oluşturucu düşük kontrastı bildirir ve tasarımlı kodları kontrol eder. Ücretsiz araç GS1 Digital Link kodları oluşturur.",
       next: "",
     },
     humanSupport: {

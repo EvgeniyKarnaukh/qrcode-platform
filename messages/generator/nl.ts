@@ -1,6 +1,6 @@
 const nl = {
   defaultHeading: "Gratis QR-codegenerator. Codes die nooit stoppen met werken.",
-  defaultIntro: "Maak er in een paar seconden gratis een. Betaal één keer om de link later te wijzigen en scans te zien. Geen abonnement.",
+  defaultIntro: "Maak gratis een code in uw browser. Betaal één keer om de link later te wijzigen en scans te zien. Geen abonnement.",
   kindLegend: "Wat moet de code openen?",
   kinds: {
     website: "Website",

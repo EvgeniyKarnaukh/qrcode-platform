@@ -106,9 +106,9 @@ const pl = {
       nav: "Wizytówka (vCard)",
       title: "Kod QR vCard na wizytówkę: darmowy generator",
       description:
-        "Zapisz dane kontaktowe w darmowym kodzie QR vCard. Jeden skan dodaje imię, telefon, e-mail i stronę do kontaktów. Bez rejestracji, PDF do druku.",
+        "Utwórz darmowy kod vCard z danymi kontaktowymi. Zgodny telefon umożliwia ich zapisanie. Bez rejestracji; PDF do druku.",
       h1: "Darmowy generator kodów QR vCard",
-      intro: "Jeden skan zapisuje twoje imię, numer, e-mail i stronę prosto w kontaktach telefonu.",
+      intro: "Zgodny telefon po zeskanowaniu umożliwia zapisanie danych kontaktowych bez przepisywania.",
       steps: [
         "Wpisz dane, które inni mają zapisać. Resztę pól zostaw pustą.",
         "Zeskanuj podgląd: telefon powinien zaproponować utworzenie nowego kontaktu.",
@@ -155,7 +155,7 @@ const pl = {
       ],
       sections: [
         {
-          heading: "Gotowe wiadomości dają więcej odpowiedzi",
+          heading: "Zacznij od wstępnie wypełnionej wiadomości",
           paragraphs: [
             "Ludzie rzadko wiedzą, co napisać jako pierwsze. Krótka gotowa wiadomość, na przykład prośba o rezerwację lub pytanie o produkt, ułatwia rozpoczęcie rozmowy. Przed wysłaniem można ją jeszcze zmienić.",
           ],
@@ -163,7 +163,7 @@ const pl = {
         {
           heading: "Działa z WhatsApp Business",
           paragraphs: [
-            "Kod używa własnego linku WhatsAppa wa.me, więc działa z kontami prywatnymi i Business na każdym telefonie z WhatsAppem.",
+            "Kod korzysta z linku wa.me WhatsApp dla kont osobistych i Business. Przetestuj go na telefonie z WhatsApp.",
           ],
         },
       ],
@@ -209,7 +209,7 @@ const pl = {
       faq: [
         {
           q: "Ile tekstu mieści się w kodzie QR?",
-          a: "Do około 2300 znaków alfabetu łacińskiego, ale już powyżej kilkuset kod robi się gęsty. Dłuższą treść lepiej umieścić na stronie i podać do niej link.",
+          a: "Do około 2300 bajtów przy domyślnej korekcji M (mniej z logo; znak może zajmować kilka bajtów). Przetestuj kod. Długie treści lepiej umieścić na stronie i podać link.",
         },
         {
           q: "Czy telefon potrzebuje internetu?",
@@ -268,14 +268,14 @@ const pl = {
         {
           heading: "Dobry tam, gdzie ludzie się spieszą",
           paragraphs: [
-            "Numer na aucie lub tablicy Do wynajęcia łatwo źle odczytać. Kod z numerem jest zawsze dokładny, a osoba nadal sama decyduje, kiedy nacisnąć Połącz.",
+            "Kod telefonu uzupełnia wpisany numer. Osoba decyduje, kiedy zadzwonić; sprawdź numer przed drukiem.",
           ],
         },
       ],
       faq: [
         {
           q: "Czy dzwoni od razu?",
-          a: "Nie. Telefon zawsze najpierw pokazuje numer i czeka, aż osoba naciśnie Połącz.",
+          a: "Na zgodnym telefonie otwiera się aplikacja z numerem; osoba decyduje, czy zadzwonić.",
         },
         {
           q: "Czy mogę podać numer stacjonarny?",
@@ -301,7 +301,7 @@ const pl = {
         {
           heading: "Hasła bez literówek",
           paragraphs: [
-            "Akcje SMS zależą od tego, czy ludzie wpiszą dokładne hasło. Kod wpisuje je za nich, więc mniej wiadomości przepada.",
+            "Kod może wstępnie wypełnić dokładne słowo kluczowe, aby nie trzeba go wpisywać.",
           ],
         },
       ],
@@ -334,13 +334,13 @@ const pl = {
         {
           heading: "Dlaczego link do mapy, a nie geo:",
           paragraphs: [
-            "Niektóre generatory zapisują kod geo:. Aparat iPhone’a takich kodów nie otwiera. My zapisujemy zwykły link Map Google, który otwiera mapę na każdym telefonie, w aplikacji Mapy lub w przeglądarce.",
+            "Generator używa linku Google Maps z Twoimi współrzędnymi, który może otworzyć się w aplikacji lub przeglądarce na zgodnych urządzeniach.",
           ],
         },
         {
-          heading: "Lepsze niż adres ulicy",
+          heading: "Wybierz punkt na mapie",
           paragraphs: [
-            "Adres prowadzi do środka budynku. Współrzędne prowadzą do drzwi, rampy lub bramy, którą wybierzesz, z dokładnością do około 10 cm.",
+            "Współrzędne pozwalają wybrać drzwi, rampę lub bramę. Dokładność zależy od podanych współrzędnych i mapy; sprawdź pinezkę przed drukiem.",
           ],
         },
       ],
@@ -371,10 +371,10 @@ const pl = {
       ],
       sections: [
         {
-          heading: "Problem z większością dynamicznych kodów QR",
+          heading: "Co się dzieje, gdy przestajesz płacić?",
           paragraphs: [
-            "Wiele usług sprzedaje dynamiczne kody w abonamencie i wyłącza je, gdy przestajesz płacić. Kod jest już wydrukowany na menu, pudełkach lub szyldach, więc zostaje płacić dalej albo drukować od nowa.",
-            "Za nasze stałe kody płacisz raz. Archiwizacja kodu lub zakończenie planu nigdy go nie zatrzymuje. Zapisaliśmy to w regulaminie, a reguły pilnują automatyczne testy w naszym kodzie.",
+            "Przed wydrukowaniem kodu w abonamencie sprawdź, co się stanie po zaprzestaniu płatności. Gdy przekierowanie zostanie wyłączone, może być konieczne odnowienie lub ponowny druk.",
+            "Za nasze stałe kody płacisz raz. Archiwizacja kodu lub zakończenie planu nigdy go nie zatrzymuje. Zapisaliśmy to w regulaminie, a reguły pilnują automatyczne testy w naszym kodzie. Opłacony kod mogą zatrzymać jedynie nadużycie, pełny zwrot płatności lub spór płatniczy.",
           ],
         },
         {
@@ -417,7 +417,7 @@ const pl = {
         {
           heading: "Menu się zmienia. Karty na stołach nie muszą.",
           paragraphs: [
-            "Dania sezonowe, nowe ceny i nowe linki do PDF sprawiają, że darmowe kody do menu przestają pasować. Stały kod pozwala w kilka sekund skierować tę samą wydrukowaną kartę na nowe menu.",
+            "Jeśli adres menu się zmieni, kod statyczny nadal otworzy stary adres. Kod stały pozwala zmienić cel bez wymiany karty na stole.",
           ],
         },
         {
@@ -446,7 +446,7 @@ const pl = {
       description:
         "Dodaj kod QR do wizytówki, aby inni zapisywali twoje dane jednym skanem. Darmowy kod vCard, PDF wizytówki gotowy do druku, bez rejestracji.",
       h1: "Kod QR na twoją wizytówkę",
-      intro: "Skan wizytówki i twoje dane trafiają do kontaktów. Bez przepisywania i bez literówek.",
+      intro: "Zgodny telefon po zeskanowaniu umożliwia zapisanie danych kontaktowych bez przepisywania.",
       steps: [
         "Wpisz dane, które mają zostać zapisane.",
         "W polu Format druku wybierz Wizytówka i pobierz PDF lub SVG.",
@@ -462,7 +462,7 @@ const pl = {
         {
           heading: "Rozmiar na wizytówce",
           paragraphs: [
-            "2 cm to praktyczne minimum dla kodu kontaktowego z czterema polami. Nasz format wizytówki używa 3,5 cm, więc kod szybko skanuje się w każdym świetle.",
+            "Nasz układ wizytówki wykorzystuje kod 3,5 cm. Czytelność zależy od danych, druku i oświetlenia; przetestuj próbkę w docelowym rozmiarze.",
           ],
         },
       ],
@@ -477,7 +477,7 @@ const pl = {
       kind: "website",
       group: "use",
       nav: "Opinie Google",
-      title: "Kod QR do opinii Google: zbieraj więcej opinii",
+      title: "Kod QR do opinii Google: otwórz formularz opinii",
       description:
         "Utwórz kod QR, który jednym skanem otwiera formularz opinii Google. Umieść go na paragonach, stolikach i ladzie. Za darmo, bez rejestracji, PDF do druku.",
       h1: "Kod QR do opinii Google",
@@ -518,7 +518,7 @@ const pl = {
       nav: "Opakowania i etykiety",
       title: "Kod QR na opakowania i etykiety, które służą latami",
       description:
-        "Kody QR na opakowania, które działają tak długo, jak produkt leży na półce. Link zmienisz w każdej chwili, płacisz raz. Pakiety 10 i 50 kodów.",
+        "Kody QR na opakowania: zmień link po wydrukowaniu, zapłać raz. Kody są wyłączane tylko w razie nadużycia, pełnego zwrotu płatności lub sporu płatniczego. Pakiety po 10 i 50.",
       h1: "Kody QR na opakowania i etykiety",
       intro: "Pudełko może stać na półce przez lata. Kod na nim musi działać równie długo.",
       steps: [
@@ -530,8 +530,8 @@ const pl = {
         {
           heading: "Dlaczego opakowania potrzebują stałych kodów",
           paragraphs: [
-            "Strony są przebudowywane, a podstrony zmieniają adresy. Darmowy kod prowadzi wtedy do strony błędu na każdym pudełku, które jest jeszcze w sklepach i domach. Stały kod w kilka sekund skierujesz na nową stronę.",
-            "Nigdy nie wyłączamy opłaconego kodu, nawet jeśli przestaniesz nam płacić. Ta obietnica jest zapisana w regulaminie.",
+            "Jeśli adres strony się zmieni, kod statyczny nadal otworzy stary adres. Kod stały pozwala zmienić cel bez wymiany etykiety.",
+            "Opłacony kod działa nadal, nawet jeśli przestaniesz nam płacić. Mogą go zatrzymać jedynie nadużycie, pełny zwrot płatności lub spór płatniczy, zgodnie z naszym regulaminem.",
           ],
         },
         {

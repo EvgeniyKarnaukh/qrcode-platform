@@ -1,27 +1,27 @@
 const fr = {
   promiseTitle: "Votre QR code fonctionnera toujours. Même si vous cessez de nous payer.",
   promiseText:
-    "D’autres générateurs désactivent les codes à la fin d’un abonnement, alors que le menu ou la boîte est déjà imprimé. Pas nous. Un code payé ne s’arrête que s’il sert à une fraude, ou si le paiement est remboursé ou contesté.",
+    "Un code payé continue de fonctionner même si vous cessez de nous payer. Seuls un abus, un remboursement intégral ou une contestation du paiement peuvent l'arrêter, comme l'expliquent nos conditions.",
   rulesTitle: "10 règles que nous nous imposons",
   rulesLead:
-    "Il n’existe pas de norme commune pour les fournisseurs de QR codes, alors nous avons écrit la nôtre. Chaque règle indique honnêtement si elle est déjà appliquée.",
+    "Nous publions nos propres règles. Chacune indique si elle est déjà en place et ce qui reste à faire.",
   readAll: "Lire toutes les règles",
   seePrices: "Voir les tarifs : payez une fois, dès 29 €",
   status: { live: "Appliquée", partly: "Partiellement appliquée", "with-plans": "Dès le lancement des offres", building: "En cours" },
   page: {
     metaTitle: "Les 10 règles des QR codes honnêtes | Lifetime QR Code",
     metaDescription:
-      "Dix règles publiques, chacune avec un état honnête : des codes jamais désactivés, pas d’essai caché, des données exportables, une vraie personne à l’assistance.",
+      "Dix règles publiques avec leur statut : codes payés sans frais de renouvellement, pas d'essais cachés, export des données et assistance humaine.",
     eyebrow: "Notre code de conduite, version 1.0",
     title: "10 règles des QR codes honnêtes",
-    lead: "Il n’existe pas de norme commune pour les fournisseurs de QR codes. Nous avons donc écrit nos propres règles et les avons rendues publiques. Chacune indique honnêtement si elle est déjà appliquée et ce qu’il reste à faire.",
+    lead: "Nous publions nos propres règles. Chacune indique si elle est déjà en place et ce qui reste à faire.",
     summary: "{live} règles sur 10 sont entièrement appliquées aujourd’hui.",
     updated: "Dernière mise à jour : {date}.",
     nowLabel: "Déjà appliqué",
     nextLabel: "Reste à faire",
     whyTitle: "Pourquoi nous publions ces règles",
     whyText:
-      "Beaucoup de services de QR codes désactivent les codes à la fin d’un abonnement, alors que le menu ou la boîte est déjà imprimé. Une règle que vous pouvez vérifier vaut mieux qu’un slogan. Quand les 10 règles seront appliquées, nous les publierons comme une norme ouverte que toute entreprise pourra signer.",
+      "Un code imprimé peut durer plus longtemps qu'un abonnement. Nous publions des règles vérifiables à ce sujet. Quand les 10 règles seront en place, nous les publierons comme une norme ouverte que toute entreprise pourra signer.",
     checkTitle: "Prenez-nous au mot",
     checkText: "Si vous nous voyez enfreindre une règle, écrivez-nous. Une personne lit chaque message.",
     support: "Contacter l’assistance",
@@ -46,7 +46,7 @@ const fr = {
     neverOff: {
       title: "Un code imprimé n’est jamais désactivé",
       text: "Même si vous cessez de payer. À la fin d’une offre, le code continue d’ouvrir votre dernier lien.",
-      now: "Inscrit dans nos règles et testé à chaque modification. Seuls une fraude, un remboursement ou un paiement contesté arrêtent un code payé.",
+      now: "Inscrit dans nos conditions et testé à chaque modification. Seuls un abus, un remboursement intégral ou une contestation du paiement peuvent arrêter un code payé.",
       next: "",
     },
     noHiddenTrials: {
@@ -70,7 +70,7 @@ const fr = {
     yourCodes: {
       title: "Vos codes vous appartiennent",
       text: "Utilisez votre propre domaine et exportez chaque code et chaque lien en CSV ou en JSON.",
-      now: "Téléchargez chaque code, lien et commande en CSV ou en JSON depuis « Mes codes », à tout moment et gratuitement. Avec Business et Agency, vos codes peuvent aussi porter votre propre domaine. Il continue de fonctionner après la fin de l’offre, tant que vous gardez le domaine et son enregistrement DNS. L’adresse ltqr.net de chaque code fonctionne toujours.",
+      now: "Exportez gratuitement codes et liens en CSV ou JSON depuis Mes codes, et commandes en JSON. Business et Agency peuvent utiliser leur propre domaine ; cette adresse dépend de sa connexion, de sa propriété et de sa configuration. La fin de l'abonnement ne le déconnecte pas. La promesse des codes payés s'applique à ltqr.net.",
       next: "",
     },
     outliveUs: {
@@ -94,7 +94,7 @@ const fr = {
     correctCodes: {
       title: "Des codes techniquement corrects",
       text: "Conformes à la norme ISO/IEC 18004, avec une forte correction d’erreurs et une vérification du contraste avant le téléchargement.",
-      now: "Les codes respectent la norme ISO/IEC 18004 avec une correction d’erreurs de niveau Q et une marge complète. Le générateur avertit quand le contraste est faible et vérifie qu’un code personnalisé reste lisible. Un outil gratuit crée des codes GS1 Digital Link pour les produits.",
+      now: "Les QR codes utilisent une zone de silence et une correction d'erreur : M par défaut pour les codes gratuits, Q pour les codes payés et H avec logo. Le générateur avertit si le contraste est faible et vérifie les codes stylisés. Un outil gratuit crée des codes GS1 Digital Link.",
       next: "",
     },
     humanSupport: {

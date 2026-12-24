@@ -4,7 +4,7 @@
  */
 const en = {
   defaultHeading: "Free QR code generator. Codes that never stop working.",
-  defaultIntro: "Make one free in seconds. Pay once to change the link later and see scans. No subscription.",
+  defaultIntro: "Make a free code in your browser. Pay once to change the link later and see scans. No subscription.",
   kindLegend: "What should it open?",
   kinds: {
     website: "Website",

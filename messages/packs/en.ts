@@ -3,7 +3,7 @@ const en = {
   meta: {
     title: "QR code packs: 10 for {price10}, 50 for {price50} | {brand}",
     description:
-      "Buy permanent dynamic QR codes in packs and make them one by one, from a list or from a CSV file. One payment, no subscription, codes never stop working.",
+      "Buy permanent dynamic QR codes in packs and make them one by one, from a list or CSV file. One payment, no subscription or renewal.",
     doneTitle: "Your codes pack | {brand}",
     bulkTitle: "Make many codes | {brand}",
   },
@@ -31,7 +31,7 @@ const en = {
       consent: "Please tick the box to confirm. We need your agreement to deliver codes right away.",
       "checkout-failed": "We could not open the payment page. Please try again in a minute.",
     },
-    promise: "Every code from a pack never stops working. Even if you stop paying us.",
+    promise: "A paid code keeps working even if you stop paying us. Only abuse, a full refund or a payment dispute can stop it, as our terms explain.",
     points: [
       "Change any code's link after printing, as often as you like",
       "Make many codes at once and download them as one ZIP of print-ready SVG files",

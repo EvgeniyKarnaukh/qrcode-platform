@@ -2,10 +2,10 @@
 const en = {
   promiseTitle: "Your QR code will never stop working. Even if you stop paying us.",
   promiseText:
-    "Other generators switch codes off when a subscription ends, after the menu or the box is already printed. We do not. A paid code stops only if it is used for fraud, or the payment is refunded or disputed.",
+    "A paid code keeps working even if you stop paying us. Only abuse, a full refund or a payment dispute can stop it, as our terms explain.",
   rulesTitle: "10 rules we hold ourselves to",
   rulesLead:
-    "There is no common standard for QR code companies, so we wrote our own. Each rule shows honestly whether it is already in place.",
+    "We publish our own rules. Each rule shows whether it is already in place and what is still to come.",
   readAll: "Read the full rules",
   seePrices: "See prices: pay once, from €29",
   status: { live: "In place", partly: "Partly in place", "with-plans": "From day one of plans", building: "In progress" },
@@ -13,17 +13,17 @@ const en = {
   page: {
     metaTitle: "The 10 rules of honest QR codes | Lifetime QR Code",
     metaDescription:
-      "Ten public rules we follow, with an honest status for each: codes that never switch off, no hidden trials, your data exportable, a person in support.",
+      "Ten public rules with a status for each: paid codes without renewal fees, no hidden trials, data export and human support.",
     eyebrow: "Our code of conduct, version 1.0",
     title: "10 rules of honest QR codes",
-    lead: "There is no common standard for QR code companies. So we wrote our own rules and put them in public. Each rule says honestly whether it is already in place, and what is still to come.",
+    lead: "We publish our own rules. Each rule shows whether it is already in place and what is still to come.",
     summary: "{live} of 10 rules are fully in place today.",
     updated: "Last updated {date}.",
     nowLabel: "In place now",
     nextLabel: "Still to come",
     whyTitle: "Why we publish this",
     whyText:
-      "Many QR services switch codes off when a subscription ends, after the menu or the box is already printed. A rule you can check is worth more than a slogan. When all 10 rules are in place, we will publish them as an open standard that any company can sign.",
+      "A printed code may outlast a subscription. We publish checkable rules about what happens to it. When all 10 rules are in place, we will publish them as an open standard any company can sign.",
     checkTitle: "Hold us to it",
     checkText: "If you see us break a rule, write to us. A person reads every message.",
     support: "Contact support",
@@ -49,7 +49,7 @@ const en = {
     neverOff: {
       title: "A printed code never switches off",
       text: "Even if you stop paying. After a plan ends, the code keeps opening your last link.",
-      now: "Written into our rules and tested on every change. Only fraud, a refund or a chargeback stops a paid code.",
+      now: "Written into our terms and tested on every change. Only abuse, a full refund or a payment dispute stops a paid code.",
       next: "",
     },
     noHiddenTrials: {
@@ -73,7 +73,7 @@ const en = {
     yourCodes: {
       title: "Your codes belong to you",
       text: "Use your own domain, and export every code and link as CSV or JSON.",
-      now: "Download every code, link and order as CSV or JSON from My codes, at any time, for free. With Business and Agency, your codes can also carry your own domain. It keeps working after the plan ends, as long as you keep the domain and its DNS record. The ltqr.net address of every code always works.",
+      now: "Export codes and links as CSV or JSON from My codes, and orders in JSON, for free. Business and Agency can use their own domain; that address depends on keeping the domain connected, owned and correctly configured. Ending the plan does not disconnect it. The paid-code promise applies to ltqr.net.",
       next: "",
     },
     outliveUs: {
@@ -97,7 +97,7 @@ const en = {
     correctCodes: {
       title: "Technically correct codes",
       text: "Made to the ISO/IEC 18004 standard with strong error correction, and a contrast check before you download.",
-      now: "Codes follow ISO/IEC 18004 with error correction level Q and a full quiet zone. The generator warns about weak contrast and checks that a styled code still reads. A free tool makes GS1 Digital Link codes for products.",
+      now: "QR codes use a quiet zone and error correction: M by default for free codes, Q by default for paid codes, and H with a logo. The generator warns about weak contrast and checks styled codes. A free tool makes GS1 Digital Link codes.",
       next: "",
     },
     humanSupport: {

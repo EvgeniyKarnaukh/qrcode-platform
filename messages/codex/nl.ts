@@ -1,27 +1,27 @@
 const nl = {
   promiseTitle: "Je QR-code stopt nooit met werken. Ook niet als je ons niet meer betaalt.",
   promiseText:
-    "Andere generatoren zetten codes uit als een abonnement stopt, terwijl het menu of de doos al gedrukt is. Wij niet. Een betaalde code stopt alleen als hij voor fraude wordt gebruikt, of als de betaling wordt terugbetaald of betwist.",
+    "Een betaalde code blijft werken, ook als u ons niets meer betaalt. Alleen misbruik, volledige terugbetaling of een betalingsgeschil kunnen hem stoppen, zoals onze voorwaarden uitleggen.",
   rulesTitle: "10 regels waar we ons aan houden",
   rulesLead:
-    "Er bestaat geen gezamenlijke norm voor QR-codebedrijven, dus schreven we onze eigen. Bij elke regel staat eerlijk of hij al geldt.",
+    "We publiceren onze eigen regels. Elke regel laat zien of deze al geldt en wat nog moet gebeuren.",
   readAll: "Lees alle regels",
   seePrices: "Bekijk de prijzen: eenmalig betalen, vanaf € 29",
   status: { live: "Geldt nu", partly: "Geldt deels", "with-plans": "Vanaf dag één van de abonnementen", building: "In de maak" },
   page: {
     metaTitle: "De 10 regels voor eerlijke QR-codes | Lifetime QR Code",
     metaDescription:
-      "Tien openbare regels die we volgen, elk met een eerlijke status: codes die nooit uitgaan, geen verborgen proefperiodes, exporteerbare gegevens, een mens bij support.",
+      "Tien openbare regels met hun status: betaalde codes zonder verlengingskosten, geen verborgen proefperiodes, gegevensexport en menselijke ondersteuning.",
     eyebrow: "Onze gedragscode, versie 1.0",
     title: "10 regels voor eerlijke QR-codes",
-    lead: "Er bestaat geen gezamenlijke norm voor QR-codebedrijven. Daarom schreven we onze eigen regels en maakten we ze openbaar. Bij elke regel staat eerlijk of hij al geldt en wat er nog moet komen.",
+    lead: "We publiceren onze eigen regels. Elke regel laat zien of deze al geldt en wat nog moet gebeuren.",
     summary: "{live} van de 10 regels gelden vandaag volledig.",
     updated: "Laatst bijgewerkt op {date}.",
     nowLabel: "Geldt nu",
     nextLabel: "Moet nog komen",
     whyTitle: "Waarom we dit publiceren",
     whyText:
-      "Veel QR-diensten zetten codes uit als een abonnement stopt, terwijl het menu of de doos al gedrukt is. Een regel die je kunt controleren is meer waard dan een slogan. Als alle 10 regels gelden, publiceren we ze als open norm die elk bedrijf kan ondertekenen.",
+      "Een gedrukte code kan langer meegaan dan een abonnement. We publiceren controleerbare regels hierover. Zodra alle 10 regels gelden, publiceren we ze als open standaard die elk bedrijf kan ondertekenen.",
     checkTitle: "Houd ons eraan",
     checkText: "Zie je dat we een regel breken, schrijf ons dan. Een mens leest elk bericht.",
     support: "Neem contact op",
@@ -46,7 +46,7 @@ const nl = {
     neverOff: {
       title: "Een gedrukte code gaat nooit uit",
       text: "Ook niet als je stopt met betalen. Na het einde van een abonnement blijft de code je laatste link openen.",
-      now: "Vastgelegd in onze regels en getest bij elke wijziging. Alleen fraude, een terugbetaling of een betwiste betaling stopt een betaalde code.",
+      now: "Vastgelegd in onze voorwaarden en getest bij elke wijziging. Alleen misbruik, volledige terugbetaling of een betalingsgeschil kunnen een betaalde code stoppen.",
       next: "",
     },
     noHiddenTrials: {
@@ -70,7 +70,7 @@ const nl = {
     yourCodes: {
       title: "Je codes zijn van jou",
       text: "Gebruik je eigen domein en exporteer elke code en link als CSV of JSON.",
-      now: "Download al je codes, links en bestellingen als CSV of JSON vanuit Mijn codes, op elk moment, gratis. Met Business en Agency kunnen je codes ook je eigen domein dragen. Dat blijft werken na het einde van het abonnement, zolang je het domein en het DNS-record houdt. Het ltqr.net-adres van elke code werkt altijd.",
+      now: "Exporteer gratis codes en links als CSV of JSON vanuit Mijn codes, en bestellingen als JSON. Business en Agency kunnen hun eigen domein gebruiken; het adres hangt af van verbinding, eigendom en juiste configuratie van het domein. Het einde van het abonnement verbreekt die verbinding niet. De belofte voor betaalde codes geldt voor ltqr.net.",
       next: "",
     },
     outliveUs: {
@@ -94,7 +94,7 @@ const nl = {
     correctCodes: {
       title: "Technisch correcte codes",
       text: "Gemaakt volgens de norm ISO/IEC 18004 met sterke foutcorrectie, en een contrastcontrole voordat je downloadt.",
-      now: "Codes volgen ISO/IEC 18004 met foutcorrectieniveau Q en een volledige witte rand. De generator waarschuwt bij zwak contrast en controleert of een code met een eigen stijl nog leesbaar is. Een gratis tool maakt codes met GS1 Digital Link voor producten.",
+      now: "QR-codes gebruiken een witte marge en foutcorrectie: standaard M voor gratis codes, Q voor betaalde codes en H met logo. De generator waarschuwt bij laag contrast en controleert gestileerde codes. Een gratis tool maakt GS1 Digital Link-codes.",
       next: "",
     },
     humanSupport: {

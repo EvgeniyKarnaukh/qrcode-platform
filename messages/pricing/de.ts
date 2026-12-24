@@ -158,7 +158,7 @@ const de = {
   },
   promise: {
     title: "Ihr QR-Code funktioniert für immer. Auch wenn Sie uns nichts mehr bezahlen.",
-    text: "Ein bezahlter Code stoppt nur, wenn er für Betrug genutzt, die Zahlung erstattet oder die Zahlung angefochten wird.",
+    text: "Ein bezahlter Code funktioniert auch dann weiter, wenn Sie uns nichts mehr bezahlen. Nur Missbrauch, eine vollständige Rückerstattung oder ein Zahlungsstreit können ihn stoppen, wie in unseren Bedingungen erklärt.",
     rulesLink: "Lesen Sie die 10 Regeln, an die wir uns halten",
   },
   faq: {

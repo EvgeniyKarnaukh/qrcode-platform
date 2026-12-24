@@ -106,9 +106,9 @@ const de = {
       nav: "Kontakt (vCard)",
       title: "vCard-QR-Code für Visitenkarten erstellen, kostenlos",
       description:
-        "Ihre Kontaktdaten in einem kostenlosen vCard-QR-Code. Ein Scan speichert Name, Telefon, E-Mail und Website im Handy. Ohne Anmeldung, PDF zum Druck.",
+        "Erstellen Sie einen kostenlosen vCard-Code mit Ihren Kontaktdaten. Ein kompatibles Smartphone bietet an, sie zu speichern. Ohne Anmeldung; PDF zum Drucken.",
       h1: "Kostenloser vCard-QR-Code-Generator",
-      intro: "Ein Scan speichert Name, Nummer, E-Mail und Website direkt in den Kontakten des Handys.",
+      intro: "Ein kompatibles Smartphone bietet nach dem Scan an, Ihre Kontaktdaten ohne erneutes Eintippen zu speichern.",
       steps: [
         "Füllen Sie die Angaben aus, die andere speichern sollen. Den Rest lassen Sie leer.",
         "Scannen Sie die Vorschau: Ihr Handy sollte anbieten, einen neuen Kontakt anzulegen.",
@@ -155,7 +155,7 @@ const de = {
       ],
       sections: [
         {
-          heading: "Fertige Nachrichten bringen mehr Antworten",
+          heading: "Mit einer vorausgefüllten Nachricht beginnen",
           paragraphs: [
             "Viele wissen nicht, was sie zuerst schreiben sollen. Eine kurze fertige Nachricht, etwa eine Reservierungsanfrage oder eine Frage zum Produkt, bringt das Gespräch in Gang. Vor dem Senden lässt sie sich noch ändern.",
           ],
@@ -163,7 +163,7 @@ const de = {
         {
           heading: "Funktioniert mit WhatsApp Business",
           paragraphs: [
-            "Der Code nutzt den offiziellen wa.me-Link von WhatsApp. Er funktioniert mit privaten und mit Business-Konten auf jedem Handy, auf dem WhatsApp installiert ist.",
+            "Der Code nutzt den wa.me-Link von WhatsApp für private und Business-Konten. Testen Sie ihn auf einem Handy mit WhatsApp.",
           ],
         },
       ],
@@ -209,7 +209,7 @@ const de = {
       faq: [
         {
           q: "Wie viel Text passt in einen QR-Code?",
-          a: "Bis zu etwa 2.300 lateinische Zeichen. Ab ein paar Hundert wird der Code aber sehr dicht. Für lange Inhalte verlinken Sie besser auf eine Seite.",
+          a: "Bei der Standard-Fehlerkorrektur M bis etwa 2.300 Byte (mit Logo weniger; ein Zeichen kann mehrere Byte belegen). Testen Sie Ihren Code. Für lange Texte besser eine Seite verlinken.",
         },
         {
           q: "Braucht das Handy Internet?",
@@ -268,14 +268,14 @@ const de = {
         {
           heading: "Gut für Orte, an denen es alle eilig haben",
           paragraphs: [
-            "Eine Nummer auf einem Lieferwagen oder einem Zu-vermieten-Schild liest man leicht falsch. Ein Telefon-Code stimmt immer, und die Person entscheidet weiterhin selbst, wann sie auf Anrufen tippt.",
+            "Ein Telefon-Code fügt die eingegebene Nummer ein. Die Person entscheidet selbst, wann sie anruft; testen Sie die Nummer vor dem Druck.",
           ],
         },
       ],
       faq: [
         {
           q: "Wird sofort angerufen?",
-          a: "Nein. Handys zeigen immer erst die Nummer an und warten, bis die Person auf Anrufen tippt.",
+          a: "Auf einem kompatiblen Handy öffnet sich die Telefon-App mit der Nummer; die Person entscheidet, ob sie anruft.",
         },
         {
           q: "Geht auch eine Festnetznummer?",
@@ -301,7 +301,7 @@ const de = {
         {
           heading: "Stichwörter ohne Tippfehler",
           paragraphs: [
-            "SMS-Aktionen leben davon, dass alle genau das richtige Stichwort tippen. Ein Code füllt es für sie aus, damit weniger Nachrichten verloren gehen.",
+            "Ein Code kann das genaue Schlüsselwort vorausfüllen, sodass die Person es nicht eintippen muss.",
           ],
         },
       ],
@@ -334,13 +334,13 @@ const de = {
         {
           heading: "Warum ein Kartenlink und nicht geo:",
           paragraphs: [
-            "Manche Generatoren schreiben einen geo:-Code. iPhone-Kameras öffnen den nicht. Wir verwenden einen normalen Google-Maps-Link, der auf jedem Handy eine Karte öffnet, in der Karten-App oder im Browser.",
+            "Der Generator nutzt einen Google-Maps-Weblink mit Ihren Koordinaten, der sich auf kompatiblen Geräten in der App oder im Browser öffnen lässt.",
           ],
         },
         {
-          heading: "Besser als eine Adresse",
+          heading: "Wählen Sie einen Punkt auf der Karte",
           paragraphs: [
-            "Adressen führen zur Mitte eines Gebäudes. Koordinaten führen zu der Tür, der Laderampe oder dem Tor, das Sie auswählen, auf etwa 10 cm genau.",
+            "Mit Koordinaten wählen Sie eine Tür, Laderampe oder ein Tor. Die Genauigkeit hängt von den eingegebenen Koordinaten und der Karte ab; testen Sie die Markierung vor dem Druck.",
           ],
         },
       ],
@@ -371,10 +371,10 @@ const de = {
       ],
       sections: [
         {
-          heading: "Das Problem mit den meisten dynamischen QR-Codes",
+          heading: "Was passiert, wenn Zahlungen enden?",
           paragraphs: [
-            "Viele Dienste verkaufen dynamische Codes im Abo und schalten sie ab, wenn Sie nicht mehr zahlen. Dann steht der Code längst auf Speisekarten, Verpackungen oder Schildern, und Sie müssen weiterzahlen oder neu drucken.",
-            "Unsere dauerhaften Codes bezahlen Sie einmal. Archivieren oder ein beendeter Tarif stoppen niemals einen Code. Das steht in unseren AGB, und automatische Tests in unserer Software sichern diese Regel ab.",
+            "Prüfen Sie vor dem Druck eines Abo-Codes, was bei ausbleibenden Zahlungen passiert. Wird die Weiterleitung deaktiviert, müssen Sie eventuell verlängern oder neu drucken.",
+            "Unsere dauerhaften Codes bezahlen Sie einmal. Archivieren oder ein beendeter Tarif stoppen niemals einen Code. Das steht in unseren AGB, und automatische Tests in unserer Software sichern diese Regel ab. Nur Missbrauch, eine vollständige Rückerstattung oder ein Zahlungsstreit können einen bezahlten Code stoppen.",
           ],
         },
         {
@@ -417,7 +417,7 @@ const de = {
         {
           heading: "Speisekarten ändern sich. Tischkarten sollten es nicht müssen.",
           paragraphs: [
-            "Saisongerichte, neue Preise und neue PDF-Links machen kostenlose Codes unbrauchbar. Mit einem dauerhaften Code führt dieselbe gedruckte Karte in wenigen Sekunden zur neuen Speisekarte.",
+            "Ändert sich die Menüadresse, öffnet ein statischer Code weiterhin die alte Adresse. Mit einem dauerhaften Code ändern Sie das Ziel, ohne die Tischkarte auszutauschen.",
           ],
         },
         {
@@ -446,7 +446,7 @@ const de = {
       description:
         "Ein QR-Code auf der Visitenkarte, und andere speichern Ihre Daten mit einem Scan. Kostenloser vCard-Code, druckfertiges PDF, ohne Anmeldung.",
       h1: "QR-Code für Ihre Visitenkarte",
-      intro: "Karte scannen, und Ihre Daten stehen in den Kontakten. Kein Abtippen, keine Tippfehler.",
+      intro: "Ein kompatibles Smartphone bietet nach dem Scan an, Ihre Kontaktdaten ohne erneutes Eintippen zu speichern.",
       steps: [
         "Füllen Sie die Angaben aus, die gespeichert werden sollen.",
         "Wählen Sie unter „Druckgröße“ die Visitenkarte und laden Sie PDF oder SVG herunter.",
@@ -462,7 +462,7 @@ const de = {
         {
           heading: "Größe auf der Karte",
           paragraphs: [
-            "Für einen Kontakt-Code mit vier Feldern sind 2 cm das praktische Minimum. Unser Layout für Visitenkarten nutzt 3,5 cm, damit er bei jedem Licht schnell gescannt wird.",
+            "Unsere Visitenkartenvorlage verwendet einen 3,5 cm großen Code. Lesbarkeit hängt von Daten, Druck und Licht ab; testen Sie ein Muster in der vorgesehenen Größe.",
           ],
         },
       ],
@@ -477,7 +477,7 @@ const de = {
       kind: "website",
       group: "use",
       nav: "Google-Bewertungen",
-      title: "QR-Code für Google-Bewertungen: mehr Rezensionen",
+      title: "QR-Code für Google-Bewertungen: Bewertungsformular öffnen",
       description:
         "Ein QR-Code, der Ihr Google-Bewertungsformular mit einem Scan öffnet. Für Kassenbon, Tisch und Theke. Kostenlos, ohne Anmeldung, mit druckfertigem PDF.",
       h1: "QR-Code für Google-Bewertungen",
@@ -518,7 +518,7 @@ const de = {
       nav: "Verpackungen und Etiketten",
       title: "QR-Code für Verpackungen und Etiketten, die lange halten",
       description:
-        "QR-Codes für Verpackungen, die so lange funktionieren wie das Produkt im Regal steht. Link jederzeit ändern, einmal zahlen. Pakete mit 10 und 50 Codes.",
+        "QR-Codes für Verpackungen: Link nach dem Druck ändern, einmal zahlen. Codes werden nur bei Missbrauch, vollständiger Rückerstattung oder einem Zahlungsstreit deaktiviert. Pakete mit 10 oder 50 Codes.",
       h1: "QR-Codes für Verpackungen und Etiketten",
       intro: "Eine Verpackung kann jahrelang im Regal stehen. Der Code darauf muss genauso lange funktionieren.",
       steps: [
@@ -530,8 +530,8 @@ const de = {
         {
           heading: "Warum Verpackungen dauerhafte Codes brauchen",
           paragraphs: [
-            "Websites werden überarbeitet, Seiten ziehen um. Ein kostenloser Code führt dann auf jeder Packung, die noch im Laden oder zu Hause steht, zu einer Fehlerseite. Ein dauerhafter Code zeigt in Sekunden auf die neue Seite.",
-            "Einen bezahlten Code schalten wir nie ab, auch wenn Sie uns nichts mehr bezahlen. Dieses Versprechen steht in unseren AGB.",
+            "Ändert sich eine Webadresse, öffnet ein statischer Code weiterhin die alte Adresse. Mit einem dauerhaften Code ändern Sie das Ziel, ohne das Etikett zu ersetzen.",
+            "Ein bezahlter Code funktioniert auch dann weiter, wenn Sie uns nichts mehr bezahlen. Nur Missbrauch, eine vollständige Rückerstattung oder ein Zahlungsstreit können ihn stoppen, wie in unseren Bedingungen erklärt.",
           ],
         },
         {

@@ -1,6 +1,6 @@
 const pt = {
   defaultHeading: "Gerador de códigos QR grátis. Códigos que nunca deixam de funcionar.",
-  defaultIntro: "Crie um grátis em segundos. Pague uma única vez para alterar o link mais tarde e ver as leituras. Sem subscrição.",
+  defaultIntro: "Crie um código gratuito no navegador. Pague uma vez para alterar o link mais tarde e ver as leituras. Sem subscrição.",
   kindLegend: "O que deve abrir?",
   kinds: {
     website: "Site",

@@ -158,7 +158,7 @@ const tr = {
   },
   promise: {
     title: "QR kodunuz asla çalışmayı bırakmaz. Bize ödeme yapmayı bıraksanız bile.",
-    text: "Ücreti ödenmiş bir kod yalnızca dolandırıcılık için kullanılırsa ya da ödeme iade edilirse veya ödemeye itiraz edilirse durur.",
+    text: "Ödenmiş bir kod, bize ödeme yapmayı bıraksanız bile çalışmaya devam eder. Koşullarımızda açıklandığı gibi yalnızca kötüye kullanım, tam iade veya ödeme itirazı kodu durdurabilir.",
     rulesLink: "Uymayı taahhüt ettiğimiz 10 kuralı okuyun",
   },
   faq: {

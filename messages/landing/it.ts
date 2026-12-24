@@ -106,9 +106,9 @@ const it = {
       nav: "Contatto (vCard)",
       title: "Codice QR vCard per biglietti da visita, gratis",
       description:
-        "Inserisci i tuoi contatti in un codice QR vCard gratuito. Una scansione salva nome, telefono, email e sito in rubrica. Senza registrazione, PDF per la stampa.",
+        "Crea un codice vCard gratuito con i tuoi contatti. Un telefono compatibile propone di salvarli. Nessuna registrazione; PDF per la stampa.",
       h1: "Generatore gratuito di codici QR vCard",
-      intro: "Una scansione salva nome, numero, email e sito web direttamente nella rubrica del telefono.",
+      intro: "Un telefono compatibile propone di salvare i tuoi contatti dopo la scansione, senza riscriverli.",
       steps: [
         "Compila i dati che vuoi far salvare. Lascia vuoto il resto.",
         "Scansiona l’anteprima: il telefono dovrebbe proporre di creare un nuovo contatto.",
@@ -155,7 +155,7 @@ const it = {
       ],
       sections: [
         {
-          heading: "Con un messaggio già scritto è più facile iniziare",
+          heading: "Inizia con un messaggio precompilato",
           paragraphs: [
             "Spesso non si sa come cominciare. Un breve messaggio pronto, come una richiesta di prenotazione o una domanda su un prodotto, avvia la conversazione. Chi scrive può comunque modificarlo prima di inviarlo.",
           ],
@@ -163,7 +163,7 @@ const it = {
         {
           heading: "Funziona con WhatsApp Business",
           paragraphs: [
-            "Il codice usa il link wa.me di WhatsApp, quindi funziona con account personali e Business su ogni telefono che ha WhatsApp.",
+            "Il codice usa il link wa.me di WhatsApp per account personali e Business. Provalo su un telefono con WhatsApp.",
           ],
         },
       ],
@@ -209,7 +209,7 @@ const it = {
       faq: [
         {
           q: "Quanto testo entra in un codice QR?",
-          a: "Fino a circa 2.300 caratteri latini, ma oltre qualche centinaio il codice diventa fitto. Per contenuti lunghi, collega piuttosto una pagina.",
+          a: "Fino a circa 2.300 byte con correzione M predefinita (meno con un logo; un carattere può occupare più byte). Prova il tuo codice. Per testi lunghi, usa un link a una pagina.",
         },
         {
           q: "Al telefono serve internet?",
@@ -268,14 +268,14 @@ const it = {
         {
           heading: "Utile dove le persone vanno di fretta",
           paragraphs: [
-            "Un numero su un furgone o su un cartello Affittasi si legge facilmente male. Un codice lo riporta giusto ogni volta, ed è sempre la persona a decidere quando premere Chiama.",
+            "Un codice telefonico precompila il numero inserito. La persona decide quando chiamare; verifica il numero prima della stampa.",
           ],
         },
       ],
       faq: [
         {
           q: "La chiamata parte subito?",
-          a: "No. I telefoni mostrano sempre prima il numero e aspettano che la persona prema Chiama.",
+          a: "Su un telefono compatibile si apre il tastierino con il numero; la persona sceglie se chiamare.",
         },
         {
           q: "Posso usare un numero fisso?",
@@ -301,7 +301,7 @@ const it = {
         {
           heading: "Parole chiave senza errori",
           paragraphs: [
-            "Le campagne SMS funzionano solo se le persone scrivono la parola chiave esatta. Un codice la scrive per loro, così si perdono meno messaggi.",
+            "Un codice può precompilare la parola chiave esatta, così la persona non deve digitarla.",
           ],
         },
       ],
@@ -334,13 +334,13 @@ const it = {
         {
           heading: "Perché un link alla mappa e non geo:",
           paragraphs: [
-            "Alcuni generatori scrivono un codice geo:. Le fotocamere di iPhone non lo aprono. Noi scriviamo invece un normale link di Google Maps, che apre una mappa su ogni telefono, nell’app Maps o nel browser.",
+            "Il generatore usa un link web di Google Maps con le tue coordinate, apribile nell'app o nel browser sui dispositivi compatibili.",
           ],
         },
         {
-          heading: "Meglio di un indirizzo",
+          heading: "Scegli un punto sulla mappa",
           paragraphs: [
-            "Un indirizzo porta al centro di un edificio. Le coordinate portano alla porta, alla zona di carico o al cancello che scegli, con una precisione di circa 10 cm.",
+            "Le coordinate permettono di scegliere una porta, una baia di carico o un cancello. La precisione dipende dalle coordinate inserite e dalla mappa; prova il segnaposto prima della stampa.",
           ],
         },
       ],
@@ -371,10 +371,10 @@ const it = {
       ],
       sections: [
         {
-          heading: "Il problema di molti codici QR dinamici",
+          heading: "Cosa succede quando smetti di pagare?",
           paragraphs: [
-            "Molti servizi vendono codici dinamici in abbonamento e li disattivano quando smetti di pagare. Il codice è già stampato su menu, scatole o insegne, quindi sei costretto a pagare o a ristampare.",
-            "I nostri codici permanenti si pagano una volta sola. Archiviare un codice o terminare un piano non lo ferma mai. Lo scriviamo nei nostri termini e la regola è garantita da test automatici nel nostro codice.",
+            "Prima di stampare un codice in abbonamento, verifica cosa succede se interrompi i pagamenti. Se il reindirizzamento viene disattivato, potresti dover rinnovare o ristampare.",
+            "I nostri codici permanenti si pagano una volta sola. Archiviare un codice o terminare un piano non lo ferma mai. Lo scriviamo nei nostri termini e la regola è garantita da test automatici nel nostro codice. Solo abuso, rimborso integrale o contestazione del pagamento possono fermare un codice pagato.",
           ],
         },
         {
@@ -417,7 +417,7 @@ const it = {
         {
           heading: "I menu cambiano. I cartoncini sui tavoli non dovrebbero.",
           paragraphs: [
-            "Piatti di stagione, nuovi prezzi e nuovi link ai PDF rendono inutili i codici gratuiti dei menu. Con un codice permanente colleghi lo stesso cartoncino stampato al nuovo menu in pochi secondi.",
+            "Se cambia l'indirizzo del menu, un codice statico continua ad aprire quello vecchio. Con un codice permanente puoi aggiornare la destinazione senza sostituire il cartello.",
           ],
         },
         {
@@ -446,7 +446,7 @@ const it = {
       description:
         "Aggiungi un codice QR al biglietto da visita: una scansione salva i tuoi dati. Codice vCard gratuito, PDF pronto per la stampa, senza registrazione.",
       h1: "Codice QR per il tuo biglietto da visita",
-      intro: "Si scansiona il biglietto e i tuoi dati finiscono in rubrica. Niente da ricopiare, nessun errore.",
+      intro: "Un telefono compatibile propone di salvare i tuoi contatti dopo la scansione, senza riscriverli.",
       steps: [
         "Compila i dati che vuoi far salvare.",
         "In Formato di stampa scegli Biglietto da visita e scarica il PDF o l’SVG.",
@@ -462,7 +462,7 @@ const it = {
         {
           heading: "Dimensioni sul biglietto",
           paragraphs: [
-            "Per un codice contatto con quattro campi, 2 cm è il minimo pratico. Il nostro formato per biglietti da visita usa 3,5 cm, così si legge in fretta con qualsiasi luce.",
+            "Il nostro formato biglietto da visita usa un codice da 3,5 cm. La leggibilità dipende da dati, stampa e luce; prova un campione alla dimensione finale.",
           ],
         },
       ],
@@ -477,7 +477,7 @@ const it = {
       kind: "website",
       group: "use",
       nav: "Recensioni Google",
-      title: "Codice QR per ottenere più recensioni Google",
+      title: "Codice QR per recensioni Google: apri il modulo delle recensioni",
       description:
         "Crea un codice QR che apre il modulo delle recensioni Google. Mettilo su scontrini, tavoli e bancone. Gratis, senza registrazione, PDF per la stampa.",
       h1: "Codice QR per le recensioni Google",
@@ -518,7 +518,7 @@ const it = {
       nav: "Confezioni ed etichette",
       title: "Codice QR per confezioni ed etichette che durano",
       description:
-        "Codici QR per confezioni che funzionano per tutta la vita del prodotto. Cambi il link quando vuoi, un solo pagamento, mai disattivati. Pacchetti da 10 e 50.",
+        "Codici QR per imballaggi: modifica il link dopo la stampa, un solo pagamento. Si disattivano solo per abuso, rimborso integrale o contestazione del pagamento. Pacchetti da 10 e 50.",
       h1: "Codici QR per confezioni ed etichette",
       intro: "Una scatola può restare sullo scaffale per anni. Il codice stampato sopra deve funzionare altrettanto a lungo.",
       steps: [
@@ -530,8 +530,8 @@ const it = {
         {
           heading: "Perché le confezioni hanno bisogno di codici permanenti",
           paragraphs: [
-            "I siti vengono rifatti e le pagine si spostano. Un codice gratuito porta allora a una pagina di errore su ogni scatola ancora nei negozi e nelle case. Un codice permanente si collega alla nuova pagina in pochi secondi.",
-            "Non disattiviamo mai un codice pagato, nemmeno se smetti di pagarci. Questa promessa è nei nostri termini.",
+            "Se cambia un indirizzo web, un codice statico continua ad aprire quello vecchio. Con un codice permanente puoi aggiornare la destinazione senza sostituire l'etichetta.",
+            "Un codice pagato continua a funzionare anche se smetti di pagarci. Solo abuso, rimborso integrale o contestazione del pagamento possono fermarlo, come spiegato nelle nostre condizioni.",
           ],
         },
         {

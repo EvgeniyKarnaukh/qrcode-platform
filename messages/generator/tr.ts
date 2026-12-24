@@ -1,6 +1,6 @@
 const tr = {
   defaultHeading: "Ücretsiz QR kod oluşturucu. Asla çalışmayı bırakmayan kodlar.",
-  defaultIntro: "Birkaç saniyede ücretsiz bir kod oluşturun. Bağlantıyı sonradan değiştirmek ve taramaları görmek için bir kez ödeyin. Abonelik yok.",
+  defaultIntro: "Tarayıcınızda ücretsiz kod oluşturun. Bağlantıyı daha sonra değiştirmek ve taramaları görmek için bir kez ödeyin. Abonelik yoktur.",
   kindLegend: "Kod neyi açsın?",
   kinds: {
     website: "Web sitesi",
