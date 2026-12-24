@@ -29,7 +29,7 @@ const pt = {
   noTags: "Sem etiquetas",
   save: "Guardar organização",
   saved: "Guardado.",
-  duplicate: "Já existe uma pasta ou etiqueta com esse nome.",
+  duplicate: "Já existe uma pasta ou etiqueta do mesmo tipo com esse nome.",
   failed: "Não foi possível guardar. Atualize a página e tente de novo.",
   invalid: "Verifique os campos e tente de novo.",
   forbidden: "Não tem permissão para alterar estas pastas e etiquetas.",

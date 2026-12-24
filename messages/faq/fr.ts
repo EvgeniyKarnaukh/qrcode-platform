@@ -31,7 +31,7 @@ const copy = {
         },
         {
           "q": "Que signifie « à vie » ?",
-          "a": "Un code permanent n’a ni date d’expiration ni frais de renouvellement. Il continue à ouvrir sa dernière destination même après la fin d’un abonnement ou son archivage. Seuls un abus, un remboursement ou une contestation de paiement peuvent l’arrêter."
+          "a": "Un code permanent n’a ni date d’expiration ni frais de renouvellement. Il continue à ouvrir sa dernière destination même après la fin d’un abonnement ou son archivage. Seuls un abus, un remboursement ou une contestation du paiement peuvent l’arrêter."
         },
         {
           "q": "Pourquoi puis-je faire confiance à cette promesse ?",
@@ -64,7 +64,7 @@ const copy = {
         },
         {
           "q": "Ai-je besoin d’un abonnement ?",
-          "a": "Non. Vous pouvez acheter des codes permanents ou des packs sans abonnement. Business et Agency sont des abonnements facultatifs avec des outils supplémentaires et des crédits inclus. Consultez la page Tarifs pour les fonctions et les limites actuelles."
+          "a": "Non. Vous pouvez acheter des codes permanents ou des packs sans abonnement. Business et Agency sont des abonnements facultatifs avec des outils supplémentaires et des crédits inclus pour des codes permanents. Consultez la page Tarifs pour les fonctions et les limites actuelles."
         },
         {
           "q": "Que se passe-t-il si je résilie Business ou Agency ?",
@@ -93,7 +93,7 @@ const copy = {
         },
         {
           "q": "Quelles données enregistrez-vous sur les personnes qui scannent ?",
-          "a": "Nous stockons des compteurs journaliers agrégés par pays, appareil et système, sans adresse IP individuelle ni cookie de suivi. Les robots et aperçus de liens sont exclus. Consultez la politique de confidentialité."
+          "a": "Nous stockons des compteurs journaliers agrégés par pays et par appareil ou système d’exploitation, sans adresse IP individuelle ni cookie de suivi. Les robots et aperçus de liens sont exclus. Consultez la politique de confidentialité."
         },
         {
           "q": "Puis-je exporter mes codes et liens ?",

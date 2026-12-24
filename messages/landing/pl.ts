@@ -374,7 +374,7 @@ const pl = {
           heading: "Co się dzieje, gdy przestajesz płacić?",
           paragraphs: [
             "Przed wydrukowaniem kodu w abonamencie sprawdź, co się stanie po zaprzestaniu płatności. Gdy przekierowanie zostanie wyłączone, może być konieczne odnowienie lub ponowny druk.",
-            "Za nasze stałe kody płacisz raz. Archiwizacja kodu lub zakończenie planu nigdy go nie zatrzymuje. Zapisaliśmy to w regulaminie, a reguły pilnują automatyczne testy w naszym kodzie. Opłacony kod mogą zatrzymać jedynie nadużycie, pełny zwrot płatności lub spór płatniczy.",
+            "Za nasze stałe kody płacisz raz. Archiwizacja kodu lub zakończenie planu nigdy go nie zatrzymuje. Zapisaliśmy to w regulaminie, a reguły pilnują automatyczne testy w naszym kodzie. Opłacony kod mogą zatrzymać jedynie nadużycie, pełny zwrot pieniędzy lub spór dotyczący płatności.",
           ],
         },
         {
@@ -518,7 +518,7 @@ const pl = {
       nav: "Opakowania i etykiety",
       title: "Kod QR na opakowania i etykiety, które służą latami",
       description:
-        "Kody QR na opakowania: zmień link po wydrukowaniu, zapłać raz. Kody są wyłączane tylko w razie nadużycia, pełnego zwrotu płatności lub sporu płatniczego. Pakiety po 10 i 50.",
+        "Kody QR na opakowania: zmień link po wydrukowaniu, zapłać raz. Kody są wyłączane tylko w razie nadużycia, pełnego zwrotu pieniędzy lub sporu dotyczącego płatności. Pakiety po 10 i 50.",
       h1: "Kody QR na opakowania i etykiety",
       intro: "Pudełko może stać na półce przez lata. Kod na nim musi działać równie długo.",
       steps: [
@@ -531,7 +531,7 @@ const pl = {
           heading: "Dlaczego opakowania potrzebują stałych kodów",
           paragraphs: [
             "Jeśli adres strony się zmieni, kod statyczny nadal otworzy stary adres. Kod stały pozwala zmienić cel bez wymiany etykiety.",
-            "Opłacony kod działa nadal, nawet jeśli przestaniesz nam płacić. Mogą go zatrzymać jedynie nadużycie, pełny zwrot płatności lub spór płatniczy, zgodnie z naszym regulaminem.",
+            "Opłacony kod działa nadal, nawet jeśli przestaniesz nam płacić. Mogą go zatrzymać jedynie nadużycie, pełny zwrot pieniędzy lub spór dotyczący płatności, zgodnie z naszym regulaminem.",
           ],
         },
         {

@@ -18,7 +18,7 @@ const tr = {
     once: "tek seferlik, KDV dahil",
     perCode: "{single} yerine kod başına {perCode}.",
     pack_10: { title: "10 kalıcı kod", fit: "Masalar, odalar, küçük bir mağaza veya birkaç reklam." },
-    pack_50: { title: "50 kalıcı kod", fit: "Şubeler, temsilciler, ürünler, etkinlikler." },
+    pack_50: { title: "50 kalıcı kod", fit: "Mekânlar, emlakçılar, ürünler, etkinlikler." },
     buy: "{count} kod satın al",
     opening: "Güvenli ödeme açılıyor…",
     consent:
@@ -30,7 +30,7 @@ const tr = {
       consent: "Onaylamak için kutuyu işaretleyin. Kodları hemen teslim etmek için onayınız gerekir.",
       "checkout-failed": "Ödeme sayfasını açamadık. Lütfen bir dakika sonra tekrar deneyin.",
     },
-    promise: "Ödenmiş bir kod, bize ödeme yapmayı bıraksanız bile çalışmaya devam eder. Koşullarımızda açıklandığı gibi yalnızca kötüye kullanım, tam iade veya ödeme itirazı kodu durdurabilir.",
+    promise: "Ödenmiş bir kod, bize ödeme yapmayı bıraksanız bile çalışmaya devam eder. Koşullarımızda açıklandığı gibi yalnızca kötüye kullanım, tam para iadesi veya ödeme itirazı kodu durdurabilir.",
     points: [
       "Baskıdan sonra her kodun bağlantısını istediğiniz sıklıkta değiştirin",
       "Birçok kodu aynı anda oluşturun ve baskıya hazır SVG dosyalarıyla tek ZIP olarak indirin",

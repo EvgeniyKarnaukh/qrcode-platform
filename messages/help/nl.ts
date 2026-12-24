@@ -97,7 +97,7 @@ const copy = {
       summary: "Zet met één betaling credits voor permanente codes op je account.",
       steps: [
         "Open Pakketten en kies het pakket van 10 of 50 codes.",
-        "Lees de prijs en de voorwaarden, geef toestemming voor de levering en kies de koopknop.",
+        "Lees de prijs en de voorwaarden, geef toestemming voor directe levering en kies de koopknop.",
         "Rond de betaling af. Log in met het e-mailadres van de betaling om je credits te zien in Mijn codes. Ze verlopen niet.",
       ],
     },

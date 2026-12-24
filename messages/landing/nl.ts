@@ -106,9 +106,9 @@ const nl = {
       nav: "Contactkaart (vCard)",
       title: "vCard-QR-code maken voor je visitekaartje, gratis",
       description:
-        "Maak een gratis vCard-code met uw contactgegevens. Een compatibele telefoon biedt aan ze op te slaan. Geen registratie; PDF om te drukken.",
+        "Maak een gratis vCard-code met je contactgegevens. Een compatibele telefoon biedt aan ze op te slaan. Geen registratie; PDF om te drukken.",
       h1: "Gratis generator voor vCard-QR-codes",
-      intro: "Een compatibele telefoon biedt na het scannen aan uw contactgegevens op te slaan, zonder overtypen.",
+      intro: "Een compatibele telefoon biedt na het scannen aan je contactgegevens op te slaan, zonder overtypen.",
       steps: [
         "Vul de gegevens in die mensen moeten bewaren. Laat de rest leeg.",
         "Scan het voorbeeld: je telefoon hoort aan te bieden een nieuw contact te maken.",
@@ -209,7 +209,7 @@ const nl = {
       faq: [
         {
           q: "Hoeveel tekst past er in een QR-code?",
-          a: "Tot circa 2.300 bytes bij standaard foutcorrectie M (minder met een logo; één teken kan meerdere bytes gebruiken). Test uw code. Gebruik voor lange tekst een link naar een pagina.",
+          a: "Tot circa 2.300 bytes bij standaard foutcorrectie M (minder met een logo; één teken kan meerdere bytes gebruiken). Test je code. Gebruik voor lange tekst een link naar een pagina.",
         },
         {
           q: "Heeft de telefoon internet nodig?",
@@ -334,13 +334,13 @@ const nl = {
         {
           heading: "Waarom een kaartlink en geen geo:",
           paragraphs: [
-            "De generator gebruikt een Google Maps-weblink met uw coördinaten, die op compatibele apparaten in de app of browser kan openen.",
+            "De generator gebruikt een Google Maps-weblink met je coördinaten, die op compatibele apparaten in de app of browser kan openen.",
           ],
         },
         {
           heading: "Kies een punt op de kaart",
           paragraphs: [
-            "Met coördinaten kiest u een deur, laadperron of poort. De nauwkeurigheid hangt af van uw coördinaten en de kaart; test de markering vóór het drukken.",
+            "Met coördinaten kies je een deur, laadperron of poort. De nauwkeurigheid hangt af van je coördinaten en de kaart; test de markering vóór het drukken.",
           ],
         },
       ],
@@ -373,8 +373,8 @@ const nl = {
         {
           heading: "Wat gebeurt er als betalingen stoppen?",
           paragraphs: [
-            "Controleer vóór het drukken van een abonnementscode wat er gebeurt als betalingen stoppen. Als de omleiding wordt uitgeschakeld, moet u mogelijk verlengen of opnieuw drukken.",
-            "Onze permanente codes betaal je één keer. Een code archiveren of een abonnement beëindigen stopt hem nooit. Dat staat in onze voorwaarden, en geautomatiseerde tests in onze code bewaken de regel. Alleen misbruik, volledige terugbetaling of een betalingsgeschil kunnen een betaalde code stoppen.",
+            "Controleer vóór het drukken van een abonnementscode wat er gebeurt als betalingen stoppen. Als de omleiding wordt uitgeschakeld, moet je mogelijk verlengen of opnieuw drukken.",
+            "Onze permanente codes betaal je één keer. Een code archiveren of een abonnement beëindigen stopt hem nooit. Dat staat in onze voorwaarden, en geautomatiseerde tests in onze code bewaken de regel. Alleen misbruik, volledige terugbetaling of een betwiste betaling kunnen een betaalde code stoppen.",
           ],
         },
         {
@@ -417,7 +417,7 @@ const nl = {
         {
           heading: "Menu’s veranderen. Tafelkaarten hoeven dat niet.",
           paragraphs: [
-            "Als het menuadres verandert, opent een statische code nog het oude adres. Met een permanente code wijzigt u de bestemming zonder het tafelkaartje te vervangen.",
+            "Als het menuadres verandert, opent een statische code nog het oude adres. Met een permanente code wijzig je de bestemming zonder het tafelkaartje te vervangen.",
           ],
         },
         {
@@ -446,7 +446,7 @@ const nl = {
       description:
         "Zet een QR-code op je visitekaartje, zodat mensen je gegevens met één scan bewaren. Gratis vCard-code, drukklare PDF, zonder registratie.",
       h1: "QR-code voor je visitekaartje",
-      intro: "Een compatibele telefoon biedt na het scannen aan uw contactgegevens op te slaan, zonder overtypen.",
+      intro: "Een compatibele telefoon biedt na het scannen aan je contactgegevens op te slaan, zonder overtypen.",
       steps: [
         "Vul de gegevens in die bewaard moeten worden.",
         "Kies Visitekaartje bij Afdrukformaat en download de PDF of SVG.",
@@ -518,7 +518,7 @@ const nl = {
       nav: "Verpakkingen en etiketten",
       title: "QR-code voor verpakkingen die jaren meegaan",
       description:
-        "QR-codes voor verpakkingen: wijzig de link na het drukken, betaal één keer. Codes stoppen alleen bij misbruik, volledige terugbetaling of een betalingsgeschil. Pakketten van 10 en 50.",
+        "QR-codes voor verpakkingen: wijzig de link na het drukken, betaal één keer. Codes stoppen alleen bij misbruik, volledige terugbetaling of een betwiste betaling. Pakketten van 10 en 50.",
       h1: "QR-codes voor verpakkingen en etiketten",
       intro: "Een doos kan jaren in een schap staan. De code erop moet net zo lang werken.",
       steps: [
@@ -530,8 +530,8 @@ const nl = {
         {
           heading: "Waarom verpakkingen permanente codes nodig hebben",
           paragraphs: [
-            "Als een webadres verandert, opent een statische code nog het oude adres. Met een permanente code wijzigt u de bestemming zonder het etiket te vervangen.",
-            "Een betaalde code blijft werken, ook als u ons niets meer betaalt. Alleen misbruik, volledige terugbetaling of een betalingsgeschil kunnen hem stoppen, zoals onze voorwaarden uitleggen.",
+            "Als een webadres verandert, opent een statische code nog het oude adres. Met een permanente code wijzig je de bestemming zonder het etiket te vervangen.",
+            "Een betaalde code blijft werken, ook als je ons niets meer betaalt. Alleen misbruik, volledige terugbetaling of een betwiste betaling kunnen hem stoppen, zoals onze voorwaarden uitleggen.",
           ],
         },
         {

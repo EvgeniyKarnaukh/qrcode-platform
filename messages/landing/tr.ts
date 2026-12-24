@@ -374,7 +374,7 @@ const tr = {
           heading: "Ödemeler durduğunda ne olur?",
           paragraphs: [
             "Abonelikli bir kodu basmadan önce ödemeler durursa ne olacağını kontrol edin. Yönlendirme devre dışı kalırsa yenilemeniz veya yeniden basmanız gerekebilir.",
-            "Kalıcı kodlarımız tek seferlik ödemedir. Bir kodu arşivlemek veya planı bitirmek onu asla durdurmaz. Bunu koşullarımıza yazdık ve kural, kodumuzdaki otomatik testlerle korunur. Ödenmiş bir kodu yalnızca kötüye kullanım, tam iade veya ödeme itirazı durdurabilir.",
+            "Kalıcı kodlarımız tek seferlik ödemedir. Bir kodu arşivlemek veya planı bitirmek onu asla durdurmaz. Bunu koşullarımıza yazdık ve kural, kodumuzdaki otomatik testlerle korunur. Ödenmiş bir kodu yalnızca kötüye kullanım, tam para iadesi veya ödeme itirazı durdurabilir.",
           ],
         },
         {
@@ -518,7 +518,7 @@ const tr = {
       nav: "Ambalaj ve etiketler",
       title: "Yıllarca dayanan ambalaj ve etiketler için QR kod",
       description:
-        "Ambalajlar için QR kodları: baskıdan sonra bağlantıyı değiştirin, bir kez ödeyin. Kodlar yalnızca kötüye kullanım, tam iade veya ödeme itirazı nedeniyle durdurulur. 10 ve 50'li paketler.",
+        "Ambalajlar için QR kodları: baskıdan sonra bağlantıyı değiştirin, bir kez ödeyin. Kodlar yalnızca kötüye kullanım, tam para iadesi veya ödeme itirazı nedeniyle durdurulur. 10 ve 50'li paketler.",
       h1: "Ambalaj ve etiketler için QR kodlar",
       intro: "Bir kutu rafta yıllarca durabilir. Üzerindeki kodun da o kadar uzun çalışması gerekir.",
       steps: [
@@ -531,7 +531,7 @@ const tr = {
           heading: "Ambalajın neden kalıcı koda ihtiyacı var",
           paragraphs: [
             "Web adresi değişirse statik kod eski adresi açmaya devam eder. Kalıcı kodla etiketi değiştirmeden hedefi güncelleyebilirsiniz.",
-            "Ödenmiş bir kod, bize ödeme yapmayı bıraksanız bile çalışmaya devam eder. Koşullarımızda açıklandığı gibi yalnızca kötüye kullanım, tam iade veya ödeme itirazı kodu durdurabilir.",
+            "Ödenmiş bir kod, bize ödeme yapmayı bıraksanız bile çalışmaya devam eder. Koşullarımızda açıklandığı gibi yalnızca kötüye kullanım, tam para iadesi veya ödeme itirazı kodu durdurabilir.",
           ],
         },
         {

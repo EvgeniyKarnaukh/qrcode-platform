@@ -1,23 +1,23 @@
 const pl = {
   promiseTitle: "Twój kod QR nigdy nie przestanie działać. Nawet jeśli przestaniesz nam płacić.",
   promiseText:
-    "Opłacony kod działa nadal, nawet jeśli przestaniesz nam płacić. Mogą go zatrzymać jedynie nadużycie, pełny zwrot płatności lub spór płatniczy, zgodnie z naszym regulaminem.",
+    "Opłacony kod działa nadal, nawet jeśli przestaniesz nam płacić. Mogą go zatrzymać jedynie nadużycie, pełny zwrot pieniędzy lub spór dotyczący płatności, zgodnie z naszym regulaminem.",
   rulesTitle: "10 zasad, których się trzymamy",
   rulesLead:
-    "Publikujemy własne zasady. Każda pokazuje, czy już obowiązuje i co jeszcze trzeba zrobić.",
+    "Publikujemy własne zasady. Każda pokazuje, czy już została wdrożona i co jeszcze trzeba zrobić.",
   readAll: "Przeczytaj pełne zasady",
   seePrices: "Zobacz cennik: płacisz raz, od 29 €",
-  status: { live: "Obowiązuje", partly: "Obowiązuje częściowo", "with-plans": "Od pierwszego dnia planów", building: "W przygotowaniu" },
+  status: { live: "Wdrożona", partly: "Częściowo wdrożona", "with-plans": "Od pierwszego dnia planów", building: "W przygotowaniu" },
   page: {
     metaTitle: "10 zasad uczciwych kodów QR | Lifetime QR Code",
     metaDescription:
-      "Dziesięć publicznych zasad z ich statusem: opłacone kody bez opłat za odnowienie, brak ukrytych prób, eksport danych i pomoc człowieka.",
+      "Dziesięć publicznych zasad z ich statusem: opłacone kody bez opłat za odnowienie, brak ukrytych okresów próbnych, eksport danych i pomoc człowieka.",
     eyebrow: "Nasz kodeks postępowania, wersja 1.0",
     title: "10 zasad uczciwych kodów QR",
-    lead: "Publikujemy własne zasady. Każda pokazuje, czy już obowiązuje i co jeszcze trzeba zrobić.",
-    summary: "W pełni obowiązujące dziś zasady: {live} z 10.",
+    lead: "Publikujemy własne zasady. Każda pokazuje, czy już została wdrożona i co jeszcze trzeba zrobić.",
+    summary: "W pełni wdrożone dziś zasady: {live} z 10.",
     updated: "Ostatnia aktualizacja: {date}.",
-    nowLabel: "Obowiązuje już teraz",
+    nowLabel: "Już wdrożona",
     nextLabel: "Jeszcze przed nami",
     whyTitle: "Dlaczego to publikujemy",
     whyText:
@@ -46,7 +46,7 @@ const pl = {
     neverOff: {
       title: "Wydrukowany kod nigdy się nie wyłącza",
       text: "Nawet jeśli przestaniesz płacić. Po zakończeniu planu kod nadal otwiera twój ostatni link.",
-      now: "Zapisane w naszym regulaminie i testowane przy każdej zmianie. Opłacony kod mogą zatrzymać jedynie nadużycie, pełny zwrot płatności lub spór płatniczy.",
+      now: "Zapisane w naszym regulaminie i testowane przy każdej zmianie. Opłacony kod mogą zatrzymać jedynie nadużycie, pełny zwrot pieniędzy lub spór dotyczący płatności.",
       next: "",
     },
     noHiddenTrials: {

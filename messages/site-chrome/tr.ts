@@ -2,7 +2,7 @@ const tr = {
   language: "Dil",
   main: "Ana menü",
   about: "Hakkımızda",
-  legal: "{brand}, İrlanda’da kayıtlı {company} tarafından işletilir, şirket numarası {cro}, KDV {vat}. Kayıtlı adres: {office}.",
+  legal: "{brand}, İrlanda’da kayıtlı {company} tarafından işletilir, şirket numarası {cro}, KDV numarası {vat}. Kayıtlı adres: {office}.",
   legalNotice: "Bağlayıcı olan İngilizce metindir.",
   footer: {
     product: "Ürün",

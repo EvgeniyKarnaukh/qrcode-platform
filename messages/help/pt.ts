@@ -97,7 +97,7 @@ const copy = {
       summary: "Adicione à sua conta créditos para códigos permanentes com um só pagamento.",
       steps: [
         "Abra Pacotes e escolha o pacote de 10 ou de 50 códigos.",
-        "Leia o preço e os termos, aceite o consentimento de entrega e carregue no botão de compra.",
+        "Leia o preço e os termos, aceite o consentimento para a entrega imediata e carregue no botão de compra.",
         "Conclua o pagamento. Inicie sessão com o email usado para pagar e veja os créditos em Os meus códigos. Não expiram.",
       ],
     },

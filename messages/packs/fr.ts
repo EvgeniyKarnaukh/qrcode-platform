@@ -2,7 +2,7 @@ const fr = {
   meta: {
     title: "Packs de QR codes : 10 pour {price10}, 50 pour {price50} | {brand}",
     description:
-      "Achetez des QR codes dynamiques permanents en lots et créez-les un par un, depuis une liste ou un CSV. Un paiement, sans abonnement ni renouvellement.",
+      "Achetez des QR codes dynamiques permanents en packs et créez-les un par un, depuis une liste ou un CSV. Un paiement, sans abonnement ni renouvellement.",
     doneTitle: "Votre pack de codes | {brand}",
     bulkTitle: "Créer des codes en série | {brand}",
   },

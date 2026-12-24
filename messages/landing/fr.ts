@@ -18,7 +18,7 @@ const fr = {
       nav: "Site web / URL",
       title: "Créer un QR code pour un lien, gratuit, sans inscription",
       description:
-        "Transformez n’importe quel lien en QR code gratuitement. Sans inscription, sans filigrane, sans expiration. En PNG, SVG ou PDF prêt à imprimer.",
+        "Transformez un lien en QR code gratuit. Sans inscription, filigrane ni expiration. PNG, SVG ou PDF prêt à imprimer ; testez-le avant l’impression.",
       h1: "Générateur de QR code URL gratuit",
       intro: "Collez un lien et obtenez un QR code qui l’ouvre. Gratuit, sans compte, et il n’expire jamais.",
       steps: [
@@ -145,7 +145,7 @@ const fr = {
       nav: "WhatsApp",
       title: "QR code WhatsApp : ouvrez une discussion en un scan",
       description:
-        "QR code WhatsApp gratuit qui ouvre une discussion avec votre numéro et un message prêt. Pour boutiques, restaurants et services. Sans inscription.",
+        "QR code WhatsApp gratuit : ouvrez une discussion avec votre numéro et un message prêt. Pour boutiques, restaurants et services. Sans inscription ni filigrane.",
       h1: "Générateur de QR code WhatsApp gratuit",
       intro: "Vos clients scannent et arrivent dans une discussion WhatsApp avec vous, message déjà écrit.",
       steps: [
@@ -223,7 +223,7 @@ const fr = {
       nav: "E-mail",
       title: "QR code e-mail gratuit avec objet et message",
       description:
-        "QR code gratuit qui ouvre un nouvel e-mail avec votre adresse, l’objet et le message déjà remplis. Pour les avis, réservations et l’assistance.",
+        "QR code gratuit : ouvrez un e-mail avec votre adresse, l’objet et le message remplis. Pour avis, réservations et assistance. Sans inscription.",
       h1: "Générateur de QR code e-mail gratuit",
       intro: "Un scan ouvre un nouvel e-mail à votre adresse, avec l’objet et le message déjà remplis.",
       steps: [
@@ -256,7 +256,7 @@ const fr = {
       nav: "Appel téléphonique",
       title: "QR code pour numéro de téléphone : appel en un scan",
       description:
-        "QR code gratuit qui ouvre l’application Téléphone avec votre numéro prêt à appeler. Pour panneaux, véhicules, flyers et vitrines. Sans inscription.",
+        "QR code gratuit : ouvre l’application Téléphone avec votre numéro prêt à appeler. Pour panneaux, véhicules, flyers et vitrines. Sans inscription ni filigrane ; PDF.",
       h1: "Générateur de QR code téléphone gratuit",
       intro: "Un scan et le téléphone est prêt à vous appeler. Rien à taper, aucun chiffre faux.",
       steps: [
@@ -289,7 +289,7 @@ const fr = {
       nav: "SMS",
       title: "QR code SMS gratuit : un message en un scan",
       description:
-        "QR code SMS gratuit qui ouvre un message avec votre numéro et le texte déjà remplis. Pour inscriptions, votes, mots-clés et assistance.",
+        "QR code SMS gratuit : ouvre un message avec votre numéro et le texte remplis. Pour inscriptions, votes, mots-clés et assistance. Sans inscription.",
       h1: "Générateur de QR code SMS gratuit",
       intro: "Un scan et un SMS pour vous est prêt à partir, texte déjà écrit.",
       steps: [
@@ -479,7 +479,7 @@ const fr = {
       nav: "Avis Google",
       title: "QR code pour les avis Google : ouvrir le formulaire d'avis",
       description:
-        "Créez un QR code qui ouvre votre formulaire d’avis Google en un scan. Sur les tickets, les tables et le comptoir. Gratuit, PDF prêt à imprimer.",
+        "QR code qui ouvre votre formulaire d’avis Google en un scan. Sur les tickets, les tables et le comptoir. Gratuit, sans inscription, PDF prêt à imprimer.",
       h1: "Un QR code pour vos avis Google",
       intro: "Les clients satisfaits scannent et arrivent directement sur le formulaire d’avis. Plus besoin de chercher votre établissement.",
       steps: [
@@ -518,7 +518,7 @@ const fr = {
       nav: "Emballages et étiquettes",
       title: "QR code pour emballages et étiquettes qui durent",
       description:
-        "QR codes pour emballages : modifiez le lien après impression, un seul paiement. Les codes ne sont désactivés qu'en cas d'abus, de remboursement intégral ou de contestation du paiement. Lots de 10 et 50.",
+        "QR codes pour emballages : modifiez le lien après impression, un seul paiement. Les codes ne sont désactivés qu'en cas d'abus, de remboursement intégral ou de contestation du paiement. Packs de 10 et de 50.",
       h1: "Des QR codes pour emballages et étiquettes",
       intro: "Une boîte peut rester des années en rayon. Le code imprimé dessus doit fonctionner aussi longtemps.",
       steps: [
@@ -554,7 +554,7 @@ const fr = {
       nav: "GS1 Digital Link",
       title: "Générateur GS1 Digital Link, gratuit et sans inscription",
       description:
-        "Créez un QR code GS1 Digital Link pour votre produit, gratuitement. Saisissez le GTIN et votre site, puis téléchargez en SVG, PNG ou PDF pour l’emballage.",
+        "QR code GS1 Digital Link gratuit pour votre produit. Saisissez le GTIN et votre site, vérifiez les chiffres, puis téléchargez SVG, PNG ou PDF pour l’emballage.",
       h1: "Générateur gratuit de QR codes GS1 Digital Link",
       intro: "Mettez votre numéro de produit dans un QR code que les téléphones ouvrent comme une page web et que les caisses compatibles lisent comme un code-barres.",
       steps: [

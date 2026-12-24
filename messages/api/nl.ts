@@ -55,7 +55,7 @@ const nl = {
     metaDescription:
       "REST-API voor permanente dynamische QR-codes: maak codes van credits, wijzig links, lees scanstatistieken en ontvang dagelijkse webhooks.",
     title: "Lifetime QR Code API v1",
-    lead: "Een REST-API voor bureaus en ontwikkelaars. JSON in, JSON uit. Aangemaakte codes zijn permanent, zonder vervaldatum of verlengingskosten. Ze blijven werken, ook als u niet meer betaalt.",
+    lead: "Een REST-API voor bureaus en ontwikkelaars. JSON in, JSON uit. Aangemaakte codes zijn permanent, zonder vervaldatum of verlengingskosten. Ze blijven werken, ook als je niet meer betaalt.",
     authTitle: "Authenticatie",
     authText: "Maak in het dashboard een sleutel onder API-sleutels en stuur hem mee als bearer token. Sleutels horen bij het account, niet bij een persoon; je kunt een sleutel altijd intrekken.",
     limitsTitle: "Limieten",

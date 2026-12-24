@@ -74,7 +74,7 @@ const it = {
     errorsTitle: "Errori",
     errorsText: "Gli errori usano i codici di stato HTTP e un corpo JSON { error: { code, message } }. Codici: unauthorized (401), plan_required (403), not_found (404), invalid_request (400), not_enough_credits (402), conflict o idempotency_conflict (409), unsafe_destination (422), rate_limited (429), server_error (500).",
     webhooksTitle: "Webhook delle scansioni",
-    webhooksText: "Aggiungi un indirizzo HTTPS nel pannello. Ogni giorno dopo le 01:30 UTC inviamo un evento scans.daily con le scansioni di ieri per ogni codice. Ogni richiesta ha l’header Ltqr-Signature: t=<ora unix>,v1=<HMAC-SHA256 esadecimale di \"t.body\" con il tuo segreto>. Rifiuta le richieste più vecchie di 5 minuti. Un indirizzo che non risponde per 7 giorni di fila viene disattivato; riattivalo dal pannello.",
+    webhooksText: "Aggiungi un indirizzo HTTPS nel pannello. Ogni giorno dopo le 01:30 UTC inviamo un evento scans.daily con le scansioni di ieri per ogni codice. Ogni richiesta ha l’header Ltqr-Signature: t=<ora unix>,v1=<HMAC-SHA256 esadecimale di \"t.body\" con il tuo segreto>. Rifiuta le richieste più vecchie di 5 minuti. Un indirizzo per cui l’invio fallisce per 7 giorni di fila viene disattivato; riattivalo dal pannello.",
     verifyTitle: "Verificare una firma (Node.js)",
     openapi: "Descrizione OpenAPI 3.1",
     cta: "Passa al piano Agency",
