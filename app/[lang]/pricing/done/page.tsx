@@ -71,7 +71,6 @@ async function Result({ searchParams, t, locale, to }: {
         <div><dt className="text-sm text-muted">{summary.status}</dt><dd>{subscriptionStatusLabel(sub.status, summary.statuses)}</dd></div>
         <div><dt className="text-sm text-muted">{summary[dateKey]}</dt><dd data-testid="subscription-renewal-date">{sub.currentPeriodEnd ? formatDate(locale, sub.currentPeriodEnd) : summary.dateUnavailable}</dd></div>
       </dl>
-      <p className="text-ink-soft">{summary.promise}</p>
       <p className="text-sm text-muted">{t.done.signInNote}</p>
       <Link href={to("/dashboard")} data-testid="subscription-my-codes" className={buttonPrimary}>{t.done.goToCodes}</Link>
     </div>

@@ -77,7 +77,7 @@ const pt = {
     dateLabel: "Data da cobrança",
     periods: { monthly: "mensal", yearly: "anual" },
     plans: { business: "Business", agency: "Agency" },
-    cta: "Gerir ou cancelar",
+    cta: "Gerir subscrição",
   },
   auth: {
     magicLinkSubject: "O seu link de acesso a Lifetime QR Code",

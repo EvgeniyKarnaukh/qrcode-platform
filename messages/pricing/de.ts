@@ -136,10 +136,9 @@ const de = {
     ends: "Endet am",
     periodEnd: "Ende des Abrechnungszeitraums",
     dateUnavailable: "Noch nicht verfügbar",
-    manage: "Verwalten oder kündigen",
+    manage: "Abonnement verwalten",
     opening: "Abrechnungsportal wird geöffnet…",
     pastDue: "Ihre letzte Zahlung ist fehlgeschlagen. Aktualisieren Sie Ihre Karte im Abrechnungsportal.",
-    promise: "Eine Kündigung stoppt niemals einen Code. Ungenutztes Guthaben bleibt Ihnen erhalten. Nur die Werkzeuge des Tarifs entfallen.",
     statuses: {
       active: "Aktiv",
       trialing: "Testphase",

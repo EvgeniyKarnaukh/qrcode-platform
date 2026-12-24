@@ -136,10 +136,9 @@ const tr = {
     ends: "Bitiş",
     periodEnd: "Faturalama dönemi sonu",
     dateUnavailable: "Henüz mevcut değil",
-    manage: "Yönet veya iptal et",
+    manage: "Aboneliği yönetin",
     opening: "Faturalama portalı açılıyor…",
     pastDue: "Son ödemeniz gerçekleşmedi. Faturalama portalında kartınızı güncelleyin.",
-    promise: "İptal etmek bir kodu asla durdurmaz. Kullanılmayan krediler sizin kalır. Yalnızca plan araçları durur.",
     statuses: {
       active: "Etkin",
       trialing: "Deneme süresi",

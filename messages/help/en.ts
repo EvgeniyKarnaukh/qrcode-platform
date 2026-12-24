@@ -178,7 +178,7 @@ const copy = {
       "summary": "Change your Business or Agency plan without losing your codes.",
       "steps": [
         "Sign in and find Subscription in My codes.",
-        "Choose Manage or cancel to open the billing portal. Review the change or cancellation and confirm there.",
+        "Choose Manage subscription to open the billing portal. Review the change or cancellation and confirm there.",
         "If you cancel, plan tools remain available through the paid period. Your existing codes and unused credits stay yours."
       ]
     },

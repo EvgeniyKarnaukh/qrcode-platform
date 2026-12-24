@@ -77,7 +77,7 @@ const pl = {
     dateLabel: "Data pobrania opłaty",
     periods: { monthly: "miesięczny", yearly: "roczny" },
     plans: { business: "Business", agency: "Agency" },
-    cta: "Zarządzaj lub anuluj",
+    cta: "Zarządzaj abonamentem",
   },
   auth: {
     magicLinkSubject: "Twój link do logowania w Lifetime QR Code",

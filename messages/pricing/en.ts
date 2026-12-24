@@ -137,10 +137,9 @@ const en = {
     "ends": "Ends on",
     "periodEnd": "Billing period end",
     "dateUnavailable": "Not available yet",
-    "manage": "Manage or cancel",
+    "manage": "Manage subscription",
     "opening": "Opening billing portal…",
     "pastDue": "Your latest payment has not gone through. Update your payment card in the billing portal.",
-    "promise": "Cancelling never stops a code. Your unused credits stay yours; only plan tools stop.",
     "statuses": {
       "active": "Active",
       "trialing": "Trial",

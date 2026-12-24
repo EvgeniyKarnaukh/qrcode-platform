@@ -136,10 +136,9 @@ const nl = {
     ends: "Eindigt op",
     periodEnd: "Einde van de factuurperiode",
     dateUnavailable: "Nog niet beschikbaar",
-    manage: "Beheren of opzeggen",
+    manage: "Abonnement beheren",
     opening: "Facturatieportaal wordt geopend…",
     pastDue: "Je laatste betaling is niet gelukt. Werk je betaalkaart bij in het facturatieportaal.",
-    promise: "Opzeggen stopt nooit een code. Ongebruikte credits blijven van jou; alleen de extra functies stoppen.",
     statuses: {
       active: "Actief",
       trialing: "Proefperiode",

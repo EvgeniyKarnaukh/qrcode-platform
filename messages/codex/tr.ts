@@ -64,7 +64,7 @@ const tr = {
     easyCancel: {
       title: "İki tıkla iptal",
       text: "Telefon görüşmesi yok, vazgeçirmek için art arda teklif yok.",
-      now: "Kodlarım bölümündeki “Yönet veya iptal et” düğmesi, planı iki tıkla iptal ettiğiniz faturalama sayfasını açar. Arama yok, vazgeçirme teklifi yok ve kodlarınız çalışmaya devam eder.",
+      now: "Kodlarım bölümündeki “Aboneliği yönetin” düğmesi, planı iki tıkla iptal ettiğiniz faturalama sayfasını açar. Arama yok, vazgeçirme teklifi yok ve kodlarınız çalışmaya devam eder.",
       next: "",
     },
     yourCodes: {

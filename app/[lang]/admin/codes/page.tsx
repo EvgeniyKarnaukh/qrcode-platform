@@ -3,7 +3,7 @@ import Link from "next/link";
 import { getUserEmails } from "@/modules/auth/server";
 import { listCodesForAdmin, type Code } from "@/modules/codes/server";
 import { format } from "@/modules/i18n";
-import { AdminPage, fieldClass, formatWhen, Pager, pageNumber, searchValue, smallButton, tableClass } from "../_lib/frame";
+import { AdminPage, fieldClass, formatWhen, Pager, pageNumber, searchValue, smallButton, tableClass, tableScrollClass } from "../_lib/frame";
 
 export function generateMetadata() {
   return seoMetadata("/admin/codes");
@@ -48,7 +48,7 @@ export default function AdminCodesPage({ searchParams }: PageProps<"/[lang]/admi
             {codes.length === 0 ? (
               <p className="text-muted">{c.empty}</p>
             ) : (
-              <div className="overflow-x-auto rounded-card border border-line bg-surface">
+              <div className={tableScrollClass} role="region" aria-label={c.title} tabIndex={0} data-testid="admin-table">
                 <table className={tableClass}>
                   <thead>
                     <tr>
@@ -61,14 +61,14 @@ export default function AdminCodesPage({ searchParams }: PageProps<"/[lang]/admi
                   </thead>
                   <tbody>
                     {codes.map((code) => (
-                      <tr key={code.id}>
-                        <td className="font-mono">
-                          <Link href={`/admin/codes/${code.id}`}>{code.slug}</Link>
+                      <tr key={code.id} data-testid={`admin-row-${code.id}`}>
+                        <td className="font-mono" data-testid="admin-link-cell">
+                          <Link href={`/admin/codes/${code.id}`} className="whitespace-nowrap" data-testid="admin-link">{code.slug}</Link>
                           {code.name ? <div className="font-sans text-sm text-muted">{code.name}</div> : null}
                         </td>
-                        <td className="max-w-[28rem] break-all">{code.destination}</td>
-                        <td className="break-all">{code.ownerId ? (emails.get(code.ownerId) ?? "—") : "—"}</td>
-                        <td>
+                        <td className="whitespace-nowrap" data-testid="admin-destination">{code.destination}</td>
+                        <td className="whitespace-nowrap" data-testid="admin-email">{code.ownerId ? (emails.get(code.ownerId) ?? "—") : "—"}</td>
+                        <td className="whitespace-nowrap" data-testid="admin-code-status">
                           <span className={code.status === "active" || code.status === "archived" ? "" : "font-medium text-alert"}>
                             {t.status[code.status]}
                           </span>

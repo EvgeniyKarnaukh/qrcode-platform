@@ -77,7 +77,7 @@ const tr = {
     dateLabel: "Tahsilat tarihi",
     periods: { monthly: "aylık", yearly: "yıllık" },
     plans: { business: "Business", agency: "Agency" },
-    cta: "Yönet veya iptal et",
+    cta: "Aboneliği yönetin",
   },
   auth: {
     magicLinkSubject: "Lifetime QR Code giriş bağlantınız",

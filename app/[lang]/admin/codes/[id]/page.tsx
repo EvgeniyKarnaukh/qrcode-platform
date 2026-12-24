@@ -58,13 +58,13 @@ export default function AdminCodePage({ params, searchParams }: PageProps<"/[lan
               </p>
             ) : null}
 
-            <section className={`${cardClass} grid grid-cols-[max-content_1fr] gap-x-6 gap-y-2`}>
+            <section className={`${cardClass} grid min-w-0 grid-cols-[max-content_1fr] gap-x-6 gap-y-2 overflow-x-auto`}>
               <span className="text-muted">{c.shortLink}</span>
-              <span className="font-mono break-all">{shortLinkFor(origin, code)}</span>
+              <span className="font-mono whitespace-nowrap">{shortLinkFor(origin, code)}</span>
               <span className="text-muted">{c.opens}</span>
-              <span className="break-all">{code.destination}</span>
+              <span className="whitespace-nowrap">{code.destination}</span>
               <span className="text-muted">{c.owner}</span>
-              <span className="break-all">
+              <span className="whitespace-nowrap">
                 {code.ownerId ? <Link href={`/admin/codes?owner=${code.ownerId}`}>{emails.get(code.ownerId) ?? code.ownerId}</Link> : "—"}
               </span>
               <span className="text-muted">{c.paidAt}</span>

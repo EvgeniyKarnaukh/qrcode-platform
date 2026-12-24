@@ -64,7 +64,7 @@ const fr = {
     easyCancel: {
       title: "Résiliation en deux clics",
       text: "Pas d’appel téléphonique, pas de série d’offres pour vous retenir.",
-      now: "Dans « Mes codes », « Gérer ou résilier » ouvre la page de facturation, où vous résiliez en deux clics. Pas d’appel, pas d’offre pour vous retenir, et vos codes continuent de fonctionner.",
+      now: "Dans « Mes codes », « Gérer l’abonnement » ouvre la page de facturation, où vous résiliez en deux clics. Pas d’appel, pas d’offre pour vous retenir, et vos codes continuent de fonctionner.",
       next: "",
     },
     yourCodes: {

@@ -2,7 +2,7 @@ import { seoMetadata } from "@/app/_lib/seo";
 import Link from "next/link";
 import { listWaitlist } from "@/modules/admin/server";
 import { format } from "@/modules/i18n";
-import { AdminPage, fieldClass, formatWhen, Pager, pageNumber, searchValue, smallButton, tableClass } from "../_lib/frame";
+import { AdminPage, fieldClass, formatWhen, Pager, pageNumber, searchValue, smallButton, tableClass, tableScrollClass } from "../_lib/frame";
 
 export function generateMetadata() {
   return seoMetadata("/admin/waitlist");
@@ -39,7 +39,7 @@ export default function AdminWaitlistPage({ searchParams }: PageProps<"/[lang]/a
             {missing ? <p className="text-muted">{w.missing}</p> : <p className="text-sm text-muted">{format(w.total, { count: total })}</p>}
             {!missing && rows.length === 0 ? <p className="text-muted">{w.empty}</p> : null}
             {rows.length > 0 ? (
-              <div className="overflow-x-auto rounded-card border border-line bg-surface">
+              <div className={tableScrollClass} role="region" aria-label={w.title} tabIndex={0} data-testid="admin-table">
                 <table className={tableClass}>
                   <thead>
                     <tr>
@@ -51,8 +51,8 @@ export default function AdminWaitlistPage({ searchParams }: PageProps<"/[lang]/a
                   </thead>
                   <tbody>
                     {rows.map((r) => (
-                      <tr key={r.id}>
-                        <td className="break-all">{r.email}</td>
+                      <tr key={r.id} data-testid={`admin-row-${r.id}`}>
+                        <td className="whitespace-nowrap" data-testid="admin-email">{r.email}</td>
                         <td>
                           {r.plan}
                           {r.period ? ` · ${r.period}` : ""}

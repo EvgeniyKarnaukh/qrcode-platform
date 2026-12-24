@@ -64,7 +64,7 @@ const pl = {
     easyCancel: {
       title: "Rezygnacja w dwóch kliknięciach",
       text: "Bez telefonów i bez serii ofert na zatrzymanie.",
-      now: "W sekcji Moje kody przycisk „Zarządzaj lub anuluj” otwiera stronę rozliczeń, gdzie anulujesz plan w dwóch kliknięciach. Bez telefonów, bez ofert na zatrzymanie, a kody działają dalej.",
+      now: "W sekcji Moje kody przycisk „Zarządzaj abonamentem” otwiera stronę rozliczeń, gdzie anulujesz plan w dwóch kliknięciach. Bez telefonów, bez ofert na zatrzymanie, a kody działają dalej.",
       next: "",
     },
     yourCodes: {

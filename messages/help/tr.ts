@@ -178,7 +178,7 @@ const copy = {
       summary: "Kodlarınızı kaybetmeden Business veya Agency planınızı değiştirin.",
       steps: [
         "Giriş yapın ve Kodlarım bölümünde Abonelik kısmına gidin.",
-        "Faturalama portalını açmak için Yönet veya iptal et’i seçin. Değişikliği veya iptali orada inceleyip onaylayın.",
+        "Faturalama portalını açmak için “Aboneliği yönetin” seçeneğini seçin. Değişikliği veya iptali orada inceleyip onaylayın.",
         "İptal ederseniz plan araçları ödenmiş dönemin sonuna kadar açık kalır. Mevcut kodlarınız ve kullanılmayan kredileriniz sizin kalır.",
       ],
     },

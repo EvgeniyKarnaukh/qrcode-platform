@@ -77,7 +77,7 @@ const fr = {
     dateLabel: "Date du prélèvement",
     periods: { monthly: "mensuelle", yearly: "annuelle" },
     plans: { business: "Business", agency: "Agency" },
-    cta: "Gérer ou résilier",
+    cta: "Gérer l’abonnement",
   },
   auth: {
     magicLinkSubject: "Votre lien de connexion à Lifetime QR Code",

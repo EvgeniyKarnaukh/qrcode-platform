@@ -2,7 +2,7 @@ import { seoMetadata } from "@/app/_lib/seo";
 import Link from "next/link";
 import { listUsersForAdmin } from "@/modules/auth/server";
 import { format } from "@/modules/i18n";
-import { AdminPage, fieldClass, formatWhen, Pager, pageNumber, searchValue, smallButton, tableClass } from "../_lib/frame";
+import { AdminPage, fieldClass, formatWhen, Pager, pageNumber, searchValue, smallButton, tableClass, tableScrollClass } from "../_lib/frame";
 
 export function generateMetadata() {
   return seoMetadata("/admin/users");
@@ -33,7 +33,7 @@ export default function AdminUsersPage({ searchParams }: PageProps<"/[lang]/admi
             {users.length === 0 ? (
               <p className="text-muted">{u.empty}</p>
             ) : (
-              <div className="overflow-x-auto rounded-card border border-line bg-surface">
+              <div className={tableScrollClass} role="region" aria-label={u.title} tabIndex={0} data-testid="admin-table">
                 <table className={tableClass}>
                   <thead>
                     <tr>
@@ -45,12 +45,12 @@ export default function AdminUsersPage({ searchParams }: PageProps<"/[lang]/admi
                   </thead>
                   <tbody>
                     {users.map((user) => (
-                      <tr key={user.id}>
-                        <td className="break-all">{user.email}</td>
+                      <tr key={user.id} data-testid={`admin-row-${user.id}`}>
+                        <td className="whitespace-nowrap" data-testid="admin-email">{user.email}</td>
                         <td className="whitespace-nowrap">{formatWhen(user.createdAt)}</td>
                         <td className="whitespace-nowrap">{user.lastSignInAt ? formatWhen(user.lastSignInAt) : u.never}</td>
-                        <td>
-                          <Link href={`/admin/codes?owner=${user.id}`}>{user.codeCount}</Link>
+                        <td className="whitespace-nowrap" data-testid="admin-link-cell">
+                          <Link href={`/admin/codes?owner=${user.id}`} data-testid="admin-link">{user.codeCount}</Link>
                         </td>
                       </tr>
                     ))}

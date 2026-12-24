@@ -82,7 +82,7 @@ const en = {
     dateLabel: "Charge date",
     periods: { monthly: "monthly", yearly: "yearly" },
     plans: { business: "Business", agency: "Agency" },
-    cta: "Manage or cancel",
+    cta: "Manage subscription",
   },
   auth: {
     magicLinkSubject: "Your sign-in link for Lifetime QR Code",

@@ -77,7 +77,7 @@ const uk = {
     dateLabel: "Дата списання",
     periods: { monthly: "щомісячний", yearly: "щорічний" },
     plans: { business: "Business", agency: "Agency" },
-    cta: "Керувати або скасувати",
+    cta: "Керувати підпискою",
   },
   auth: {
     magicLinkSubject: "Ваше посилання для входу в Lifetime QR Code",

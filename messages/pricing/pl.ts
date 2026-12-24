@@ -138,10 +138,9 @@ const pl = {
     ends: "Kończy się",
     periodEnd: "Koniec okresu rozliczeniowego",
     dateUnavailable: "Jeszcze niedostępne",
-    manage: "Zarządzaj lub anuluj",
+    manage: "Zarządzaj abonamentem",
     opening: "Otwieranie portalu rozliczeń…",
     pastDue: "Ostatnia płatność nie powiodła się. Zaktualizuj kartę w portalu rozliczeń.",
-    promise: "Anulowanie nigdy nie zatrzymuje kodu. Niewykorzystane kredyty pozostają twoje. Kończą się tylko narzędzia planu.",
     statuses: {
       active: "Aktywny",
       trialing: "Okres próbny",

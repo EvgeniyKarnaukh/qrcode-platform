@@ -147,10 +147,9 @@ const es = {
     ends: "Finaliza el",
     periodEnd: "Fin del periodo de facturación",
     dateUnavailable: "Aún no disponible",
-    manage: "Gestionar o cancelar",
+    manage: "Gestionar suscripción",
     opening: "Abriendo el portal de facturación…",
     pastDue: "Su último pago no se ha completado. Actualice su tarjeta en el portal de facturación.",
-    promise: "Cancelar nunca detiene un código. Conserva los créditos sin usar; solo dejan de estar disponibles las herramientas del plan.",
     statuses: {
       active: "Activa",
       trialing: "En prueba",

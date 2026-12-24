@@ -59,9 +59,9 @@ async function ReportCard({ report, t }: { report: AbuseReport; t: typeof adminM
   const overdue = hours < 0;
   const destination = report.codeId ? await getCodeForModeration(report.codeId) : null;
   return (
-    <article className={`${cardClass} flex flex-col gap-3 ${report.status === "open" && overdue ? "border-2 border-alert" : ""}`}>
+    <article data-testid={`admin-report-${report.id}`} className={`${cardClass} flex min-w-0 flex-col gap-3 ${report.status === "open" && overdue ? "border-2 border-alert" : ""}`}>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="font-mono text-lg font-semibold">{report.slug}</h2>
+        <h2 className="max-w-full overflow-x-auto whitespace-nowrap font-mono text-lg font-semibold">{report.slug}</h2>
         <div className="flex flex-wrap items-center gap-2 text-sm">
           <span className="rounded-full bg-alert-soft px-3 py-1 font-medium text-alert">{t.categories[report.category]}</span>
           {report.status === "open" ? (
@@ -73,18 +73,18 @@ async function ReportCard({ report, t }: { report: AbuseReport; t: typeof adminM
           )}
         </div>
       </div>
-      <dl className="grid grid-cols-[max-content_1fr] gap-x-4 gap-y-1 text-[15px]">
+      <dl className="grid min-w-0 grid-cols-[max-content_1fr] gap-x-4 gap-y-1 overflow-x-auto text-[15px]" data-testid="admin-report-values" tabIndex={0} aria-label={report.slug}>
         <dt className="text-muted">{t.code.opens}</dt>
-        <dd className="break-all">{destination?.destination ?? "—"}</dd>
+        <dd className="whitespace-nowrap" data-testid="admin-report-destination">{destination?.destination ?? "—"}</dd>
         <dt className="text-muted">{t.codes.status}</dt>
         <dd>{destination ? t.status[destination.status] : "—"}</dd>
         <dt className="text-muted">{r.reporter}</dt>
-        <dd className="break-all">{report.reporterEmail ?? r.anonymous}</dd>
+        <dd className="whitespace-nowrap" data-testid="admin-report-email">{report.reporterEmail ?? r.anonymous}</dd>
         <dt className="text-muted">{r.received}</dt>
         <dd>{formatWhen(report.createdAt)}</dd>
       </dl>
-      {report.details ? <p className="rounded-control bg-ground px-4 py-3 whitespace-pre-wrap">{report.details}</p> : null}
-      {report.resolutionNote ? <p className="text-sm text-muted">{report.resolutionNote}</p> : null}
+      {report.details ? <p className="rounded-control bg-ground px-4 py-3 whitespace-pre-wrap break-words">{report.details}</p> : null}
+      {report.resolutionNote ? <p className="break-words text-sm text-muted">{report.resolutionNote}</p> : null}
       {report.status === "open" ? (
         <form action={decideReportAction} className="flex flex-col gap-2 border-t border-line pt-3">
           <input type="hidden" name="reportId" value={report.id} />
