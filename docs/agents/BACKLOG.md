@@ -58,6 +58,7 @@ How to read it:
 | L-15 | Tortoise brand character: logo, icons, palette, home and thank-you motion | claude | done | founder: sketch chosen 22 Dec | 24 Dec | #63, #65 |
 | L-17 | Fix the C-16 findings: P0 F01 F02 F08 F09 F10, then P1 F03–F07, P2 limit race | claude | done (all 10 + limit race, regression tests committed) | C-16 | 27 Dec | #80, #81, #82, #83 |
 | L-16 | Card payments through Stripe Managed Payments (switch STRIPE_MANAGED_PAYMENTS off by default; live mode needs founder's yes) | claude | done (test-mode purchases verified 23 Dec; live mode is L-12, founder's yes) | founder: separate live Stripe account | 30 Dec | #66, #74 |
+| L-18 | Online "cancel contract" function (Irish Consumer Rights Act 2022, s. 115A) for every right to cancel; condition of L-12 | claude | ready | — | before live payments | |
 
 ---
 
@@ -648,3 +649,9 @@ How to read it:
   Date.now() while prerendering" on /dashboard, /dashboard/bulk, /dashboard/receipts,
   /dashboard/scans/[id], /create, /packs (Supabase `_loadSession`). Fix: `await connection()` before
   the Supabase client reads the session.
+
+### L-18 · Online "cancel contract" function (Consumer Rights Act 2022, s. 115A)
+- **Owner:** claude · **Status:** ready · **Due:** before live payments (condition of L-12) · **Found by:** Claude, 25 Dec.
+- **Why:** s. 115A, in force since 30 June 2026, requires an online cancellation function wherever a consumer has a right to cancel a distance contract. Our Terms offer only email for the 14-day withdrawal from plans and from unused pack credits. Source: https://revisedacts.lawreform.ie/eli/2022/act/37/section/115A/revised/en/html (read the exact wording before building).
+- **Scope:** a clearly labelled function, reachable without an account where the law asks for it, covering plan withdrawal within 14 days (pay only for the days used) and refund of unused pack credits; an on-screen and email confirmation with date and time; admin view of requests. Reuse existing refund and credit logic (settlement, refunds stop only that order's codes; ADR 0003 untouched).
+- **Done when:** e2e for both paths, Terms and refund policy point to the function in 10 languages, and the founder has approved the legal wording.
