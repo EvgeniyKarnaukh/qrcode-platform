@@ -46,10 +46,10 @@ const copy = {
   },
   "remove": "Scollega",
   "removeConfirm": "Ho capito che i codici già stampati con questo indirizzo non si apriranno più da lì.",
-  "addressLabel": "Indirizzo nel codice QR",
+  "addressLabel": "Dominio del link breve",
   "addressHelp": "Cambia solo le immagini che scarichi da adesso. I codici stampati continuano a funzionare.",
-  "addressSave": "Salva indirizzo",
-  "addressSaved": "Indirizzo salvato. Scarica di nuovo l’immagine per stamparlo.",
+  "addressSave": "Salva dominio",
+  "addressSaved": "Dominio salvato. Scarica di nuovo l’immagine per stamparlo.",
   "errors": {
     "signedOut": "Accedi di nuovo.",
     "notAllowed": "Il tuo ruolo non permette questa azione.",

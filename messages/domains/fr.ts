@@ -46,10 +46,10 @@ const copy = {
   },
   "remove": "Déconnecter",
   "removeConfirm": "Je comprends que les codes déjà imprimés avec cette adresse ne s’ouvriront plus par elle.",
-  "addressLabel": "Adresse dans le QR code",
+  "addressLabel": "Domaine du lien court",
   "addressHelp": "Ne change que les images téléchargées à partir de maintenant. Les codes imprimés continuent de fonctionner.",
-  "addressSave": "Enregistrer l’adresse",
-  "addressSaved": "Adresse enregistrée. Téléchargez à nouveau l’image pour l’imprimer.",
+  "addressSave": "Enregistrer le domaine",
+  "addressSaved": "Domaine enregistré. Téléchargez à nouveau l’image pour l’imprimer.",
   "errors": {
     "signedOut": "Connectez-vous à nouveau.",
     "notAllowed": "Votre rôle ne permet pas cette action.",

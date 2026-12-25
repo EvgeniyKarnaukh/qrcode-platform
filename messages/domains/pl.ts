@@ -50,10 +50,10 @@ const copy = {
   },
   "remove": "Odłącz",
   "removeConfirm": "Rozumiem, że kody już wydrukowane z tym adresem przestaną się pod nim otwierać.",
-  "addressLabel": "Adres w kodzie QR",
+  "addressLabel": "Domena krótkiego linku",
   "addressHelp": "Zmienia tylko obrazy pobrane od teraz. Wydrukowane kody działają dalej.",
-  "addressSave": "Zapisz adres",
-  "addressSaved": "Adres zapisany. Pobierz obraz ponownie, aby go wydrukować.",
+  "addressSave": "Zapisz domenę",
+  "addressSaved": "Domena zapisana. Pobierz obraz ponownie, aby ją wydrukować.",
   "errors": {
     "signedOut": "Zaloguj się ponownie.",
     "notAllowed": "Twoja rola nie pozwala na to działanie.",

@@ -22,8 +22,8 @@ const en = {
     pack_50: { title: "50 permanent codes", fit: "Venues, estate agents, products, events." },
     buy: "Buy {count} codes",
     opening: "Opening secure payment…",
-    consent:
-      "I accept the {terms} and the {refund}. Each code is delivered the moment I make it, and the 14-day withdrawal right for that code ends then.",
+    consent: "I want to make codes right away. I agree that my 14-day right to cancel ends for each code when I make it.",
+    accept: "By paying, you accept the {terms} and the {refund}.",
     terms: "Terms",
     refund: "refund policy",
     errors: {

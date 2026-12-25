@@ -46,10 +46,10 @@ const copy = {
   },
   "remove": "Trennen",
   "removeConfirm": "Mir ist klar, dass sich Codes, die bereits mit dieser Adresse gedruckt sind, darüber nicht mehr öffnen.",
-  "addressLabel": "Adresse im QR-Code",
+  "addressLabel": "Domain des Kurzlinks",
   "addressHelp": "Ändert nur Bilder, die Sie ab jetzt herunterladen. Gedruckte Codes funktionieren weiter.",
-  "addressSave": "Adresse speichern",
-  "addressSaved": "Adresse gespeichert. Laden Sie das Bild neu herunter, um sie zu drucken.",
+  "addressSave": "Domain speichern",
+  "addressSaved": "Domain gespeichert. Laden Sie das Bild neu herunter, um sie zu drucken.",
   "errors": {
     "signedOut": "Melden Sie sich erneut an.",
     "notAllowed": "Ihre Rolle erlaubt diese Aktion nicht.",

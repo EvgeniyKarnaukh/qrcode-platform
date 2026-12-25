@@ -117,7 +117,8 @@ const es = {
   checkout: {
     subscribe: "Suscribirse",
     opening: "Abriendo el pago seguro…",
-    consent: "Acepto los {terms} y la {refund}. Quiero que mi plan empiece ahora; si desisto en un plazo de 14 días, solo pago los días utilizados.",
+    consent: "Quiero que mi plan empiece ahora; si desisto en un plazo de 14 días, solo pago los días utilizados.",
+    accept: "Al pagar, acepta los {terms} y la {refund}.",
     terms: "Términos",
     refund: "política de reembolso",
     canceled: "El pago se ha cancelado. Puede volver a intentarlo cuando quiera.",

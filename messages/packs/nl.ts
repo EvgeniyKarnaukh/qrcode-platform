@@ -21,8 +21,8 @@ const nl = {
     pack_50: { title: "50 permanente codes", fit: "Locaties, makelaars, producten, evenementen." },
     buy: "{count} codes kopen",
     opening: "Beveiligde betaling wordt geopend…",
-    consent:
-      "Ik ga akkoord met de {terms} en het {refund}. Elke code wordt geleverd op het moment dat ik hem maak, en dan vervalt het herroepingsrecht van 14 dagen voor die code.",
+    consent: "Ik wil direct codes maken. Ik ga ermee akkoord dat mijn herroepingsrecht van 14 dagen voor elke code vervalt zodra ik hem maak.",
+    accept: "Door te betalen ga je akkoord met de {terms} en het {refund}.",
     terms: "voorwaarden",
     refund: "terugbetalingsbeleid",
     errors: {

@@ -103,7 +103,8 @@ const de = {
   checkout: {
     subscribe: "Abonnieren",
     opening: "Sichere Zahlung wird geöffnet…",
-    consent: "Ich akzeptiere die {terms} und die {refund}. Mein Tarif soll sofort beginnen. Wenn ich innerhalb von 14 Tagen widerrufe, zahle ich nur für die genutzten Tage.",
+    consent: "Mein Tarif soll sofort beginnen. Wenn ich innerhalb von 14 Tagen widerrufe, zahle ich nur für die genutzten Tage.",
+    accept: "Mit der Zahlung akzeptieren Sie die {terms} und die {refund}.",
     terms: "AGB",
     refund: "Rückerstattungsrichtlinie",
     canceled: "Die Zahlung wurde abgebrochen. Sie können jederzeit neu beginnen.",

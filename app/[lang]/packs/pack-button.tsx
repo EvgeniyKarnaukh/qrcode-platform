@@ -17,7 +17,7 @@ export function PackButton({
 }: {
   sku: PackSku;
   label: string;
-  t: Pick<PacksMessages["packs"], "opening" | "errors" | "consent" | "terms" | "refund">;
+  t: Pick<PacksMessages["packs"], "opening" | "errors" | "consent" | "accept" | "terms" | "refund">;
   /** Links to /terms and /refund-policy in the page language. */
   links: { terms: string; refund: string };
   /** Page language, so Stripe sends the buyer back to it. */
@@ -41,23 +41,26 @@ export function PackButton({
           className="mt-0.5 size-5 flex-none accent-evergreen"
         />
         <span>
-          {formatParts(t.consent, {
-            terms: (
-              <Link key="terms" href={links.terms} className={linkClass}>
-                {t.terms}
-              </Link>
-            ),
-            refund: (
-              <Link key="refund" href={links.refund} className={linkClass}>
-                {t.refund}
-              </Link>
-            ),
-          })}
+          {t.consent}
         </span>
       </label>
       <button type="submit" data-testid={`pack-checkout-${sku}`} disabled={pending} className={buttonPrimary}>
         {pending ? t.opening : label}
       </button>
+      <p className="text-sm text-muted">
+        {formatParts(t.accept, {
+          terms: (
+            <Link key="terms" href={links.terms} className={linkClass}>
+              {t.terms}
+            </Link>
+          ),
+          refund: (
+            <Link key="refund" href={links.refund} className={linkClass}>
+              {t.refund}
+            </Link>
+          ),
+        })}
+      </p>
       {state.error ? (
         <p id={errorId} role="alert" className="text-sm text-alert">
           {t.errors[state.error]}

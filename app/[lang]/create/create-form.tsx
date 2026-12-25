@@ -8,6 +8,7 @@ import type { Messages } from "@/modules/i18n";
 type SiteMessages = Messages<typeof en>;
 import type { PacksMessages } from "@/messages/packs";
 import { createWithCredit, startCheckout, type CreateState, type CreditState } from "./actions";
+import { Icon } from "@/app/_components/icon";
 import { buttonPrimary, buttonSecondary, inputClass } from "@/app/_components/chrome-classes";
 import { CodeStyleField } from "@/app/_components/style/code-style-field";
 import type { CodeStyleMessages } from "@/messages/code-style";
@@ -74,6 +75,47 @@ function Fields({
   // Show whichever form action ran last with a problem.
   const state = creditError ? { error: creditError, destination: credit.destination, name: credit.name } : paid;
   const contentIssue = contentIssueText(credit.contentIssue ?? paid.contentIssue, generator, copy.contentErrors);
+  const hasCredits = credits && credits.count > 0;
+  const linkClass = "text-evergreen-deep underline underline-offset-4";
+  const payment = (
+    <>
+      <div className="flex flex-col gap-2">
+        <label className="flex items-start gap-3 text-[15px] leading-snug text-ink-soft">
+          <input
+            type="checkbox"
+            name="consent"
+            data-testid="create-consent"
+            required
+            defaultChecked={paid.consent}
+            aria-invalid={Boolean(paid.consentError)}
+            aria-describedby={paid.consentError ? "consent-error" : undefined}
+            className="mt-0.5 size-5 flex-none accent-evergreen"
+          />
+          <span>{copy.consent}</span>
+        </label>
+        {paid.consentError && (
+          <span id="consent-error" className="text-sm text-alert" role="status">
+            {paid.consentError}
+          </span>
+        )}
+      </div>
+      <button
+        type="submit"
+        data-testid="create-checkout"
+        disabled={pending || creditPending}
+        className={hasCredits ? buttonSecondary : buttonPrimary}
+      >
+        {pending ? copy.opening : format(copy.pay, { price })}
+      </button>
+      <p data-testid="create-accept" className="text-sm text-muted">
+        {formatParts(copy.accept, {
+          terms: <Link key="terms" href={href(locale, "/terms")} className={linkClass}>{copy.terms}</Link>,
+          refund: <Link key="refund" href={href(locale, "/refund-policy")} className={linkClass}>{copy.refund}</Link>,
+        })}
+      </p>
+      <p className="text-sm text-muted">{copy.payment}</p>
+    </>
+  );
   return (
     <form action={action} onSubmit={(event) => saveDraft(new FormData(event.currentTarget), input)} className="flex flex-col gap-5" noValidate>
       <input type="hidden" name="lang" value={locale} />
@@ -154,49 +196,23 @@ function Fields({
       <div className="border-t border-line pt-5">
         <CodeStyleField name="style" sampleText={sampleText} t={styleMessages} initial={draft?.style} note={styleMessages.sampleNote} />
       </div>
-      <div className="flex flex-col gap-2">
-        <label className="flex items-start gap-3 text-[15px] leading-snug text-ink-soft">
-          <input
-            type="checkbox"
-            name="consent"
-            data-testid="create-consent"
-            required
-            defaultChecked={paid.consent}
-            aria-invalid={Boolean(state.consentError)}
-            aria-describedby={state.consentError ? "consent-error" : undefined}
-            className="mt-0.5 size-5 flex-none accent-evergreen"
-          />
-          <span>
-            {formatParts(copy.consent, {
-              terms: <Link key="terms" href={href(locale, "/terms")} className="text-evergreen-deep underline underline-offset-4">{copy.terms}</Link>,
-              refund: <Link key="refund" href={href(locale, "/refund-policy")} className="text-evergreen-deep underline underline-offset-4">{copy.refund}</Link>,
-            })}
-          </span>
-        </label>
-        {state.consentError && (
-          <span id="consent-error" className="text-sm text-alert" role="status">
-            {state.consentError}
-          </span>
-        )}
-      </div>
-      {credits && credits.count > 0 ? (
+      {hasCredits ? (
         <>
-          <button type="submit" formAction={creditAction} disabled={pending || creditPending} className={buttonPrimary}>
+          {/* The pack or plan was bought with this consent already, so a credit asks for nothing more. */}
+          <button type="submit" data-testid="create-use-credit" formAction={creditAction} disabled={pending || creditPending} className={buttonPrimary}>
             {creditPending ? credits.t.making : plural(credits.locale, credits.count, credits.t.useCredit)}
           </button>
+          <details className="group border-t border-line" open={paid.consentError || paid.error ? true : undefined}>
+            <summary data-testid="create-pay-instead" className="flex min-h-[50px] cursor-pointer list-none items-center justify-between gap-3 font-medium [&::-webkit-details-marker]:hidden">
+              {format(copy.payInstead, { price })}
+              <Icon name="chevron-down" className="text-muted group-open:rotate-180" />
+            </summary>
+            <div className="flex flex-col gap-4 pt-1">{payment}</div>
+          </details>
         </>
-      ) : null}
-      <button
-        type="submit"
-        data-testid="create-checkout"
-        disabled={pending || creditPending}
-        className={credits && credits.count > 0 ? buttonSecondary : buttonPrimary}
-      >
-        {pending ? copy.opening : format(copy.pay, { price })}
-      </button>
-      <p className="text-sm text-muted">
-        {copy.payment}
-      </p>
+      ) : (
+        payment
+      )}
     </form>
   );
 }

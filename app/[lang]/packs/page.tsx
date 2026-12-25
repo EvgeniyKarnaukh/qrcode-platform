@@ -72,6 +72,7 @@ export default async function PacksPage({ searchParams }: PageProps<"/[lang]/pac
                   opening: t.packs.opening,
                   errors: t.packs.errors,
                   consent: t.packs.consent,
+                  accept: t.packs.accept,
                   terms: t.packs.terms,
                   refund: t.packs.refund,
                 }}

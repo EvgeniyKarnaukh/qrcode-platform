@@ -46,10 +46,10 @@ const copy = {
   },
   "remove": "Bağlantıyı kes",
   "removeConfirm": "Bu adresle daha önce basılmış kodların artık bu adreste açılmayacağını anlıyorum.",
-  "addressLabel": "QR koddaki adres",
+  "addressLabel": "Kısa bağlantının alan adı",
   "addressHelp": "Yalnızca bundan sonra indireceğiniz görselleri değiştirir. Basılı kodlar çalışmaya devam eder.",
-  "addressSave": "Adresi kaydet",
-  "addressSaved": "Adres kaydedildi. Basmak için görseli yeniden indirin.",
+  "addressSave": "Alan adını kaydet",
+  "addressSaved": "Alan adı kaydedildi. Basmak için görseli yeniden indirin.",
   "errors": {
     "signedOut": "Yeniden giriş yapın.",
     "notAllowed": "Rolünüz bu işleme izin vermiyor.",

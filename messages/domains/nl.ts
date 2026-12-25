@@ -46,10 +46,10 @@ const copy = {
   },
   "remove": "Ontkoppelen",
   "removeConfirm": "Ik begrijp dat codes die al met dit adres zijn gedrukt daar niet meer openen.",
-  "addressLabel": "Adres in de QR-code",
+  "addressLabel": "Domein van de korte link",
   "addressHelp": "Verandert alleen afbeeldingen die je vanaf nu downloadt. Gedrukte codes blijven werken.",
-  "addressSave": "Adres opslaan",
-  "addressSaved": "Adres opgeslagen. Download de afbeelding opnieuw om het te drukken.",
+  "addressSave": "Domein opslaan",
+  "addressSaved": "Domein opgeslagen. Download de afbeelding opnieuw om het te drukken.",
   "errors": {
     "signedOut": "Log opnieuw in.",
     "notAllowed": "Jouw rol staat deze actie niet toe.",

@@ -103,7 +103,8 @@ const fr = {
   checkout: {
     subscribe: "S’abonner",
     opening: "Ouverture du paiement sécurisé…",
-    consent: "J’accepte les {terms} et la {refund}. Démarrez mon offre dès maintenant ; si je me rétracte dans les 14 jours, je ne paie que les jours utilisés.",
+    consent: "Démarrez mon offre dès maintenant ; si je me rétracte dans les 14 jours, je ne paie que les jours utilisés.",
+    accept: "En payant, vous acceptez les {terms} et la {refund}.",
     terms: "Conditions",
     refund: "politique de remboursement",
     canceled: "Le paiement a été annulé. Vous pouvez recommencer quand vous le souhaitez.",
