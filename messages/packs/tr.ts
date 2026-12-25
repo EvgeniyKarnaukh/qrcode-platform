@@ -21,8 +21,8 @@ const tr = {
     pack_50: { title: "50 kalıcı kod", fit: "Mekânlar, emlakçılar, ürünler, etkinlikler." },
     buy: "{count} kod satın al",
     opening: "Güvenli ödeme açılıyor…",
-    consent:
-      "{terms} ve {refund} metinlerini kabul ediyorum. Her kod, onu oluşturduğum anda teslim edilir ve 14 günlük cayma hakkı o kod için o anda sona erer.",
+    consent: "Hemen kod oluşturmak istiyorum. 14 günlük cayma hakkımın, her kod için onu oluşturduğum anda sona ermesini kabul ediyorum.",
+    accept: "Ödeme yaparak {terms} ve {refund} metinlerini kabul edersiniz.",
     terms: "Koşullar",
     refund: "iade politikası",
     errors: {

@@ -198,7 +198,7 @@ async function Codes({ searchParams }: { searchParams: Promise<Record<string, st
           <AssignClient key={`${c.id}:${c.clientId}`} codeId={c.id} current={c.clientId} clients={clientOptions} included={clientsIncluded} t={team} />}
       </CompactRow>}
       {canEdit && (hosts.length > 0 || c.linkHost) && (c.status === "active" || c.status === "archived") &&
-        <CompactRow icon="link" title={domainText.addressLabel} testId="code-address-toggle"><CodeAddress codeId={c.id} current={c.linkHost} hosts={hosts} t={domainText} saveText={copy.save} /></CompactRow>}
+        <CompactRow icon="link" title={domainText.addressLabel} value={c.linkHost ?? "ltqr.net"} testId="code-address-toggle"><CodeAddress codeId={c.id} current={c.linkHost} hosts={hosts} t={domainText} saveText={copy.save} /></CompactRow>}
       {hasPermission(account, "codes.transfer") && (c.status === "active" || c.status === "archived") &&
         !transfers.some(transfer => transfer.codeId === c.id) && <TransferForm codeId={c.id} t={team} />}
     </CodeCard>

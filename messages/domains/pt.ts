@@ -46,10 +46,10 @@ const copy = {
   },
   "remove": "Desligar",
   "removeConfirm": "Compreendo que os códigos já impressos com este endereço deixarão de abrir nele.",
-  "addressLabel": "Endereço no código QR",
+  "addressLabel": "Domínio do link curto",
   "addressHelp": "Altera só as imagens que descarregar a partir de agora. Os códigos impressos continuam a funcionar.",
-  "addressSave": "Guardar endereço",
-  "addressSaved": "Endereço guardado. Descarregue de novo a imagem para o imprimir.",
+  "addressSave": "Guardar domínio",
+  "addressSaved": "Domínio guardado. Descarregue de novo a imagem para o imprimir.",
   "errors": {
     "signedOut": "Inicie sessão novamente.",
     "notAllowed": "A sua função não permite esta ação.",

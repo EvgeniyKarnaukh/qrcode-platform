@@ -46,10 +46,10 @@ const copy = {
   },
   "remove": "Disconnect",
   "removeConfirm": "I understand that codes already printed with this address will stop opening at it.",
-  "addressLabel": "Address in the QR code",
+  "addressLabel": "Short link domain",
   "addressHelp": "Changes only the pictures you download from now on. Printed codes keep working.",
-  "addressSave": "Save address",
-  "addressSaved": "Address saved. Download the picture again to print it.",
+  "addressSave": "Save domain",
+  "addressSaved": "Domain saved. Download the picture again to print it.",
   "errors": {
     "signedOut": "Sign in again.",
     "notAllowed": "Your role does not allow this action.",

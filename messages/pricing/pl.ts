@@ -105,7 +105,8 @@ const pl = {
   checkout: {
     subscribe: "Wybierz ten plan",
     opening: "Otwieranie bezpiecznej płatności…",
-    consent: "Akceptuję {terms} oraz {refund}. Rozpocznijcie mój plan teraz. Jeśli odstąpię od umowy w ciągu 14 dni, zapłacę tylko za wykorzystane dni.",
+    consent: "Rozpocznijcie mój plan teraz. Jeśli odstąpię od umowy w ciągu 14 dni, zapłacę tylko za wykorzystane dni.",
+    accept: "Płacąc, akceptujesz {terms} oraz {refund}.",
     terms: "regulamin",
     refund: "zasady zwrotów",
     canceled: "Płatność została anulowana. Możesz zacząć od nowa w każdej chwili.",

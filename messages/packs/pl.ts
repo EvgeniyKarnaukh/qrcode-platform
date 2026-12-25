@@ -26,8 +26,8 @@ const pl = {
     pack_50: { title: "50 stałych kodów", fit: "Lokale, agenci nieruchomości, produkty, wydarzenia." },
     buy: "Kup {count} kodów",
     opening: "Otwieranie bezpiecznej płatności…",
-    consent:
-      "Akceptuję {terms} oraz {refund}. Każdy kod jest dostarczany w chwili, gdy go utworzę, i wtedy wygasa dla niego 14-dniowe prawo odstąpienia od umowy.",
+    consent: "Chcę tworzyć kody od razu. Zgadzam się, że moje 14-dniowe prawo odstąpienia od umowy wygasa dla każdego kodu, gdy go utworzę.",
+    accept: "Płacąc, akceptujesz {terms} oraz {refund}.",
     terms: "regulamin",
     refund: "zasady zwrotów",
     errors: {

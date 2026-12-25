@@ -21,8 +21,8 @@ const it = {
     pack_50: { title: "50 codici permanenti", fit: "Locali, agenzie immobiliari, prodotti, eventi." },
     buy: "Compra {count} codici",
     opening: "Apertura del pagamento sicuro…",
-    consent:
-      "Accetto i {terms} e la {refund}. Ogni codice viene consegnato nel momento in cui lo creo e da quel momento termina il diritto di recesso di 14 giorni per quel codice.",
+    consent: "Voglio creare subito i codici. Accetto che il mio diritto di recesso di 14 giorni termini per ogni codice quando lo creo.",
+    accept: "Pagando accetti i {terms} e la {refund}.",
     terms: "Termini",
     refund: "politica di rimborso",
     errors: {

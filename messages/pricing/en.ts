@@ -104,7 +104,8 @@ const en = {
   checkout: {
     "subscribe": "Subscribe",
     "opening": "Opening secure checkout…",
-    "consent": "I accept the {terms} and the {refund}. Start my plan now; if I withdraw within 14 days I pay only for the days used.",
+    consent: "Start my plan now. If I change my mind within the first 14 days, I pay only for the days used.",
+    accept: "By paying, you accept the {terms} and the {refund}.",
     "terms": "Terms",
     "refund": "refund policy",
     "canceled": "Checkout was cancelled. You can start again when you are ready.",

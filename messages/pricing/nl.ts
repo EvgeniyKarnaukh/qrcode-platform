@@ -103,7 +103,8 @@ const nl = {
   checkout: {
     subscribe: "Abonnement nemen",
     opening: "Beveiligde betaling wordt geopend…",
-    consent: "Ik ga akkoord met de {terms} en het {refund}. Start mijn abonnement nu; als ik het binnen 14 dagen herroep, betaal ik alleen voor de gebruikte dagen.",
+    consent: "Start mijn abonnement nu; als ik het binnen 14 dagen herroep, betaal ik alleen voor de gebruikte dagen.",
+    accept: "Door te betalen ga je akkoord met de {terms} en het {refund}.",
     terms: "voorwaarden",
     refund: "terugbetalingsbeleid",
     canceled: "De betaling is geannuleerd. Je kunt opnieuw beginnen wanneer je wilt.",
