@@ -1,3 +1,5 @@
+import { quietLinkClass } from "@/app/_components/chrome-classes";
+import { Icon } from "@/app/_components/icon";
 import { seoMetadata } from "@/app/_lib/seo";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -14,7 +16,7 @@ import { PurchaseConversion } from "@/app/_components/consent/conversion";
 import { loadDesign } from "@/modules/files/server";
 import { parseQrStyle } from "@/modules/qr-render";
 import { CodePicture } from "@/app/_components/code-picture";
-import { buttonPrimary, buttonSecondary, SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
+import { buttonPrimary, SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
 import { requestOrigin } from "@/app/_lib/origin";
 import { ClearDraft } from "../clear-draft";
 
@@ -58,8 +60,8 @@ async function Result({ searchParams }: { searchParams: PageProps<"/[lang]/creat
         <p className="text-muted">
           {t.processingBody}
         </p>
-        <Link href={`${to("/create/done")}?session_id=${encodeURIComponent(sessionId)}`} className={buttonSecondary}>
-          {t.again}
+        <Link href={`${to("/create/done")}?session_id=${encodeURIComponent(sessionId)}`} className={`${buttonPrimary} gap-2`}>
+          <Icon name="search" />{t.again}
         </Link>
       </div>
     );
@@ -74,8 +76,8 @@ async function Result({ searchParams }: { searchParams: PageProps<"/[lang]/creat
       <div className="flex flex-col gap-4" data-testid={gone ? "done-unavailable" : "done-missing"}>
         <h1 className="font-display text-4xl font-semibold">{gone ? t.gone : t.missing}</h1>
         <p className="text-muted">{gone ? t.goneBody : t.missingBody}</p>
-        <Link href={to("/login")} className={buttonPrimary} data-testid="done-sign-in">
-          {t.signIn}
+        <Link href={to("/login")} className={`${buttonPrimary} gap-2`} data-testid="done-sign-in">
+          <Icon name="chevron-right" />{t.signIn}
         </Link>
       </div>
     );
@@ -106,7 +108,7 @@ async function Result({ searchParams }: { searchParams: PageProps<"/[lang]/creat
       </div>
       <div className="grid grid-cols-1 gap-8 rounded-card border border-line bg-surface p-4 sm:grid-cols-[280px_1fr] sm:p-8">
         <CodePicture text={qrText} filename={`qr-${code.slug}`} style={parseQrStyle(code.style)}
-          alt={format(copy.dashboardUi.codeAlt, { link })} m={generator.download} celebrate />
+          alt={format(copy.dashboardUi.codeAlt, { link })} m={generator.download} celebrate compactActions />
         <div className="flex flex-col gap-4">
           <div>
             <span className="text-sm text-muted">{t.short}</span>
@@ -117,8 +119,8 @@ async function Result({ searchParams }: { searchParams: PageProps<"/[lang]/creat
           <p className="text-[15px] text-ink-soft">
             {formatParts(code.contentType === "url" ? t.edit : t.editContent, { email: <strong key="email">{email}</strong> })}
           </p>
-          <Link href={`${to("/login")}?email=${encodeURIComponent(email)}`} className={buttonPrimary} data-testid="open-dashboard">
-            {t.dashboard}
+          <Link href={`${to("/login")}?email=${encodeURIComponent(email)}`} className={quietLinkClass} data-testid="open-dashboard">
+            {t.dashboard}<Icon name="chevron-right" />
           </Link>
         </div>
       </div>

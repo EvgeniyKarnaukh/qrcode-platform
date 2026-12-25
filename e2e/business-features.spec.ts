@@ -65,6 +65,7 @@ test("Business can create, apply and manage a kit, compare scans and export hist
   await expect(page.getByTestId("brand-kit-title")).toHaveText("Cafe menu");
   await expect(page.getByTestId("brand-kit-usage")).toContainText("1 of 3");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  await page.getByTestId("brand-kit-toggle").click();
   await page.getByTestId("brand-kit-rename-name").fill("Cafe classic");
   await page.getByTestId("brand-kit-rename").click();
   await expect(page.getByTestId("brand-kit-title")).toHaveText("Cafe classic");
@@ -95,6 +96,7 @@ test("Business can create, apply and manage a kit, compare scans and export hist
   await page.goto("/dashboard/brand-kits");
   await expect(page.getByTestId("brand-kit-usage")).toContainText("3 of 3");
   await expect(page.getByTestId("brand-kit-limit")).toBeVisible();
+  await page.getByTestId("brand-kit-row").first().getByTestId("brand-kit-toggle").click();
   await page.getByTestId("brand-kit-row").first().getByTestId("brand-kit-delete").click();
   await expect(page.getByTestId("brand-kit-usage")).toContainText("2 of 3");
 

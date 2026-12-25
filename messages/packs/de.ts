@@ -75,6 +75,8 @@ const de = {
       listHelp: "Sie können vor dem Link einen Namen eingeben, getrennt durch Komma oder Tabulator, oder zwei Spalten aus einer Tabelle einfügen.",
       lines: { one: "{count} Zeile.", other: "{count} Zeilen." },
       fileLabel: "Oder eine CSV-Datei hochladen",
+      formatHelp: "Dateiformat",
+      exampleCsv: "CSV-Beispiel",
       fileHelp: "Mit einer Spalte namens url oder link und optional einer Spalte name. Exporte aus Excel und Google Tabellen funktionieren. Bis zu 1.000 Zeilen.",
       fileChosen: "Statt der Liste oben wird {file} verwendet.",
       submit: "Codes erstellen",

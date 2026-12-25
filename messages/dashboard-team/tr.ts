@@ -21,6 +21,7 @@ const copy = {
   "resend": "Daveti yeniden gönder",
   "changeRole": "Rolü değiştir",
   "remove": "Kaldır",
+  "cancelInvite": "Daveti iptal et",
   "saved": "Kaydedildi.",
   "notAllowed": "Bu hesaptaki rolünüz buna izin vermiyor.",
   "clientName": "Müşteri adı",

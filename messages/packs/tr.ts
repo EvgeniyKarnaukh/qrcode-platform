@@ -75,6 +75,8 @@ const tr = {
       listHelp: "Bağlantıdan önce virgül veya sekmeyle ayrılmış bir ad ekleyin ya da bir tablodan iki sütun yapıştırın.",
       lines: { one: "{count} satır.", other: "{count} satır." },
       fileLabel: "Veya bir CSV dosyası yükleyin",
+      formatHelp: "Dosya biçimi",
+      exampleCsv: "Örnek CSV",
       fileHelp: "url veya link adlı bir sütun ve isteğe bağlı name sütunu. Excel ve Google E-Tablolar dışa aktarımları çalışır. En fazla 1000 satır.",
       fileChosen: "Yukarıdaki liste yerine {file} kullanılacak.",
       submit: "Kodları oluştur",

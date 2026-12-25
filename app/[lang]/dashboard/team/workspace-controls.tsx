@@ -1,15 +1,16 @@
 "use client";
 
 import { Icon } from "@/app/_components/icon";
-import { CompactRow } from "../compact-row";
-import { useActionState } from "react";
+import { CompactRow, RowTitle, summaryClass } from "../compact-row";
+import Link from "next/link";
+import { useActionState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { format } from "@/modules/i18n";
 import type { AccountChoice, Client, OpenTransfer, TeamMember } from "@/modules/workspaces/server";
 import { MEMBER_ROLES, CLIENT_NAME_MAX } from "@/modules/workspaces";
 import type { DashboardTeamMessages as Copy } from "@/messages/dashboard-team";
 import type { WorkspacesMessages } from "@/messages/workspaces";
-import { buttonPrimary, buttonSecondary, inputClass } from "@/app/_components/chrome-classes";
+import { buttonPrimary, buttonSecondary, inputClass, quietLinkClass } from "@/app/_components/chrome-classes";
 import {
   switchAccountAction, inviteMemberAction, changeMemberRoleAction, removeMemberAction,
   createClientAction, updateClientAction, setClientArchivedAction, assignCodeToClientAction,
@@ -51,60 +52,108 @@ function RoleSelect({ roles, value = "viewer" }: { roles: Roles; value?: TeamMem
 
 export function InviteForm({ t, roles }: { t: Copy; roles: Roles }) {
   const [state, action, pending] = useActionState(inviteMemberAction, {});
-  return <form data-testid="invite-member-form" action={action} className="flex flex-col gap-3 rounded-card border border-line bg-surface p-5">
+  return <form data-testid="invite-member-form" action={action} className="flex flex-col gap-3 rounded-card border border-line bg-surface p-4">
     <label className="flex flex-col gap-1 text-sm font-medium">{t.email}
       <input data-testid="invite-member-email" name="email" type="email" required maxLength={254} className={inputClass} />
     </label>
     <label className="flex flex-col gap-1 text-sm font-medium">{t.role}<RoleSelect roles={roles} /></label>
-    <button data-testid="invite-member" type="submit" disabled={pending} className={buttonPrimary}>{t.invite}</button>
+    <button data-testid="invite-member" type="submit" disabled={pending} className={`${buttonPrimary} gap-2`}><Icon name="send" />{t.invite}</button>
     <Feedback state={state} t={t} />
   </form>;
 }
 
-export function MemberControls({ member, t, roles }: { member: TeamMember; t: Copy; roles: Roles }) {
+export function MemberRow({ member, t, roles, manage }: { member: TeamMember; t: Copy; roles: Roles; manage: boolean }) {
   const [roleState, changeRole, changing] = useActionState(async (_: WorkspaceActionState, form: FormData) =>
     changeMemberRoleAction(member.id, String(form.get("role") ?? "")), {});
   const [removeState, remove, removing] = useActionState(async () => removeMemberAction(member.id), {});
   const [resendState, resend, resending] = useActionState(inviteMemberAction, {});
   const busy = changing || removing || resending;
-  return <div className="flex flex-col gap-2">
-    {member.state === "joined" ? <form action={changeRole} className="flex flex-wrap items-end gap-2">
-      <label className="flex min-w-48 flex-1 flex-col gap-1 text-sm font-medium">{t.role}<RoleSelect roles={roles} value={member.role} /></label>
-      <button data-testid="change-member-role" type="submit" disabled={busy} className={buttonSecondary}>{t.changeRole}</button>
-      <Feedback state={roleState} t={t} />
-    </form> : <form action={resend} className="flex flex-wrap items-end gap-2">
-      <input type="hidden" name="email" value={member.email} />
-      <label className="flex min-w-48 flex-1 flex-col gap-1 text-sm font-medium">{t.role}<RoleSelect roles={roles} value={member.role} /></label>
-      <button data-testid="resend-member-invite" type="submit" disabled={busy} className={buttonSecondary}>{t.resend}</button>
-      <Feedback state={resendState} t={t} />
-    </form>}
-    <form action={remove} className="flex flex-wrap items-center gap-2">
-      <button data-testid="remove-member" type="submit" disabled={busy} className={buttonSecondary}>{t.remove}</button>
-      <Feedback state={removeState} t={t} />
-    </form>
-  </div>;
+  const memberText = <><span data-testid="member-email" className="min-w-0 flex-1 break-all">{member.email}</span>
+    <span className="min-w-0 break-words text-end text-sm font-normal text-muted">{roles[member.role]} · {t[member.state]}</span></>;
+  return <li data-testid="team-member" data-role={member.role} data-state={member.state} className="min-w-0">
+    {!manage ? <div className="flex min-h-[50px] items-center gap-2 px-4 py-2">{memberText}</div> :
+      <details className="group/row">
+        <summary data-testid="team-member-toggle" className={summaryClass}>{memberText}<Icon name="chevron-down" className="text-muted group-open/row:rotate-180" /></summary>
+        <div className="flex flex-col gap-2 px-4 pb-4">
+          {member.state === "joined" ? <form action={changeRole} className="flex flex-wrap items-end gap-2">
+            <label className="flex min-w-0 flex-[1_1_10rem] flex-col gap-1 text-sm font-medium">{t.role}<RoleSelect key={member.role} roles={roles} value={member.role} /></label>
+            <button data-testid="change-member-role" type="submit" disabled={busy} className={quietLinkClass}><Icon name="edit" />{t.changeRole}</button>
+          </form> : <form action={resend} className="flex flex-wrap items-end gap-2">
+            <input type="hidden" name="email" value={member.email} />
+            <label className="flex min-w-0 flex-[1_1_10rem] flex-col gap-1 text-sm font-medium">{t.role}<RoleSelect key={member.role} roles={roles} value={member.role} /></label>
+            <button data-testid="resend-member-invite" type="submit" disabled={busy} className={quietLinkClass}><Icon name="send" />{t.resend}</button>
+          </form>}
+          <form action={remove}>
+            <button data-testid="remove-member" type="submit" disabled={busy} className={quietLinkClass}><Icon name="close" />{member.state === "joined" ? t.remove : t.cancelInvite}</button>
+          </form>
+        </div>
+      </details>}
+    {manage && [roleState, resendState, removeState].map((state, index) => (state.error || state.ok) &&
+      <div key={index} className="px-4 pb-2"><Feedback state={state} t={t} /></div>)}
+  </li>;
 }
 
-export function ClientForm({ client, t }: { client?: Client; t: Copy }) {
-  const [state, action, pending] = useActionState(client ? updateClientAction.bind(null, client.id) : createClientAction, {});
-  return <form action={action} data-testid={client ? "rename-client-form" : "create-client-form"} className="flex flex-col gap-3">
+function ClientFields({ client, t }: { client?: Client; t: Copy }) {
+  return <>
     <label className="flex flex-col gap-1 text-sm font-medium">{t.clientName}
       <input data-testid="client-name" name="name" required maxLength={CLIENT_NAME_MAX} className={inputClass} defaultValue={client?.name} />
     </label>
     <label className="flex flex-col gap-1 text-sm font-medium">{t.contactEmail}
       <input data-testid="client-email" type="email" name="contactEmail" maxLength={254} className={inputClass} defaultValue={client?.contactEmail ?? ""} />
     </label>
-    <button data-testid={client ? "rename-client" : "create-client"} type="submit" disabled={pending} className={client ? buttonSecondary : buttonPrimary}>{client ? t.rename : t.addClient}</button>
+  </>;
+}
+
+export function ClientForm({ t }: { t: Copy }) {
+  const [state, action, pending] = useActionState(createClientAction, {});
+  return <form action={action} data-testid="create-client-form" className="flex flex-col gap-3">
+    <ClientFields t={t} />
+    <button data-testid="create-client" type="submit" disabled={pending} className={`${buttonPrimary} gap-2`}><Icon name="plus" />{t.addClient}</button>
     <Feedback state={state} t={t} />
   </form>;
 }
 
-export function ArchiveClient({ client, t }: { client: Client; t: Copy }) {
-  const [state, action, pending] = useActionState(async () => setClientArchivedAction(client.id, !client.archived), {});
-  return <form action={action} className="flex flex-wrap items-center gap-2">
-    <button data-testid="archive-client" type="submit" disabled={pending} className={buttonSecondary}>{client.archived ? t.restore : t.archive}</button>
-    <Feedback state={state} t={t} />
-  </form>;
+/** Keep the action results outside the disclosure, so closing the row never conceals an error. */
+export function ClientRow({ client, count, href, manage, t }: { client: Client; count: string; href: string; manage: boolean; t: Copy }) {
+  const disclosure = useRef<HTMLDetailsElement>(null);
+  useEffect(() => {
+    if (disclosure.current && window.matchMedia("(min-width: 640px)").matches) disclosure.current.open = true;
+  }, []);
+  const [renameState, rename, renaming] = useActionState(updateClientAction.bind(null, client.id), {});
+  const [archiveState, archive, archiving] = useActionState(async () => setClientArchivedAction(client.id, !client.archived), {});
+  return <li data-testid="client-row" data-archived={client.archived} className="min-w-0">
+    <details ref={disclosure} className="group/row">
+      <summary className={summaryClass} data-testid="client-toggle">
+        <Icon name="folder" />
+        <span data-testid="client-title" className="min-w-0 flex-1 break-words">{client.name}</span>
+        <span className="min-w-0 text-end text-sm font-normal text-muted">
+          <span data-testid="client-code-count" className="block">{count}</span>
+          <span>{client.archived ? t.archived : t.active}</span>
+        </span>
+        <Icon name="chevron-down" className="text-muted group-open/row:rotate-180" />
+      </summary>
+      <div className="flex min-w-0 flex-col gap-2 px-4 pb-4">
+        {client.contactEmail && <p className="break-all text-sm text-muted">{client.contactEmail}</p>}
+        <Link data-testid="client-detail" href={href} className={quietLinkClass} aria-label={`${t.report}: ${client.name}`}>
+          <Icon name="stats" />{t.report}<Icon name="chevron-right" />
+        </Link>
+        {manage && <>
+          <details className="group/row border-t border-line">
+            <summary data-testid="edit-client" className={`${summaryClass} px-0!`}><RowTitle icon="edit" title={t.rename} /></summary>
+            <form action={rename} data-testid="rename-client-form" className="flex flex-col gap-3">
+              <ClientFields key={`${client.name}:${client.contactEmail}`} client={client} t={t} />
+              <button data-testid="rename-client" type="submit" disabled={renaming} className={`${buttonSecondary} gap-2`}><Icon name="save" />{t.rename}</button>
+            </form>
+          </details>
+          <form action={archive}>
+            <button data-testid="archive-client" type="submit" disabled={archiving} className={quietLinkClass}><Icon name="archive" />{client.archived ? t.restore : t.archive}</button>
+          </form>
+        </>}
+      </div>
+    </details>
+    {(renameState.error || renameState.ok) && <div className="px-4 pb-2"><Feedback state={renameState} t={t} /></div>}
+    {(archiveState.error || archiveState.ok) && <div className="px-4 pb-2"><Feedback state={archiveState} t={t} /></div>}
+  </li>;
 }
 
 export type ClientOption = Pick<Client, "id" | "name" | "archived">;
@@ -152,5 +201,5 @@ export function CancelTransfer({ transfer, date, t }: { transfer: Pick<OpenTrans
 }
 
 export function PrintReport({ t }: { t: Copy }) {
-  return <button type="button" className={buttonSecondary} data-testid="print-report" onClick={() => window.print()}>{t.print}</button>;
+  return <button type="button" className={quietLinkClass} data-testid="print-report" onClick={() => window.print()}><Icon name="print" />{t.print}</button>;
 }

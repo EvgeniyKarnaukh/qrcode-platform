@@ -1,8 +1,10 @@
+import { Icon } from "@/app/_components/icon";
+import { quietLinkClass } from "@/app/_components/chrome-classes";
 import { seoMetadata } from "@/app/_lib/seo";
 import Link from "next/link";
 import { listWaitlist } from "@/modules/admin/server";
 import { format } from "@/modules/i18n";
-import { AdminPage, fieldClass, formatWhen, Pager, pageNumber, searchValue, smallButton, tableClass, tableScrollClass } from "../_lib/frame";
+import { AdminPage, fieldClass, formatWhen, Pager, pageNumber, searchValue, tableClass, tableScrollClass } from "../_lib/frame";
 
 export function generateMetadata() {
   return seoMetadata("/admin/waitlist");
@@ -25,15 +27,15 @@ export default function AdminWaitlistPage({ searchParams }: PageProps<"/[lang]/a
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h1 className="font-display text-3xl font-semibold">{w.title}</h1>
               {total > 0 ? (
-                <Link href="/admin/waitlist/export" prefetch={false} className={smallButton}>
-                  {w.export}
+                <Link href="/admin/waitlist/export" prefetch={false} className={quietLinkClass}>
+                  <Icon name="download" />{w.export}
                 </Link>
               ) : null}
             </div>
             <form className="flex flex-wrap gap-2" action="/admin/waitlist">
-              <input name="q" defaultValue={search} placeholder={t.users.searchPlaceholder} className={`${fieldClass} min-w-64 flex-1`} />
-              <button type="submit" className={smallButton}>
-                {t.codes.search}
+              <input name="q" defaultValue={search} placeholder={t.users.searchPlaceholder} aria-label={t.users.searchPlaceholder} className={`${fieldClass} min-w-0 flex-[1_1_14rem]`} />
+              <button type="submit" className={quietLinkClass}>
+                <Icon name="search" />{t.codes.search}
               </button>
             </form>
             {missing ? <p className="text-muted">{w.missing}</p> : <p className="text-sm text-muted">{format(w.total, { count: total })}</p>}

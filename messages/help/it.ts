@@ -115,7 +115,7 @@ const copy = {
       summary: "Crea più codici permanenti per siti web con i crediti dell’account.",
       steps: [
         "Accedi e scegli Crea in serie in I miei codici.",
-        "Carica un CSV con una colonna url o link e una colonna name facoltativa, fino a 1000 righe, oppure incolla un link per riga. Ogni link deve essere HTTPS.",
+        "Carica un CSV con una colonna url o link e una colonna name facoltativa, fino a 1000 righe, oppure incolla un link per riga. Ogni link deve essere HTTPS. Apri Formato del file per le istruzioni o scarica CSV di esempio.",
         "Controlla di avere un credito per riga e scegli Crea codici. Correggi le eventuali righe segnalate e invia di nuovo. Scarica lo ZIP con le immagini SVG e PNG, il foglio di calcolo dei link e un report PDF.",
       ],
     },

@@ -115,7 +115,7 @@ const copy = {
       "summary": "Create multiple permanent website codes from account credits.",
       "steps": [
         "Sign in and choose Make many in My codes.",
-        "Upload a CSV with a url or link column and an optional name column, up to 1,000 rows; or paste one link per line. Each link must be HTTPS.",
+        "Upload a CSV with a url or link column and an optional name column, up to 1,000 rows; or paste one link per line. Each link must be HTTPS. Open File format for help or download Example CSV.",
         "Check that you have one credit per row and choose Make codes. Correct any reported rows and submit again. Download the ZIP with SVG and PNG pictures, the link spreadsheet and a PDF report."
       ]
     },

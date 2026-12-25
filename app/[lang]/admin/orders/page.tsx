@@ -1,9 +1,11 @@
+import { Icon } from "@/app/_components/icon";
+import { quietLinkClass } from "@/app/_components/chrome-classes";
 import { seoMetadata } from "@/app/_lib/seo";
 import Link from "next/link";
 import { INVOICE_SKU } from "@/modules/billing";
 import { listOrdersForAdmin, type AdminOrder } from "@/modules/billing/server";
 import { format, formatPrice } from "@/modules/i18n";
-import { AdminPage, fieldClass, formatWhen, Pager, pageNumber, searchValue, smallButton, tableClass, tableScrollClass } from "../_lib/frame";
+import { AdminPage, fieldClass, formatWhen, Pager, pageNumber, searchValue, tableClass, tableScrollClass } from "../_lib/frame";
 
 export function generateMetadata() {
   return seoMetadata("/admin/orders");
@@ -28,8 +30,8 @@ export default function AdminOrdersPage({ searchParams }: PageProps<"/[lang]/adm
           <>
             <h1 className="font-display text-3xl font-semibold">{o.title}</h1>
             <form className="flex flex-wrap gap-2" action="/admin/orders">
-              <input name="q" defaultValue={search} placeholder={o.searchPlaceholder} className={`${fieldClass} min-w-64 flex-1`} />
-              <select name="status" defaultValue={status} className={fieldClass}>
+              <input name="q" defaultValue={search} placeholder={o.searchPlaceholder} aria-label={o.searchPlaceholder} className={`${fieldClass} min-w-0 flex-[1_1_14rem]`} />
+              <select name="status" defaultValue={status} aria-label={o.allStatuses} className={fieldClass}>
                 <option value="all">{o.allStatuses}</option>
                 {STATUSES.map((s) => (
                   <option key={s} value={s}>
@@ -37,8 +39,8 @@ export default function AdminOrdersPage({ searchParams }: PageProps<"/[lang]/adm
                   </option>
                 ))}
               </select>
-              <button type="submit" className={smallButton}>
-                {t.codes.search}
+              <button type="submit" className={quietLinkClass}>
+                <Icon name="search" />{t.codes.search}
               </button>
             </form>
             <p className="text-sm text-muted">{format(o.total, { count: total })}</p>
@@ -63,9 +65,9 @@ export default function AdminOrdersPage({ searchParams }: PageProps<"/[lang]/adm
                         <td className="whitespace-nowrap" data-testid="admin-email">{order.email ?? "—"}</td>
                         <td className="whitespace-nowrap" data-testid="admin-link-cell">
                           {order.codeId ? (
-                            <Link href={`/admin/codes/${order.codeId}`} data-testid="admin-link">{order.sku}</Link>
+                            <Link href={`/admin/codes/${order.codeId}`} className={`${quietLinkClass} relative min-h-0! whitespace-nowrap align-middle after:absolute after:-inset-y-2.5 after:inset-x-0`} data-testid="admin-link">{order.sku}<Icon name="chevron-right" /></Link>
                           ) : order.sku === INVOICE_SKU ? (
-                            <Link href={`/admin/invoices/${order.id}`} data-testid="admin-link">{order.sku}</Link>
+                            <Link href={`/admin/invoices/${order.id}`} className={`${quietLinkClass} relative min-h-0! whitespace-nowrap align-middle after:absolute after:-inset-y-2.5 after:inset-x-0`} data-testid="admin-link">{order.sku}<Icon name="chevron-right" /></Link>
                           ) : (
                             order.sku
                           )} ×{order.quantity}

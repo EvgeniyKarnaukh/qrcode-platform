@@ -75,6 +75,8 @@ const it = {
       listHelp: "Aggiungi un nome prima del link, separato da una virgola o da una tabulazione, oppure incolla due colonne da un foglio di calcolo.",
       lines: { one: "{count} riga.", other: "{count} righe." },
       fileLabel: "Oppure carica un file CSV",
+      formatHelp: "Formato del file",
+      exampleCsv: "CSV di esempio",
       fileHelp: "Una colonna chiamata url o link e una colonna name facoltativa. Vanno bene le esportazioni da Excel e Google Sheets. Fino a 1000 righe.",
       fileChosen: "Al posto dell’elenco qui sopra viene usato {file}.",
       submit: "Crea codici",

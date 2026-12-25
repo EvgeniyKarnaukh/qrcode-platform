@@ -26,6 +26,7 @@ export function CodePicture({
   m,
   foldPrint = false,
   compact = false,
+  compactActions = false,
 }: {
   text: string;
   filename: string;
@@ -41,6 +42,8 @@ export function CodePicture({
   foldPrint?: boolean;
   /** Dashboard: responsive size, compact download actions; print lives in its own row. */
   compact?: boolean;
+  /** Purchase result keeps the large picture and all print controls. */
+  compactActions?: boolean;
 }) {
   const level = styleEcc(style, ecc);
   const matrix = useMemo(() => createMatrix(text, level), [text, level]);
@@ -66,17 +69,17 @@ export function CodePicture({
           type="button"
           data-testid="download-png"
           onClick={() => void downloadStyledPng(matrix, style, `${filename}.png`)}
-          className="min-h-12 flex-[1_1_180px] cursor-pointer rounded-control bg-ink px-4 py-2 font-semibold text-white"
+          className={compactActions ? `${buttonPrimary} flex-[1_1_180px] gap-2` : "min-h-12 flex-[1_1_180px] cursor-pointer rounded-control bg-ink px-4 py-2 font-semibold text-white"}
         >
-          {m.png}
+          {compactActions && <Icon name="download" />}{m.png}
         </button>
         <button
           type="button"
           data-testid="download-svg"
           onClick={() => downloadStyledSvg(matrix, style, `${filename}.svg`)}
-          className="min-h-12 flex-[1_1_100px] cursor-pointer rounded-control border border-line-strong bg-surface px-5 font-medium text-ink"
+          className={compactActions ? quietLinkClass : "min-h-12 flex-[1_1_100px] cursor-pointer rounded-control border border-line-strong bg-surface px-5 font-medium text-ink"}
         >
-          {m.svg}
+          {compactActions && <Icon name="download" />}{m.svg}
         </button>
       </div>
       {foldPrint ? (
@@ -87,7 +90,7 @@ export function CodePicture({
           </div>
         </details>
       ) : (
-        <PrintBar matrix={matrix} style={style} filename={filename} m={m} />
+        <PrintBar matrix={matrix} style={style} filename={filename} m={m} compact={compactActions} />
       )}
     </div>
   );

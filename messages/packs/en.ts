@@ -76,6 +76,8 @@ const en = {
       listHelp: "Add a name before the link with a comma or a tab, or paste two columns from a spreadsheet.",
       lines: { one: "{count} line.", other: "{count} lines." },
       fileLabel: "Or upload a CSV file",
+      formatHelp: "File format",
+      exampleCsv: "Example CSV",
       fileHelp: "A column named url or link, and an optional name column. Excel and Google Sheets exports work. Up to 1,000 rows.",
       fileChosen: "{file} is used instead of the list above.",
       submit: "Make codes",

@@ -1,3 +1,4 @@
+import { Icon } from "@/app/_components/icon";
 import { seoMetadata } from "@/app/_lib/seo";
 import Link from "next/link";
 import { getOverview } from "@/modules/admin/server";
@@ -70,7 +71,7 @@ function Stat({ label, value, href, alert }: { label: string; value: number | st
   );
   return href ? (
     <Link href={href} className={`${cardClass} flex flex-col gap-1 text-ink no-underline hover:border-ink`}>
-      {body}
+      {body}<Icon name="chevron-right" className="self-end text-muted" />
     </Link>
   ) : (
     <div className={`${cardClass} flex flex-col gap-1`}>{body}</div>

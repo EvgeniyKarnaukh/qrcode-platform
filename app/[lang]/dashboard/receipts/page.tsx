@@ -1,3 +1,5 @@
+import { quietLinkClass } from "@/app/_components/chrome-classes";
+import { Icon } from "@/app/_components/icon";
 import { seoMetadata } from "@/app/_lib/seo";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -8,7 +10,7 @@ import { getHref, getLocale, getMessages } from "@/modules/i18n/server";
 import { getCurrentUser } from "@/modules/auth/server";
 import { listReceiptsForUser } from "@/modules/billing/server";
 import { formatMoney, formatReceiptDate, itemLabel, receiptItemLabel } from "@/modules/notifications";
-import { navLinkClass, SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
+import { SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
 
 export function generateMetadata() {
   return seoMetadata("/dashboard/receipts");
@@ -19,11 +21,11 @@ export default async function ReceiptsPage() {
   return (
     <div className="flex min-h-screen flex-col bg-ground">
       <SiteHeader>
-        <Link href={to("/dashboard")} className={navLinkClass}>
+        <Link href={to("/dashboard")} className={quietLinkClass}><Icon name="chevron-right" />
           {t.backToCodes}
         </Link>
       </SiteHeader>
-      <main className="mx-auto flex w-full max-w-[860px] flex-col gap-6 px-4 sm:px-6 py-8 sm:py-12">
+      <main className="mx-auto flex w-full max-w-[860px] flex-col gap-3.5 px-4 py-6 sm:gap-6 sm:px-6 sm:py-12">
         <h1 className="font-display text-4xl font-semibold">{t.listTitle}</h1>
         <p className="text-ink-soft">{t.listIntro}</p>
         <Suspense fallback={<p className="text-muted">{t.loading}</p>}>
@@ -55,7 +57,7 @@ async function List() {
             ? { ...entry.link, number: "Link", label: itemLabel(entry.link.codes, emailMessages.receipt) }
             : { ...entry.receipt, label: receiptItemLabel(entry.receipt, emailMessages.receipt) };
         return (
-        <li key={orderId} data-testid="receipt-row" data-seller={"link" in entry ? "link" : "axion"} className="flex flex-wrap items-center justify-between gap-3 px-5 py-4">
+        <li key={orderId} data-testid="receipt-row" data-seller={"link" in entry ? "link" : "axion"} className="flex flex-wrap items-center justify-between gap-2 px-4 py-2">
           <div className="flex flex-col">
             <span className="font-medium">{row.label}</span>
             <span className="text-sm text-muted">
@@ -65,8 +67,8 @@ async function List() {
           </div>
           <div className="flex items-center gap-4">
             <span className="tabular-nums">{formatMoney(row.total, row.currency, locale)}</span>
-            <Link href={to(`/dashboard/receipts/${orderId}`)} className={navLinkClass}>
-              {t.open}
+            <Link href={to(`/dashboard/receipts/${orderId}`)} className={quietLinkClass}>
+              {t.open}<Icon name="chevron-right" />
             </Link>
           </div>
         </li>

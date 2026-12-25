@@ -1,10 +1,12 @@
 "use client";
+import { Icon } from "@/app/_components/icon";
+import { CompactRow } from "../compact-row";
 
 import { useActionState, useState } from "react";
 import { format, plural, type Locale } from "@/modules/i18n";
 import type { PacksMessages } from "@/messages/packs";
 import { createBulk, type BulkState } from "./actions";
-import { buttonPrimary } from "@/app/_components/chrome-classes";
+import { buttonPrimary, quietLinkClass } from "@/app/_components/chrome-classes";
 
 export function BulkForm({
   balance,
@@ -23,7 +25,7 @@ export function BulkForm({
 
   const error = errorText(state, t, locale, notAllowed);
   return (
-    <form data-testid="bulk-create-form" action={action} className="flex flex-col gap-5" noValidate>
+    <form data-testid="bulk-create-form" action={action} className="flex min-w-0 flex-col gap-3.5" noValidate>
       <input type="hidden" name="lang" value={locale} />
       <div className="flex flex-col gap-2">
         <label htmlFor="list" className="text-sm font-medium">
@@ -39,10 +41,7 @@ export function BulkForm({
           aria-describedby="list-help"
           className="w-full rounded-control border border-line-strong bg-surface px-4 py-3 font-mono text-[15px] text-ink placeholder:text-muted"
         />
-        <span id="list-help" className="text-sm text-muted">
-          {t.listHelp}
-          {count > 0 && !fileName ? ` ${plural(locale, count, t.lines)}` : null}
-        </span>
+        <span id="list-help" className="text-sm text-muted">{count > 0 && !fileName ? plural(locale, count, t.lines) : null}</span>
       </div>
 
       <div className="flex flex-col gap-2">
@@ -55,10 +54,16 @@ export function BulkForm({
           type="file"
           accept=".csv,.tsv,.txt,text/csv,text/plain"
           onChange={(e) => setFileName(e.target.files?.[0]?.name ?? "")}
-          className="text-[15px] file:mr-4 file:min-h-12 file:cursor-pointer file:rounded-control file:border file:border-line-strong file:bg-surface file:px-5 file:font-medium file:text-ink"
+          className="min-w-0 max-w-full text-[15px] file:mr-2 file:min-h-12 file:cursor-pointer file:rounded-control file:border file:border-line-strong file:bg-surface file:px-3 file:font-medium file:text-ink"
         />
-        <span className="text-sm text-muted">{fileName ? format(t.fileChosen, { file: fileName }) : t.fileHelp}</span>
+        <span className="text-sm text-muted">{fileName ? format(t.fileChosen, { file: fileName }) : null}</span>
       </div>
+
+      <CompactRow icon="folder" title={t.formatHelp} testId="bulk-format-toggle">
+        <p className="text-sm text-muted">{t.listHelp}</p>
+        <p className="text-sm text-muted">{t.fileHelp}</p>
+        <a className={quietLinkClass} href="data:text/csv;charset=utf-8,name%2Curl%0D%0ATable%201%2Chttps%3A%2F%2Fexample.com%2Fmenu%0D%0ATable%202%2Chttps%3A%2F%2Fexample.com%2Ftable-2%0D%0A" download="example.csv"><Icon name="download" />{t.exampleCsv}</a>
+      </CompactRow>
 
       {error ? (
         <div role="alert" className="flex flex-col gap-2 rounded-control bg-alert-soft px-4 py-3 text-ink">
@@ -79,8 +84,8 @@ export function BulkForm({
         </div>
       ) : null}
 
-      <button type="submit" disabled={pending || balance === 0} className={buttonPrimary}>
-        {pending ? t.making : t.submit}
+      <button type="submit" disabled={pending || balance === 0} className={`${buttonPrimary} gap-2`}>
+        <Icon name="plus" />{pending ? t.making : t.submit}
       </button>
       <p className="text-sm text-muted">{t.note}</p>
     </form>

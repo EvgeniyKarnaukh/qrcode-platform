@@ -1,3 +1,4 @@
+import { Icon } from "@/app/_components/icon";
 import { seoMetadata } from "@/app/_lib/seo";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -6,7 +7,7 @@ import { getHref, getMessages } from "@/modules/i18n/server";
 import { getCurrentUser } from "@/modules/auth/server";
 import { getTransferOffer } from "@/modules/workspaces/server";
 import messages, { type WorkspacesMessages } from "@/messages/workspaces";
-import { SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
+import { buttonPrimary, SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
 import { acceptTransferAction } from "./actions";
 
 export function generateMetadata() {
@@ -18,9 +19,9 @@ export default async function TransferPage({ params, searchParams }: PageProps<"
   return (
     <div className="flex min-h-screen flex-col bg-ground">
       <SiteHeader />
-      <main className="mx-auto flex w-full max-w-[560px] flex-col gap-6 px-4 sm:px-6 py-9 sm:py-14">
+      <main className="mx-auto flex w-full max-w-[560px] flex-col gap-3.5 px-4 py-6 sm:gap-6 sm:px-6 sm:py-12">
         <h1 className="font-display text-4xl font-semibold">{t.transfer.title}</h1>
-        <div className="rounded-card border border-line bg-surface p-5 sm:p-8">
+        <div className="rounded-card border border-line bg-surface p-4 sm:p-8">
           <Suspense fallback={<p className="text-muted">…</p>}>
             <Offer params={params} searchParams={searchParams} t={t} />
           </Suspense>
@@ -43,11 +44,11 @@ async function Offer({
   }
   const user = await getCurrentUser();
   const lead = format(t.transfer.lead, { sender: offer.senderEmail, shortLink: offer.shortLink, name: offer.name ?? t.transfer.unnamed });
-  const button = "rounded-control bg-ink px-5 py-3 text-center font-semibold text-white hover:opacity-90";
+  const button = `${buttonPrimary} gap-2`;
   if (!user) {
     const next = `/transfer/${token}`;
     return (
-      <div className="flex flex-col gap-5">
+      <div className="flex min-w-0 flex-col gap-3.5 break-words">
         <p>{lead}</p>
         <p className="text-sm text-muted">{t.transfer.note}</p>
         <Link
@@ -55,7 +56,7 @@ async function Offer({
           className={button}
           href={to(`/login?email=${encodeURIComponent(offer.toEmail)}&next=${encodeURIComponent(next)}`)}
         >
-          {format(t.transfer.signIn, { email: offer.toEmail })}
+          <Icon name="chevron-right" />{format(t.transfer.signIn, { email: offer.toEmail })}
         </Link>
       </div>
     );
@@ -66,12 +67,12 @@ async function Offer({
     );
   }
   return (
-    <form action={acceptTransferAction.bind(null, token, lang)} className="flex flex-col gap-5">
+    <form action={acceptTransferAction.bind(null, token, lang)} className="flex min-w-0 flex-col gap-3.5 break-words">
       <p>{lead}</p>
       <p className="text-sm text-muted">{t.transfer.note}</p>
       {error === "failed" ? <p role="alert">{t.errors.failed}</p> : null}
       <button data-testid="transfer-accept" type="submit" className={button}>
-        {t.transfer.accept}
+        <Icon name="send" />{t.transfer.accept}
       </button>
     </form>
   );

@@ -1,3 +1,5 @@
+import { Icon } from "@/app/_components/icon";
+import { quietLinkClass } from "@/app/_components/chrome-classes";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense, type ReactNode } from "react";
@@ -66,23 +68,23 @@ async function Guarded({
             </Link>
           ))}
           <span className="ml-auto max-w-full overflow-x-auto whitespace-nowrap text-sm text-muted" data-testid="admin-nav-email">{admin.email}</span>
-          <Link href="/" className="px-3 py-2 text-sm text-muted">
-            {t.nav.site}
+          <Link href="/" className={quietLinkClass}>
+            {t.nav.site}<Icon name="chevron-right" />
           </Link>
         </nav>
       </header>
-      <main data-testid="admin-main" className="mx-auto flex w-full min-w-0 max-w-[1280px] flex-col gap-6 px-4 py-8 print:max-w-none print:p-0">{body}</main>
+      <main data-testid="admin-main" className="mx-auto flex w-full min-w-0 max-w-[1280px] flex-col gap-3.5 px-4 py-6 sm:gap-6 sm:py-8 print:max-w-none print:p-0">{body}</main>
     </div>
   );
 }
 
-export const cardClass = "rounded-card border border-line bg-surface p-5";
+export const cardClass = "rounded-card border border-line bg-surface p-4";
 export const tableScrollClass = "min-w-0 max-w-full overflow-x-auto rounded-card border border-line bg-surface";
 export const tableClass = "w-full border-collapse text-left text-[15px] [&_td]:border-t [&_td]:border-line [&_td]:px-3 [&_td]:py-2.5 [&_th]:px-3 [&_th]:py-2 [&_th]:text-sm [&_th]:font-medium [&_th]:text-muted";
 export const smallButton =
-  "inline-flex min-h-10 cursor-pointer items-center justify-center rounded-control border border-line-strong bg-surface px-4 text-sm font-medium text-ink no-underline hover:border-ink disabled:opacity-50";
+  "inline-flex min-h-11 cursor-pointer items-center justify-center rounded-control border border-line-strong bg-surface px-4 text-sm font-medium text-ink no-underline hover:border-ink disabled:opacity-50";
 export const dangerButton =
-  "inline-flex min-h-10 cursor-pointer items-center justify-center rounded-control bg-alert px-4 text-sm font-semibold text-white hover:opacity-90 disabled:opacity-50";
+  "inline-flex min-h-11 cursor-pointer items-center justify-center rounded-control border border-alert bg-surface px-4 text-sm font-semibold text-alert hover:bg-alert-soft disabled:opacity-50";
 export const fieldClass = "min-h-10 rounded-control border border-line-strong bg-surface px-3 text-[15px]";
 
 export function formatWhen(iso: string | null): string {
@@ -105,16 +107,16 @@ export function Pager({ page, total, perPage, baseHref, t }: { page: number; tot
   return (
     <div className="flex gap-3">
       {page > 1 ? (
-        <Link className={smallButton} href={baseHref(page - 1)}>
-          {t.prev}
+        <Link className={quietLinkClass} href={baseHref(page - 1)}>
+          <Icon name="chevron-right" className="rotate-180" />{t.prev}
         </Link>
       ) : null}
       <span className="self-center text-sm text-muted">
         {page} / {last}
       </span>
       {page < last ? (
-        <Link className={smallButton} href={baseHref(page + 1)}>
-          {t.next}
+        <Link className={quietLinkClass} href={baseHref(page + 1)}>
+          {t.next}<Icon name="chevron-right" />
         </Link>
       ) : null}
     </div>

@@ -1,9 +1,11 @@
+import { Icon } from "@/app/_components/icon";
+import { quietLinkClass } from "@/app/_components/chrome-classes";
 import { seoMetadata } from "@/app/_lib/seo";
 import Link from "next/link";
 import { getUserEmails } from "@/modules/auth/server";
 import { listCodesForAdmin, type Code } from "@/modules/codes/server";
 import { format } from "@/modules/i18n";
-import { AdminPage, fieldClass, formatWhen, Pager, pageNumber, searchValue, smallButton, tableClass, tableScrollClass } from "../_lib/frame";
+import { AdminPage, fieldClass, formatWhen, Pager, pageNumber, searchValue, tableClass, tableScrollClass } from "../_lib/frame";
 
 export function generateMetadata() {
   return seoMetadata("/admin/codes");
@@ -30,8 +32,8 @@ export default function AdminCodesPage({ searchParams }: PageProps<"/[lang]/admi
           <>
             <h1 className="font-display text-3xl font-semibold">{c.title}</h1>
             <form className="flex flex-wrap gap-2" action="/admin/codes">
-              <input name="q" defaultValue={search} placeholder={c.searchPlaceholder} className={`${fieldClass} min-w-64 flex-1`} />
-              <select name="status" defaultValue={status} className={fieldClass}>
+              <input name="q" defaultValue={search} placeholder={c.searchPlaceholder} aria-label={c.searchPlaceholder} className={`${fieldClass} min-w-0 flex-[1_1_14rem]`} />
+              <select name="status" defaultValue={status} aria-label={c.allStatuses} className={fieldClass}>
                 <option value="all">{c.allStatuses}</option>
                 {STATUSES.map((s) => (
                   <option key={s} value={s}>
@@ -40,8 +42,8 @@ export default function AdminCodesPage({ searchParams }: PageProps<"/[lang]/admi
                 ))}
               </select>
               {ownerId ? <input type="hidden" name="owner" value={ownerId} /> : null}
-              <button type="submit" className={smallButton}>
-                {c.search}
+              <button type="submit" className={quietLinkClass}>
+                <Icon name="search" />{c.search}
               </button>
             </form>
             <p className="text-sm text-muted">{format(c.total, { count: total })}</p>
@@ -63,7 +65,7 @@ export default function AdminCodesPage({ searchParams }: PageProps<"/[lang]/admi
                     {codes.map((code) => (
                       <tr key={code.id} data-testid={`admin-row-${code.id}`}>
                         <td className="font-mono" data-testid="admin-link-cell">
-                          <Link href={`/admin/codes/${code.id}`} className="whitespace-nowrap" data-testid="admin-link">{code.slug}</Link>
+                          <Link href={`/admin/codes/${code.id}`} className={`${quietLinkClass} relative min-h-0! whitespace-nowrap align-middle after:absolute after:-inset-y-2.5 after:inset-x-0`} data-testid="admin-link">{code.slug}<Icon name="chevron-right" /></Link>
                           {code.name ? <div className="font-sans text-sm text-muted">{code.name}</div> : null}
                         </td>
                         <td className="whitespace-nowrap" data-testid="admin-destination">{code.destination}</td>

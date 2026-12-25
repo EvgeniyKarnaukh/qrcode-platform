@@ -75,6 +75,8 @@ const pt = {
       listHelp: "Adicione um nome antes do link, separado por uma vírgula ou uma tabulação, ou cole duas colunas de uma folha de cálculo.",
       lines: { one: "{count} linha.", other: "{count} linhas." },
       fileLabel: "Ou carregue um ficheiro CSV",
+      formatHelp: "Formato do ficheiro",
+      exampleCsv: "Exemplo CSV",
       fileHelp: "Uma coluna chamada url ou link e uma coluna name opcional. As exportações do Excel e do Google Sheets funcionam. Até 1000 linhas.",
       fileChosen: "É usado {file} em vez da lista acima.",
       submit: "Criar códigos",

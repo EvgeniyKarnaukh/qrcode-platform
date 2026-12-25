@@ -1,3 +1,5 @@
+import { quietLinkClass } from "@/app/_components/chrome-classes";
+import { Icon } from "@/app/_components/icon";
 import { seoMetadata } from "@/app/_lib/seo";
 import { HappyTurtle } from "@/app/_components/turtle";
 import Link from "next/link";
@@ -7,7 +9,7 @@ import { fulfillSubscriptionCheckout } from "@/modules/billing/server";
 import { formatDate, type Locale } from "@/modules/i18n";
 import { getHref, getLocale, getMessages } from "@/modules/i18n/server";
 import messages, { type PricingMessages } from "@/messages/pricing";
-import { buttonPrimary, buttonSecondary, SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
+import { buttonPrimary, SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
 import { subscriptionDateKey, subscriptionStatusLabel } from "../plans";
 
 export function generateMetadata() {
@@ -53,15 +55,15 @@ async function Result({ searchParams, t, locale, to }: {
       <div className="flex flex-col gap-4" data-testid="subscription-processing">
         <h1 className="font-display text-4xl font-semibold">{t.done.processingTitle}</h1>
         <p className="text-muted">{t.done.processingBody}</p>
-        {sessionId && <Link href={`${to("/pricing/done")}?session_id=${encodeURIComponent(sessionId)}`} className={buttonSecondary} data-testid="subscription-check-again">{t.done.checkAgain}</Link>}
-        <Link href={to("/pricing")} className={buttonSecondary}>{t.done.back}</Link>
+        {sessionId && <Link href={`${to("/pricing/done")}?session_id=${encodeURIComponent(sessionId)}`} className={`${buttonPrimary} gap-2`} data-testid="subscription-check-again"><Icon name="search" />{t.done.checkAgain}</Link>}
+        <Link href={to("/pricing")} className={sessionId ? quietLinkClass : `${buttonPrimary} gap-2`}><Icon name="chevron-right" className="rotate-180" />{t.done.back}</Link>
       </div>
     );
   }
   const summary = t.subscription;
   const dateKey = subscriptionDateKey(sub.status, sub.cancelAtPeriodEnd);
   return (
-    <div className="flex flex-col gap-5 rounded-card border border-line bg-surface p-5 sm:p-8"
+    <div className="flex flex-col gap-5 rounded-card border border-line bg-surface p-4 sm:p-8"
       data-testid="subscription-ready" data-plan={sub.plan} data-period={sub.period}>
       <HappyTurtle />
       <h1 className="font-display text-3xl font-semibold">{t.done.title}</h1>
@@ -72,7 +74,7 @@ async function Result({ searchParams, t, locale, to }: {
         <div><dt className="text-sm text-muted">{summary[dateKey]}</dt><dd data-testid="subscription-renewal-date">{sub.currentPeriodEnd ? formatDate(locale, sub.currentPeriodEnd) : summary.dateUnavailable}</dd></div>
       </dl>
       <p className="text-sm text-muted">{t.done.signInNote}</p>
-      <Link href={to("/dashboard")} data-testid="subscription-my-codes" className={buttonPrimary}>{t.done.goToCodes}</Link>
+      <Link href={to("/dashboard")} data-testid="subscription-my-codes" className={`${buttonPrimary} gap-2`}>{t.done.goToCodes}<Icon name="chevron-right" /></Link>
     </div>
   );
 }

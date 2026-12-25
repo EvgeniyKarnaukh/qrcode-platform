@@ -1,3 +1,4 @@
+import { Icon } from "@/app/_components/icon";
 import { seoMetadata } from "@/app/_lib/seo";
 import Link from "next/link";
 import { after } from "next/server";
@@ -9,7 +10,7 @@ import { checkoutResult, creditBalance, sendPurchaseConfirmation } from "@/modul
 import { format, formatParts, plural, type Locale } from "@/modules/i18n";
 import { getHref, getLocale, getMessages } from "@/modules/i18n/server";
 import messages, { type PacksMessages } from "@/messages/packs";
-import { buttonPrimary, buttonSecondary, SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
+import { buttonPrimary, SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
 import { HappyTurtle } from "@/app/_components/turtle";
 import { requestOrigin } from "@/app/_lib/origin";
 
@@ -59,8 +60,8 @@ async function Result({
       <div className="flex flex-col gap-4">
         <h1 className="font-display text-4xl font-semibold">{t.processingTitle}</h1>
         <p className="text-muted">{t.processingBody}</p>
-        <Link href={`${to("/packs/done")}?session_id=${encodeURIComponent(sessionId)}`} className={buttonSecondary}>
-          {t.checkAgain}
+        <Link href={`${to("/packs/done")}?session_id=${encodeURIComponent(sessionId)}`} className={`${buttonPrimary} gap-2`}>
+          <Icon name="search" />{t.checkAgain}
         </Link>
       </div>
     );
@@ -83,7 +84,7 @@ async function Result({
   const signedInAsBuyer = user?.id === result.userId;
   const balance = signedInAsBuyer ? await creditBalance(result.userId) : null;
   return (
-    <div className="flex flex-col gap-6">
+    <div data-testid="pack-ready" className="flex flex-col gap-3.5">
       {value !== null && <PurchaseConversion sessionId={sessionId} value={value} />}
       <HappyTurtle />
       <p className="w-fit rounded-full bg-evergreen-soft px-3 py-1 text-sm font-semibold text-evergreen-deep">{t.paid}</p>
@@ -91,8 +92,8 @@ async function Result({
       <p className="text-ink-soft">{t.body}</p>
       {balance !== null ? <p className="text-ink-soft">{plural(locale, balance, t.balance)}</p> : null}
       {signedInAsBuyer ? (
-        <Link href={to("/dashboard/bulk")} className={buttonPrimary}>
-          {t.makeCodes}
+        <Link href={to("/dashboard/bulk")} className={`${buttonPrimary} gap-2`}>
+          <Icon name="plus" />{t.makeCodes}
         </Link>
       ) : (
         <>

@@ -21,6 +21,7 @@ const copy = {
   "resend": "Einladung erneut senden",
   "changeRole": "Rolle ändern",
   "remove": "Entfernen",
+  "cancelInvite": "Einladung stornieren",
   "saved": "Gespeichert.",
   "notAllowed": "Ihre Rolle in diesem Konto erlaubt das nicht.",
   "clientName": "Name des Kunden",

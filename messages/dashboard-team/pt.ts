@@ -21,6 +21,7 @@ const copy = {
   "resend": "Reenviar convite",
   "changeRole": "Alterar função",
   "remove": "Remover",
+  "cancelInvite": "Cancelar convite",
   "saved": "Guardado.",
   "notAllowed": "A sua função nesta conta não permite esta ação.",
   "clientName": "Nome do cliente",

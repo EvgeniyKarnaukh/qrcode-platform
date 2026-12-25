@@ -115,7 +115,7 @@ const copy = {
       summary: "Créez plusieurs codes de site web permanents avec vos crédits.",
       steps: [
         "Connectez-vous et choisissez « Créer en série » dans « Mes codes ».",
-        "Importez un CSV de 1 000 lignes au maximum avec une colonne url ou link et, si vous le souhaitez, une colonne name, ou collez un lien par ligne. Chaque lien doit être en HTTPS.",
+        "Importez un CSV de 1 000 lignes au maximum avec une colonne url ou link et, si vous le souhaitez, une colonne name, ou collez un lien par ligne. Chaque lien doit être en HTTPS. Ouvrez Format du fichier pour consulter les instructions ou téléchargez Exemple CSV.",
         "Vérifiez que vous avez un crédit par ligne et choisissez « Créer les codes ». Corrigez les lignes signalées et renvoyez la liste. Téléchargez le ZIP avec les images SVG et PNG, le tableau des liens et un rapport PDF.",
       ],
     },

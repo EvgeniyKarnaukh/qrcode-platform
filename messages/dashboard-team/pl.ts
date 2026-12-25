@@ -21,6 +21,7 @@ const copy = {
   "resend": "Wyślij zaproszenie ponownie",
   "changeRole": "Zmień rolę",
   "remove": "Usuń",
+  "cancelInvite": "Anuluj zaproszenie",
   "saved": "Zapisano.",
   "notAllowed": "Twoja rola na tym koncie na to nie pozwala.",
   "clientName": "Nazwa klienta",

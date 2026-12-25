@@ -1,7 +1,9 @@
+import { quietLinkClass } from "@/app/_components/chrome-classes";
+import { Icon } from "@/app/_components/icon";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
-import { SiteFooter, SiteHeader, navLinkClass } from "@/app/_components/site-chrome";
+import { SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
 import { seoMetadata } from "@/app/_lib/seo";
 import messages, { type DomainsMessages } from "@/messages/domains";
 import { getCurrentUser } from "@/modules/auth/server";
@@ -20,9 +22,9 @@ export default async function DomainsPage() {
   return (
     <div className="flex min-h-screen flex-col bg-ground">
       <SiteHeader>
-        <Link href={to("/dashboard")} className={navLinkClass}>{t.back}</Link>
+        <Link href={to("/dashboard")} className={quietLinkClass}><Icon name="chevron-right" className="rotate-180" />{t.back}</Link>
       </SiteHeader>
-      <main className="mx-auto flex w-full max-w-[860px] flex-1 flex-col gap-6 px-4 sm:px-6 py-10">
+      <main className="mx-auto flex w-full max-w-[860px] flex-1 flex-col gap-3.5 px-4 py-6 sm:gap-6 sm:px-6 sm:py-12">
         <h1 className="font-display text-4xl font-semibold">{t.heading}</h1>
         <Suspense fallback={<p className="text-muted">{t.loading}</p>}>
           <Domains t={t} />
@@ -51,7 +53,7 @@ async function Domains({ t }: { t: DomainsMessages }) {
         </p>
       )}
       {(included || domains.length > 0) && (
-        <p data-testid="domains-promise" className="rounded-card border border-line-strong bg-surface p-5">{t.promise}</p>
+        <p data-testid="domains-promise" className="rounded-card border border-line-strong bg-surface p-4">{t.promise}</p>
       )}
       {included && (
         <p data-testid="domains-usage" className="font-medium">
@@ -59,7 +61,7 @@ async function Domains({ t }: { t: DomainsMessages }) {
         </p>
       )}
       {domains.length > 0 && (
-        <ul className="flex flex-col gap-4">
+        <ul className="flex min-w-0 flex-col divide-y divide-line rounded-card border border-line bg-surface">
           {domains.map((d) => (
             <DomainCard key={d.id} domain={d} codesText={plural(locale, d.codes, t.codesUsing)} locale={locale} manage={editable} included={included} t={t} />
           ))}

@@ -1,4 +1,5 @@
-import { buttonSecondary } from "@/app/_components/chrome-classes";
+import { Icon } from "@/app/_components/icon";
+import { quietLinkClass } from "@/app/_components/chrome-classes";
 import type { EmailMessages } from "@/messages/emails";
 import type { ReceiptMessages } from "@/messages/receipts";
 import type { LinkPurchase } from "@/modules/billing/server";
@@ -37,8 +38,8 @@ export function LinkReceiptView({
       </dl>
       <p>{m.linkNote}</p>
       {invoiceUrl ? (
-        <a href={invoiceUrl} target="_blank" rel="noopener" data-testid="link-invoice" className={`${buttonSecondary} self-start`}>
-          {t.print}
+        <a href={invoiceUrl} target="_blank" rel="noopener" data-testid="link-invoice" className={`${quietLinkClass} self-start`}>
+          <Icon name="print" />{t.print}
         </a>
       ) : (
         <p data-testid="link-invoice-missing" className="text-ink-soft">{t.linkMissing}</p>

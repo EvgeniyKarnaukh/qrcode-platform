@@ -1,3 +1,5 @@
+import { Icon } from "@/app/_components/icon";
+import { quietLinkClass } from "@/app/_components/chrome-classes";
 import { seoMetadata } from "@/app/_lib/seo";
 import Link from "next/link";
 import { getCodeForModeration } from "@/modules/codes/server";
@@ -36,9 +38,9 @@ export default function AdminReportsPage({ searchParams }: PageProps<"/[lang]/ad
                   key={f}
                   href={`/admin/reports?status=${f}`}
                   aria-current={f === status ? "page" : undefined}
-                  className={`${smallButton} aria-[current=page]:border-ink aria-[current=page]:bg-ground`}
+                  className={`${quietLinkClass} aria-[current=page]:font-semibold aria-[current=page]:underline`}
                 >
-                  {filterText[f]}
+                  <Icon name="search" />{filterText[f]}
                 </Link>
               ))}
             </div>
@@ -88,7 +90,7 @@ async function ReportCard({ report, t }: { report: AbuseReport; t: typeof adminM
       {report.status === "open" ? (
         <form action={decideReportAction} className="flex flex-col gap-2 border-t border-line pt-3">
           <input type="hidden" name="reportId" value={report.id} />
-          <input name="note" required maxLength={2000} placeholder={r.notePlaceholder} className={fieldClass} />
+          <input name="note" required maxLength={2000} placeholder={r.notePlaceholder} aria-label={r.notePlaceholder} className={fieldClass} />
           <div className="flex flex-wrap gap-2">
             <button type="submit" name="decision" value="pause" className={dangerButton}>
               {r.pause}
@@ -97,8 +99,8 @@ async function ReportCard({ report, t }: { report: AbuseReport; t: typeof adminM
               {r.dismiss}
             </button>
             {report.codeId ? (
-              <Link href={`/admin/codes/${report.codeId}`} className={smallButton}>
-                {r.openCode}
+              <Link href={`/admin/codes/${report.codeId}`} className={quietLinkClass}>
+                {r.openCode}<Icon name="chevron-right" />
               </Link>
             ) : null}
           </div>

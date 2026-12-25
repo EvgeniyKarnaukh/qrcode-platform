@@ -75,6 +75,8 @@ const es = {
       listHelp: "Añada un nombre antes del enlace, separado por una coma o un tabulador, o pegue dos columnas de una hoja de cálculo.",
       lines: { one: "{count} línea.", other: "{count} líneas." },
       fileLabel: "O suba un archivo CSV",
+      formatHelp: "Formato de archivo",
+      exampleCsv: "CSV de ejemplo",
       fileHelp: "Una columna llamada url o link y, si quiere, otra llamada name. Sirven los archivos exportados de Excel y de Hojas de cálculo de Google. Hasta 1000 filas.",
       fileChosen: "Se usará {file} en lugar de la lista de arriba.",
       submit: "Crear códigos",

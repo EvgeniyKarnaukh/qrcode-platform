@@ -92,6 +92,8 @@ const pl = {
       listHelp: "Dodaj nazwę przed linkiem, oddzieloną przecinkiem lub tabulatorem, albo wklej dwie kolumny z arkusza.",
       lines: { one: "{count} wiersz.", few: "{count} wiersze.", many: "{count} wierszy.", other: "{count} wiersza." },
       fileLabel: "Lub prześlij plik CSV",
+      formatHelp: "Format pliku",
+      exampleCsv: "Przykładowy CSV",
       fileHelp: "Kolumna o nazwie url lub link i opcjonalna kolumna name. Działają eksporty z Excela i Arkuszy Google. Do 1000 wierszy.",
       fileChosen: "Zamiast listy powyżej użyjemy pliku {file}.",
       submit: "Utwórz kody",

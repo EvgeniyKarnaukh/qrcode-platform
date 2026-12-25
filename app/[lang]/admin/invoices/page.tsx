@@ -1,3 +1,5 @@
+import { Icon } from "@/app/_components/icon";
+import { quietLinkClass } from "@/app/_components/chrome-classes";
 import { seoMetadata } from "@/app/_lib/seo";
 import Link from "next/link";
 import { dublinDate } from "@/modules/billing";
@@ -37,9 +39,9 @@ export default function AdminInvoicesPage({ searchParams }: PageProps<"/[lang]/a
                 {t.bankMissing}
               </p>
             ) : null}
-            <details className={cardClass} open={total === 0}>
-              <summary className="cursor-pointer text-lg font-semibold" data-testid="invoice-new">
-                {t.form.title}
+            <details className={`${cardClass} group/row`} open={total === 0}>
+              <summary className={`${quietLinkClass} w-full list-none [&::-webkit-details-marker]:hidden`} data-testid="invoice-new">
+                <Icon name="plus" />{t.form.title}<Icon name="chevron-down" className="ms-auto group-open/row:rotate-180" />
               </summary>
               <p className="my-4 text-sm text-muted">{t.form.help}</p>
               <InvoiceForm id={crypto.randomUUID()} today={today} dueOn={dueOn} t={t.form} />
@@ -65,9 +67,7 @@ export default function AdminInvoicesPage({ searchParams }: PageProps<"/[lang]/a
                     {invoices.map((i) => (
                       <tr key={i.orderId} data-testid={`admin-row-${i.orderId}`}>
                         <td className="whitespace-nowrap">
-                          <Link href={`/admin/invoices/${i.orderId}`} className="font-mono whitespace-nowrap" data-testid="admin-link">
-                            {i.number}
-                          </Link>
+                          <Link href={`/admin/invoices/${i.orderId}`} className={`${quietLinkClass} relative min-h-0! whitespace-nowrap align-middle after:absolute after:-inset-y-2.5 after:inset-x-0`} data-testid="admin-link">{i.number}<Icon name="chevron-right" /></Link>
                         </td>
                         <td className="whitespace-nowrap">{dublinDate(new Date(i.issuedAt))}</td>
                         <td>

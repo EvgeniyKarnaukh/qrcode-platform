@@ -75,6 +75,8 @@ const fr = {
       listHelp: "Vous pouvez ajouter un nom avant le lien, séparé par une virgule ou une tabulation, ou coller deux colonnes d’un tableur.",
       lines: { one: "{count} ligne.", other: "{count} lignes." },
       fileLabel: "Ou importez un fichier CSV",
+      formatHelp: "Format du fichier",
+      exampleCsv: "Exemple CSV",
       fileHelp: "Une colonne nommée url ou link et, si vous le souhaitez, une colonne name. Les exports d’Excel et de Google Sheets conviennent. 1 000 lignes maximum.",
       fileChosen: "Le fichier {file} est utilisé à la place de la liste ci-dessus.",
       submit: "Créer les codes",

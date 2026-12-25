@@ -1,3 +1,5 @@
+import { Icon } from "@/app/_components/icon";
+import { quietLinkClass } from "@/app/_components/chrome-classes";
 import { seoMetadata } from "@/app/_lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -39,8 +41,8 @@ export default function AdminInvoicePage({ params, searchParams }: PageProps<"/[
 
         return (
           <>
-            <Link href="/admin/invoices" className="text-sm print:hidden">
-              ← {d.back}
+            <Link href="/admin/invoices" className={`${quietLinkClass} print:hidden`}>
+              <Icon name="chevron-right" className="rotate-180" />{d.back}
             </Link>
             <div className="flex flex-wrap items-center justify-between gap-3 print:hidden">
               <h1 className="font-mono text-3xl font-semibold">{invoice.number}</h1>
@@ -110,8 +112,8 @@ export default function AdminInvoicePage({ params, searchParams }: PageProps<"/[
               </div>
             ) : null}
             {invoice.status === "paid" ? (
-              <details className={`${cardClass} print:hidden`} data-testid="invoice-refund">
-                <summary className="cursor-pointer font-semibold">{d.refundTitle}</summary>
+              <details className={`${cardClass} group/row print:hidden`} data-testid="invoice-refund">
+                <summary data-testid="invoice-refund-toggle" className={`${quietLinkClass} w-full list-none [&::-webkit-details-marker]:hidden`}><Icon name="archive" />{d.refundTitle}<Icon name="chevron-down" className="ms-auto group-open/row:rotate-180" /></summary>
                 <form action={refundInvoiceAction} className="mt-3 flex flex-col gap-3">
                   <p className="text-sm text-muted">{d.refundHelp}</p>
                   <input type="hidden" name="id" value={id} />
@@ -150,9 +152,9 @@ export default function AdminInvoicePage({ params, searchParams }: PageProps<"/[
                     key={tab.href}
                     href={tab.href}
                     aria-current={tab.current ? "page" : undefined}
-                    className={`${smallButton} aria-[current=page]:border-ink aria-[current=page]:bg-ground`}
+                    className={`${quietLinkClass} aria-[current=page]:font-semibold aria-[current=page]:underline`}
                   >
-                    {tab.label}
+                    {tab.label}<Icon name="chevron-right" />
                   </Link>
                 ))}
               </nav>

@@ -21,6 +21,7 @@ const copy = {
   "resend": "Uitnodiging opnieuw sturen",
   "changeRole": "Rol wijzigen",
   "remove": "Verwijderen",
+  "cancelInvite": "Uitnodiging annuleren",
   "saved": "Opgeslagen.",
   "notAllowed": "Je rol in dit account staat deze actie niet toe.",
   "clientName": "Klantnaam",

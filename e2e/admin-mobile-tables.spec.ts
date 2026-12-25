@@ -10,9 +10,16 @@ async function expectOneLine(value: Locator, text: string, measureCell = true) {
   await expect(value).toHaveText(text);
   const metrics = await value.evaluate((element) => {
     const css = getComputedStyle(element);
-    const range = document.createRange();
-    range.selectNodeContents(element);
-    const lines = [...range.getClientRects()].filter(rect => rect.width > 0);
+    // Decorative SVGs are not characters of the value. Measure every text node's
+    // painted rectangles; retain the cell height and nowrap assertions below.
+    const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+    const lines: DOMRect[] = [];
+    while (walker.nextNode()) {
+      if (!walker.currentNode.textContent?.trim()) continue;
+      const range = document.createRange();
+      range.selectNodeContents(walker.currentNode);
+      lines.push(...[...range.getClientRects()].filter(rect => rect.width > 0));
+    }
     // Border-collapse contributes half a border at each edge; allow 1px rounding below.
     const contentHeight = element.getBoundingClientRect().height -
       parseFloat(css.paddingTop) - parseFloat(css.paddingBottom) -

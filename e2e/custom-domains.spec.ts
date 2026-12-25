@@ -97,6 +97,8 @@ test("Business connects a domain, puts it on codes, and disconnects it", async (
   await expect(cardOf(page, menu.slug)).toContainText(`https://${host}/${menu.slug}`);
   await expect(cardOf(page, flyer.slug)).not.toContainText(`https://${host}/`);
   await page.goto("/dashboard/domains");
+  await expect(card).toHaveAttribute("data-state", "active");
+  await page.getByTestId("domain-toggle").click();
   await page.getByTestId("domain-use-all").click();
   await expect(page.getByTestId("domain-codes")).toContainText("2 codes");
 
@@ -124,6 +126,8 @@ test("Business connects a domain, puts it on codes, and disconnects it", async (
   // Nobody shows it any more: disconnect. Codes stop there and keep working on ltqr.net.
   await db().from("codes").update({ link_host: null }).eq("id", flyer.id);
   await page.reload();
+  await expect(card).toHaveAttribute("data-state", "active");
+  await page.getByTestId("domain-toggle").click();
   await page.getByTestId("domain-remove-open").click();
   await page.getByTestId("domain-remove-confirm").check();
   await page.getByTestId("domain-remove").click();

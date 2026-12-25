@@ -78,7 +78,10 @@ test("Agency manages clients, invites a viewer and enforces the selected account
   await page.getByTestId("client-name").fill("Cafe");
   await page.getByTestId("create-client").click();
   const client = page.getByTestId("client-row");
-  await expect(client.getByTestId("client-detail")).toHaveText("Cafe");
+  await expect(client.getByTestId("client-toggle")).toBeVisible();
+  await openCardRow(client, "client-toggle");
+  await expect(client.getByTestId("client-title")).toHaveText("Cafe");
+  await expect(client.getByTestId("client-detail")).toHaveText("Client report");
   await expect(page.getByTestId("client-usage")).toContainText("1 of 25");
   const detail = (await client.getByTestId("client-detail").getAttribute("href"))!;
   const clientId = detail.split("/").pop()!;
@@ -107,10 +110,12 @@ test("Agency manages clients, invites a viewer and enforces the selected account
   await expect(page.getByTestId("print-report")).toBeVisible();
 
   await page.goto("/dashboard/clients");
+  await openCardRow(client, "client-toggle");
   await client.getByTestId("edit-client").click();
   await client.getByTestId("client-name").fill("Cafe Dublin");
   await client.getByTestId("rename-client").click();
-  await expect(client.getByTestId("client-detail")).toHaveText("Cafe Dublin");
+  await expect(client.getByTestId("client-title")).toHaveText("Cafe Dublin");
+  await expect(client.getByTestId("client-detail")).toHaveAttribute("aria-label", "Client report: Cafe Dublin");
   await client.getByTestId("archive-client").click();
   await expect(client).toHaveAttribute("data-archived", "true");
   await expect(page.getByTestId("client-usage")).toContainText("0 of 25");
@@ -151,6 +156,7 @@ test("Agency manages clients, invites a viewer and enforces the selected account
   await expect(member).toHaveAttribute("data-state", "invited");
   await expect(page.getByTestId("team-seat-usage")).toContainText("2 of 10");
   const firstInvite = await capturedLink(request, viewerEmail, "team_invite");
+  await openCardRow(member, "team-member-toggle");
   await member.getByTestId("resend-member-invite").click();
   await expect.poll(async () => await capturedLink(request, viewerEmail, "team_invite")).not.toBe(firstInvite);
   const inviteUrl = await capturedLink(request, viewerEmail, "team_invite");
@@ -215,6 +221,7 @@ test("Agency manages clients, invites a viewer and enforces the selected account
     // The owner can change a joined viewer to editor; editors still cannot manage team or clients.
     await page.reload();
     await expect(member).toHaveAttribute("data-state", "joined");
+    await openCardRow(member, "team-member-toggle");
     await member.getByTestId("member-role-select").selectOption("editor");
     await member.getByTestId("change-member-role").click();
     await expect(member).toHaveAttribute("data-role", "editor");

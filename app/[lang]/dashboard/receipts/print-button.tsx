@@ -1,11 +1,12 @@
 "use client";
+import { Icon } from "@/app/_components/icon";
 
-import { buttonSecondary } from "@/app/_components/chrome-classes";
+import { quietLinkClass } from "@/app/_components/chrome-classes";
 
 export function PrintButton({ label }: { label: string }) {
   return (
-    <button type="button" onClick={() => window.print()} className={`${buttonSecondary} cursor-pointer print:hidden`}>
-      {label}
+    <button data-testid="receipt-print" type="button" onClick={() => window.print()} className={`${quietLinkClass} cursor-pointer print:hidden`}>
+      <Icon name="print" />{label}
     </button>
   );
 }

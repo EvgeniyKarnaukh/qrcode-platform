@@ -1,3 +1,5 @@
+import { quietLinkClass } from "@/app/_components/chrome-classes";
+import { Icon } from "@/app/_components/icon";
 import { seoMetadata } from "@/app/_lib/seo";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -7,7 +9,7 @@ import receiptCatalog from "@/messages/receipts";
 import { getHref, getLocale, getMessages } from "@/modules/i18n/server";
 import { getCurrentUser } from "@/modules/auth/server";
 import { getReceiptForUser } from "@/modules/billing/server";
-import { navLinkClass, SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
+import { SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
 import { PrintButton } from "../print-button";
 import { LinkReceiptView } from "../link-receipt-view";
 import { ReceiptView } from "../receipt-view";
@@ -22,12 +24,12 @@ export default async function ReceiptPage({ params }: PageProps<"/[lang]/dashboa
     <div className="flex min-h-screen flex-col bg-ground print:bg-white">
       <div className="print:hidden">
         <SiteHeader>
-          <Link href={to("/dashboard/receipts")} className={navLinkClass}>
+          <Link href={to("/dashboard/receipts")} className={quietLinkClass}><Icon name="chevron-right" className="rotate-180" />
             {t.backToList}
           </Link>
         </SiteHeader>
       </div>
-      <main className="mx-auto flex w-full max-w-[860px] flex-col gap-6 px-4 sm:px-6 py-8 sm:py-12 print:max-w-none print:p-0">
+      <main className="mx-auto flex w-full max-w-[860px] flex-col gap-3.5 px-4 py-6 sm:gap-6 sm:px-6 sm:py-12 print:max-w-none print:p-0">
         <Suspense fallback={<p className="text-muted">{t.loading}</p>}>
           <Receipt params={params} />
         </Suspense>

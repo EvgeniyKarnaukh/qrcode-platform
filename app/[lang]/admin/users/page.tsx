@@ -1,8 +1,10 @@
+import { Icon } from "@/app/_components/icon";
+import { quietLinkClass } from "@/app/_components/chrome-classes";
 import { seoMetadata } from "@/app/_lib/seo";
 import Link from "next/link";
 import { listUsersForAdmin } from "@/modules/auth/server";
 import { format } from "@/modules/i18n";
-import { AdminPage, fieldClass, formatWhen, Pager, pageNumber, searchValue, smallButton, tableClass, tableScrollClass } from "../_lib/frame";
+import { AdminPage, fieldClass, formatWhen, Pager, pageNumber, searchValue, tableClass, tableScrollClass } from "../_lib/frame";
 
 export function generateMetadata() {
   return seoMetadata("/admin/users");
@@ -24,9 +26,9 @@ export default function AdminUsersPage({ searchParams }: PageProps<"/[lang]/admi
           <>
             <h1 className="font-display text-3xl font-semibold">{u.title}</h1>
             <form className="flex flex-wrap gap-2" action="/admin/users">
-              <input name="q" defaultValue={search} placeholder={u.searchPlaceholder} className={`${fieldClass} min-w-64 flex-1`} />
-              <button type="submit" className={smallButton}>
-                {t.codes.search}
+              <input name="q" defaultValue={search} placeholder={u.searchPlaceholder} aria-label={u.searchPlaceholder} className={`${fieldClass} min-w-0 flex-[1_1_14rem]`} />
+              <button type="submit" className={quietLinkClass}>
+                <Icon name="search" />{t.codes.search}
               </button>
             </form>
             <p className="text-sm text-muted">{format(u.total, { count: total })}</p>
@@ -50,7 +52,7 @@ export default function AdminUsersPage({ searchParams }: PageProps<"/[lang]/admi
                         <td className="whitespace-nowrap">{formatWhen(user.createdAt)}</td>
                         <td className="whitespace-nowrap">{user.lastSignInAt ? formatWhen(user.lastSignInAt) : u.never}</td>
                         <td className="whitespace-nowrap" data-testid="admin-link-cell">
-                          <Link href={`/admin/codes?owner=${user.id}`} data-testid="admin-link">{user.codeCount}</Link>
+                          <Link href={`/admin/codes?owner=${user.id}`} className={`${quietLinkClass} relative min-h-0! whitespace-nowrap align-middle after:absolute after:-inset-y-2.5 after:inset-x-0`} data-testid="admin-link">{user.codeCount}<Icon name="chevron-right" /></Link>
                         </td>
                       </tr>
                     ))}

@@ -1,3 +1,5 @@
+import { Icon } from "@/app/_components/icon";
+import { quietLinkClass } from "@/app/_components/chrome-classes";
 import { seoMetadata } from "@/app/_lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -41,8 +43,8 @@ export default function AdminCodePage({ params, searchParams }: PageProps<"/[lan
 
         return (
           <>
-            <Link href="/admin/codes" className="text-sm">
-              ← {c.back}
+            <Link href="/admin/codes" className={quietLinkClass}>
+              <Icon name="chevron-right" className="rotate-180" />{c.back}
             </Link>
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h1 className="font-mono text-3xl font-semibold">{code.slug}</h1>
@@ -65,7 +67,7 @@ export default function AdminCodePage({ params, searchParams }: PageProps<"/[lan
               <span className="whitespace-nowrap">{code.destination}</span>
               <span className="text-muted">{c.owner}</span>
               <span className="whitespace-nowrap">
-                {code.ownerId ? <Link href={`/admin/codes?owner=${code.ownerId}`}>{emails.get(code.ownerId) ?? code.ownerId}</Link> : "—"}
+                {code.ownerId ? <Link href={`/admin/codes?owner=${code.ownerId}`} className={quietLinkClass}>{emails.get(code.ownerId) ?? code.ownerId}<Icon name="chevron-right" /></Link> : "—"}
               </span>
               <span className="text-muted">{c.paidAt}</span>
               <span>{formatWhen(code.paidAt)}</span>
@@ -79,7 +81,7 @@ export default function AdminCodePage({ params, searchParams }: PageProps<"/[lan
                   <h2 className="text-lg font-semibold">{c.pauseTitle}</h2>
                   <p className="text-sm text-muted">{c.pauseHelp}</p>
                   <input type="hidden" name="codeId" value={code.id} />
-                  <input name="note" required maxLength={2000} placeholder={c.pauseNote} className={fieldClass} />
+                  <input name="note" required maxLength={2000} placeholder={c.pauseNote} aria-label={c.pauseNote} className={fieldClass} />
                   <button type="submit" className={`${dangerButton} self-start`}>
                     {c.pause}
                   </button>
@@ -89,7 +91,7 @@ export default function AdminCodePage({ params, searchParams }: PageProps<"/[lan
                 <form action={restoreCodeAction} className={`${cardClass} flex flex-col gap-3`}>
                   <h2 className="text-lg font-semibold">{c.restoreTitle}</h2>
                   <input type="hidden" name="codeId" value={code.id} />
-                  <input name="note" required maxLength={2000} placeholder={c.restoreNote} className={fieldClass} />
+                  <input name="note" required maxLength={2000} placeholder={c.restoreNote} aria-label={c.restoreNote} className={fieldClass} />
                   <button type="submit" className={`${smallButton} self-start`}>
                     {c.restore}
                   </button>
@@ -99,8 +101,8 @@ export default function AdminCodePage({ params, searchParams }: PageProps<"/[lan
                 <form action={checkLinkNowAction} className={`${cardClass} flex flex-col gap-3`}>
                   <h2 className="text-lg font-semibold">{c.checks}</h2>
                   <input type="hidden" name="codeId" value={code.id} />
-                  <button type="submit" className={`${smallButton} self-start`}>
-                    {c.checkNow}
+                  <button type="submit" className={quietLinkClass}>
+                    <Icon name="search" />{c.checkNow}
                   </button>
                   {checks.length === 0 ? <p className="text-sm text-muted">{c.none}</p> : null}
                   <ul className="flex flex-col gap-1 text-sm">

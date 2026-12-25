@@ -75,6 +75,8 @@ const nl = {
       listHelp: "Zet een naam voor de link met een komma of tab ertussen, of plak twee kolommen uit een spreadsheet.",
       lines: { one: "{count} regel.", other: "{count} regels." },
       fileLabel: "Of upload een CSV-bestand",
+      formatHelp: "Bestandsformaat",
+      exampleCsv: "Voorbeeld-CSV",
       fileHelp: "Een kolom met de naam url of link, en eventueel een kolom name. Exports uit Excel en Google Sheets werken. Tot 1000 rijen.",
       fileChosen: "{file} wordt gebruikt in plaats van de lijst hierboven.",
       submit: "Codes maken",
