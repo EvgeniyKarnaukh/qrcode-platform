@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import { format } from "@/modules/i18n";
 import type { AccountChoice, Client, OpenTransfer, TeamMember } from "@/modules/workspaces/server";
 import { MEMBER_ROLES, CLIENT_NAME_MAX } from "@/modules/workspaces";
+import { ConfirmAction } from "../confirm-action";
 import type { DashboardTeamMessages as Copy } from "@/messages/dashboard-team";
 import type { WorkspacesMessages } from "@/messages/workspaces";
 import { buttonPrimary, buttonSecondary, inputClass } from "@/app/_components/chrome-classes";
@@ -79,7 +80,9 @@ export function MemberControls({ member, t, roles }: { member: TeamMember; t: Co
       <Feedback state={resendState} t={t} />
     </form>}
     <form action={remove} className="flex flex-wrap items-center gap-2">
-      <button data-testid="remove-member" type="submit" disabled={busy} className={buttonSecondary}>{t.remove}</button>
+      <ConfirmAction testId="remove-member" label={t.remove} busy={busy} keep={t.keep}
+        question={member.state === "joined" ? t.removeQuestion : t.cancelInviteQuestion}
+        yes={member.state === "joined" ? t.removeYes : t.cancelInviteYes} />
       <Feedback state={removeState} t={t} />
     </form>
   </div>;

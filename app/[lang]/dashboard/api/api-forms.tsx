@@ -2,6 +2,7 @@
 
 import { useActionState, useState, useTransition } from "react";
 import type { ApiMessages } from "@/messages/api";
+import { ConfirmAction } from "../confirm-action";
 import { buttonPrimary, buttonSecondary, inputClass } from "@/app/_components/chrome-classes";
 import {
   createKeyAction,
@@ -70,27 +71,22 @@ export function CreateWebhookForm({ t }: { t: T }) {
 export function ActionButton({
   label,
   run,
-  confirm: confirmText,
+  confirm,
 }: {
   label: string;
   run: () => Promise<SimpleState>;
-  confirm?: string;
+  confirm?: { question: string; yes: string; keep: string; testId: string };
 }) {
   const [pending, start] = useTransition();
   const [result, setResult] = useState<SimpleState>({});
+  const act = () => start(async () => setResult(await run()));
   return (
-    <span className="inline-flex flex-col gap-1">
-      <button
-        type="button"
-        disabled={pending}
-        className={buttonSecondary}
-        onClick={() => {
-          if (confirmText && !window.confirm(confirmText)) return;
-          start(async () => setResult(await run()));
-        }}
-      >
-        {label}
-      </button>
+    <span className="inline-flex min-w-0 flex-col gap-1">
+      {confirm ? <ConfirmAction label={label} busy={pending} onYes={act} {...confirm} /> : (
+        <button type="button" disabled={pending} className={buttonSecondary} onClick={act}>
+          {label}
+        </button>
+      )}
       {result.error ? <span role="alert" className="text-sm">{result.error}</span> : null}
       {result.message ? <span role="status" className="text-sm text-muted">{result.message}</span> : null}
     </span>
@@ -98,7 +94,7 @@ export function ActionButton({
 }
 
 export function KeyActions({ t, keyId }: { t: T; keyId: string }) {
-  return <ActionButton label={t.revoke} confirm={t.revokeConfirm} run={() => revokeKeyAction(keyId)} />;
+  return <ActionButton label={t.revoke} confirm={{ question: t.revokeConfirm, yes: t.revokeYes, keep: t.keep, testId: "api-key-revoke" }} run={() => revokeKeyAction(keyId)} />;
 }
 
 export function WebhookActions({ t, id, enabled }: { t: T; id: string; enabled: boolean }) {
@@ -106,7 +102,7 @@ export function WebhookActions({ t, id, enabled }: { t: T; id: string; enabled: 
     <span className="flex flex-wrap gap-2">
       <ActionButton label={t.sendTest} run={() => testWebhookAction(id)} />
       {enabled ? null : <ActionButton label={t.enable} run={() => enableWebhookAction(id)} />}
-      <ActionButton label={t.remove} run={() => deleteWebhookAction(id)} />
+      <ActionButton label={t.remove} confirm={{ question: t.removeQuestion, yes: t.removeYes, keep: t.keep, testId: "webhook-remove" }} run={() => deleteWebhookAction(id)} />
     </span>
   );
 }
