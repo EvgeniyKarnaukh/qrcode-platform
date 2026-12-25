@@ -18,7 +18,7 @@ export function generateMetadata() { return seoMetadata("/dashboard/clients/[id]
 export default async function ClientPage({ params }: PageProps<"/[lang]/dashboard/clients/[id]">) {
   const [t, to] = await Promise.all([getMessages(copy), getHref()]);
   return <div className="flex min-h-screen flex-col bg-ground print:bg-white">
-    <div className="print:hidden"><SiteHeader><Link className={quietLinkClass} href={to("/dashboard/clients")}><Icon name="chevron-right" />{t.clients}</Link><Link href={to("/dashboard")} className={quietLinkClass}><Icon name="chevron-right" className="rotate-180" />{t.back}</Link></SiteHeader></div>
+    <div className="print:hidden"><SiteHeader><Link className={`${quietLinkClass} px-2`} href={to("/dashboard/clients")}><Icon name="chevron-right" className="rotate-180" />{t.clients}</Link><Link href={to("/dashboard")} className={`${quietLinkClass} px-2`}><Icon name="chevron-right" className="rotate-180" />{t.back}</Link></SiteHeader></div>
     <main className="mx-auto flex w-full max-w-[1000px] flex-col gap-3.5 px-4 py-6 sm:gap-6 sm:px-6 sm:py-12 print:p-0">
       <Suspense fallback={<p className="text-muted">{t.loading}</p>}><ClientContent params={params} /></Suspense>
     </main>
@@ -40,7 +40,7 @@ async function ClientContent({ params }: { params: PageProps<"/[lang]/dashboard/
     {included ? <section className="flex flex-col gap-3">
       <h2 className="text-xl font-semibold">{t.report}</h2>
       <p className="text-muted">{t.reportPeriod}</p>
-      <div className="flex flex-wrap gap-3 print:hidden">
+      <div className="flex flex-wrap gap-x-5 print:hidden">
         <a data-testid="client-report-csv" href={to(`/dashboard/clients/${client.id}/report`)} download className={quietLinkClass}><Icon name="download" />{t.reportCsv}</a>
         <PrintReport t={t} />
       </div>

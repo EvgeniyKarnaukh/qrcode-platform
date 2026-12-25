@@ -61,7 +61,7 @@ async function Result({
         <h1 className="font-display text-4xl font-semibold">{t.processingTitle}</h1>
         <p className="text-muted">{t.processingBody}</p>
         <Link href={`${to("/packs/done")}?session_id=${encodeURIComponent(sessionId)}`} className={`${buttonPrimary} gap-2`}>
-          <Icon name="search" />{t.checkAgain}
+          {t.checkAgain}
         </Link>
       </div>
     );

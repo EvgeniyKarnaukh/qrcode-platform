@@ -67,7 +67,7 @@ async function Guarded({
               {t.nav[s.id]}
             </Link>
           ))}
-          <span className="ml-auto max-w-full overflow-x-auto whitespace-nowrap text-sm text-muted" data-testid="admin-nav-email">{admin.email}</span>
+          <span className="ml-auto max-w-full overflow-x-auto whitespace-nowrap text-sm text-muted" data-testid="admin-nav-email" tabIndex={0}>{admin.email}</span>
           <Link href="/" className={quietLinkClass}>
             {t.nav.site}<Icon name="chevron-right" />
           </Link>

@@ -61,7 +61,7 @@ async function Result({ searchParams }: { searchParams: PageProps<"/[lang]/creat
           {t.processingBody}
         </p>
         <Link href={`${to("/create/done")}?session_id=${encodeURIComponent(sessionId)}`} className={`${buttonPrimary} gap-2`}>
-          <Icon name="search" />{t.again}
+          {t.again}
         </Link>
       </div>
     );
@@ -77,7 +77,7 @@ async function Result({ searchParams }: { searchParams: PageProps<"/[lang]/creat
         <h1 className="font-display text-4xl font-semibold">{gone ? t.gone : t.missing}</h1>
         <p className="text-muted">{gone ? t.goneBody : t.missingBody}</p>
         <Link href={to("/login")} className={`${buttonPrimary} gap-2`} data-testid="done-sign-in">
-          <Icon name="chevron-right" />{t.signIn}
+          {t.signIn}<Icon name="chevron-right" />
         </Link>
       </div>
     );

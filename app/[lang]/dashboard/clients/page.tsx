@@ -18,7 +18,7 @@ export function generateMetadata() { return seoMetadata("/dashboard/clients"); }
 export default async function ClientsPage() {
   const [t, to] = await Promise.all([getMessages(teamCopy), getHref()]);
   return <div className="flex min-h-screen flex-col bg-ground">
-    <SiteHeader><Link href={to("/dashboard")} className={quietLinkClass}><Icon name="chevron-right" className="rotate-180" />{t.back}</Link></SiteHeader>
+    <SiteHeader><Link href={to("/dashboard")} className={`${quietLinkClass} px-2`}><Icon name="chevron-right" className="rotate-180" />{t.back}</Link></SiteHeader>
     <main className="mx-auto flex w-full max-w-[860px] flex-col gap-3.5 px-4 py-6 sm:gap-6 sm:px-6 sm:py-12">
       <h1 className="font-display text-4xl font-semibold">{t.clients}</h1>
       <Suspense fallback={<p className="text-muted">{t.loading}</p>}><ClientsContent /></Suspense>

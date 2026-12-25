@@ -21,7 +21,7 @@ export function generateMetadata() {
 export default async function BrandKitsPage() {
   const [t, to] = await Promise.all([getMessages(messages), getHref()]);
   return <div className="flex min-h-screen flex-col bg-ground">
-    <SiteHeader><Link href={to("/dashboard")} className={quietLinkClass}><Icon name="chevron-right" className="rotate-180" />{t.back}</Link></SiteHeader>
+    <SiteHeader><Link href={to("/dashboard")} className={`${quietLinkClass} px-2`}><Icon name="chevron-right" className="rotate-180" />{t.back}</Link></SiteHeader>
     <main className="mx-auto flex w-full max-w-[1000px] flex-1 flex-col gap-3.5 px-4 py-6 sm:gap-6 sm:px-6 sm:py-12">
       <h1 className="font-display text-4xl font-semibold">{t.heading}</h1>
       <Suspense fallback={<p className="text-muted">{t.loading}</p>}><Kits t={t} /></Suspense>

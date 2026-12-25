@@ -32,7 +32,8 @@ export default function AdminReportsPage({ searchParams }: PageProps<"/[lang]/ad
               <p className="text-muted">{r.promise}</p>
             </div>
             <Notice value={sp.notice} t={t.notices} />
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap items-center gap-x-4">
+              <Icon name="search" className="text-muted" />
               {FILTERS.map((f) => (
                 <Link
                   key={f}
@@ -40,7 +41,7 @@ export default function AdminReportsPage({ searchParams }: PageProps<"/[lang]/ad
                   aria-current={f === status ? "page" : undefined}
                   className={`${quietLinkClass} aria-[current=page]:font-semibold aria-[current=page]:underline`}
                 >
-                  <Icon name="search" />{filterText[f]}
+                  {filterText[f]}
                 </Link>
               ))}
             </div>

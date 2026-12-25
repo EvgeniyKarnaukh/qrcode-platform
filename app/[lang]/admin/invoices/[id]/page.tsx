@@ -113,7 +113,7 @@ export default function AdminInvoicePage({ params, searchParams }: PageProps<"/[
             ) : null}
             {invoice.status === "paid" ? (
               <details className={`${cardClass} group/row print:hidden`} data-testid="invoice-refund">
-                <summary data-testid="invoice-refund-toggle" className={`${quietLinkClass} w-full list-none [&::-webkit-details-marker]:hidden`}><Icon name="archive" />{d.refundTitle}<Icon name="chevron-down" className="ms-auto group-open/row:rotate-180" /></summary>
+                <summary data-testid="invoice-refund-toggle" className={`${quietLinkClass} w-full list-none [&::-webkit-details-marker]:hidden`}>{d.refundTitle}<Icon name="chevron-down" className="ms-auto [details[open]>summary_&]:rotate-180" /></summary>
                 <form action={refundInvoiceAction} className="mt-3 flex flex-col gap-3">
                   <p className="text-sm text-muted">{d.refundHelp}</p>
                   <input type="hidden" name="id" value={id} />

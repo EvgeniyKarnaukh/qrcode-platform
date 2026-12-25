@@ -66,12 +66,15 @@ function Stat({ label, value, href, alert }: { label: string; value: number | st
   const body = (
     <>
       <span className="text-sm text-muted">{label}</span>
-      <span className={`font-display text-3xl font-semibold ${alert ? "text-alert" : ""}`}>{value}</span>
+      <span className="flex items-center justify-between gap-2">
+        <span className={`font-display text-3xl font-semibold ${alert ? "text-alert" : ""}`}>{value}</span>
+        {href ? <Icon name="chevron-right" className="text-muted" /> : null}
+      </span>
     </>
   );
   return href ? (
     <Link href={href} className={`${cardClass} flex flex-col gap-1 text-ink no-underline hover:border-ink`}>
-      {body}<Icon name="chevron-right" className="self-end text-muted" />
+      {body}
     </Link>
   ) : (
     <div className={`${cardClass} flex flex-col gap-1`}>{body}</div>

@@ -1,5 +1,5 @@
 "use client";
-import { summaryClass, RowTitle } from "../compact-row";
+import { RowTitle, rowChevronClass, summaryClass } from "../compact-row";
 
 import { Icon } from "@/app/_components/icon";
 import { useActionState, useState } from "react";
@@ -52,17 +52,19 @@ function RecordRow({ label, value, copy, t }: { label: string; value: string; co
   return (
     <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-line py-2 last:border-0">
       <dt className="w-full text-sm sm:w-24 text-muted">{label}</dt>
-      <dd className="min-w-0 flex-1 font-mono text-[15px] break-all">{value}</dd>
-      {copy && (
-        <button
-          type="button"
-          aria-label={`${copied ? t.copied : t.copy}: ${label}`}
-          className={quietLinkClass}
-          onClick={() => navigator.clipboard?.writeText(value).then(() => setCopied(true), () => {})}
-        >
-          <Icon name="copy" />{copied ? t.copied : t.copy}
-        </button>
-      )}
+      <dd className="flex min-w-0 flex-1 items-center gap-x-4">
+        <span className="min-w-0 flex-1 font-mono text-[15px] break-all">{value}</span>
+        {copy && (
+          <button
+            type="button"
+            aria-label={`${copied ? t.copied : t.copy}: ${label}`}
+            className={quietLinkClass}
+            onClick={() => navigator.clipboard?.writeText(value).then(() => setCopied(true), () => {})}
+          >
+            <Icon name="copy" />{copied ? t.copied : t.copy}
+          </button>
+        )}
+      </dd>
     </div>
   );
 }
@@ -94,12 +96,14 @@ export function DomainCard({
       <details className="group/row" open={!good}>
         <summary data-testid="domain-toggle" className={summaryClass}>
           <Icon name="link" />
-          <span className="min-w-0 flex-1 break-all">{domain.hostname}</span>
-          <span className="inline-flex min-w-0 items-center gap-1.5 text-sm font-medium text-ink-soft">
-            <span aria-hidden="true" className={`size-2 shrink-0 rounded-full ${good ? "bg-evergreen" : "bg-alert"}`} />
-            <span className="break-words">{t.status[state]}</span>
+          <span className="flex min-w-0 flex-1 flex-col gap-x-3 sm:flex-row sm:items-center">
+            <span className="min-w-0 flex-1 break-all">{domain.hostname}</span>
+            <span className="inline-flex min-w-0 items-center gap-1.5 text-sm font-medium text-ink-soft">
+              <span aria-hidden="true" className={`size-2 shrink-0 rounded-full ${good ? "bg-evergreen" : "bg-alert"}`} />
+              <span className="break-words">{t.status[state]}</span>
+            </span>
           </span>
-          <Icon name="chevron-down" className="text-muted group-open/row:rotate-180" />
+          <Icon name="chevron-down" className={rowChevronClass} />
         </summary>
         <div className="flex min-w-0 flex-col gap-3 px-4 pb-4">
           {domain.status === "active" && <p data-testid="domain-codes" className="text-sm text-muted">{codesText}</p>}
@@ -119,7 +123,7 @@ export function DomainCard({
         <form action={check} className="flex flex-col gap-2">
           <p className="text-sm text-muted">{t.autoCheck}</p>
           <button data-testid="domain-check" disabled={busy} className={`${buttonSecondary} self-start gap-2`}>
-            <Icon name="search" />{checking ? t.checking : t.check}
+            {checking ? t.checking : t.check}
           </button>
         </form>
       )}

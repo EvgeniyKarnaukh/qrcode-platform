@@ -24,7 +24,7 @@ export default async function ApiPage() {
   return (
     <div className="flex min-h-screen flex-col bg-ground">
       <SiteHeader>
-        <Link href={to("/dashboard")} className={quietLinkClass}><Icon name="chevron-right" className="rotate-180" />
+        <Link href={to("/dashboard")} className={`${quietLinkClass} px-2`}><Icon name="chevron-right" className="rotate-180" />
           {t.back}
         </Link>
       </SiteHeader>

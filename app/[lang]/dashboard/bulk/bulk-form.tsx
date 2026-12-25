@@ -59,7 +59,7 @@ export function BulkForm({
         <span className="text-sm text-muted">{fileName ? format(t.fileChosen, { file: fileName }) : null}</span>
       </div>
 
-      <CompactRow icon="folder" title={t.formatHelp} testId="bulk-format-toggle">
+      <CompactRow title={t.formatHelp} testId="bulk-format-toggle">
         <p className="text-sm text-muted">{t.listHelp}</p>
         <p className="text-sm text-muted">{t.fileHelp}</p>
         <a className={quietLinkClass} href="data:text/csv;charset=utf-8,name%2Curl%0D%0ATable%201%2Chttps%3A%2F%2Fexample.com%2Fmenu%0D%0ATable%202%2Chttps%3A%2F%2Fexample.com%2Ftable-2%0D%0A" download="example.csv"><Icon name="download" />{t.exampleCsv}</a>

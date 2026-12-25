@@ -21,7 +21,7 @@ export default async function ReceiptsPage() {
   return (
     <div className="flex min-h-screen flex-col bg-ground">
       <SiteHeader>
-        <Link href={to("/dashboard")} className={quietLinkClass}><Icon name="chevron-right" />
+        <Link href={to("/dashboard")} className={`${quietLinkClass} px-2`}><Icon name="chevron-right" className="rotate-180" />
           {t.backToCodes}
         </Link>
       </SiteHeader>

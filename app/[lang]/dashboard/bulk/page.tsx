@@ -28,7 +28,7 @@ export default async function BulkPage({ searchParams }: PageProps<"/[lang]/dash
   return (
     <div className="flex min-h-screen flex-col bg-ground">
       <SiteHeader>
-        <Link href={to("/dashboard")} className={quietLinkClass}><Icon name="chevron-right" />
+        <Link href={to("/dashboard")} className={`${quietLinkClass} px-2`}><Icon name="chevron-right" className="rotate-180" />
           {t.nav.myCodes}
         </Link>
         <Suspense><BuyPackLink /></Suspense>
@@ -48,7 +48,7 @@ async function BuyPackLink() {
   const [user, t, to] = await Promise.all([getCurrentUser(), getMessages(messages), getHref()]);
   if (!user) return null;
   const account = await getAccountContext(user.id, user.email);
-  return account.isOwner ? <Link href={to("/packs")} className={quietLinkClass}><Icon name="chevron-right" />{t.nav.buyPack}</Link> : null;
+  return account.isOwner ? <Link href={to("/packs")} className={`${quietLinkClass} px-2`}>{t.nav.buyPack}<Icon name="chevron-right" /></Link> : null;
 }
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -138,7 +138,7 @@ async function Content({
           <ul data-testid="earlier-lists" className="flex flex-col gap-1">
             {earlier.map((b) => (
               <li key={b.batchId}>
-                <Link href={`${to("/dashboard/bulk")}?batch=${b.batchId}`} className={quietLinkClass}><Icon name="folder" />
+                <Link href={`${to("/dashboard/bulk")}?batch=${b.batchId}`} className={quietLinkClass}>
                   {plural(locale, b.count, d.list, { date: formatDate(locale, b.createdAt) })}<Icon name="chevron-right" />
                 </Link>
               </li>

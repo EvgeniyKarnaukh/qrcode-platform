@@ -1,6 +1,6 @@
 "use client";
 import { Icon } from "@/app/_components/icon";
-import { summaryClass } from "../compact-row";
+import { rowChevronClass, summaryClass } from "../compact-row";
 import { useActionState } from "react";
 import { buttonPrimary, buttonSecondary, inputClass, quietLinkClass } from "@/app/_components/chrome-classes";
 import { CodeStyleField } from "@/app/_components/style/code-style-field";
@@ -38,7 +38,7 @@ export function KitRow({ kit, t, editable }: { kit: BrandKit; t: BrandKitMessage
         <span aria-hidden="true" className="flex shrink-0 gap-1">
           {[kit.style.foreground, kit.style.background].map((color, i) => <span key={i} className="size-5 rounded-full border border-line-strong" style={{ backgroundColor: color }} />)}
         </span>
-        <Icon name="chevron-down" className="text-muted group-open/row:rotate-180" />
+        <Icon name="chevron-down" className={rowChevronClass} />
       </summary>
       <div className="flex min-w-0 flex-col gap-3 px-4 pb-4">
         <StyledPicture matrix={createMatrix(sample, styleEcc(kit.style, "Q"))} style={kit.style} label={kit.name} maxWidth={120} />

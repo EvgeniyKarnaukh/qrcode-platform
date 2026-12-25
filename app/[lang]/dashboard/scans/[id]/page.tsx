@@ -25,7 +25,7 @@ export default async function ScansPage({ params, searchParams }: PageProps<"/[l
   return (
     <div className="flex min-h-screen flex-col bg-ground">
       <SiteHeader>
-        <Link href={to("/dashboard")} className={quietLinkClass}><Icon name="chevron-right" className="rotate-180" />
+        <Link href={to("/dashboard")} className={`${quietLinkClass} px-2`}><Icon name="chevron-right" className="rotate-180" />
           {t.back}
         </Link>
       </SiteHeader>
@@ -64,7 +64,8 @@ async function Stats({
     <>
       <div className="flex flex-col gap-3">
         <h1 className="font-display text-4xl font-semibold break-words">{format(t.heading, { name })}</h1>
-        <nav aria-label={t.periodLabel} className="flex flex-wrap gap-2">
+        <nav aria-label={t.periodLabel} className="flex flex-wrap items-center gap-x-4">
+          <Icon name="stats" className="text-muted" />
           {(advanced ? ADVANCED_PERIODS : PERIODS).map((p) => (
             <Link
               key={p}
@@ -72,7 +73,7 @@ async function Stats({
               aria-current={p === period ? "page" : undefined}
               className={`${quietLinkClass} ${p === period ? "font-semibold! text-evergreen-deep! underline! underline-offset-4" : ""}`}
             >
-              <Icon name="stats" />{format(t.periodDays, { days: p })}
+              {format(t.periodDays, { days: p })}
             </Link>
           ))}
         </nav>

@@ -24,7 +24,7 @@ export default async function ReceiptPage({ params }: PageProps<"/[lang]/dashboa
     <div className="flex min-h-screen flex-col bg-ground print:bg-white">
       <div className="print:hidden">
         <SiteHeader>
-          <Link href={to("/dashboard/receipts")} className={quietLinkClass}><Icon name="chevron-right" className="rotate-180" />
+          <Link href={to("/dashboard/receipts")} className={`${quietLinkClass} px-2`}><Icon name="chevron-right" className="rotate-180" />
             {t.backToList}
           </Link>
         </SiteHeader>

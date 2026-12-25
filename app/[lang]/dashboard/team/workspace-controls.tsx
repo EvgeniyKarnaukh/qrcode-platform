@@ -1,7 +1,7 @@
 "use client";
 
 import { Icon } from "@/app/_components/icon";
-import { CompactRow, RowTitle, summaryClass } from "../compact-row";
+import { CompactRow, RowTitle, rowChevronClass, summaryClass } from "../compact-row";
 import Link from "next/link";
 import { useActionState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
@@ -68,12 +68,13 @@ export function MemberRow({ member, t, roles, manage }: { member: TeamMember; t:
   const [removeState, remove, removing] = useActionState(async () => removeMemberAction(member.id), {});
   const [resendState, resend, resending] = useActionState(inviteMemberAction, {});
   const busy = changing || removing || resending;
-  const memberText = <><span data-testid="member-email" className="min-w-0 flex-1 break-all">{member.email}</span>
-    <span className="min-w-0 break-words text-end text-sm font-normal text-muted">{roles[member.role]} · {t[member.state]}</span></>;
+  const memberText = <span className="flex min-w-0 flex-1 flex-col gap-x-3 sm:flex-row sm:items-center">
+    <span data-testid="member-email" className="min-w-0 flex-1 break-all">{member.email}</span>
+    <span className="min-w-0 break-words text-sm font-normal text-muted">{roles[member.role]} · {t[member.state]}</span></span>;
   return <li data-testid="team-member" data-role={member.role} data-state={member.state} className="min-w-0">
     {!manage ? <div className="flex min-h-[50px] items-center gap-2 px-4 py-2">{memberText}</div> :
       <details className="group/row">
-        <summary data-testid="team-member-toggle" className={summaryClass}>{memberText}<Icon name="chevron-down" className="text-muted group-open/row:rotate-180" /></summary>
+        <summary data-testid="team-member-toggle" className={summaryClass}>{memberText}<Icon name="chevron-down" className={rowChevronClass} /></summary>
         <div className="flex flex-col gap-2 px-4 pb-4">
           {member.state === "joined" ? <form action={changeRole} className="flex flex-wrap items-end gap-2">
             <label className="flex min-w-0 flex-[1_1_10rem] flex-col gap-1 text-sm font-medium">{t.role}<RoleSelect key={member.role} roles={roles} value={member.role} /></label>
@@ -124,13 +125,13 @@ export function ClientRow({ client, count, href, manage, t }: { client: Client; 
   return <li data-testid="client-row" data-archived={client.archived} className="min-w-0">
     <details ref={disclosure} className="group/row">
       <summary className={summaryClass} data-testid="client-toggle">
-        <Icon name="folder" />
-        <span data-testid="client-title" className="min-w-0 flex-1 break-words">{client.name}</span>
-        <span className="min-w-0 text-end text-sm font-normal text-muted">
-          <span data-testid="client-code-count" className="block">{count}</span>
-          <span>{client.archived ? t.archived : t.active}</span>
+        <span className="flex min-w-0 flex-1 flex-col gap-x-3 sm:flex-row sm:items-center">
+          <span data-testid="client-title" className="min-w-0 flex-1 break-words">{client.name}</span>
+          <span className="min-w-0 text-sm font-normal text-muted">
+            <span data-testid="client-code-count">{count}</span> · {client.archived ? t.archived : t.active}
+          </span>
         </span>
-        <Icon name="chevron-down" className="text-muted group-open/row:rotate-180" />
+        <Icon name="chevron-down" className={rowChevronClass} />
       </summary>
       <div className="flex min-w-0 flex-col gap-2 px-4 pb-4">
         {client.contactEmail && <p className="break-all text-sm text-muted">{client.contactEmail}</p>}

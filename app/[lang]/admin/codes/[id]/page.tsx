@@ -67,7 +67,7 @@ export default function AdminCodePage({ params, searchParams }: PageProps<"/[lan
               <span className="whitespace-nowrap">{code.destination}</span>
               <span className="text-muted">{c.owner}</span>
               <span className="whitespace-nowrap">
-                {code.ownerId ? <Link href={`/admin/codes?owner=${code.ownerId}`} className={quietLinkClass}>{emails.get(code.ownerId) ?? code.ownerId}<Icon name="chevron-right" /></Link> : "—"}
+                {code.ownerId ? <Link href={`/admin/codes?owner=${code.ownerId}`} className={`${quietLinkClass} relative min-h-0! after:absolute after:-inset-y-2.5 after:inset-x-0`}>{emails.get(code.ownerId) ?? code.ownerId}<Icon name="chevron-right" /></Link> : "—"}
               </span>
               <span className="text-muted">{c.paidAt}</span>
               <span>{formatWhen(code.paidAt)}</span>

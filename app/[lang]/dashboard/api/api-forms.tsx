@@ -1,7 +1,7 @@
 "use client";
 import { Icon, type IconName } from "@/app/_components/icon";
 
-import { summaryClass } from "../compact-row";
+import { rowChevronClass, summaryClass } from "../compact-row";
 import { useActionState, useState, useTransition } from "react";
 import type { ApiMessages } from "@/messages/api";
 import { buttonPrimary, quietLinkClass, inputClass } from "@/app/_components/chrome-classes";
@@ -115,14 +115,14 @@ export function ApiRow({ t, id, label, meta, kind, enabled = true }: {
   return <li className="min-w-0" data-testid={`api-${kind}-row`}>
     <details className="group/row">
       <summary className={`${summaryClass} px-0!`} data-testid={`api-${kind}-toggle`}>
-        <Icon name="link" />
+        {kind === "webhook" && <Icon name="link" />}
         <span className="flex min-w-0 flex-1 flex-col break-all">
           <span>{label}</span>
           {meta && <span className="text-sm font-normal text-muted">{meta}</span>}
         </span>
-        <Icon name="chevron-down" className="text-muted group-open/row:rotate-180" />
+        <Icon name="chevron-down" className={rowChevronClass} />
       </summary>
-      <div className="flex flex-wrap gap-2 pb-2">
+      <div className="flex flex-wrap gap-x-5 pb-2">
         {kind === "key" ?
           <ActionButton label={t.revoke} icon="close" confirm={t.revokeConfirm} run={() => revokeKeyAction(id)} report={report("revoke")} /> :
           <>

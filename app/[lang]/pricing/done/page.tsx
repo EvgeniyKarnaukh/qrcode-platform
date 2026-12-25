@@ -55,7 +55,7 @@ async function Result({ searchParams, t, locale, to }: {
       <div className="flex flex-col gap-4" data-testid="subscription-processing">
         <h1 className="font-display text-4xl font-semibold">{t.done.processingTitle}</h1>
         <p className="text-muted">{t.done.processingBody}</p>
-        {sessionId && <Link href={`${to("/pricing/done")}?session_id=${encodeURIComponent(sessionId)}`} className={`${buttonPrimary} gap-2`} data-testid="subscription-check-again"><Icon name="search" />{t.done.checkAgain}</Link>}
+        {sessionId && <Link href={`${to("/pricing/done")}?session_id=${encodeURIComponent(sessionId)}`} className={`${buttonPrimary} gap-2`} data-testid="subscription-check-again">{t.done.checkAgain}</Link>}
         <Link href={to("/pricing")} className={sessionId ? quietLinkClass : `${buttonPrimary} gap-2`}><Icon name="chevron-right" className="rotate-180" />{t.done.back}</Link>
       </div>
     );

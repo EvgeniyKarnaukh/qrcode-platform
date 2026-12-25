@@ -1,4 +1,3 @@
-import { Icon } from "@/app/_components/icon";
 import { seoMetadata } from "@/app/_lib/seo";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -55,7 +54,7 @@ async function Invite({
           className={button}
           href={to(`/login?email=${encodeURIComponent(invite.email)}&next=${encodeURIComponent(next)}`)}
         >
-          <Icon name="chevron-right" />{format(t.invite.signIn, { email: invite.email })}
+          {format(t.invite.signIn, { email: invite.email })}
         </Link>
       </div>
     );
@@ -71,7 +70,7 @@ async function Invite({
       {error === "failed" ? <p role="alert">{t.errors.failed}</p> : null}
       {error === "seatsFull" ? <p role="alert">{t.invite.seatsFull}</p> : null}
       <button data-testid="invite-accept" type="submit" className={button}>
-        <Icon name="send" />{t.invite.accept}
+        {t.invite.accept}
       </button>
     </form>
   );

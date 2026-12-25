@@ -1,4 +1,3 @@
-import { Icon } from "@/app/_components/icon";
 import { seoMetadata } from "@/app/_lib/seo";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -56,7 +55,7 @@ async function Offer({
           className={button}
           href={to(`/login?email=${encodeURIComponent(offer.toEmail)}&next=${encodeURIComponent(next)}`)}
         >
-          <Icon name="chevron-right" />{format(t.transfer.signIn, { email: offer.toEmail })}
+          {format(t.transfer.signIn, { email: offer.toEmail })}
         </Link>
       </div>
     );
@@ -72,7 +71,7 @@ async function Offer({
       <p className="text-sm text-muted">{t.transfer.note}</p>
       {error === "failed" ? <p role="alert">{t.errors.failed}</p> : null}
       <button data-testid="transfer-accept" type="submit" className={button}>
-        <Icon name="send" />{t.transfer.accept}
+        {t.transfer.accept}
       </button>
     </form>
   );
