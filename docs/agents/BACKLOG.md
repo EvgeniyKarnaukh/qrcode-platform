@@ -39,7 +39,7 @@ How to read it:
 | C-21 | Admin tables on phones: emails and links on one line; drop the cancel note in the dashboard subscription block; rename "Manage or cancel" (founder's requests 24 Dec) | codex | done (note also removed from /pricing/done by Claude) | — | 26 Dec | #88 |
 | C-20 | Second reading of fr, it, pt, nl, pl, tr texts for meaning errors | codex | done (112 fixes) | — | 29 Dec | #87 |
 | C-22 | Compact "My codes" on phones, exactly as the approved mockup, plus the shared icons and quiet links (founder's request 24 Dec) | codex | done (round 2 by Claude) | — | 27 Dec | #89 |
-| C-23 | The same compact style on every other signed-in page and in admin | codex | ready | C-22 | 29 Dec | |
+| C-23 | The same compact style on every other signed-in page and in admin | codex | in-review | C-22 | 29 Dec | #91 |
 | C-24 | The same compact style on every public page | codex | queued | C-23 | 30 Dec | |
 | L-01 | `entitlements` module and plan table | claude | done | founder: plan limits | 22 Dec | |
 | L-02 | Stripe subscriptions Business/Agency, portal, webhooks, multi-currency | claude | done | L-01 | 23 Dec | |
