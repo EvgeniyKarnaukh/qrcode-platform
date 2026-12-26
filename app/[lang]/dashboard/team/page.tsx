@@ -22,13 +22,18 @@ export default async function TeamPage() {
     <div className="min-h-dvh">
       <AccountHeader active="team" />
       <main className="mx-auto w-full max-w-[824px] px-5 pt-5 pb-8 sm:px-8 sm:pt-14 sm:pb-16">
-        <Suspense fallback={<><h1 className={accountHeading}>{t.team}</h1><p className="mt-1.5 text-muted">{t.loading}</p></>}>
+        <Suspense fallback={<><TeamHeading text={t.team} /><p className="mt-1.5 text-muted">{t.loading}</p></>}>
           <TeamContent />
         </Suspense>
       </main>
     </div>
     <SiteFooter languages />
   </div>;
+}
+
+/** As tall as the line with the Invite button, so the heading does not jump when the team arrives. */
+function TeamHeading({ text }: { text: string }) {
+  return <div className="flex min-h-12 items-center"><h1 className={accountHeading} tabIndex={-1} data-account-fallback>{text}</h1></div>;
 }
 
 async function TeamContent() {
@@ -38,10 +43,10 @@ async function TeamContent() {
   if (!user) redirect(`${to("/login")}?next=${encodeURIComponent(to("/dashboard/team"))}`);
   const account = await getAccountContext(user.id, user.email);
   const result = await getTeam(account);
-  if (!result.ok) return <><h1 className={accountHeading}>{t.team}</h1><p className="mt-1.5 text-alert" role="alert">{w.errors[result.error]}</p></>;
+  if (!result.ok) return <><TeamHeading text={t.team} /><p className="mt-1.5 text-alert" role="alert">{w.errors[result.error]}</p></>;
   const { team } = result;
   if (!team.teamIncluded) return <>
-    <h1 className={accountHeading} tabIndex={-1} data-account-fallback>{t.team}</h1>
+    <TeamHeading text={t.team} />
     <p data-testid="team-plan-note" className="mt-6 text-muted">{t.teamNote} <Link href={to("/pricing")} className="underline">{t.plans}</Link></p>
   </>;
   return <TeamBoard key={account.accountId} team={team} currentEmail={user.email} isOwner={account.isOwner}

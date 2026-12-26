@@ -57,7 +57,7 @@ async function AccountTabs({ tabs, active, label }: { tabs: TabLink[]; active?: 
   return <nav aria-label={label} data-testid="account-nav" className={`flex min-w-0 items-center ${tabHeight}`}>
     {visible.map(tab => <Link key={tab.id} href={tab.href} data-testid={`account-tab-${tab.id}`}
       aria-current={tab.id === active ? "page" : undefined}
-      className={`inline-flex h-16 min-w-0 items-center px-2 text-center text-[15px] leading-tight no-underline [overflow-wrap:anywhere] lg:px-3.5 ${tab.id === active ? "font-semibold text-ink shadow-[inset_0_-2px_0_var(--color-ink)]" : "font-medium text-muted hover:text-ink"}`}>
+      className={`inline-flex h-16 items-center px-2 text-center text-[15px] leading-tight no-underline lg:px-3.5 ${tab.id === active ? "font-semibold text-ink shadow-[inset_0_-2px_0_var(--color-ink)]" : "font-medium text-muted hover:text-ink"}`}>
       {tab.text}
     </Link>)}
   </nav>;
