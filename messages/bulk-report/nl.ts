@@ -37,6 +37,7 @@ const nl = {
     "downloadAll": "Alles downloaden",
     "addNames": "Namen in het rapport zetten",
     "onlyReport": "Alleen het rapport",
+    "lost": "De verbinding is verbroken en de codes zijn misschien al klaar. Laad de pagina opnieuw en kijk onder ‘Eerdere lijsten’ voordat je het nog eens probeert.",
     "optional": "(optioneel)",
     "done": "Klaar"
   },

@@ -1,3 +1,4 @@
+import { chooseList } from "./new-look-c27-helpers";
 import { readFile } from "node:fs/promises";
 import { expect, test } from "@playwright/test";
 import { createClient } from "@supabase/supabase-js";
@@ -54,9 +55,7 @@ test("a tender batch: 1,000 codes from credits in under a minute, one ZIP with a
   await page.goto(page$("/dashboard/bulk"));
   const rows = Array.from({ length: COUNT }, (_, i) => `Stop ${i + 1},https://example.com/stops/${i + 1}`);
   const started = Date.now();
-  await page.getByTestId("bulk-file").setInputFiles({
-    name: "stops.csv", mimeType: "text/csv", buffer: Buffer.from(`name,url\n${rows.join("\n")}\n`),
-  });
+  await chooseList(page, `name,url\n${rows.join("\n")}\n`, "stops.csv");
   await expect(page.getByTestId("bulk-check")).toHaveAttribute("data-count", String(COUNT));
   await page.getByTestId("bulk-make").click();
   await expect(page.getByTestId("bulk-ready")).toHaveAttribute("data-count", String(COUNT), { timeout: 60_000 });

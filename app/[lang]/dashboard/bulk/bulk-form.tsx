@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { unstable_rethrow } from "next/navigation";
 import { useEffect, useRef, useState, useTransition, type ReactNode } from "react";
 import { format, formatNumber, plural, type Locale } from "@/modules/i18n";
 import type { PacksMessages } from "@/messages/packs";
@@ -12,7 +13,7 @@ import { Icon } from "@/app/_components/icon";
 import { REPORT_NAME_MAX } from "@/app/_lib/bulk-report";
 
 type BulkCopy = BulkReportMessages["bulk"];
-const textButton = "inline-flex min-h-11 items-center justify-center gap-1 font-medium text-evergreen-deep [overflow-wrap:anywhere]";
+const textButton = "inline-flex min-h-11 items-center justify-center gap-1 font-semibold text-evergreen [overflow-wrap:anywhere]";
 
 export function BulkForm({ balance, locale, t, b, close, notAllowed, buyHref, earlier, logo }: {
   balance: number; locale: Locale; t: PacksMessages["bulk"]; b: BulkCopy; close: string; notAllowed: string;
@@ -24,6 +25,7 @@ export function BulkForm({ balance, locale, t, b, close, notAllowed, buyHref, ea
   const [preview, setPreview] = useState<BulkState["preview"]>();
   const [state, setState] = useState<BulkState>({});
   const [checking, setChecking] = useState(false);
+  const [lost, setLost] = useState(false);
   const [making, startMaking] = useTransition();
   const [over, setOver] = useState(false);
   const lock = useRef(false);
@@ -40,7 +42,7 @@ export function BulkForm({ balance, locale, t, b, close, notAllowed, buyHref, ea
     return () => { window.removeEventListener("dragover", stop); window.removeEventListener("drop", stop); };
   }, []);
   useEffect(() => { if (preview) heading.current?.focus(); }, [preview]);
-  useEffect(() => { if (state.error) errorRef.current?.focus(); }, [state, paste]);
+  useEffect(() => { if (state.error || lost) errorRef.current?.focus(); }, [state, paste, lost]);
 
   async function check(value: string, fromPaste: boolean) {
     if (lock.current) return;
@@ -74,12 +76,16 @@ export function BulkForm({ balance, locale, t, b, close, notAllowed, buyHref, ea
       try {
         const result = await createBulk({}, form);
         if (result?.error) { setState(result); lock.current = false; }
-      } catch {
-        setState({ error: "failed" }); lock.current = false;
+      } catch (thrown) {
+        // Success arrives here as the redirect to the new list.
+        unstable_rethrow(thrown);
+        // No answer: the codes may exist and the credits may be taken. The button stays locked, so that a
+        // second tap can't pay for the list twice.
+        setLost(true);
       }
     });
   }
-  const error = errorText(state, t.form, locale, notAllowed);
+  const error = lost ? b.lost : errorText(state, t.form, locale, notAllowed);
   const feedback = error && <div ref={errorRef} tabIndex={-1} data-testid="bulk-error" role="alert" className="flex flex-col gap-2 rounded-[14px] bg-alert-soft p-4 text-ink">
     {state.error === "invalid-rows" && <p className="font-semibold">{b.fixTitle}</p>}
     <p>{error}</p>
@@ -89,9 +95,9 @@ export function BulkForm({ balance, locale, t, b, close, notAllowed, buyHref, ea
     {state.error === "not-enough-credits" && buyHref && <Link className="underline" href={buyHref}>{t.buyLink}</Link>}
   </div>;
   if (preview) return <form data-testid="bulk-create-form" className="flex flex-col gap-5" onSubmit={e => { e.preventDefault(); make(); }}>
-    <button type="button" className={`${textButton} self-start text-muted`} disabled={busy} data-testid="bulk-other-list" onClick={() => { setPreview(undefined); setState({}); setTimeout(() => choose.current?.focus(), 0); }}><Icon name="chevron-left" />{b.otherList}</button>
+    <button type="button" className={`${textButton} self-start text-muted`} disabled={busy || lost} data-testid="bulk-other-list" onClick={() => { setPreview(undefined); setState({}); setTimeout(() => choose.current?.focus(), 0); }}><Icon name="chevron-left" />{b.otherList}</button>
     <div data-testid="bulk-check" data-count={preview.count} className="space-y-3">
-      <h1 className={accountHeading} tabIndex={-1} ref={heading}>{plural(locale, preview.count, b.checkTitle)}</h1>
+      <h1 className={`${accountHeading} outline-none!`} tabIndex={-1} ref={heading}>{plural(locale, preview.count, b.checkTitle)}</h1>
       <p className="text-muted">{b.checkText}</p>
     </div>
     <ul className="divide-y divide-line border-y border-line">{preview.rows.map((r, i) => <li key={i} className="py-3 [overflow-wrap:anywhere]">
@@ -100,7 +106,7 @@ export function BulkForm({ balance, locale, t, b, close, notAllowed, buyHref, ea
     </li>)}</ul>
     {preview.count > 5 && <p className="text-muted">{format(b.more, { count: formatNumber(locale, preview.count - 5) })}</p>}
     {feedback}
-    <button type="submit" data-testid="bulk-make" disabled={busy} className={`${accountPrimary} min-h-14 sm:self-start`}>{making ? t.form.making : plural(locale, preview.count, b.make)}</button>
+    <button type="submit" data-testid="bulk-make" disabled={busy || lost} className={`${accountPrimary} min-h-14 sm:self-start`}>{making ? t.form.making : plural(locale, preview.count, b.make)}</button>
     <p className="text-muted">{plural(locale, preview.count, b.takes, { balance: formatNumber(locale, preview.balance) })}</p>
   </form>;
   return <div className="space-y-6">
@@ -110,7 +116,7 @@ export function BulkForm({ balance, locale, t, b, close, notAllowed, buyHref, ea
       onDragOver={e => { e.preventDefault(); if (!busy && matchMedia("(min-width:640px)").matches) setOver(true); }} onDragLeave={e => { if (!(e.relatedTarget instanceof Node) || !e.currentTarget.contains(e.relatedTarget)) setOver(false); }}
       onDrop={e => { e.preventDefault(); setOver(false); if (matchMedia("(min-width:640px)").matches) void readFile(e.dataTransfer.files[0]); }}>
       <div aria-hidden="true" className="[&>svg]:size-[76px]">{logo}</div>
-      <h2 className="text-[19px] font-semibold">{over ? b.dropHere : b.addTitle}</h2><p className="text-muted">{b.addText}</p>
+      <h2 className="font-display text-[23px] font-semibold leading-tight">{over ? b.dropHere : b.addTitle}</h2><p className="text-muted">{b.addText}</p>
       <input ref={file} type="file" name="file" data-testid="bulk-file" accept=".csv,.tsv,.txt,text/csv,text/plain" hidden onChange={e => { const selected = e.currentTarget.files?.[0]; e.currentTarget.value = ""; void readFile(selected); }} />
       <button ref={choose} type="button" data-testid="bulk-choose" disabled={busy} className={accountPrimary} onClick={() => file.current?.click()}>{checking ? b.checking : b.chooseFile}</button>
       <p role="status" className="sr-only">{checking ? b.checking : ""}</p>
@@ -139,13 +145,15 @@ export function BatchFiles({ count, batch, locale, b, d, close, exportHref, logo
     <h1 className={accountHeading}>{plural(locale, count, b.ready)}</h1><p className="max-w-[420px] text-[17px] text-muted">{b.readyText}</p>
     <form method="get" action={exportHref} className="flex w-full flex-col items-center gap-2">
       <input type="hidden" name="batch" value={batch} /><input type="hidden" name="project" value={names.project} /><input type="hidden" name="customer" value={names.customer} />
-      <button type="submit" data-testid="download-batch-zip" className={`${accountPrimary} min-h-14 w-full max-w-[320px]`}><Icon name="download" />{b.downloadAll}</button>
+      <button type="submit" data-testid="download-batch-zip" className={`${accountPrimary} min-h-14 w-full max-w-[320px]`}>{b.downloadAll}</button>
+      <div className="flex flex-wrap justify-center gap-x-7">
       <button type="button" data-testid="bulk-add-names" className={textButton} onClick={() => { setDraft(names); setOpen(true); }}>{b.addNames}</button>
       <button type="submit" name="file" value="report" data-testid="download-batch-report" className={textButton}>{b.onlyReport}</button>
+      </div>
     </form>
     {(names.project || names.customer) && <p className="text-[15px] text-muted [overflow-wrap:anywhere]">{[names.project, names.customer].filter(Boolean).join(" · ")}</p>}
     {open && <Sheet open onClose={() => setOpen(false)} label={d.reportTitle} testId="bulk-names-sheet">
-      <h2 className={accountSheetHeading}>{d.reportTitle}</h2><p className="text-muted">{d.reportHelp}</p>
+      <h2 className={`${accountSheetHeading} text-left`}>{d.reportTitle}</h2><p className="text-left text-muted">{d.reportHelp}</p>
       <form className="flex flex-col gap-4 text-left" onSubmit={e => { e.preventDefault(); setNames(draft); setOpen(false); }}>
         {(["project", "customer"] as const).map(key => <label key={key} className="flex flex-col gap-2 font-medium"><span>{d[key]} <span className="font-normal text-muted">{b.optional}</span></span><input data-testid={`report-${key}`} maxLength={REPORT_NAME_MAX} className={accountField} value={draft[key]} onChange={e => setDraft({ ...draft, [key]: e.target.value })} /></label>)}
         <div className={accountPair}><button type="submit" data-testid="bulk-names-done" className={accountPrimary}>{b.done}</button><button type="button" className={accountQuiet} onClick={() => setOpen(false)}>{close}</button></div>

@@ -37,6 +37,7 @@ const es = {
     "downloadAll": "Descargar todo",
     "addNames": "Añadir nombres al informe",
     "onlyReport": "Solo el informe",
+    "lost": "Se perdió la conexión y puede que los códigos ya estén listos. Vuelva a cargar la página y mire en «Listas anteriores» antes de intentarlo de nuevo.",
     "optional": "(opcional)",
     "done": "Listo"
   },

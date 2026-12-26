@@ -37,6 +37,7 @@ const de = {
     "downloadAll": "Alles herunterladen",
     "addNames": "Namen in den Bericht eintragen",
     "onlyReport": "Nur den Bericht",
+    "lost": "Die Verbindung wurde unterbrochen, und die Codes sind vielleicht schon fertig. Laden Sie die Seite neu und sehen Sie unter „Frühere Listen“ nach, bevor Sie es noch einmal versuchen.",
     "optional": "(optional)",
     "done": "Fertig"
   },

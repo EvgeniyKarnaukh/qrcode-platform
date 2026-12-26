@@ -38,6 +38,7 @@ const en = {
     "downloadAll": "Download all",
     "addNames": "Add names to the report",
     "onlyReport": "Only the report",
+    "lost": "The connection was lost, and the codes may already be ready. Reload the page and look under “Earlier lists” before you try again.",
     "optional": "(optional)",
     "done": "Done"
   },

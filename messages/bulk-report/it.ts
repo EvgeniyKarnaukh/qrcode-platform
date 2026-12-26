@@ -37,6 +37,7 @@ const it = {
     "downloadAll": "Scarica tutto",
     "addNames": "Aggiungi nomi al report",
     "onlyReport": "Solo il report",
+    "lost": "La connessione si è interrotta e i codici potrebbero essere già pronti. Ricarica la pagina e controlla in «Elenchi precedenti» prima di riprovare.",
     "optional": "(facoltativo)",
     "done": "Fatto"
   },

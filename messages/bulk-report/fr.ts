@@ -37,6 +37,7 @@ const fr = {
     "downloadAll": "Tout télécharger",
     "addNames": "Ajouter des noms au rapport",
     "onlyReport": "Seulement le rapport",
+    "lost": "La connexion a été interrompue et les codes sont peut-être déjà prêts. Rechargez la page et regardez sous « Listes précédentes » avant de réessayer.",
     "optional": "(facultatif)",
     "done": "Terminé"
   },

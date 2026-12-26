@@ -37,6 +37,7 @@ const tr = {
     "downloadAll": "Tümünü indir",
     "addNames": "Rapora ad ekle",
     "onlyReport": "Yalnızca rapor",
+    "lost": "Bağlantı kesildi ve kodlar hazır olabilir. Yeniden denemeden önce sayfayı yenileyin ve “Önceki listeler” bölümüne bakın.",
     "optional": "(isteğe bağlı)",
     "done": "Tamam"
   },

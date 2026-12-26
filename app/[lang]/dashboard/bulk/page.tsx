@@ -51,11 +51,11 @@ async function Content({ searchParams }: { searchParams: PageProps<"/[lang]/dash
     <Link href={back.href} className="mb-6 hidden min-h-11 items-center gap-1 font-medium text-muted no-underline sm:inline-flex"><Icon name="chevron-left" />{t.title}</Link>
     <BatchFiles count={batchCount} batch={batchId} locale={locale} b={b} d={d} close={chrome.close} exportHref={to("/dashboard/export")} logo={<LogoMark />} />
   </main></>;
-  const earlier = batches.length ? <section className="space-y-3">
-    <h2 className="font-display text-2xl font-semibold">{d.earlier}</h2>
-    <ul className="divide-y divide-line border-t border-line" data-testid="earlier-lists">
-      {batches.map(item => <li key={item.batchId}><Link data-testid="bulk-earlier-row" className="flex min-h-[64px] items-center justify-between gap-3 py-3 no-underline" href={`${to("/dashboard/bulk")}?batch=${item.batchId}`}>
-        <span><span className="block font-medium">{plural(locale, item.count, dash.codeCount)}</span><span className="text-[15px] text-muted">{formatDate(locale, item.createdAt)}</span></span><Icon name="chevron-right" className="text-muted" />
+  const earlier = batches.length ? <section className="space-y-3 pt-2">
+    <h2 className="text-[19px] font-semibold">{d.earlier}</h2>
+    <ul className="divide-y divide-line border-y border-line" data-testid="earlier-lists">
+      {batches.map(item => <li key={item.batchId}><Link data-testid="bulk-earlier-row" className="flex min-h-14 items-center gap-3 py-3 no-underline" href={`${to("/dashboard/bulk")}?batch=${item.batchId}`}>
+        <span className="flex-1 font-medium">{plural(locale, item.count, dash.codeCount)}</span><span className="text-[15px] text-muted">{formatDate(locale, item.createdAt)}</span><Icon name="chevron-right" className="text-muted" />
       </Link></li>)}
     </ul>
   </section> : null;

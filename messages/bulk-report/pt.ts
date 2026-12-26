@@ -37,6 +37,7 @@ const pt = {
     "downloadAll": "Transferir tudo",
     "addNames": "Adicionar nomes ao relatório",
     "onlyReport": "Só o relatório",
+    "lost": "A ligação foi interrompida e os códigos podem já estar prontos. Recarregue a página e veja em «Listas anteriores» antes de tentar novamente.",
     "optional": "(opcional)",
     "done": "Concluído"
   },

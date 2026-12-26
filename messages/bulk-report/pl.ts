@@ -47,6 +47,7 @@ const pl = {
     "downloadAll": "Pobierz wszystko",
     "addNames": "Dodaj nazwy do raportu",
     "onlyReport": "Tylko raport",
+    "lost": "Połączenie zostało przerwane, a kody mogą być już gotowe. Odśwież stronę i sprawdź „Wcześniejsze listy”, zanim spróbujesz ponownie.",
     "optional": "(opcjonalnie)",
     "done": "Gotowe"
   },

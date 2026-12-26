@@ -30,3 +30,12 @@ export async function dismissCookies(page: Page) {
   const cookie = page.getByTestId("cookie-reject");
   if (await cookie.isVisible()) await cookie.click();
 }
+
+/** Chooses a file for the list. A file set before the page is interactive is lost, so this tries again. */
+export async function chooseList(page: Page, content: string, name = "tables.csv") {
+  const file = { name, mimeType: "text/csv", buffer: Buffer.from(content) };
+  await expect(async () => {
+    await page.getByTestId("bulk-file").setInputFiles(file, { timeout: 1_000 });
+    await expect(page.getByTestId("bulk-check")).toBeVisible({ timeout: 5_000 });
+  }).toPass({ timeout: 40_000 });
+}

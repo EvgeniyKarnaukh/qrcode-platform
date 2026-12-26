@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { businessBuyer, captureC27, dismissCookies } from "./new-look-c27-helpers";
+import { businessBuyer, chooseList, captureC27, dismissCookies } from "./new-look-c27-helpers";
 import { closeDialog, localDb, openSheet, signInBuyer, uniqueEmail } from "./helpers";
 
 test("Many codes: preview is free, check and create, report names stay local", async ({page,context},info) => {
@@ -34,14 +34,21 @@ test("Many codes: preview is free, check and create, report names stay local", a
   await openSheet(page.getByTestId("bulk-paste"),paste);
   await expect(list).toHaveValue(good);
   await closeDialog(page,"bulk-paste-sheet");
-  await page.getByTestId("bulk-file").setInputFiles({name:"tables.csv",mimeType:"text/csv",buffer:Buffer.from(good)});
+  await chooseList(page,good);
   await expect(check).toHaveAttribute("data-count","6");
   await page.getByTestId("bulk-other-list").click();
-  await page.getByTestId("bulk-file").setInputFiles({name:"tables.csv",mimeType:"text/csv",buffer:Buffer.from(good)});
+  await chooseList(page,good);
   await expect(check).toHaveAttribute("data-count","6");
+  // The redirect of a success must never show up as an error, not even for a moment.
+  await page.evaluate(() => {
+    const seen = window as unknown as { bulkErrors: number };
+    seen.bulkErrors = 0;
+    new MutationObserver(() => { if (document.querySelector('[data-testid="bulk-error"]')) seen.bulkErrors++; }).observe(document.body, { childList: true, subtree: true });
+  });
   // A second synchronous click cannot submit another batch.
   await page.getByTestId("bulk-make").evaluate(el=>{(el as HTMLButtonElement).click();(el as HTMLButtonElement).click();});
   await expect(page.getByTestId("bulk-ready")).toHaveAttribute("data-count","6",{timeout:60_000});
+  expect(await page.evaluate(() => (window as unknown as { bulkErrors: number }).bulkErrors)).toBe(0);
   expect((await db.from("codes").select("id",{count:"exact",head:true}).eq("owner_id",id)).count).toBe(6);
   expect((await db.rpc("billing_credit_balance",{p_user:id})).data).toBe(18);
   await captureC27(page,"bulk-done");
@@ -75,4 +82,28 @@ test("Many codes: no-credit owner sees the packs link, not an upload form", asyn
   await expect(page.getByTestId("bulk-create-form")).toHaveCount(0);
   await dismissCookies(page);
   await captureC27(page,"bulk-no-credits");
+});
+
+test("Many codes: a lost connection never says that no credits were taken", async ({page,context},info) => {
+  const {db,email,id} = await businessBuyer(24);
+  await signInBuyer(context,email);
+  await page.setViewportSize({width:info.project.name==="mobile"?360:1280,height:800});
+  await page.goto("/dashboard/bulk");
+  await dismissCookies(page);
+  await chooseList(page,"Table 1,https://example.com/1\nTable 2,https://example.com/2");
+  await expect(page.getByTestId("bulk-check")).toHaveAttribute("data-count","2");
+  // The server makes the codes, but its answer never arrives.
+  await page.route("**/dashboard/bulk", async route => {
+    if (route.request().method() !== "POST") return route.continue();
+    await route.fetch({ maxRedirects: 0 });
+    await route.abort("connectionreset");
+  });
+  await page.getByTestId("bulk-make").click();
+  await expect(page.getByTestId("bulk-error")).toContainText("Earlier lists");
+  await expect(page.getByTestId("bulk-make")).toBeDisabled();
+  await captureC27(page,"bulk-lost");
+  await page.unroute("**/dashboard/bulk");
+  await page.reload();
+  await expect(page.getByTestId("bulk-earlier-row")).toHaveCount(1);
+  expect((await db.rpc("billing_credit_balance",{p_user:id})).data).toBe(22);
 });

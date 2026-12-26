@@ -40,8 +40,8 @@ async function List() {
   const user = await getCurrentUser();
   if (!user) redirect(`${to("/login")}?next=${encodeURIComponent(to("/dashboard/receipts"))}`);
   const receipts = await listReceiptsForUser(user.id);
-  if (receipts.length === 0) return <p className="text-muted">{t.empty}</p>;
-  return <ul className="mt-6 divide-y divide-line border-t border-line">
+  if (receipts.length === 0) return <p className="mt-5 text-muted">{t.empty}</p>;
+  return <ul className="mt-6 divide-y divide-line border-y border-line">
     {receipts.map(entry => {
       const row = "link" in entry ? entry.link : entry.receipt;
       const count = "link" in entry ? entry.link.codes : entry.receipt.lines.reduce((sum, line) => sum + line.codes, 0);
