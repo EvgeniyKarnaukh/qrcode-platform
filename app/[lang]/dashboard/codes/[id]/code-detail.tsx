@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { useMemo, useRef, useState, useEffect, useTransition, type FormEvent, type ReactNode } from "react";
 import { Icon } from "@/app/_components/icon";
 import { Sheet } from "@/app/_components/account/sheet";
@@ -19,6 +20,7 @@ import type { GeneratorMessages } from "@/messages/generator";
 import type { CodeStyleMessages } from "@/messages/code-style";
 import type { Messages } from "@/modules/i18n";
 import type siteEn from "@/messages/site/en";
+import { ScreenLink } from "./code-screen";
 import { ContentFields, type CardCode } from "../../code-card";
 import { saveCode, setArchived } from "../../actions";
 import { saveOrganization } from "../../organization-actions";
@@ -30,14 +32,15 @@ type View = "menu" | "edit" | "print" | "labels" | "client" | "domain" | "transf
 const row = "flex min-h-[56px] min-w-0 items-center justify-between gap-3 border-t border-line py-3.5 text-[17px] no-underline";
 const quiet = "inline-flex min-h-11 shrink-0 cursor-pointer items-center justify-center gap-1 font-medium text-evergreen-deep disabled:opacity-50";
 export function CodeDetail({ code, t, copy, generator, team, domains, design, labels, assigned, client, hosts, currentHost,
-  transfer, transferable, editable, pictureAlt, designHref, designSaved }: {
+  transfer, transferable, editable, pictureAlt, designHref }: {
   code: CardCode; t: DashboardMessages; copy: Copy; generator: GeneratorMessages; team: DashboardTeamMessages; domains: DomainsMessages;
   design: CodeStyleMessages; labels: CodeLabel[]; assigned: CodeLabels; client: { current: string | null; name?: string; options: { id: string; name: string; archived: boolean }[]; included: boolean };
   hosts: string[]; currentHost: string | null; transfer?: { id: string; text: string }; transferable: boolean; editable: boolean;
-  pictureAlt: string; designHref: string; designSaved: boolean;
+  pictureAlt: string; designHref: string;
 }) {
   const [view, setView] = useState<View | null>(null);
   const [error, setError] = useState("");
+  const designSaved = useSearchParams().get("designSaved") === "1";
   const [status, setStatus] = useState(designSaved ? design.designSaved : "");
   const [busy, start] = useTransition();
   const inFlight = useRef(false);
@@ -136,7 +139,7 @@ export function CodeDetail({ code, t, copy, generator, team, domains, design, la
         </div>
         <p role="status" className={copyState === "failed" ? "text-sm text-alert" : "sr-only"}>{copyState === "failed" ? copy.copyFailed : copyState === "copied" ? copy.copied : ""}</p>
         <Link data-testid="code-scans" href={code.scans.href} className={row}><span>{code.scans.linkText}</span><span className="ml-auto text-right text-[15px] text-muted">{code.scans.label}</span><Icon name="chevron-right" className="text-muted" /></Link>
-        {editable && <Link data-testid="design-code" href={designHref} aria-label={design.changeDesign} className={row}>{copy.design}<Icon name="chevron-right" className="text-muted" /></Link>}
+        {editable && <ScreenLink data-testid="design-code" href={designHref} aria-label={design.changeDesign} className={row}>{copy.design}<Icon name="chevron-right" className="text-muted" /></ScreenLink>}
         <button type="button" data-testid="print-sizes" aria-haspopup="dialog" onClick={e => show("print", e.currentTarget)} className={`${row} w-full border-b text-left`}>{copy.pdfPrint}<Icon name="chevron-right" className="text-muted" /></button>
         {!editable && <div className="mt-4">{labelsText}</div>}
       </div>

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Suspense } from "react";
+import { Suspense, type ReactNode } from "react";
 import { LogoMark } from "../site-chrome";
 import { AccountMenuData } from "./account-menu-data";
 import { Icon } from "../icon";
@@ -21,8 +21,9 @@ const tabHeight = "h-16";
  * The signed-in sections share navigation, but the phone only shows the parent.
  * `loading`: the header of a waiting page. It holds the place of the account button without reading its data twice.
  * Such a page uses no <main>: while the answer streams in, both are in the document.
+ * `backLink`: used instead of the phone's link to `parent`.
  */
-export async function AccountHeader({ active, parent = "codes", root = false, loading = false }: { active?: Tab; root?: boolean; loading?: boolean; parent?: Tab | { text: string; href: string } }) {
+export async function AccountHeader({ active, parent = "codes", backLink, root = false, loading = false }: { active?: Tab; root?: boolean; loading?: boolean; backLink?: ReactNode; parent?: Tab | { text: string; href: string } }) {
   const [to, s, t, d, k] = await Promise.all([
     getHref(), getMessages(siteCopy), getMessages(teamCopy), getMessages(domainCopy), getMessages(kitCopy),
   ]);
@@ -40,9 +41,9 @@ export async function AccountHeader({ active, parent = "codes", root = false, lo
   const circle = <div aria-hidden="true" className={`ml-auto size-11 shrink-0 rounded-full bg-quiet ${root ? "" : "hidden sm:block"}`} />;
   return <header className="bg-white">
     <div className="flex min-h-[60px] items-center justify-between gap-2 px-4 sm:min-h-16 sm:justify-start sm:gap-3 sm:border-b sm:border-line sm:px-6 lg:gap-7 lg:px-8">
-      {!root && <Link href={back.href} data-testid="account-back" className="inline-flex min-h-11 min-w-0 items-center gap-1 pr-2 font-medium text-muted no-underline hover:text-ink sm:hidden">
+      {!root && (backLink ?? <Link href={back.href} data-testid="account-back" className="inline-flex min-h-11 min-w-0 items-center gap-1 pr-2 font-medium text-muted no-underline hover:text-ink sm:hidden">
         <Icon name="chevron-left" className="size-[22px]" /><span className="[overflow-wrap:anywhere]">{back.text}</span>
-      </Link>}
+      </Link>)}
       {logo}
       <Suspense fallback={<div aria-hidden="true" className={`hidden sm:block ${tabHeight}`} />}>
         <AccountTabs tabs={tabs} active={active} label={t.account} />

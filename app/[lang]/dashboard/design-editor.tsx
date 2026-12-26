@@ -1,6 +1,5 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { useActionState, useEffect, useState } from "react";
 import { splitLocale } from "@/modules/i18n";
 import type { QrStyle } from "@/modules/qr-render";
@@ -23,7 +22,6 @@ export function DesignEditor({
 }: {
   codeId: string; qrText: string; style: QrStyle; t: CodeStyleMessages; onClose?: () => void; dashboard?: DashboardMessages; codeHref?: string; kitMessages?: BrandKitMessages;
 }) {
-  const router = useRouter();
   const [state, action, pending] = useActionState<DesignState, FormData>(saveDesign.bind(null, codeId), {});
   const [created, createAction, creating] = useActionState<KitActionState, FormData>(saveKitFromDesign.bind(null, codeId), {});
   const [applied, applyAction, applying] = useActionState<ApplyKitState, FormData>(applyKit.bind(null, codeId), {});
@@ -39,8 +37,11 @@ export function DesignEditor({
 
   // Saving the design returns to the detail screen; applying a kit keeps the designer open.
   useEffect(() => {
-    if (state.saved && codeHref) router.replace(codeHref + (codeHref.includes("?") ? "&" : "?") + "designSaved=1");
-  }, [state.saved, codeHref, router]);
+    // saveDesign already sent the fresh page along, so only the address changes.
+    if (!state.saved || !codeHref) return;
+    window.history.replaceState(null, "", codeHref + (codeHref.includes("?") ? "&" : "?") + "designSaved=1");
+    window.scrollTo(0, 0);
+  }, [state.saved, codeHref]);
 
   const view = options?.view;
   const kitText = options?.t ?? kitMessages;

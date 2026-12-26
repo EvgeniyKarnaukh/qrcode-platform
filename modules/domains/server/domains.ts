@@ -56,8 +56,10 @@ export async function listDomains(account: AccountContext): Promise<DomainResult
 
 /** Addresses this account may put on a code now. Empty when the plan does not include own domains. */
 export async function listActiveHosts(accountId: string): Promise<string[]> {
-  if (!customDomainsEnabled() || !can(await getEntitlements(accountId), "custom_domain")) return [];
-  return (await rowsOf(accountId)).filter((r) => r.status === "active").map((r) => r.hostname);
+  if (!customDomainsEnabled()) return [];
+  const [entitlements, rows] = await Promise.all([getEntitlements(accountId), rowsOf(accountId)]);
+  if (!can(entitlements, "custom_domain")) return [];
+  return rows.filter((r) => r.status === "active").map((r) => r.hostname);
 }
 
 /** null (back to ltqr.net) is always allowed, on every plan. */

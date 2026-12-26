@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page, type Request } from "@playwright/test";
 import { localDb, openDashboardCard, openDashboardSearch, openFilters, openAccountMenu, closeDialog, openSheet, openCardRow, signInBuyer, uniqueEmail } from "./helpers";
 
 const overflowFree = async (page: Page) =>
@@ -146,11 +146,29 @@ test("new look My codes, code detail, account and sheets", async ({ page, contex
     await capture(page, `${width}-code-${sheet}`);
     await closeDialog(page, `code-${sheet}-sheet`);
   }
+  // The designer opens from what the page already has: no page is asked from the server, there or back.
+  const pageLoads: string[] = [];
+  const watch = (r: Request) => { if (r.method() === "GET" && r.url().includes(`/dashboard/codes/${menu.id}`)) pageLoads.push(r.url()); };
+  page.on("request", watch);
+  const backToCode = page.getByTestId(mobile ? "account-back" : "code-back");
   await card.getByTestId("design-code").click();
   await expect(card.getByTestId("save-design")).toBeVisible();
+  await expect(page).toHaveURL(/design=1/);
+  await backToCode.click();
+  await expect(card.getByTestId("download-png")).toBeVisible();
+  await expect(page).not.toHaveURL(/design=1/);
+  await page.goBack();
+  await expect(card.getByTestId("save-design")).toBeVisible();
+  page.off("request", watch);
+  expect(pageLoads).toEqual([]);
+  await page.reload();
+  await expect(card.getByTestId("save-design")).toBeVisible();
   await capture(page, `${width}-design`);
+  await card.locator('[data-testid^="kit-color-"]').last().click();
+  const chosen = JSON.parse(await card.locator('input[name="style"]').inputValue()).foreground as string;
   await card.getByTestId("save-design").click();
   await expect(card.getByTestId("code-page-status")).toContainText("Design saved");
+  expect((await card.getByTestId("compact-qr").innerHTML()).toLowerCase()).toContain(chosen.slice(1).toLowerCase()); // "#" is encoded in the picture
   // Back link, rather than a new search, preserves the actual list query.
   await page.getByTestId(mobile ? "account-back" : "code-back").click();
   await expect(searchInput).toHaveValue("Table menu");

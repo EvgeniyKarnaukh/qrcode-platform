@@ -29,13 +29,16 @@ export async function searchDashboardCodes(ownerId: string, filters: CodeFilters
 /** One paid code and its account-scoped labels; never load the account's code list. */
 export async function getOrganizedCode(ownerId: string, id: string): Promise<OrganizedCode | null> {
   const db = serviceSupabase();
-  const { data: row, error } = await db.from("codes").select(COLUMNS)
-    .eq("owner_id", ownerId).eq("id", id).neq("status", "pending_payment").maybeSingle<CodeRow>();
+  // Both reads are limited to this owner and code, so neither has to wait for the other.
+  const [{ data: row, error }, { data: links, error: labelError }] = await Promise.all([
+    db.from("codes").select(COLUMNS)
+      .eq("owner_id", ownerId).eq("id", id).neq("status", "pending_payment").maybeSingle<CodeRow>(),
+    db.from("code_label_links")
+      .select("kind, label_id, code_labels(name)").eq("owner_id", ownerId).eq("code_id", id)
+      .returns<{ kind: LabelKind; label_id: string; code_labels: { name: string } }[]>(),
+  ]);
   if (error) throw new Error(`read organized code failed: ${error.message}`);
   if (!row) return null;
-  const { data: links, error: labelError } = await db.from("code_label_links")
-    .select("kind, label_id, code_labels(name)").eq("owner_id", ownerId).eq("code_id", id)
-    .returns<{ kind: LabelKind; label_id: string; code_labels: { name: string } }[]>();
   if (labelError) throw new Error(`read code labels failed: ${labelError.message}`);
   const folder = links?.find(link => link.kind === "folder");
   const tags = (links ?? []).filter(link => link.kind === "tag").sort((a, b) => a.code_labels.name.localeCompare(b.code_labels.name));
