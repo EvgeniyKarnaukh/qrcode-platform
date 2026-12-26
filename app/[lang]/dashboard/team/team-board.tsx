@@ -2,7 +2,7 @@
 
 import { useLayoutEffect, useRef, useState, useTransition, type FormEvent, type ReactNode } from "react";
 import { Icon } from "@/app/_components/icon";
-import { accountPrimary, accountQuiet, accountDanger, accountHeading, accountSheetHeading, accountField } from "@/app/_components/chrome-classes";
+import { accountPair, accountPrimary, accountQuiet, accountDanger, accountHeading, accountSheetHeading, accountField } from "@/app/_components/chrome-classes";
 import { RowMenu, type RowMenuAction } from "@/app/_components/account/row-menu";
 import { Sheet, restoreAccountFocus } from "@/app/_components/account/sheet";
 import { format } from "@/modules/i18n";
@@ -49,7 +49,6 @@ function RoleChoices({ value, onChange, t, roles, busy, focus = false }: {
   </fieldset>;
 }
 
-const pair = "grid grid-cols-2 gap-2.5 [&>button]:min-w-0 [&>button]:px-3 [&>button]:[overflow-wrap:anywhere]";
 
 export function TeamBoard({ team, currentEmail, isOwner, manage, t, roles, closeText, failedText, seats }: {
   team: TeamView; currentEmail: string; isOwner: boolean; manage: boolean;
@@ -187,7 +186,7 @@ export function TeamBoard({ team, currentEmail, isOwner, manage, t, roles, close
         </label>
         <RoleChoices value={role} onChange={setRole} t={t} roles={roles} busy={busy} />
         {errorLine}
-        <div className={pair}>
+        <div className={accountPair}>
           <button type="submit" data-testid="invite-member" disabled={busy} className={accountPrimary}>{t.sendInvite}</button>
           <button type="button" data-testid="team-sheet-close" disabled={busy} onClick={close} className={accountQuiet}>{closeText}</button>
         </div>
@@ -199,7 +198,7 @@ export function TeamBoard({ team, currentEmail, isOwner, manage, t, roles, close
       <form onSubmit={submitRole} className="flex flex-col gap-[18px]">
         <RoleChoices value={role} onChange={setRole} t={t} roles={roles} busy={busy} focus />
         {errorLine}
-        <div className={pair}>
+        <div className={accountPair}>
           <button type="submit" data-testid="change-member-role" disabled={busy} className={accountPrimary}>{t.save}</button>
           <button type="button" data-testid="team-sheet-close" disabled={busy} onClick={close} className={accountQuiet}>{closeText}</button>
         </div>
@@ -211,7 +210,7 @@ export function TeamBoard({ team, currentEmail, isOwner, manage, t, roles, close
       <h2 className={accountSheetHeading}>{selected.state === "joined" ? t.removeTitle : t.cancelInviteTitle}</h2>
       <p className="text-muted [overflow-wrap:anywhere]">{format(selected.state === "joined" ? t.removeText : t.cancelInviteText, { email: selected.email })}</p>
       {errorLine}
-      <div className={pair}>
+      <div className={accountPair}>
         <button type="button" data-testid="remove-member-yes" disabled={busy} className={accountDanger}
           onClick={() => run(() => removeMemberAction(selected.id), t.saved)}>{selected.state === "joined" ? t.remove : t.cancelInvite}</button>
         <button type="button" data-sheet-focus data-testid="remove-member-keep" disabled={busy} onClick={close} className={accountQuiet}>{t.keep}</button>

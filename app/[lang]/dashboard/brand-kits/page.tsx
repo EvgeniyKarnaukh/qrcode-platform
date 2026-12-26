@@ -34,6 +34,9 @@ async function Kits({ searchParams }: { searchParams: Promise<{ new?: string }> 
   const account = await getAccountContext(user.id, user.email);
   const result = await listBrandKits(account);
   const creating = result.ok && result.view.included && result.view.editable && result.view.kits.length < result.view.limit && query.new === "1";
+  // Nothing can be created: show the list at its own address. Otherwise deleting a kit at the limit
+  // would turn this page into the "New kit" screen.
+  if (query.new !== undefined && result.ok && !creating) redirect(to("/dashboard/brand-kits"));
   return <>
     <AccountHeader active="kits" parent={creating ? "kits" : "codes"} />
     <main className="mx-auto w-full max-w-[824px] px-5 pt-5 pb-8 sm:px-8 sm:pt-14 sm:pb-16">

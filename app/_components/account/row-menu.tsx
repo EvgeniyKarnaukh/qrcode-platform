@@ -30,8 +30,11 @@ export function RowMenu({ open, onOpen, onClose, label, name, subtitle, actions,
     const node = panel.current;
     const trigger = button.current;
     if (!open || !desktop || !node || !trigger) return;
-    // Keep the last row's menu inside the viewport if there is less room below than above.
-    if (node.getBoundingClientRect().bottom > window.innerHeight &&
+    // Open upwards when the end of the menu is off the screen or under something fixed, such as the
+    // cookie bar, and there is room above.
+    const box = node.getBoundingClientRect();
+    const last = document.elementFromPoint(box.left + box.width / 2, box.bottom - 8);
+    if (!(last && node.contains(last)) &&
         trigger.getBoundingClientRect().top > node.offsetHeight) {
       node.style.top = "auto";
       node.style.bottom = "calc(100% + 4px)";

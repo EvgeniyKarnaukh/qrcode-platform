@@ -44,19 +44,19 @@ export function KitDesigner({ t, design, children }: { t: BrandKitMessages; desi
         </div>
       </fieldset>
       <div className="border-b border-line">
-        <details className="border-t border-line" open={logoOpen || Boolean(uploadError)} onToggle={e => { if (uploadError && !e.currentTarget.open) e.currentTarget.open = true; setLogoOpen(e.currentTarget.open); }}>
-          <summary data-testid="kit-logo" className={summaryClass}>{design.logoLegend}<span className="flex min-w-0 items-center gap-1 text-right text-muted [overflow-wrap:anywhere]">{logo?.kind === "image" ? design.yourLogo : logo ? design.icons[logo.id] : design.noLogo}<Icon name="chevron-down" /></span></summary>
+        <details className="group/row border-t border-line" open={logoOpen || Boolean(uploadError)} onToggle={e => { if (uploadError && !e.currentTarget.open) e.currentTarget.open = true; setLogoOpen(e.currentTarget.open); }}>
+          <summary data-testid="kit-logo" className={summaryClass}>{design.logoLegend}<span className="flex min-w-0 items-center gap-1 text-right text-muted [overflow-wrap:anywhere]">{logo?.kind === "image" ? design.yourLogo : logo ? design.icons[logo.id] : design.noLogo}<Icon name="chevron-down" className="transition-transform group-open/row:rotate-180 motion-reduce:transition-none" /></span></summary>
           <div className="pb-4">
             <label className="mb-3 flex min-h-11 items-center gap-3"><input type="checkbox" data-testid="kit-logo-toggle" checked={Boolean(logo)} onChange={e => { setUploadError(""); setStyle(s => e.target.checked ? applyPreset(s, "logo") : ({ ...s, logo: null })); }} className="size-5 accent-ink" />{design.logoLegend}</label>
-            {logo && <StyleLogo style={style} onChange={next => { setUploadError(""); setStyle(next); }} t={design} uploadError={uploadError} setUploadError={setUploadError} />}
+            {logo && <div className="[&_legend]:sr-only"><StyleLogo style={style} onChange={next => { setUploadError(""); setStyle(next); }} t={design} uploadError={uploadError} setUploadError={setUploadError} /></div>}
           </div>
         </details>
-        <details className="border-t border-line">
-          <summary data-testid="kit-frame" className={summaryClass}>{design.frameLegend}<span className="flex min-w-0 items-center gap-1 text-right text-muted [overflow-wrap:anywhere]">{style.frame?.text || design.noLogo}<Icon name="chevron-down" /></span></summary>
-          <div className="pb-4"><StyleFrame style={style} onChange={setStyle} t={design} /></div>
+        <details className="group/row border-t border-line">
+          <summary data-testid="kit-frame" className={summaryClass}>{design.frameLegend}<span className="flex min-w-0 items-center gap-1 text-right text-muted [overflow-wrap:anywhere]">{style.frame?.text || design.noLogo}<Icon name="chevron-down" className="transition-transform group-open/row:rotate-180 motion-reduce:transition-none" /></span></summary>
+          <div className="pb-4 [&_legend]:sr-only"><StyleFrame style={style} onChange={setStyle} t={design} /></div>
         </details>
-        <details className="border-t border-line" open={moreOpen || Boolean(contrast)} onToggle={e => { if (contrast && !e.currentTarget.open) e.currentTarget.open = true; setMoreOpen(e.currentTarget.open); }}>
-          <summary data-testid="style-more-settings" className={summaryClass}>{design.moreSettings}<Icon name="chevron-down" className="text-muted" /></summary>
+        <details className="group/row border-t border-line" open={moreOpen || Boolean(contrast)} onToggle={e => { if (contrast && !e.currentTarget.open) e.currentTarget.open = true; setMoreOpen(e.currentTarget.open); }}>
+          <summary data-testid="style-more-settings" className={summaryClass}>{design.moreSettings}<Icon name="chevron-down" className="text-muted transition-transform group-open/row:rotate-180 motion-reduce:transition-none" /></summary>
           <div className="flex flex-col gap-6 pb-4"><StyleMore style={style} onChange={setStyle} t={design} /></div>
         </details>
       </div>

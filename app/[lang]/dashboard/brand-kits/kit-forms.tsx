@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useRef, useState, useTransition, type FormEvent } from "react";
 import { Sheet } from "@/app/_components/account/sheet";
-import { accountDanger, accountField, accountHeading, accountPrimary, accountQuiet, accountSheetHeading } from "@/app/_components/chrome-classes";
+import { accountDanger, accountField, accountHeading, accountPair, accountPrimary, accountQuiet, accountSheetHeading } from "@/app/_components/chrome-classes";
 import { Icon } from "@/app/_components/icon";
 import { StyledPicture } from "@/app/_components/style/styled-code";
 import { createMatrix, styleEcc } from "@/modules/qr-render";
@@ -92,14 +92,17 @@ export function KitsBoard({ view, creating, t, design, href, usage }: { view: Ki
       <h2 className={accountSheetHeading}>{t.rename}</h2>
       <form className="flex flex-col gap-4" onSubmit={e => submit(e, open.kit)}>
         <label className="flex flex-col gap-2 text-sm font-medium">{t.name}<input data-testid="brand-kit-rename-name" name="kitName" value={name} onChange={e => setName(e.target.value)} required maxLength={KIT_NAME_MAX} className={accountField} /></label>
-        {alert}<button data-testid="brand-kit-rename" className={accountPrimary} disabled={busy}>{t.saveName}</button>{closeButton}
+        {alert}
+        <div className={accountPair}><button data-testid="brand-kit-rename" className={accountPrimary} disabled={busy}>{t.saveName}</button>{closeButton}</div>
       </form>
     </Sheet>}
     {open?.kind === "delete" && <Sheet open onClose={close} label={format(t.deleteTitle, { name: open.kit.name })} testId="brand-kit-delete-question" busy={busy} opener={opener}>
       <h2 className={accountSheetHeading}>{format(t.deleteTitle, { name: open.kit.name })}</h2>
       <p>{t.deleteText}</p>{alert}
-      <button type="button" className={accountDanger} data-testid="brand-kit-delete-yes" disabled={busy} onClick={() => run(() => deleteKit(open.kit.id, {}, new FormData()), t.deleted)}>{t.delete}</button>
-      <button type="button" className={accountQuiet} data-testid="brand-kit-delete-keep" data-sheet-focus disabled={busy} onClick={close}>{t.keep}</button>
+      <div className={accountPair}>
+        <button type="button" className={accountDanger} data-testid="brand-kit-delete-yes" disabled={busy} onClick={() => run(() => deleteKit(open.kit.id, {}, new FormData()), t.deleted)}>{t.delete}</button>
+        <button type="button" className={accountQuiet} data-testid="brand-kit-delete-keep" data-sheet-focus disabled={busy} onClick={close}>{t.keep}</button>
+      </div>
     </Sheet>}
   </>;
 }

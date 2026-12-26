@@ -1,7 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useRef, useState, useTransition, type FormEvent } from "react";
-import { accountDanger, accountField, accountPrimary, accountQuiet, accountSheetHeading } from "@/app/_components/chrome-classes";
+import { accountDanger, accountField, accountPair, accountPrimary, accountQuiet, accountSheetHeading } from "@/app/_components/chrome-classes";
 import { Sheet } from "@/app/_components/account/sheet";
 import { RowMenu } from "@/app/_components/account/row-menu";
 import { Icon } from "@/app/_components/icon";
@@ -139,16 +139,20 @@ export function ApiBoard({ t, closeText, usage, percent, keys, hooks }: { t: T; 
           </label>
           {!keyForm && <p className="text-[15px] text-muted">{t.webhooksIntro}</p>}
           {alert}
-          <button type="submit" className={accountPrimary} disabled={busy} data-testid={keyForm ? "api-key-create" : "webhook-create"}>{keyForm ? busy ? t.creating : t.createKey : t.addWebhook}</button>
-          {closeButton}
+          <div className={accountPair}>
+            <button type="submit" className={accountPrimary} disabled={busy} data-testid={keyForm ? "api-key-create" : "webhook-create"}>{keyForm ? busy ? t.creating : t.createKey : t.addWebhook}</button>
+            {closeButton}
+          </div>
         </form>
       </>}
     </Sheet>}
     {question && <Sheet open onClose={close} label={questionTitle} testId={questionId} busy={busy} opener={opener}>
       <h2 className={accountSheetHeading}>{questionTitle}</h2>
       <p className="[overflow-wrap:anywhere]">{format(revoke ? t.revokeConfirm : t.removeQuestion, { name: open.row.name })}</p>{alert}
-      <button type="button" className={accountDanger} data-testid={`${revoke ? "api-key-revoke" : "webhook-remove"}-yes`} disabled={busy} onClick={() => run(() => revoke ? revokeKeyAction(open.row.id) : deleteWebhookAction(open.row.id))}>{revoke ? t.revokeYes : t.removeYes}</button>
-      <button type="button" className={accountQuiet} data-testid={`${revoke ? "api-key-revoke" : "webhook-remove"}-keep`} data-sheet-focus disabled={busy} onClick={close}>{t.keep}</button>
+      <div className={accountPair}>
+        <button type="button" className={accountDanger} data-testid={`${revoke ? "api-key-revoke" : "webhook-remove"}-yes`} disabled={busy} onClick={() => run(() => revoke ? revokeKeyAction(open.row.id) : deleteWebhookAction(open.row.id))}>{revoke ? t.revokeYes : t.removeYes}</button>
+        <button type="button" className={accountQuiet} data-testid={`${revoke ? "api-key-revoke" : "webhook-remove"}-keep`} data-sheet-focus disabled={busy} onClick={close}>{t.keep}</button>
+      </div>
     </Sheet>}
   </>;
 }
