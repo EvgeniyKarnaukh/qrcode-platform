@@ -43,10 +43,10 @@ How to read it:
 | C-24 | The same compact style on every public page | codex | on hold (the founder has approved only the signed-in pages and admin) | — | — | |
 | C-25 | New look: Clients and Own domain | codex | done | C-23 | 27 Dec | #97 |
 | C-26 | New look: Brand kits and API | codex | ready | C-25 | 28 Dec | |
-| C-27 | New look: Many codes, Scans and Receipts | codex | queued | C-26 | 28 Dec | |
+| C-30 | New look: My codes, the page of one code and the account menu (mockup approved by the founder 26 Dec) | codex | queued | C-26 | 28 Dec | |
+| C-27 | New look: Many codes, Scans and Receipts | codex | queued | C-30 | 29 Dec | |
 | C-28 | New look: after purchase, invitation and transfer pages | codex | queued | C-27 | 29 Dec | |
 | C-29 | New look: Admin | codex | queued | C-28 | 29 Dec | |
-| C-30 | New look: "My codes" header, after a mockup the founder approves | codex | queued | C-29 | 30 Dec | |
 | L-01 | `entitlements` module and plan table | claude | done | founder: plan limits | 22 Dec | |
 | L-02 | Stripe subscriptions Business/Agency, portal, webhooks, multi-currency | claude | done | L-01 | 23 Dec | |
 | L-03 | Workspaces (agencies): teams, roles, clients, code transfer | claude | done | L-01 | 25 Dec | #27 |
@@ -572,8 +572,9 @@ How to read it:
 - C-25 Clients and Own domain (files `clients.md`, `domain.md`, `clients-domain-texts.json`; may touch those two
   routes, their catalogs and e2e; everything else as in C-23) · C-26 Brand kits and API (files `brand-kits.md`, `api.md`, `kits-api-texts.json`; may touch
   those two routes, `app/_components/style/` without any visible change elsewhere, `sheet.tsx`, their catalogs and e2e) · C-27 Many codes, Scans and Receipts ·
-  C-28 After purchase, invitation and transfer pages · C-29 Admin · C-30 "My codes" (new header; Claude
-  draws it first and the founder approves it).
+  C-28 After purchase, invitation and transfer pages · C-29 Admin · C-30 My codes, **right after C-26**
+  (files `codes.md`, `codes-texts.json`; may touch `app/[lang]/dashboard/*.tsx`, the new route `dashboard/codes/[id]`, the read-only function and the
+  `revalidatePath` lines named in `codes.md`, `app/_components/account/`, `workspace-controls.tsx`, `domain-forms.tsx`, `app/_lib/seo.ts` (one line), the catalogs of the texts it uses, and e2e).
 - The printed receipt and invoice documents do not change.
 
 ### C-24 · The same compact style on every public page

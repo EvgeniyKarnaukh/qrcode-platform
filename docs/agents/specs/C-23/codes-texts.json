@@ -1,0 +1,479 @@
+{
+ "_note": "New keys for messages/dashboard. An existing key with the same name must not be overwritten: none exists today.",
+ "en": {
+  "newCode": "New code",
+  "oneCode": "One code",
+  "oneCodeText": "Choose the link and the look",
+  "manyCodes": "Many codes at once",
+  "manyCodesText": "From a list or a table",
+  "creditNote": "One code uses one credit.",
+  "creditsLeft": {
+   "one": "{count} credit left",
+   "other": "{count} credits left"
+  },
+  "codeCount": {
+   "one": "{count} code",
+   "other": "{count} codes"
+  },
+  "found": {
+   "one": "{count} code found",
+   "other": "{count} codes found"
+  },
+  "people": {
+   "one": "{count} person",
+   "other": "{count} people"
+  },
+  "allCodes": "All",
+  "filters": "Filters",
+  "searchShort": "Search",
+  "openAccount": "Open account menu",
+  "foldersAndTags": "Folders and tags",
+  "newFolder": "New folder",
+  "newTag": "New tag",
+  "downloadEverything": "Download everything",
+  "allPictures": "All pictures, ZIP",
+  "emptyTitle": "Make your first code",
+  "emptyText": "Print it once. Change where it opens any time.",
+  "works": "Works",
+  "edit": "Edit",
+  "editTitle": "Where should it open?",
+  "linkLabel": "Link",
+  "copy": "Copy",
+  "useKit": "Use a brand kit",
+  "saveAsKit": "Save as a brand kit",
+  "deleteLabelTitle": "Delete “{name}”?",
+  "inAccount": "You are working in the account of {email}.",
+  "designTitle": "Design",
+  "keep": "Keep"
+ },
+ "de": {
+  "newCode": "Neuer Code",
+  "oneCode": "Ein Code",
+  "oneCodeText": "Link und Aussehen wählen",
+  "manyCodes": "Viele Codes auf einmal",
+  "manyCodesText": "Aus einer Liste oder Tabelle",
+  "creditNote": "Ein Code verbraucht ein Guthaben.",
+  "creditsLeft": {
+   "one": "noch {count} Guthaben",
+   "other": "noch {count} Guthaben"
+  },
+  "codeCount": {
+   "one": "{count} Code",
+   "other": "{count} Codes"
+  },
+  "found": {
+   "one": "{count} Code gefunden",
+   "other": "{count} Codes gefunden"
+  },
+  "people": {
+   "one": "{count} Person",
+   "other": "{count} Personen"
+  },
+  "allCodes": "Alle",
+  "filters": "Filter",
+  "searchShort": "Suchen",
+  "openAccount": "Kontomenü öffnen",
+  "foldersAndTags": "Ordner und Tags",
+  "newFolder": "Neuer Ordner",
+  "newTag": "Neuer Tag",
+  "downloadEverything": "Alles herunterladen",
+  "allPictures": "Alle Bilder, ZIP",
+  "emptyTitle": "Erstellen Sie Ihren ersten Code",
+  "emptyText": "Einmal drucken. Das Ziel jederzeit ändern.",
+  "works": "Funktioniert",
+  "edit": "Ändern",
+  "editTitle": "Was soll sich öffnen?",
+  "linkLabel": "Link",
+  "copy": "Kopieren",
+  "useKit": "Markenstil verwenden",
+  "saveAsKit": "Als Markenstil speichern",
+  "deleteLabelTitle": "„{name}“ löschen?",
+  "inAccount": "Sie arbeiten im Konto von {email}.",
+  "designTitle": "Aussehen",
+  "keep": "Behalten"
+ },
+ "fr": {
+  "newCode": "Nouveau code",
+  "oneCode": "Un seul code",
+  "oneCodeText": "Choisissez le lien et le style",
+  "manyCodes": "Plusieurs codes à la fois",
+  "manyCodesText": "À partir d’une liste ou d’un tableau",
+  "creditNote": "Un code utilise un crédit.",
+  "creditsLeft": {
+   "one": "{count} crédit restant",
+   "other": "{count} crédits restants"
+  },
+  "codeCount": {
+   "one": "{count} code",
+   "other": "{count} codes"
+  },
+  "found": {
+   "one": "{count} code trouvé",
+   "other": "{count} codes trouvés"
+  },
+  "people": {
+   "one": "{count} personne",
+   "other": "{count} personnes"
+  },
+  "allCodes": "Tous",
+  "filters": "Filtres",
+  "searchShort": "Rechercher",
+  "openAccount": "Ouvrir le menu du compte",
+  "foldersAndTags": "Dossiers et étiquettes",
+  "newFolder": "Nouveau dossier",
+  "newTag": "Nouvelle étiquette",
+  "downloadEverything": "Tout télécharger",
+  "allPictures": "Toutes les images, ZIP",
+  "emptyTitle": "Créez votre premier code",
+  "emptyText": "Imprimez-le une fois. Changez sa destination à tout moment.",
+  "works": "Fonctionne",
+  "edit": "Modifier",
+  "editTitle": "Que doit-il ouvrir ?",
+  "linkLabel": "Lien",
+  "copy": "Copier",
+  "useKit": "Utiliser une charte graphique",
+  "saveAsKit": "Enregistrer comme charte graphique",
+  "deleteLabelTitle": "Supprimer « {name} » ?",
+  "inAccount": "Vous travaillez dans le compte de {email}.",
+  "designTitle": "Style",
+  "keep": "Garder"
+ },
+ "es": {
+  "newCode": "Nuevo código",
+  "oneCode": "Un código",
+  "oneCodeText": "Elija el enlace y el diseño",
+  "manyCodes": "Varios códigos a la vez",
+  "manyCodesText": "Desde una lista o una tabla",
+  "creditNote": "Un código usa un crédito.",
+  "creditsLeft": {
+   "one": "queda {count} crédito",
+   "other": "quedan {count} créditos"
+  },
+  "codeCount": {
+   "one": "{count} código",
+   "other": "{count} códigos"
+  },
+  "found": {
+   "one": "{count} código encontrado",
+   "other": "{count} códigos encontrados"
+  },
+  "people": {
+   "one": "{count} persona",
+   "other": "{count} personas"
+  },
+  "allCodes": "Todos",
+  "filters": "Filtros",
+  "searchShort": "Buscar",
+  "openAccount": "Abrir el menú de la cuenta",
+  "foldersAndTags": "Carpetas y etiquetas",
+  "newFolder": "Nueva carpeta",
+  "newTag": "Nueva etiqueta",
+  "downloadEverything": "Descargar todo",
+  "allPictures": "Todas las imágenes, ZIP",
+  "emptyTitle": "Cree su primer código",
+  "emptyText": "Imprímalo una vez. Cambie lo que abre cuando quiera.",
+  "works": "Funciona",
+  "edit": "Editar",
+  "editTitle": "¿Qué debe abrir?",
+  "linkLabel": "Enlace",
+  "copy": "Copiar",
+  "useKit": "Usar un estilo de marca",
+  "saveAsKit": "Guardar como estilo de marca",
+  "deleteLabelTitle": "¿Eliminar «{name}»?",
+  "inAccount": "Está trabajando en la cuenta de {email}.",
+  "designTitle": "Diseño",
+  "keep": "Conservar"
+ },
+ "it": {
+  "newCode": "Nuovo codice",
+  "oneCode": "Un codice",
+  "oneCodeText": "Scegli il link e lo stile",
+  "manyCodes": "Molti codici insieme",
+  "manyCodesText": "Da un elenco o da una tabella",
+  "creditNote": "Un codice usa un credito.",
+  "creditsLeft": {
+   "one": "{count} credito rimasto",
+   "other": "{count} crediti rimasti"
+  },
+  "codeCount": {
+   "one": "{count} codice",
+   "other": "{count} codici"
+  },
+  "found": {
+   "one": "{count} codice trovato",
+   "other": "{count} codici trovati"
+  },
+  "people": {
+   "one": "{count} persona",
+   "other": "{count} persone"
+  },
+  "allCodes": "Tutti",
+  "filters": "Filtri",
+  "searchShort": "Cerca",
+  "openAccount": "Apri il menu dell’account",
+  "foldersAndTags": "Cartelle e tag",
+  "newFolder": "Nuova cartella",
+  "newTag": "Nuovo tag",
+  "downloadEverything": "Scarica tutto",
+  "allPictures": "Tutte le immagini, ZIP",
+  "emptyTitle": "Crea il tuo primo codice",
+  "emptyText": "Stampalo una volta. Cambia quello che apre quando vuoi.",
+  "works": "Funziona",
+  "edit": "Modifica",
+  "editTitle": "Che cosa deve aprire?",
+  "linkLabel": "Link",
+  "copy": "Copia",
+  "useKit": "Usa un kit del marchio",
+  "saveAsKit": "Salva come kit del marchio",
+  "deleteLabelTitle": "Eliminare “{name}”?",
+  "inAccount": "Stai lavorando nell’account di {email}.",
+  "designTitle": "Stile",
+  "keep": "Mantieni"
+ },
+ "pt": {
+  "newCode": "Novo código",
+  "oneCode": "Um código",
+  "oneCodeText": "Escolha o link e o estilo",
+  "manyCodes": "Vários códigos de uma vez",
+  "manyCodesText": "A partir de uma lista ou tabela",
+  "creditNote": "Um código usa um crédito.",
+  "creditsLeft": {
+   "one": "resta {count} crédito",
+   "other": "restam {count} créditos"
+  },
+  "codeCount": {
+   "one": "{count} código",
+   "other": "{count} códigos"
+  },
+  "found": {
+   "one": "{count} código encontrado",
+   "other": "{count} códigos encontrados"
+  },
+  "people": {
+   "one": "{count} pessoa",
+   "other": "{count} pessoas"
+  },
+  "allCodes": "Todos",
+  "filters": "Filtros",
+  "searchShort": "Pesquisar",
+  "openAccount": "Abrir o menu da conta",
+  "foldersAndTags": "Pastas e etiquetas",
+  "newFolder": "Nova pasta",
+  "newTag": "Nova etiqueta",
+  "downloadEverything": "Transferir tudo",
+  "allPictures": "Todas as imagens, ZIP",
+  "emptyTitle": "Crie o seu primeiro código",
+  "emptyText": "Imprima-o uma vez. Mude o que ele abre quando quiser.",
+  "works": "Funciona",
+  "edit": "Editar",
+  "editTitle": "O que deve abrir?",
+  "linkLabel": "Link",
+  "copy": "Copiar",
+  "useKit": "Usar um kit de marca",
+  "saveAsKit": "Guardar como kit de marca",
+  "deleteLabelTitle": "Eliminar “{name}”?",
+  "inAccount": "Está a trabalhar na conta de {email}.",
+  "designTitle": "Estilo",
+  "keep": "Manter"
+ },
+ "nl": {
+  "newCode": "Nieuwe code",
+  "oneCode": "Eén code",
+  "oneCodeText": "Kies de link en de stijl",
+  "manyCodes": "Veel codes tegelijk",
+  "manyCodesText": "Uit een lijst of tabel",
+  "creditNote": "Eén code kost één credit.",
+  "creditsLeft": {
+   "one": "nog {count} credit",
+   "other": "nog {count} credits"
+  },
+  "codeCount": {
+   "one": "{count} code",
+   "other": "{count} codes"
+  },
+  "found": {
+   "one": "{count} code gevonden",
+   "other": "{count} codes gevonden"
+  },
+  "people": {
+   "one": "{count} persoon",
+   "other": "{count} personen"
+  },
+  "allCodes": "Alle",
+  "filters": "Filters",
+  "searchShort": "Zoeken",
+  "openAccount": "Accountmenu openen",
+  "foldersAndTags": "Mappen en tags",
+  "newFolder": "Nieuwe map",
+  "newTag": "Nieuwe tag",
+  "downloadEverything": "Alles downloaden",
+  "allPictures": "Alle afbeeldingen, ZIP",
+  "emptyTitle": "Maak je eerste code",
+  "emptyText": "Eén keer printen. Wijzig altijd wat hij opent.",
+  "works": "Werkt",
+  "edit": "Wijzigen",
+  "editTitle": "Wat moet hij openen?",
+  "linkLabel": "Link",
+  "copy": "Kopiëren",
+  "useKit": "Merkstijl gebruiken",
+  "saveAsKit": "Opslaan als merkstijl",
+  "deleteLabelTitle": "‘{name}’ verwijderen?",
+  "inAccount": "Je werkt in het account van {email}.",
+  "designTitle": "Stijl",
+  "keep": "Behouden"
+ },
+ "pl": {
+  "newCode": "Nowy kod",
+  "oneCode": "Jeden kod",
+  "oneCodeText": "Wybierz link i wygląd",
+  "manyCodes": "Wiele kodów naraz",
+  "manyCodesText": "Z listy lub tabeli",
+  "creditNote": "Jeden kod zużywa jeden kredyt.",
+  "creditsLeft": {
+   "one": "pozostał {count} kredyt",
+   "few": "pozostały {count} kredyty",
+   "many": "pozostało {count} kredytów",
+   "other": "pozostało {count} kredytu"
+  },
+  "codeCount": {
+   "one": "{count} kod",
+   "few": "{count} kody",
+   "many": "{count} kodów",
+   "other": "{count} kodu"
+  },
+  "found": {
+   "one": "Znaleziono {count} kod",
+   "few": "Znaleziono {count} kody",
+   "many": "Znaleziono {count} kodów",
+   "other": "Znaleziono {count} kodu"
+  },
+  "people": {
+   "one": "{count} osoba",
+   "few": "{count} osoby",
+   "many": "{count} osób",
+   "other": "{count} osoby"
+  },
+  "allCodes": "Wszystkie",
+  "filters": "Filtry",
+  "searchShort": "Szukaj",
+  "openAccount": "Otwórz menu konta",
+  "foldersAndTags": "Foldery i tagi",
+  "newFolder": "Nowy folder",
+  "newTag": "Nowy tag",
+  "downloadEverything": "Pobierz wszystko",
+  "allPictures": "Wszystkie obrazy, ZIP",
+  "emptyTitle": "Utwórz swój pierwszy kod",
+  "emptyText": "Wydrukuj go raz. Zmieniaj, co otwiera, kiedy chcesz.",
+  "works": "Działa",
+  "edit": "Zmień",
+  "editTitle": "Co ma otwierać?",
+  "linkLabel": "Link",
+  "copy": "Kopiuj",
+  "useKit": "Użyj stylu marki",
+  "saveAsKit": "Zapisz jako styl marki",
+  "deleteLabelTitle": "Usunąć „{name}”?",
+  "inAccount": "Pracujesz na koncie {email}.",
+  "designTitle": "Wygląd",
+  "keep": "Zachowaj"
+ },
+ "uk": {
+  "newCode": "Новий код",
+  "oneCode": "Один код",
+  "oneCodeText": "Оберіть посилання та вигляд",
+  "manyCodes": "Багато кодів одразу",
+  "manyCodesText": "Зі списку або таблиці",
+  "creditNote": "Один код використовує один кредит.",
+  "creditsLeft": {
+   "one": "залишився {count} кредит",
+   "few": "залишилося {count} кредити",
+   "many": "залишилося {count} кредитів",
+   "other": "залишилося {count} кредиту"
+  },
+  "codeCount": {
+   "one": "{count} код",
+   "few": "{count} коди",
+   "many": "{count} кодів",
+   "other": "{count} коду"
+  },
+  "found": {
+   "one": "Знайдено {count} код",
+   "few": "Знайдено {count} коди",
+   "many": "Знайдено {count} кодів",
+   "other": "Знайдено {count} коду"
+  },
+  "people": {
+   "one": "{count} людина",
+   "few": "{count} людини",
+   "many": "{count} людей",
+   "other": "{count} людини"
+  },
+  "allCodes": "Усі",
+  "filters": "Фільтри",
+  "searchShort": "Пошук",
+  "openAccount": "Відкрити меню облікового запису",
+  "foldersAndTags": "Папки й теги",
+  "newFolder": "Нова папка",
+  "newTag": "Новий тег",
+  "downloadEverything": "Завантажити все",
+  "allPictures": "Усі зображення, ZIP",
+  "emptyTitle": "Створіть свій перший код",
+  "emptyText": "Надрукуйте один раз. Змінюйте, що він відкриває, будь-коли.",
+  "works": "Працює",
+  "edit": "Змінити",
+  "editTitle": "Що він має відкривати?",
+  "linkLabel": "Посилання",
+  "copy": "Копіювати",
+  "useKit": "Використати стиль бренду",
+  "saveAsKit": "Зберегти як стиль бренду",
+  "deleteLabelTitle": "Видалити «{name}»?",
+  "inAccount": "Ви працюєте в обліковому записі {email}.",
+  "designTitle": "Вигляд",
+  "keep": "Залишити"
+ },
+ "tr": {
+  "newCode": "Yeni kod",
+  "oneCode": "Tek kod",
+  "oneCodeText": "Bağlantıyı ve görünümü seçin",
+  "manyCodes": "Birçok kod birden",
+  "manyCodesText": "Listeden veya tablodan",
+  "creditNote": "Bir kod bir kredi kullanır.",
+  "creditsLeft": {
+   "one": "{count} kredi kaldı",
+   "other": "{count} kredi kaldı"
+  },
+  "codeCount": {
+   "one": "{count} kod",
+   "other": "{count} kod"
+  },
+  "found": {
+   "one": "{count} kod bulundu",
+   "other": "{count} kod bulundu"
+  },
+  "people": {
+   "one": "{count} kişi",
+   "other": "{count} kişi"
+  },
+  "allCodes": "Tümü",
+  "filters": "Filtreler",
+  "searchShort": "Ara",
+  "openAccount": "Hesap menüsünü aç",
+  "foldersAndTags": "Klasörler ve etiketler",
+  "newFolder": "Yeni klasör",
+  "newTag": "Yeni etiket",
+  "downloadEverything": "Her şeyi indir",
+  "allPictures": "Tüm görseller, ZIP",
+  "emptyTitle": "İlk kodunuzu oluşturun",
+  "emptyText": "Bir kez basın. Açtığı adresi istediğiniz zaman değiştirin.",
+  "works": "Çalışıyor",
+  "edit": "Düzenle",
+  "editTitle": "Ne açılsın?",
+  "linkLabel": "Bağlantı",
+  "copy": "Kopyala",
+  "useKit": "Marka stili kullan",
+  "saveAsKit": "Marka stili olarak kaydet",
+  "deleteLabelTitle": "“{name}” silinsin mi?",
+  "inAccount": "{email} hesabında çalışıyorsunuz.",
+  "designTitle": "Görünüm",
+  "keep": "Vazgeç"
+ }
+}

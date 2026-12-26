@@ -59,6 +59,7 @@ pages use them.
   `dashboard/page.tsx` today. These need the account, so load them in `Suspense` with a fallback of the
   same height (no layout shift).
 - There is **no language switch** in this header.
+- C-30 adds the round account button: see `codes.md`, section 1.
 
 ### Footer
 - The page area above it has `min-height: 100dvh`, so on a phone the footer starts below the first screen.
