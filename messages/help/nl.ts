@@ -116,7 +116,7 @@ const copy = {
       steps: [
         "Log in en kies Nieuwe code, daarna Veel codes tegelijk in Mijn codes.",
         "Upload een CSV met een kolom url of link en eventueel een kolom name, tot 1000 rijen, of plak één link per regel. Elke link moet HTTPS zijn.",
-        "Controleer of je één credit per rij hebt en kies Codes maken. Verbeter gemelde rijen en verstuur opnieuw. Download de ZIP met SVG- en PNG-afbeeldingen, de spreadsheet met links en een PDF-rapport.",
+        "Bekijk de gecontroleerde lijst, verbeter gemelde rijen en maak de codes met één credit per rij. Kies Alles downloaden voor de ZIP met SVG- en PNG-afbeeldingen, de spreadsheet met links en een PDF-rapport.",
       ],
     },
     "find-codes": {
@@ -161,7 +161,7 @@ const copy = {
       steps: [
         "Vul bij het afrekenen zo nodig je bedrijf en btw-nummer in.",
         "Log in met het e-mailadres waarmee je betaalde en kies de ontvangstbewijzen in het ronde accountmenu.",
-        "Kies Openen bij de juiste aankoop en daarna Afdrukken of opslaan als PDF.",
+        "Open de juiste aankoop en kies Opslaan als PDF. Als de verkoper Link was, open je de factuur van Link.",
       ],
     },
     "scan-statistics": {
@@ -170,7 +170,7 @@ const copy = {
       steps: [
         "Open in Mijn codes een permanente code en kies de scanstatistieken.",
         "Kies een periode en bekijk de aantallen per dag, land, apparaat en systeem. Dagen zijn in UTC.",
-        "Kies Tellen uitzetten om nieuwe scans niet meer te tellen zonder de code te stoppen. Met Tellen aanzetten ga je verder; op dezelfde pagina beheer je de wekelijkse e-mails.",
+        "Open het menu met drie puntjes en kies Scans niet meer tellen. Bevestig om nieuwe scans niet meer te tellen zonder de code te stoppen. Kies Scans weer tellen om door te gaan. Beheer de wekelijkse e-mails in hetzelfde menu.",
       ],
     },
     "manage-subscription": {

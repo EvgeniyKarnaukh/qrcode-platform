@@ -59,28 +59,12 @@ const en = {
   bulk: {
     title: "Make many codes",
     loading: "Loading your credits…",
-    readyTitle: { one: "{count} permanent code is ready", other: "{count} permanent codes are ready" },
-    readyTitleUnknown: "Your codes are ready",
-    readyBody: "Download them as one ZIP: a print-ready SVG for each code and a spreadsheet saying which file opens which link. You can change any link later in My codes.",
-    downloadZip: "Download ZIP",
-    goToCodes: "Go to my codes",
-    balance: {
-      one: "You have {count} credit: enough for {count} code.",
-      other: "You have {count} credits: enough for {count} codes.",
-    },
     noCredits: "You have no credits left. {link} to make codes in bulk.",
     buyLink: "Buy 10 or 50 codes",
     form: {
       listLabel: "Links, one per line",
       placeholder: "https://yourcafe.com/menu\nTable 2, https://yourcafe.com/table-2",
-      listHelp: "Add a name before the link with a comma or a tab, or paste two columns from a spreadsheet.",
-      lines: { one: "{count} line.", other: "{count} lines." },
-      fileLabel: "Or upload a CSV file",
-      fileHelp: "A column named url or link, and an optional name column. Excel and Google Sheets exports work. Up to 1,000 rows.",
-      fileChosen: "{file} is used instead of the list above.",
-      submit: "Make codes",
       making: "Making your codes…",
-      note: "One credit per code. If any row has a problem, nothing is made and no credit is taken.",
       rowProblem: "Line {line}: “{value}”. {problem}",
       rowProblemEmpty: "Line {line}: {problem}",
       errors: {

@@ -58,28 +58,12 @@ const de = {
   bulk: {
     title: "Viele Codes erstellen",
     loading: "Ihr Guthaben wird geladen…",
-    readyTitle: { one: "{count} dauerhafter Code ist fertig", other: "{count} dauerhafte Codes sind fertig" },
-    readyTitleUnknown: "Ihre Codes sind fertig",
-    readyBody: "Laden Sie alle als ein ZIP herunter: eine druckfertige SVG-Datei pro Code und eine Tabelle, die zeigt, welche Datei welchen Link öffnet. Jeden Link können Sie später unter „Meine Codes“ ändern.",
-    downloadZip: "ZIP herunterladen",
-    goToCodes: "Zu meinen Codes",
-    balance: {
-      one: "Sie haben {count} Guthaben, das reicht für {count} Code.",
-      other: "Sie haben {count} Guthaben, das reicht für {count} Codes.",
-    },
     noCredits: "Sie haben kein Guthaben mehr. {link}, um viele Codes auf einmal zu erstellen.",
     buyLink: "Kaufen Sie 10 oder 50 Codes",
     form: {
       listLabel: "Links, einer pro Zeile",
       placeholder: "https://yourcafe.com/menu\nTisch 2, https://yourcafe.com/table-2",
-      listHelp: "Sie können vor dem Link einen Namen eingeben, getrennt durch Komma oder Tabulator, oder zwei Spalten aus einer Tabelle einfügen.",
-      lines: { one: "{count} Zeile.", other: "{count} Zeilen." },
-      fileLabel: "Oder eine CSV-Datei hochladen",
-      fileHelp: "Mit einer Spalte namens url oder link und optional einer Spalte name. Exporte aus Excel und Google Tabellen funktionieren. Bis zu 1.000 Zeilen.",
-      fileChosen: "Statt der Liste oben wird {file} verwendet.",
-      submit: "Codes erstellen",
       making: "Ihre Codes werden erstellt…",
-      note: "Ein Guthaben pro Code. Wenn eine Zeile fehlerhaft ist, wird nichts erstellt und kein Guthaben abgezogen.",
       rowProblem: "Zeile {line}: „{value}“. {problem}",
       rowProblemEmpty: "Zeile {line}: {problem}",
       errors: {

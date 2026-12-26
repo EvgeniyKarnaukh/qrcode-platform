@@ -7,50 +7,37 @@ import {
   stoppedFunding,
   type StoppedFunding,
 } from "@/modules/billing/server";
-import { getDestinationIssue, normalizeHttpUrl, normalizeName, type DestinationIssue } from "@/modules/codes";
+import { getDestinationIssue, normalizeHttpUrl, normalizeName } from "@/modules/codes";
 import { activatePaidCodes, createPendingCodes, unfinishedBatchCodeIds } from "@/modules/codes/server";
 import type { ContentType } from "@/modules/redirect";
 import { unsafeDestinations } from "@/modules/safety/server";
-import { parseCodeList, type ListIssue } from "../domain/csv.ts";
+import { previewList, validateList, type CheckResult, type ListError } from "./validate-list.ts";
+export type { RowProblem, CheckResult } from "./validate-list.ts";
 
-export interface RowProblem {
-  line: number;
-  value: string;
-  /** "unsafe": Google lists the page as phishing or malware (ADR 0007). */
-  issue: DestinationIssue | "unsafe";
+export type BulkCreateResult = { ok: true; batchId: string; created: number } | ListError;
+const validation = {
+  issue: getDestinationIssue, url: normalizeHttpUrl, name: normalizeName,
+  unsafe: (destinations: string[]) => unsafeDestinations(destinations, "bulk"),
+};
+
+/** Read-only preview: the final create operation validates all rows again. */
+export async function checkCodeList(accountId: string, text: string): Promise<CheckResult> {
+  // Same Google lookup and budget as the saving gate, without its link_checks insert.
+  const { lookupLinks } = await import("@/modules/safety/server");
+  return previewList(text, {
+    ...validation,
+    unsafe: async destinations => {
+      const verdicts = await lookupLinks([...new Set(destinations)], { concurrency: 25, budgetMs: 20_000 });
+      return new Set([...verdicts].filter(([, verdict]) => verdict.verdict === "unsafe").map(([url]) => url));
+    },
+  }, () => creditBalance(accountId));
 }
 
-export type BulkCreateResult =
-  | { ok: true; batchId: string; created: number }
-  | { ok: false; reason: ListIssue }
-  | { ok: false; reason: "invalid-rows"; problems: RowProblem[] }
-  | { ok: false; reason: "not-enough-credits"; balance: number; needed: number };
-
-/**
- * Makes permanent codes from the account's credits: a pasted list, a CSV file, or one link.
- * All or nothing: if one row is wrong or credits run short, no code is made and no credit is taken.
- */
+/** Makes permanent codes from credits; all rows are checked before reserving codes or spending. */
 export async function createCodesFromList(userId: string, text: string): Promise<BulkCreateResult> {
-  const parsed = parseCodeList(text);
-  if (parsed.issue) return { ok: false, reason: parsed.issue };
-
-  const problems: RowProblem[] = [];
-  const items = parsed.rows.map((row) => {
-    const issue = getDestinationIssue(row.destination);
-    if (issue) problems.push({ line: row.line, value: row.destination, issue });
-    return { destination: normalizeHttpUrl(row.destination), name: normalizeName(row.name) };
-  });
-  if (problems.length > 0) return { ok: false, reason: "invalid-rows", problems };
-
-  const unsafe = await unsafeDestinations(items.map((item) => item.destination), "bulk");
-  if (unsafe.size > 0) {
-    const flagged = parsed.rows
-      .map((row, i) => ({ line: row.line, value: row.destination, issue: "unsafe" as const, url: items[i].destination }))
-      .filter((row) => unsafe.has(row.url))
-      .map(({ line, value, issue }) => ({ line, value, issue }));
-    return { ok: false, reason: "invalid-rows", problems: flagged };
-  }
-  return createCodesFromCredits(userId, items);
+  const checked = await validateList(text, validation);
+  if (!checked.ok) return checked;
+  return createCodesFromCredits(userId, checked.items);
 }
 
 /** Same as createCodesFromList for rows that are already checked. */

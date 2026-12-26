@@ -1,3 +1,4 @@
+import { chooseList } from "./new-look-c27-helpers";
 import { readFile } from "node:fs/promises";
 import { expect, test } from "@playwright/test";
 import { createClient } from "@supabase/supabase-js";
@@ -53,18 +54,19 @@ test("a tender batch: 1,000 codes from credits in under a minute, one ZIP with a
 
   await page.goto(page$("/dashboard/bulk"));
   const rows = Array.from({ length: COUNT }, (_, i) => `Stop ${i + 1},https://example.com/stops/${i + 1}`);
-  await page.locator('input[name="file"]').setInputFiles({
-    name: "stops.csv", mimeType: "text/csv", buffer: Buffer.from(`name,url\n${rows.join("\n")}\n`),
-  });
   const started = Date.now();
-  await page.getByTestId("bulk-create-form").locator('button[type="submit"]').click();
+  await chooseList(page, `name,url\n${rows.join("\n")}\n`, "stops.csv");
+  await expect(page.getByTestId("bulk-check")).toHaveAttribute("data-count", String(COUNT));
+  await page.getByTestId("bulk-make").click();
   await expect(page.getByTestId("bulk-ready")).toHaveAttribute("data-count", String(COUNT), { timeout: 60_000 });
   const seconds = (Date.now() - started) / 1000;
   info.annotations.push({ type: "1,000 codes made in", description: `${seconds.toFixed(1)} s` });
   expect(seconds).toBeLessThan(60);
 
+  await page.getByTestId("bulk-add-names").click();
   await page.getByTestId("report-project").fill("Bus stops, phase 2");
   await page.getByTestId("report-customer").fill("Example County Council");
+  await page.getByTestId("bulk-names-done").click();
   const [zipDownload] = await Promise.all([page.waitForEvent("download"), page.getByTestId("download-batch-zip").click()]);
   const files = readZip(await readFile(await zipDownload.path()));
   const names = [...files.keys()];
@@ -87,6 +89,6 @@ test("a tender batch: 1,000 codes from credits in under a minute, one ZIP with a
 
   // Later, the list is still there to download again.
   await page.goto(page$("/dashboard/bulk"));
-  await page.getByTestId("earlier-lists").locator("a").first().click();
+  await page.getByTestId("earlier-lists").getByTestId("bulk-earlier-row").first().click();
   await expect(page.getByTestId("bulk-ready")).toHaveAttribute("data-count", String(COUNT));
 });

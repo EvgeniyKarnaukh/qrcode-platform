@@ -58,28 +58,12 @@ const it = {
   bulk: {
     title: "Crea codici in serie",
     loading: "Caricamento dei crediti…",
-    readyTitle: { one: "{count} codice permanente è pronto", other: "{count} codici permanenti sono pronti" },
-    readyTitleUnknown: "I tuoi codici sono pronti",
-    readyBody: "Scaricali in un unico ZIP: un SVG pronto per la stampa per ogni codice e un foglio di calcolo che indica quale file apre quale link. Potrai cambiare qualsiasi link in seguito in I miei codici.",
-    downloadZip: "Scarica ZIP",
-    goToCodes: "Vai ai miei codici",
-    balance: {
-      one: "Hai {count} credito: basta per {count} codice.",
-      other: "Hai {count} crediti: bastano per {count} codici.",
-    },
     noCredits: "Non hai più crediti. {link} per creare codici in serie.",
     buyLink: "Compra 10 o 50 codici",
     form: {
       listLabel: "Link, uno per riga",
       placeholder: "https://yourcafe.com/menu\nTavolo 2, https://yourcafe.com/table-2",
-      listHelp: "Aggiungi un nome prima del link, separato da una virgola o da una tabulazione, oppure incolla due colonne da un foglio di calcolo.",
-      lines: { one: "{count} riga.", other: "{count} righe." },
-      fileLabel: "Oppure carica un file CSV",
-      fileHelp: "Una colonna chiamata url o link e una colonna name facoltativa. Vanno bene le esportazioni da Excel e Google Sheets. Fino a 1000 righe.",
-      fileChosen: "Al posto dell’elenco qui sopra viene usato {file}.",
-      submit: "Crea codici",
       making: "Creazione dei codici…",
-      note: "Un credito per codice. Se una riga ha un problema, non viene creato nulla e non viene scalato alcun credito.",
       rowProblem: "Riga {line}: “{value}”. {problem}",
       rowProblemEmpty: "Riga {line}: {problem}",
       errors: {

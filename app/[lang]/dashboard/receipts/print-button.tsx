@@ -1,11 +1,5 @@
 "use client";
-
-import { buttonSecondary } from "@/app/_components/chrome-classes";
-
+import { accountPrimary } from "@/app/_components/chrome-classes";
 export function PrintButton({ label }: { label: string }) {
-  return (
-    <button type="button" onClick={() => window.print()} className={`${buttonSecondary} cursor-pointer print:hidden`}>
-      {label}
-    </button>
-  );
+  return <button type="button" data-testid="receipt-save" onClick={() => window.print()} className={`${accountPrimary} min-h-14 sm:self-start print:hidden`}>{label}</button>;
 }

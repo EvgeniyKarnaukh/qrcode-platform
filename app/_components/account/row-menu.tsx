@@ -13,7 +13,8 @@ function subscribe(callback: () => void) {
 }
 const isDesktop = () => window.matchMedia(desktopQuery).matches;
 
-export type RowMenuAction = { label: string; testId: string; danger?: boolean; run: () => void };
+export type RowMenuAction = { label: string; testId: string; danger?: boolean; run: () => void }
+  | { label: string; testId: string; downloadHref: string };
 
 export function RowMenu({ open, onOpen, onClose, label, name, subtitle, actions, closeText, testId, busy = false, error, desktopSubtitle }: {
   open: boolean; onOpen: (button: HTMLButtonElement) => void; onClose: () => void;
@@ -39,7 +40,7 @@ export function RowMenu({ open, onOpen, onClose, label, name, subtitle, actions,
       node.style.top = "auto";
       node.style.bottom = "calc(100% + 4px)";
     }
-    node.querySelector("button")?.focus({ preventScroll: true });
+    node.querySelector<HTMLElement>("a, button")?.focus({ preventScroll: true });
     const close = () => { if (!latest.current.busy) latest.current.onClose(); };
     const outside = (event: PointerEvent) => {
       if (event.target instanceof Node && !node.contains(event.target) && !trigger.contains(event.target)) close();
@@ -66,7 +67,8 @@ export function RowMenu({ open, onOpen, onClose, label, name, subtitle, actions,
   }, [open, desktop]);
 
   const items = <div className="flex flex-col">
-    {actions.map(action => <button key={action.testId} type="button" data-testid={action.testId}
+    {actions.map(action => "downloadHref" in action ? <a key={action.testId} data-testid={action.testId} href={action.downloadHref} download
+      className="flex min-h-[52px] items-center py-2 text-[17px] font-medium text-ink no-underline [overflow-wrap:anywhere]">{action.label}</a> : <button key={action.testId} type="button" data-testid={action.testId}
       disabled={busy} onClick={action.run}
       className={`min-h-[52px] w-full cursor-pointer py-2 text-left text-[17px] font-medium [overflow-wrap:anywhere] disabled:opacity-50 ${action.danger ? "text-alert" : "text-ink"}`}>
       {action.label}

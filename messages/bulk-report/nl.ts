@@ -1,14 +1,52 @@
 const nl = {
+  bulk: {
+    "balanceShort": {
+      "one": "Je hebt {count} credit. Eén code kost er één.",
+      "other": "Je hebt {count} credits. Eén code kost er één."
+    },
+    "addTitle": "Voeg je lijst toe",
+    "addText": "Een CSV-bestand uit Excel of Google Sheets, tot 1000 links.",
+    "dropHere": "Zet het bestand hier neer",
+    "chooseFile": "Bestand kiezen",
+    "pasteLinks": "Of plak links",
+    "pasteTitle": "Links plakken",
+    "pasteText": "Eén per regel. Een naam voor de link is optioneel.",
+    "next": "Volgende",
+    "checking": "Je lijst wordt gecontroleerd…",
+    "checkTitle": {
+      "one": "{count} code te maken",
+      "other": "{count} codes te maken"
+    },
+    "checkText": "Kijk de lijst door. We hebben geen fouten in de links gevonden.",
+    "more": "en nog {count}",
+    "make": {
+      "one": "{count} code maken",
+      "other": "{count} codes maken"
+    },
+    "takes": {
+      "one": "Kost {count} van je {balance} credits. Je kunt elke link later wijzigen.",
+      "other": "Kost {count} van je {balance} credits. Je kunt elke link later wijzigen."
+    },
+    "fixTitle": "De lijst moet worden aangepast",
+    "otherList": "Andere lijst kiezen",
+    "ready": {
+      "one": "{count} code is klaar",
+      "other": "{count} codes zijn klaar"
+    },
+    "readyText": "Eén ZIP-bestand met alle afbeeldingen voor druk, een spreadsheet en een PDF-rapport voor je klant.",
+    "downloadAll": "Alles downloaden",
+    "addNames": "Namen in het rapport zetten",
+    "onlyReport": "Alleen het rapport",
+    "lost": "De verbinding is verbroken en de codes zijn misschien al klaar. Laad de pagina opnieuw en kijk onder ‘Eerdere lijsten’ voordat je het nog eens probeert.",
+    "optional": "(optioneel)",
+    "done": "Klaar"
+  },
   download: {
-    readyBody: "De ZIP bevat elke code als SVG en PNG, een spreadsheet waarin staat welk bestand welke link opent, en een PDF-rapport voor je klant. Je kunt elke link later wijzigen in Mijn codes.",
     reportTitle: "Namen op het rapport",
     reportHelp: "Optioneel. Ze staan op de eerste pagina van de PDF en worden niet opgeslagen.",
     project: "Project",
     customer: "Klant",
-    reportOnly: "Alleen het PDF-rapport downloaden",
     earlier: "Eerdere lijsten",
-    earlierHelp: "Open een lijst om de codes en het rapport opnieuw te downloaden.",
-    list: { one: "{count} code, {date}", other: "{count} codes, {date}" },
   },
   report: {
     title: "QR-coderapport",

@@ -116,7 +116,7 @@ const copy = {
       steps: [
         "Accedi e scegli Nuovo codice, poi Molti codici insieme in I miei codici.",
         "Carica un CSV con una colonna url o link e una colonna name facoltativa, fino a 1000 righe, oppure incolla un link per riga. Ogni link deve essere HTTPS.",
-        "Controlla di avere un credito per riga e scegli Crea codici. Correggi le eventuali righe segnalate e invia di nuovo. Scarica lo ZIP con le immagini SVG e PNG, il foglio di calcolo dei link e un report PDF.",
+        "Controlla l’elenco verificato, correggi le righe segnalate e crea i codici con un credito per riga. Scegli Scarica tutto per ottenere lo ZIP con le immagini SVG e PNG, il foglio dei link e un report PDF.",
       ],
     },
     "find-codes": {
@@ -161,7 +161,7 @@ const copy = {
       steps: [
         "Al momento del pagamento aggiungi, se serve, azienda e partita IVA.",
         "Accedi con l’indirizzo usato per il pagamento e scegli le ricevute nel menu rotondo dell’account.",
-        "Premi Apri accanto all’acquisto, poi Stampa o salva in PDF.",
+        "Apri l’acquisto corrispondente e scegli Salva come PDF. Per un acquisto venduto da Link, apri la fattura di Link.",
       ],
     },
     "scan-statistics": {
@@ -170,7 +170,7 @@ const copy = {
       steps: [
         "In I miei codici apri un codice permanente e scegli le statistiche delle scansioni.",
         "Scegli il periodo e guarda i conteggi per giorno, Paese, dispositivo e sistema. I giorni sono in UTC.",
-        "Scegli Disattiva conteggio per non contare le nuove scansioni senza fermare il codice. Usa Attiva conteggio per riprendere; nella stessa pagina gestisci le email settimanali.",
+        "Apri il menu con tre puntini e scegli Non contare più le scansioni; conferma per smettere di contare le nuove scansioni senza fermare il codice. Scegli Conta di nuovo le scansioni per riprendere. Gestisci le email settimanali nello stesso menu.",
       ],
     },
     "manage-subscription": {

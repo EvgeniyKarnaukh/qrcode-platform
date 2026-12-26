@@ -1,14 +1,52 @@
 const pt = {
+  bulk: {
+    "balanceShort": {
+      "one": "Tem {count} crédito. Um código usa um.",
+      "other": "Tem {count} créditos. Um código usa um."
+    },
+    "addTitle": "Adicione a sua lista",
+    "addText": "Um ficheiro CSV do Excel ou do Google Sheets, até 1000 links.",
+    "dropHere": "Largue o ficheiro aqui",
+    "chooseFile": "Escolher um ficheiro",
+    "pasteLinks": "Ou colar links",
+    "pasteTitle": "Colar links",
+    "pasteText": "Um por linha. O nome antes do link é opcional.",
+    "next": "Seguinte",
+    "checking": "A verificar a sua lista…",
+    "checkTitle": {
+      "one": "{count} código para criar",
+      "other": "{count} códigos para criar"
+    },
+    "checkText": "Percorra a lista. Não encontrámos erros nos links.",
+    "more": "e mais {count}",
+    "make": {
+      "one": "Criar {count} código",
+      "other": "Criar {count} códigos"
+    },
+    "takes": {
+      "one": "Usa {count} dos seus {balance} créditos. Pode alterar qualquer link mais tarde.",
+      "other": "Usa {count} dos seus {balance} créditos. Pode alterar qualquer link mais tarde."
+    },
+    "fixTitle": "A lista precisa de correção",
+    "otherList": "Escolher outra lista",
+    "ready": {
+      "one": "{count} código está pronto",
+      "other": "{count} códigos estão prontos"
+    },
+    "readyText": "Um ficheiro ZIP com todas as imagens para impressão, uma folha de cálculo e um relatório PDF para o seu cliente.",
+    "downloadAll": "Transferir tudo",
+    "addNames": "Adicionar nomes ao relatório",
+    "onlyReport": "Só o relatório",
+    "lost": "A ligação foi interrompida e os códigos podem já estar prontos. Recarregue a página e veja em «Listas anteriores» antes de tentar novamente.",
+    "optional": "(opcional)",
+    "done": "Concluído"
+  },
   download: {
-    readyBody: "O ZIP inclui cada código em SVG e PNG, uma folha de cálculo que indica que ficheiro abre cada link e um relatório em PDF para o seu cliente. Pode alterar qualquer link mais tarde em Os meus códigos.",
     reportTitle: "Nomes no relatório",
     reportHelp: "Opcional. Aparecem na primeira página do PDF e não são guardados.",
     project: "Projeto",
     customer: "Cliente",
-    reportOnly: "Descarregar apenas o relatório em PDF",
     earlier: "Listas anteriores",
-    earlierHelp: "Abra uma lista para descarregar de novo os códigos e o relatório.",
-    list: { one: "{count} código, {date}", other: "{count} códigos, {date}" },
   },
   report: {
     title: "Relatório de códigos QR",

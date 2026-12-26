@@ -1,14 +1,52 @@
 const tr = {
+  bulk: {
+    "balanceShort": {
+      "one": "{count} krediniz var. Bir kod bir kredi kullanır.",
+      "other": "{count} krediniz var. Bir kod bir kredi kullanır."
+    },
+    "addTitle": "Listenizi ekleyin",
+    "addText": "Excel veya Google E-Tablolar’dan bir CSV dosyası, en fazla 1000 bağlantı.",
+    "dropHere": "Dosyayı buraya bırakın",
+    "chooseFile": "Dosya seç",
+    "pasteLinks": "Veya bağlantıları yapıştırın",
+    "pasteTitle": "Bağlantıları yapıştırın",
+    "pasteText": "Her satıra bir tane. Bağlantıdan önceki ad isteğe bağlıdır.",
+    "next": "İleri",
+    "checking": "Listeniz kontrol ediliyor…",
+    "checkTitle": {
+      "one": "{count} kod oluşturulacak",
+      "other": "{count} kod oluşturulacak"
+    },
+    "checkText": "Listeye göz atın. Bağlantılarda hata bulmadık.",
+    "more": "ve {count} tane daha",
+    "make": {
+      "one": "{count} kod oluştur",
+      "other": "{count} kod oluştur"
+    },
+    "takes": {
+      "one": "{balance} kredinizden {count} tanesini kullanır. Her bağlantıyı sonra değiştirebilirsiniz.",
+      "other": "{balance} kredinizden {count} tanesini kullanır. Her bağlantıyı sonra değiştirebilirsiniz."
+    },
+    "fixTitle": "Listenin düzeltilmesi gerekiyor",
+    "otherList": "Başka bir liste seç",
+    "ready": {
+      "one": "{count} kod hazır",
+      "other": "{count} kod hazır"
+    },
+    "readyText": "Baskı için tüm görselleri, bir tabloyu ve müşteriniz için PDF raporunu içeren tek bir ZIP dosyası.",
+    "downloadAll": "Tümünü indir",
+    "addNames": "Rapora ad ekle",
+    "onlyReport": "Yalnızca rapor",
+    "lost": "Bağlantı kesildi ve kodlar hazır olabilir. Yeniden denemeden önce sayfayı yenileyin ve “Önceki listeler” bölümüne bakın.",
+    "optional": "(isteğe bağlı)",
+    "done": "Tamam"
+  },
   download: {
-    readyBody: "ZIP dosyasında her kodun SVG ve PNG hali, hangi dosyanın hangi bağlantıyı açtığını gösteren bir tablo ve müşteriniz için bir PDF raporu bulunur. Her bağlantıyı daha sonra Kodlarım bölümünde değiştirebilirsiniz.",
     reportTitle: "Rapordaki adlar",
     reportHelp: "İsteğe bağlı. PDF’nin ilk sayfasında görünür ve kaydedilmez.",
     project: "Proje",
     customer: "Müşteri",
-    reportOnly: "Yalnızca PDF raporunu indir",
     earlier: "Önceki listeler",
-    earlierHelp: "Kodlarını ve raporunu yeniden indirmek için bir listeyi açın.",
-    list: { one: "{count} kod, {date}", other: "{count} kod, {date}" },
   },
   report: {
     title: "QR kod raporu",

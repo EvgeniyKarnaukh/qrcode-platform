@@ -1,14 +1,62 @@
 const pl = {
+  bulk: {
+    "balanceShort": {
+      "one": "Masz {count} kredyt. Jeden kod zużywa jeden.",
+      "few": "Masz {count} kredyty. Jeden kod zużywa jeden.",
+      "many": "Masz {count} kredytów. Jeden kod zużywa jeden.",
+      "other": "Masz {count} kredytu. Jeden kod zużywa jeden."
+    },
+    "addTitle": "Dodaj listę",
+    "addText": "Plik CSV z Excela lub Arkuszy Google, do 1000 linków.",
+    "dropHere": "Upuść plik tutaj",
+    "chooseFile": "Wybierz plik",
+    "pasteLinks": "Lub wklej linki",
+    "pasteTitle": "Wklej linki",
+    "pasteText": "Jeden w wierszu. Nazwa przed linkiem jest opcjonalna.",
+    "next": "Dalej",
+    "checking": "Sprawdzamy listę…",
+    "checkTitle": {
+      "one": "{count} kod do utworzenia",
+      "few": "{count} kody do utworzenia",
+      "many": "{count} kodów do utworzenia",
+      "other": "{count} kodu do utworzenia"
+    },
+    "checkText": "Przejrzyj listę. Nie znaleźliśmy błędów w linkach.",
+    "more": "i jeszcze {count}",
+    "make": {
+      "one": "Utwórz {count} kod",
+      "few": "Utwórz {count} kody",
+      "many": "Utwórz {count} kodów",
+      "other": "Utwórz {count} kodu"
+    },
+    "takes": {
+      "one": "Zużyje {count} z Twoich {balance} kredytów. Każdy link możesz później zmienić.",
+      "few": "Zużyje {count} z Twoich {balance} kredytów. Każdy link możesz później zmienić.",
+      "many": "Zużyje {count} z Twoich {balance} kredytów. Każdy link możesz później zmienić.",
+      "other": "Zużyje {count} z Twoich {balance} kredytów. Każdy link możesz później zmienić."
+    },
+    "fixTitle": "Lista wymaga poprawek",
+    "otherList": "Wybierz inną listę",
+    "ready": {
+      "one": "{count} kod jest gotowy",
+      "few": "{count} kody są gotowe",
+      "many": "{count} kodów jest gotowych",
+      "other": "{count} kodu jest gotowe"
+    },
+    "readyText": "Jeden plik ZIP ze wszystkimi obrazami do druku, arkuszem i raportem PDF dla klienta.",
+    "downloadAll": "Pobierz wszystko",
+    "addNames": "Dodaj nazwy do raportu",
+    "onlyReport": "Tylko raport",
+    "lost": "Połączenie zostało przerwane, a kody mogą być już gotowe. Odśwież stronę i sprawdź „Wcześniejsze listy”, zanim spróbujesz ponownie.",
+    "optional": "(opcjonalnie)",
+    "done": "Gotowe"
+  },
   download: {
-    readyBody: "Plik ZIP zawiera każdy kod w formatach SVG i PNG, arkusz z informacją, który plik otwiera który link, oraz raport PDF dla Twojego klienta. Każdy link możesz później zmienić w sekcji Moje kody.",
     reportTitle: "Nazwy w raporcie",
     reportHelp: "Opcjonalnie. Pojawią się na pierwszej stronie pliku PDF i nie są zapisywane.",
     project: "Projekt",
     customer: "Klient",
-    reportOnly: "Pobierz tylko raport PDF",
     earlier: "Wcześniejsze listy",
-    earlierHelp: "Otwórz listę, aby ponownie pobrać jej kody i raport.",
-    list: { one: "{count} kod, {date}", few: "{count} kody, {date}", many: "{count} kodów, {date}", other: "{count} kodu, {date}" },
   },
   report: {
     title: "Raport kodów QR",

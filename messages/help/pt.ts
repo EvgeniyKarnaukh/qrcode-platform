@@ -116,7 +116,7 @@ const copy = {
       steps: [
         "Inicie sessão e escolha Novo código, depois Vários códigos de uma vez em Os meus códigos.",
         "Carregue um CSV com uma coluna url ou link e uma coluna name opcional, até 1000 linhas, ou cole um link por linha. Todos os links têm de ser HTTPS.",
-        "Confirme que tem um crédito por linha e escolha Criar códigos. Corrija as linhas assinaladas e envie de novo. Descarregue o ZIP com as imagens SVG e PNG, a folha de cálculo dos links e um relatório em PDF.",
+        "Reveja a lista verificada, corrija as linhas assinaladas e crie os códigos com um crédito por linha. Escolha Transferir tudo para obter o ZIP com imagens SVG e PNG, a folha de cálculo dos links e um relatório PDF.",
       ],
     },
     "find-codes": {
@@ -161,7 +161,7 @@ const copy = {
       steps: [
         "No pagamento, indique a empresa e o número de IVA, se aplicável.",
         "Inicie sessão com o e-mail usado no pagamento e escolha os recibos no menu redondo da conta.",
-        "Carregue em Abrir na compra correspondente e depois em Imprimir ou guardar em PDF.",
+        "Abra a compra correspondente e escolha Guardar como PDF. Para uma compra vendida pela Link, abra a fatura da Link.",
       ],
     },
     "scan-statistics": {
@@ -170,7 +170,7 @@ const copy = {
       steps: [
         "Em Os meus códigos, abra um código permanente e escolha as estatísticas de leituras.",
         "Escolha o período e veja as contagens por dia, país, dispositivo e sistema. Os dias são em UTC.",
-        "Escolha Desativar contagem para deixar de contar novas leituras sem parar o código. Use Ativar contagem para retomar; na mesma página pode gerir os emails semanais.",
+        "Abra o menu de três pontos e escolha Deixar de contar leituras; confirme para deixar de contar novas leituras sem parar o código. Escolha Voltar a contar leituras para retomar a contagem. Faça a gestão dos emails semanais no mesmo menu.",
       ],
     },
     "manage-subscription": {

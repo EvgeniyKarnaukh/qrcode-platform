@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { page$, scan, sendStripeEvent, signInBuyer, uniqueEmail } from "./helpers";
+import { captureC27, dismissCookies } from "./new-look-c27-helpers";
 import { openAccountMenu } from "./helpers";
 
 /**
@@ -29,13 +30,16 @@ test("a code sold by Link: no VAT receipt of ours, Link's invoice in the dashboa
   expect(completed.status()).toBe(200);
 
   await signInBuyer(context, email);
+  await page.setViewportSize({width:info.project.name==="mobile"?360:1280,height:800});
   await page.goto(page$("/dashboard/receipts"));
   const row = page.getByTestId("receipt-row");
   await expect(row).toHaveCount(1);
   await expect(row).toHaveAttribute("data-seller", "link");
-  await row.getByRole("link").click();
+  await row.getByTestId("receipt-open").click();
   await expect(page.getByTestId("link-receipt")).toBeVisible();
   await expect(page.getByTestId("link-invoice")).toHaveAttribute("href", /\/invoice\/in_e2e_/);
+  await dismissCookies(page);
+  await captureC27(page,"receipt-link");
 
   const session = await (await request.get(`${FAKE_STRIPE}/__sessions/by-id?id=${encodeURIComponent(sessionId)}`)).json();
   const refund = await sendStripeEvent(request, "charge.refunded", { id: `ch_${Date.now()}`, object: "charge", refunded: true, payment_intent: session.payment_intent });

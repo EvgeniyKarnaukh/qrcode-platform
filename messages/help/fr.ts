@@ -116,7 +116,7 @@ const copy = {
       steps: [
         "Connectez-vous et choisissez Nouveau code, puis Plusieurs codes à la fois dans Mes codes.",
         "Importez un CSV de 1 000 lignes au maximum avec une colonne url ou link et, si vous le souhaitez, une colonne name, ou collez un lien par ligne. Chaque lien doit être en HTTPS.",
-        "Vérifiez que vous avez un crédit par ligne et choisissez « Créer les codes ». Corrigez les lignes signalées et renvoyez la liste. Téléchargez le ZIP avec les images SVG et PNG, le tableau des liens et un rapport PDF.",
+        "Vérifiez la liste contrôlée, corrigez les lignes signalées et créez les codes avec un crédit par ligne. Choisissez Tout télécharger pour obtenir le ZIP avec les images SVG et PNG, le tableau des liens et un rapport PDF.",
       ],
     },
     "find-codes": {
@@ -161,7 +161,7 @@ const copy = {
       steps: [
         "Si besoin, indiquez votre entreprise et votre numéro de TVA lors du paiement.",
         "Connectez-vous avec l’adresse utilisée au paiement et choisissez les reçus dans le menu rond du compte.",
-        "Choisissez « Ouvrir » sur l’achat concerné, puis « Imprimer ou enregistrer en PDF ».",
+        "Ouvrez l’achat concerné, puis choisissez Enregistrer en PDF. Pour un achat vendu par Link, ouvrez la facture de Link.",
       ],
     },
     "scan-statistics": {
@@ -170,7 +170,7 @@ const copy = {
       steps: [
         "Dans Mes codes, ouvrez un code permanent et choisissez ses statistiques de scans.",
         "Choisissez une période et consultez les totaux par jour, pays, appareil et système. Les jours sont en UTC.",
-        "Choisissez « Désactiver le comptage » pour ne plus compter les nouveaux scans sans arrêter le code. Reprenez avec « Activer le comptage ». La même page permet de gérer les e-mails hebdomadaires.",
+        "Ouvrez le menu à trois points et choisissez Ne plus compter les scans. Confirmez pour arrêter le comptage des nouveaux scans sans arrêter le code. Choisissez Compter à nouveau les scans pour reprendre. Gérez les e-mails hebdomadaires dans le même menu.",
       ],
     },
     "manage-subscription": {

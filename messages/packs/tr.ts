@@ -58,28 +58,12 @@ const tr = {
   bulk: {
     title: "Toplu kod oluşturma",
     loading: "Kredileriniz yükleniyor…",
-    readyTitle: { one: "{count} kalıcı kod hazır", other: "{count} kalıcı kod hazır" },
-    readyTitleUnknown: "Kodlarınız hazır",
-    readyBody: "Hepsini tek ZIP olarak indirin: her kod için baskıya hazır bir SVG ve hangi dosyanın hangi bağlantıyı açtığını gösteren bir tablo. Her bağlantıyı daha sonra Kodlarım bölümünde değiştirebilirsiniz.",
-    downloadZip: "ZIP indir",
-    goToCodes: "Kodlarıma git",
-    balance: {
-      one: "{count} krediniz var: {count} kod için yeterli.",
-      other: "{count} krediniz var: {count} kod için yeterli.",
-    },
     noCredits: "Krediniz kalmadı. Toplu oluşturmak için {link}.",
     buyLink: "10 veya 50 kod satın alın",
     form: {
       listLabel: "Bağlantılar, her satırda bir tane",
       placeholder: "https://yourcafe.com/menu\nMasa 2, https://yourcafe.com/table-2",
-      listHelp: "Bağlantıdan önce virgül veya sekmeyle ayrılmış bir ad ekleyin ya da bir tablodan iki sütun yapıştırın.",
-      lines: { one: "{count} satır.", other: "{count} satır." },
-      fileLabel: "Veya bir CSV dosyası yükleyin",
-      fileHelp: "url veya link adlı bir sütun ve isteğe bağlı name sütunu. Excel ve Google E-Tablolar dışa aktarımları çalışır. En fazla 1000 satır.",
-      fileChosen: "Yukarıdaki liste yerine {file} kullanılacak.",
-      submit: "Kodları oluştur",
       making: "Kodlarınız oluşturuluyor…",
-      note: "Kod başına bir kredi. Herhangi bir satırda sorun varsa hiçbir şey oluşturulmaz ve kredi kullanılmaz.",
       rowProblem: "{line}. satır: “{value}”. {problem}",
       rowProblemEmpty: "{line}. satır: {problem}",
       errors: {
