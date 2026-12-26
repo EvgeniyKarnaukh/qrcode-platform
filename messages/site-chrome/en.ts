@@ -1,4 +1,5 @@
 const en = {
+  "close": "Close",
   "language": "Language",
   "main": "Main",
   "about": "About us",

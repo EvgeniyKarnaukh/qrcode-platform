@@ -1,4 +1,5 @@
 const pt = {
+  close: "Fechar",
   language: "Idioma",
   main: "Principal",
   about: "Sobre nós",

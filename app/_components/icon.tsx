@@ -1,6 +1,8 @@
 const paths = {
   "download": "M12 3v12m-5-5 5 5 5-5M4 20h16",
   "chevron-down": "m6 9 6 6 6-6",
+  "chevron-left": "M15 5l-7 7 7 7",
+  "check": "M5 12.5l4.5 4.5L19 7.5",
   "chevron-right": "m9 6 6 6-6 6",
   "search": "M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zm5 12 4.5 4.5",
   "folder": "M3 6h6l2 3h10v10H3z",
@@ -17,10 +19,14 @@ const paths = {
   "close": "M6 6l12 12M18 6 6 18",
 } as const;
 
-export type IconName = keyof typeof paths;
+export type IconName = keyof typeof paths | "dots";
 
 /** The shared compact-interface icons. Always pair with visible text except copy. */
 export function Icon({ name, className = "" }: { name: IconName; className?: string }) {
+  if (name === "dots") return <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"
+    className={`size-5 shrink-0 ${className}`}>
+    {[5, 12, 19].map(x => <circle key={x} cx={x} cy="12" r="1.7" />)}
+  </svg>;
   return <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
     strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={`size-5 shrink-0 ${className}`}>
     <path d={paths[name]} />

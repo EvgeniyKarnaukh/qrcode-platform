@@ -14,3 +14,11 @@ export const textLinkClass =
 /** Standalone compact action; pair with an icon or a navigation chevron. */
 export const quietLinkClass =
   "inline-flex min-h-11 cursor-pointer items-center gap-[7px] text-[15px] font-medium text-ink-soft no-underline hover:text-evergreen active:text-evergreen disabled:cursor-not-allowed disabled:opacity-50 [&>svg]:size-[18px] [&>svg]:text-muted";
+
+const accountButton = "inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-control px-[22px] py-2 text-center text-base font-semibold leading-5 no-underline disabled:cursor-not-allowed disabled:opacity-50";
+export const accountPrimary = `${accountButton} bg-evergreen text-white hover:bg-evergreen-deep`;
+export const accountQuiet = `${accountButton} bg-quiet text-ink hover:bg-line`;
+export const accountDanger = `${accountButton} bg-alert text-white hover:bg-[#873517]`;
+export const accountHeading = "font-display text-[36px] font-semibold leading-[1.08] tracking-[-.02em] [overflow-wrap:anywhere] sm:text-[40px]";
+export const accountSheetHeading = "font-display text-[25px] font-semibold leading-[1.08] tracking-[-.02em] [overflow-wrap:anywhere]";
+export const accountField = "h-14 w-full min-w-0 rounded-control border-[1.5px] border-line-strong bg-white px-4 text-[17px] text-ink placeholder:text-muted";

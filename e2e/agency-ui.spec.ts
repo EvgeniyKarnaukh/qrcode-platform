@@ -1,6 +1,6 @@
 import { expect, test, type APIRequestContext, type Page } from "@playwright/test";
 import { createClient } from "@supabase/supabase-js";
-import { openCardRow, openDashboardCard, openDashboardSearch, signInLinkFor, uniqueEmail } from "./helpers";
+import { openCardRow, openDashboardCard, openDashboardSearch, openSheet, signInLinkFor, uniqueEmail } from "./helpers";
 
 const FAKE = "http://localhost:12111";
 
@@ -144,14 +144,16 @@ test("Agency manages clients, invites a viewer and enforces the selected account
 
   await page.goto("/dashboard/team");
   await expect(page.getByTestId("team-seat-usage")).toContainText("1 of 10");
+  await openSheet(page.getByTestId("open-invite"), page.getByTestId("invite-sheet"));
   await page.getByTestId("invite-member-email").fill(viewerEmail);
-  await page.getByTestId("member-role-select").selectOption("viewer");
+  await page.getByTestId("member-role-viewer").check();
   await page.getByTestId("invite-member").click();
   const member = page.getByTestId("team-member");
   await expect(member).toHaveAttribute("data-state", "invited");
   await expect(page.getByTestId("team-seat-usage")).toContainText("2 of 10");
   const firstInvite = await capturedLink(request, viewerEmail, "team_invite");
-  await member.getByTestId("resend-member-invite").click();
+  await openSheet(member.getByTestId("member-menu"), page.getByTestId("member-menu-panel"));
+  await page.getByTestId("resend-member-invite").click();
   await expect.poll(async () => await capturedLink(request, viewerEmail, "team_invite")).not.toBe(firstInvite);
   const inviteUrl = await capturedLink(request, viewerEmail, "team_invite");
   await expect(page.getByTestId("team-seat-usage")).toContainText("2 of 10");
@@ -209,29 +211,35 @@ test("Agency manages clients, invites a viewer and enforces the selected account
     expect((await viewerContext.request.get(`${detail}/report`)).ok()).toBe(true);
     await viewer.goto("/dashboard/team");
     await expect(viewer.getByTestId("invite-member-form")).toHaveCount(0);
+    await expect(viewer.getByTestId("open-invite")).toHaveCount(0);
     await viewer.goto("/dashboard/clients");
     await expect(viewer.getByTestId("create-client-form")).toHaveCount(0);
 
     // The owner can change a joined viewer to editor; editors still cannot manage team or clients.
     await page.reload();
     await expect(member).toHaveAttribute("data-state", "joined");
-    await member.getByTestId("member-role-select").selectOption("editor");
-    await member.getByTestId("change-member-role").click();
+    await openSheet(member.getByTestId("member-menu"), page.getByTestId("member-menu-panel"));
+    await openSheet(page.getByTestId("open-change-role"), page.getByTestId("change-role-sheet"));
+    await page.getByTestId("member-role-editor").check();
+    await page.getByTestId("change-member-role").click();
     await expect(member).toHaveAttribute("data-role", "editor");
     await viewer.goto("/dashboard");
     await openDashboardCard(sharedCard);
     await expect(sharedCard.getByTestId("edit-code")).toBeVisible();
     await viewer.goto("/dashboard/team");
     await expect(viewer.getByTestId("invite-member-form")).toHaveCount(0);
+    await expect(viewer.getByTestId("open-invite")).toHaveCount(0);
     await viewer.goto("/dashboard/clients");
     await expect(viewer.getByTestId("create-client-form")).toHaveCount(0);
-    await member.getByTestId("remove-member").click();
+    await openSheet(member.getByTestId("member-menu"), page.getByTestId("member-menu-panel"));
+    await openSheet(page.getByTestId("remove-member"), page.getByTestId("remove-member-question"));
     // One tap only asks; the member stays until the person says yes.
-    await expect(member.getByTestId("remove-member-keep")).toBeFocused();
-    await member.getByTestId("remove-member-keep").click();
-    await expect(member.getByTestId("remove-member")).toBeFocused();
-    await member.getByTestId("remove-member").click();
-    await member.getByTestId("remove-member-yes").click();
+    await expect(page.getByTestId("remove-member-keep")).toBeFocused();
+    await page.getByTestId("remove-member-keep").click();
+    await expect(member.getByTestId("member-menu")).toBeFocused();
+    await openSheet(member.getByTestId("member-menu"), page.getByTestId("member-menu-panel"));
+    await openSheet(page.getByTestId("remove-member"), page.getByTestId("remove-member-question"));
+    await page.getByTestId("remove-member-yes").click();
     await expect(member).toHaveCount(0);
     await viewer.goto("/dashboard");
     await expect(sharedCard).toHaveCount(0);
@@ -245,6 +253,7 @@ test("free account sees plan notes and cannot create team or clients", async ({ 
   await page.goto("/dashboard/team");
   await expect(page.getByTestId("team-plan-note")).toBeVisible();
   await expect(page.getByTestId("invite-member-form")).toHaveCount(0);
+  await expect(page.getByTestId("open-invite")).toHaveCount(0);
   await page.goto("/dashboard/clients");
   await expect(page.getByTestId("clients-plan-note")).toBeVisible();
   await expect(page.getByTestId("create-client-form")).toHaveCount(0);

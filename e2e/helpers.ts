@@ -182,3 +182,11 @@ export async function openCardRow(card: Locator, testId: string) {
   await expect(summary).toBeVisible();
   if (!(await summary.evaluate(el => (el.closest("details") as HTMLDetailsElement | null)?.open ?? false))) await summary.click();
 }
+
+/** After streaming, a visible trigger can appear before React has hydrated it. Try until its sheet opens. */
+export async function openSheet(trigger: Locator, sheet: Locator) {
+  await expect(async () => {
+    if (!(await sheet.isVisible())) await trigger.click();
+    await expect(sheet).toBeVisible({ timeout: 500 });
+  }).toPass({ timeout: 15_000 });
+}

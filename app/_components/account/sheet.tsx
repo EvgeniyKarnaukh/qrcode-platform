@@ -1,0 +1,44 @@
+"use client";
+
+import { useLayoutEffect, useRef, type ReactNode, type RefObject } from "react";
+
+export function restoreAccountFocus(opener: HTMLElement | null) {
+  const target = opener?.isConnected ? opener : (document.querySelector<HTMLElement>("[data-account-main-button]") ?? document.querySelector<HTMLElement>("[data-account-fallback]"));
+  target?.focus({ preventScroll: true });
+}
+
+/**
+ * The open prop is the sole source of truth. Do not listen to the asynchronous
+ * native close event: closing one sheet and opening the next is synchronous.
+ */
+export function Sheet({ open, onClose, label, children, testId, busy = false, opener }: {
+  open: boolean; onClose: () => void; label: string; children: ReactNode;
+  testId: string; busy?: boolean; opener?: RefObject<HTMLElement | null>;
+}) {
+  const dialog = useRef<HTMLDialogElement>(null);
+
+  useLayoutEffect(() => {
+    const node = dialog.current;
+    if (!node || !open) return;
+    const previous = opener?.current ?? (document.activeElement instanceof HTMLElement ? document.activeElement : null);
+    node.showModal();
+    const first = node.querySelector<HTMLElement>("[data-sheet-focus]") ??
+      node.querySelector<HTMLElement>("input:checked, input:not([type=hidden]):not([type=radio]), button:not(:disabled)");
+    first?.focus({ preventScroll: true });
+    return () => {
+      if (node.open) node.close();
+      restoreAccountFocus(previous);
+    };
+  }, [open, opener]);
+
+  return <dialog ref={dialog} aria-label={label} data-testid={testId}
+    className="account-sheet fixed inset-x-0 top-auto bottom-0 m-0 max-h-[90dvh] w-full max-w-none overflow-y-auto overscroll-contain rounded-t-[24px] bg-white px-5 pt-7 pb-[calc(32px+env(safe-area-inset-bottom))] text-ink sm:inset-0 sm:m-auto sm:w-[440px] sm:max-w-[calc(100%-32px)] sm:rounded-[20px] sm:p-7"
+    onCancel={event => { event.preventDefault(); if (!busy) onClose(); }}
+    onClick={event => {
+      if (event.target !== event.currentTarget || busy) return;
+      const rect = event.currentTarget.getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) onClose();
+    }}>
+    <div className="flex flex-col gap-[18px]">{children}</div>
+  </dialog>;
+}

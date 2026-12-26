@@ -1,4 +1,5 @@
 const nl = {
+  close: "Sluiten",
   language: "Taal",
   main: "Hoofdmenu",
   about: "Over ons",

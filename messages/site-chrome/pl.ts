@@ -1,4 +1,5 @@
 const pl = {
+  close: "Zamknij",
   language: "Język",
   main: "Menu główne",
   about: "O nas",

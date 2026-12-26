@@ -1,4 +1,5 @@
 const es = {
+  "close": "Cerrar",
   "language": "Idioma",
   "main": "Navegación principal",
   "about": "Quiénes somos",
