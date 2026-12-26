@@ -39,9 +39,9 @@ How to read it:
 | C-21 | Admin tables on phones: emails and links on one line; drop the cancel note in the dashboard subscription block; rename "Manage or cancel" (founder's requests 24 Dec) | codex | done (note also removed from /pricing/done by Claude) | — | 26 Dec | #88 |
 | C-20 | Second reading of fr, it, pt, nl, pl, tr texts for meaning errors | codex | done (112 fixes) | — | 29 Dec | #87 |
 | C-22 | Compact "My codes" on phones, exactly as the approved mockup, plus the shared icons and quiet links (founder's request 24 Dec) | codex | done (round 2 by Claude) | — | 27 Dec | #89 |
-| C-23 | New look of the account, part 1: shared header, sheet, menu and the Team page | codex | in-review | — | 27 Dec | #95 |
+| C-23 | New look of the account, part 1: shared header, sheet, menu and the Team page | codex | done (look fixes by Claude) | — | 27 Dec | #95 |
 | C-24 | The same compact style on every public page | codex | on hold (the founder has approved only the signed-in pages and admin) | — | — | |
-| C-25 | New look: Clients and Own domain | codex | queued | C-23 | 27 Dec | |
+| C-25 | New look: Clients and Own domain | codex | ready | C-23 | 27 Dec | |
 | C-26 | New look: Brand kits and API | codex | queued | C-25 | 28 Dec | |
 | C-27 | New look: Many codes, Scans and Receipts | codex | queued | C-26 | 28 Dec | |
 | C-28 | New look: after purchase, invitation and transfer pages | codex | queued | C-27 | 29 Dec | |
@@ -545,7 +545,7 @@ How to read it:
 - **Needs from Yevhen:** none.
 
 ### C-23 · New look of the account, part 1: shared parts and Team
-- **Owner:** codex · **Status:** ready · **Due:** 27 Dec · **Asked by:** Yevhen, 26 Dec (he approved the
+- **Owner:** codex · **Status:** done (#95) · **Due:** 27 Dec · **Asked by:** Yevhen, 26 Dec (he approved the
   mockups of all sections, and asked that Codex builds and Claude checks).
 - **Goal:** the Team page looks and works like the approved mockup, and the header, sheet and menu it
   needs are ready for the next sections.
@@ -567,7 +567,7 @@ How to read it:
   5. `pnpm check` and `pnpm build` pass.
 
 ### C-25 to C-30 · New look of the account, the other sections
-- **Owner:** codex · **Status:** queued. One card at a time: Claude writes the exact file in
+- **Owner:** codex · **Status:** C-25 ready (26 Dec); the rest queued. One card at a time: Claude writes the exact file in
   `docs/agents/specs/C-23/` and sets the card to `ready` after the one before is merged. Do not start earlier.
 - C-25 Clients and Own domain (files `clients.md`, `domain.md`, `clients-domain-texts.json`; may touch those two
   routes, their catalogs and e2e; everything else as in C-23) · C-26 Brand kits and API · C-27 Many codes, Scans and Receipts ·
