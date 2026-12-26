@@ -39,7 +39,7 @@ How to read it:
 | C-21 | Admin tables on phones: emails and links on one line; drop the cancel note in the dashboard subscription block; rename "Manage or cancel" (founder's requests 24 Dec) | codex | done (note also removed from /pricing/done by Claude) | — | 26 Dec | #88 |
 | C-20 | Second reading of fr, it, pt, nl, pl, tr texts for meaning errors | codex | done (112 fixes) | — | 29 Dec | #87 |
 | C-22 | Compact "My codes" on phones, exactly as the approved mockup, plus the shared icons and quiet links (founder's request 24 Dec) | codex | done (round 2 by Claude) | — | 27 Dec | #89 |
-| C-23 | The same compact style on every other signed-in page and in admin | codex | on hold (founder prefers the original look, 25 Dec; decides 26 Dec; do not start) | C-22 | 29 Dec | #91 |
+| C-23 | New look for every signed-in page and admin (founder approved 26 Dec, replaces the compact look; #91 closed as superseded) | claude | in-progress (one section per PR, Team first) | — | 29 Dec | |
 | C-24 | The same compact style on every public page | codex | on hold (waits for the C-23 decision) | C-23 | 30 Dec | |
 | L-01 | `entitlements` module and plan table | claude | done | founder: plan limits | 22 Dec | |
 | L-02 | Stripe subscriptions Business/Agency, portal, webhooks, multi-currency | claude | done | L-01 | 23 Dec | |
@@ -538,7 +538,8 @@ How to read it:
   every visible difference from `screens/`.
 - **Needs from Yevhen:** none.
 
-### C-23 · The same compact style on every other signed-in page and in admin
+### C-23 · New look for every signed-in page and admin
+- **Update 26 Dec:** the founder approved a new look instead of the compact one: mockups https://claude.ai/artifact/6zXZAhKP4Tj2N7U4jniU9u. Owner is now claude, one section per PR (Team first, with the shared header, sheet and menu). PR #91 closed as superseded. The text below is the old card, kept for history.
 - **Owner:** codex · **Status:** ready · **Due:** 29 Dec · **Asked by:** Yevhen,
   24 Dec: "not only here but on all pages in this style".
 - **Goal:** a customer moving between the pages of the account, and Yevhen in admin, see one style.
