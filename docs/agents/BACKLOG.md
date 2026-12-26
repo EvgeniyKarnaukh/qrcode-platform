@@ -39,8 +39,14 @@ How to read it:
 | C-21 | Admin tables on phones: emails and links on one line; drop the cancel note in the dashboard subscription block; rename "Manage or cancel" (founder's requests 24 Dec) | codex | done (note also removed from /pricing/done by Claude) | — | 26 Dec | #88 |
 | C-20 | Second reading of fr, it, pt, nl, pl, tr texts for meaning errors | codex | done (112 fixes) | — | 29 Dec | #87 |
 | C-22 | Compact "My codes" on phones, exactly as the approved mockup, plus the shared icons and quiet links (founder's request 24 Dec) | codex | done (round 2 by Claude) | — | 27 Dec | #89 |
-| C-23 | New look for every signed-in page and admin (founder approved 26 Dec, replaces the compact look; #91 closed as superseded) | claude | in-progress (one section per PR, Team first) | — | 29 Dec | |
-| C-24 | The same compact style on every public page | codex | on hold (waits for the C-23 decision) | C-23 | 30 Dec | |
+| C-23 | New look of the account, part 1: shared header, sheet, menu and the Team page | codex | ready | — | 27 Dec | |
+| C-24 | The same compact style on every public page | codex | on hold (the founder has approved only the signed-in pages and admin) | — | — | |
+| C-25 | New look: Clients and Own domain | codex | queued | C-23 | 27 Dec | |
+| C-26 | New look: Brand kits and API | codex | queued | C-25 | 28 Dec | |
+| C-27 | New look: Many codes, Scans and Receipts | codex | queued | C-26 | 28 Dec | |
+| C-28 | New look: after purchase, invitation and transfer pages | codex | queued | C-27 | 29 Dec | |
+| C-29 | New look: Admin | codex | queued | C-28 | 29 Dec | |
+| C-30 | New look: "My codes" header, after a mockup the founder approves | codex | queued | C-29 | 30 Dec | |
 | L-01 | `entitlements` module and plan table | claude | done | founder: plan limits | 22 Dec | |
 | L-02 | Stripe subscriptions Business/Agency, portal, webhooks, multi-currency | claude | done | L-01 | 23 Dec | |
 | L-03 | Workspaces (agencies): teams, roles, clients, code transfer | claude | done | L-01 | 25 Dec | #27 |
@@ -538,49 +544,38 @@ How to read it:
   every visible difference from `screens/`.
 - **Needs from Yevhen:** none.
 
-### C-23 · New look for every signed-in page and admin
-- **Update 26 Dec:** the founder approved a new look instead of the compact one: mockups https://claude.ai/artifact/6zXZAhKP4Tj2N7U4jniU9u. Owner is now claude, one section per PR (Team first, with the shared header, sheet and menu). PR #91 closed as superseded. The text below is the old card, kept for history.
-- **Owner:** codex · **Status:** ready · **Due:** 29 Dec · **Asked by:** Yevhen,
-  24 Dec: "not only here but on all pages in this style".
-- **Goal:** a customer moving between the pages of the account, and Yevhen in admin, see one style.
-- **Rules:** `docs/design/compact-style.md`, and the merged C-22 as the example. Use its `Icon` and
-  `quietLinkClass`; do not make a second version of anything.
-- **Pages and what to do:**
-  1. `/dashboard/team`: invite is the main button. Members, invitations and roles as compact lines; actions
-     on a person (change role, remove, cancel invitation) as quiet links.
-  2. `/dashboard/clients` and `/dashboard/clients/[id]`: each client one closed row on a phone (name, number of
-     codes, chevron); rename, archive and report inside.
-  3. `/dashboard/domains`: each domain one row with status dot and word; DNS instructions open by
-     themselves while the domain is not connected, and close once it works. An error is always visible.
-  4. `/dashboard/brand-kits`: each kit one row with its colours; the edit form inside.
-  5. `/dashboard/api`: each key and webhook one row; a newly created secret is always fully visible with a copy
-     button and its warning.
-  6. `/dashboard/bulk`: the form stays open; format help and the example file behind a row.
-  7. `/dashboard/receipts`, a receipt, `/dashboard/scans/[id]`: downloads, print, back and period links as quiet
-     links with icons; numbers and charts stay visible. The printed receipt does not change.
-  8. `/create/done`, `/packs/done`, `/pricing/done`, `/invite/[token]`, `/transfer/[token]`: one main button, the rest
-     quiet links.
-  9. `/admin/**`: icons and quiet links for row actions and filters. Keep what C-21 fixed (one-line values,
-     tables scrolling in their own box). Block, pause, refund and other actions that affect a customer stay
-     bordered buttons with their full words and confirmations.
-- **May touch:** the page and component files of these routes, `app/_components/` (optional props only),
-  `messages/**` (labels, and texts that name them), `e2e/`, `docs/agents/reports/C-23.md`.
-- **Must not touch:** server actions, data loading, `modules/`, `workers/`, `supabase/`, the printed invoice and
-  receipt documents, public pages (C-24).
+### C-23 · New look of the account, part 1: shared parts and Team
+- **Owner:** codex · **Status:** ready · **Due:** 27 Dec · **Asked by:** Yevhen, 26 Dec (he approved the
+  mockups of all sections, and asked that Codex builds and Claude checks).
+- **Goal:** the Team page looks and works like the approved mockup, and the header, sheet and menu it
+  needs are ready for the next sections.
+- **Read, in this order:** `docs/agents/specs/C-23/README.md` (rules and shared parts), `team.md`,
+  `team-texts.json`, then `mockups/Main`, `TeamInvite`, `TeamMember`, `TeamRemove`, `TeamDesktop` and
+  `screens/1-team.png`. They are part of this card. `docs/design/compact-style.md` does not apply here.
+- **May touch:** `app/[lang]/dashboard/team/**`, new files in `app/_components/account/`,
+  `app/_components/icon.tsx`, `chrome-classes.ts`, `site-chrome.tsx` (only the optional `languages` prop of the
+  footer), `globals.css` (additions), `messages/dashboard-team/**`, `messages/site-chrome/**`, `e2e/`,
+  `docs/agents/reports/C-23.md`.
+- **Must not touch:** server actions, `modules/`, `workers/`, `supabase/`, other pages, public pages, the
+  specification files.
 - **Acceptance criteria:**
-  1. No page has two filled buttons in one block, a quiet link without an icon or chevron, or an icon
-     without a word other than "copy".
-  2. Everything possible before is still possible, for every role; no error, warning, price or consent is
-     hidden behind a row.
-  3. The axe spec covers every page above with its rows closed and open; no sideways scroll at 360 px in
-     en, de and uk; existing e2e specs keep every check.
-  4. **Before and after screenshots of every page** at 360 and 1280 px in the PR and the report. The founder
-     has not seen these pages in the new style: Claude shows him the pictures before merging.
-  5. Labels changed in all 10 languages, help and FAQ name them as they look; `pnpm check` and `pnpm build` pass.
-- **Needs from Yevhen:** his look at the screenshots (Claude asks him).
+  1. Everything in `team.md` and sections 1 to 4 of `README.md`, for every role and state.
+  2. Nothing that was possible on the page before is lost.
+  3. The tests listed in `team.md` exist and pass; no old check is removed or weaker.
+  4. Pictures of every state at 360 and 1280 px are attached by the e2e spec. Claude compares them with the
+     mockup and may push small look fixes to the branch.
+  5. `pnpm check` and `pnpm build` pass.
+
+### C-25 to C-30 · New look of the account, the other sections
+- **Owner:** codex · **Status:** queued. One card at a time: Claude writes the exact file in
+  `docs/agents/specs/C-23/` and sets the card to `ready` after the one before is merged. Do not start earlier.
+- C-25 Clients and Own domain · C-26 Brand kits and API · C-27 Many codes, Scans and Receipts ·
+  C-28 After purchase, invitation and transfer pages · C-29 Admin · C-30 "My codes" (new header; Claude
+  draws it first and the founder approves it).
+- The printed receipt and invoice documents do not change.
 
 ### C-24 · The same compact style on every public page
-- **Owner:** codex · **Status:** queued (after C-23 is merged) · **Due:** 30 Dec · **Asked by:** Yevhen, 24 Dec.
+- **Owner:** codex · **Status:** on hold (the founder has approved only the signed-in pages and admin) · **Due:** open · **Asked by:** Yevhen, 24 Dec.
 - **Goal:** the public site uses the same buttons, quiet links, icons and rows, and sells at least as well as now.
 - **Rules:** `docs/design/compact-style.md`; components from C-22.
 - **Pages and what to do:**

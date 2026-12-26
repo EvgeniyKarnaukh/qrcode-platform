@@ -1,5 +1,8 @@
 # Compact interface style
 
+> Since 26 December 2026 the signed-in pages and admin follow a newer look the founder approved:
+> `docs/agents/specs/C-23/README.md`. This file stays the rule for the public pages. "My codes" keeps it until C-30.
+
 Approved by the founder on 24 December 2026 on the mockup of "My codes"
 (`docs/agents/specs/C-22/mockup.html`, screenshots next to it). He asked for the same style on
 **every page** of the site. This file is the rule; page tasks point to it.
