@@ -43,7 +43,7 @@ const copy = {
       summary: "Zmień adres docelowy bez wymiany wydrukowanego kodu QR.",
       steps: [
         "Zaloguj się i znajdź stały kod do strony w sekcji Moje kody.",
-        "Otwórz kod. Wybierz Zmień link, wpisz nowy adres HTTPS i wybierz Zapisz.",
+        "Otwórz kod. Wybierz Edytuj, wpisz nowy adres HTTPS i zapisz.",
         "Odczekaj około minuty, a potem zeskanuj wydrukowany kod, aby sprawdzić nowy adres.",
       ],
     },
@@ -106,7 +106,7 @@ const copy = {
       summary: "Użyj jednego kredytu zamiast płacić za kolejny kod.",
       steps: [
         "Zaloguj się adresem e-mail, do którego przypisano kredyty.",
-        "W sekcji Moje kody wybierz Nowy stały kod i wypełnij pola.",
+        "W Moje kody wybierz Nowy kod, następnie Jeden kod i wypełnij pola.",
         "Wybierz Użyj 1 kredytu zamiast przycisku płatności. Pobierz kod i zarządzaj nim w sekcji Moje kody.",
       ],
     },
@@ -114,7 +114,7 @@ const copy = {
       title: "Jak utworzyć wiele kodów z pliku CSV",
       summary: "Utwórz wiele stałych kodów do stron za kredyty z konta.",
       steps: [
-        "Zaloguj się i wybierz Utwórz zbiorczo w sekcji Moje kody.",
+        "Zaloguj się i wybierz Nowy kod, a następnie Wiele kodów naraz w Moje kody.",
         "Prześlij plik CSV z kolumną url lub link i opcjonalną kolumną name, do 1000 wierszy, albo wklej po jednym linku w wierszu. Każdy link musi używać HTTPS.",
         "Sprawdź, czy masz po jednym kredycie na wiersz, i wybierz Utwórz kody. Popraw zgłoszone wiersze i wyślij ponownie. Pobierz ZIP z obrazami SVG i PNG, arkuszem linków i raportem PDF.",
       ],
@@ -123,8 +123,8 @@ const copy = {
       title: "Jak znaleźć kod w panelu",
       summary: "Szybko wyszukuj i filtruj stałe kody, także zarchiwizowane.",
       steps: [
-        "Zaloguj się, otwórz Moje kody, a potem Wyszukiwanie i filtry.",
-        "W polu Szukaj kodów wpisz nazwę, krótki kod lub adres docelowy. Wyniki zmieniają się podczas pisania.",
+        "Zaloguj się i otwórz Moje kody. Na telefonie dotknij ikony wyszukiwania.",
+        "Wpisz nazwę, krótki kod lub adres docelowy w polu wyszukiwania. Wyniki zmieniają się podczas pisania.",
         "Filtruj według folderu, tagu lub statusu. Wybierz Wyczyść, aby wrócić do pełnej listy. W razie potrzeby rozwiń sekcję Zarchiwizowane.",
       ],
     },
@@ -132,27 +132,27 @@ const copy = {
       title: "Jak porządkować kody w folderach i tagach",
       summary: "Grupuj kody bez wpływu na wydrukowane linki.",
       steps: [
-        "Otwórz Moje kody i rozwiń Zarządzaj folderami i tagami.",
-        "Utwórz folder lub tag. Istniejące etykiety zmienisz opcjami Zmień nazwę lub Usuń.",
-        "Otwórz kod, wybierz Folder i tagi, zaznacz najwyżej jeden folder i dowolną liczbę tagów, a potem wybierz Zapisz. Usunięcie etykiety nie usuwa kodów.",
+        "Otwórz Moje kody, następnie okrągły przycisk konta oraz Foldery i tagi.",
+        "Wybierz nowy folder lub tag. Otwórz etykietę, aby zmienić jej nazwę lub ją usunąć.",
+        "Otwórz kod, menu z trzema kropkami i opcję folderu i tagów. Wybierz najwyżej jeden folder oraz dowolne tagi i zapisz. Usunięcie etykiety nie usuwa kodów.",
       ],
     },
     "archive-code": {
       title: "Jak zarchiwizować lub przywrócić kod",
       summary: "Ukryj kod na liście aktywnych bez zatrzymywania go.",
       steps: [
-        "Znajdź i otwórz kod w sekcji Moje kody, a potem wybierz Archiwizuj.",
+        "Otwórz kod w Moje kody i wybierz Archiwizuj z menu z trzema kropkami.",
         "Kod nadal przekierowuje. Znajdziesz go w części Zarchiwizowane lub z filtrem statusu Zarchiwizowane.",
-        "Wybierz Przywróć do aktywnych, aby wrócił na listę aktywnych kodów.",
+        "Wybierz przywrócenie do aktywnych w menu z trzema kropkami.",
       ],
     },
     "export-data": {
       title: "Jak wyeksportować kody i dane",
       summary: "Zachowaj własną kopię krótkich linków, adresów docelowych i zamówień.",
       steps: [
-        "Zaloguj się, otwórz Moje kody i rozwiń Twoje dane.",
+        "Zaloguj się i otwórz okrągłe menu konta w Moje kody, a potem Pobierz wszystko.",
         "Wybierz Kody, CSV, aby dostać arkusz, lub Kody i zamówienia, JSON, aby dostać kody i zamówienia.",
-        "Użyj Pobierz wszystko nad kodami, jeśli chcesz też mieć obrazy kodów i arkusz linków w ZIP.",
+        "Wybierz ZIP ze wszystkimi obrazami, jeśli chcesz także obrazy kodów i arkusz linków.",
       ],
     },
     receipts: {
@@ -160,7 +160,7 @@ const copy = {
       summary: "Znajdź i wydrukuj potwierdzenie zakupu.",
       steps: [
         "W razie potrzeby podaj przy płatności nazwę firmy i numer VAT.",
-        "Zaloguj się adresem e-mail użytym przy płatności i wybierz Potwierdzenia zakupu w sekcji Moje kody.",
+        "Zaloguj się adresem użytym przy płatności i wybierz potwierdzenia w okrągłym menu konta.",
         "Wybierz Otwórz przy właściwym zakupie, a potem Drukuj lub zapisz jako PDF.",
       ],
     },
@@ -168,7 +168,7 @@ const copy = {
       title: "Jak sprawdzić lub wyłączyć statystyki skanów",
       summary: "Zobacz dzienną liczbę skanów lub wyłącz liczenie dla jednego kodu.",
       steps: [
-        "W sekcji Moje kody znajdź stały kod i otwórz Skany.",
+        "W Moje kody otwórz stały kod i wybierz statystyki skanowania.",
         "Wybierz okres i sprawdź sumy według dnia, kraju, urządzenia i systemu. Dni są według UTC.",
         "Wybierz Wyłącz liczenie, aby przestać liczyć nowe skany bez zatrzymywania kodu. Wznowisz je opcją Włącz liczenie. Na tej samej stronie ustawisz cotygodniowe e-maile.",
       ],
@@ -177,7 +177,7 @@ const copy = {
       title: "Jak zmienić lub anulować abonament",
       summary: "Zmień plan Business lub Agency bez utraty kodów.",
       steps: [
-        "Zaloguj się i znajdź swój plan w sekcji Moje kody.",
+        "Zaloguj się i otwórz okrągłe menu konta w Moje kody, aby znaleźć swój plan.",
         "Wybierz Zarządzaj obok planu, aby otworzyć portal rozliczeń. Sprawdź i potwierdź tam zmianę lub anulowanie.",
         "Po anulowaniu narzędzia planu działają do końca opłaconego okresu. Istniejące kody i niewykorzystane kredyty pozostają twoje.",
       ],

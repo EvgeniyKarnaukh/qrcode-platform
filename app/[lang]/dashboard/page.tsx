@@ -3,259 +3,145 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import siteMessages from "@/messages/site";
-import receiptCatalog from "@/messages/receipts";
 import { getScanTotals } from "@/modules/analytics/server";
 import { getCurrentUser } from "@/modules/auth/server";
 import { finishCodesPaidWithCredits } from "@/modules/bulk/server";
 import { loadDesigns } from "@/modules/files/server";
-import { format, formatDate, formatParts, plural } from "@/modules/i18n";
-import { getHref, getLocale } from "@/modules/i18n/server";
+import { format, formatDate, plural } from "@/modules/i18n";
+import { getHref, getLocale, getMessages } from "@/modules/i18n/server";
 import analyticsMessages from "@/messages/analytics";
-import { searchDashboardCodes, listCodeLabels, accountHasCodes, shortLinkPartsFor, getOwnedCodes } from "@/modules/codes/server";
+import { searchDashboardCodes, listCodeLabels, shortLinkPartsFor } from "@/modules/codes/server";
 import { getAccountContext, hasPermission, listAccountsForUser, listClients, listOpenTransfers } from "@/modules/workspaces/server";
-import { hostedContentFor, filtersActive, isLabelId, parseCodeFilters, type CodeFilters } from "@/modules/codes";
+import { hostedContentFor, filtersActive, isLabelId, parseCodeFilters } from "@/modules/codes";
 import generatorMessages from "@/messages/generator";
 import { inputFromHosted } from "@/app/_lib/hosted-input";
-import { getMessages } from "@/modules/i18n/server";
-import { parseQrStyle } from "@/modules/qr-render";
-import codeStyle from "@/messages/code-style";
-import { buttonPrimary, navLinkClass, SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
+import { createMatrix, parseQrStyle, styleEcc } from "@/modules/qr-render";
+import { SiteFooter, LogoMark } from "@/app/_components/site-chrome";
 import { requestOrigin } from "@/app/_lib/origin";
 import { Icon } from "@/app/_components/icon";
-import { quietLinkClass } from "@/app/_components/chrome-classes";
-import { CompactRow } from "./compact-row";
-import { CodeCard } from "./code-card";
-import { YourData } from "./your-data";
-import { CreditsBar, MakeManyLink } from "./credits-bar";
-import { currentSubscriptionFor } from "@/modules/billing/server";
+import { AccountHeader } from "@/app/_components/account/account-header";
+import { accountHeading } from "@/app/_components/chrome-classes";
+import { StyledPicture } from "@/app/_components/style/styled-code";
+import { creditBalance, currentSubscriptionFor } from "@/modules/billing/server";
 import pricingMessages from "@/messages/pricing";
-import { SubscriptionCard } from "./subscription-card";
+import packsMessages from "@/messages/packs";
+import { PastDueWarning } from "./subscription-card";
 import { manageSubscription } from "./billing-actions";
 import dashboardMessages from "@/messages/dashboard";
-import { CodeFilterBar, CodeOrganization, ManageLabels } from "./organization";
 import teamCopy from "@/messages/dashboard-team";
-import workspaceCopy from "@/messages/workspaces";
-import domainCopy from "@/messages/domains";
-import { customDomainsEnabled, listActiveHosts } from "@/modules/domains/server";
-import { CodeAddress } from "./domains/domain-forms";
-import brandKitMessages from "@/messages/brand-kits";
-import apiMessages from "@/messages/api";
-import { AccountSwitcher, AssignClient, CancelTransfer, TransferForm } from "./team/workspace-controls";
+import { ListControls, NewCode } from "./code-list-controls";
 
-export function generateMetadata() {
-  return seoMetadata("/dashboard");
-}
+export function generateMetadata() { return seoMetadata("/dashboard"); }
 
 export default async function DashboardPage({ searchParams }: PageProps<"/[lang]/dashboard">) {
-  const [copy, locale] = await Promise.all([getMessages(siteMessages), getLocale()]);
-  const t = copy.dashboardUi;
-  return (
-    <div className="flex min-h-screen flex-col bg-ground">
-      <SiteHeader>
-        <Suspense><DashboardNav /></Suspense>
-        <form action={`/auth/sign-out?lang=${locale}`} method="post">
-          <button type="submit" className={`${navLinkClass} cursor-pointer`}>
-            {t.signOut}
-          </button>
-        </form>
-      </SiteHeader>
-      <main className="mx-auto flex w-full max-w-[1000px] flex-col gap-3.5 px-4 sm:px-6 py-6 sm:py-12">
-        <h1 className="font-display text-4xl font-semibold">{t.title}</h1>
-        <Suspense fallback={<p className="text-muted">{t.loading}</p>}>
+  const { dashboardUi: copy } = await getMessages(siteMessages);
+  return <div className="flex flex-col bg-white">
+    <div className="min-h-dvh">
+      <AccountHeader active="codes" root />
+      <main className="mx-auto w-full max-w-[900px] px-5 pt-5 pb-12 sm:px-8 sm:pt-14 sm:pb-16">
+        <Suspense fallback={<><h1 className={accountHeading}>{copy.title}</h1><p className="mt-4 text-muted">{copy.loading}</p></>}>
           <Codes searchParams={searchParams} />
         </Suspense>
       </main>
-      <SiteFooter />
     </div>
-  );
-}
-
-async function DashboardNav() {
-  const [user, copy, receipt, to] = await Promise.all([getCurrentUser(), getMessages(siteMessages), getMessages(receiptCatalog), getHref()]);
-  if (!user) return null;
-  const account = await getAccountContext(user.id, user.email);
-  return <>
-    {account.isOwner && <Link href={to("/create")} className={navLinkClass}>{copy.dashboardUi.new}</Link>}
-    {hasPermission(account, "codes.create") && <MakeManyLink />}
-    {account.isOwner && <Link href={to("/dashboard/receipts")} className={navLinkClass}>{receipt.nav}</Link>}
-  </>;
+    <SiteFooter languages />
+  </div>;
 }
 
 async function Codes({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
-  const user = await getCurrentUser();
-  if (!user) {
-    const to = await getHref();
-    redirect(`${to("/login")}?next=${encodeURIComponent(to("/dashboard"))}`);
-  }
-  // Team members work in the account they chose (ADR 0010); everyone else in their own.
-  const account = await getAccountContext(user.id, user.email);
-  // Finishes codes paid with a credit whose request was cut off midway.
-  if (hasPermission(account, "codes.create")) await finishCodesPaidWithCredits(account.accountId);
-  const params = await searchParams;
-  const filters: CodeFilters = parseCodeFilters(params);
-  const clientFilter = isLabelId(params.client) ? params.client : "";
-  const filtered = filtersActive(filters) || Boolean(clientFilter);
-  const [allCodes, labels, organizationCopy, origin, styleMessages, scans, ta, locale, to, generator, accounts, clientResult, transfers, team, workspace, hosts, domainText, kits, api] = await Promise.all([
-    searchDashboardCodes(account.accountId, filters),
-    listCodeLabels(account.accountId),
-    getMessages(dashboardMessages),
-    requestOrigin(),
-    getMessages(codeStyle),
-    getScanTotals(account.accountId, 30),
-    getMessages(analyticsMessages),
-    getLocale(),
-    getHref(),
-    getMessages(generatorMessages),
-    listAccountsForUser(user.id, user.email),
-    listClients(account, { includeArchived: true }),
-    listOpenTransfers(account),
-    getMessages(teamCopy),
-    getMessages(workspaceCopy),
-    listActiveHosts(account.accountId),
-    getMessages(domainCopy),
-    getMessages(brandKitMessages),
-    getMessages(apiMessages),
+  const [user, to, copy, team, t, locale, params] = await Promise.all([
+    getCurrentUser(), getHref(), getMessages(siteMessages).then(m => m.dashboardUi), getMessages(teamCopy),
+    getMessages(dashboardMessages), getLocale(), searchParams,
   ]);
-  const copy = (await getMessages(siteMessages)).dashboardUi;
+  if (!user) redirect(`${to("/login")}?next=${encodeURIComponent(to("/dashboard"))}`);
+  const account = await getAccountContext(user.id, user.email);
+  const canCreate = hasPermission(account, "codes.create");
+  if (canCreate) await finishCodesPaidWithCredits(account.accountId);
   if (!hasPermission(account, "codes.read")) return <p role="alert">{team.notAllowed}</p>;
-  const transferCodes = transfers.length ? await getOwnedCodes(account.accountId, transfers.map(transfer => transfer.codeId)) : [];
+  const filters = parseCodeFilters(params);
+  const clientFilter = isLabelId(params.client) ? params.client : "";
+  const filtered = filtersActive(filters) || !!clientFilter;
+  const [allCodes, labels, origin, scans, ta, generator, accounts, clientResult, transfers, balance, packs] = await Promise.all([
+    searchDashboardCodes(account.accountId, filters), listCodeLabels(account.accountId), requestOrigin(),
+    getScanTotals(account.accountId, 30), getMessages(analyticsMessages), getMessages(generatorMessages),
+    listAccountsForUser(user.id, user.email), listClients(account, { includeArchived: true }), listOpenTransfers(account),
+    creditBalance(account.accountId), getMessages(packsMessages),
+  ]);
   const clients = clientResult.ok ? clientResult.clients : [];
-  const clientOptions = clients.map(({ id, name, archived }) => ({ id, name, archived }));
   const clientsIncluded = clientResult.ok && clientResult.included;
   const codes = clientFilter ? allCodes.filter(c => c.clientId === clientFilter) : allCodes;
+  const visible = codes.filter(c => c.status !== "archived");
+  const archived = codes.filter(c => c.status === "archived");
   const accountEmail = accounts.find(a => a.accountId === account.accountId)?.ownerEmail ?? user.email;
-  const canCreate = hasPermission(account, "codes.create");
-  const accountHeader = <header className="flex flex-col gap-3">
-    {accounts.length > 1 && <AccountSwitcher key={account.accountId} accounts={accounts} current={account.accountId} href={to("/dashboard")} roles={workspace.roles} t={team} />}
-    <nav aria-label={copy.title} className="-mx-2 flex flex-wrap gap-x-1 sm:-mx-3 sm:gap-x-3">
-      <Link data-testid="dashboard-team-link" className={navLinkClass} href={to("/dashboard/team")}>{team.team}</Link>
-      <Link data-testid="dashboard-clients-link" className={navLinkClass} href={to("/dashboard/clients")}>{team.clients}</Link>
-      {customDomainsEnabled() && <Link data-testid="dashboard-domains-link" className={navLinkClass} href={to("/dashboard/domains")}>{domainText.nav}</Link>}
-      <Link data-testid="dashboard-kits-link" className={navLinkClass} href={to("/dashboard/brand-kits")}>{kits.heading}</Link>
-      {hasPermission(account, "api.manage") && <Link data-testid="dashboard-api-link" className={navLinkClass} href={to("/dashboard/api")}>{api.dashboard.title}</Link>}
-    </nav>
-  </header>;
-  const visible = codes.filter((c) => c.status !== "archived");
-  const archived = codes.filter((c) => c.status === "archived");
-
-  const hasCodes = codes.length > 0 || (filtered && await accountHasCodes(account.accountId));
-  const canEdit = hasPermission(account, "codes.edit");
-  if (!hasCodes && !filtered && labels.length === 0) {
-    return (
-      <>
-      {accountHeader}
-      {account.isOwner && <Suspense><SubscriptionBlock userId={user.id} /></Suspense>}
-      <CreditsBar userId={account.accountId} canCreate={canCreate} isOwner={account.isOwner} />
-      <p className="break-all text-sm text-muted">{format(copy.signedIn, { email: user.email })}</p>
-      <div className="min-w-0 rounded-card border border-line bg-surface">
-        <CodeFilterBar key={account.accountId} filters={filters} labels={labels} href={to("/dashboard")} t={organizationCopy} />
-        {canEdit && <ManageLabels labels={labels} t={organizationCopy} />}
-      </div>
-      <div className="flex flex-col items-start gap-4 rounded-card border border-line bg-surface p-5 sm:p-8">
-        <p className="text-muted">
-          {formatParts(copy.empty, { email: <strong key="email" className="text-ink">{accountEmail}</strong> })}
-        </p>
-        {account.isOwner && <Link href={to("/create")} className={buttonPrimary}>
-          {copy.make}
-        </Link>}
-      </div>
-      <YourData />
-      </>
-    );
-  }
-
-  const designs = await loadDesigns(codes.map((c) => c.style));
+  const empty = codes.length === 0 && !filtered && labels.length === 0;
+  const designs = await loadDesigns(codes.map(c => c.style));
   const styles = new Map(codes.map((c, i) => [c.id, parseQrStyle(designs[i])]));
-
-  const toCard = (c: (typeof codes)[number]) => {
+  const query = new URLSearchParams();
+  if (filters.q) query.set("q", filters.q);
+  if (filters.folder) query.set("folder", filters.folder);
+  if (filters.tag) query.set("tag", filters.tag);
+  if (filters.status !== "all") query.set("status", filters.status);
+  if (clientFilter) query.set("client", clientFilter);
+  const newCode = (large = false) => <NewCode t={t} close={copy.close} one={account.isOwner ? to("/create") : undefined}
+    many={canCreate ? to("/dashboard/bulk") : undefined} credit={balance > 0 ? plural(locale, balance, packs.credits.dashboardNote) : undefined}
+    pack={account.isOwner && balance === 0 ? { href: to("/packs"), label: packs.credits.packsLink } : undefined} large={large} />;
+  function row(c: typeof codes[number]) {
+    const style = styles.get(c.id)!;
+    const { qrText } = shortLinkPartsFor(origin, c);
     const hosted = c.contentType === "url" ? null : hostedContentFor(c.contentType, c.destination);
-    return {
-    id: c.id,
-    content: hosted ? inputFromHosted(hosted) : undefined,
-    slug: c.slug,
-    name: c.name,
-    destination: c.destination,
-    status: c.status,
-    ...shortLinkPartsFor(origin, c),
-    style: styles.get(c.id)!,
-    createdAt: c.createdAt,
-    scans: {
-      label: c.analyticsEnabled ? plural(locale, scans.get(c.id) ?? 0, ta.compactScanPeriod) : ta.cardCountingOff,
-      summary: c.analyticsEnabled ? plural(locale, scans.get(c.id) ?? 0, ta.compactScans) : ta.cardCountingOff,
-      href: to(`/dashboard/scans/${c.id}`),
-      linkText: ta.cardStats,
-    },
-  };
-  };
-
-  const renderCard = (c: (typeof codes)[number]) => (
-    <CodeCard key={c.id} code={toCard(c)} styleMessages={styleMessages} copy={copy} generator={generator} pictureAlt={format(copy.codeAlt, { link: shortLinkPartsFor(origin, c).link })} canEdit={canEdit}>
-      <CodeOrganization codeId={c.id} assigned={{ folderId: c.folderId, folderName: c.folderName, tagIds: c.tagIds, tagNames: c.tagNames }}
-        labels={labels} editable={canEdit} t={organizationCopy} />
-      {(clientsIncluded || c.clientId) && <CompactRow icon="folder" title={team.clientLabel} testId="code-client-toggle"
-        value={<span data-testid="code-client">{clients.find(client => client.id === c.clientId)?.name ?? team.noClient}</span>}>
-        {canEdit && (c.status === "active" || c.status === "archived") && (clientsIncluded || c.clientId) &&
-          <AssignClient key={`${c.id}:${c.clientId}`} codeId={c.id} current={c.clientId} clients={clientOptions} included={clientsIncluded} t={team} />}
-      </CompactRow>}
-      {canEdit && (hosts.length > 0 || c.linkHost) && (c.status === "active" || c.status === "archived") &&
-        <CompactRow icon="link" title={domainText.addressLabel} value={c.linkHost ?? "ltqr.net"} testId="code-address-toggle"><CodeAddress codeId={c.id} current={c.linkHost} hosts={hosts} t={domainText} saveText={copy.save} /></CompactRow>}
-      {hasPermission(account, "codes.transfer") && (c.status === "active" || c.status === "archived") &&
-        !transfers.some(transfer => transfer.codeId === c.id) && <TransferForm codeId={c.id} t={team} />}
-    </CodeCard>
-  );
-
-  return (
-    <>
-      {accountHeader}
-      {account.isOwner && <Suspense><SubscriptionBlock userId={user.id} /></Suspense>}
-      <CreditsBar userId={account.accountId} canCreate={canCreate} isOwner={account.isOwner} />
-      <p className="break-all text-sm text-muted">{format(copy.signedIn, { email: user.email })}</p>
-      <div className="min-w-0 rounded-card border border-line bg-surface">
-      <CodeFilterBar key={account.accountId} filters={filters} labels={labels} href={to("/dashboard")} t={organizationCopy}
-        clientFilter={clientsIncluded || clientFilter || clients.length ? { value: clientFilter, clients: clientOptions, label: team.clientLabel, all: team.allClients } : undefined} />
-      {canEdit && <ManageLabels labels={labels} t={organizationCopy} />}
+    const content = hosted ? inputFromHosted(hosted) : null;
+    const destination = content ? `${generator.kinds[content.kind]}: ${content.summary}` : c.destination?.replace(/^https:\/\//, "");
+    const stopped = c.status === "blocked" ? copy.blocked : c.status === "refunded" ? copy.refunded : c.status === "disputed" ? copy.disputed : null;
+    const transfer = transfers.find(x => x.codeId === c.id);
+    return <li key={c.id} data-testid="code-card" data-code-id={c.id} data-slug={c.slug} data-status={c.status} className="border-t border-line">
+      <Link data-testid="code-open" href={`${to(`/dashboard/codes/${c.id}`)}${query.size ? `?${query}` : ""}`} prefetch={false}
+        className="flex min-w-0 items-center gap-3 py-3.5 no-underline">
+        <span aria-hidden="true" className="size-14 shrink-0 overflow-hidden rounded-lg sm:size-16"><StyledPicture matrix={createMatrix(qrText, styleEcc(style, "Q"))} style={style} label="" /></span>
+        <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+          <span className="text-[17px] font-semibold leading-snug [overflow-wrap:anywhere]">{c.name ?? c.slug}</span>
+          <span className={`truncate text-[15px] ${stopped ? "text-alert" : "text-muted"}`}>{stopped ?? destination}</span>
+          {transfer && <span className="text-[15px] text-muted [overflow-wrap:anywhere]" data-testid="pending-transfer">{format(team.pendingTransfer, { email: transfer.toEmail, date: formatDate(locale, transfer.expiresAt) })}</span>}
+        </span>
+        <span className="hidden w-[150px] shrink-0 truncate text-[15px] text-muted sm:block" title={c.folderName ?? undefined}>{c.folderName}</span>
+        <span className="max-w-[26%] shrink-0 text-right text-[15px] text-muted [overflow-wrap:anywhere]">{c.analyticsEnabled ? plural(locale, scans.get(c.id) ?? 0, ta.compactScans) : ta.cardCountingOff}</span>
+        <Icon name="chevron-right" className="text-muted" />
+      </Link>
+    </li>;
+  }
+  return <>
+    <div className="flex flex-wrap items-center justify-between gap-3">
+      <h1 className={accountHeading}>{copy.title}</h1>
+      {!empty && newCode()}
+    </div>
+    {account.isOwner && <Suspense><PaymentWarning userId={user.id} /></Suspense>}
+    {!empty ? <>
+      <div className="mt-4">
+        <ListControls key={account.accountId} filters={filters} labels={labels} href={to("/dashboard")} t={t} close={copy.close}
+          clientFilter={clientsIncluded || clientFilter || clients.length ? { value: clientFilter, clients, label: team.clientLabel, all: team.allClients } : undefined}
+          count={{ value: filtered ? codes.length : visible.length, text: filtered ? codes.length ? plural(locale, codes.length, t.found) : t.noResults : plural(locale, visible.length, t.codeCount) }}
+          credits={balance > 0 || !account.isOwner ? { value: balance, text: plural(locale, balance, t.creditsLeft) } : undefined} />
+        {!account.isOwner && <p className="mt-2 text-[15px] text-muted [overflow-wrap:anywhere]">{format(t.inAccount, { email: accountEmail })}</p>}
       </div>
-      <div className="flex min-w-0 items-center justify-between gap-2">
-      <p role="status" data-testid="code-results" data-count={codes.length} className="text-sm text-muted">
-        {codes.length === 0 ? organizationCopy.noResults : format(organizationCopy.results, { count: codes.length })}
-      </p>
-      {hasCodes && <a data-testid="download-all" href={to("/dashboard/export")} className={quietLinkClass} download>
-        <Icon name="download" /><span>{copy.downloadAll}<span className="sr-only"> (ZIP)</span></span>
-      </a>}
-      </div>
-      {transfers.length > 0 && <section className="flex flex-col gap-3 rounded-card border border-line bg-surface p-5">
-        <h2 className="text-lg font-semibold">{team.openTransfers}</h2>
-        {transfers.map(transfer => <div key={transfer.id} className="flex flex-col gap-1">
-          <p className="font-medium break-words">{transferCodes.find(c => c.id === transfer.codeId)?.name ?? transferCodes.find(c => c.id === transfer.codeId)?.slug ?? transfer.codeId}</p>
-          <CancelTransfer transfer={transfer} date={formatDate(locale, transfer.expiresAt)} t={team} />
-        </div>)}
-      </section>}
-      {visible.map(renderCard)}
-      {archived.length > 0 ? (
-        <details open={filtered || undefined} className="flex flex-col gap-4">
-          <summary className="cursor-pointer py-2 font-medium">{format(copy.archived, { count: archived.length })}</summary>
-          <div className="mt-3.5 flex flex-col gap-3.5">
-            {archived.map(renderCard)}
-          </div>
-        </details>
-      ) : null}
-      <YourData />
-    </>
-  );
+      {!!visible.length && <ul className="mt-5 border-b border-line">{visible.map(row)}</ul>}
+      {!!archived.length && <details open={filtered || undefined} className="group/row border-b border-line">
+        <summary className="flex min-h-[52px] cursor-pointer list-none items-center justify-between gap-2 font-medium [&::-webkit-details-marker]:hidden">
+          {format(copy.archived, { count: archived.length })}<Icon name="chevron-down" className="text-muted group-open/row:rotate-180" />
+        </summary><ul>{archived.map(row)}</ul>
+      </details>}
+    </> : <div className="mx-auto mt-16 flex max-w-lg flex-col items-center gap-4 text-center">
+      {!account.isOwner && <p className="text-muted [overflow-wrap:anywhere]">{format(t.inAccount, { email: accountEmail })}</p>}
+      {balance > 0 || !account.isOwner ? <span data-testid="credits-balance" data-balance={balance} className="text-muted">{plural(locale, balance, t.creditsLeft)}</span> : null}
+      {account.isOwner || canCreate ? <>
+        <span aria-hidden="true" className="[&>svg]:size-24 sm:[&>svg]:size-28"><LogoMark /></span>
+        <h2 className="font-display text-[40px] font-semibold leading-tight sm:text-[52px]">{t.emptyTitle}</h2><p className="text-muted">{t.emptyText}</p>{newCode(true)}
+      </> : <p>{format(copy.empty, { email: accountEmail })}</p>}
+    </div>}
+  </>;
 }
 
-/** Billing is personal to the signed-in user, never the selected workspace.
- *  A failure to load billing details does not prevent access to existing codes. */
-async function SubscriptionBlock({ userId }: { userId: string }) {
-  const [sub, t, locale, to] = await Promise.all([
-    currentSubscriptionFor(userId).catch((error) => {
-      console.error("[dashboard] subscription details failed", error);
-      return null;
-    }),
-    getMessages(pricingMessages), getLocale(), getHref(),
-  ]);
-  if (!sub) return null;
-  const { plan, period, status, currentPeriodEnd, cancelAtPeriodEnd } = sub;
-  return <SubscriptionCard sub={{ plan, period, status, currentPeriodEnd, cancelAtPeriodEnd }} name={t.subs[plan].name} t={t.subscription} locale={locale}
-    action={manageSubscription.bind(null, to("/dashboard"))} />;
+async function PaymentWarning({ userId }: { userId: string }) {
+  const [sub, t, to] = await Promise.all([currentSubscriptionFor(userId).catch(error => {
+    console.error("[dashboard] subscription details failed", error); return null;
+  }), getMessages(pricingMessages), getHref()]);
+  return sub?.status === "past_due" ? <PastDueWarning t={t.subscription} action={manageSubscription.bind(null, to("/dashboard"))} /> : null;
 }

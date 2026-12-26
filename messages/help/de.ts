@@ -43,7 +43,7 @@ const copy = {
       summary: "Ändern Sie das Ziel, ohne den gedruckten QR-Code auszutauschen.",
       steps: [
         "Melden Sie sich an und suchen Sie den dauerhaften Website-Code unter „Meine Codes“.",
-        "Öffnen Sie den Code. Wählen Sie „Link ändern“, geben Sie die neue HTTPS-Adresse ein und wählen Sie „Speichern“.",
+        "Öffnen Sie den Code. Wählen Sie Ändern, geben Sie die neue HTTPS-Adresse ein und speichern Sie.",
         "Warten Sie etwa eine Minute und scannen Sie dann den gedruckten Code, um das neue Ziel zu prüfen.",
       ],
     },
@@ -106,7 +106,7 @@ const copy = {
       summary: "Lösen Sie ein Guthaben ein, statt einen weiteren Code zu bezahlen.",
       steps: [
         "Melden Sie sich mit der E-Mail-Adresse an, zu der das Guthaben gehört.",
-        "Wählen Sie unter „Meine Codes“ die Schaltfläche „Neuer dauerhafter Code“ und füllen Sie die Felder aus.",
+        "Wählen Sie unter Meine Codes Neuer Code und dann Ein Code. Füllen Sie die Felder aus.",
         "Wählen Sie „1 Guthaben einlösen“ statt der Zahlung. Laden Sie den Code herunter und verwalten Sie ihn unter „Meine Codes“.",
       ],
     },
@@ -114,7 +114,7 @@ const copy = {
       title: "Viele Codes aus einer CSV-Datei erstellen",
       summary: "Erstellen Sie mehrere dauerhafte Website-Codes mit Ihrem Guthaben.",
       steps: [
-        "Melden Sie sich an und wählen Sie unter „Meine Codes“ die Schaltfläche „Viele erstellen“.",
+        "Melden Sie sich an und wählen Sie unter Meine Codes Neuer Code und dann Viele Codes auf einmal.",
         "Laden Sie eine CSV-Datei mit höchstens 1.000 Zeilen hoch, mit einer Spalte url oder link und optional name, oder fügen Sie einen Link pro Zeile ein. Jeder Link muss mit HTTPS beginnen.",
         "Prüfen Sie, ob Sie ein Guthaben pro Zeile haben, und wählen Sie „Codes erstellen“. Korrigieren Sie gemeldete Zeilen und senden Sie erneut ab. Laden Sie das ZIP mit SVG- und PNG-Bildern, der Link-Tabelle und einem PDF-Bericht herunter.",
       ],
@@ -123,8 +123,8 @@ const copy = {
       title: "Codes im Dashboard finden",
       summary: "Suchen und filtern Sie dauerhafte Codes, auch archivierte.",
       steps: [
-        "Melden Sie sich an, öffnen Sie „Meine Codes“ und dann „Suche und Filter“.",
-        "Geben Sie unter „Codes suchen“ einen Namen, einen Kurzcode oder ein Ziel ein. Die Ergebnisse aktualisieren sich beim Tippen.",
+        "Melden Sie sich an und öffnen Sie Meine Codes. Tippen Sie auf dem Handy auf das Suchsymbol.",
+        "Geben Sie einen Namen, einen Kurzcode oder ein Ziel in das Suchfeld ein. Die Ergebnisse werden beim Tippen aktualisiert.",
         "Filtern Sie nach Ordner, Tag oder Status. Mit „Zurücksetzen“ sehen Sie wieder alle Codes. Klappen Sie bei Bedarf den Bereich „Archiviert“ auf.",
       ],
     },
@@ -132,27 +132,27 @@ const copy = {
       title: "Codes mit Ordnern und Tags organisieren",
       summary: "Gruppieren Sie Codes, ohne gedruckte Links zu verändern.",
       steps: [
-        "Öffnen Sie „Meine Codes“ und klappen Sie „Ordner und Tags verwalten“ auf.",
-        "Erstellen Sie einen Ordner oder Tag. Vorhandene ändern Sie mit „Umbenennen“ oder „Löschen“.",
-        "Öffnen Sie den Code, wählen Sie „Ordner und Tags“, dann höchstens einen Ordner und beliebig viele Tags und zuletzt „Speichern“. Wenn Sie einen Ordner oder Tag löschen, bleiben die Codes erhalten.",
+        "Öffnen Sie Meine Codes, dann das runde Kontomenü und Ordner und Tags.",
+        "Wählen Sie Neuer Ordner oder Neuer Tag. Öffnen Sie ein Label, um es umzubenennen oder zu löschen.",
+        "Öffnen Sie den Code, dann das Drei-Punkte-Menü und Ordner und Tags. Wählen Sie höchstens einen Ordner und beliebig viele Tags und speichern Sie. Das Löschen eines Labels löscht keine Codes.",
       ],
     },
     "archive-code": {
       title: "Code archivieren oder zurückholen",
       summary: "Blenden Sie einen Code aus der aktiven Liste aus, ohne ihn zu stoppen.",
       steps: [
-        "Suchen und öffnen Sie den Code unter „Meine Codes“ und wählen Sie „Archivieren“.",
+        "Öffnen Sie den Code in Meine Codes und wählen Sie Archivieren im Drei-Punkte-Menü.",
         "Der Code leitet weiterhin weiter. Sie finden ihn im Bereich „Archiviert“ oder über den Statusfilter „Archiviert“.",
-        "Mit „Wieder aktivieren“ kehrt er in die Liste der aktiven Codes zurück.",
+        "Wählen Sie im Drei-Punkte-Menü die Option zum Reaktivieren, um ihn wieder in die aktive Liste zu verschieben.",
       ],
     },
     "export-data": {
       title: "Codes und Daten exportieren",
       summary: "Sichern Sie Kurzlinks, Ziele und Bestellungen als eigene Kopie.",
       steps: [
-        "Melden Sie sich an, öffnen Sie „Meine Codes“ und klappen Sie „Ihre Daten“ auf.",
+        "Melden Sie sich an, öffnen Sie in Meine Codes das runde Kontomenü und wählen Sie Alles herunterladen.",
         "Wählen Sie „Codes, CSV“ für eine Tabelle oder „Codes und Bestellungen, JSON“ für Codes und Bestellungen.",
-        "Wenn Sie auch die Code-Bilder und die Link-Tabelle als ZIP möchten, wählen Sie „Alle herunterladen“ oberhalb der Codes.",
+        "Wählen Sie Alle Bilder, ZIP, wenn Sie auch die Codebilder und die Linktabelle wünschen.",
       ],
     },
     receipts: {
@@ -160,7 +160,7 @@ const copy = {
       summary: "Finden und drucken Sie den Beleg für einen Kauf.",
       steps: [
         "Geben Sie beim Bezahlen bei Bedarf Ihre Firma und Ihre USt-IdNr. an.",
-        "Melden Sie sich mit der E-Mail-Adresse vom Kauf an und wählen Sie unter „Meine Codes“ den Punkt „Belege“.",
+        "Melden Sie sich mit der beim Kauf verwendeten E-Mail-Adresse an und wählen Sie die Belege im runden Kontomenü.",
         "Wählen Sie beim passenden Kauf „Öffnen“ und dann „Drucken oder als PDF speichern“.",
       ],
     },
@@ -168,7 +168,7 @@ const copy = {
       title: "Scan-Statistik ansehen oder abschalten",
       summary: "Sehen Sie tägliche Scan-Zahlen oder schalten Sie die Zählung für einen Code aus.",
       steps: [
-        "Suchen Sie unter „Meine Codes“ einen dauerhaften Code und öffnen Sie „Scans“.",
+        "Öffnen Sie unter Meine Codes einen dauerhaften Code und wählen Sie die Scan-Statistik.",
         "Wählen Sie einen Zeitraum und sehen Sie sich die Summen nach Tag, Land, Gerät und System an. Die Tage richten sich nach UTC.",
         "Mit „Zählung ausschalten“ werden neue Scans nicht mehr gezählt, der Code funktioniert weiter. Mit „Zählung einschalten“ geht es weiter. Auf derselben Seite verwalten Sie auch die wöchentlichen E-Mails.",
       ],
@@ -177,7 +177,7 @@ const copy = {
       title: "Abonnement verwalten oder kündigen",
       summary: "Ändern Sie Business oder Agency, ohne Ihre Codes zu verlieren.",
       steps: [
-        "Melden Sie sich an und suchen Sie Ihren Tarif unter „Meine Codes“.",
+        "Melden Sie sich an und öffnen Sie das runde Kontomenü in Meine Codes, um Ihren Tarif zu finden.",
         "Wählen Sie „Verwalten“ neben Ihrem Tarif, um das Abrechnungsportal zu öffnen. Prüfen und bestätigen Sie dort die Änderung oder Kündigung.",
         "Nach einer Kündigung bleiben die Werkzeuge des Tarifs bis zum Ende des bezahlten Zeitraums verfügbar. Ihre Codes und Ihr ungenutztes Guthaben behalten Sie.",
       ],

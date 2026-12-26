@@ -76,7 +76,7 @@ const copy = {
         },
         {
           q: "KDV faturası alabilir miyim?",
-          a: "Evet. Gerekirse ödeme sırasında şirket adınızı ve KDV numaranızı girin. Ödemeden sonra Kodlarım bölümünde Makbuzlar’ı açarak makbuzunuzu yazdırın veya PDF olarak kaydedin.",
+          a: "Evet. Gerekirse ödeme sırasında şirket adınızı ve KDV numaranızı girin. Ödemeden sonra Kodlarım bölümünde hesap menüsünü açıp Makbuzlar’ı seçerek makbuzunuzu yazdırın veya PDF olarak kaydedin.",
         },
       ],
     },
@@ -85,7 +85,7 @@ const copy = {
       items: [
         {
           q: "Baskıdan sonra hedefi nasıl değiştiririm?",
-          a: "Satın alırken kullandığınız e-posta adresiyle giriş yapın. Kodlarım bölümünde kodu açın ve Bağlantıyı değiştir’i seçin, güvenli bir HTTPS adresi girin ve kaydedin. Değişikliğin her yere ulaşması yaklaşık bir dakika sürer, basılı kod aynı kalır.",
+          a: "Satın alırken kullandığınız e-posta adresiyle giriş yapın. Kodlarım bölümünde kodu açın ve Düzenle’yi seçin, güvenli bir HTTPS adresi girin ve kaydedin. Değişikliğin her yere ulaşması yaklaşık bir dakika sürer, basılı kod aynı kalır.",
         },
         {
           q: "Taramaları sayabilir miyim?",
@@ -97,7 +97,7 @@ const copy = {
         },
         {
           q: "Kodlarımı ve bağlantılarımı dışa aktarabilir miyim?",
-          a: "Evet. Kodlarım bölümünde Verileriniz kısmından CSV veya JSON indirebilirsiniz. JSON siparişleri de içerir. Panelde ayrıca kod görselleri ve bağlantı tablosu içeren bir ZIP de vardır.",
+          a: "Evet. Kodlarım bölümünde hesap menüsündeki Her şeyi indir seçeneğinden CSV veya JSON indirebilirsiniz. JSON siparişleri de içerir. Panelde ayrıca kod görselleri ve bağlantı tablosu içeren bir ZIP de vardır.",
         },
         {
           q: "Bir kodu arşivlediğimde ne olur?",

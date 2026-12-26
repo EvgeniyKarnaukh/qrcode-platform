@@ -240,6 +240,10 @@ const en = {
     "title": "Purchase receipt | Lifetime QR Code",
     "description": "View the receipt for a selected purchase in your account."
   },
+  "/dashboard/codes/[id]": {
+    title: "Permanent QR code details",
+    description: "View, download and manage a selected permanent QR code.",
+  },
   "/dashboard/scans/[id]": {
     "title": "QR code scan statistics",
     "description": "View the scan statistics for a selected permanent QR code."

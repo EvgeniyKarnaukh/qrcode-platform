@@ -76,7 +76,7 @@ const copy = {
         },
         {
           q: "Czy mogę dostać fakturę VAT?",
-          a: "Tak. W razie potrzeby podaj przy płatności nazwę firmy i numer VAT. Po płatności otwórz Potwierdzenia zakupu w sekcji Moje kody, aby wydrukować potwierdzenie lub zapisać je jako PDF.",
+          a: "Tak. W razie potrzeby podaj przy płatności nazwę firmy i numer VAT. Po płatności otwórz menu konta w sekcji Moje kody i wybierz Potwierdzenia zakupu, aby wydrukować potwierdzenie lub zapisać je jako PDF.",
         },
       ],
     },
@@ -85,7 +85,7 @@ const copy = {
       items: [
         {
           q: "Jak zmienić adres docelowy po wydruku?",
-          a: "Zaloguj się adresem e-mail użytym przy zakupie. W sekcji Moje kody otwórz kod i wybierz Zmień link, wpisz bezpieczny adres HTTPS i zapisz. Zmiana dociera wszędzie w około minutę, a wydrukowany kod pozostaje ten sam.",
+          a: "Zaloguj się adresem e-mail użytym przy zakupie. W sekcji Moje kody otwórz kod i wybierz Zmień, wpisz bezpieczny adres HTTPS i zapisz. Zmiana dociera wszędzie w około minutę, a wydrukowany kod pozostaje ten sam.",
         },
         {
           q: "Czy mogę liczyć skany?",
@@ -97,7 +97,7 @@ const copy = {
         },
         {
           q: "Czy mogę wyeksportować swoje kody i linki?",
-          a: "Tak. W sekcji Moje kody, w części Twoje dane, pobierzesz CSV lub JSON. JSON zawiera też zamówienia. W panelu dostępny jest również ZIP z obrazami kodów i arkuszem linków.",
+          a: "Tak. W sekcji Moje kody, w menu konta wybierz Pobierz wszystko; tam, pobierzesz CSV lub JSON. JSON zawiera też zamówienia. W panelu dostępny jest również ZIP z obrazami kodów i arkuszem linków.",
         },
         {
           q: "Co się dzieje, gdy zarchiwizuję kod?",

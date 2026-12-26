@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { createClient } from "@supabase/supabase-js";
-import { openDashboardCard, signInEmailFor, signInLinkFor, uniqueEmail } from "./helpers";
+import { openDashboardCard, closeDialog, openAccountMenu, signInEmailFor, signInLinkFor, uniqueEmail } from "./helpers";
 
 const db = () => createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SECRET_KEY!, { auth: { persistSession: false } });
 
@@ -54,13 +54,16 @@ test("a Ukrainian buyer stays in Ukrainian from the first error to sign-out", as
   await page.goto(link);
   await expect(page).toHaveURL(/\/uk\/dashboard/);
 
-  const card = page.getByTestId("code-card");
-  await openDashboardCard(card);
+  const row = page.getByTestId("code-card");
+  const card = await openDashboardCard(row);
   await card.getByTestId("edit-code").click();
   await card.getByTestId("code-destination").fill("http://example.com");
   await card.getByTestId("save-code").click();
   await expect(card.getByTestId("save-status")).toContainText("Використайте захищену адресу");
-  await page.locator('form[action^="/auth/sign-out"] button').click();
+  await closeDialog(page, "code-edit-sheet");
+  await page.goto("/uk/dashboard");
+  await openAccountMenu(page);
+  await page.getByTestId("sign-out").click();
   await expect(page).toHaveURL(/\/uk$/);
 
   await page.goto(`/auth/callback?next=${encodeURIComponent("/uk/dashboard")}`);

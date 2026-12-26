@@ -1,6 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page, type TestInfo } from "@playwright/test";
 import { localDb, openSheet, signInBuyer, uniqueEmail } from "./helpers";
+import { openAccountMenu } from "./helpers";
 
 async function capture(page: Page, info: TestInfo, name: string) {
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
@@ -146,6 +147,7 @@ test("API keys and daily report, one-time secrets and questions", async ({ page,
     const other = await otherContext.newPage();
     await other.goto("/dashboard");
     if (await other.getByTestId("cookie-reject").isVisible()) await other.getByTestId("cookie-reject").click();
+    await openAccountMenu(other);
     await other.getByTestId("account-switcher").selectOption(ownerId);
     await other.getByTestId("switch-account").click();
     await expect.poll(async () => (await otherContext.cookies()).find(c => c.name === "ltqr_account")?.value).toBe(ownerId);

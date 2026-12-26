@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { LogoMark } from "../site-chrome";
+import { AccountMenuData } from "./account-menu-data";
 import { Icon } from "../icon";
 import { site } from "@/app/_lib/site";
 import { getCurrentUser } from "@/modules/auth/server";
@@ -16,8 +17,12 @@ type Tab = "codes" | "clients" | "team" | "domains" | "kits" | "api";
 type TabLink = { id: Tab; text: string; href: string };
 const tabHeight = "h-16";
 
-/** The signed-in sections share navigation, but the phone only shows the parent. */
-export async function AccountHeader({ active, parent = "codes" }: { active?: Tab; parent?: Tab | { text: string; href: string } }) {
+/**
+ * The signed-in sections share navigation, but the phone only shows the parent.
+ * `loading`: the header of a waiting page. It holds the place of the account button without reading its data twice.
+ * Such a page uses no <main>: while the answer streams in, both are in the document.
+ */
+export async function AccountHeader({ active, parent = "codes", root = false, loading = false }: { active?: Tab; root?: boolean; loading?: boolean; parent?: Tab | { text: string; href: string } }) {
   const [to, s, t, d, k] = await Promise.all([
     getHref(), getMessages(siteCopy), getMessages(teamCopy), getMessages(domainCopy), getMessages(kitCopy),
   ]);
@@ -32,18 +37,17 @@ export async function AccountHeader({ active, parent = "codes" }: { active?: Tab
   const back = typeof parent === "string" ? tabs.find(tab => tab.id === parent)! : parent;
   const logo = <Link href={to("/")} aria-label={site.brandName} prefetch={false}
     className="inline-flex size-11 shrink-0 items-center justify-center sm:[&>svg]:size-[34px]"><LogoMark /></Link>;
+  const circle = <div aria-hidden="true" className={`ml-auto size-11 shrink-0 rounded-full bg-quiet ${root ? "" : "hidden sm:block"}`} />;
   return <header className="bg-white">
-    <div className="flex h-[60px] items-center justify-between pl-3 pr-4 sm:hidden">
-      <Link href={back.href} className="inline-flex min-h-11 items-center gap-1 pr-2 font-medium text-muted no-underline hover:text-ink">
-        <Icon name="chevron-left" className="size-[22px]" />{back.text}
-      </Link>
+    <div className="flex min-h-[60px] items-center justify-between gap-2 px-4 sm:min-h-16 sm:justify-start sm:gap-3 sm:border-b sm:border-line sm:px-6 lg:gap-7 lg:px-8">
+      {!root && <Link href={back.href} data-testid="account-back" className="inline-flex min-h-11 min-w-0 items-center gap-1 pr-2 font-medium text-muted no-underline hover:text-ink sm:hidden">
+        <Icon name="chevron-left" className="size-[22px]" /><span className="[overflow-wrap:anywhere]">{back.text}</span>
+      </Link>}
       {logo}
-    </div>
-    <div className="hidden items-center gap-5 border-b border-line px-6 sm:flex lg:gap-7 lg:px-8">
-      {logo}
-      <Suspense fallback={<div aria-hidden="true" className={tabHeight} />}>
+      <Suspense fallback={<div aria-hidden="true" className={`hidden sm:block ${tabHeight}`} />}>
         <AccountTabs tabs={tabs} active={active} label={t.account} />
       </Suspense>
+      {loading ? circle : <Suspense fallback={circle}><AccountMenuData root={root} /></Suspense>}
     </div>
   </header>;
 }
@@ -54,10 +58,10 @@ async function AccountTabs({ tabs, active, label }: { tabs: TabLink[]; active?: 
   const visible = tabs.filter(({ id }) =>
     (id !== "domains" || customDomainsEnabled()) &&
     (id !== "api" || (account && hasPermission(account, "api.manage"))));
-  return <nav aria-label={label} data-testid="account-nav" className={`flex min-w-0 items-center ${tabHeight}`}>
+  return <nav aria-label={label} data-testid="account-nav" className="hidden min-w-0 flex-wrap items-center sm:flex">
     {visible.map(tab => <Link key={tab.id} href={tab.href} data-testid={`account-tab-${tab.id}`}
       aria-current={tab.id === active ? "page" : undefined}
-      className={`inline-flex h-16 items-center px-2 text-center text-[15px] leading-tight no-underline lg:px-3.5 ${tab.id === active ? "font-semibold text-ink shadow-[inset_0_-2px_0_var(--color-ink)]" : "font-medium text-muted hover:text-ink"}`}>
+      className={`inline-flex min-h-16 items-center px-2 text-center text-[15px] leading-tight no-underline lg:px-3.5 ${tab.id === active ? "font-semibold text-ink shadow-[inset_0_-2px_0_var(--color-ink)]" : "font-medium text-muted hover:text-ink"}`}>
       {tab.text}
     </Link>)}
   </nav>;

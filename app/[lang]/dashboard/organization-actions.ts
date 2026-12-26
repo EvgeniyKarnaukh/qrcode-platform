@@ -24,6 +24,7 @@ export async function saveLabel(kind: LabelKind, id: string | null, _prev: Organ
   if ((remove && !id) || (!remove && !name)) return { result: "invalid" };
   const result = await changeCodeLabel(owner, kind, remove && id ? { id, remove: true } : { id: id ?? undefined, name: name! });
   if (result === "saved") revalidatePath("/[lang]/dashboard", "page");
+  if (result === "saved") revalidatePath("/[lang]/dashboard/codes/[id]", "page");
   return { result };
 }
 
@@ -35,5 +36,6 @@ export async function saveOrganization(codeId: string, _prev: OrganizationState,
   if (!isLabelId(codeId) || (folder !== "" && !isLabelId(folder)) || !tags.every(isLabelId)) return { result: "invalid" };
   const saved = await setCodeLabels(owner, codeId, folder || null, [...new Set(tags)]);
   if (saved) revalidatePath("/[lang]/dashboard", "page");
+  if (saved) revalidatePath("/[lang]/dashboard/codes/[id]", "page");
   return { result: saved ? "saved" : "failed" };
 }

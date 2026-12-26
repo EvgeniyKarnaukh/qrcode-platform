@@ -43,7 +43,7 @@ const copy = {
       summary: "Basılı QR kodu değiştirmeden hedefi güncelleyin.",
       steps: [
         "Giriş yapın ve kalıcı web sitesi kodunu Kodlarım bölümünde bulun.",
-        "Kodu açın. Bağlantıyı değiştir’i seçin, yeni HTTPS adresini girin ve Kaydet’i seçin.",
+        "Kodu açın. Düzenle’yi seçin, yeni HTTPS adresini girin ve kaydedin.",
         "Yaklaşık bir dakika bekleyin, ardından yeni hedefi kontrol etmek için basılı kodu tarayın.",
       ],
     },
@@ -106,7 +106,7 @@ const copy = {
       summary: "Bir kod daha satın almak yerine tek kredi kullanın.",
       steps: [
         "Kredilerin bulunduğu e-posta adresiyle giriş yapın.",
-        "Kodlarım bölümünde Yeni kalıcı kod’u seçin ve alanları doldurun.",
+        "Kodlarım’da Yeni kod, ardından Tek kod’u seçip alanları doldurun.",
         "Ödeme düğmesi yerine 1 kredi kullan’ı seçin. Kodu indirin ve Kodlarım bölümünde yönetin.",
       ],
     },
@@ -114,7 +114,7 @@ const copy = {
       title: "CSV ile toplu kod oluşturma",
       summary: "Hesap kredileriyle birden çok kalıcı web sitesi kodu oluşturun.",
       steps: [
-        "Giriş yapın ve Kodlarım bölümünde Toplu oluştur’u seçin.",
+        "Giriş yapın ve Kodlarım’da Yeni kod, ardından Birden çok kod’u seçin.",
         "url veya link sütunu ve isteğe bağlı name sütunu olan, en fazla 1000 satırlık bir CSV yükleyin ya da her satıra bir bağlantı yapıştırın. Her bağlantı HTTPS olmalıdır.",
         "Satır başına bir krediniz olduğunu kontrol edin ve Kodları oluştur’u seçin. Bildirilen satırları düzeltip yeniden gönderin. SVG ve PNG görsellerini, bağlantı tablosunu ve PDF raporunu içeren ZIP’i indirin.",
       ],
@@ -123,8 +123,8 @@ const copy = {
       title: "Panelde kod bulma",
       summary: "Arşivdekiler dahil kalıcı kodları hızla arayın ve filtreleyin.",
       steps: [
-        "Giriş yapın, Kodlarım’ı ve ardından Arama ve filtreler’i açın.",
-        "Kod ara alanına bir ad, kısa kod veya hedef yazın. Siz yazdıkça sonuçlar güncellenir.",
+        "Giriş yapın ve Kodlarım’ı açın. Telefonda arama simgesine dokunun.",
+        "Arama alanına bir ad, kısa kod veya hedef yazın. Siz yazdıkça sonuçlar güncellenir.",
         "Klasör, etiket veya duruma göre filtreleyin. Tam listeye dönmek için Temizle’yi seçin. Gerekirse Arşivde bölümünü genişletin.",
       ],
     },
@@ -132,27 +132,27 @@ const copy = {
       title: "Kodları klasör ve etiketlerle düzenleme",
       summary: "Basılı bağlantıları etkilemeden kodları gruplayın.",
       steps: [
-        "Kodlarım’ı açın ve Klasör ve etiketleri yönet’i genişletin.",
-        "Klasör veya etiket oluşturun. Mevcut olanları yönetmek için Yeniden adlandır veya Sil’i kullanın.",
-        "Kodu açın, Klasör ve etiketler’i seçin, en fazla bir klasör ve istediğiniz kadar etiket işaretleyin, ardından Kaydet’i seçin. Klasör veya etiket silmek kodları silmez.",
+        "Kodlarım’ı, ardından yuvarlak hesap düğmesini ve Klasörler ve etiketler’i açın.",
+        "Yeni klasör veya yeni etiket seçin. Yeniden adlandırmak veya silmek için etiketi açın.",
+        "Kodu, üç noktalı menüyü ve klasör ile etiketler seçeneğini açın. En fazla bir klasör ve istediğiniz etiketleri seçip kaydedin. Bir etiketi silmek kodları silmez.",
       ],
     },
     "archive-code": {
       title: "Kodu arşivleme veya geri alma",
       summary: "Bir kodu durdurmadan etkin listeden gizleyin.",
       steps: [
-        "Kodu Kodlarım bölümünde bulun, açın ve Arşivle’yi seçin.",
+        "Kodu Kodlarım’da açın ve üç noktalı menüden Arşivle’yi seçin.",
         "Kod yönlendirmeye devam eder. Onu Arşivde bölümünde veya Arşivde durum filtresiyle bulun.",
-        "Etkin kod listesine döndürmek için Etkin kodlara geri al’ı seçin.",
+        "Etkin listeye dönmek için üç noktalı menüden Etkin kodlara geri al’ı seçin.",
       ],
     },
     "export-data": {
       title: "Kodlarınızı ve verilerinizi dışa aktarma",
       summary: "Kısa bağlantıların, hedeflerin ve siparişlerin kendi kopyanızı saklayın.",
       steps: [
-        "Giriş yapın, Kodlarım’ı açın ve Verileriniz bölümünü genişletin.",
+        "Giriş yapın ve Kodlarım’da yuvarlak hesap menüsünü, ardından Tümünü indir’i açın.",
         "Tablo için Kodlar, CSV’yi, kodlar ve siparişler için Kodlar ve siparişler, JSON’u seçin.",
-        "Kod görsellerini ve bağlantı tablosunu ZIP olarak istiyorsanız kodların üzerindeki Tümünü indir’i kullanın.",
+        "Kod görselleri ve bağlantı tablosunu da istiyorsanız tüm görselleri içeren ZIP’i seçin.",
       ],
     },
     receipts: {
@@ -160,7 +160,7 @@ const copy = {
       summary: "Bir satın almanın makbuzunu bulun ve yazdırın.",
       steps: [
         "Gerekirse ödeme sırasında şirketinizi ve KDV numaranızı girin.",
-        "Ödeme yaptığınız e-posta adresiyle giriş yapın ve Kodlarım bölümünde Makbuzlar’ı seçin.",
+        "Ödeme yaptığınız e-posta ile giriş yapın ve yuvarlak hesap menüsünden makbuzları seçin.",
         "İlgili satın almada Aç’ı, ardından Yazdır veya PDF olarak kaydet’i seçin.",
       ],
     },
@@ -168,7 +168,7 @@ const copy = {
       title: "Tarama istatistiklerini görme veya kapatma",
       summary: "Günlük tarama sayılarını görün veya bir kod için sayımı kapatın.",
       steps: [
-        "Kodlarım bölümünde kalıcı bir kod bulun ve Taramalar’ı açın.",
+        "Kodlarım’da kalıcı bir kodu açın ve tarama istatistiklerini seçin.",
         "Bir dönem seçin ve gün, ülke, cihaz ve sisteme göre toplamları inceleyin. Günler UTC’ye göredir.",
         "Kodu durdurmadan yeni taramaları saymayı bırakmak için Sayımı kapat’ı seçin. Sayımı aç ile devam ettirin. Haftalık e-postaları da aynı sayfadan yönetin.",
       ],
@@ -177,7 +177,7 @@ const copy = {
       title: "Aboneliği yönetme veya iptal etme",
       summary: "Kodlarınızı kaybetmeden Business veya Agency planınızı değiştirin.",
       steps: [
-        "Giriş yapın ve Kodlarım bölümünde planınızı bulun.",
+        "Giriş yapın ve planınızı bulmak için Kodlarım’daki yuvarlak hesap menüsünü açın.",
         "Faturalama portalını açmak için planınızın yanındaki Yönetin’i seçin. Değişikliği veya iptali orada inceleyip onaylayın.",
         "İptal ederseniz plan araçları ödenmiş dönemin sonuna kadar açık kalır. Mevcut kodlarınız ve kullanılmayan kredileriniz sizin kalır.",
       ],

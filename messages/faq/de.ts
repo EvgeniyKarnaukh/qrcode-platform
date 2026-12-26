@@ -76,7 +76,7 @@ const copy = {
         },
         {
           "q": "Erhalte ich eine Rechnung mit MwSt.?",
-          "a": "Ja. Geben Sie beim Bezahlen gegebenenfalls Ihren Firmennamen und Ihre USt-IdNr. ein. Öffnen Sie danach unter „Meine Codes“ „Belege“, um den Beleg zu drucken oder als PDF zu speichern."
+          "a": "Ja. Geben Sie beim Bezahlen gegebenenfalls Ihren Firmennamen und Ihre USt-IdNr. ein. Öffnen Sie danach unter „Meine Codes“ im Kontomenü „Belege“, um den Beleg zu drucken oder als PDF zu speichern."
         }
       ]
     },
@@ -85,7 +85,7 @@ const copy = {
       "items": [
         {
           "q": "Wie ändere ich das Ziel nach dem Druck?",
-          "a": "Melden Sie sich mit der beim Kauf verwendeten E-Mail-Adresse an. Öffnen Sie unter „Meine Codes“ den Code, wählen Sie „Link ändern“, geben Sie eine sichere HTTPS-Adresse ein und speichern Sie. Warten Sie etwa eine Minute auf die Verteilung der Änderung; der gedruckte Code bleibt gleich."
+          "a": "Melden Sie sich mit der beim Kauf verwendeten E-Mail-Adresse an. Öffnen Sie unter „Meine Codes“ den Code, wählen Sie „Ändern“, geben Sie eine sichere HTTPS-Adresse ein und speichern Sie. Warten Sie etwa eine Minute auf die Verteilung der Änderung; der gedruckte Code bleibt gleich."
         },
         {
           "q": "Kann ich Scans zählen?",
@@ -97,7 +97,7 @@ const copy = {
         },
         {
           "q": "Kann ich meine Codes und Links exportieren?",
-          "a": "Ja. Unter „Meine Codes“ bietet der Bereich „Ihre Daten“ CSV- und JSON-Exporte; JSON enthält auch Bestellungen. Zusätzlich gibt es ein ZIP mit Codebildern und einer Link-Tabelle."
+          "a": "Ja. Unter „Meine Codes“ bietet „Alles herunterladen“ im Kontomenü CSV- und JSON-Exporte; JSON enthält auch Bestellungen. Zusätzlich gibt es ein ZIP mit Codebildern und einer Link-Tabelle."
         },
         {
           "q": "Was passiert, wenn ich einen Code archiviere?",

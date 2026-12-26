@@ -77,7 +77,7 @@ const copy = {
         },
         {
           "q": "Can I get a VAT invoice?",
-          "a": "Yes. Enter your company name and VAT number at checkout if applicable. After payment, open Receipts in My codes to print your receipt or save it as a PDF."
+          "a": "Yes. Enter your company name and VAT number at checkout if applicable. After payment, open the account menu in My codes and select Receipts to print your receipt or save it as a PDF."
         }
       ]
     },
@@ -86,7 +86,7 @@ const copy = {
       "items": [
         {
           "q": "How do I change a destination after printing?",
-          "a": "Sign in with the email used at purchase. In My codes, open the code, then choose Edit link, enter a secure HTTPS address and save. Allow about a minute for the update to reach the edge network; the printed code stays the same."
+          "a": "Sign in with the email used at purchase. In My codes, open the code, then choose Edit, enter a secure HTTPS address and save. Allow about a minute for the update to reach the edge network; the printed code stays the same."
         },
         {
           "q": "Can I count scans?",
@@ -98,7 +98,7 @@ const copy = {
         },
         {
           "q": "Can I export my codes and links?",
-          "a": "Yes. In My codes, the Your data section offers CSV and JSON exports; JSON also includes orders. The dashboard also offers a ZIP of code images and a spreadsheet of links."
+          "a": "Yes. In My codes, open the account menu and select Download everything for CSV and JSON exports; JSON also includes orders. The dashboard also offers a ZIP of code images and a spreadsheet of links."
         },
         {
           "q": "What happens if I archive a code?",

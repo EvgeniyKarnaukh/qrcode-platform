@@ -38,7 +38,7 @@ export interface CardCode {
 type DashboardCopy = Messages<typeof en>["dashboardUi"];
 
 /** Fields of a non-link code, edited with the free generator's form. */
-function ContentFields({ content, m }: { content: NonNullable<CardCode["content"]>; m: GeneratorMessages }) {
+export function ContentFields({ content, m }: { content: NonNullable<CardCode["content"]>; m: GeneratorMessages }) {
   const [input, setInput] = useState<GeneratorInput>(content.input);
   const outcome = getOutcome(content.kind, input);
   return (

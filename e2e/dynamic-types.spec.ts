@@ -29,13 +29,13 @@ test("paid text code opens a hosted page and can be changed", async ({ page, req
   await page.getByTestId("open-dashboard").click();
   await page.locator('form button[type="submit"]').click();
   await page.goto(await signInLinkFor(request, email));
-  const card = page.locator(`[data-testid="code-card"][data-slug="${slug}"]`);
-  await expect(card).toBeVisible();
-  await openDashboardCard(card);
+  const row = page.locator(`[data-testid="code-card"][data-slug="${slug}"]`);
+  await expect(row).toBeVisible();
+  const card = await openDashboardCard(row);
   await card.getByTestId("edit-code").click();
   await card.locator("textarea").fill(second);
   await card.getByTestId("save-code").click();
-  await expect(card.getByTestId("save-status")).toHaveAttribute("data-state", "saved");
+  await expect(card.getByTestId("code-page-status")).toHaveAttribute("data-state", "saved");
 
   const again = await request.get(`/qr/${slug}`, { maxRedirects: 0 });
   expect(again.status()).toBe(200);

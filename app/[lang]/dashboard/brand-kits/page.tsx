@@ -20,7 +20,7 @@ export default async function BrandKitsPage({ searchParams }: { searchParams: Pr
   const t = await getMessages(messages);
   return <div className="flex flex-col bg-white">
     <div className="min-h-dvh">
-      <Suspense fallback={<><AccountHeader active="kits" /><main className="mx-auto max-w-[824px] px-5 pt-5 sm:px-8 sm:pt-14"><h1 className={accountHeading}>{t.heading}</h1><p>{t.loading}</p></main></>}>
+      <Suspense fallback={<><AccountHeader active="kits" loading /><div className="mx-auto max-w-[824px] px-5 pt-5 sm:px-8 sm:pt-14"><h1 className={accountHeading}>{t.heading}</h1><p>{t.loading}</p></div></>}>
         <Kits searchParams={searchParams} />
       </Suspense>
     </div>

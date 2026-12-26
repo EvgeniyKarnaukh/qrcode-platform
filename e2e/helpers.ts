@@ -160,14 +160,20 @@ export async function signInBuyer(context: BrowserContext, email: string) {
   })));
 }
 
-/** Compact dashboard: the desktop has no disclosure; at phone widths reveal the single card. */
+/** Open the selected row on its own page and return a locator for the detail. */
 export async function openDashboardCard(card: Locator) {
-  await expect(card).toBeAttached();
-  let toggle = card.getByTestId("code-toggle");
-  if (!(await toggle.count())) toggle = card.page().getByTestId("code-card").filter({ has: card }).getByTestId("code-toggle");
-  // The list streams in hidden first: wait until its card is shown, then look at the toggle.
-  await expect(toggle.locator("xpath=ancestor::article")).toBeVisible();
-  if (await toggle.isVisible() && await toggle.getAttribute("aria-expanded") === "false") await toggle.click();
+  const page = card.page();
+  // Older callers name the detail test id before navigating.
+  let target = card;
+  const details = /code-details-([0-9a-f-]{36})/i.exec(card.toString())?.[1];
+  if (details) target = page.locator(`[data-testid="code-card"][data-code-id="${details}"]`);
+  if (details && await card.isVisible()) return card;
+  await expect(target).toBeVisible();
+  const id = (await target.getAttribute("data-code-id"))!;
+  const detail = page.getByTestId(`code-details-${id}`);
+  await target.getByTestId("code-open").click();
+  await expect(detail).toBeVisible();
+  return detail;
 }
 
 export async function openDashboardSearch(page: Page) {
@@ -176,11 +182,25 @@ export async function openDashboardSearch(page: Page) {
   if (await toggle.isVisible() && await toggle.getAttribute("aria-expanded") === "false") await toggle.click();
 }
 
-/** Compact dashboard: open a nested row of a card (client, address…) only if it is closed. */
+export async function openFilters(page: Page) {
+  await openDashboardSearch(page);
+  await openSheet(page.getByTestId("chip-filters"), page.getByTestId("filters-sheet"));
+}
+
+export async function closeDialog(page: Page, id: string) {
+  // Native modal sheets close on Escape, and this also checks the dismissal.
+  await page.keyboard.press("Escape");
+  await expect(page.getByTestId(id)).toBeHidden();
+}
+
+export async function openAccountMenu(page: Page) {
+  // Next.js keeps the page we came from in the document, hidden, with its own header.
+  await openSheet(page.getByTestId("account-menu").filter({ visible: true }), page.getByTestId("account-menu-sheet"));
+}
+
 export async function openCardRow(card: Locator, testId: string) {
-  const summary = card.getByTestId(testId);
-  await expect(summary).toBeVisible();
-  if (!(await summary.evaluate(el => (el.closest("details") as HTMLDetailsElement | null)?.open ?? false))) await summary.click();
+  if (testId !== "print-sizes") await openSheet(card.getByTestId("code-menu"), card.getByTestId("code-menu-panel"));
+  await card.getByTestId(testId).click();
 }
 
 /** After streaming, a visible trigger can appear before React has hydrated it. Try until its sheet opens. */

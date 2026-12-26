@@ -43,7 +43,7 @@ const copy = {
       summary: "Atualize o destino sem substituir o código QR impresso.",
       steps: [
         "Inicie sessão e encontre o código permanente do site em Os meus códigos.",
-        "Abra o código. Escolha Alterar link, introduza o novo endereço HTTPS e carregue em Guardar.",
+        "Abra o código. Escolha Editar, introduza o novo endereço HTTPS e guarde.",
         "Aguarde cerca de um minuto e leia o código impresso para confirmar o novo destino.",
       ],
     },
@@ -106,7 +106,7 @@ const copy = {
       summary: "Use um crédito em vez de pagar por mais um código.",
       steps: [
         "Inicie sessão com o email associado aos seus créditos disponíveis.",
-        "Em Os meus códigos escolha Novo código permanente e preencha os campos do conteúdo.",
+        "Em Os meus códigos, escolha Novo código, depois Um código, e preencha os campos.",
         "Escolha Usar 1 crédito em vez do botão de pagamento. Descarregue o código final e faça a gestão em Os meus códigos.",
       ],
     },
@@ -114,7 +114,7 @@ const copy = {
       title: "Criar códigos em série a partir de CSV",
       summary: "Crie vários códigos permanentes para sites com os créditos da conta.",
       steps: [
-        "Inicie sessão e escolha Criar em série em Os meus códigos.",
+        "Inicie sessão e escolha Novo código, depois Vários códigos de uma vez em Os meus códigos.",
         "Carregue um CSV com uma coluna url ou link e uma coluna name opcional, até 1000 linhas, ou cole um link por linha. Todos os links têm de ser HTTPS.",
         "Confirme que tem um crédito por linha e escolha Criar códigos. Corrija as linhas assinaladas e envie de novo. Descarregue o ZIP com as imagens SVG e PNG, a folha de cálculo dos links e um relatório em PDF.",
       ],
@@ -123,8 +123,8 @@ const copy = {
       title: "Encontrar um código no painel",
       summary: "Pesquise e filtre rapidamente códigos permanentes, incluindo os arquivados.",
       steps: [
-        "Inicie sessão, abra Os meus códigos e depois Pesquisa e filtros.",
-        "Introduza um nome, um código curto ou um destino em Pesquisar códigos. Os resultados atualizam-se enquanto escreve.",
+        "Inicie sessão e abra Os meus códigos. No telemóvel, toque no ícone de pesquisa.",
+        "Introduza um nome, código curto ou destino no campo de pesquisa. Os resultados atualizam-se enquanto escreve.",
         "Filtre por pasta, etiqueta ou estado; escolha Limpar para voltar à lista completa. Se precisar, expanda Arquivados.",
       ],
     },
@@ -132,27 +132,27 @@ const copy = {
       title: "Organizar códigos com pastas e etiquetas",
       summary: "Agrupe códigos sem afetar os links impressos.",
       steps: [
-        "Abra Os meus códigos e expanda Gerir pastas e etiquetas.",
-        "Crie uma pasta ou etiqueta. Use Mudar o nome ou Eliminar para gerir as que já existem.",
-        "Abra o código, escolha Pasta e etiquetas, selecione no máximo uma pasta e as etiquetas que quiser e depois Guardar. Eliminar uma pasta ou etiqueta não elimina os códigos.",
+        "Abra Os meus códigos, depois o botão redondo da conta e Pastas e etiquetas.",
+        "Escolha uma nova pasta ou etiqueta. Abra uma etiqueta para lhe mudar o nome ou eliminá-la.",
+        "Abra o código, depois o menu de três pontos e a opção de pasta e etiquetas. Selecione no máximo uma pasta e as etiquetas pretendidas e guarde. Eliminar uma etiqueta não elimina os códigos.",
       ],
     },
     "archive-code": {
       title: "Arquivar ou repor um código",
       summary: "Esconda um código da lista de ativos sem o parar.",
       steps: [
-        "Encontre e abra o código em Os meus códigos e escolha Arquivar.",
+        "Abra o código em Os meus códigos e escolha Arquivar no menu de três pontos.",
         "O código continua a redirecionar. Encontra-o na secção Arquivados ou com o filtro de estado Arquivados.",
-        "Escolha Repor nos ativos para o devolver à lista de ativos.",
+        "Escolha Repor nos ativos no menu de três pontos para o devolver à lista ativa.",
       ],
     },
     "export-data": {
       title: "Exportar os seus códigos e dados",
       summary: "Guarde a sua própria cópia de links curtos, destinos e encomendas.",
       steps: [
-        "Inicie sessão, abra Os meus códigos e expanda Os seus dados.",
+        "Inicie sessão e abra o menu redondo da conta em Os meus códigos, depois Descarregar tudo.",
         "Escolha Códigos, CSV para uma folha de cálculo ou Códigos e encomendas, JSON para códigos e encomendas.",
-        "Use Descarregar tudo acima dos códigos se também quiser as imagens e a folha de cálculo dos links em ZIP.",
+        "Escolha o ZIP com todas as imagens se também quiser as imagens e a folha de cálculo dos links.",
       ],
     },
     receipts: {
@@ -160,7 +160,7 @@ const copy = {
       summary: "Encontre e imprima o recibo de uma compra.",
       steps: [
         "No pagamento, indique a empresa e o número de IVA, se aplicável.",
-        "Inicie sessão com o email usado para pagar e escolha Recibos em Os meus códigos.",
+        "Inicie sessão com o e-mail usado no pagamento e escolha os recibos no menu redondo da conta.",
         "Carregue em Abrir na compra correspondente e depois em Imprimir ou guardar em PDF.",
       ],
     },
@@ -168,7 +168,7 @@ const copy = {
       title: "Ver ou desativar as estatísticas de leituras",
       summary: "Veja as leituras diárias ou desative a contagem num código.",
       steps: [
-        "Em Os meus códigos, encontre um código permanente e abra Leituras.",
+        "Em Os meus códigos, abra um código permanente e escolha as estatísticas de leituras.",
         "Escolha o período e veja as contagens por dia, país, dispositivo e sistema. Os dias são em UTC.",
         "Escolha Desativar contagem para deixar de contar novas leituras sem parar o código. Use Ativar contagem para retomar; na mesma página pode gerir os emails semanais.",
       ],
@@ -177,7 +177,7 @@ const copy = {
       title: "Gerir ou cancelar uma subscrição",
       summary: "Altere o seu plano Business ou Agency sem perder os seus códigos.",
       steps: [
-        "Inicie sessão e encontre o seu plano em Os meus códigos.",
+        "Inicie sessão e abra o menu redondo da conta em Os meus códigos para encontrar o seu plano.",
         "Escolha Gerir junto ao seu plano para abrir o portal de faturação. Reveja a alteração ou o cancelamento e confirme aí.",
         "Se cancelar, as ferramentas do plano continuam disponíveis até ao fim do período pago. Os seus códigos e os créditos não usados continuam a ser seus.",
       ],

@@ -43,7 +43,7 @@ const copy = {
       summary: "Wijzig de bestemming zonder de gedrukte QR-code te vervangen.",
       steps: [
         "Log in en zoek de permanente websitecode in Mijn codes.",
-        "Open de code. Kies Link wijzigen, vul het nieuwe HTTPS-adres in en kies Opslaan.",
+        "Open de code. Kies Wijzigen, vul het nieuwe HTTPS-adres in en sla op.",
         "Wacht ongeveer een minuut en scan dan de gedrukte code om de nieuwe bestemming te controleren.",
       ],
     },
@@ -106,7 +106,7 @@ const copy = {
       summary: "Gebruik één credit in plaats van voor nog een code te betalen.",
       steps: [
         "Log in met het e-mailadres waarop je credits staan.",
-        "Kies in Mijn codes Nieuwe permanente code en vul de velden in.",
+        "Kies in Mijn codes Nieuwe code, daarna Eén code, en vul de velden in.",
         "Kies 1 credit gebruiken in plaats van de betaalknop. Download de code en beheer hem in Mijn codes.",
       ],
     },
@@ -114,7 +114,7 @@ const copy = {
       title: "Codes in bulk maken vanuit CSV",
       summary: "Maak meerdere permanente websitecodes met de credits op je account.",
       steps: [
-        "Log in en kies In bulk maken in Mijn codes.",
+        "Log in en kies Nieuwe code, daarna Veel codes tegelijk in Mijn codes.",
         "Upload een CSV met een kolom url of link en eventueel een kolom name, tot 1000 rijen, of plak één link per regel. Elke link moet HTTPS zijn.",
         "Controleer of je één credit per rij hebt en kies Codes maken. Verbeter gemelde rijen en verstuur opnieuw. Download de ZIP met SVG- en PNG-afbeeldingen, de spreadsheet met links en een PDF-rapport.",
       ],
@@ -123,8 +123,8 @@ const copy = {
       title: "Een code vinden in het dashboard",
       summary: "Zoek en filter snel permanente codes, ook gearchiveerde.",
       steps: [
-        "Log in, open Mijn codes en daarna Zoeken en filteren.",
-        "Vul bij Codes zoeken een naam, korte code of bestemming in. De resultaten veranderen mee terwijl je typt.",
+        "Log in en open Mijn codes. Tik op een telefoon op het zoekpictogram.",
+        "Vul een naam, korte code of bestemming in het zoekveld in. De resultaten veranderen mee terwijl je typt.",
         "Filter op map, tag of status; kies Wissen om terug te gaan naar de volledige lijst. Klap zo nodig Gearchiveerd uit.",
       ],
     },
@@ -132,27 +132,27 @@ const copy = {
       title: "Codes ordenen met mappen en tags",
       summary: "Groepeer codes zonder iets te veranderen aan de gedrukte links.",
       steps: [
-        "Open Mijn codes en klap Mappen en tags beheren uit.",
-        "Maak een map of tag. Gebruik Naam wijzigen of Verwijderen om bestaande labels te beheren.",
-        "Open de code, kies Map en tags, selecteer hoogstens één map en zoveel tags als je wilt en kies Opslaan. Een label verwijderen verwijdert geen codes.",
+        "Open Mijn codes, daarna de ronde accountknop en Mappen en tags.",
+        "Kies een nieuwe map of tag. Open een label om het te hernoemen of te verwijderen.",
+        "Open de code, het menu met drie puntjes en de optie voor map en tags. Kies maximaal één map en de gewenste tags en sla op. Een label verwijderen verwijdert geen codes.",
       ],
     },
     "archive-code": {
       title: "Een code archiveren of terugzetten",
       summary: "Verberg een code uit de lijst met actieve codes zonder hem te stoppen.",
       steps: [
-        "Zoek en open de code in Mijn codes en kies Archiveren.",
+        "Open de code in Mijn codes en kies Archiveren in het menu met drie puntjes.",
         "De code blijft doorsturen. Je vindt hem in het onderdeel Gearchiveerd of met het statusfilter Gearchiveerd.",
-        "Kies Terugzetten naar actief om hem weer in de lijst met actieve codes te zetten.",
+        "Kies Terugzetten naar actief in het menu met drie puntjes om hem weer in de actieve lijst te zetten.",
       ],
     },
     "export-data": {
       title: "Je codes en gegevens exporteren",
       summary: "Bewaar je eigen kopie van korte links, bestemmingen en bestellingen.",
       steps: [
-        "Log in, open Mijn codes en klap Je gegevens uit.",
+        "Log in en open in Mijn codes het ronde accountmenu, daarna Alles downloaden.",
         "Kies Codes, CSV voor een spreadsheet of Codes en bestellingen, JSON voor codes en bestellingen.",
-        "Gebruik Alles downloaden boven de codes als je ook de afbeeldingen en de spreadsheet met links in ZIP wilt.",
+        "Kies de ZIP met alle afbeeldingen als je ook de afbeeldingen en het linkoverzicht wilt.",
       ],
     },
     receipts: {
@@ -160,7 +160,7 @@ const copy = {
       summary: "Vind en druk het betaalbewijs van een aankoop af.",
       steps: [
         "Vul bij het afrekenen zo nodig je bedrijf en btw-nummer in.",
-        "Log in met het e-mailadres waarmee je hebt betaald en kies Betaalbewijzen in Mijn codes.",
+        "Log in met het e-mailadres waarmee je betaalde en kies de ontvangstbewijzen in het ronde accountmenu.",
         "Kies Openen bij de juiste aankoop en daarna Afdrukken of opslaan als PDF.",
       ],
     },
@@ -168,7 +168,7 @@ const copy = {
       title: "Scanstatistieken bekijken of uitzetten",
       summary: "Bekijk het aantal scans per dag of zet het tellen voor een code uit.",
       steps: [
-        "Zoek in Mijn codes een permanente code en open Scans.",
+        "Open in Mijn codes een permanente code en kies de scanstatistieken.",
         "Kies een periode en bekijk de aantallen per dag, land, apparaat en systeem. Dagen zijn in UTC.",
         "Kies Tellen uitzetten om nieuwe scans niet meer te tellen zonder de code te stoppen. Met Tellen aanzetten ga je verder; op dezelfde pagina beheer je de wekelijkse e-mails.",
       ],
@@ -177,7 +177,7 @@ const copy = {
       title: "Een abonnement beheren of opzeggen",
       summary: "Wijzig je abonnement Business of Agency zonder je codes te verliezen.",
       steps: [
-        "Log in en zoek je abonnement in Mijn codes.",
+        "Log in en open het ronde accountmenu in Mijn codes om je abonnement te vinden.",
         "Kies Beheren naast je abonnement om het facturatieportaal te openen. Controleer de wijziging of opzegging en bevestig die daar.",
         "Zeg je op, dan blijven de extra functies beschikbaar tot het einde van de betaalde periode. Je bestaande codes en ongebruikte credits blijven van jou.",
       ],

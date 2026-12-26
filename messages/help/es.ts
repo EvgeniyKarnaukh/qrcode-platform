@@ -43,7 +43,7 @@ const copy = {
       summary: "Cambie el destino sin sustituir el código QR impreso.",
       steps: [
         "Inicie sesión y busque el código permanente de sitio web en «Mis códigos».",
-        "Abra el código. Elija «Cambiar enlace», introduzca la nueva dirección HTTPS y elija «Guardar».",
+        "Abra el código. Elija Modificar, introduzca la nueva dirección HTTPS y guarde.",
         "Espere alrededor de un minuto y escanee el código impreso para comprobar el nuevo destino.",
       ],
     },
@@ -106,7 +106,7 @@ const copy = {
       summary: "Use un crédito en lugar de pagar un código nuevo.",
       steps: [
         "Inicie sesión con el correo asociado a los créditos.",
-        "En «Mis códigos», elija «Nuevo código permanente» y rellene los campos.",
+        "En Mis códigos, elija Nuevo código, luego Un código, y rellene los campos.",
         "Elija «Usar 1 crédito» en lugar del botón de pago. Descargue el código y gestiónelo en «Mis códigos».",
       ],
     },
@@ -114,7 +114,7 @@ const copy = {
       title: "Crear códigos en lote con un CSV",
       summary: "Cree varios códigos permanentes de sitio web con sus créditos.",
       steps: [
-        "Inicie sesión y elija «Crear en lote» en «Mis códigos».",
+        "Inicie sesión y elija Nuevo código, luego Varios códigos a la vez en Mis códigos.",
         "Suba un CSV de hasta 1000 filas con una columna url o link y, si quiere, una columna name, o pegue un enlace por línea. Todos los enlaces deben ser HTTPS.",
         "Compruebe que tiene un crédito por fila y elija «Crear códigos». Corrija las filas señaladas y envíe la lista de nuevo. Descargue el ZIP con las imágenes SVG y PNG, la tabla de enlaces y un informe en PDF.",
       ],
@@ -123,8 +123,8 @@ const copy = {
       title: "Encontrar códigos en el panel",
       summary: "Busque y filtre rápidamente sus códigos permanentes, también los archivados.",
       steps: [
-        "Inicie sesión, abra «Mis códigos» y después «Búsqueda y filtros».",
-        "Escriba un nombre, un código corto o un destino en «Buscar códigos». Los resultados se actualizan mientras escribe.",
+        "Inicie sesión y abra Mis códigos. En el móvil, pulse el icono de búsqueda.",
+        "Escriba un nombre, un código corto o un destino en el campo de búsqueda. Los resultados se actualizan mientras escribe.",
         "Filtre por carpeta, etiqueta o estado. Elija «Borrar» para volver a ver toda la lista. Despliegue la sección «Archivados» si la necesita.",
       ],
     },
@@ -132,27 +132,27 @@ const copy = {
       title: "Organizar códigos con carpetas y etiquetas",
       summary: "Agrupe sus códigos sin afectar a los enlaces impresos.",
       steps: [
-        "Abra «Mis códigos» y despliegue «Gestionar carpetas y etiquetas».",
-        "Cree una carpeta o una etiqueta. Use «Cambiar nombre» o «Eliminar» para gestionar las que ya tiene.",
-        "Abra el código, elija «Carpeta y etiquetas», seleccione una carpeta como máximo y todas las etiquetas que quiera, y después «Guardar». Eliminar una carpeta o una etiqueta no elimina ningún código.",
+        "Abra Mis códigos, luego el botón redondo de la cuenta y Carpetas y etiquetas.",
+        "Elija Nueva carpeta o Nueva etiqueta. Abra una etiqueta para cambiarle el nombre o eliminarla.",
+        "Abra el código, su menú de tres puntos y la opción de carpeta y etiquetas. Seleccione como máximo una carpeta y las etiquetas que desee y guarde. Eliminar una etiqueta no elimina los códigos.",
       ],
     },
     "archive-code": {
       title: "Archivar o reactivar un código",
       summary: "Oculte un código de la lista activa sin detenerlo.",
       steps: [
-        "Busque y abra el código en «Mis códigos» y elija «Archivar».",
+        "Abra el código en Mis códigos y elija Archivar en su menú de tres puntos.",
         "El código sigue redirigiendo. Lo encontrará en la sección «Archivados» o con el filtro de estado «Archivados».",
-        "Elija «Reactivar» para devolverlo a la lista de códigos activos.",
+        "Elija Reactivar en el menú de tres puntos para devolverlo a la lista activa.",
       ],
     },
     "export-data": {
       title: "Exportar sus códigos y sus datos",
       summary: "Guarde su propia copia de los enlaces cortos, los destinos y los pedidos.",
       steps: [
-        "Inicie sesión, abra «Mis códigos» y despliegue «Sus datos».",
+        "Inicie sesión y abra el menú redondo de la cuenta en Mis códigos, luego Descargar todo.",
         "Elija «Códigos, CSV» para una hoja de cálculo o «Códigos y pedidos, JSON» para los códigos y los pedidos.",
-        "Si también quiere las imágenes de los códigos y la tabla de enlaces en ZIP, use «Descargar todo» encima de los códigos.",
+        "Elija Todas las imágenes, ZIP para obtener también las imágenes y la tabla de enlaces.",
       ],
     },
     receipts: {
@@ -160,7 +160,7 @@ const copy = {
       summary: "Encuentre e imprima el recibo de una compra.",
       steps: [
         "Si lo necesita, indique su empresa y su número de IVA al pagar.",
-        "Inicie sesión con el correo del pago y elija «Recibos» en «Mis códigos».",
+        "Inicie sesión con el correo usado al pagar y elija los recibos en el menú redondo de la cuenta.",
         "Elija «Abrir» en la compra correspondiente y después «Imprimir o guardar como PDF».",
       ],
     },
@@ -168,7 +168,7 @@ const copy = {
       title: "Ver o desactivar las estadísticas de escaneos",
       summary: "Consulte los escaneos de cada día o desactive el recuento de un código.",
       steps: [
-        "Busque un código permanente en «Mis códigos» y abra «Escaneos».",
+        "En Mis códigos, abra un código permanente y elija sus estadísticas de escaneos.",
         "Elija un periodo y consulte los totales por día, país, dispositivo y sistema. Los días están en UTC.",
         "Elija «Desactivar el recuento» para dejar de contar los escaneos nuevos sin detener el código. Reanúdelo con «Activar el recuento». En la misma página puede gestionar los correos semanales.",
       ],
@@ -177,7 +177,7 @@ const copy = {
       title: "Gestionar o cancelar una suscripción",
       summary: "Cambie de plan Business o Agency sin perder sus códigos.",
       steps: [
-        "Inicie sesión y busque su plan en «Mis códigos».",
+        "Inicie sesión y abra el menú redondo de la cuenta en Mis códigos para encontrar su plan.",
         "Elija «Gestionar» junto a su plan para abrir el portal de facturación. Revise allí el cambio o la cancelación y confirme.",
         "Si cancela, las herramientas del plan siguen disponibles hasta el final del periodo pagado. Sus códigos y los créditos sin usar siguen siendo suyos.",
       ],
