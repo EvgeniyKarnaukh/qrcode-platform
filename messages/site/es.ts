@@ -1,4 +1,15 @@
 const es = {
+  codeDone: {
+    "ready": "Su código está listo",
+    "opens": "Abre {destination}. Puede cambiar ese enlace cuando quiera, el código impreso sigue igual.",
+    "download": "Descargar",
+    "pngText": "Imagen para pantallas e impresoras",
+    "svgText": "Para diseñadores e impresiones grandes",
+    "pdfText": "Listo para imprimir, elija el tamaño",
+    "openCodes": "Abrir mis códigos",
+    "findUnder": "Lo encontrará en la cuenta {email}. Enviamos un enlace para entrar, sin contraseña."
+  },
+
   "meta": {
     "title": "Generador de códigos QR gratis: sitio web, Wi-Fi, WhatsApp, sin registro | {brand}",
     "description": "Códigos QR gratis para enlaces, Wi-Fi, contactos, WhatsApp, correo, SMS y mapas. PNG, SVG o PDF listo para imprimir, sin registro ni marca de agua. ¿Necesita cambiarlo después de imprimir? Hágalo permanente."
@@ -78,7 +89,6 @@ const es = {
   },
   "doneUi": {
     "opensContent": "El código abre su contenido. Puede cambiarlo en cualquier momento en su panel. El código impreso no cambia.",
-    "editContent": "Para cambiar el contenido o volver a ver este código, inicie sesión con {email}. Le enviamos un enlace de un solo uso, sin contraseña.",
     "processing": "Pago en proceso",
     "processingBody": "Su banco aún está confirmando el pago. Recargue la página para comprobarlo. El código aparecerá en su panel cuando se confirme.",
     "again": "Comprobar de nuevo",
@@ -87,12 +97,7 @@ const es = {
     "gone": "Esta página ya no muestra el código",
     "goneBody": "Es posible que el código se haya transferido a otra cuenta, o que se haya detenido porque el pago se reembolsó o se disputó, o porque el código está en revisión. Inicie sesión para ver sus códigos y recibos.",
     "signIn": "Iniciar sesión",
-    "paid": "Pagado. ¡Gracias!",
-    "ready": "Su código QR permanente está listo",
-    "opens": "Abre {destination}. Puede cambiar el enlace en cualquier momento y el código impreso no cambia.",
     "short": "Enlace corto del código",
-    "edit": "Para cambiar el enlace o volver a ver este código, inicie sesión con {email}. Le enviamos un enlace de un solo uso, sin contraseña.",
-    "dashboard": "Abrir mi panel"
   },
   "dashboardUi": {
     downloadAll: "Descargar todo",

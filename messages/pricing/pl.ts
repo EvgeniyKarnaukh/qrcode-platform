@@ -1,4 +1,9 @@
 const pl = {
+  planDone: {
+    "welcome": "Witamy w {plan}",
+    "openAccount": "Otwórz moje konto"
+  },
+
   meta: {
     title: "Cennik: stałe kody QR od 29 € jednorazowo, bez abonamentu | Lifetime QR Code",
     description:
@@ -117,12 +122,10 @@ const pl = {
     },
   },
   done: {
-    title: "Szczegóły twojego planu",
     processingTitle: "Twój plan jest jeszcze przetwarzany",
     processingBody: "Odśwież stronę za minutę, aby sprawdzić ponownie. Jeśli płatność nie została dokończona, wróć do cennika.",
     checkAgain: "Sprawdź ponownie",
     back: "Wróć do cennika",
-    goToCodes: "Przejdź do moich kodów",
     signInNote: "Zaloguj się adresem e-mail użytym przy płatności.",
     confirming: "Sprawdzanie twojego planu…",
   },

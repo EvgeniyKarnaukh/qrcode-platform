@@ -1,4 +1,15 @@
 const de = {
+  codeDone: {
+    "ready": "Ihr Code ist fertig",
+    "opens": "Er öffnet {destination}. Sie können diesen Link jederzeit ändern, der gedruckte Code bleibt gleich.",
+    "download": "Herunterladen",
+    "pngText": "Bild für Bildschirm und Drucker",
+    "svgText": "Für Designer und große Drucke",
+    "pdfText": "Druckfertig, Größe wählbar",
+    "openCodes": "Meine Codes öffnen",
+    "findUnder": "Sie finden ihn unter {email}. Wir senden einen Link zum Anmelden, kein Passwort nötig."
+  },
+
   "meta": {
     "title": "Kostenloser QR-Code-Generator: Website, WLAN, WhatsApp, ohne Anmeldung | {brand}",
     "description": "Kostenlose QR-Codes für Links, WLAN, Kontakte, WhatsApp, E-Mail, SMS und Karten. PNG, SVG oder druckfertiges PDF, ohne Anmeldung und Wasserzeichen. Soll der Code nach dem Druck änderbar sein? Machen Sie ihn dauerhaft."
@@ -78,7 +89,6 @@ const de = {
   },
   "doneUi": {
     "opensContent": "Der Code öffnet Ihren Inhalt. Sie können ihn jederzeit in Ihrem Dashboard ändern. Der gedruckte Code bleibt gleich.",
-    "editContent": "Um den Inhalt zu ändern oder den Code später anzusehen, melden Sie sich mit {email} an. Wir senden Ihnen einen einmalig verwendbaren Link. Ein Passwort ist nicht nötig.",
     "processing": "Zahlung wird verarbeitet",
     "processingBody": "Ihre Bank bestätigt die Zahlung noch. Laden Sie die Seite erneut, um nachzusehen. Sobald die Zahlung abgeschlossen ist, erscheint der Code im Dashboard.",
     "again": "Erneut prüfen",
@@ -87,12 +97,7 @@ const de = {
     "gone": "Diese Seite zeigt den Code nicht mehr",
     "goneBody": "Der Code wurde vielleicht an ein anderes Konto übertragen, oder er wurde gestoppt, weil die Zahlung erstattet oder angefochten wurde oder weil der Code gerade geprüft wird. Melden Sie sich an, um Ihre Codes und Belege zu sehen.",
     "signIn": "Anmelden",
-    "paid": "Bezahlt. Vielen Dank!",
-    "ready": "Ihr dauerhafter QR-Code ist bereit",
-    "opens": "Er öffnet {destination}. Sie können den Link jederzeit ändern, der gedruckte Code bleibt gleich.",
     "short": "Kurzlink im Code",
-    "edit": "Um den Link zu ändern oder den Code später anzusehen, melden Sie sich mit {email} an. Wir senden einen einmaligen Link, kein Passwort nötig.",
-    "dashboard": "Dashboard öffnen"
   },
   "dashboardUi": {
     downloadAll: "Alle herunterladen",

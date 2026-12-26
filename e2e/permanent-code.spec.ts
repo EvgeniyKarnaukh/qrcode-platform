@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { expect, test } from "@playwright/test";
-import { openDashboardCard, closeDialog, openCardRow, decodePng, page$, paidSessionFor, scan, sendStripeEvent, signInLinkFor, uniqueEmail } from "./helpers";
+import { openDashboardCard, openSheet, closeDialog, openCardRow, decodePng, page$, paidSessionFor, scan, sendStripeEvent, signInLinkFor, uniqueEmail } from "./helpers";
 
 /**
  * The core promise, end to end: a buyer pays €29, downloads a code that scans,
@@ -31,15 +31,20 @@ test("buy → download → scan → sign in → edit → archive → refund", as
   const shortLink = (await page.getByTestId("short-link").innerText()).trim();
   expect(shortLink.toLowerCase()).toContain(slug);
 
-  // 3. Download PNG, SVG and PDF; the PNG must decode to the short link.
+  // 3. The actual shell scans, as does the PNG. Open the download sheet, then the PDF sizes.
+  expect((await decodePng(page, await ready.getByTestId("done-code-image").screenshot({ animations: "disabled" }))).toLowerCase()).toBe(shortLink.toLowerCase());
+  await openSheet(page.getByTestId("done-download"), page.getByTestId("done-download-sheet"));
   const [png] = await Promise.all([page.waitForEvent("download"), page.getByTestId("download-png").first().click()]);
   const decoded = await decodePng(page, await readFile((await png.path())!));
   expect(decoded.toLowerCase()).toBe(shortLink.toLowerCase());
   const [svg] = await Promise.all([page.waitForEvent("download"), page.getByTestId("download-svg").first().click()]);
   expect(await readFile((await svg.path())!, "utf8")).toContain("<svg");
+  await page.getByTestId("done-print").click();
   const [pdf] = await Promise.all([page.waitForEvent("download"), ready.getByTestId("download-pdf").click()]);
   expect(pdf.suggestedFilename()).toBe(`qr-${slug}-a4.pdf`);
   expect((await readFile((await pdf.path())!)).subarray(0, 5).toString()).toBe("%PDF-");
+
+  await page.getByTestId("done-download-close").click();
 
   // 4. Scanning the decoded code opens the destination.
   const scanUrl = `/qr/${slug}`; // the app fallback; the Worker serves the same decision at the edge

@@ -1,5 +1,24 @@
 /** Team invites, code transfers and their emails (English source). */
 const en = {
+  inviteScreen: {
+    "title": "Join the team",
+    "leadAdmin": "{inviter} invites you to work on their QR codes as an admin.",
+    "leadEditor": "{inviter} invites you to work on their QR codes as an editor.",
+    "leadViewer": "{inviter} invites you to look at their QR codes and scans.",
+    "join": "Join",
+    "joinAs": "You join as {email}",
+    "signIn": "Sign in to join",
+    "joined": "You’re on the team."
+  },
+  transferScreen: {
+    "title": "This code can be yours",
+    "lead": "{sender} is giving you “{name}”. You decide where it opens, and it keeps working for life.",
+    "signIn": "Sign in to accept"
+  },
+  linkScreen: {
+    "expired": "This link no longer works"
+  },
+
   roles: { owner: "Owner", admin: "Admin", editor: "Editor", viewer: "Viewer" },
   errors: {
     signedOut: "Your session ended. Sign in again.",
@@ -19,28 +38,17 @@ const en = {
   },
   invite: {
     metaTitle: "Join a team | Lifetime QR Code",
-    title: "Join a team on Lifetime QR Code",
-    lead: "{inviter} invited {email} to work on their QR codes as {role}.",
-    signIn: "Sign in as {email} to accept",
-    accept: "Accept invite",
-    accepted: "You are on the team. Choose the account in your dashboard.",
-    toDashboard: "Go to the dashboard",
     wrongEmail: "This invite is for {email}, but you are signed in as {current}. Sign out and sign in with {email}.",
     invalid: "This invite link is no longer valid. Ask for a new one.",
     seatsFull: "All seats of this team are taken right now. Ask the person who invited you to free one.",
   },
   transfer: {
     metaTitle: "Receive a QR code | Lifetime QR Code",
-    title: "Receive a QR code",
-    lead: "{sender} is giving you the permanent code {shortLink} ({name}). Once you accept, it is yours: you can change where it leads, and it keeps working for life.",
     note: "Printed copies keep working during and after the transfer. Nothing changes for people who scan it.",
-    signIn: "Sign in as {email} to accept",
     accept: "Accept the code",
     accepted: "The code is now in your account.",
-    toDashboard: "Go to my codes",
     wrongEmail: "This code is offered to {email}, but you are signed in as {current}. Sign out and sign in with {email}.",
     invalid: "This transfer link is no longer valid. Ask the sender for a new one.",
-    unnamed: "no name",
   },
   emails: {
     inviteSubject: "{inviter} invited you to their team on Lifetime QR Code",

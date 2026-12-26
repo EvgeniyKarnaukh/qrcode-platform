@@ -1,4 +1,23 @@
 const it = {
+  inviteScreen: {
+    "title": "Entra nel team",
+    "leadAdmin": "{inviter} ti invita a lavorare sui suoi codici QR come amministratore.",
+    "leadEditor": "{inviter} ti invita a modificare i suoi codici QR.",
+    "leadViewer": "{inviter} ti invita a vedere i suoi codici QR e le scansioni.",
+    "join": "Entra",
+    "joinAs": "Entri come {email}",
+    "signIn": "Accedi per entrare",
+    "joined": "Fai parte del team."
+  },
+  transferScreen: {
+    "title": "Questo codice può essere tuo",
+    "lead": "{sender} ti cede «{name}». Decidi tu che cosa apre, e funziona per sempre.",
+    "signIn": "Accedi per accettare"
+  },
+  linkScreen: {
+    "expired": "Questo link non funziona più"
+  },
+
   roles: { owner: "Titolare", admin: "Amministratore", editor: "Editor", viewer: "Lettore" },
   errors: {
     signedOut: "La sessione è terminata. Accedi di nuovo.",
@@ -18,28 +37,17 @@ const it = {
   },
   invite: {
     metaTitle: "Entra in un team | Lifetime QR Code",
-    title: "Entra in un team su Lifetime QR Code",
-    lead: "{inviter} ha invitato {email} a lavorare sui propri codici QR con il ruolo di {role}.",
-    signIn: "Accedi come {email} per accettare",
-    accept: "Accetta l’invito",
-    accepted: "Ora fai parte del team. Scegli l’account nel tuo pannello.",
-    toDashboard: "Vai al pannello",
     wrongEmail: "Questo invito è per {email}, ma hai effettuato l’accesso come {current}. Esci e accedi con {email}.",
     invalid: "Questo link di invito non è più valido. Chiedine uno nuovo.",
     seatsFull: "Al momento tutti i posti di questo team sono occupati. Chiedi a chi ti ha invitato di liberarne uno.",
   },
   transfer: {
     metaTitle: "Ricevi un codice QR | Lifetime QR Code",
-    title: "Ricevi un codice QR",
-    lead: "{sender} ti sta cedendo il codice permanente {shortLink} ({name}). Una volta accettato, è tuo: puoi cambiare la destinazione e continua a funzionare per sempre.",
     note: "Le copie stampate continuano a funzionare durante e dopo il trasferimento. Per chi le scansiona non cambia nulla.",
-    signIn: "Accedi come {email} per accettare",
     accept: "Accetta il codice",
     accepted: "Il codice è ora nel tuo account.",
-    toDashboard: "Vai ai miei codici",
     wrongEmail: "Questo codice è offerto a {email}, ma hai effettuato l’accesso come {current}. Esci e accedi con {email}.",
     invalid: "Questo link di trasferimento non è più valido. Chiedine uno nuovo a chi te l’ha inviato.",
-    unnamed: "senza nome",
   },
   emails: {
     inviteSubject: "{inviter} ti invita nel suo team su Lifetime QR Code",

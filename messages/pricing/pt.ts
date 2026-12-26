@@ -1,4 +1,9 @@
 const pt = {
+  planDone: {
+    "welcome": "Boas-vindas ao {plan}",
+    "openAccount": "Abrir a minha conta"
+  },
+
   meta: {
     title: "Preços: códigos QR permanentes desde 29 € uma única vez, sem subscrição | Lifetime QR Code",
     description:
@@ -115,12 +120,10 @@ const pt = {
     },
   },
   done: {
-    title: "Os detalhes da sua subscrição",
     processingTitle: "A sua subscrição ainda está a ser processada",
     processingBody: "Atualize a página dentro de um minuto para verificar de novo. Se não concluiu o pagamento, volte aos preços.",
     checkAgain: "Verificar de novo",
     back: "Voltar aos preços",
-    goToCodes: "Ir para os meus códigos",
     signInNote: "Inicie sessão com o email usado no pagamento.",
     confirming: "A verificar a sua subscrição…",
   },

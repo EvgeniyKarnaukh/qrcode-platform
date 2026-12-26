@@ -1,4 +1,23 @@
 const tr = {
+  inviteScreen: {
+    "title": "Ekibe katılın",
+    "leadAdmin": "{inviter} sizi QR kodları üzerinde yönetici olarak çalışmaya davet ediyor.",
+    "leadEditor": "{inviter} sizi QR kodlarını düzenlemeye davet ediyor.",
+    "leadViewer": "{inviter} sizi QR kodlarını ve taramalarını görüntülemeye davet ediyor.",
+    "join": "Katıl",
+    "joinAs": "{email} olarak katılıyorsunuz",
+    "signIn": "Katılmak için giriş yap",
+    "joined": "Ekiptesiniz."
+  },
+  transferScreen: {
+    "title": "Bu kod sizin olabilir",
+    "lead": "{sender} size “{name}” kodunu veriyor. Neyi açacağına siz karar verirsiniz ve kod ömür boyu çalışır.",
+    "signIn": "Kabul etmek için giriş yap"
+  },
+  linkScreen: {
+    "expired": "Bu bağlantı artık çalışmıyor"
+  },
+
   roles: { owner: "Sahip", admin: "Yönetici", editor: "Düzenleyici", viewer: "Görüntüleyici" },
   errors: {
     signedOut: "Oturumunuz sona erdi. Tekrar giriş yapın.",
@@ -18,28 +37,17 @@ const tr = {
   },
   invite: {
     metaTitle: "Bir ekibe katılın | Lifetime QR Code",
-    title: "Lifetime QR Code’da bir ekibe katılın",
-    lead: "{inviter}, {email} adresini QR kodları üzerinde birlikte çalışmaya davet etti. Rol: {role}.",
-    signIn: "Kabul etmek için {email} olarak giriş yapın",
-    accept: "Daveti kabul et",
-    accepted: "Artık ekiptesiniz. Hesabı panelinizden seçin.",
-    toDashboard: "Panele git",
     wrongEmail: "Bu davet {email} için, ancak {current} olarak giriş yaptınız. Çıkış yapıp {email} adresiyle giriş yapın.",
     invalid: "Bu davet bağlantısı artık geçerli değil. Yeni bir tane isteyin.",
     seatsFull: "Bu ekipteki tüm yerler şu anda dolu. Sizi davet eden kişiden bir yer açmasını isteyin.",
   },
   transfer: {
     metaTitle: "Bir QR kod teslim alın | Lifetime QR Code",
-    title: "Bir QR kod teslim alın",
-    lead: "{sender} size {shortLink} ({name}) kalıcı kodunu veriyor. Kabul ettiğinizde kod sizindir: nereye götürdüğünü değiştirebilirsiniz ve ömür boyu çalışmaya devam eder.",
     note: "Basılı kopyalar devir sırasında ve sonrasında çalışmaya devam eder. Tarayan kişiler için hiçbir şey değişmez.",
-    signIn: "Kabul etmek için {email} olarak giriş yapın",
     accept: "Kodu kabul et",
     accepted: "Kod artık hesabınızda.",
-    toDashboard: "Kodlarıma git",
     wrongEmail: "Bu kod {email} adresine sunuldu, ancak {current} olarak giriş yaptınız. Çıkış yapıp {email} adresiyle giriş yapın.",
     invalid: "Bu devir bağlantısı artık geçerli değil. Gönderenden yeni bir tane isteyin.",
-    unnamed: "adsız",
   },
   emails: {
     inviteSubject: "{inviter} sizi Lifetime QR Code’daki ekibine davet etti",

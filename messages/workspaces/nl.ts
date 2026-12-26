@@ -1,4 +1,23 @@
 const nl = {
+  inviteScreen: {
+    "title": "Kom bij het team",
+    "leadAdmin": "{inviter} nodigt je uit om als beheerder aan hun QR-codes te werken.",
+    "leadEditor": "{inviter} nodigt je uit om hun QR-codes te bewerken.",
+    "leadViewer": "{inviter} nodigt je uit om hun QR-codes en scans te bekijken.",
+    "join": "Deelnemen",
+    "joinAs": "Je doet mee als {email}",
+    "signIn": "Inloggen en deelnemen",
+    "joined": "Je zit in het team."
+  },
+  transferScreen: {
+    "title": "Deze code kan van jou zijn",
+    "lead": "{sender} geeft je ‘{name}’. Jij bepaalt wat hij opent, en hij werkt voor altijd.",
+    "signIn": "Inloggen en accepteren"
+  },
+  linkScreen: {
+    "expired": "Deze link werkt niet meer"
+  },
+
   roles: { owner: "Eigenaar", admin: "Beheerder", editor: "Bewerker", viewer: "Lezer" },
   errors: {
     signedOut: "Je sessie is verlopen. Log opnieuw in.",
@@ -18,28 +37,17 @@ const nl = {
   },
   invite: {
     metaTitle: "Deelnemen aan een team | Lifetime QR Code",
-    title: "Deelnemen aan een team op Lifetime QR Code",
-    lead: "{inviter} heeft {email} uitgenodigd om als {role} mee te werken aan de QR-codes van het team.",
-    signIn: "Inloggen als {email} om te accepteren",
-    accept: "Uitnodiging accepteren",
-    accepted: "Je zit in het team. Kies het account in je dashboard.",
-    toDashboard: "Naar het dashboard",
     wrongEmail: "Deze uitnodiging is voor {email}, maar je bent ingelogd als {current}. Log uit en log in met {email}.",
     invalid: "Deze uitnodigingslink is niet meer geldig. Vraag een nieuwe aan.",
     seatsFull: "Alle plaatsen in dit team zijn nu bezet. Vraag de persoon die je uitnodigde om er een vrij te maken.",
   },
   transfer: {
     metaTitle: "Een QR-code ontvangen | Lifetime QR Code",
-    title: "Een QR-code ontvangen",
-    lead: "{sender} draagt de permanente code {shortLink} ({name}) aan je over. Zodra je accepteert, is hij van jou: je kunt wijzigen waar hij naartoe leidt en hij blijft voor altijd werken.",
     note: "Gedrukte exemplaren blijven werken tijdens en na de overdracht. Voor mensen die scannen verandert er niets.",
-    signIn: "Inloggen als {email} om te accepteren",
     accept: "Code accepteren",
     accepted: "De code staat nu in je account.",
-    toDashboard: "Naar mijn codes",
     wrongEmail: "Deze code wordt aangeboden aan {email}, maar je bent ingelogd als {current}. Log uit en log in met {email}.",
     invalid: "Deze overdrachtslink is niet meer geldig. Vraag de afzender om een nieuwe.",
-    unnamed: "geen naam",
   },
   emails: {
     inviteSubject: "{inviter} nodigt je uit voor een team op Lifetime QR Code",

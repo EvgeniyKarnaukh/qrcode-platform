@@ -1,4 +1,15 @@
 const en = {
+  codeDone: {
+    "ready": "It’s ready",
+    "opens": "It opens {destination}. Change that link any time, the printed code stays the same.",
+    "download": "Download",
+    "pngText": "Picture for screens and printers",
+    "svgText": "For designers and big prints",
+    "pdfText": "Ready to print, choose the size",
+    "openCodes": "Open my codes",
+    "findUnder": "You can find it under {email}. We send a link to sign in, no password."
+  },
+
   "meta": {
     "title": "Free QR code generator: website, Wi-Fi, WhatsApp, no sign-up | {brand}",
     "description": "Free QR codes for links, Wi-Fi, contacts, WhatsApp, email, SMS and maps. PNG, SVG or print-ready PDF, no sign-up, no watermark. Need to edit after printing? Make it permanent."
@@ -78,7 +89,6 @@ const en = {
   },
   "doneUi": {
     "opensContent": "The code opens your content. You can change it any time in your dashboard. The printed code stays the same.",
-    "editContent": "To edit the content or see this code later, sign in with {email}. We send a one-time link, no password needed.",
     "processing": "Payment is processing",
     "processingBody": "Your bank is still confirming the payment. Reload this page to check again. Your code will appear in your dashboard when payment clears.",
     "again": "Check again",
@@ -87,12 +97,7 @@ const en = {
     "gone": "This page no longer shows the code",
     "goneBody": "The code may have moved to another account, or it was stopped because the payment was refunded or disputed or because the code is under review. Sign in to see your codes and receipts.",
     "signIn": "Sign in",
-    "paid": "Paid. Thank you!",
-    "ready": "Your permanent QR code is ready",
-    "opens": "It opens {destination}. You can change that link any time, the printed code stays the same.",
     "short": "Short link inside the code",
-    "edit": "To edit the link or see this code later, sign in with {email}. We send a one-time link, no password needed.",
-    "dashboard": "Open my dashboard"
   },
   "dashboardUi": {
     downloadAll: "Download all",

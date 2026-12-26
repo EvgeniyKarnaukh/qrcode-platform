@@ -6,7 +6,9 @@ import { getHref, getMessages } from "@/modules/i18n/server";
 import { getCurrentUser } from "@/modules/auth/server";
 import { getInvite } from "@/modules/workspaces/server";
 import messages, { type WorkspacesMessages } from "@/messages/workspaces";
-import { SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
+import { Moment, MomentContent, MomentMark, MomentWaiting, momentPrimary } from "@/app/_components/account/moment";
+import siteMessages from "@/messages/site";
+import { AcceptButton } from "@/app/[lang]/invite/[token]/accept-button";
 import { acceptInviteAction } from "./actions";
 
 export function generateMetadata() {
@@ -15,20 +17,11 @@ export function generateMetadata() {
 
 export default async function InvitePage({ params, searchParams }: PageProps<"/[lang]/invite/[token]">) {
   const t = await getMessages(messages);
-  return (
-    <div className="flex min-h-screen flex-col bg-ground">
-      <SiteHeader />
-      <main className="mx-auto flex w-full max-w-[560px] flex-col gap-6 px-4 sm:px-6 py-9 sm:py-14">
-        <h1 className="font-display text-4xl font-semibold">{t.invite.title}</h1>
-        <div className="rounded-card border border-line bg-surface p-5 sm:p-8">
-          <Suspense fallback={<p className="text-muted">…</p>}>
-            <Invite params={params} searchParams={searchParams} t={t} />
-          </Suspense>
-        </div>
-      </main>
-      <SiteFooter />
-    </div>
-  );
+  return <Moment>
+    <Suspense fallback={<MomentWaiting>…</MomentWaiting>}>
+      <Invite params={params} searchParams={searchParams} t={t} />
+    </Suspense>
+  </Moment>;
 }
 
 async function Invite({
@@ -39,39 +32,26 @@ async function Invite({
   const [{ token, lang }, { error }, to] = await Promise.all([params, searchParams, getHref()]);
   const invite = await getInvite(token);
   if (invite.state === "invalid" || error === "invalid") {
-    return <p data-testid="invite-invalid">{t.invite.invalid}</p>;
+    return <MomentContent testId="invite-invalid" picture={<MomentMark />} title={t.linkScreen.expired} lead={<p>{t.invite.invalid}</p>} />;
   }
   const user = await getCurrentUser();
-  const lead = format(t.invite.lead, { inviter: invite.inviterEmail, email: invite.email, role: t.roles[invite.role] });
-  const button = "rounded-control bg-ink px-5 py-3 text-center font-semibold text-white hover:opacity-90";
-  if (!user) {
-    const next = `/invite/${token}`;
-    return (
-      <div className="flex flex-col gap-5">
-        <p>{lead}</p>
-        <Link
-          data-testid="invite-sign-in"
-          className={button}
-          href={to(`/login?email=${encodeURIComponent(invite.email)}&next=${encodeURIComponent(next)}`)}
-        >
-          {format(t.invite.signIn, { email: invite.email })}
-        </Link>
-      </div>
-    );
+  const copy = t.inviteScreen;
+  const leadKey = invite.role === "admin" ? "leadAdmin" : invite.role === "editor" ? "leadEditor" : "leadViewer";
+  const picture = <span aria-hidden="true" className="flex size-[104px] items-center justify-center rounded-full bg-[#ffe3db] font-display text-[44px] font-semibold">{invite.inviterEmail.slice(0, 1).toUpperCase()}</span>;
+  if (user && user.email.toLowerCase() !== invite.email) {
+    const site = await getMessages(siteMessages);
+    return <MomentContent picture={picture} title={copy.title} lead={<p data-testid="invite-wrong-email">{format(t.invite.wrongEmail, { email: invite.email, current: user.email })}</p>}>
+      <Link href={to("/dashboard")} className={momentPrimary}>{site.codeDone.openCodes}</Link>
+    </MomentContent>;
   }
-  if (user.email.toLowerCase() !== invite.email) {
-    return (
-      <p data-testid="invite-wrong-email">{format(t.invite.wrongEmail, { email: invite.email, current: user.email })}</p>
-    );
-  }
-  return (
-    <form action={acceptInviteAction.bind(null, token, lang)} className="flex flex-col gap-5">
-      <p>{lead}</p>
-      {error === "failed" ? <p role="alert">{t.errors.failed}</p> : null}
-      {error === "seatsFull" ? <p role="alert">{t.invite.seatsFull}</p> : null}
-      <button data-testid="invite-accept" type="submit" className={button}>
-        {t.invite.accept}
-      </button>
-    </form>
-  );
+  return <MomentContent picture={picture} title={copy.title} lead={<p>{format(copy[leadKey], { inviter: invite.inviterEmail })}</p>}
+    note={<p>{format(copy.joinAs, { email: invite.email })}</p>}>
+    {!user ? <Link data-testid="invite-sign-in" className={momentPrimary}
+      href={to(`/login?email=${encodeURIComponent(invite.email)}&next=${encodeURIComponent(`/invite/${token}`)}`)}>{copy.signIn}</Link>
+      : <form action={acceptInviteAction.bind(null, token, lang)} className="flex w-full max-w-[400px] flex-col gap-4 sm:w-auto sm:min-w-[260px]">
+        {error === "failed" && <p data-testid="invite-error" role="alert" className="text-alert">{t.errors.failed}</p>}
+        {error === "seatsFull" && <p data-testid="invite-error" role="alert" className="text-alert">{t.invite.seatsFull}</p>}
+        <AcceptButton testId="invite-accept">{copy.join}</AcceptButton>
+      </form>}
+  </MomentContent>;
 }

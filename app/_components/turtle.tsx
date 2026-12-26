@@ -97,7 +97,7 @@ function Head({ happy }: { happy: boolean }) {
 /** A happy tortoise for thank-you pages that have no single code to show. */
 export function HappyTurtle() {
   return (
-    <div aria-hidden="true" className="w-[180px]">
+    <div aria-hidden="true" className="w-[220px] max-w-full">
       <Turtle mood="happy">
         <svg viewBox="0 0 25 25" className="block h-auto w-full">
           <path

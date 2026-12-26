@@ -1,5 +1,14 @@
 /** Texts for packs of codes (/packs), making many codes (/dashboard/bulk) and credits elsewhere. */
 const en = {
+  packDone: {
+    "title": {
+      "one": "{count} code is yours",
+      "other": "{count} codes are yours"
+    },
+    "text": "Use them now or later. They never expire.",
+    "oneByOne": "One by one"
+  },
+
   meta: {
     title: "QR code packs: 10 for {price10}, 50 for {price50} | {brand}",
     description:
@@ -47,9 +56,6 @@ const en = {
     notFoundTitle: "We could not find this payment",
     notFoundBody: "If you paid, your credits are safe. Sign in with the email you paid with to see them.",
     signIn: "Sign in",
-    paid: "Paid. Thank you!",
-    title: "{count} code credits added",
-    body: "Each credit makes one permanent QR code. Paste a list of links or upload a CSV file to make them all at once, or make them one by one when you need them. Credits do not expire.",
     balance: { one: "You now have {count} credit.", other: "You now have {count} credits." },
     makeCodes: "Make my codes",
     otherEmail: "The credits are on {email}. Sign in with that email to use them. We send a one-time link, no password needed.",

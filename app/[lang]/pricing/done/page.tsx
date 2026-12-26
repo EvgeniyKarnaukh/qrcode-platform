@@ -4,10 +4,11 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { fulfillSubscriptionCheckout } from "@/modules/billing/server";
-import { formatDate, type Locale } from "@/modules/i18n";
+import { format, formatParts, formatDate, type Locale } from "@/modules/i18n";
 import { getHref, getLocale, getMessages } from "@/modules/i18n/server";
 import messages, { type PricingMessages } from "@/messages/pricing";
-import { buttonPrimary, buttonSecondary, SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
+import { Moment, MomentContent, MomentMark, MomentWaiting, momentPrimary, momentTextButton } from "@/app/_components/account/moment";
+import { getCurrentUser } from "@/modules/auth/server";
 import { subscriptionDateKey, subscriptionStatusLabel } from "../plans";
 
 export function generateMetadata() {
@@ -16,17 +17,11 @@ export function generateMetadata() {
 
 export default async function SubscriptionDonePage({ searchParams }: PageProps<"/[lang]/pricing/done">) {
   const [t, locale, to] = await Promise.all([getMessages(messages), getLocale(), getHref()]);
-  return (
-    <div className="flex min-h-screen flex-col bg-ground">
-      <SiteHeader />
-      <main className="mx-auto w-full max-w-[760px] px-4 sm:px-6 py-9 sm:py-14">
-        <Suspense fallback={<p role="status" className="text-muted">{t.done.confirming}</p>}>
-          <Result searchParams={searchParams} t={t} locale={locale} to={to} />
-        </Suspense>
-      </main>
-      <SiteFooter />
-    </div>
-  );
+  return <Moment>
+    <Suspense fallback={<MomentWaiting>{t.done.confirming}</MomentWaiting>}>
+      <Result searchParams={searchParams} t={t} locale={locale} to={to} />
+    </Suspense>
+  </Moment>;
 }
 
 async function Result({ searchParams, t, locale, to }: {
@@ -49,30 +44,20 @@ async function Result({ searchParams, t, locale, to }: {
     }
   }
   if (!sub || sub.status === "incomplete") {
-    return (
-      <div className="flex flex-col gap-4" data-testid="subscription-processing">
-        <h1 className="font-display text-4xl font-semibold">{t.done.processingTitle}</h1>
-        <p className="text-muted">{t.done.processingBody}</p>
-        {sessionId && <Link href={`${to("/pricing/done")}?session_id=${encodeURIComponent(sessionId)}`} className={buttonSecondary} data-testid="subscription-check-again">{t.done.checkAgain}</Link>}
-        <Link href={to("/pricing")} className={buttonSecondary}>{t.done.back}</Link>
-      </div>
-    );
+    return <MomentContent testId="subscription-processing" picture={<MomentMark />} title={t.done.processingTitle} lead={<p>{t.done.processingBody}</p>}>
+      {sessionId && <Link href={`${to("/pricing/done")}?session_id=${encodeURIComponent(sessionId)}`} className={momentPrimary} data-testid="subscription-check-again">{t.done.checkAgain}</Link>}
+      <Link href={to("/pricing")} className={sessionId ? momentTextButton : momentPrimary}>{t.done.back}</Link>
+    </MomentContent>;
   }
   const summary = t.subscription;
   const dateKey = subscriptionDateKey(sub.status, sub.cancelAtPeriodEnd);
-  return (
-    <div className="flex flex-col gap-5 rounded-card border border-line bg-surface p-5 sm:p-8"
-      data-testid="subscription-ready" data-plan={sub.plan} data-period={sub.period}>
-      <HappyTurtle />
-      <h1 className="font-display text-3xl font-semibold">{t.done.title}</h1>
-      <dl className="grid gap-3 sm:grid-cols-2">
-        <div><dt className="text-sm text-muted">{summary.plan}</dt><dd className="font-semibold" data-testid="subscription-done-plan">{t.subs[sub.plan].name}</dd></div>
-        <div><dt className="text-sm text-muted">{summary.period}</dt><dd>{summary.periods[sub.period]}</dd></div>
-        <div><dt className="text-sm text-muted">{summary.status}</dt><dd>{subscriptionStatusLabel(sub.status, summary.statuses)}</dd></div>
-        <div><dt className="text-sm text-muted">{summary[dateKey]}</dt><dd data-testid="subscription-renewal-date">{sub.currentPeriodEnd ? formatDate(locale, sub.currentPeriodEnd) : summary.dateUnavailable}</dd></div>
-      </dl>
-      <p className="text-sm text-muted">{t.done.signInNote}</p>
-      <Link href={to("/dashboard")} data-testid="subscription-my-codes" className={buttonPrimary}>{t.done.goToCodes}</Link>
-    </div>
-  );
+  const user = await getCurrentUser();
+  const period = summary.periods[sub.period];
+  return <MomentContent testId="subscription-ready" data={{ "data-plan": sub.plan, "data-period": sub.period }}
+    picture={<HappyTurtle />} title={formatParts(t.planDone.welcome, { plan: <span key="plan" data-testid="subscription-done-plan">{t.subs[sub.plan].name}</span> })}
+    lead={<><p data-testid="subscription-renewal-date">{sub.currentPeriodEnd ? format(summary.dateLines[dateKey], { period, date: formatDate(locale, sub.currentPeriodEnd) }) : period}</p>
+      {sub.status !== "active" && <p>{subscriptionStatusLabel(sub.status, summary.statuses)}</p>}</>}
+    note={!user && <p>{t.done.signInNote}</p>}>
+    <Link href={to("/dashboard")} data-testid="subscription-my-codes" className={momentPrimary}>{t.planDone.openAccount}</Link>
+  </MomentContent>;
 }

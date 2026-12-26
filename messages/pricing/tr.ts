@@ -1,4 +1,9 @@
 const tr = {
+  planDone: {
+    "welcome": "{plan} planına hoş geldiniz",
+    "openAccount": "Hesabımı aç"
+  },
+
   meta: {
     title: "Fiyatlar: tek seferlik €29’dan başlayan kalıcı QR kodlar | Lifetime QR Code",
     description:
@@ -115,12 +120,10 @@ const tr = {
     },
   },
   done: {
-    title: "Plan bilgileriniz",
     processingTitle: "Planınız hâlâ işleniyor",
     processingBody: "Tekrar kontrol etmek için sayfayı bir dakika sonra yenileyin. Ödemeyi tamamlamadıysanız fiyatlar sayfasına dönün.",
     checkAgain: "Tekrar kontrol et",
     back: "Fiyatlara dön",
-    goToCodes: "Kodlarıma git",
     signInNote: "Ödeme sırasında kullandığınız e-posta adresiyle giriş yapın.",
     confirming: "Planınız kontrol ediliyor…",
   },

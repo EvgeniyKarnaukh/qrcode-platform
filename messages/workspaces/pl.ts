@@ -1,4 +1,23 @@
 const pl = {
+  inviteScreen: {
+    "title": "Dołącz do zespołu",
+    "leadAdmin": "{inviter} zaprasza Cię do pracy nad swoimi kodami QR jako administrator.",
+    "leadEditor": "{inviter} zaprasza Cię do edytowania swoich kodów QR.",
+    "leadViewer": "{inviter} zaprasza Cię do przeglądania swoich kodów QR i skanów.",
+    "join": "Dołącz",
+    "joinAs": "Dołączasz jako {email}",
+    "signIn": "Zaloguj się, aby dołączyć",
+    "joined": "Jesteś w zespole."
+  },
+  transferScreen: {
+    "title": "Ten kod może być Twój",
+    "lead": "{sender} przekazuje Ci „{name}”. Ty decydujesz, co otwiera, a kod działa na zawsze.",
+    "signIn": "Zaloguj się, aby przyjąć"
+  },
+  linkScreen: {
+    "expired": "Ten link już nie działa"
+  },
+
   roles: { owner: "Właściciel", admin: "Administrator", editor: "Edytor", viewer: "Obserwator" },
   errors: {
     signedOut: "Sesja wygasła. Zaloguj się ponownie.",
@@ -18,28 +37,17 @@ const pl = {
   },
   invite: {
     metaTitle: "Dołącz do zespołu | Lifetime QR Code",
-    title: "Dołącz do zespołu w Lifetime QR Code",
-    lead: "{inviter} zaprasza {email} do pracy nad swoimi kodami QR. Rola: {role}.",
-    signIn: "Zaloguj się jako {email}, aby zaakceptować",
-    accept: "Przyjmij zaproszenie",
-    accepted: "Jesteś w zespole. Wybierz to konto w panelu.",
-    toDashboard: "Przejdź do panelu",
     wrongEmail: "To zaproszenie jest dla {email}, ale zalogowano cię jako {current}. Wyloguj się i zaloguj adresem {email}.",
     invalid: "Ten link z zaproszeniem jest już nieważny. Poproś o nowy.",
     seatsFull: "Wszystkie miejsca w tym zespole są teraz zajęte. Poproś osobę zapraszającą o zwolnienie miejsca.",
   },
   transfer: {
     metaTitle: "Odbierz kod QR | Lifetime QR Code",
-    title: "Odbierz kod QR",
-    lead: "{sender} przekazuje ci stały kod {shortLink} ({name}). Po przyjęciu należy do ciebie: możesz zmieniać, dokąd prowadzi, i działa zawsze.",
     note: "Wydrukowane kopie działają w trakcie przekazania i po nim. Dla osób skanujących nic się nie zmienia.",
-    signIn: "Zaloguj się jako {email}, aby zaakceptować",
     accept: "Przyjmij kod",
     accepted: "Kod jest teraz na twoim koncie.",
-    toDashboard: "Przejdź do moich kodów",
     wrongEmail: "Ten kod jest dla {email}, ale zalogowano cię jako {current}. Wyloguj się i zaloguj adresem {email}.",
     invalid: "Ten link do przekazania jest już nieważny. Poproś nadawcę o nowy.",
-    unnamed: "bez nazwy",
   },
   emails: {
     inviteSubject: "{inviter} zaprasza cię do zespołu w Lifetime QR Code",
