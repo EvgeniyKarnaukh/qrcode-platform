@@ -126,6 +126,8 @@ test("axe: hosted contact and signed-in owner pages", async ({ page, context, re
   await audit(page, "dashboard team invite");
   await page.getByTestId("team-sheet-close").click();
   await visit(page, "/dashboard/clients", "client-usage");
+  await openSheet(page.getByTestId("open-add-client"), page.getByTestId("add-client-sheet"));
+  await audit(page, "dashboard clients add");
   await page.getByTestId("client-name").fill("Example client");
   await page.getByTestId("create-client").click();
   await expect(page.getByTestId("client-row")).toBeVisible();

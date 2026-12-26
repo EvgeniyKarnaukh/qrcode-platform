@@ -75,10 +75,11 @@ test("Agency manages clients, invites a viewer and enforces the selected account
 
   await page.goto("/dashboard/clients");
   await expect(page.getByTestId("client-usage")).toContainText("0 of 25");
+  await openSheet(page.getByTestId("open-add-client"), page.getByTestId("add-client-sheet"));
   await page.getByTestId("client-name").fill("Cafe");
   await page.getByTestId("create-client").click();
   const client = page.getByTestId("client-row");
-  await expect(client.getByTestId("client-detail")).toHaveText("Cafe");
+  await expect(client.getByTestId("client-name-text")).toHaveText("Cafe");
   await expect(page.getByTestId("client-usage")).toContainText("1 of 25");
   const detail = (await client.getByTestId("client-detail").getAttribute("href"))!;
   const clientId = detail.split("/").pop()!;
@@ -104,19 +105,25 @@ test("Agency manages clients, invites a viewer and enforces the selected account
   expect(report.ok()).toBe(true);
   expect(await report.text()).toContain("Agency menu,");
   expect(await report.text()).toContain(",5\r\n");
+  await openSheet(page.getByTestId("client-menu"), page.getByTestId("client-menu-panel"));
   await expect(page.getByTestId("print-report")).toBeVisible();
-
+  await openSheet(page.getByTestId("edit-client"), page.getByTestId("edit-client-sheet"));
+  await page.getByTestId("client-name").fill("Cafe Dublin");
+  await page.getByTestId("rename-client").click();
+  await expect(page.getByTestId("clients-status")).toHaveText("Saved.");
+  await expect(page.getByTestId("edit-client-sheet")).toHaveCount(0);
+  await openSheet(page.getByTestId("client-menu"), page.getByTestId("client-menu-panel"));
+  await page.getByTestId("archive-client").click();
+  await expect(page.getByTestId("client-menu-panel")).toHaveCount(0);
   await page.goto("/dashboard/clients");
-  await client.getByTestId("edit-client").click();
-  await client.getByTestId("client-name").fill("Cafe Dublin");
-  await client.getByTestId("rename-client").click();
-  await expect(client.getByTestId("client-detail")).toHaveText("Cafe Dublin");
-  await client.getByTestId("archive-client").click();
+  await expect(page.getByTestId("archived-clients")).toBeVisible();
+  await page.getByTestId("archived-clients").click();
+  await expect(client.getByTestId("client-name-text")).toHaveText("Cafe Dublin");
   await expect(client).toHaveAttribute("data-archived", "true");
   await expect(page.getByTestId("client-usage")).toContainText("0 of 25");
   await client.getByTestId("archive-client").click();
   await expect(client).toHaveAttribute("data-archived", "false");
-  await expect(client.getByTestId("client-code-count")).toHaveText("Codes: 1");
+  await expect(client.getByTestId("client-code-count")).toHaveText("1 code");
 
   await page.goto("/dashboard");
   await openDashboardCard(card);
@@ -208,12 +215,18 @@ test("Agency manages clients, invites a viewer and enforces the selected account
     expect(zip.headers()["content-type"]).toBe("application/zip");
     await viewer.goto(detail);
     await expect(viewer.getByTestId("client-report-row")).toHaveCount(1);
+    await openSheet(viewer.getByTestId("client-menu"), viewer.getByTestId("client-menu-panel"));
+    await expect(viewer.getByTestId("print-report")).toBeVisible();
+    await expect(viewer.getByTestId("edit-client")).toHaveCount(0);
+    await expect(viewer.getByTestId("archive-client")).toHaveCount(0);
+    await viewer.keyboard.press("Escape");
     expect((await viewerContext.request.get(`${detail}/report`)).ok()).toBe(true);
     await viewer.goto("/dashboard/team");
     await expect(viewer.getByTestId("invite-member-form")).toHaveCount(0);
     await expect(viewer.getByTestId("open-invite")).toHaveCount(0);
     await viewer.goto("/dashboard/clients");
     await expect(viewer.getByTestId("create-client-form")).toHaveCount(0);
+    await expect(viewer.getByTestId("open-add-client")).toHaveCount(0);
 
     // The owner can change a joined viewer to editor; editors still cannot manage team or clients.
     await page.reload();
@@ -231,6 +244,7 @@ test("Agency manages clients, invites a viewer and enforces the selected account
     await expect(viewer.getByTestId("open-invite")).toHaveCount(0);
     await viewer.goto("/dashboard/clients");
     await expect(viewer.getByTestId("create-client-form")).toHaveCount(0);
+    await expect(viewer.getByTestId("open-add-client")).toHaveCount(0);
     await openSheet(member.getByTestId("member-menu"), page.getByTestId("member-menu-panel"));
     await openSheet(page.getByTestId("remove-member"), page.getByTestId("remove-member-question"));
     // One tap only asks; the member stays until the person says yes.
@@ -257,4 +271,5 @@ test("free account sees plan notes and cannot create team or clients", async ({ 
   await page.goto("/dashboard/clients");
   await expect(page.getByTestId("clients-plan-note")).toBeVisible();
   await expect(page.getByTestId("create-client-form")).toHaveCount(0);
+  await expect(page.getByTestId("open-add-client")).toHaveCount(0);
 });
