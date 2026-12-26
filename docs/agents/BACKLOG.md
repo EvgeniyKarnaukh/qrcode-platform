@@ -39,7 +39,7 @@ How to read it:
 | C-21 | Admin tables on phones: emails and links on one line; drop the cancel note in the dashboard subscription block; rename "Manage or cancel" (founder's requests 24 Dec) | codex | done (note also removed from /pricing/done by Claude) | — | 26 Dec | #88 |
 | C-20 | Second reading of fr, it, pt, nl, pl, tr texts for meaning errors | codex | done (112 fixes) | — | 29 Dec | #87 |
 | C-22 | Compact "My codes" on phones, exactly as the approved mockup, plus the shared icons and quiet links (founder's request 24 Dec) | codex | done (round 2 by Claude) | — | 27 Dec | #89 |
-| C-23 | New look of the account, part 1: shared header, sheet, menu and the Team page | codex | ready | — | 27 Dec | |
+| C-23 | New look of the account, part 1: shared header, sheet, menu and the Team page | codex | in-review | — | 27 Dec | #95 |
 | C-24 | The same compact style on every public page | codex | on hold (the founder has approved only the signed-in pages and admin) | — | — | |
 | C-25 | New look: Clients and Own domain | codex | queued | C-23 | 27 Dec | |
 | C-26 | New look: Brand kits and API | codex | queued | C-25 | 28 Dec | |
