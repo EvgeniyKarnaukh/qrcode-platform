@@ -41,8 +41,8 @@ How to read it:
 | C-22 | Compact "My codes" on phones, exactly as the approved mockup, plus the shared icons and quiet links (founder's request 24 Dec) | codex | done (round 2 by Claude) | — | 27 Dec | #89 |
 | C-23 | New look of the account, part 1: shared header, sheet, menu and the Team page | codex | done (look fixes by Claude) | — | 27 Dec | #95 |
 | C-24 | The same compact style on every public page | codex | on hold (the founder has approved only the signed-in pages and admin) | — | — | |
-| C-25 | New look: Clients and Own domain | codex | in-review | C-23 | 27 Dec | #97 |
-| C-26 | New look: Brand kits and API | codex | queued | C-25 | 28 Dec | |
+| C-25 | New look: Clients and Own domain | codex | done | C-23 | 27 Dec | #97 |
+| C-26 | New look: Brand kits and API | codex | ready | C-25 | 28 Dec | |
 | C-27 | New look: Many codes, Scans and Receipts | codex | queued | C-26 | 28 Dec | |
 | C-28 | New look: after purchase, invitation and transfer pages | codex | queued | C-27 | 29 Dec | |
 | C-29 | New look: Admin | codex | queued | C-28 | 29 Dec | |
@@ -567,7 +567,7 @@ How to read it:
   5. `pnpm check` and `pnpm build` pass.
 
 ### C-25 to C-30 · New look of the account, the other sections
-- **Owner:** codex · **Status:** C-25 in review (#97, 26 Dec); the rest queued. One card at a time: Claude writes the exact file in
+- **Owner:** codex · **Status:** C-25 done (#97); C-26 ready (26 Dec); the rest queued. One card at a time: Claude writes the exact file in
   `docs/agents/specs/C-23/` and sets the card to `ready` after the one before is merged. Do not start earlier.
 - C-25 Clients and Own domain (files `clients.md`, `domain.md`, `clients-domain-texts.json`; may touch those two
   routes, their catalogs and e2e; everything else as in C-23) · C-26 Brand kits and API (files `brand-kits.md`, `api.md`, `kits-api-texts.json`; may touch
