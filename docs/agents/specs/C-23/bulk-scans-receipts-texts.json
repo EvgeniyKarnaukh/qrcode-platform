@@ -1,0 +1,923 @@
+{
+ "_note": "New keys: bulk -> messages/bulk-report (new object bulk), scans -> messages/analytics, receipts -> messages/receipts. Existing keys keep their text.",
+ "en": {
+  "bulk": {
+   "balanceShort": {
+    "one": "You have {count} credit. One code takes one.",
+    "other": "You have {count} credits. One code takes one."
+   },
+   "addTitle": "Add your list",
+   "addText": "A CSV file from Excel or Google Sheets, up to 1,000 links.",
+   "dropHere": "Drop the file here",
+   "chooseFile": "Choose a file",
+   "pasteLinks": "Or paste links",
+   "pasteTitle": "Paste links",
+   "pasteText": "One per line. A name before the link is optional.",
+   "next": "Next",
+   "checking": "Checking your list…",
+   "checkTitle": {
+    "one": "{count} code to make",
+    "other": "{count} codes to make"
+   },
+   "checkText": "Look through the list. We found no mistakes in the links.",
+   "more": "and {count} more",
+   "make": {
+    "one": "Make {count} code",
+    "other": "Make {count} codes"
+   },
+   "takes": {
+    "one": "Takes {count} of your {balance} credits. You can change any link later.",
+    "other": "Takes {count} of your {balance} credits. You can change any link later."
+   },
+   "fixTitle": "The list needs a fix",
+   "otherList": "Choose another list",
+   "ready": {
+    "one": "{count} code is ready",
+    "other": "{count} codes are ready"
+   },
+   "readyText": "One ZIP file with every picture for print, a spreadsheet and a PDF report for your customer.",
+   "downloadAll": "Download all",
+   "addNames": "Add names to the report",
+   "onlyReport": "Only the report",
+   "optional": "(optional)",
+   "done": "Done"
+  },
+  "scans": {
+   "scansPlain": {
+    "one": "scan",
+    "other": "scans"
+   },
+   "scansMore": {
+    "one": "scan, {percent}% more than the {days} days before",
+    "other": "scans, {percent}% more than the {days} days before"
+   },
+   "scansLess": {
+    "one": "scan, {percent}% fewer than the {days} days before",
+    "other": "scans, {percent}% fewer than the {days} days before"
+   },
+   "scansSame": {
+    "one": "scan, as many as the {days} days before",
+    "other": "scans, as many as the {days} days before"
+   },
+   "scansNone": {
+    "one": "scan, none in the {days} days before",
+    "other": "scans, none in the {days} days before"
+   },
+   "shortDays": "{days} d",
+   "shortMonths": "{months} m",
+   "shortYear": "1 y",
+   "today": "Today",
+   "downloadTable": "Download as a table",
+   "perDay": "Scans per day",
+   "stopEmail": "Stop the weekly email",
+   "startEmail": "Send me a weekly email",
+   "stopCounting": "Stop counting scans",
+   "countAgain": "Count scans again",
+   "stopTitle": "Stop counting scans?",
+   "stopText": "New scans will not be counted. The code keeps working as usual.",
+   "stopYes": "Stop counting",
+   "backToCode": "Back to the code",
+   "breakdown": "Breakdown",
+   "options": "Options for scans",
+   "otherRows": "Other",
+   "utcNote": "Days are counted in UTC."
+  },
+  "receipts": {
+   "paidOn": "Paid on {date}",
+   "savePdf": "Save as PDF",
+   "openInvoice": "Open Link’s invoice"
+  }
+ },
+ "de": {
+  "bulk": {
+   "balanceShort": {
+    "one": "Sie haben {count} Guthaben. Ein Code verbraucht eines.",
+    "other": "Sie haben {count} Guthaben. Ein Code verbraucht eines."
+   },
+   "addTitle": "Liste hinzufügen",
+   "addText": "Eine CSV-Datei aus Excel oder Google Tabellen, bis zu 1.000 Links.",
+   "dropHere": "Datei hier ablegen",
+   "chooseFile": "Datei wählen",
+   "pasteLinks": "Oder Links einfügen",
+   "pasteTitle": "Links einfügen",
+   "pasteText": "Einer pro Zeile. Ein Name vor dem Link ist optional.",
+   "next": "Weiter",
+   "checking": "Ihre Liste wird geprüft…",
+   "checkTitle": {
+    "one": "{count} Code wird erstellt",
+    "other": "{count} Codes werden erstellt"
+   },
+   "checkText": "Sehen Sie die Liste durch. Wir haben keine Fehler in den Links gefunden.",
+   "more": "und {count} weitere",
+   "make": {
+    "one": "{count} Code erstellen",
+    "other": "{count} Codes erstellen"
+   },
+   "takes": {
+    "one": "Verbraucht {count} von Ihren {balance} Guthaben. Sie können jeden Link später ändern.",
+    "other": "Verbraucht {count} von Ihren {balance} Guthaben. Sie können jeden Link später ändern."
+   },
+   "fixTitle": "Die Liste braucht eine Korrektur",
+   "otherList": "Andere Liste wählen",
+   "ready": {
+    "one": "{count} Code ist fertig",
+    "other": "{count} Codes sind fertig"
+   },
+   "readyText": "Eine ZIP-Datei mit allen Bildern für den Druck, einer Tabelle und einem PDF-Bericht für Ihren Kunden.",
+   "downloadAll": "Alles herunterladen",
+   "addNames": "Namen in den Bericht eintragen",
+   "onlyReport": "Nur den Bericht",
+   "optional": "(optional)",
+   "done": "Fertig"
+  },
+  "scans": {
+   "scansPlain": {
+    "one": "Scan",
+    "other": "Scans"
+   },
+   "scansMore": {
+    "one": "Scan, {percent} % mehr als in den {days} Tagen davor",
+    "other": "Scans, {percent} % mehr als in den {days} Tagen davor"
+   },
+   "scansLess": {
+    "one": "Scan, {percent} % weniger als in den {days} Tagen davor",
+    "other": "Scans, {percent} % weniger als in den {days} Tagen davor"
+   },
+   "scansSame": {
+    "one": "Scan, so viele wie in den {days} Tagen davor",
+    "other": "Scans, so viele wie in den {days} Tagen davor"
+   },
+   "scansNone": {
+    "one": "Scan, keine in den {days} Tagen davor",
+    "other": "Scans, keine in den {days} Tagen davor"
+   },
+   "shortDays": "{days} T.",
+   "shortMonths": "{months} M.",
+   "shortYear": "1 J.",
+   "today": "Heute",
+   "downloadTable": "Als Tabelle herunterladen",
+   "perDay": "Scans pro Tag",
+   "stopEmail": "Wöchentliche E-Mail abbestellen",
+   "startEmail": "Wöchentliche E-Mail erhalten",
+   "stopCounting": "Scans nicht mehr zählen",
+   "countAgain": "Scans wieder zählen",
+   "stopTitle": "Scans nicht mehr zählen?",
+   "stopText": "Neue Scans werden nicht gezählt. Der Code funktioniert wie gewohnt weiter.",
+   "stopYes": "Nicht mehr zählen",
+   "backToCode": "Zurück zum Code",
+   "breakdown": "Aufteilung",
+   "options": "Optionen für Scans",
+   "otherRows": "Andere",
+   "utcNote": "Die Tage werden nach UTC gezählt."
+  },
+  "receipts": {
+   "paidOn": "Bezahlt am {date}",
+   "savePdf": "Als PDF speichern",
+   "openInvoice": "Rechnung von Link öffnen"
+  }
+ },
+ "es": {
+  "bulk": {
+   "balanceShort": {
+    "one": "Tiene {count} crédito. Un código usa uno.",
+    "other": "Tiene {count} créditos. Un código usa uno."
+   },
+   "addTitle": "Añada su lista",
+   "addText": "Un archivo CSV de Excel o de Hojas de cálculo de Google, hasta 1000 enlaces.",
+   "dropHere": "Suelte el archivo aquí",
+   "chooseFile": "Elegir un archivo",
+   "pasteLinks": "O pegar enlaces",
+   "pasteTitle": "Pegar enlaces",
+   "pasteText": "Uno por línea. El nombre antes del enlace es opcional.",
+   "next": "Siguiente",
+   "checking": "Comprobando su lista…",
+   "checkTitle": {
+    "one": "{count} código por crear",
+    "other": "{count} códigos por crear"
+   },
+   "checkText": "Revise la lista. No hemos encontrado errores en los enlaces.",
+   "more": "y {count} más",
+   "make": {
+    "one": "Crear {count} código",
+    "other": "Crear {count} códigos"
+   },
+   "takes": {
+    "one": "Usa {count} de sus {balance} créditos. Puede cambiar cualquier enlace más tarde.",
+    "other": "Usa {count} de sus {balance} créditos. Puede cambiar cualquier enlace más tarde."
+   },
+   "fixTitle": "Hay que corregir la lista",
+   "otherList": "Elegir otra lista",
+   "ready": {
+    "one": "{count} código está listo",
+    "other": "{count} códigos están listos"
+   },
+   "readyText": "Un archivo ZIP con todas las imágenes para imprimir, una hoja de cálculo y un informe PDF para su cliente.",
+   "downloadAll": "Descargar todo",
+   "addNames": "Añadir nombres al informe",
+   "onlyReport": "Solo el informe",
+   "optional": "(opcional)",
+   "done": "Listo"
+  },
+  "scans": {
+   "scansPlain": {
+    "one": "escaneo",
+    "other": "escaneos"
+   },
+   "scansMore": {
+    "one": "escaneo, un {percent} % más que en los {days} días anteriores",
+    "other": "escaneos, un {percent} % más que en los {days} días anteriores"
+   },
+   "scansLess": {
+    "one": "escaneo, un {percent} % menos que en los {days} días anteriores",
+    "other": "escaneos, un {percent} % menos que en los {days} días anteriores"
+   },
+   "scansSame": {
+    "one": "escaneo, tantos como en los {days} días anteriores",
+    "other": "escaneos, tantos como en los {days} días anteriores"
+   },
+   "scansNone": {
+    "one": "escaneo, ninguno en los {days} días anteriores",
+    "other": "escaneos, ninguno en los {days} días anteriores"
+   },
+   "shortDays": "{days} d",
+   "shortMonths": "{months} m",
+   "shortYear": "1 a",
+   "today": "Hoy",
+   "downloadTable": "Descargar como tabla",
+   "perDay": "Escaneos por día",
+   "stopEmail": "Dejar de recibir el correo semanal",
+   "startEmail": "Recibir un correo semanal",
+   "stopCounting": "Dejar de contar escaneos",
+   "countAgain": "Volver a contar escaneos",
+   "stopTitle": "¿Dejar de contar escaneos?",
+   "stopText": "Los escaneos nuevos no se contarán. El código sigue funcionando como siempre.",
+   "stopYes": "Dejar de contar",
+   "backToCode": "Volver al código",
+   "breakdown": "Desglose",
+   "options": "Opciones de escaneos",
+   "otherRows": "Otros",
+   "utcNote": "Los días se cuentan en UTC."
+  },
+  "receipts": {
+   "paidOn": "Pagado el {date}",
+   "savePdf": "Guardar como PDF",
+   "openInvoice": "Abrir la factura de Link"
+  }
+ },
+ "fr": {
+  "bulk": {
+   "balanceShort": {
+    "one": "Vous avez {count} crédit. Un code en utilise un.",
+    "other": "Vous avez {count} crédits. Un code en utilise un."
+   },
+   "addTitle": "Ajoutez votre liste",
+   "addText": "Un fichier CSV d’Excel ou de Google Sheets, 1 000 liens maximum.",
+   "dropHere": "Déposez le fichier ici",
+   "chooseFile": "Choisir un fichier",
+   "pasteLinks": "Ou coller des liens",
+   "pasteTitle": "Coller des liens",
+   "pasteText": "Un par ligne. Le nom avant le lien est facultatif.",
+   "next": "Suivant",
+   "checking": "Vérification de votre liste…",
+   "checkTitle": {
+    "one": "{count} code à créer",
+    "other": "{count} codes à créer"
+   },
+   "checkText": "Parcourez la liste. Nous n’avons trouvé aucune erreur dans les liens.",
+   "more": "et {count} de plus",
+   "make": {
+    "one": "Créer {count} code",
+    "other": "Créer {count} codes"
+   },
+   "takes": {
+    "one": "Utilise {count} de vos {balance} crédits. Vous pourrez changer chaque lien plus tard.",
+    "other": "Utilise {count} de vos {balance} crédits. Vous pourrez changer chaque lien plus tard."
+   },
+   "fixTitle": "La liste est à corriger",
+   "otherList": "Choisir une autre liste",
+   "ready": {
+    "one": "{count} code est prêt",
+    "other": "{count} codes sont prêts"
+   },
+   "readyText": "Un fichier ZIP avec toutes les images pour l’impression, un tableur et un rapport PDF pour votre client.",
+   "downloadAll": "Tout télécharger",
+   "addNames": "Ajouter des noms au rapport",
+   "onlyReport": "Seulement le rapport",
+   "optional": "(facultatif)",
+   "done": "Terminé"
+  },
+  "scans": {
+   "scansPlain": {
+    "one": "scan",
+    "other": "scans"
+   },
+   "scansMore": {
+    "one": "scan, {percent} % de plus que les {days} jours précédents",
+    "other": "scans, {percent} % de plus que les {days} jours précédents"
+   },
+   "scansLess": {
+    "one": "scan, {percent} % de moins que les {days} jours précédents",
+    "other": "scans, {percent} % de moins que les {days} jours précédents"
+   },
+   "scansSame": {
+    "one": "scan, autant que les {days} jours précédents",
+    "other": "scans, autant que les {days} jours précédents"
+   },
+   "scansNone": {
+    "one": "scan, aucun les {days} jours précédents",
+    "other": "scans, aucun les {days} jours précédents"
+   },
+   "shortDays": "{days} j",
+   "shortMonths": "{months} m",
+   "shortYear": "1 an",
+   "today": "Aujourd’hui",
+   "downloadTable": "Télécharger sous forme de tableau",
+   "perDay": "Scans par jour",
+   "stopEmail": "Arrêter l’e-mail hebdomadaire",
+   "startEmail": "Recevoir un e-mail hebdomadaire",
+   "stopCounting": "Ne plus compter les scans",
+   "countAgain": "Compter à nouveau les scans",
+   "stopTitle": "Ne plus compter les scans ?",
+   "stopText": "Les nouveaux scans ne seront pas comptés. Le code fonctionne comme d’habitude.",
+   "stopYes": "Ne plus compter",
+   "backToCode": "Retour au code",
+   "breakdown": "Répartition",
+   "options": "Options des scans",
+   "otherRows": "Autres",
+   "utcNote": "Les jours sont comptés en UTC."
+  },
+  "receipts": {
+   "paidOn": "Payé le {date}",
+   "savePdf": "Enregistrer en PDF",
+   "openInvoice": "Ouvrir la facture de Link"
+  }
+ },
+ "it": {
+  "bulk": {
+   "balanceShort": {
+    "one": "Hai {count} credito. Un codice ne usa uno.",
+    "other": "Hai {count} crediti. Un codice ne usa uno."
+   },
+   "addTitle": "Aggiungi il tuo elenco",
+   "addText": "Un file CSV da Excel o Google Sheets, fino a 1000 link.",
+   "dropHere": "Rilascia il file qui",
+   "chooseFile": "Scegli un file",
+   "pasteLinks": "O incolla i link",
+   "pasteTitle": "Incolla i link",
+   "pasteText": "Uno per riga. Il nome prima del link è facoltativo.",
+   "next": "Avanti",
+   "checking": "Controllo dell’elenco…",
+   "checkTitle": {
+    "one": "{count} codice da creare",
+    "other": "{count} codici da creare"
+   },
+   "checkText": "Scorri l’elenco. Non abbiamo trovato errori nei link.",
+   "more": "e altri {count}",
+   "make": {
+    "one": "Crea {count} codice",
+    "other": "Crea {count} codici"
+   },
+   "takes": {
+    "one": "Usa {count} dei tuoi {balance} crediti. Puoi cambiare ogni link in seguito.",
+    "other": "Usa {count} dei tuoi {balance} crediti. Puoi cambiare ogni link in seguito."
+   },
+   "fixTitle": "L’elenco va corretto",
+   "otherList": "Scegli un altro elenco",
+   "ready": {
+    "one": "{count} codice è pronto",
+    "other": "{count} codici sono pronti"
+   },
+   "readyText": "Un file ZIP con tutte le immagini per la stampa, un foglio di calcolo e un report PDF per il tuo cliente.",
+   "downloadAll": "Scarica tutto",
+   "addNames": "Aggiungi nomi al report",
+   "onlyReport": "Solo il report",
+   "optional": "(facoltativo)",
+   "done": "Fatto"
+  },
+  "scans": {
+   "scansPlain": {
+    "one": "scansione",
+    "other": "scansioni"
+   },
+   "scansMore": {
+    "one": "scansione, il {percent}% in più rispetto ai {days} giorni precedenti",
+    "other": "scansioni, il {percent}% in più rispetto ai {days} giorni precedenti"
+   },
+   "scansLess": {
+    "one": "scansione, il {percent}% in meno rispetto ai {days} giorni precedenti",
+    "other": "scansioni, il {percent}% in meno rispetto ai {days} giorni precedenti"
+   },
+   "scansSame": {
+    "one": "scansione, quante nei {days} giorni precedenti",
+    "other": "scansioni, quante nei {days} giorni precedenti"
+   },
+   "scansNone": {
+    "one": "scansione, nessuna nei {days} giorni precedenti",
+    "other": "scansioni, nessuna nei {days} giorni precedenti"
+   },
+   "shortDays": "{days} g",
+   "shortMonths": "{months} m",
+   "shortYear": "1 a",
+   "today": "Oggi",
+   "downloadTable": "Scarica come tabella",
+   "perDay": "Scansioni al giorno",
+   "stopEmail": "Interrompi l’email settimanale",
+   "startEmail": "Ricevi un’email settimanale",
+   "stopCounting": "Non contare più le scansioni",
+   "countAgain": "Conta di nuovo le scansioni",
+   "stopTitle": "Non contare più le scansioni?",
+   "stopText": "Le nuove scansioni non verranno contate. Il codice continua a funzionare come sempre.",
+   "stopYes": "Non contare più",
+   "backToCode": "Torna al codice",
+   "breakdown": "Ripartizione",
+   "options": "Opzioni per le scansioni",
+   "otherRows": "Altri",
+   "utcNote": "I giorni sono contati in UTC."
+  },
+  "receipts": {
+   "paidOn": "Pagato il {date}",
+   "savePdf": "Salva come PDF",
+   "openInvoice": "Apri la fattura di Link"
+  }
+ },
+ "nl": {
+  "bulk": {
+   "balanceShort": {
+    "one": "Je hebt {count} credit. Eén code kost er één.",
+    "other": "Je hebt {count} credits. Eén code kost er één."
+   },
+   "addTitle": "Voeg je lijst toe",
+   "addText": "Een CSV-bestand uit Excel of Google Sheets, tot 1000 links.",
+   "dropHere": "Zet het bestand hier neer",
+   "chooseFile": "Bestand kiezen",
+   "pasteLinks": "Of plak links",
+   "pasteTitle": "Links plakken",
+   "pasteText": "Eén per regel. Een naam voor de link is optioneel.",
+   "next": "Volgende",
+   "checking": "Je lijst wordt gecontroleerd…",
+   "checkTitle": {
+    "one": "{count} code te maken",
+    "other": "{count} codes te maken"
+   },
+   "checkText": "Kijk de lijst door. We hebben geen fouten in de links gevonden.",
+   "more": "en nog {count}",
+   "make": {
+    "one": "{count} code maken",
+    "other": "{count} codes maken"
+   },
+   "takes": {
+    "one": "Kost {count} van je {balance} credits. Je kunt elke link later wijzigen.",
+    "other": "Kost {count} van je {balance} credits. Je kunt elke link later wijzigen."
+   },
+   "fixTitle": "De lijst moet worden aangepast",
+   "otherList": "Andere lijst kiezen",
+   "ready": {
+    "one": "{count} code is klaar",
+    "other": "{count} codes zijn klaar"
+   },
+   "readyText": "Eén ZIP-bestand met alle afbeeldingen voor druk, een spreadsheet en een PDF-rapport voor je klant.",
+   "downloadAll": "Alles downloaden",
+   "addNames": "Namen in het rapport zetten",
+   "onlyReport": "Alleen het rapport",
+   "optional": "(optioneel)",
+   "done": "Klaar"
+  },
+  "scans": {
+   "scansPlain": {
+    "one": "scan",
+    "other": "scans"
+   },
+   "scansMore": {
+    "one": "scan, {percent}% meer dan in de {days} dagen ervoor",
+    "other": "scans, {percent}% meer dan in de {days} dagen ervoor"
+   },
+   "scansLess": {
+    "one": "scan, {percent}% minder dan in de {days} dagen ervoor",
+    "other": "scans, {percent}% minder dan in de {days} dagen ervoor"
+   },
+   "scansSame": {
+    "one": "scan, evenveel als in de {days} dagen ervoor",
+    "other": "scans, evenveel als in de {days} dagen ervoor"
+   },
+   "scansNone": {
+    "one": "scan, geen in de {days} dagen ervoor",
+    "other": "scans, geen in de {days} dagen ervoor"
+   },
+   "shortDays": "{days} d",
+   "shortMonths": "{months} m",
+   "shortYear": "1 j",
+   "today": "Vandaag",
+   "downloadTable": "Downloaden als tabel",
+   "perDay": "Scans per dag",
+   "stopEmail": "Wekelijkse e-mail stoppen",
+   "startEmail": "Wekelijkse e-mail ontvangen",
+   "stopCounting": "Scans niet meer tellen",
+   "countAgain": "Scans weer tellen",
+   "stopTitle": "Scans niet meer tellen?",
+   "stopText": "Nieuwe scans worden niet geteld. De code blijft gewoon werken.",
+   "stopYes": "Niet meer tellen",
+   "backToCode": "Terug naar de code",
+   "breakdown": "Verdeling",
+   "options": "Opties voor scans",
+   "otherRows": "Overig",
+   "utcNote": "Dagen worden in UTC geteld."
+  },
+  "receipts": {
+   "paidOn": "Betaald op {date}",
+   "savePdf": "Opslaan als PDF",
+   "openInvoice": "Factuur van Link openen"
+  }
+ },
+ "pl": {
+  "bulk": {
+   "balanceShort": {
+    "one": "Masz {count} kredyt. Jeden kod zużywa jeden.",
+    "few": "Masz {count} kredyty. Jeden kod zużywa jeden.",
+    "many": "Masz {count} kredytów. Jeden kod zużywa jeden.",
+    "other": "Masz {count} kredytu. Jeden kod zużywa jeden."
+   },
+   "addTitle": "Dodaj listę",
+   "addText": "Plik CSV z Excela lub Arkuszy Google, do 1000 linków.",
+   "dropHere": "Upuść plik tutaj",
+   "chooseFile": "Wybierz plik",
+   "pasteLinks": "Lub wklej linki",
+   "pasteTitle": "Wklej linki",
+   "pasteText": "Jeden w wierszu. Nazwa przed linkiem jest opcjonalna.",
+   "next": "Dalej",
+   "checking": "Sprawdzamy listę…",
+   "checkTitle": {
+    "one": "{count} kod do utworzenia",
+    "few": "{count} kody do utworzenia",
+    "many": "{count} kodów do utworzenia",
+    "other": "{count} kodu do utworzenia"
+   },
+   "checkText": "Przejrzyj listę. Nie znaleźliśmy błędów w linkach.",
+   "more": "i jeszcze {count}",
+   "make": {
+    "one": "Utwórz {count} kod",
+    "few": "Utwórz {count} kody",
+    "many": "Utwórz {count} kodów",
+    "other": "Utwórz {count} kodu"
+   },
+   "takes": {
+    "one": "Zużyje {count} z Twoich {balance} kredytów. Każdy link możesz później zmienić.",
+    "few": "Zużyje {count} z Twoich {balance} kredytów. Każdy link możesz później zmienić.",
+    "many": "Zużyje {count} z Twoich {balance} kredytów. Każdy link możesz później zmienić.",
+    "other": "Zużyje {count} z Twoich {balance} kredytów. Każdy link możesz później zmienić."
+   },
+   "fixTitle": "Lista wymaga poprawek",
+   "otherList": "Wybierz inną listę",
+   "ready": {
+    "one": "{count} kod jest gotowy",
+    "few": "{count} kody są gotowe",
+    "many": "{count} kodów jest gotowych",
+    "other": "{count} kodu jest gotowe"
+   },
+   "readyText": "Jeden plik ZIP ze wszystkimi obrazami do druku, arkuszem i raportem PDF dla klienta.",
+   "downloadAll": "Pobierz wszystko",
+   "addNames": "Dodaj nazwy do raportu",
+   "onlyReport": "Tylko raport",
+   "optional": "(opcjonalnie)",
+   "done": "Gotowe"
+  },
+  "scans": {
+   "scansPlain": {
+    "one": "skan",
+    "few": "skany",
+    "many": "skanów",
+    "other": "skanu"
+   },
+   "scansMore": {
+    "one": "skan, o {percent}% więcej niż w poprzednich {days} dniach",
+    "few": "skany, o {percent}% więcej niż w poprzednich {days} dniach",
+    "many": "skanów, o {percent}% więcej niż w poprzednich {days} dniach",
+    "other": "skanu, o {percent}% więcej niż w poprzednich {days} dniach"
+   },
+   "scansLess": {
+    "one": "skan, o {percent}% mniej niż w poprzednich {days} dniach",
+    "few": "skany, o {percent}% mniej niż w poprzednich {days} dniach",
+    "many": "skanów, o {percent}% mniej niż w poprzednich {days} dniach",
+    "other": "skanu, o {percent}% mniej niż w poprzednich {days} dniach"
+   },
+   "scansSame": {
+    "one": "skan, tyle samo co w poprzednich {days} dniach",
+    "few": "skany, tyle samo co w poprzednich {days} dniach",
+    "many": "skanów, tyle samo co w poprzednich {days} dniach",
+    "other": "skanu, tyle samo co w poprzednich {days} dniach"
+   },
+   "scansNone": {
+    "one": "skan, w poprzednich {days} dniach brak",
+    "few": "skany, w poprzednich {days} dniach brak",
+    "many": "skanów, w poprzednich {days} dniach brak",
+    "other": "skanu, w poprzednich {days} dniach brak"
+   },
+   "shortDays": "{days} d",
+   "shortMonths": "{months} m",
+   "shortYear": "1 r.",
+   "today": "Dzisiaj",
+   "downloadTable": "Pobierz jako tabelę",
+   "perDay": "Skany dziennie",
+   "stopEmail": "Nie wysyłaj cotygodniowego e-maila",
+   "startEmail": "Wysyłaj mi cotygodniowy e-mail",
+   "stopCounting": "Nie licz skanów",
+   "countAgain": "Licz skany ponownie",
+   "stopTitle": "Przestać liczyć skany?",
+   "stopText": "Nowe skany nie będą liczone. Kod działa jak zwykle.",
+   "stopYes": "Nie licz",
+   "backToCode": "Wróć do kodu",
+   "breakdown": "Podział",
+   "options": "Opcje skanów",
+   "otherRows": "Inne",
+   "utcNote": "Dni są liczone według UTC."
+  },
+  "receipts": {
+   "paidOn": "Zapłacono {date}",
+   "savePdf": "Zapisz jako PDF",
+   "openInvoice": "Otwórz fakturę Link"
+  }
+ },
+ "pt": {
+  "bulk": {
+   "balanceShort": {
+    "one": "Tem {count} crédito. Um código usa um.",
+    "other": "Tem {count} créditos. Um código usa um."
+   },
+   "addTitle": "Adicione a sua lista",
+   "addText": "Um ficheiro CSV do Excel ou do Google Sheets, até 1000 links.",
+   "dropHere": "Largue o ficheiro aqui",
+   "chooseFile": "Escolher um ficheiro",
+   "pasteLinks": "Ou colar links",
+   "pasteTitle": "Colar links",
+   "pasteText": "Um por linha. O nome antes do link é opcional.",
+   "next": "Seguinte",
+   "checking": "A verificar a sua lista…",
+   "checkTitle": {
+    "one": "{count} código para criar",
+    "other": "{count} códigos para criar"
+   },
+   "checkText": "Percorra a lista. Não encontrámos erros nos links.",
+   "more": "e mais {count}",
+   "make": {
+    "one": "Criar {count} código",
+    "other": "Criar {count} códigos"
+   },
+   "takes": {
+    "one": "Usa {count} dos seus {balance} créditos. Pode alterar qualquer link mais tarde.",
+    "other": "Usa {count} dos seus {balance} créditos. Pode alterar qualquer link mais tarde."
+   },
+   "fixTitle": "A lista precisa de correção",
+   "otherList": "Escolher outra lista",
+   "ready": {
+    "one": "{count} código está pronto",
+    "other": "{count} códigos estão prontos"
+   },
+   "readyText": "Um ficheiro ZIP com todas as imagens para impressão, uma folha de cálculo e um relatório PDF para o seu cliente.",
+   "downloadAll": "Transferir tudo",
+   "addNames": "Adicionar nomes ao relatório",
+   "onlyReport": "Só o relatório",
+   "optional": "(opcional)",
+   "done": "Concluído"
+  },
+  "scans": {
+   "scansPlain": {
+    "one": "leitura",
+    "other": "leituras"
+   },
+   "scansMore": {
+    "one": "leitura, mais {percent}% do que nos {days} dias anteriores",
+    "other": "leituras, mais {percent}% do que nos {days} dias anteriores"
+   },
+   "scansLess": {
+    "one": "leitura, menos {percent}% do que nos {days} dias anteriores",
+    "other": "leituras, menos {percent}% do que nos {days} dias anteriores"
+   },
+   "scansSame": {
+    "one": "leitura, tantas como nos {days} dias anteriores",
+    "other": "leituras, tantas como nos {days} dias anteriores"
+   },
+   "scansNone": {
+    "one": "leitura, nenhuma nos {days} dias anteriores",
+    "other": "leituras, nenhuma nos {days} dias anteriores"
+   },
+   "shortDays": "{days} d",
+   "shortMonths": "{months} m",
+   "shortYear": "1 a",
+   "today": "Hoje",
+   "downloadTable": "Transferir como tabela",
+   "perDay": "Leituras por dia",
+   "stopEmail": "Parar o email semanal",
+   "startEmail": "Receber um email semanal",
+   "stopCounting": "Deixar de contar leituras",
+   "countAgain": "Voltar a contar leituras",
+   "stopTitle": "Deixar de contar leituras?",
+   "stopText": "As novas leituras não serão contadas. O código continua a funcionar como sempre.",
+   "stopYes": "Deixar de contar",
+   "backToCode": "Voltar ao código",
+   "breakdown": "Distribuição",
+   "options": "Opções das leituras",
+   "otherRows": "Outros",
+   "utcNote": "Os dias são contados em UTC."
+  },
+  "receipts": {
+   "paidOn": "Pago em {date}",
+   "savePdf": "Guardar como PDF",
+   "openInvoice": "Abrir a fatura da Link"
+  }
+ },
+ "tr": {
+  "bulk": {
+   "balanceShort": {
+    "one": "{count} krediniz var. Bir kod bir kredi kullanır.",
+    "other": "{count} krediniz var. Bir kod bir kredi kullanır."
+   },
+   "addTitle": "Listenizi ekleyin",
+   "addText": "Excel veya Google E-Tablolar’dan bir CSV dosyası, en fazla 1000 bağlantı.",
+   "dropHere": "Dosyayı buraya bırakın",
+   "chooseFile": "Dosya seç",
+   "pasteLinks": "Veya bağlantıları yapıştırın",
+   "pasteTitle": "Bağlantıları yapıştırın",
+   "pasteText": "Her satıra bir tane. Bağlantıdan önceki ad isteğe bağlıdır.",
+   "next": "İleri",
+   "checking": "Listeniz kontrol ediliyor…",
+   "checkTitle": {
+    "one": "{count} kod oluşturulacak",
+    "other": "{count} kod oluşturulacak"
+   },
+   "checkText": "Listeye göz atın. Bağlantılarda hata bulmadık.",
+   "more": "ve {count} tane daha",
+   "make": {
+    "one": "{count} kod oluştur",
+    "other": "{count} kod oluştur"
+   },
+   "takes": {
+    "one": "{balance} kredinizden {count} tanesini kullanır. Her bağlantıyı sonra değiştirebilirsiniz.",
+    "other": "{balance} kredinizden {count} tanesini kullanır. Her bağlantıyı sonra değiştirebilirsiniz."
+   },
+   "fixTitle": "Listenin düzeltilmesi gerekiyor",
+   "otherList": "Başka bir liste seç",
+   "ready": {
+    "one": "{count} kod hazır",
+    "other": "{count} kod hazır"
+   },
+   "readyText": "Baskı için tüm görselleri, bir tabloyu ve müşteriniz için PDF raporunu içeren tek bir ZIP dosyası.",
+   "downloadAll": "Tümünü indir",
+   "addNames": "Rapora ad ekle",
+   "onlyReport": "Yalnızca rapor",
+   "optional": "(isteğe bağlı)",
+   "done": "Tamam"
+  },
+  "scans": {
+   "scansPlain": {
+    "one": "tarama",
+    "other": "tarama"
+   },
+   "scansMore": {
+    "one": "tarama, önceki {days} güne göre %{percent} daha fazla",
+    "other": "tarama, önceki {days} güne göre %{percent} daha fazla"
+   },
+   "scansLess": {
+    "one": "tarama, önceki {days} güne göre %{percent} daha az",
+    "other": "tarama, önceki {days} güne göre %{percent} daha az"
+   },
+   "scansSame": {
+    "one": "tarama, önceki {days} gündekiyle aynı",
+    "other": "tarama, önceki {days} gündekiyle aynı"
+   },
+   "scansNone": {
+    "one": "tarama, önceki {days} günde hiç yok",
+    "other": "tarama, önceki {days} günde hiç yok"
+   },
+   "shortDays": "{days} g",
+   "shortMonths": "{months} ay",
+   "shortYear": "1 yıl",
+   "today": "Bugün",
+   "downloadTable": "Tablo olarak indir",
+   "perDay": "Günlük taramalar",
+   "stopEmail": "Haftalık e-postayı durdur",
+   "startEmail": "Bana haftalık e-posta gönder",
+   "stopCounting": "Taramaları saymayı durdur",
+   "countAgain": "Taramaları yeniden say",
+   "stopTitle": "Taramaları saymayı durduralım mı?",
+   "stopText": "Yeni taramalar sayılmaz. Kod her zamanki gibi çalışmaya devam eder.",
+   "stopYes": "Saymayı durdur",
+   "backToCode": "Koda dön",
+   "breakdown": "Dağılım",
+   "options": "Tarama seçenekleri",
+   "otherRows": "Diğer",
+   "utcNote": "Günler UTC’ye göre sayılır."
+  },
+  "receipts": {
+   "paidOn": "Ödeme tarihi: {date}",
+   "savePdf": "PDF olarak kaydet",
+   "openInvoice": "Link faturasını aç"
+  }
+ },
+ "uk": {
+  "bulk": {
+   "balanceShort": {
+    "one": "У вас {count} кредит. Один код використовує один.",
+    "few": "У вас {count} кредити. Один код використовує один.",
+    "many": "У вас {count} кредитів. Один код використовує один.",
+    "other": "У вас {count} кредиту. Один код використовує один."
+   },
+   "addTitle": "Додайте список",
+   "addText": "Файл CSV з Excel або Google Таблиць, до 1000 посилань.",
+   "dropHere": "Відпустіть файл тут",
+   "chooseFile": "Вибрати файл",
+   "pasteLinks": "Або вставити посилання",
+   "pasteTitle": "Вставте посилання",
+   "pasteText": "По одному в рядку. Назва перед посиланням необов’язкова.",
+   "next": "Далі",
+   "checking": "Перевіряємо список…",
+   "checkTitle": {
+    "one": "{count} код буде створено",
+    "few": "{count} коди буде створено",
+    "many": "{count} кодів буде створено",
+    "other": "{count} коду буде створено"
+   },
+   "checkText": "Перегляньте список. Помилок у посиланнях ми не знайшли.",
+   "more": "і ще {count}",
+   "make": {
+    "one": "Створити {count} код",
+    "few": "Створити {count} коди",
+    "many": "Створити {count} кодів",
+    "other": "Створити {count} коду"
+   },
+   "takes": {
+    "one": "Використає {count} з ваших {balance} кредитів. Кожне посилання можна змінити пізніше.",
+    "few": "Використає {count} з ваших {balance} кредитів. Кожне посилання можна змінити пізніше.",
+    "many": "Використає {count} з ваших {balance} кредитів. Кожне посилання можна змінити пізніше.",
+    "other": "Використає {count} з ваших {balance} кредитів. Кожне посилання можна змінити пізніше."
+   },
+   "fixTitle": "Список треба виправити",
+   "otherList": "Вибрати інший список",
+   "ready": {
+    "one": "{count} код готовий",
+    "few": "{count} коди готові",
+    "many": "{count} кодів готові",
+    "other": "{count} коду готові"
+   },
+   "readyText": "Один ZIP-файл з усіма зображеннями для друку, таблицею та PDF-звітом для вашого клієнта.",
+   "downloadAll": "Завантажити все",
+   "addNames": "Додати назви до звіту",
+   "onlyReport": "Лише звіт",
+   "optional": "(необов’язково)",
+   "done": "Готово"
+  },
+  "scans": {
+   "scansPlain": {
+    "one": "сканування",
+    "few": "сканування",
+    "many": "сканувань",
+    "other": "сканування"
+   },
+   "scansMore": {
+    "one": "сканування, на {percent}% більше, ніж за попередні {days} днів",
+    "few": "сканування, на {percent}% більше, ніж за попередні {days} днів",
+    "many": "сканувань, на {percent}% більше, ніж за попередні {days} днів",
+    "other": "сканування, на {percent}% більше, ніж за попередні {days} днів"
+   },
+   "scansLess": {
+    "one": "сканування, на {percent}% менше, ніж за попередні {days} днів",
+    "few": "сканування, на {percent}% менше, ніж за попередні {days} днів",
+    "many": "сканувань, на {percent}% менше, ніж за попередні {days} днів",
+    "other": "сканування, на {percent}% менше, ніж за попередні {days} днів"
+   },
+   "scansSame": {
+    "one": "сканування, стільки ж, як за попередні {days} днів",
+    "few": "сканування, стільки ж, як за попередні {days} днів",
+    "many": "сканувань, стільки ж, як за попередні {days} днів",
+    "other": "сканування, стільки ж, як за попередні {days} днів"
+   },
+   "scansNone": {
+    "one": "сканування, жодного за попередні {days} днів",
+    "few": "сканування, жодного за попередні {days} днів",
+    "many": "сканувань, жодного за попередні {days} днів",
+    "other": "сканування, жодного за попередні {days} днів"
+   },
+   "shortDays": "{days} дн.",
+   "shortMonths": "{months} міс.",
+   "shortYear": "1 рік",
+   "today": "Сьогодні",
+   "downloadTable": "Завантажити як таблицю",
+   "perDay": "Сканування за днями",
+   "stopEmail": "Не надсилати щотижневий лист",
+   "startEmail": "Надсилати щотижневий лист",
+   "stopCounting": "Не рахувати сканування",
+   "countAgain": "Знову рахувати сканування",
+   "stopTitle": "Не рахувати сканування?",
+   "stopText": "Нові сканування не рахуватимуться. Код працюватиме як завжди.",
+   "stopYes": "Не рахувати",
+   "backToCode": "Назад до коду",
+   "breakdown": "Розподіл",
+   "options": "Параметри сканувань",
+   "otherRows": "Інші",
+   "utcNote": "Дні рахуються за UTC."
+  },
+  "receipts": {
+   "paidOn": "Сплачено {date}",
+   "savePdf": "Зберегти як PDF",
+   "openInvoice": "Відкрити рахунок Link"
+  }
+ }
+}
