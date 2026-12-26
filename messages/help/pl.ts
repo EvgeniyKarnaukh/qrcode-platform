@@ -116,7 +116,7 @@ const copy = {
       steps: [
         "Zaloguj się i wybierz Nowy kod, a następnie Wiele kodów naraz w Moje kody.",
         "Prześlij plik CSV z kolumną url lub link i opcjonalną kolumną name, do 1000 wierszy, albo wklej po jednym linku w wierszu. Każdy link musi używać HTTPS.",
-        "Sprawdź, czy masz po jednym kredycie na wiersz, i wybierz Utwórz kody. Popraw zgłoszone wiersze i wyślij ponownie. Pobierz ZIP z obrazami SVG i PNG, arkuszem linków i raportem PDF.",
+        "Sprawdź zweryfikowaną listę, popraw zgłoszone wiersze i utwórz kody, używając jednego kredytu na wiersz. Wybierz Pobierz wszystko, aby pobrać ZIP z obrazami SVG i PNG, arkuszem linków i raportem PDF.",
       ],
     },
     "find-codes": {
@@ -161,7 +161,7 @@ const copy = {
       steps: [
         "W razie potrzeby podaj przy płatności nazwę firmy i numer VAT.",
         "Zaloguj się adresem użytym przy płatności i wybierz potwierdzenia w okrągłym menu konta.",
-        "Wybierz Otwórz przy właściwym zakupie, a potem Drukuj lub zapisz jako PDF.",
+        "Otwórz odpowiedni zakup i wybierz Zapisz jako PDF. Przy zakupie od Link otwórz fakturę Link.",
       ],
     },
     "scan-statistics": {
@@ -170,7 +170,7 @@ const copy = {
       steps: [
         "W Moje kody otwórz stały kod i wybierz statystyki skanowania.",
         "Wybierz okres i sprawdź sumy według dnia, kraju, urządzenia i systemu. Dni są według UTC.",
-        "Wybierz Wyłącz liczenie, aby przestać liczyć nowe skany bez zatrzymywania kodu. Wznowisz je opcją Włącz liczenie. Na tej samej stronie ustawisz cotygodniowe e-maile.",
+        "Otwórz menu z trzema kropkami i wybierz Nie licz skanów; potwierdź, aby nie liczyć nowych skanów bez zatrzymywania kodu. Wybierz Licz skany ponownie, aby wznowić liczenie. W tym samym menu zarządzaj cotygodniowymi e-mailami.",
       ],
     },
     "manage-subscription": {

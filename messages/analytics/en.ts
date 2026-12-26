@@ -1,18 +1,50 @@
 /** Scan stats in the dashboard. English source of truth. */
 const analytics = {
+  "scansPlain": {
+    "one": "scan",
+    "other": "scans"
+  },
+  "scansMore": {
+    "one": "scan, {percent}% more than the {days} days before",
+    "other": "scans, {percent}% more than the {days} days before"
+  },
+  "scansLess": {
+    "one": "scan, {percent}% fewer than the {days} days before",
+    "other": "scans, {percent}% fewer than the {days} days before"
+  },
+  "scansSame": {
+    "one": "scan, as many as the {days} days before",
+    "other": "scans, as many as the {days} days before"
+  },
+  "scansNone": {
+    "one": "scan, none in the {days} days before",
+    "other": "scans, none in the {days} days before"
+  },
+  "shortDays": "{days} d",
+  "shortMonths": "{months} m",
+  "shortYear": "1 y",
+  "today": "Today",
+  "downloadTable": "Download as a table",
+  "perDay": "Scans per day",
+  "stopEmail": "Stop the weekly email",
+  "startEmail": "Send me a weekly email",
+  "stopCounting": "Stop counting scans",
+  "countAgain": "Count scans again",
+  "stopTitle": "Stop counting scans?",
+  "stopText": "New scans will not be counted. The code keeps working as usual.",
+  "stopYes": "Stop counting",
+  "backToCode": "Back to the code",
+  "breakdown": "Breakdown",
+  "options": "Options for scans",
+  "otherRows": "Other",
+  "utcNote": "Days are counted in UTC.",
   metaTitle: "Scans | {brand}",
   loading: "Loading scans…",
   shareValue: "{scans} · {percent}%",
   unsubscribeMetaTitle: "Weekly emails | {brand}",
-  back: "Back to my codes",
-  heading: "Scans of {name}",
   periodLabel: "Period",
   periodDays: "{days} days",
-  total: { one: "{count} scan", other: "{count} scans" },
-  totalHint: "{from} to {to}, days in UTC",
   noScans: "No scans in this period yet. Scans show up here within a minute.",
-  byDay: "Scans by day",
-  byDayTable: "Scans per day",
   colDay: "Day",
   colScans: "Scans",
   byCountry: "Countries",
@@ -27,13 +59,8 @@ const analytics = {
   countingOn: "Scan counting is on",
   countingOff: "Scan counting is off",
   countingOffHint: "New scans are not counted. The code keeps working as usual.",
-  turnOff: "Turn off counting",
-  turnOn: "Turn on counting",
-  digestTitle: "Weekly email",
   digestOn: "Every Monday you get a short email with last week's scans.",
   digestOff: "Weekly emails are off.",
-  digestTurnOff: "Stop weekly emails",
-  digestTurnOn: "Send me weekly emails",
   cardScans: { one: "{count} scan in 30 days", other: "{count} scans in 30 days" },
   compactScans: { one: "{count} scan", other: "{count} scans" },
   compactScanPeriod: { one: "{count} in 30 days", other: "{count} in 30 days" },
@@ -46,9 +73,6 @@ const analytics = {
   unsubscribeInvalid: "This link is not valid. Sign in to change your email settings.",
   "advancedNote": "Longer periods, comparisons and daily scan downloads are included in Business and Agency.",
   "seePlans": "See plans",
-  "dailyCsv": "Download daily scans (CSV)",
-  "previousPeriod": "Previous period: {total}",
-  "changePercent": "{change}% change",
 };
 
 export default analytics;

@@ -220,6 +220,7 @@ test("Agency manages clients, invites a viewer and enforces the selected account
       .toMatchObject({ name: "Final menu", owner_id: ownerId, status: "active", destination: "https://example.com/menu" });
 
     await viewer.goto(`/dashboard/scans/${codeId}`);
+    await viewer.getByTestId("scans-menu").click();
     await expect(viewer.getByTestId("toggle-counting")).toHaveCount(0);
     await viewer.goto("/dashboard/bulk");
     await expect(viewer.getByTestId("bulk-not-allowed")).toBeVisible();

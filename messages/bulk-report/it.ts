@@ -1,14 +1,51 @@
 const it = {
+  bulk: {
+    "balanceShort": {
+      "one": "Hai {count} credito. Un codice ne usa uno.",
+      "other": "Hai {count} crediti. Un codice ne usa uno."
+    },
+    "addTitle": "Aggiungi il tuo elenco",
+    "addText": "Un file CSV da Excel o Google Sheets, fino a 1000 link.",
+    "dropHere": "Rilascia il file qui",
+    "chooseFile": "Scegli un file",
+    "pasteLinks": "O incolla i link",
+    "pasteTitle": "Incolla i link",
+    "pasteText": "Uno per riga. Il nome prima del link è facoltativo.",
+    "next": "Avanti",
+    "checking": "Controllo dell’elenco…",
+    "checkTitle": {
+      "one": "{count} codice da creare",
+      "other": "{count} codici da creare"
+    },
+    "checkText": "Scorri l’elenco. Non abbiamo trovato errori nei link.",
+    "more": "e altri {count}",
+    "make": {
+      "one": "Crea {count} codice",
+      "other": "Crea {count} codici"
+    },
+    "takes": {
+      "one": "Usa {count} dei tuoi {balance} crediti. Puoi cambiare ogni link in seguito.",
+      "other": "Usa {count} dei tuoi {balance} crediti. Puoi cambiare ogni link in seguito."
+    },
+    "fixTitle": "L’elenco va corretto",
+    "otherList": "Scegli un altro elenco",
+    "ready": {
+      "one": "{count} codice è pronto",
+      "other": "{count} codici sono pronti"
+    },
+    "readyText": "Un file ZIP con tutte le immagini per la stampa, un foglio di calcolo e un report PDF per il tuo cliente.",
+    "downloadAll": "Scarica tutto",
+    "addNames": "Aggiungi nomi al report",
+    "onlyReport": "Solo il report",
+    "optional": "(facoltativo)",
+    "done": "Fatto"
+  },
   download: {
-    readyBody: "Lo ZIP contiene ogni codice in SVG e PNG, un foglio di calcolo che indica quale file apre quale link e un report PDF per il tuo cliente. Potrai cambiare ogni link in seguito in I miei codici.",
     reportTitle: "Nomi nel report",
     reportHelp: "Facoltativo. Compaiono nella prima pagina del PDF e non vengono salvati.",
     project: "Progetto",
     customer: "Cliente",
-    reportOnly: "Scarica solo il report PDF",
     earlier: "Elenchi precedenti",
-    earlierHelp: "Apri un elenco per scaricare di nuovo i codici e il report.",
-    list: { one: "{count} codice, {date}", other: "{count} codici, {date}" },
   },
   report: {
     title: "Report dei codici QR",

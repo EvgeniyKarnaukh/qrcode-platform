@@ -1,6 +1,6 @@
 /** safety (server only): Google checks, reports, pause/restore with a log, daily recheck. */
 export type { CheckContext, LinkCheckRow } from "./server/link-check.ts";
-export { checkDestination, isLinkCheckConfigured, listChecksForCode } from "./server/link-check.ts";
+export { checkDestination, isLinkCheckConfigured, listChecksForCode, lookupLinks } from "./server/link-check.ts";
 export type { ScreenResult } from "./server/screen.ts";
 export { screenDestination, unsafeDestinations } from "./server/screen.ts";
 export type { ModerationAction, PauseReason, PauseResult } from "./server/moderation.ts";

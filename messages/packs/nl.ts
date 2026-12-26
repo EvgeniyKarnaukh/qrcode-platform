@@ -58,28 +58,12 @@ const nl = {
   bulk: {
     title: "Codes in bulk maken",
     loading: "Je credits worden geladen…",
-    readyTitle: { one: "{count} permanente code is klaar", other: "{count} permanente codes zijn klaar" },
-    readyTitleUnknown: "Je codes zijn klaar",
-    readyBody: "Download ze in één ZIP: een drukklare SVG per code en een spreadsheet waarin staat welk bestand welke link opent. Je kunt elke link later wijzigen in Mijn codes.",
-    downloadZip: "ZIP downloaden",
-    goToCodes: "Naar mijn codes",
-    balance: {
-      one: "Je hebt {count} credit: genoeg voor {count} code.",
-      other: "Je hebt {count} credits: genoeg voor {count} codes.",
-    },
     noCredits: "Je hebt geen credits meer. {link} om codes in bulk te maken.",
     buyLink: "Koop 10 of 50 codes",
     form: {
       listLabel: "Links, één per regel",
       placeholder: "https://yourcafe.com/menu\nTafel 2, https://yourcafe.com/table-2",
-      listHelp: "Zet een naam voor de link met een komma of tab ertussen, of plak twee kolommen uit een spreadsheet.",
-      lines: { one: "{count} regel.", other: "{count} regels." },
-      fileLabel: "Of upload een CSV-bestand",
-      fileHelp: "Een kolom met de naam url of link, en eventueel een kolom name. Exports uit Excel en Google Sheets werken. Tot 1000 rijen.",
-      fileChosen: "{file} wordt gebruikt in plaats van de lijst hierboven.",
-      submit: "Codes maken",
       making: "Je codes worden gemaakt…",
-      note: "Eén credit per code. Is er iets mis met een rij, dan wordt er niets gemaakt en geen credit gebruikt.",
       rowProblem: "Regel {line}: “{value}”. {problem}",
       rowProblemEmpty: "Regel {line}: {problem}",
       errors: {

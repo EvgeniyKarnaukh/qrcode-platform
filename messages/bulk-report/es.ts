@@ -1,14 +1,51 @@
 const es = {
+  bulk: {
+    "balanceShort": {
+      "one": "Tiene {count} crédito. Un código usa uno.",
+      "other": "Tiene {count} créditos. Un código usa uno."
+    },
+    "addTitle": "Añada su lista",
+    "addText": "Un archivo CSV de Excel o de Hojas de cálculo de Google, hasta 1000 enlaces.",
+    "dropHere": "Suelte el archivo aquí",
+    "chooseFile": "Elegir un archivo",
+    "pasteLinks": "O pegar enlaces",
+    "pasteTitle": "Pegar enlaces",
+    "pasteText": "Uno por línea. El nombre antes del enlace es opcional.",
+    "next": "Siguiente",
+    "checking": "Comprobando su lista…",
+    "checkTitle": {
+      "one": "{count} código por crear",
+      "other": "{count} códigos por crear"
+    },
+    "checkText": "Revise la lista. No hemos encontrado errores en los enlaces.",
+    "more": "y {count} más",
+    "make": {
+      "one": "Crear {count} código",
+      "other": "Crear {count} códigos"
+    },
+    "takes": {
+      "one": "Usa {count} de sus {balance} créditos. Puede cambiar cualquier enlace más tarde.",
+      "other": "Usa {count} de sus {balance} créditos. Puede cambiar cualquier enlace más tarde."
+    },
+    "fixTitle": "Hay que corregir la lista",
+    "otherList": "Elegir otra lista",
+    "ready": {
+      "one": "{count} código está listo",
+      "other": "{count} códigos están listos"
+    },
+    "readyText": "Un archivo ZIP con todas las imágenes para imprimir, una hoja de cálculo y un informe PDF para su cliente.",
+    "downloadAll": "Descargar todo",
+    "addNames": "Añadir nombres al informe",
+    "onlyReport": "Solo el informe",
+    "optional": "(opcional)",
+    "done": "Listo"
+  },
   download: {
-    readyBody: "El ZIP incluye cada código en SVG y PNG, una hoja de cálculo que indica qué enlace abre cada archivo y un informe en PDF para su cliente. Podrá cambiar cualquier enlace más adelante en «Mis códigos».",
     reportTitle: "Nombres en el informe",
     reportHelp: "Opcional. Aparecen en la primera página del PDF y no se guardan.",
     project: "Proyecto",
     customer: "Cliente",
-    reportOnly: "Descargar solo el informe en PDF",
     earlier: "Listas anteriores",
-    earlierHelp: "Abra una lista para volver a descargar sus códigos y el informe.",
-    list: { one: "{count} código, {date}", other: "{count} códigos, {date}" },
   },
   report: {
     title: "Informe de códigos QR",

@@ -1,17 +1,49 @@
 const de = {
+  "scansPlain": {
+    "one": "Scan",
+    "other": "Scans"
+  },
+  "scansMore": {
+    "one": "Scan, {percent} % mehr als in den {days} Tagen davor",
+    "other": "Scans, {percent} % mehr als in den {days} Tagen davor"
+  },
+  "scansLess": {
+    "one": "Scan, {percent} % weniger als in den {days} Tagen davor",
+    "other": "Scans, {percent} % weniger als in den {days} Tagen davor"
+  },
+  "scansSame": {
+    "one": "Scan, so viele wie in den {days} Tagen davor",
+    "other": "Scans, so viele wie in den {days} Tagen davor"
+  },
+  "scansNone": {
+    "one": "Scan, keine in den {days} Tagen davor",
+    "other": "Scans, keine in den {days} Tagen davor"
+  },
+  "shortDays": "{days} T.",
+  "shortMonths": "{months} M.",
+  "shortYear": "1 J.",
+  "today": "Heute",
+  "downloadTable": "Als Tabelle herunterladen",
+  "perDay": "Scans pro Tag",
+  "stopEmail": "Wöchentliche E-Mail abbestellen",
+  "startEmail": "Wöchentliche E-Mail erhalten",
+  "stopCounting": "Scans nicht mehr zählen",
+  "countAgain": "Scans wieder zählen",
+  "stopTitle": "Scans nicht mehr zählen?",
+  "stopText": "Neue Scans werden nicht gezählt. Der Code funktioniert wie gewohnt weiter.",
+  "stopYes": "Nicht mehr zählen",
+  "backToCode": "Zurück zum Code",
+  "breakdown": "Aufteilung",
+  "options": "Optionen für Scans",
+  "otherRows": "Andere",
+  "utcNote": "Die Tage werden nach UTC gezählt.",
   metaTitle: "Scans | {brand}",
   loading: "Scans werden geladen…",
   shareValue: "{scans} · {percent} %",
   unsubscribeMetaTitle: "Wöchentliche E-Mails | {brand}",
-  back: "Zurück zu meinen Codes",
-  heading: "Scans von {name}",
   periodLabel: "Zeitraum",
   periodDays: "{days} Tage",
-  total: { one: "{count} Scan", other: "{count} Scans" },
-  totalHint: "{from} bis {to}, Tage nach UTC",
   noScans: "In diesem Zeitraum gibt es noch keine Scans. Neue Scans erscheinen hier innerhalb einer Minute.",
-  byDay: "Scans nach Tag",
-  byDayTable: "Scans pro Tag",
   colDay: "Tag",
   colScans: "Scans",
   byCountry: "Länder",
@@ -26,13 +58,8 @@ const de = {
   countingOn: "Scan-Zählung ist eingeschaltet",
   countingOff: "Scan-Zählung ist ausgeschaltet",
   countingOffHint: "Neue Scans werden nicht gezählt. Der Code funktioniert wie gewohnt weiter.",
-  turnOff: "Zählung ausschalten",
-  turnOn: "Zählung einschalten",
-  digestTitle: "Wöchentliche E-Mail",
   digestOn: "Jeden Montag erhalten Sie eine kurze E-Mail mit den Scans der letzten Woche.",
   digestOff: "Wöchentliche E-Mails sind ausgeschaltet.",
-  digestTurnOff: "Wöchentliche E-Mails abbestellen",
-  digestTurnOn: "Wöchentliche E-Mails erhalten",
   cardScans: { one: "{count} Scan in 30 Tagen", other: "{count} Scans in 30 Tagen" },
   compactScans: { one: "{count} Scan", other: "{count} Scans" },
   compactScanPeriod: { one: "{count} in 30 Tagen", other: "{count} in 30 Tagen" },
@@ -45,9 +72,6 @@ const de = {
   unsubscribeInvalid: "Dieser Link ist ungültig. Melden Sie sich an, um Ihre E-Mail-Einstellungen zu ändern.",
   advancedNote: "Längere Zeiträume, Vergleiche und der Download täglicher Scans sind in Business und Agency enthalten.",
   seePlans: "Tarife ansehen",
-  dailyCsv: "Tägliche Scans herunterladen (CSV)",
-  previousPeriod: "Vorheriger Zeitraum: {total}",
-  changePercent: "Veränderung: {change} %",
 };
 
 export default de;

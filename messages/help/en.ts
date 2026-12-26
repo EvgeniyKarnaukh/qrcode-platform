@@ -116,7 +116,7 @@ const copy = {
       "steps": [
         "Sign in and choose New code, then Many codes at once in My codes.",
         "Upload a CSV with a url or link column and an optional name column, up to 1,000 rows; or paste one link per line. Each link must be HTTPS.",
-        "Check that you have one credit per row and choose Make codes. Correct any reported rows and submit again. Download the ZIP with SVG and PNG pictures, the link spreadsheet and a PDF report."
+        "Review the checked list, correct any reported rows, then make the codes using one credit per row. Choose Download all for the ZIP with SVG and PNG pictures, the link spreadsheet and a PDF report."
       ]
     },
     "find-codes": {
@@ -161,7 +161,7 @@ const copy = {
       "steps": [
         "At checkout add your company and VAT number if applicable.",
         "Sign in using the email you paid with and choose Receipts in the round account menu.",
-        "Select Open on the matching purchase, then Print or save as PDF."
+        "Open the matching purchase, then choose Save as PDF. For a purchase sold by Link, choose Open Link’s invoice."
       ]
     },
     "scan-statistics": {
@@ -170,7 +170,7 @@ const copy = {
       "steps": [
         "In My codes, open a permanent code and choose Scans.",
         "Select the available period and review counts by day, country, device and system. Days are UTC.",
-        "Choose Turn off counting to stop new scan counts without stopping the code. Use Turn on counting to resume; manage weekly emails on the same page."
+        "Open the three-dot menu and choose Stop counting scans; confirm to stop new scan counts without stopping the code. Choose Count scans again to resume. Manage weekly emails in the same menu."
       ]
     },
     "manage-subscription": {

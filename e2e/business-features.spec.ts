@@ -118,6 +118,7 @@ test("Business can create, apply and manage a kit, compare scans and export hist
   expect(scans.error).toBeNull();
   await page.goto(`/dashboard/scans/${id}?days=365`);
   await expect(page.getByTestId("scans-comparison")).toBeVisible();
+  await page.getByTestId("scans-menu").click();
   await expect(page.getByTestId("scans-daily-csv")).toHaveAttribute("href", `/dashboard/scans/${id}/daily-csv?days=365`);
   const daily = await context.request.get(`/dashboard/scans/${id}/daily-csv?days=365`);
   expect(daily.ok()).toBe(true);
@@ -145,6 +146,7 @@ test("free buyer keeps styling, regular periods and exports but sees plan notes"
   await expect(card.getByTestId("brand-kit-save")).toHaveCount(0);
   await page.goto(`/dashboard/scans/${id}?days=365`);
   await expect(page.getByTestId("advanced-stats-note")).toBeVisible();
+  await page.getByTestId("scans-menu").click();
   await expect(page.getByTestId("scans-daily-csv")).toHaveCount(0);
   const paidCsv = await context.request.get(`/dashboard/scans/${id}/daily-csv?days=365`);
   expect(paidCsv.status()).toBe(403);

@@ -84,8 +84,8 @@ test("bank transfer invoice: issue, mark paid once, credits and receipt for the 
   await signInBuyer(customer, buyer);
   const receipt = await customer.newPage();
   await receipt.goto(`/dashboard/receipts/${id}`);
-  await expect(receipt.getByText(number)).toBeVisible();
-  await expect(receipt.getByText(/PO 2300123/)).toBeVisible();
+  await expect(receipt.getByTestId("receipt-screen").getByText(number)).toBeVisible();
+  await expect(receipt.getByTestId("receipt-screen").getByText(/PO 2300123/)).toBeVisible();
   // The customer's account is no admin account.
   await receipt.goto(`/admin/invoices/${id}`);
   await expect(receipt.getByTestId("invoice-document")).toHaveCount(0);

@@ -116,7 +116,7 @@ const copy = {
       steps: [
         "Melden Sie sich an und wählen Sie unter Meine Codes Neuer Code und dann Viele Codes auf einmal.",
         "Laden Sie eine CSV-Datei mit höchstens 1.000 Zeilen hoch, mit einer Spalte url oder link und optional name, oder fügen Sie einen Link pro Zeile ein. Jeder Link muss mit HTTPS beginnen.",
-        "Prüfen Sie, ob Sie ein Guthaben pro Zeile haben, und wählen Sie „Codes erstellen“. Korrigieren Sie gemeldete Zeilen und senden Sie erneut ab. Laden Sie das ZIP mit SVG- und PNG-Bildern, der Link-Tabelle und einem PDF-Bericht herunter.",
+        "Prüfen Sie die Liste, korrigieren Sie gemeldete Zeilen und erstellen Sie die Codes mit je einem Guthaben pro Zeile. Wählen Sie Alles herunterladen für das ZIP mit SVG- und PNG-Bildern, der Linktabelle und einem PDF-Bericht.",
       ],
     },
     "find-codes": {
@@ -161,7 +161,7 @@ const copy = {
       steps: [
         "Geben Sie beim Bezahlen bei Bedarf Ihre Firma und Ihre USt-IdNr. an.",
         "Melden Sie sich mit der beim Kauf verwendeten E-Mail-Adresse an und wählen Sie die Belege im runden Kontomenü.",
-        "Wählen Sie beim passenden Kauf „Öffnen“ und dann „Drucken oder als PDF speichern“.",
+        "Öffnen Sie den passenden Kauf und wählen Sie Als PDF speichern. Bei einem Kauf über Link öffnen Sie dessen Rechnung.",
       ],
     },
     "scan-statistics": {
@@ -170,7 +170,7 @@ const copy = {
       steps: [
         "Öffnen Sie unter Meine Codes einen dauerhaften Code und wählen Sie die Scan-Statistik.",
         "Wählen Sie einen Zeitraum und sehen Sie sich die Summen nach Tag, Land, Gerät und System an. Die Tage richten sich nach UTC.",
-        "Mit „Zählung ausschalten“ werden neue Scans nicht mehr gezählt, der Code funktioniert weiter. Mit „Zählung einschalten“ geht es weiter. Auf derselben Seite verwalten Sie auch die wöchentlichen E-Mails.",
+        "Öffnen Sie das Drei-Punkte-Menü und wählen Sie Scans nicht mehr zählen. Bestätigen Sie dies, um neue Scans nicht mehr zu zählen, ohne den Code zu stoppen. Mit Scans wieder zählen setzen Sie die Zählung fort; im selben Menü verwalten Sie die wöchentlichen E-Mails.",
       ],
     },
     "manage-subscription": {

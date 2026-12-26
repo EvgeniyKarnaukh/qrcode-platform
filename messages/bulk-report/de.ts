@@ -1,14 +1,51 @@
 const de = {
+  bulk: {
+    "balanceShort": {
+      "one": "Sie haben {count} Guthaben. Ein Code verbraucht eines.",
+      "other": "Sie haben {count} Guthaben. Ein Code verbraucht eines."
+    },
+    "addTitle": "Liste hinzufügen",
+    "addText": "Eine CSV-Datei aus Excel oder Google Tabellen, bis zu 1.000 Links.",
+    "dropHere": "Datei hier ablegen",
+    "chooseFile": "Datei wählen",
+    "pasteLinks": "Oder Links einfügen",
+    "pasteTitle": "Links einfügen",
+    "pasteText": "Einer pro Zeile. Ein Name vor dem Link ist optional.",
+    "next": "Weiter",
+    "checking": "Ihre Liste wird geprüft…",
+    "checkTitle": {
+      "one": "{count} Code wird erstellt",
+      "other": "{count} Codes werden erstellt"
+    },
+    "checkText": "Sehen Sie die Liste durch. Wir haben keine Fehler in den Links gefunden.",
+    "more": "und {count} weitere",
+    "make": {
+      "one": "{count} Code erstellen",
+      "other": "{count} Codes erstellen"
+    },
+    "takes": {
+      "one": "Verbraucht {count} von Ihren {balance} Guthaben. Sie können jeden Link später ändern.",
+      "other": "Verbraucht {count} von Ihren {balance} Guthaben. Sie können jeden Link später ändern."
+    },
+    "fixTitle": "Die Liste braucht eine Korrektur",
+    "otherList": "Andere Liste wählen",
+    "ready": {
+      "one": "{count} Code ist fertig",
+      "other": "{count} Codes sind fertig"
+    },
+    "readyText": "Eine ZIP-Datei mit allen Bildern für den Druck, einer Tabelle und einem PDF-Bericht für Ihren Kunden.",
+    "downloadAll": "Alles herunterladen",
+    "addNames": "Namen in den Bericht eintragen",
+    "onlyReport": "Nur den Bericht",
+    "optional": "(optional)",
+    "done": "Fertig"
+  },
   download: {
-    readyBody: "Das ZIP enthält jeden Code als SVG und PNG, eine Tabelle, aus der hervorgeht, welche Datei welchen Link öffnet, und einen PDF-Bericht für Ihren Auftraggeber. Jeden Link können Sie später unter „Meine Codes“ ändern.",
     reportTitle: "Namen im Bericht",
     reportHelp: "Optional. Sie stehen auf der ersten Seite des PDF und werden nicht gespeichert.",
     project: "Projekt",
     customer: "Auftraggeber",
-    reportOnly: "Nur den PDF-Bericht herunterladen",
     earlier: "Frühere Listen",
-    earlierHelp: "Öffnen Sie eine Liste, um die Codes und den Bericht erneut herunterzuladen.",
-    list: { one: "{count} Code, {date}", other: "{count} Codes, {date}" },
   },
   report: {
     title: "QR-Code-Bericht",

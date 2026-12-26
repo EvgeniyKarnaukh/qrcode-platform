@@ -116,7 +116,7 @@ const copy = {
       steps: [
         "Inicie sesión y elija Nuevo código, luego Varios códigos a la vez en Mis códigos.",
         "Suba un CSV de hasta 1000 filas con una columna url o link y, si quiere, una columna name, o pegue un enlace por línea. Todos los enlaces deben ser HTTPS.",
-        "Compruebe que tiene un crédito por fila y elija «Crear códigos». Corrija las filas señaladas y envíe la lista de nuevo. Descargue el ZIP con las imágenes SVG y PNG, la tabla de enlaces y un informe en PDF.",
+        "Revise la lista comprobada, corrija las filas señaladas y cree los códigos con un crédito por fila. Elija Descargar todo para obtener el ZIP con las imágenes SVG y PNG, la tabla de enlaces y un informe PDF.",
       ],
     },
     "find-codes": {
@@ -161,7 +161,7 @@ const copy = {
       steps: [
         "Si lo necesita, indique su empresa y su número de IVA al pagar.",
         "Inicie sesión con el correo usado al pagar y elija los recibos en el menú redondo de la cuenta.",
-        "Elija «Abrir» en la compra correspondiente y después «Imprimir o guardar como PDF».",
+        "Abra la compra correspondiente y elija Guardar como PDF. Si el vendedor fue Link, abra la factura de Link.",
       ],
     },
     "scan-statistics": {
@@ -170,7 +170,7 @@ const copy = {
       steps: [
         "En Mis códigos, abra un código permanente y elija sus estadísticas de escaneos.",
         "Elija un periodo y consulte los totales por día, país, dispositivo y sistema. Los días están en UTC.",
-        "Elija «Desactivar el recuento» para dejar de contar los escaneos nuevos sin detener el código. Reanúdelo con «Activar el recuento». En la misma página puede gestionar los correos semanales.",
+        "Abra el menú de tres puntos y elija Dejar de contar escaneos; confirme para dejar de contar los nuevos escaneos sin detener el código. Elija Volver a contar escaneos para reanudar el recuento. Gestione los correos semanales en el mismo menú.",
       ],
     },
     "manage-subscription": {

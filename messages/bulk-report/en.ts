@@ -1,16 +1,52 @@
 /** Downloading many codes at once (/dashboard/bulk) and the PDF report made for the customer who ordered them. */
 const en = {
+  bulk: {
+    "balanceShort": {
+      "one": "You have {count} credit. One code takes one.",
+      "other": "You have {count} credits. One code takes one."
+    },
+    "addTitle": "Add your list",
+    "addText": "A CSV file from Excel or Google Sheets, up to 1,000 links.",
+    "dropHere": "Drop the file here",
+    "chooseFile": "Choose a file",
+    "pasteLinks": "Or paste links",
+    "pasteTitle": "Paste links",
+    "pasteText": "One per line. A name before the link is optional.",
+    "next": "Next",
+    "checking": "Checking your list…",
+    "checkTitle": {
+      "one": "{count} code to make",
+      "other": "{count} codes to make"
+    },
+    "checkText": "Look through the list. We found no mistakes in the links.",
+    "more": "and {count} more",
+    "make": {
+      "one": "Make {count} code",
+      "other": "Make {count} codes"
+    },
+    "takes": {
+      "one": "Takes {count} of your {balance} credits. You can change any link later.",
+      "other": "Takes {count} of your {balance} credits. You can change any link later."
+    },
+    "fixTitle": "The list needs a fix",
+    "otherList": "Choose another list",
+    "ready": {
+      "one": "{count} code is ready",
+      "other": "{count} codes are ready"
+    },
+    "readyText": "One ZIP file with every picture for print, a spreadsheet and a PDF report for your customer.",
+    "downloadAll": "Download all",
+    "addNames": "Add names to the report",
+    "onlyReport": "Only the report",
+    "optional": "(optional)",
+    "done": "Done"
+  },
   download: {
-    readyBody:
-      "The ZIP has each code as SVG and PNG, a spreadsheet saying which file opens which link, and a PDF report for your customer. You can change any link later in My codes.",
     reportTitle: "Names on the report",
     reportHelp: "Optional. They appear on the first page of the PDF and are not saved.",
     project: "Project",
     customer: "Customer",
-    reportOnly: "Download only the PDF report",
     earlier: "Earlier lists",
-    earlierHelp: "Open a list to download its codes and report again.",
-    list: { one: "{count} code, {date}", other: "{count} codes, {date}" },
   },
   /** Printed in the PDF. "Customer" is the company or public body that ordered the codes from our user. */
   report: {

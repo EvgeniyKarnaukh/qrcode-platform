@@ -58,28 +58,12 @@ const fr = {
   bulk: {
     title: "Créer des codes en série",
     loading: "Chargement de vos crédits…",
-    readyTitle: { one: "{count} code permanent est prêt", other: "{count} codes permanents sont prêts" },
-    readyTitleUnknown: "Vos codes sont prêts",
-    readyBody: "Téléchargez-les dans un seul ZIP : un fichier SVG prêt à imprimer par code et un tableau qui indique quel fichier ouvre quel lien. Vous pourrez changer chaque lien plus tard dans « Mes codes ».",
-    downloadZip: "Télécharger le ZIP",
-    goToCodes: "Aller à mes codes",
-    balance: {
-      one: "Vous avez {count} crédit, de quoi créer {count} code.",
-      other: "Vous avez {count} crédits, de quoi créer {count} codes.",
-    },
     noCredits: "Vous n’avez plus de crédits. {link} pour créer des codes en série.",
     buyLink: "Achetez 10 ou 50 codes",
     form: {
       listLabel: "Liens, un par ligne",
       placeholder: "https://yourcafe.com/menu\nTable 2, https://yourcafe.com/table-2",
-      listHelp: "Vous pouvez ajouter un nom avant le lien, séparé par une virgule ou une tabulation, ou coller deux colonnes d’un tableur.",
-      lines: { one: "{count} ligne.", other: "{count} lignes." },
-      fileLabel: "Ou importez un fichier CSV",
-      fileHelp: "Une colonne nommée url ou link et, si vous le souhaitez, une colonne name. Les exports d’Excel et de Google Sheets conviennent. 1 000 lignes maximum.",
-      fileChosen: "Le fichier {file} est utilisé à la place de la liste ci-dessus.",
-      submit: "Créer les codes",
       making: "Création de vos codes…",
-      note: "Un crédit par code. Si une ligne pose problème, rien n’est créé et aucun crédit n’est utilisé.",
       rowProblem: "Ligne {line} : « {value} ». {problem}",
       rowProblemEmpty: "Ligne {line} : {problem}",
       errors: {

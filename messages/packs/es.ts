@@ -58,28 +58,12 @@ const es = {
   bulk: {
     title: "Crear códigos en lote",
     loading: "Cargando sus créditos…",
-    readyTitle: { one: "{count} código permanente está listo", other: "{count} códigos permanentes están listos" },
-    readyTitleUnknown: "Sus códigos están listos",
-    readyBody: "Descárguelos en un solo ZIP: un SVG listo para imprimir por cada código y una hoja de cálculo que indica qué enlace abre cada archivo. Puede cambiar cualquier enlace más adelante en «Mis códigos».",
-    downloadZip: "Descargar ZIP",
-    goToCodes: "Ir a mis códigos",
-    balance: {
-      one: "Tiene {count} crédito: suficiente para {count} código.",
-      other: "Tiene {count} créditos: suficientes para {count} códigos.",
-    },
     noCredits: "No le quedan créditos. {link} para crear códigos en lote.",
     buyLink: "Compre 10 o 50 códigos",
     form: {
       listLabel: "Enlaces, uno por línea",
       placeholder: "https://yourcafe.com/menu\nMesa 2, https://yourcafe.com/table-2",
-      listHelp: "Añada un nombre antes del enlace, separado por una coma o un tabulador, o pegue dos columnas de una hoja de cálculo.",
-      lines: { one: "{count} línea.", other: "{count} líneas." },
-      fileLabel: "O suba un archivo CSV",
-      fileHelp: "Una columna llamada url o link y, si quiere, otra llamada name. Sirven los archivos exportados de Excel y de Hojas de cálculo de Google. Hasta 1000 filas.",
-      fileChosen: "Se usará {file} en lugar de la lista de arriba.",
-      submit: "Crear códigos",
       making: "Creando sus códigos…",
-      note: "Un crédito por código. Si alguna fila tiene un problema, no se crea nada y no se descuenta ningún crédito.",
       rowProblem: "Línea {line}: «{value}». {problem}",
       rowProblemEmpty: "Línea {line}: {problem}",
       errors: {

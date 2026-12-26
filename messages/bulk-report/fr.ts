@@ -1,14 +1,51 @@
 const fr = {
+  bulk: {
+    "balanceShort": {
+      "one": "Vous avez {count} crédit. Un code en utilise un.",
+      "other": "Vous avez {count} crédits. Un code en utilise un."
+    },
+    "addTitle": "Ajoutez votre liste",
+    "addText": "Un fichier CSV d’Excel ou de Google Sheets, 1 000 liens maximum.",
+    "dropHere": "Déposez le fichier ici",
+    "chooseFile": "Choisir un fichier",
+    "pasteLinks": "Ou coller des liens",
+    "pasteTitle": "Coller des liens",
+    "pasteText": "Un par ligne. Le nom avant le lien est facultatif.",
+    "next": "Suivant",
+    "checking": "Vérification de votre liste…",
+    "checkTitle": {
+      "one": "{count} code à créer",
+      "other": "{count} codes à créer"
+    },
+    "checkText": "Parcourez la liste. Nous n’avons trouvé aucune erreur dans les liens.",
+    "more": "et {count} de plus",
+    "make": {
+      "one": "Créer {count} code",
+      "other": "Créer {count} codes"
+    },
+    "takes": {
+      "one": "Utilise {count} de vos {balance} crédits. Vous pourrez changer chaque lien plus tard.",
+      "other": "Utilise {count} de vos {balance} crédits. Vous pourrez changer chaque lien plus tard."
+    },
+    "fixTitle": "La liste est à corriger",
+    "otherList": "Choisir une autre liste",
+    "ready": {
+      "one": "{count} code est prêt",
+      "other": "{count} codes sont prêts"
+    },
+    "readyText": "Un fichier ZIP avec toutes les images pour l’impression, un tableur et un rapport PDF pour votre client.",
+    "downloadAll": "Tout télécharger",
+    "addNames": "Ajouter des noms au rapport",
+    "onlyReport": "Seulement le rapport",
+    "optional": "(facultatif)",
+    "done": "Terminé"
+  },
   download: {
-    readyBody: "Le ZIP contient chaque code en SVG et en PNG, un tableau qui indique quel fichier ouvre quel lien, et un rapport PDF pour votre client. Vous pourrez changer chaque lien plus tard dans « Mes codes ».",
     reportTitle: "Noms sur le rapport",
     reportHelp: "Facultatif. Ils apparaissent sur la première page du PDF et ne sont pas enregistrés.",
     project: "Projet",
     customer: "Client",
-    reportOnly: "Télécharger seulement le rapport PDF",
     earlier: "Listes précédentes",
-    earlierHelp: "Ouvrez une liste pour télécharger à nouveau ses codes et son rapport.",
-    list: { one: "{count} code, {date}", other: "{count} codes, {date}" },
   },
   report: {
     title: "Rapport sur les QR codes",

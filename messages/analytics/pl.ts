@@ -1,17 +1,59 @@
 const pl = {
+  "scansPlain": {
+    "one": "skan",
+    "few": "skany",
+    "many": "skanów",
+    "other": "skanu"
+  },
+  "scansMore": {
+    "one": "skan, o {percent}% więcej niż w poprzednich {days} dniach",
+    "few": "skany, o {percent}% więcej niż w poprzednich {days} dniach",
+    "many": "skanów, o {percent}% więcej niż w poprzednich {days} dniach",
+    "other": "skanu, o {percent}% więcej niż w poprzednich {days} dniach"
+  },
+  "scansLess": {
+    "one": "skan, o {percent}% mniej niż w poprzednich {days} dniach",
+    "few": "skany, o {percent}% mniej niż w poprzednich {days} dniach",
+    "many": "skanów, o {percent}% mniej niż w poprzednich {days} dniach",
+    "other": "skanu, o {percent}% mniej niż w poprzednich {days} dniach"
+  },
+  "scansSame": {
+    "one": "skan, tyle samo co w poprzednich {days} dniach",
+    "few": "skany, tyle samo co w poprzednich {days} dniach",
+    "many": "skanów, tyle samo co w poprzednich {days} dniach",
+    "other": "skanu, tyle samo co w poprzednich {days} dniach"
+  },
+  "scansNone": {
+    "one": "skan, w poprzednich {days} dniach brak",
+    "few": "skany, w poprzednich {days} dniach brak",
+    "many": "skanów, w poprzednich {days} dniach brak",
+    "other": "skanu, w poprzednich {days} dniach brak"
+  },
+  "shortDays": "{days} d",
+  "shortMonths": "{months} m",
+  "shortYear": "1 r.",
+  "today": "Dzisiaj",
+  "downloadTable": "Pobierz jako tabelę",
+  "perDay": "Skany dziennie",
+  "stopEmail": "Nie wysyłaj cotygodniowego e-maila",
+  "startEmail": "Wysyłaj mi cotygodniowy e-mail",
+  "stopCounting": "Nie licz skanów",
+  "countAgain": "Licz skany ponownie",
+  "stopTitle": "Przestać liczyć skany?",
+  "stopText": "Nowe skany nie będą liczone. Kod działa jak zwykle.",
+  "stopYes": "Nie licz",
+  "backToCode": "Wróć do kodu",
+  "breakdown": "Podział",
+  "options": "Opcje skanów",
+  "otherRows": "Inne",
+  "utcNote": "Dni są liczone według UTC.",
   metaTitle: "Skany | {brand}",
   loading: "Wczytywanie skanów…",
   shareValue: "{scans} · {percent}%",
   unsubscribeMetaTitle: "Cotygodniowe e-maile | {brand}",
-  back: "Wróć do moich kodów",
-  heading: "Skany kodu {name}",
   periodLabel: "Okres",
   periodDays: "{days} dni",
-  total: { one: "{count} skan", few: "{count} skany", many: "{count} skanów", other: "{count} skanu" },
-  totalHint: "Od {from} do {to}, dni według UTC",
   noScans: "W tym okresie nie ma jeszcze skanów. Skany pojawiają się tu w ciągu minuty.",
-  byDay: "Skany według dni",
-  byDayTable: "Skany dziennie",
   colDay: "Dzień",
   colScans: "Skany",
   byCountry: "Kraje",
@@ -26,13 +68,8 @@ const pl = {
   countingOn: "Liczenie skanów jest włączone",
   countingOff: "Liczenie skanów jest wyłączone",
   countingOffHint: "Nowe skany nie są liczone. Kod działa jak zwykle.",
-  turnOff: "Wyłącz liczenie",
-  turnOn: "Włącz liczenie",
-  digestTitle: "Cotygodniowy e-mail",
   digestOn: "W każdy poniedziałek dostajesz krótki e-mail ze skanami z ostatniego tygodnia.",
   digestOff: "Cotygodniowe e-maile są wyłączone.",
-  digestTurnOff: "Nie wysyłaj cotygodniowych e-maili",
-  digestTurnOn: "Wysyłaj mi cotygodniowe e-maile",
   cardScans: {
     one: "{count} skan w ciągu 30 dni",
     few: "{count} skany w ciągu 30 dni",
@@ -50,9 +87,6 @@ const pl = {
   unsubscribeInvalid: "Ten link jest nieprawidłowy. Zaloguj się, aby zmienić ustawienia e-maili.",
   advancedNote: "Dłuższe okresy, porównania i pobieranie dziennych skanów są częścią planów Business i Agency.",
   seePlans: "Zobacz plany",
-  dailyCsv: "Pobierz dzienne skany (CSV)",
-  previousPeriod: "Poprzedni okres: {total}",
-  changePercent: "Zmiana: {change}%",
 };
 
 export default pl;

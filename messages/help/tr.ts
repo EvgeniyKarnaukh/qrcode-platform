@@ -116,7 +116,7 @@ const copy = {
       steps: [
         "Giriş yapın ve Kodlarım’da Yeni kod, ardından Birden çok kod’u seçin.",
         "url veya link sütunu ve isteğe bağlı name sütunu olan, en fazla 1000 satırlık bir CSV yükleyin ya da her satıra bir bağlantı yapıştırın. Her bağlantı HTTPS olmalıdır.",
-        "Satır başına bir krediniz olduğunu kontrol edin ve Kodları oluştur’u seçin. Bildirilen satırları düzeltip yeniden gönderin. SVG ve PNG görsellerini, bağlantı tablosunu ve PDF raporunu içeren ZIP’i indirin.",
+        "Kontrol edilen listeyi inceleyin, bildirilen satırları düzeltin ve satır başına bir kredi kullanarak kodları oluşturun. SVG ve PNG görselleri, bağlantı tablosu ve PDF raporu içeren ZIP için Tümünü indir’i seçin.",
       ],
     },
     "find-codes": {
@@ -161,7 +161,7 @@ const copy = {
       steps: [
         "Gerekirse ödeme sırasında şirketinizi ve KDV numaranızı girin.",
         "Ödeme yaptığınız e-posta ile giriş yapın ve yuvarlak hesap menüsünden makbuzları seçin.",
-        "İlgili satın almada Aç’ı, ardından Yazdır veya PDF olarak kaydet’i seçin.",
+        "İlgili satın almayı açın ve PDF olarak kaydet’i seçin. Satıcı Link ise Link’in faturasını açın.",
       ],
     },
     "scan-statistics": {
@@ -170,7 +170,7 @@ const copy = {
       steps: [
         "Kodlarım’da kalıcı bir kodu açın ve tarama istatistiklerini seçin.",
         "Bir dönem seçin ve gün, ülke, cihaz ve sisteme göre toplamları inceleyin. Günler UTC’ye göredir.",
-        "Kodu durdurmadan yeni taramaları saymayı bırakmak için Sayımı kapat’ı seçin. Sayımı aç ile devam ettirin. Haftalık e-postaları da aynı sayfadan yönetin.",
+        "Üç noktalı menüyü açın ve Taramaları saymayı durdur’u seçip onaylayın; yeni taramalar sayılmaz ancak kod durmaz. Devam etmek için Taramaları yeniden say’ı seçin. Haftalık e-postaları aynı menüden yönetin.",
       ],
     },
     "manage-subscription": {
