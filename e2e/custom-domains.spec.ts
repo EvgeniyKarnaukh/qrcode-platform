@@ -1,6 +1,6 @@
 import { expect, test, type APIRequestContext, type Page } from "@playwright/test";
 import { createClient } from "@supabase/supabase-js";
-import { openCardRow, openDashboardCard, openSheet, signInBuyer, uniqueEmail } from "./helpers";
+import { openAccountMenu, openCardRow, openDashboardCard, openSheet, signInBuyer, uniqueEmail } from "./helpers";
 
 /** Own domains (ADR 0015): connect, use, move, disconnect. The outside world is e2e/fake-domains.mjs. */
 const FAKE = "http://localhost:12113";
@@ -55,6 +55,7 @@ test("Business connects a domain, puts it on codes, and disconnects it", async (
 
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto("/dashboard");
+  await openAccountMenu(page);
   await page.getByTestId("dashboard-domains-link").click();
   await expect(page.getByTestId("domains-usage")).toContainText("0 of 1");
   await page.getByTestId("domain-input").fill("brand.com");
@@ -90,12 +91,14 @@ test("Business connects a domain, puts it on codes, and disconnects it", async (
 
   // One code, then all.
   await page.goto("/dashboard");
-  await openDashboardCard(cardOf(page, menu.slug));
-  await openCardRow(cardOf(page, menu.slug), "code-address-toggle");
-  await cardOf(page, menu.slug).getByTestId("code-address").selectOption(host);
-  await cardOf(page, menu.slug).getByTestId("code-address-save").click();
-  await expect(cardOf(page, menu.slug)).toContainText(`https://${host}/${menu.slug}`);
-  await expect(cardOf(page, flyer.slug)).not.toContainText(`https://${host}/`);
+  const detailCard = await openDashboardCard(cardOf(page, menu.slug));
+  await openCardRow(detailCard, "code-address-toggle");
+  await detailCard.getByTestId("code-address").selectOption(host);
+  await detailCard.getByTestId("code-address-save").click();
+  await expect(detailCard).toContainText(`https://${host}/${menu.slug}`);
+  await page.goto("/dashboard");
+  const flyerCard = await openDashboardCard(cardOf(page, flyer.slug));
+  await expect(flyerCard).not.toContainText(`https://${host}/`);
   await page.goto("/dashboard/domains");
   await page.getByTestId("domain-use-all").click();
   await expect(page.getByTestId("domain-codes")).toContainText("Changed 1 code");

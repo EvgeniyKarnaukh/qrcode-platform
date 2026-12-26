@@ -43,7 +43,7 @@ const copy = {
       "summary": "Update the destination without replacing the printed QR code.",
       "steps": [
         "Sign in and find the permanent website code in My codes.",
-        "Open the code. Choose Edit link, enter the new HTTPS address and select Save.",
+        "Open the code. Choose Edit, enter the new HTTPS address and select Save.",
         "Give the update about a minute, then scan the printed code to verify the new destination."
       ]
     },
@@ -106,7 +106,7 @@ const copy = {
       "summary": "Spend a single credit rather than paying for another code.",
       "steps": [
         "Sign in with the email linked to your available credits.",
-        "From My codes choose New permanent code and fill in the content fields.",
+        "From My codes choose New code, then One code, and fill in the content fields.",
         "Choose Use 1 credit rather than the payment button. Download the finished code and manage it in My codes."
       ]
     },
@@ -114,7 +114,7 @@ const copy = {
       "title": "Create codes in bulk from CSV",
       "summary": "Create multiple permanent website codes from account credits.",
       "steps": [
-        "Sign in and choose Make many in My codes.",
+        "Sign in and choose New code, then Many codes at once in My codes.",
         "Upload a CSV with a url or link column and an optional name column, up to 1,000 rows; or paste one link per line. Each link must be HTTPS.",
         "Check that you have one credit per row and choose Make codes. Correct any reported rows and submit again. Download the ZIP with SVG and PNG pictures, the link spreadsheet and a PDF report."
       ]
@@ -123,8 +123,8 @@ const copy = {
       "title": "Find a code in the dashboard",
       "summary": "Search and filter permanent codes quickly, including archived codes.",
       "steps": [
-        "Sign in, open My codes, then open Search and filters.",
-        "Enter a name, short code or destination in Search codes. Results update as you type.",
+        "Sign in and open My codes. On a phone, tap the search icon.",
+        "Enter a name, short code or destination in the search field. Results update as you type.",
         "Filter by folder, tag or status; choose Clear to return to the full list. Expand Archived when needed."
       ]
     },
@@ -132,27 +132,27 @@ const copy = {
       "title": "Organize codes with folders and tags",
       "summary": "Group codes without affecting the printed links.",
       "steps": [
-        "Open My codes and expand Manage folders and tags.",
-        "Create a folder or tag. Use Rename or Delete to manage existing labels.",
-        "Open the code, choose Folder and tags, select at most one folder and any tags, then Save. Deleting a label does not delete codes."
+        "Open My codes, then the round account button and Folders and tags.",
+        "Choose New folder or New tag. Open a label to rename or delete it.",
+        "Open the code, then its three-dot menu and Folder and tags. Select at most one folder and any tags, then Save. Deleting a label does not delete codes."
       ]
     },
     "archive-code": {
       "title": "Archive or restore a code",
       "summary": "Hide a code from the active list without stopping it.",
       "steps": [
-        "Find and open the code in My codes, then choose Archive.",
+        "Find and open the code in My codes, then choose Archive from its three-dot menu.",
         "The code keeps redirecting. Find it in the Archived section or select the archived status filter.",
-        "Choose Move back to active to return it to the active list."
+        "Choose Move back to active in the three-dot menu to return it to the active list."
       ]
     },
     "export-data": {
       "title": "Export your codes and data",
       "summary": "Keep your own copy of short links, destinations and orders.",
       "steps": [
-        "Sign in and open My codes. Scroll to and open Your data.",
+        "Sign in and open the round account menu in My codes, then Download everything.",
         "Choose Codes, CSV for spreadsheet use or Codes and orders, JSON for codes and orders.",
-        "Use Download all above the codes if you also want the code images and link spreadsheet in a ZIP."
+        "Choose All pictures, ZIP if you also want the code images and link spreadsheet."
       ]
     },
     "receipts": {
@@ -160,7 +160,7 @@ const copy = {
       "summary": "Find and print the receipt for a purchase.",
       "steps": [
         "At checkout add your company and VAT number if applicable.",
-        "Sign in using the email you paid with and choose Receipts in My codes.",
+        "Sign in using the email you paid with and choose Receipts in the round account menu.",
         "Select Open on the matching purchase, then Print or save as PDF."
       ]
     },
@@ -168,7 +168,7 @@ const copy = {
       "title": "View or disable scan statistics",
       "summary": "See daily scan counts or turn counting off for one code.",
       "steps": [
-        "In My codes, locate a permanent code and open Scans.",
+        "In My codes, open a permanent code and choose Scans.",
         "Select the available period and review counts by day, country, device and system. Days are UTC.",
         "Choose Turn off counting to stop new scan counts without stopping the code. Use Turn on counting to resume; manage weekly emails on the same page."
       ]
@@ -177,7 +177,7 @@ const copy = {
       "title": "Manage or cancel a subscription",
       "summary": "Change your Business or Agency plan without losing your codes.",
       "steps": [
-        "Sign in and find your plan in My codes.",
+        "Sign in and open the round account menu in My codes to find your plan.",
         "Choose Manage next to your plan to open the billing portal. Review the change or cancellation and confirm there.",
         "If you cancel, plan tools remain available through the paid period. Your existing codes and unused credits stay yours."
       ]

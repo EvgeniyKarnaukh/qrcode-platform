@@ -1,6 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { openDashboardCard, openDashboardSearch, openSheet, localDb, sendStripeEvent, signInBuyer, uniqueEmail } from "./helpers";
+import { openAccountMenu, closeDialog, openFilters } from "./helpers";
 
 // The existing CI projects give us Chromium on a desktop and a mobile device.
 // Override their viewport widths explicitly (Pixel 7's default is not 360px).
@@ -111,12 +112,18 @@ test("axe: hosted contact and signed-in owner pages", async ({ page, context, re
   await expect(page.getByTestId("subscription-ready")).toHaveAttribute("data-plan", "agency");
   await signInBuyer(context, email);
   await visit(page, "/dashboard", "code-card");
+  await openAccountMenu(page);
   await expect(page.getByTestId("subscription-card")).toHaveAttribute("data-plan", "agency");
-  await audit(page, "dashboard");
-  await openDashboardCard(page.getByTestId("code-card").first());
-  await openDashboardSearch(page);
+  await audit(page, "dashboard account menu");
   await page.getByTestId("your-data-toggle").click();
-  await audit(page, "dashboard expanded");
+  await audit(page, "dashboard export sheet");
+  await closeDialog(page, "download-everything-sheet");
+  await openDashboardSearch(page);
+  await openFilters(page);
+  await audit(page, "dashboard filters");
+  await closeDialog(page, "filters-sheet");
+  await openDashboardCard(page.getByTestId("code-card").first());
+  await audit(page, "dashboard code detail");
   await visit(page, "/dashboard/receipts", "receipt-row");
   await audit(page, "dashboard receipts");
   await visit(page, "/dashboard/team", "team-owner");

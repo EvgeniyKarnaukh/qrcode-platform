@@ -11,14 +11,14 @@ import type { CodeStyleMessages } from "@/messages/code-style";
 export const sample = "HTTPS://LTQR.NET/ABC1234";
 const colors = { ink: "#0B2A3B", teal: "#0B6B66", blue: "#1F4FA3", rust: "#A3401B", purple: "#6B3A8C", berry: "#A01F52" } as const;
 
-export function KitDesigner({ t, design, children }: { t: BrandKitMessages; design: CodeStyleMessages; children: React.ReactNode }) {
-  const [style, setStyle] = useState<QrStyle>(DEFAULT_STYLE);
+export function KitDesigner({ t, design, children, qrText = sample, initial = DEFAULT_STYLE }: { t: BrandKitMessages; design: CodeStyleMessages; children: React.ReactNode; qrText?: string; initial?: QrStyle }) {
+  const [style, setStyle] = useState<QrStyle>(initial);
   const [uploadError, setUploadError] = useState("");
   const [logoOpen, setLogoOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
   const ecc = styleEcc(style, "Q");
-  const matrix = useMemo(() => createMatrix(sample, ecc), [ecc]);
-  const scan = useScanCheck(matrix, style, sample);
+  const matrix = useMemo(() => createMatrix(qrText, ecc), [qrText, ecc]);
+  const scan = useScanCheck(matrix, style, qrText);
   const contrast = getColorIssue(style.foreground, style.background);
   const logo = style.logo;
   const summaryClass = "flex min-h-[54px] cursor-pointer items-center justify-between gap-2 text-[15px] font-medium [&::-webkit-details-marker]:hidden";

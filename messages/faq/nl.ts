@@ -76,7 +76,7 @@ const copy = {
         },
         {
           q: "Kan ik een btw-factuur krijgen?",
-          a: "Ja. Vul bij het afrekenen zo nodig je bedrijfsnaam en btw-nummer in. Open na de betaling Betaalbewijzen in Mijn codes om je betaalbewijs af te drukken of als PDF op te slaan.",
+          a: "Ja. Vul bij het afrekenen zo nodig je bedrijfsnaam en btw-nummer in. Open na de betaling het accountmenu in Mijn codes en kies Betaalbewijzen om je betaalbewijs af te drukken of als PDF op te slaan.",
         },
       ],
     },
@@ -85,7 +85,7 @@ const copy = {
       items: [
         {
           q: "Hoe wijzig ik een bestemming na het drukken?",
-          a: "Log in met het e-mailadres waarmee je hebt gekocht. Open de code in Mijn codes en kies Link wijzigen, vul een beveiligd HTTPS-adres in en sla op. Het duurt ongeveer een minuut voordat de wijziging overal is doorgevoerd; de gedrukte code blijft hetzelfde.",
+          a: "Log in met het e-mailadres waarmee je hebt gekocht. Open de code in Mijn codes en kies Wijzigen, vul een beveiligd HTTPS-adres in en sla op. Het duurt ongeveer een minuut voordat de wijziging overal is doorgevoerd; de gedrukte code blijft hetzelfde.",
         },
         {
           q: "Kan ik scans tellen?",
@@ -97,7 +97,7 @@ const copy = {
         },
         {
           q: "Kan ik mijn codes en links exporteren?",
-          a: "Ja. In Mijn codes kun je bij Je gegevens een CSV of JSON downloaden; in JSON staan ook de bestellingen. In het dashboard is ook een ZIP met de afbeeldingen van je codes en een spreadsheet met links beschikbaar.",
+          a: "Ja. In Mijn codes kun je via Alles downloaden in het accountmenu een CSV of JSON downloaden; in JSON staan ook de bestellingen. In het dashboard is ook een ZIP met de afbeeldingen van je codes en een spreadsheet met links beschikbaar.",
         },
         {
           q: "Wat gebeurt er als ik een code archiveer?",

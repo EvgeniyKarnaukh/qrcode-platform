@@ -18,6 +18,7 @@ async function currentAccount() {
 function refresh() {
   revalidatePath("/[lang]/dashboard/domains", "page");
   revalidatePath("/[lang]/dashboard", "page");
+  revalidatePath("/[lang]/dashboard/codes/[id]", "page");
 }
 
 export async function addDomainAction(_prev: DomainState, form: FormData): Promise<DomainState> {
@@ -67,5 +68,6 @@ export async function setCodeAddress(codeId: string, _prev: DomainState, form: F
   const updated = await updateOwnedCode(account.accountId, codeId, { link_host: host });
   if (!updated) return { error: "failed" };
   revalidatePath("/[lang]/dashboard", "page");
+  revalidatePath("/[lang]/dashboard/codes/[id]", "page");
   return { done: true };
 }

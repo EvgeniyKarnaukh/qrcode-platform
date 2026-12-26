@@ -76,7 +76,7 @@ const copy = {
         },
         {
           q: "Posso avere una fattura con IVA?",
-          a: "Sì. Se serve, inserisci il nome dell’azienda e la partita IVA al momento del pagamento. Dopo il pagamento apri Ricevute in I miei codici per stampare la ricevuta o salvarla in PDF.",
+          a: "Sì. Se serve, inserisci il nome dell’azienda e la partita IVA al momento del pagamento. Dopo il pagamento apri il menu dell’account in I miei codici e scegli Ricevute per stampare la ricevuta o salvarla in PDF.",
         },
       ],
     },
@@ -85,7 +85,7 @@ const copy = {
       items: [
         {
           q: "Come cambio la destinazione dopo la stampa?",
-          a: "Accedi con l’email usata per l’acquisto. In I miei codici apri il codice e scegli Cambia link, inserisci un indirizzo HTTPS sicuro e salva. L’aggiornamento raggiunge la rete in circa un minuto; il codice stampato resta lo stesso.",
+          a: "Accedi con l’email usata per l’acquisto. In I miei codici apri il codice e scegli Modifica, inserisci un indirizzo HTTPS sicuro e salva. L’aggiornamento raggiunge la rete in circa un minuto; il codice stampato resta lo stesso.",
         },
         {
           q: "Posso contare le scansioni?",
@@ -97,7 +97,7 @@ const copy = {
         },
         {
           q: "Posso esportare i miei codici e link?",
-          a: "Sì. In I miei codici, la sezione I tuoi dati offre l’esportazione in CSV e JSON; il JSON include anche gli ordini. Dal pannello puoi scaricare anche uno ZIP con le immagini dei codici e un foglio di calcolo con i link.",
+          a: "Sì. In I miei codici, la voce Scarica tutto nel menu dell’account offre l’esportazione in CSV e JSON; il JSON include anche gli ordini. Dal pannello puoi scaricare anche uno ZIP con le immagini dei codici e un foglio di calcolo con i link.",
         },
         {
           q: "Che cosa succede se archivio un codice?",

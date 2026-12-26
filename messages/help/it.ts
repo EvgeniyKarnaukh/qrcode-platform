@@ -43,7 +43,7 @@ const copy = {
       summary: "Aggiorna la destinazione senza sostituire il codice QR stampato.",
       steps: [
         "Accedi e trova il codice permanente del sito in I miei codici.",
-        "Apri il codice. Scegli Cambia link, inserisci il nuovo indirizzo HTTPS e premi Salva.",
+        "Apri il codice. Scegli Modifica, inserisci il nuovo indirizzo HTTPS e salva.",
         "Attendi circa un minuto, poi scansiona il codice stampato per verificare la nuova destinazione.",
       ],
     },
@@ -106,7 +106,7 @@ const copy = {
       summary: "Usa un credito invece di pagare un altro codice.",
       steps: [
         "Accedi con l’email a cui sono collegati i crediti disponibili.",
-        "Da I miei codici scegli Nuovo codice permanente e compila i campi del contenuto.",
+        "In I miei codici scegli Nuovo codice, poi Un codice, e compila i campi.",
         "Scegli Usa 1 credito al posto del pulsante di pagamento. Scarica il codice finito e gestiscilo in I miei codici.",
       ],
     },
@@ -114,7 +114,7 @@ const copy = {
       title: "Creare codici in serie da un CSV",
       summary: "Crea più codici permanenti per siti web con i crediti dell’account.",
       steps: [
-        "Accedi e scegli Crea in serie in I miei codici.",
+        "Accedi e scegli Nuovo codice, poi Molti codici insieme in I miei codici.",
         "Carica un CSV con una colonna url o link e una colonna name facoltativa, fino a 1000 righe, oppure incolla un link per riga. Ogni link deve essere HTTPS.",
         "Controlla di avere un credito per riga e scegli Crea codici. Correggi le eventuali righe segnalate e invia di nuovo. Scarica lo ZIP con le immagini SVG e PNG, il foglio di calcolo dei link e un report PDF.",
       ],
@@ -123,8 +123,8 @@ const copy = {
       title: "Trovare un codice nel pannello",
       summary: "Cerca e filtra rapidamente i codici permanenti, anche quelli archiviati.",
       steps: [
-        "Accedi, apri I miei codici e poi Ricerca e filtri.",
-        "Inserisci un nome, un codice breve o una destinazione in Cerca codici. I risultati si aggiornano mentre scrivi.",
+        "Accedi e apri I miei codici. Sul telefono tocca l’icona di ricerca.",
+        "Inserisci un nome, un codice breve o una destinazione nel campo di ricerca. I risultati si aggiornano mentre scrivi.",
         "Filtra per cartella, tag o stato; scegli Cancella per tornare all’elenco completo. Se serve, espandi Archiviati.",
       ],
     },
@@ -132,27 +132,27 @@ const copy = {
       title: "Organizzare i codici con cartelle e tag",
       summary: "Raggruppa i codici senza toccare i link stampati.",
       steps: [
-        "Apri I miei codici ed espandi Gestisci cartelle e tag.",
-        "Crea una cartella o un tag. Usa Rinomina o Elimina per gestire le etichette esistenti.",
-        "Apri il codice, scegli Cartella e tag, seleziona al massimo una cartella e i tag che vuoi, poi Salva. Eliminare un’etichetta non elimina i codici.",
+        "Apri I miei codici, poi il pulsante rotondo dell’account e Cartelle e tag.",
+        "Scegli una nuova cartella o un nuovo tag. Apri un’etichetta per rinominarla o eliminarla.",
+        "Apri il codice, il menu con tre puntini e la voce cartella e tag. Seleziona al massimo una cartella e i tag desiderati, poi salva. Eliminare un’etichetta non elimina i codici.",
       ],
     },
     "archive-code": {
       title: "Archiviare o ripristinare un codice",
       summary: "Nascondi un codice dall’elenco degli attivi senza fermarlo.",
       steps: [
-        "Trova e apri il codice in I miei codici, poi scegli Archivia.",
+        "Apri il codice in I miei codici e scegli Archivia nel menu con tre puntini.",
         "Il codice continua a reindirizzare. Lo trovi nella sezione Archiviati o con il filtro di stato Archiviati.",
-        "Scegli Riporta tra gli attivi per rimetterlo nell’elenco degli attivi.",
+        "Scegli Riporta tra gli attivi dal menu con tre puntini per rimetterlo nell’elenco attivo.",
       ],
     },
     "export-data": {
       title: "Esportare i tuoi codici e dati",
       summary: "Conserva una tua copia di link brevi, destinazioni e ordini.",
       steps: [
-        "Accedi, apri I miei codici ed espandi I tuoi dati.",
+        "Accedi e apri il menu rotondo dell’account in I miei codici, poi Scarica tutto.",
         "Scegli Codici, CSV per un foglio di calcolo o Codici e ordini, JSON per codici e ordini.",
-        "Usa Scarica tutto sopra i codici se vuoi anche le immagini e il foglio di calcolo dei link in ZIP.",
+        "Scegli il file ZIP con tutte le immagini se vuoi anche le immagini e il foglio dei link.",
       ],
     },
     receipts: {
@@ -160,7 +160,7 @@ const copy = {
       summary: "Trova e stampa la ricevuta di un acquisto.",
       steps: [
         "Al momento del pagamento aggiungi, se serve, azienda e partita IVA.",
-        "Accedi con l’email usata per pagare e scegli Ricevute in I miei codici.",
+        "Accedi con l’indirizzo usato per il pagamento e scegli le ricevute nel menu rotondo dell’account.",
         "Premi Apri accanto all’acquisto, poi Stampa o salva in PDF.",
       ],
     },
@@ -168,7 +168,7 @@ const copy = {
       title: "Vedere o disattivare le statistiche di scansione",
       summary: "Guarda le scansioni giornaliere o disattiva il conteggio per un codice.",
       steps: [
-        "In I miei codici trova un codice permanente e apri Scansioni.",
+        "In I miei codici apri un codice permanente e scegli le statistiche delle scansioni.",
         "Scegli il periodo e guarda i conteggi per giorno, Paese, dispositivo e sistema. I giorni sono in UTC.",
         "Scegli Disattiva conteggio per non contare le nuove scansioni senza fermare il codice. Usa Attiva conteggio per riprendere; nella stessa pagina gestisci le email settimanali.",
       ],
@@ -177,7 +177,7 @@ const copy = {
       title: "Gestire o disdire un abbonamento",
       summary: "Cambia il piano Business o Agency senza perdere i tuoi codici.",
       steps: [
-        "Accedi e trova il tuo piano in I miei codici.",
+        "Accedi e apri il menu rotondo dell’account in I miei codici per trovare il tuo piano.",
         "Scegli Gestisci accanto al piano per aprire il portale di fatturazione. Controlla la modifica o la disdetta e confermala lì.",
         "Se disdici, gli strumenti del piano restano disponibili fino alla fine del periodo pagato. I tuoi codici e i crediti non usati restano tuoi.",
       ],

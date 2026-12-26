@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { signInBuyer, uniqueEmail } from "./helpers";
+import { openAccountMenu } from "./helpers";
 import { DEFAULT_PLANS } from "@/modules/entitlements";
 import { planFeatures, subscriptionDateKey, subscriptionStatusLabel } from "@/app/[lang]/pricing/plans";
 import en from "@/messages/pricing/en";
@@ -62,6 +63,7 @@ for (const flow of [
 
     await signInBuyer(context, email);
     await page.goto(`${flow.locale}/dashboard`);
+    await openAccountMenu(page);
     const card = page.getByTestId("subscription-card");
     await expect(card).toHaveAttribute("data-plan", flow.plan);
     await expect(card).toHaveAttribute("data-status", "active");

@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { expect, test } from "@playwright/test";
-import { openDashboardCard, decodePng, page$, paidSessionFor, scan, sendStripeEvent, signInLinkFor, uniqueEmail } from "./helpers";
+import { openDashboardCard, closeDialog, openCardRow, decodePng, page$, paidSessionFor, scan, sendStripeEvent, signInLinkFor, uniqueEmail } from "./helpers";
 
 /**
  * The core promise, end to end: a buyer pays €29, downloads a code that scans,
@@ -50,11 +50,12 @@ test("buy → download → scan → sign in → edit → archive → refund", as
   await page.locator('form button[type="submit"]').click();
   await page.goto(await signInLinkFor(request, email));
   await expect(page).toHaveURL(/\/dashboard/);
-  const card = page.locator(`[data-testid="code-card"][data-slug="${slug}"]`);
-  await openDashboardCard(card);
+  const row = page.locator(`[data-testid="code-card"][data-slug="${slug}"]`);
+  const card = await openDashboardCard(row);
   await card.getByTestId("print-sizes").click();
   const [cardPdf] = await Promise.all([page.waitForEvent("download"), card.getByTestId("download-pdf").click()]);
   expect(cardPdf.suggestedFilename()).toBe(`qr-${slug}-a4.pdf`);
+  await closeDialog(page, "code-print-sheet");
   await expect(card).toBeVisible();
   const codeId = (await card.getAttribute("data-code-id"))!;
 
@@ -62,12 +63,12 @@ test("buy → download → scan → sign in → edit → archive → refund", as
   await card.getByTestId("edit-code").click();
   await card.locator('input[name="destination"]').fill(second);
   await card.getByTestId("save-code").click();
-  await expect(card.getByTestId("save-status")).toHaveAttribute("data-state", "saved");
+  await expect(card.getByTestId("code-page-status")).toHaveAttribute("data-state", "saved");
   expect(await scan(request, scanUrl)).toEqual({ status: 302, location: second });
 
   // 7. Archive only hides the code: it keeps redirecting.
-  await card.getByTestId("close-edit").click();
-  await card.getByTestId("archive-code").click();
+  await expect(page.getByTestId("code-edit-sheet")).toBeHidden();
+  await openCardRow(card, "archive-code");
   await expect(card).toHaveAttribute("data-status", "archived");
   expect(await scan(request, scanUrl)).toEqual({ status: 302, location: second });
 

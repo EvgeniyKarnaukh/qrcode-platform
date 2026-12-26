@@ -1,6 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page, type TestInfo } from "@playwright/test";
 import { localDb, openSheet, signInBuyer, uniqueEmail } from "./helpers";
+import { openAccountMenu } from "./helpers";
 
 const tags = ["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"];
 
@@ -154,8 +155,11 @@ test("Team list, invites, role sheets, questions and menus", async ({ page, cont
     const other = await otherContext.newPage();
     await other.goto("/dashboard");
     if (await other.getByTestId("cookie-reject").isVisible()) await other.getByTestId("cookie-reject").click();
+    await openAccountMenu(other);
     await other.getByTestId("account-switcher").selectOption(ownerId);
     await other.getByTestId("switch-account").click();
+    await expect(other.getByTestId("account-menu-sheet")).toBeHidden();
+    await openAccountMenu(other);
     await expect(other.getByTestId("account-switcher")).toHaveValue(ownerId);
     await expect.poll(async () => (await otherContext.cookies()).find(cookie => cookie.name === "ltqr_account")?.value).toBe(ownerId);
     await other.goto("/dashboard/team");

@@ -76,7 +76,7 @@ const copy = {
         },
         {
           q: "Posso obter uma fatura com IVA?",
-          a: "Sim. Se aplicável, indique o nome da empresa e o número de IVA no pagamento. Depois de pagar, abra Recibos em Os meus códigos para imprimir o recibo ou guardá-lo em PDF.",
+          a: "Sim. Se aplicável, indique o nome da empresa e o número de IVA no pagamento. Depois de pagar, abra o menu da conta em Os meus códigos e escolha Recibos para imprimir o recibo ou guardá-lo em PDF.",
         },
       ],
     },
@@ -85,7 +85,7 @@ const copy = {
       items: [
         {
           q: "Como altero o destino depois de imprimir?",
-          a: "Inicie sessão com o email usado na compra. Em Os meus códigos abra o código e escolha Alterar link, introduza um endereço HTTPS seguro e guarde. A atualização demora cerca de um minuto a chegar à rede; o código impresso continua o mesmo.",
+          a: "Inicie sessão com o email usado na compra. Em Os meus códigos abra o código e escolha Editar, introduza um endereço HTTPS seguro e guarde. A atualização demora cerca de um minuto a chegar à rede; o código impresso continua o mesmo.",
         },
         {
           q: "Posso contar as leituras?",
@@ -97,7 +97,7 @@ const copy = {
         },
         {
           q: "Posso exportar os meus códigos e links?",
-          a: "Sim. Em Os meus códigos, a secção Os seus dados permite exportar em CSV e JSON; o JSON inclui também as encomendas. No painel pode ainda descarregar um ZIP com as imagens dos códigos e uma folha de cálculo com os links.",
+          a: "Sim. Em Os meus códigos, a opção Transferir tudo no menu da conta permite exportar em CSV e JSON; o JSON inclui também as encomendas. No painel pode ainda descarregar um ZIP com as imagens dos códigos e uma folha de cálculo com os links.",
         },
         {
           q: "O que acontece se arquivar um código?",

@@ -76,7 +76,7 @@ const copy = {
         },
         {
           "q": "Puis-je obtenir une facture avec TVA ?",
-          "a": "Oui. Saisissez, le cas échéant, le nom de votre entreprise et votre numéro de TVA au paiement. Ensuite, ouvrez « Reçus » dans « Mes codes » pour imprimer votre reçu ou l’enregistrer en PDF."
+          "a": "Oui. Saisissez, le cas échéant, le nom de votre entreprise et votre numéro de TVA au paiement. Ensuite, ouvrez le menu du compte dans « Mes codes » et choisissez « Reçus » pour imprimer votre reçu ou l’enregistrer en PDF."
         }
       ]
     },
@@ -85,7 +85,7 @@ const copy = {
       "items": [
         {
           "q": "Comment modifier une destination après impression ?",
-          "a": "Connectez-vous avec l’adresse e-mail utilisée à l’achat. Dans « Mes codes », ouvrez le code, puis choisissez « Modifier le lien », saisissez une adresse HTTPS sécurisée et enregistrez. Comptez environ une minute pour la diffusion de la modification ; le code imprimé reste le même."
+          "a": "Connectez-vous avec l’adresse e-mail utilisée à l’achat. Dans « Mes codes », ouvrez le code, puis choisissez « Modifier », saisissez une adresse HTTPS sécurisée et enregistrez. Comptez environ une minute pour la diffusion de la modification ; le code imprimé reste le même."
         },
         {
           "q": "Puis-je compter les scans ?",
@@ -97,7 +97,7 @@ const copy = {
         },
         {
           "q": "Puis-je exporter mes codes et liens ?",
-          "a": "Oui. Dans « Mes codes », la rubrique « Vos données » propose des exports CSV et JSON ; le JSON contient aussi les commandes. Vous pouvez également télécharger un ZIP des images et le tableau des liens."
+          "a": "Oui. Dans « Mes codes », l’option « Tout télécharger » du menu du compte propose des exports CSV et JSON ; le JSON contient aussi les commandes. Vous pouvez également télécharger un ZIP des images et le tableau des liens."
         },
         {
           "q": "Que se passe-t-il si j’archive un code ?",

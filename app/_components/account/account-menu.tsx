@@ -1,0 +1,144 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, useTransition, type ReactNode, type FormEvent } from "react";
+import { usePathname } from "next/navigation";
+import { Sheet, restoreAccountFocus } from "./sheet";
+import { accountDanger, accountField, accountPair, accountPrimary, accountQuiet, accountSheetHeading } from "../chrome-classes";
+import { Icon } from "../icon";
+import { format } from "@/modules/i18n";
+import { LABEL_MAX_LENGTH, type CodeLabel, type LabelKind } from "@/modules/codes";
+import type { DashboardMessages } from "@/messages/dashboard";
+import { saveLabel } from "@/app/[lang]/dashboard/organization-actions";
+
+const media = "(min-width: 640px)";
+function subscribe(callback: () => void) {
+  const match = window.matchMedia(media);
+  match.addEventListener("change", callback);
+  return () => match.removeEventListener("change", callback);
+}
+const isDesktop = () => window.matchMedia(media).matches;
+const row = "flex min-h-[50px] w-full min-w-0 items-center justify-between gap-2 text-start text-[17px] font-medium no-underline [overflow-wrap:anywhere]";
+
+type MenuLink = { href: string; label: string; testId: string; note?: string };
+type LabelEdit = { kind: LabelKind; label?: CodeLabel; confirm?: boolean };
+
+export function AccountMenu({ t, email, closeText, saveText, links, receipts, signOut, signOutAction, language, subscription,
+  switcher, labels, download, root }: {
+  t: DashboardMessages; email: string; closeText: string; saveText: string; links: MenuLink[];
+  receipts?: MenuLink; signOut: string; signOutAction: string; language: ReactNode; subscription?: ReactNode;
+  switcher?: ReactNode; labels?: CodeLabel[]; download: ReactNode; root: boolean;
+}) {
+  const desktop = useSyncExternalStore(subscribe, isDesktop, () => false);
+  const [view, setView] = useState<"menu" | "labels" | "download" | null>(null);
+  const [edit, setEdit] = useState<LabelEdit | null>(null);
+  const [name, setName] = useState("");
+  const [error, setError] = useState("");
+  const [status, setStatus] = useState("");
+  const [busy, start] = useTransition();
+  const inFlight = useRef(false);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
+  const pathname = usePathname();
+  const latest = useRef({ view, busy });
+  useLayoutEffect(() => { latest.current = { view, busy }; }, [view, busy]);
+
+  function close() { if (!inFlight.current) { setView(null); setEdit(null); setError(""); } }
+  function show(next: typeof view) { if (!inFlight.current) { setView(next); setEdit(null); setError(""); } }
+  useEffect(() => {
+    const openHash = () => {
+      if (root && window.location.hash === "#your-data") {
+        setView("download");
+        // Clear history fragment without scrolling so the same link can be activated again.
+        window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search);
+      }
+    };
+    openHash();
+    window.addEventListener("hashchange", openHash);
+    return () => window.removeEventListener("hashchange", openHash);
+  }, [root, pathname]);
+  useLayoutEffect(() => {
+    if (view !== "menu" || !desktop || !panel.current || !trigger.current) return;
+    const node = panel.current, button = trigger.current;
+    const dismiss = () => { if (!latest.current.busy) setView(null); };
+    const outside = (e: PointerEvent) => { if (e.target instanceof Node && !node.contains(e.target) && !button.contains(e.target)) dismiss(); };
+    const key = (e: KeyboardEvent) => { if (e.key === "Escape") { e.preventDefault(); dismiss(); } };
+    const scroll = (e: Event) => { if (!(e.target instanceof Node && node.contains(e.target))) dismiss(); };
+    node.querySelector<HTMLElement>("button, a, select")?.focus({ preventScroll: true });
+    document.addEventListener("pointerdown", outside); document.addEventListener("keydown", key); document.addEventListener("scroll", scroll, true);
+    return () => { document.removeEventListener("pointerdown", outside); document.removeEventListener("keydown", key); document.removeEventListener("scroll", scroll, true); restoreAccountFocus(button); };
+  }, [view, desktop]);
+  function startEdit(value: LabelEdit) { setEdit(value); setName(value.label?.name ?? ""); setError(""); }
+  function submitLabel(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!edit || inFlight.current) return;
+    const data = new FormData(event.currentTarget);
+    if (edit.confirm) data.set("intent", "delete");
+    inFlight.current = true;
+    setError("");
+    start(async () => {
+      try {
+        const result = await saveLabel(edit.kind, edit.label?.id ?? null, {}, data);
+        if (result.result === "saved") { setStatus(t.saved); setEdit(null); }
+        else setError(t[result.result ?? "failed"]);
+      } catch { setError(t.failed); }
+      finally { inFlight.current = false; }
+    });
+  }
+  const linkRow = (item: MenuLink) => <Link key={item.testId} href={item.href} data-testid={item.testId} onClick={close} className={row}>
+    <span className="min-w-0">{item.label}</span>{item.note && <span className="min-w-0 text-right text-[15px] font-normal text-muted">{item.note}</span>}
+  </Link>;
+  const menu = <div className="divide-y divide-line">
+    <div className="pb-3"><h2 className="text-lg font-semibold [overflow-wrap:anywhere]">{email}</h2>{subscription}</div>
+    {switcher && <div className="py-2">{switcher}</div>}
+    <div className="py-2 sm:hidden">{links.map(linkRow)}</div>
+    <div className="py-2">
+      {receipts && linkRow(receipts)}
+      {labels && <button type="button" data-testid="manage-labels" className={row} onClick={() => show("labels")}>{t.foldersAndTags}</button>}
+      <button type="button" data-testid="your-data-toggle" className={row} onClick={() => show("download")}>{t.downloadEverything}</button>
+      <div className={row}>{language}</div>
+    </div>
+    <form method="post" action={signOutAction} className="pt-2">
+      <button type="submit" data-testid="sign-out" className={row}>{signOut}</button>
+    </form>
+  </div>;
+  const closeButton = <button type="button" disabled={busy} className={accountQuiet} onClick={close}>{closeText}</button>;
+  return <div className={`relative ml-auto shrink-0 ${root ? "" : "hidden sm:block"}`}>
+    <button ref={trigger} type="button" data-testid="account-menu" aria-label={t.openAccount} aria-haspopup="dialog" aria-expanded={view !== null}
+      onClick={() => view ? close() : show("menu")} className="flex size-11 items-center justify-center">
+      <span className="grid size-10 place-items-center rounded-full bg-[#ddf3ef] font-display text-xl font-semibold text-ink sm:size-11">{email.charAt(0).toUpperCase()}</span>
+    </button>
+    {view === "menu" && (desktop ? <div ref={panel} role="dialog" aria-label={t.openAccount} data-testid="account-menu-sheet"
+      className="absolute right-0 top-[calc(100%+8px)] z-30 max-h-[calc(100dvh-90px)] w-[340px] overflow-y-auto rounded-[14px] border border-line bg-white p-4 shadow-[0_12px_32px_rgb(11_42_59_/_0.16)]">{menu}</div>
+      : <Sheet open onClose={close} label={t.openAccount} testId="account-menu-sheet" opener={trigger}>{menu}{closeButton}</Sheet>)}
+    {view === "labels" && <Sheet open onClose={close} label={t.foldersAndTags} testId="labels-sheet" busy={busy} opener={trigger}>
+      {!edit ? <>
+        <h2 className={accountSheetHeading}>{t.foldersAndTags}</h2>
+        <p role="status" data-testid="organization-status" data-state={status ? "saved" : "idle"} className="empty:hidden text-muted">{status}</p>
+        {(["folder", "tag"] as const).map(kind => <section key={kind}>
+          <div className="flex flex-wrap items-center justify-between gap-1">
+            <h3 className="font-semibold">{kind === "folder" ? t.folders : t.tags}</h3>
+            <button type="button" data-testid={`new-${kind}`} onClick={() => startEdit({ kind })} className="flex min-h-11 items-center gap-1 font-medium text-evergreen-deep"><Icon name="plus" />{kind === "folder" ? t.newFolder : t.newTag}</button>
+          </div>
+          {labels?.filter(l => l.kind === kind).map(l => <button key={l.id} data-testid={`label-row-${l.id}`} type="button" className={`${row} border-t border-line`} onClick={() => startEdit({ kind, label: l })}>{l.name}<Icon name="chevron-right" className="text-muted" /></button>)}
+        </section>)}
+        {closeButton}
+      </> : <form key={edit.confirm ? "confirm" : edit.label?.id ?? edit.kind} onSubmit={submitLabel} data-testid={edit.label ? `label-${edit.label.id}` : `create-${edit.kind}`} className="flex flex-col gap-[18px]">
+        <h2 className={accountSheetHeading}>{edit.confirm && edit.label ? format(t.deleteLabelTitle, { name: edit.label.name }) : edit.label ? t.rename : edit.kind === "folder" ? t.newFolder : t.newTag}</h2>
+        {edit.confirm ? <p>{t.deleteHint}</p> : <label className="flex flex-col gap-1 font-medium">{edit.kind === "folder" ? t.folderName : t.tagName}
+          <input data-sheet-focus autoFocus data-testid="label-name" name="name" required maxLength={LABEL_MAX_LENGTH} value={name} onChange={e => setName(e.target.value)} className={accountField} /></label>}
+        {error && <p role="alert" data-testid="organization-status" data-state="error" className="text-alert">{error}</p>}
+        <div className={accountPair}>
+          <button type="submit" data-testid={edit.confirm ? "confirm-delete-label" : "save-label"} disabled={busy} className={edit.confirm ? accountDanger : accountPrimary}>{edit.confirm ? t.remove : saveText}</button>
+          <button type="button" data-sheet-focus={edit.confirm ? "" : undefined} autoFocus={!!edit.confirm} disabled={busy} className={accountQuiet} onClick={() => {setEdit(null); setError("");}}>{edit.confirm ? t.keep : closeText}</button>
+        </div>
+        {edit.label && !edit.confirm && <button type="button" data-testid="delete-label" className="min-h-11 font-medium text-alert" disabled={busy} onClick={() => setEdit({ ...edit, confirm: true })}>{t.remove}</button>}
+      </form>}
+    </Sheet>}
+    {view === "download" && <Sheet open onClose={close} label={t.downloadEverything} testId="download-everything-sheet" opener={trigger}>
+      <h2 className={accountSheetHeading}>{t.downloadEverything}</h2>{download}{closeButton}
+    </Sheet>}
+    {/* A stable anchor for old help and support URLs. */}
+    {root && <span id="your-data" className="sr-only" />}
+  </div>;
+}

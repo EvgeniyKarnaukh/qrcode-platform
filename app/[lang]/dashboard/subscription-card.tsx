@@ -5,7 +5,6 @@ import type { CustomerSubscription } from "@/modules/billing/server";
 import { format, formatDate, type Locale } from "@/modules/i18n";
 import type { PricingMessages } from "@/messages/pricing";
 import { quietLinkClass } from "@/app/_components/chrome-classes";
-import { Icon } from "@/app/_components/icon";
 import { subscriptionDateKey, subscriptionStatusLabel } from "../pricing/plans";
 import type { PortalState } from "./billing-actions";
 
@@ -19,28 +18,28 @@ export function SubscriptionCard({ sub, name, t, locale, action }: {
   const [state, submit, pending] = useActionState<PortalState, FormData>(action, {});
   const dateKey = subscriptionDateKey(sub.status, sub.cancelAtPeriodEnd);
   const good = sub.status === "active" || sub.status === "trialing";
-  return (
-    <section aria-labelledby="subscription-heading" data-testid="subscription-card"
-      data-plan={sub.plan} data-status={sub.status} className="flex flex-col rounded-card border border-line bg-surface px-4 pb-3 pt-1.5">
-      <h2 id="subscription-heading" className="sr-only">{t.title}</h2>
-      <form action={submit}>
-        <div className="flex flex-wrap items-center justify-between gap-x-2">
-          <div className="flex flex-wrap items-center gap-x-1.5">
-            <span className="font-semibold">{name}</span>
-            <span className={`text-sm ${good ? "text-evergreen-deep" : "text-alert"}`}>
-              <span aria-hidden="true" className={`me-1.5 inline-block size-2 rounded-full ${good ? "bg-evergreen" : "bg-alert"}`} />
-              {subscriptionStatusLabel(sub.status, t.statuses)}
-            </span>
-          </div>
-          <button type="submit" data-testid="manage-subscription" disabled={pending} className={`${quietLinkClass} min-w-0`}
-            aria-label={pending ? t.opening : t.manage}>
-            {pending ? t.opening : t.manageShort}<Icon name="chevron-right" />
-          </button>
+  return <section data-testid="subscription-card" data-plan={sub.plan} data-status={sub.status} className="min-w-0">
+    <form action={submit}>
+      <div className="flex items-start justify-between gap-2">
+        <div className="min-w-0 text-[15px] text-muted">
+          {!good && <p className="text-alert">{subscriptionStatusLabel(sub.status, t.statuses)}</p>}
+          <span className="font-medium">{name}</span>
+          <span className="sr-only">{good ? subscriptionStatusLabel(sub.status, t.statuses) : ""}</span>
+          <p>{sub.currentPeriodEnd ? format(t.dateLines[dateKey], { period: t.periods[sub.period], date: formatDate(locale, sub.currentPeriodEnd) }) : t.periods[sub.period]}</p>
         </div>
-        <p className="text-sm text-muted">{sub.currentPeriodEnd ? format(t.dateLines[dateKey], { period: t.periods[sub.period], date: formatDate(locale, sub.currentPeriodEnd) }) : t.periods[sub.period]}</p>
-        {sub.status === "past_due" && <p className="mt-2 rounded-control bg-alert-soft p-3 text-ink" role="status" data-testid="subscription-past-due">{t.pastDue}</p>}
-        {state.error && <p role="alert" className="mt-2 text-sm text-alert">{t.errors[state.error]}</p>}
-      </form>
-    </section>
-  );
+        <button type="submit" data-testid="manage-subscription" disabled={pending} className={quietLinkClass}
+          aria-label={pending ? t.opening : t.manage}>{pending ? t.opening : t.manageShort}</button>
+      </div>
+      {state.error && <p role="alert" className="text-alert">{t.errors[state.error]}</p>}
+    </form>
+  </section>;
+}
+
+export function PastDueWarning({ t, action }: { t: PricingMessages["subscription"]; action: (prev: PortalState, form: FormData) => Promise<PortalState> }) {
+  const [state, submit, pending] = useActionState<PortalState, FormData>(action, {});
+  return <form action={submit} data-testid="subscription-past-due" className="mt-5 rounded-[14px] bg-alert-soft p-4">
+    <p role="status">{t.pastDue}</p>
+    <button type="submit" disabled={pending} className={quietLinkClass}>{pending ? t.opening : t.manage}</button>
+    {state.error && <p role="alert" className="text-alert">{t.errors[state.error]}</p>}
+  </form>;
 }

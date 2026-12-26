@@ -64,9 +64,9 @@ test("logos live in R2, survive an R2 outage, and unused ones are cleaned up", a
   await showsLogo(fromR2.id, dataUrl(r2Logo));
 
   // 2. Upload a logo in the design editor: the design keeps only the id, the file is in both places.
-  const card = cardOf(uploaded.id);
-  await openDashboardCard(card);
-  await card.getByRole("button", { name: "Change design" }).click();
+  const card = await openDashboardCard(cardOf(uploaded.id));
+  await card.getByTestId("design-code").click();
+  await card.getByTestId("kit-logo").click();
   await card.getByTestId("logo-upload").setInputFiles({ name: "logo.png", mimeType: "image/png", buffer: png() });
   await expect(card.locator('input[name="style"]')).toHaveValue(/data:image\/png/);
   await card.getByTestId("save-design").click();
@@ -74,11 +74,12 @@ test("logos live in R2, survive an R2 outage, and unused ones are cleaned up", a
   const file = (await admin.from("codes").select("style").eq("id", uploaded.id).single()).data!.style.logo.file as string;
   expect((await admin.from("logo_files").select("r2_bucket").eq("id", file).single()).data).toEqual({ r2_bucket: "e2e-files" });
   expect(await inR2()).toContain(`logos/${file}.png`);
+  await page.goto("/dashboard");
   await page.reload();
   await showsLogo(uploaded.id, "data:image/png;base64,");
 
   // 3. The downloaded picture still scans and still leads to the same printed link.
-  await openDashboardCard(card);
+  await openDashboardCard(cardOf(uploaded.id));
   const [download] = await Promise.all([page.waitForEvent("download"), card.getByTestId("download-png").click()]);
   const chunks: Buffer[] = [];
   for await (const part of await download.createReadStream()) chunks.push(part as Buffer);

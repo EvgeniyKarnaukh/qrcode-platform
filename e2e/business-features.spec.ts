@@ -36,7 +36,7 @@ async function signIn(context: BrowserContext, email: string) {
 
 /** Opens the design editor of one code card by its visible label, and waits for the brand kit part to load. */
 async function openDesign(card: Locator, ready: string) {
-  await card.getByRole("button", { name: "Change design" }).click();
+  await card.getByTestId("design-code").click();
   try {
     await expect(card.getByTestId(ready)).toBeVisible({ timeout: 15_000 });
   } catch (error) {

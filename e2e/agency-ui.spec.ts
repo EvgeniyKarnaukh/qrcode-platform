@@ -1,6 +1,7 @@
 import { expect, test, type APIRequestContext, type Page } from "@playwright/test";
 import { createClient } from "@supabase/supabase-js";
-import { openCardRow, openDashboardCard, openDashboardSearch, openSheet, signInLinkFor, uniqueEmail } from "./helpers";
+import { openCardRow, openDashboardCard, openSheet, signInLinkFor, uniqueEmail } from "./helpers";
+import { openAccountMenu, closeDialog, openFilters } from "./helpers";
 
 const FAKE = "http://localhost:12111";
 
@@ -45,7 +46,9 @@ test("Agency manages clients, invites a viewer and enforces the selected account
   await expect(page.getByTestId("subscription-ready")).toHaveAttribute("data-plan", "agency");
   await page.goto("/login");
   await signIn(page, ownerEmail, request);
+  await openAccountMenu(page);
   await expect(page.getByTestId("subscription-card")).toHaveAttribute("data-plan", "agency");
+  await closeDialog(page, "account-menu-sheet");
 
   const users = await admin.auth.admin.listUsers({ perPage: 1000 });
   expect(users.error).toBeNull();
@@ -89,8 +92,11 @@ test("Agency manages clients, invites a viewer and enforces the selected account
   await openCardRow(card, "code-client-toggle");
   await card.getByTestId("assign-client").selectOption(clientId);
   await card.getByTestId("save-client-assignment").click();
+  await expect(page.getByTestId("code-client-sheet")).toBeHidden();
+  await openSheet(card.getByTestId("code-menu"), card.getByTestId("code-menu-panel"));
   await expect(card.getByTestId("code-client")).toContainText("Cafe");
-  await openDashboardSearch(page);
+  await page.goto("/dashboard");
+  await openFilters(page);
   await page.getByTestId("filter-client").selectOption(clientId);
   await expect(page).toHaveURL(new RegExp(`client=${clientId}`));
   await expect(page.getByTestId("code-results")).toHaveAttribute("data-count", "1");
@@ -127,7 +133,7 @@ test("Agency manages clients, invites a viewer and enforces the selected account
 
   await page.goto("/dashboard");
   await openDashboardCard(card);
-  await card.getByTestId("transfer-code").click();
+  await openCardRow(card, "transfer-code");
   const recipient = uniqueEmail("transfer-recipient");
   await card.getByTestId("transfer-email").fill(recipient);
   await card.getByTestId("send-transfer").click();
@@ -142,10 +148,12 @@ test("Agency manages clients, invites a viewer and enforces the selected account
   const actionRequest = page.waitForRequest(req => req.method() === "POST" && Boolean(req.headers()["next-action"]));
   await card.getByTestId("save-code").click();
   const ownerAction = await actionRequest;
-  await expect(card.getByTestId("save-status")).toHaveAttribute("data-state", "saved");
+  await expect(card.getByTestId("code-page-status")).toHaveAttribute("data-state", "saved");
+  await card.getByTestId("edit-code").click();
   await card.getByTestId("code-name").fill("Final menu");
   await card.getByTestId("save-code").click();
   await expect.poll(async () => (await admin.from("codes").select("name").eq("id", codeId).single()).data?.name).toBe("Final menu");
+  await page.goto("/dashboard");
   await expect(page.getByTestId("credits-balance")).toHaveAttribute("data-balance", "10");
   const credits = "10";
 
@@ -173,31 +181,37 @@ test("Agency manages clients, invites a viewer and enforces the selected account
     await signIn(viewer, viewerEmail, request);
     await expect(viewer.getByTestId("invite-accept")).toBeVisible();
     await viewer.getByTestId("invite-accept").click();
+    await openAccountMenu(viewer);
     await expect(viewer.getByTestId("account-switcher")).toHaveValue(ownerId);
+    await closeDialog(viewer, "account-menu-sheet");
     await openDashboardCard(viewer.getByTestId(`code-details-${codeId}`));
     await expect(viewer.getByTestId(`code-details-${codeId}`)).toBeVisible();
     expect(await viewer.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 
     // Explicitly switch away and back. The viewer stays a separate signed-in user.
+    await viewer.goto("/dashboard");
+    await openAccountMenu(viewer);
     const options = await viewer.getByTestId("account-switcher").evaluate((el: HTMLSelectElement) => [...el.options].map(o => o.value));
     await viewer.getByTestId("account-switcher").selectOption(options.find(value => value !== ownerId)!);
     await viewer.getByTestId("switch-account").click();
-    await expect(viewer.getByTestId(`code-details-${codeId}`)).toHaveCount(0);
+    await expect(viewer.locator(`[data-testid="code-card"][data-code-id="${codeId}"]`)).toHaveCount(0);
+    await expect(viewer.getByTestId("account-menu-sheet")).toBeHidden();
+    await openAccountMenu(viewer);
     await viewer.getByTestId("account-switcher").selectOption(ownerId);
     await viewer.getByTestId("switch-account").click();
     const sharedCard = viewer.getByTestId(`code-details-${codeId}`);
-    await openDashboardCard(sharedCard);
-    await expect(sharedCard).toBeVisible();
     await expect(viewer.getByTestId("credits-balance")).toHaveAttribute("data-balance", credits);
     await expect(viewer.getByTestId("buy-code-packs")).toHaveCount(0);
     await expect(viewer.getByTestId("make-account-codes")).toHaveCount(0);
+    await openDashboardCard(sharedCard);
+    await expect(sharedCard).toBeVisible();
     for (const id of ["edit-code", "design-code", "archive-code", "assign-client", "transfer-code"]) {
       await expect(sharedCard.getByTestId(id)).toHaveCount(0);
     }
 
     // Replaying the legitimate owner's request with the viewer's session must fail server-side.
     const headers = ownerAction.headers();
-    const replay = await viewerContext.request.post("/dashboard", {
+    const replay = await viewerContext.request.post(`/dashboard/codes/${codeId}`, {
       data: ownerAction.postDataBuffer()!,
       headers: { "next-action": headers["next-action"], "content-type": headers["content-type"], origin: "http://localhost:3000", accept: "text/x-component" },
     });

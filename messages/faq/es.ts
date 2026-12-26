@@ -76,7 +76,7 @@ const copy = {
         },
         {
           "q": "¿Puedo obtener una factura con IVA?",
-          "a": "Sí. Introduzca el nombre de su empresa y el número de IVA al pagar, si corresponde. Después, abra «Recibos» en «Mis códigos» para imprimir el suyo o guardarlo como PDF."
+          "a": "Sí. Introduzca el nombre de su empresa y el número de IVA al pagar, si corresponde. Después, abra el menú de la cuenta en «Mis códigos» y elija «Recibos» para imprimir el suyo o guardarlo como PDF."
         }
       ]
     },
@@ -85,7 +85,7 @@ const copy = {
       "items": [
         {
           "q": "¿Cómo cambio un destino tras imprimirlo?",
-          "a": "Inicie sesión con el correo usado en la compra. En «Mis códigos», abra el código y elija «Cambiar enlace», introduzca una dirección HTTPS segura y guarde. Espere aproximadamente un minuto para que se propague el cambio; el código impreso no cambia."
+          "a": "Inicie sesión con el correo usado en la compra. En «Mis códigos», abra el código y elija «Editar», introduzca una dirección HTTPS segura y guarde. Espere aproximadamente un minuto para que se propague el cambio; el código impreso no cambia."
         },
         {
           "q": "¿Puedo contar los escaneos?",
@@ -97,7 +97,7 @@ const copy = {
         },
         {
           "q": "¿Puedo exportar mis códigos y enlaces?",
-          "a": "Sí. En «Mis códigos», la sección «Sus datos» ofrece exportaciones CSV y JSON; JSON incluye también los pedidos. El panel permite descargar un ZIP con las imágenes y una tabla de enlaces."
+          "a": "Sí. En «Mis códigos», la opción «Descargar todo» del menú de la cuenta ofrece exportaciones CSV y JSON; JSON incluye también los pedidos. El panel permite descargar un ZIP con las imágenes y una tabla de enlaces."
         },
         {
           "q": "¿Qué pasa si archivo un código?",

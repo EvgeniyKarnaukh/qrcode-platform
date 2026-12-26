@@ -235,6 +235,10 @@ const de = {
     title: "Kaufbeleg | Lifetime QR Code",
     description: "Sehen Sie den Beleg für einen ausgewählten Kauf in Ihrem Konto an.",
   },
+  "/dashboard/codes/[id]": {
+    title: "Details zum dauerhaften QR-Code",
+    description: "Sehen Sie einen ausgewählten dauerhaften QR-Code an, laden Sie ihn herunter und verwalten Sie ihn.",
+  },
   "/dashboard/scans/[id]": {
     title: "Scan-Statistik für QR-Codes",
     description: "Sehen Sie die Scan-Statistik eines ausgewählten dauerhaften QR-Codes an.",

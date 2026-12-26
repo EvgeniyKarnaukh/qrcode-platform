@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { page$, scan, sendStripeEvent, signInBuyer, uniqueEmail } from "./helpers";
+import { openAccountMenu } from "./helpers";
 
 /**
  * Purchases sold by Link through Stripe Managed Payments (ADR 0014). The fake Stripe turns an open
@@ -56,6 +57,7 @@ test("data deleted at Link: the plan ends, and the customer can subscribe again"
   await expect(page.getByTestId("subscription-ready")).toBeVisible();
   await signInBuyer(context, email);
   await page.goto(page$("/dashboard"));
+  await openAccountMenu(page);
   await expect(page.getByTestId("subscription-card")).toHaveAttribute("data-status", "active");
 
   const erased = await (await request.post(`${FAKE_STRIPE}/__customers/erase?email=${encodeURIComponent(email)}`)).json();
@@ -63,6 +65,7 @@ test("data deleted at Link: the plan ends, and the customer can subscribe again"
   const event = await sendStripeEvent(request, "customer.subscription.deleted", { id: erased.subscriptions[0], object: "subscription" });
   expect(event.status()).toBe(200);
   await page.goto(page$("/dashboard"));
+  await openAccountMenu(page);
   await expect(page.locator('[data-testid="subscription-card"][data-status="active"]')).toHaveCount(0);
 
   // Not a portal for a customer that no longer exists, and not an error: a new checkout.

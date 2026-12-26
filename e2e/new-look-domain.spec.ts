@@ -1,6 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page, type TestInfo } from "@playwright/test";
 import { localDb, openSheet, signInBuyer, uniqueEmail } from "./helpers";
+import { openAccountMenu } from "./helpers";
 
 async function capture(page: Page, info: TestInfo, name: string) {
   // Text checks also match streamed content that is still hidden, so wait until it is shown.
@@ -130,6 +131,7 @@ test("Own domain steps, record names, errors, safe confirmation and multiple dom
     const other = await otherContext.newPage();
     await other.goto("/dashboard");
     if (await other.getByTestId("cookie-reject").isVisible()) await other.getByTestId("cookie-reject").click();
+    await openAccountMenu(other);
     await other.getByTestId("account-switcher").selectOption(id);
     await other.getByTestId("switch-account").click();
     await expect.poll(async () => (await otherContext.cookies()).find(cookie => cookie.name === "ltqr_account")?.value).toBe(id);

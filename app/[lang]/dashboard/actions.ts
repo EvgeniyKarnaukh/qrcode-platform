@@ -71,6 +71,7 @@ export async function saveCode(codeId: string, _prev: EditState, form: FormData)
     });
     if (!saved) return { error: site.dashboardUi.notEditable };
     revalidatePath("/[lang]/dashboard", "page");
+    revalidatePath("/[lang]/dashboard/codes/[id]", "page");
     return { saved: true };
   }
 
@@ -88,6 +89,7 @@ export async function saveCode(codeId: string, _prev: EditState, form: FormData)
   });
   if (!updated) return { error: site.dashboardUi.notEditable };
   revalidatePath("/[lang]/dashboard", "page");
+  revalidatePath("/[lang]/dashboard/codes/[id]", "page");
   return { saved: true };
 }
 
@@ -97,6 +99,7 @@ export async function setArchived(codeId: string, archived: boolean): Promise<vo
   if (!accountId) return;
   await updateOwnedCode(accountId, codeId, { status: archived ? "archived" : "active" });
   revalidatePath("/[lang]/dashboard", "page");
+  revalidatePath("/[lang]/dashboard/codes/[id]", "page");
 }
 
 export type DesignState = { saved?: boolean; error?: "signed-out" | "not-saved" };
@@ -108,6 +111,7 @@ export async function saveDesign(codeId: string, _prev: DesignState, form: FormD
   const updated = await updateOwnedCode(accountId, codeId, { style: styleFromForm(form.get("style")) });
   if (!updated) return { error: "not-saved" };
   revalidatePath("/[lang]/dashboard", "page");
+  revalidatePath("/[lang]/dashboard/codes/[id]", "page");
   return { saved: true };
 }
 
@@ -125,6 +129,7 @@ async function kitAccount() {
 function refreshKits() {
   revalidatePath("/[lang]/dashboard/brand-kits", "page");
   revalidatePath("/[lang]/dashboard", "page");
+  revalidatePath("/[lang]/dashboard/codes/[id]", "page");
 }
 
 export async function loadBrandKitOptions(codeId: string, requestedLocale: string): Promise<KitOptions> {

@@ -43,7 +43,7 @@ const copy = {
       summary: "Changez la destination sans remplacer le QR code imprimé.",
       steps: [
         "Connectez-vous et trouvez le code de site web permanent dans « Mes codes ».",
-        "Ouvrez le code. Choisissez « Modifier le lien », saisissez la nouvelle adresse HTTPS, puis choisissez « Enregistrer ».",
+        "Ouvrez le code. Choisissez Modifier, saisissez la nouvelle adresse HTTPS, puis enregistrez.",
         "Attendez environ une minute, puis scannez le code imprimé pour vérifier la nouvelle destination.",
       ],
     },
@@ -106,7 +106,7 @@ const copy = {
       summary: "Utilisez un crédit au lieu de payer un nouveau code.",
       steps: [
         "Connectez-vous avec l’adresse e-mail associée aux crédits.",
-        "Dans « Mes codes », choisissez « Nouveau code permanent » et remplissez les champs.",
+        "Dans Mes codes, choisissez Nouveau code, puis Un seul code, et remplissez les champs.",
         "Choisissez « Utiliser 1 crédit » au lieu du bouton de paiement. Téléchargez le code et gérez-le dans « Mes codes ».",
       ],
     },
@@ -114,7 +114,7 @@ const copy = {
       title: "Créer des codes en série avec un CSV",
       summary: "Créez plusieurs codes de site web permanents avec vos crédits.",
       steps: [
-        "Connectez-vous et choisissez « Créer en série » dans « Mes codes ».",
+        "Connectez-vous et choisissez Nouveau code, puis Plusieurs codes à la fois dans Mes codes.",
         "Importez un CSV de 1 000 lignes au maximum avec une colonne url ou link et, si vous le souhaitez, une colonne name, ou collez un lien par ligne. Chaque lien doit être en HTTPS.",
         "Vérifiez que vous avez un crédit par ligne et choisissez « Créer les codes ». Corrigez les lignes signalées et renvoyez la liste. Téléchargez le ZIP avec les images SVG et PNG, le tableau des liens et un rapport PDF.",
       ],
@@ -123,8 +123,8 @@ const copy = {
       title: "Retrouver des codes dans le tableau de bord",
       summary: "Recherchez et filtrez rapidement vos codes permanents, archives comprises.",
       steps: [
-        "Connectez-vous, ouvrez « Mes codes », puis « Recherche et filtres ».",
-        "Saisissez un nom, un code court ou une destination dans « Rechercher des codes ». Les résultats se mettent à jour pendant la saisie.",
+        "Connectez-vous et ouvrez Mes codes. Sur un téléphone, appuyez sur l’icône de recherche.",
+        "Saisissez un nom, un code court ou une destination dans le champ de recherche. Les résultats se mettent à jour pendant la saisie.",
         "Filtrez par dossier, étiquette ou état. Choisissez « Effacer » pour revoir toute la liste. Dépliez la section « Archivés » si besoin.",
       ],
     },
@@ -132,27 +132,27 @@ const copy = {
       title: "Classer les codes par dossiers et étiquettes",
       summary: "Regroupez vos codes sans toucher aux liens imprimés.",
       steps: [
-        "Ouvrez « Mes codes » et dépliez « Gérer les dossiers et les étiquettes ».",
-        "Créez un dossier ou une étiquette. Utilisez « Renommer » ou « Supprimer » pour gérer les existants.",
-        "Ouvrez le code, choisissez « Dossier et étiquettes », sélectionnez un dossier au plus et autant d’étiquettes que vous voulez, puis « Enregistrer ». Supprimer un dossier ou une étiquette ne supprime aucun code.",
+        "Ouvrez Mes codes, puis le bouton rond du compte et Dossiers et étiquettes.",
+        "Choisissez Nouveau dossier ou Nouvelle étiquette. Ouvrez une étiquette pour la renommer ou la supprimer.",
+        "Ouvrez le code, puis son menu à trois points et Dossier et étiquettes. Sélectionnez au plus un dossier et les étiquettes voulues, puis enregistrez. Supprimer une étiquette ne supprime pas les codes.",
       ],
     },
     "archive-code": {
       title: "Archiver ou réactiver un code",
       summary: "Masquez un code de la liste active sans l’arrêter.",
       steps: [
-        "Trouvez et ouvrez le code dans « Mes codes », puis choisissez « Archiver ».",
+        "Ouvrez le code dans Mes codes et choisissez Archiver dans son menu à trois points.",
         "Le code continue de rediriger. Retrouvez-le dans la section « Archivés » ou avec le filtre d’état « Archivés ».",
-        "Choisissez « Réactiver » pour le remettre dans la liste des codes actifs.",
+        "Choisissez Réactiver dans le menu à trois points pour le remettre dans la liste active.",
       ],
     },
     "export-data": {
       title: "Exporter vos codes et vos données",
       summary: "Gardez votre propre copie des liens courts, des destinations et des commandes.",
       steps: [
-        "Connectez-vous, ouvrez « Mes codes », puis dépliez « Vos données ».",
+        "Connectez-vous et ouvrez le menu rond du compte dans Mes codes, puis Tout télécharger.",
         "Choisissez « Codes, CSV » pour un tableur ou « Codes et commandes, JSON » pour les codes et les commandes.",
-        "Pour les images des codes et le tableau des liens en ZIP, choisissez « Tout télécharger » au-dessus des codes.",
+        "Choisissez Toutes les images, ZIP pour obtenir aussi les images et le tableau des liens.",
       ],
     },
     receipts: {
@@ -160,7 +160,7 @@ const copy = {
       summary: "Retrouvez et imprimez le reçu d’un achat.",
       steps: [
         "Si besoin, indiquez votre entreprise et votre numéro de TVA lors du paiement.",
-        "Connectez-vous avec l’adresse e-mail du paiement et choisissez « Reçus » dans « Mes codes ».",
+        "Connectez-vous avec l’adresse utilisée au paiement et choisissez les reçus dans le menu rond du compte.",
         "Choisissez « Ouvrir » sur l’achat concerné, puis « Imprimer ou enregistrer en PDF ».",
       ],
     },
@@ -168,7 +168,7 @@ const copy = {
       title: "Voir ou désactiver les statistiques de scans",
       summary: "Consultez le nombre de scans par jour ou désactivez le comptage d’un code.",
       steps: [
-        "Trouvez un code permanent dans « Mes codes » et ouvrez « Scans ».",
+        "Dans Mes codes, ouvrez un code permanent et choisissez ses statistiques de scans.",
         "Choisissez une période et consultez les totaux par jour, pays, appareil et système. Les jours sont en UTC.",
         "Choisissez « Désactiver le comptage » pour ne plus compter les nouveaux scans sans arrêter le code. Reprenez avec « Activer le comptage ». La même page permet de gérer les e-mails hebdomadaires.",
       ],
@@ -177,7 +177,7 @@ const copy = {
       title: "Gérer ou résilier un abonnement",
       summary: "Changez d’offre Business ou Agency sans perdre vos codes.",
       steps: [
-        "Connectez-vous et trouvez votre offre dans « Mes codes ».",
+        "Connectez-vous et ouvrez le menu rond du compte dans Mes codes pour trouver votre offre.",
         "Choisissez « Gérer » à côté de votre offre pour ouvrir le portail de facturation. Vérifiez-y le changement ou la résiliation, puis confirmez.",
         "Si vous résiliez, les outils de l’offre restent disponibles jusqu’à la fin de la période payée. Vos codes et vos crédits non utilisés restent à vous.",
       ],
