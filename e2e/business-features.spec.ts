@@ -1,7 +1,7 @@
 import { expect, test, type BrowserContext, type Locator } from "@playwright/test";
 import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { createClient } from "@supabase/supabase-js";
-import { openDashboardCard, uniqueEmail } from "./helpers";
+import { openDashboardCard, openSheet, uniqueEmail } from "./helpers";
 
 async function signIn(context: BrowserContext, email: string) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL!;
@@ -60,11 +60,14 @@ test("Business can create, apply and manage a kit, compare scans and export hist
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto("/dashboard/brand-kits");
   await expect(page.getByTestId("brand-kit-usage")).toContainText("0 of 3");
+  await page.getByTestId("brand-kit-new").click();
   await page.getByTestId("brand-kit-name").fill("Cafe menu");
   await page.getByTestId("brand-kit-create").click();
   await expect(page.getByTestId("brand-kit-title")).toHaveText("Cafe menu");
   await expect(page.getByTestId("brand-kit-usage")).toContainText("1 of 3");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  await openSheet(page.getByTestId("brand-kit-open"), page.getByTestId("brand-kit-sheet"));
+  await openSheet(page.getByTestId("brand-kit-open-rename"), page.getByTestId("brand-kit-rename-sheet"));
   await page.getByTestId("brand-kit-rename-name").fill("Cafe classic");
   await page.getByTestId("brand-kit-rename").click();
   await expect(page.getByTestId("brand-kit-title")).toHaveText("Cafe classic");
@@ -95,11 +98,13 @@ test("Business can create, apply and manage a kit, compare scans and export hist
   await page.goto("/dashboard/brand-kits");
   await expect(page.getByTestId("brand-kit-usage")).toContainText("3 of 3");
   await expect(page.getByTestId("brand-kit-limit")).toBeVisible();
-  await page.getByTestId("brand-kit-row").first().getByTestId("brand-kit-delete").click();
+  await openSheet(page.getByTestId("brand-kit-open").first(), page.getByTestId("brand-kit-sheet"));
+  await openSheet(page.getByTestId("brand-kit-delete"), page.getByTestId("brand-kit-delete-question"));
   // One tap only asks; nothing is deleted before the yes.
   await page.getByTestId("brand-kit-delete-keep").click();
   await expect(page.getByTestId("brand-kit-usage")).toContainText("3 of 3");
-  await page.getByTestId("brand-kit-row").first().getByTestId("brand-kit-delete").click();
+  await openSheet(page.getByTestId("brand-kit-open").first(), page.getByTestId("brand-kit-sheet"));
+  await openSheet(page.getByTestId("brand-kit-delete"), page.getByTestId("brand-kit-delete-question"));
   await page.getByTestId("brand-kit-delete-yes").click();
   await expect(page.getByTestId("brand-kit-usage")).toContainText("2 of 3");
 

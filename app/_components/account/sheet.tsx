@@ -11,9 +11,9 @@ export function restoreAccountFocus(opener: HTMLElement | null) {
  * The open prop is the sole source of truth. Do not listen to the asynchronous
  * native close event: closing one sheet and opening the next is synchronous.
  */
-export function Sheet({ open, onClose, label, children, testId, busy = false, opener }: {
+export function Sheet({ open, onClose, label, children, testId, busy = false, opener, dismissible = true }: {
   open: boolean; onClose: () => void; label: string; children: ReactNode;
-  testId: string; busy?: boolean; opener?: RefObject<HTMLElement | null>;
+  testId: string; busy?: boolean; dismissible?: boolean; opener?: RefObject<HTMLElement | null>;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
 
@@ -33,9 +33,9 @@ export function Sheet({ open, onClose, label, children, testId, busy = false, op
 
   return <dialog ref={dialog} aria-label={label} data-testid={testId}
     className="account-sheet fixed inset-x-0 top-auto bottom-0 m-0 max-h-[90dvh] w-full max-w-none overflow-y-auto overscroll-contain rounded-t-[24px] bg-white px-5 pt-7 pb-[calc(32px+env(safe-area-inset-bottom))] text-ink sm:inset-0 sm:m-auto sm:w-[440px] sm:max-w-[calc(100%-32px)] sm:rounded-[20px] sm:p-7"
-    onCancel={event => { event.preventDefault(); if (!busy) onClose(); }}
+    onCancel={event => { event.preventDefault(); if (!busy && dismissible) onClose(); }}
     onClick={event => {
-      if (event.target !== event.currentTarget || busy) return;
+      if (event.target !== event.currentTarget || busy || !dismissible) return;
       const rect = event.currentTarget.getBoundingClientRect();
       if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) onClose();
     }}>

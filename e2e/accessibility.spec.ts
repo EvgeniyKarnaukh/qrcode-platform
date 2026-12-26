@@ -132,6 +132,18 @@ test("axe: hosted contact and signed-in owner pages", async ({ page, context, re
   await page.getByTestId("create-client").click();
   await expect(page.getByTestId("client-row")).toBeVisible();
   await audit(page, "dashboard clients");
+  await visit(page, "/dashboard/brand-kits", "brand-kit-usage");
+  await audit(page, "brand kits");
+  await page.getByTestId("brand-kit-new").click();
+  await expect(page.getByTestId("brand-kit-create-form")).toBeVisible();
+  await audit(page, "new brand kit");
+  await visit(page, "/dashboard/api", "open-new-key");
+  await audit(page, "API");
+  await openSheet(page.getByTestId("open-new-key"), page.getByTestId("new-key-sheet"));
+  await audit(page, "new API key");
+  await page.keyboard.press("Escape");
+  await openSheet(page.getByTestId("open-new-webhook"), page.getByTestId("new-webhook-sheet"));
+  await audit(page, "new daily report address");
 });
 
 // Tab, not locator.focus(), proves the control is reachable in the real tab order.

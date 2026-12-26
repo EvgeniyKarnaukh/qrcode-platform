@@ -15,10 +15,10 @@ const isDesktop = () => window.matchMedia(desktopQuery).matches;
 
 export type RowMenuAction = { label: string; testId: string; danger?: boolean; run: () => void };
 
-export function RowMenu({ open, onOpen, onClose, label, name, subtitle, actions, closeText, testId, busy = false, error }: {
+export function RowMenu({ open, onOpen, onClose, label, name, subtitle, actions, closeText, testId, busy = false, error, desktopSubtitle }: {
   open: boolean; onOpen: (button: HTMLButtonElement) => void; onClose: () => void;
   label: string; name: string; subtitle: ReactNode; actions: RowMenuAction[];
-  closeText: string; testId: string; busy?: boolean; error?: string;
+  closeText: string; testId: string; busy?: boolean; error?: string; desktopSubtitle?: ReactNode;
 }) {
   const desktop = useSyncExternalStore(subscribe, isDesktop, () => false);
   const button = useRef<HTMLButtonElement>(null);
@@ -80,7 +80,7 @@ export function RowMenu({ open, onOpen, onClose, label, name, subtitle, actions,
     {open && (desktop
       ? <div role="dialog" aria-label={label} ref={panel} data-testid={`${testId}-panel`}
           className="absolute right-0 top-[calc(100%+4px)] z-20 w-[230px] rounded-[14px] border border-line bg-white px-3.5 py-1.5 shadow-[0_12px_32px_rgb(11_42_59_/_0.16)]">
-          {feedback}{items}
+          {desktopSubtitle && <div className="border-b border-line py-2 text-sm text-muted [overflow-wrap:anywhere]">{desktopSubtitle}</div>}{feedback}{items}
         </div>
       : <Sheet open onClose={onClose} label={label} testId={`${testId}-panel`} busy={busy} opener={button}>
           <div className="[overflow-wrap:anywhere]">
