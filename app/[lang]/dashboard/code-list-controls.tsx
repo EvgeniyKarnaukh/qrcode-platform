@@ -24,7 +24,7 @@ export function ListControls({ filters, labels, href, t, clientFilter, count, cr
   const folders = labels.filter(l => l.kind === "folder").slice(0, 4);
   const clear = { q: "", folder: "", tag: "", client: "", status: "all" } as const;
   const filtered = filtersActive(values) || !!values.client;
-  const chip = "min-h-11 cursor-pointer rounded-full bg-quiet px-4 font-medium [overflow-wrap:anywhere] aria-pressed:bg-ink aria-pressed:text-white";
+  const chip = "min-h-11 cursor-pointer rounded-full bg-quiet px-3.5 max-sm:text-[15px] sm:px-4 font-medium [overflow-wrap:anywhere] aria-pressed:bg-ink aria-pressed:text-white";
   function update(next: typeof values, debounce = false) {
     setValues(next);
     if (timer.current) clearTimeout(timer.current);
@@ -46,14 +46,14 @@ export function ListControls({ filters, labels, href, t, clientFilter, count, cr
       <button type="button" className="flex size-11 shrink-0 items-center justify-center sm:hidden" data-testid="search-toggle"
         aria-label={t.searchShort} aria-expanded={open} aria-controls="code-filters" onClick={() => setOpen(v => !v)}><Icon name="search" className="size-[23px]" /></button>
     </div>
-    <div id="code-filters" className={`${open ? "flex" : "hidden"} min-w-0 flex-wrap items-center gap-2 sm:flex`}>
+    <div id="code-filters" className={`${open ? "flex" : "hidden"} mt-2 min-w-0 flex-wrap items-center gap-2 sm:mt-5 sm:flex`}>
       <label className="relative min-w-0 flex-[1_1_240px]">
         <span className="sr-only">{t.search}</span>
         <Icon name="search" className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
         <input data-testid="code-search" type="search" maxLength={SEARCH_MAX_LENGTH} className={`${accountField} pl-10!`}
           placeholder={t.searchPlaceholder} value={values.q} onChange={e => update({ ...values, q: e.target.value }, true)} />
       </label>
-      <div className="flex min-w-0 flex-wrap gap-2">
+      <div className="flex min-w-0 flex-wrap gap-1.5 sm:gap-2">
         <button data-testid="chip-all" type="button" className={chip} aria-pressed={!filtered} onClick={() => update(clear)}>{t.allCodes}</button>
         {folders.map(f => <button key={f.id} data-testid="chip-folder" type="button" className={chip}
           aria-pressed={values.folder === f.id} onClick={() => update({ ...values, folder: values.folder === f.id ? "" : f.id })}>{f.name}</button>)}
@@ -99,7 +99,7 @@ export function NewCode({ t, close, one, many, pack, credit, large = false }: {
   t: DashboardMessages; close: string; one?: string; many?: string; pack?: { href: string; label: string }; credit?: string; large?: boolean;
 }) {
   const [open, setOpen] = useState(false);
-  const cls = `${accountPrimary} ${large ? "min-h-14" : ""} shrink-0`;
+  const cls = `${accountPrimary} ${large ? "min-h-14" : "max-sm:px-4"} shrink-0`;
   const content = <><Icon name="plus" />{t.newCode}</>;
   if (!one && !many) return null;
   if (!one || !many) return <Link data-testid="new-code" data-account-main-button href={one ?? many!} className={cls}>{content}</Link>;

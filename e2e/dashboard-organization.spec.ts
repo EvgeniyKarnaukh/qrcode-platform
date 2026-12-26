@@ -159,6 +159,8 @@ test("search, organize, filter and export codes without changing an archived red
     await page.getByTestId(`label-row-${label}`).click();
     await page.getByTestId("delete-label").click();
     await page.getByTestId("confirm-delete-label").click();
+    // The question replaces the list, so wait for the list before looking for the row.
+    await expect(page.getByTestId("new-folder")).toBeVisible();
     await expect(page.getByTestId(`label-row-${label}`)).toHaveCount(0);
     await closeDialog(page, "labels-sheet");
   }

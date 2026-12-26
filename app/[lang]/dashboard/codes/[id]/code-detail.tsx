@@ -99,24 +99,26 @@ export function CodeDetail({ code, t, copy, generator, team, domains, design, la
     <span data-testid="code-tags" className="block">{assigned.tagNames.join(", ") || t.noTags}</span>
   </div>;
   return <>
-    <div className="flex items-start justify-between gap-2">
-      <h1 className={accountHeading}>{name}</h1>
-      {actions.length > 0 && <RowMenu open={view === "menu"} onOpen={b => show("menu", b)} onClose={close} label={menuName} name={name}
-        subtitle={labelsText} desktopSubtitle={labelsText} actions={actions} closeText={copy.close} testId="code-menu" busy={busy} error={error} />}
-    </div>
-    <p data-testid="code-status" className={`mt-2 flex items-center gap-1 font-semibold ${active ? "text-evergreen-deep" : working ? "text-muted" : "text-alert"}`}>
-      {active && <Icon name="check" />}{statusText}
-    </p>
-    <p role="status" data-testid="code-page-status" className="mt-2 text-muted empty:hidden" data-state={status ? "saved" : "idle"}>{status}</p>
-    <div className="mt-5 grid gap-5 min-[860px]:grid-cols-[320px_minmax(0,1fr)] min-[860px]:gap-16">
-      <div className="flex flex-col items-center gap-4">
+    <div className="grid gap-5 min-[860px]:grid-cols-[320px_minmax(0,1fr)] min-[860px]:grid-rows-[auto_1fr] min-[860px]:gap-x-16">
+      <div className="min-w-0 min-[860px]:col-start-2">
+        <div className="flex items-start justify-between gap-2">
+          <h1 className={accountHeading}>{name}</h1>
+          {actions.length > 0 && <RowMenu open={view === "menu"} onOpen={b => show("menu", b)} onClose={close} label={menuName} name={name}
+            subtitle={labelsText} desktopSubtitle={labelsText} actions={actions} closeText={copy.close} testId="code-menu" busy={busy} error={error} />}
+        </div>
+        <p data-testid="code-status" className={`mt-2 flex items-center gap-1 font-semibold ${active ? "text-evergreen-deep" : working ? "text-muted" : "text-alert"}`}>
+          {active && <Icon name="check" />}{statusText}
+        </p>
+        <p role="status" data-testid="code-page-status" className="mt-2 text-muted empty:hidden" data-state={status ? "saved" : "idle"}>{status}</p>
+      </div>
+      <div className="flex flex-col items-center gap-4 min-[860px]:col-start-1 min-[860px]:row-span-2 min-[860px]:row-start-1">
         <div data-testid="compact-qr" className="w-full max-w-[264px] sm:max-w-[320px]"><StyledPicture matrix={matrix} style={code.style} label={pictureAlt} /></div>
         <div className="flex w-full flex-wrap gap-2.5">
           <button type="button" data-testid="download-png" className={`${accountPrimary} min-h-14 flex-1`} onClick={() => void downloadStyledPng(matrix, code.style, `qr-${code.slug}.png`)}><Icon name="download" />{generator.download.png}</button>
           <button type="button" data-testid="download-svg" className={`${accountQuiet} min-h-14`} onClick={() => downloadStyledSvg(matrix, code.style, `qr-${code.slug}.svg`)}>{generator.download.svg}</button>
         </div>
       </div>
-      <div className="min-w-0">
+      <div className="min-w-0 min-[860px]:col-start-2">
         {transfer && <div data-testid="open-transfer" className="mb-3 flex flex-wrap items-center justify-between gap-1 text-[15px] text-muted">
           <span className="min-w-0 [overflow-wrap:anywhere]">{transfer.text}</span>
           <button type="button" data-testid="cancel-transfer" className={quiet} disabled={busy} onClick={() => run(async () => {
@@ -135,8 +137,8 @@ export function CodeDetail({ code, t, copy, generator, team, domains, design, la
         <p role="status" className={copyState === "failed" ? "text-sm text-alert" : "sr-only"}>{copyState === "failed" ? copy.copyFailed : copyState === "copied" ? copy.copied : ""}</p>
         <Link data-testid="code-scans" href={code.scans.href} className={row}><span>{code.scans.linkText}</span><span className="ml-auto text-right text-[15px] text-muted">{code.scans.label}</span><Icon name="chevron-right" className="text-muted" /></Link>
         {editable && <Link data-testid="design-code" href={designHref} aria-label={design.changeDesign} className={row}>{copy.design}<Icon name="chevron-right" className="text-muted" /></Link>}
-        <button type="button" data-testid="print-sizes" aria-haspopup="dialog" onClick={e => show("print", e.currentTarget)} className={`${row} w-full text-left`}>{copy.pdfPrint}<Icon name="chevron-right" className="text-muted" /></button>
-        {!editable && labelsText}
+        <button type="button" data-testid="print-sizes" aria-haspopup="dialog" onClick={e => show("print", e.currentTarget)} className={`${row} w-full border-b text-left`}>{copy.pdfPrint}<Icon name="chevron-right" className="text-muted" /></button>
+        {!editable && <div className="mt-4">{labelsText}</div>}
       </div>
     </div>
     {view && view !== "menu" && <Sheet open onClose={close} label={title} testId={`code-${view}-sheet`} busy={busy} opener={opener}>

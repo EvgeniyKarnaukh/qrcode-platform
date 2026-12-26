@@ -63,11 +63,24 @@ export function AccountMenu({ t, email, closeText, saveText, links, receipts, si
     const dismiss = () => { if (!latest.current.busy) setView(null); };
     const outside = (e: PointerEvent) => { if (e.target instanceof Node && !node.contains(e.target) && !button.contains(e.target)) dismiss(); };
     const key = (e: KeyboardEvent) => { if (e.key === "Escape") { e.preventDefault(); dismiss(); } };
-    const scroll = (e: Event) => { if (!(e.target instanceof Node && node.contains(e.target))) dismiss(); };
+    // As in RowMenu: a late scroll event from before the tap must not close the menu.
+    const openedAt = button.getBoundingClientRect().top;
+    const scroll = (e: Event) => {
+      if (!(e.target instanceof Node && node.contains(e.target)) && Math.abs(button.getBoundingClientRect().top - openedAt) > 4) dismiss();
+    };
     node.querySelector<HTMLElement>("button, a, select")?.focus({ preventScroll: true });
     document.addEventListener("pointerdown", outside); document.addEventListener("keydown", key); document.addEventListener("scroll", scroll, true);
     return () => { document.removeEventListener("pointerdown", outside); document.removeEventListener("keydown", key); document.removeEventListener("scroll", scroll, true); restoreAccountFocus(button); };
   }, [view, desktop]);
+  // The form that had the focus is gone after Save or Close. Without a focus inside the sheet,
+  // Escape no longer closes it, so the focus goes to the title of the list.
+  const listTitle = useRef<HTMLHeadingElement>(null);
+  const editing = edit !== null;
+  const wasEditing = useRef(false);
+  useLayoutEffect(() => {
+    if (wasEditing.current && !editing) listTitle.current?.focus({ preventScroll: true });
+    wasEditing.current = editing;
+  }, [editing]);
   function startEdit(value: LabelEdit) { setEdit(value); setName(value.label?.name ?? ""); setError(""); }
   function submitLabel(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -86,7 +99,7 @@ export function AccountMenu({ t, email, closeText, saveText, links, receipts, si
     });
   }
   const linkRow = (item: MenuLink) => <Link key={item.testId} href={item.href} data-testid={item.testId} onClick={close} className={row}>
-    <span className="min-w-0">{item.label}</span>{item.note && <span className="min-w-0 text-right text-[15px] font-normal text-muted">{item.note}</span>}
+    <span className="max-w-[60%] shrink-0">{item.label}</span>{item.note && <span className="min-w-0 text-right text-[15px] font-normal text-muted">{item.note}</span>}
   </Link>;
   const menu = <div className="divide-y divide-line">
     <div className="pb-3"><h2 className="text-lg font-semibold [overflow-wrap:anywhere]">{email}</h2>{subscription}</div>
@@ -102,7 +115,9 @@ export function AccountMenu({ t, email, closeText, saveText, links, receipts, si
       <button type="submit" data-testid="sign-out" className={row}>{signOut}</button>
     </form>
   </div>;
-  const closeButton = <button type="button" disabled={busy} className={accountQuiet} onClick={close}>{closeText}</button>;
+  // The list refreshes after a saved label; that must not keep the sheet from closing.
+  const locked = busy && !!edit;
+  const closeButton = <button type="button" disabled={locked} className={accountQuiet} onClick={close}>{closeText}</button>;
   return <div className={`relative ml-auto shrink-0 ${root ? "" : "hidden sm:block"}`}>
     <button ref={trigger} type="button" data-testid="account-menu" aria-label={t.openAccount} aria-haspopup="dialog" aria-expanded={view !== null}
       onClick={() => view ? close() : show("menu")} className="flex size-11 items-center justify-center">
@@ -111,9 +126,9 @@ export function AccountMenu({ t, email, closeText, saveText, links, receipts, si
     {view === "menu" && (desktop ? <div ref={panel} role="dialog" aria-label={t.openAccount} data-testid="account-menu-sheet"
       className="absolute right-0 top-[calc(100%+8px)] z-30 max-h-[calc(100dvh-90px)] w-[340px] overflow-y-auto rounded-[14px] border border-line bg-white p-4 shadow-[0_12px_32px_rgb(11_42_59_/_0.16)]">{menu}</div>
       : <Sheet open onClose={close} label={t.openAccount} testId="account-menu-sheet" opener={trigger}>{menu}{closeButton}</Sheet>)}
-    {view === "labels" && <Sheet open onClose={close} label={t.foldersAndTags} testId="labels-sheet" busy={busy} opener={trigger}>
+    {view === "labels" && <Sheet open onClose={close} label={t.foldersAndTags} testId="labels-sheet" busy={locked} opener={trigger}>
       {!edit ? <>
-        <h2 className={accountSheetHeading}>{t.foldersAndTags}</h2>
+        <h2 ref={listTitle} tabIndex={-1} className={`${accountSheetHeading} outline-none!`}>{t.foldersAndTags}</h2>
         <p role="status" data-testid="organization-status" data-state={status ? "saved" : "idle"} className="empty:hidden text-muted">{status}</p>
         {(["folder", "tag"] as const).map(kind => <section key={kind}>
           <div className="flex flex-wrap items-center justify-between gap-1">

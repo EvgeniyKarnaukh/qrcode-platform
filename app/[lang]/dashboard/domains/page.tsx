@@ -21,7 +21,7 @@ export default async function DomainsPage({ searchParams }: PageProps<"/[lang]/d
   const t = await getMessages(messages);
   return <div className="flex flex-col bg-white">
     <div className="min-h-dvh">
-      <Suspense fallback={<><AccountHeader active="domains" /><main className="mx-auto w-full max-w-[824px] px-5 pt-5 sm:px-8 sm:pt-14"><h1 className={accountHeading}>{t.heading}</h1><p className="text-muted">{t.loading}</p></main></>}>
+      <Suspense fallback={<><AccountHeader active="domains" loading /><div className="mx-auto w-full max-w-[824px] px-5 pt-5 sm:px-8 sm:pt-14"><h1 className={accountHeading}>{t.heading}</h1><p className="text-muted">{t.loading}</p></div></>}>
         <Domains searchParams={searchParams} />
       </Suspense>
     </div>

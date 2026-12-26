@@ -34,7 +34,7 @@ export function DesignEditor({
     loadBrandKitOptions(codeId, splitLocale(window.location.pathname).locale)
       .then(result => { if (current) { setOptions(result); setLoadError(false); } })
       .catch(() => { if (current) setLoadError(true); });
-      return () => { current = false; };
+    return () => { current = false; };
   }, [codeId, created]);
 
   // Saving the design returns to the detail screen; applying a kit keeps the designer open.
@@ -55,7 +55,7 @@ export function DesignEditor({
           <h2 className="font-medium">{dashboard.useKit}</h2>
           <a data-testid="brand-kits-manage" href={options!.link} className="text-sm font-medium underline">{kitText.manage}</a>
           {view.kits.length ? <div className="flex flex-wrap gap-2">
-            <label className="min-w-0 flex-1"><span className="sr-only">{kitText.select}</span><select data-testid="brand-kit-select" name="kitId" className={accountField} form="apply-code-kit" required>{view.kits.map(kit => <option key={kit.id} value={kit.id}>{kit.name}</option>)}</select></label>
+            <label className="min-w-0 flex-[1_1_180px]"><span className="sr-only">{kitText.select}</span><select data-testid="brand-kit-select" name="kitId" className={accountField} form="apply-code-kit" required>{view.kits.map(kit => <option key={kit.id} value={kit.id}>{kit.name}</option>)}</select></label>
             <button type="submit" form="apply-code-kit" data-testid="brand-kit-apply" disabled={busy} className={accountQuiet}>{applying ? kitText.saving : kitText.apply}</button>
           </div> : <p className="text-muted">{kitText.empty}</p>}
           {(applied.error || applied.saved) && <p role="status" data-testid="brand-kit-applied" className={applied.error ? "text-alert" : "text-muted"}>{applied.error ? kitText.errors[applied.error] : kitText.applied}</p>}
@@ -63,7 +63,7 @@ export function DesignEditor({
         <div className="flex flex-col gap-2 border-b border-line pb-4">
           <h2 className="font-medium">{dashboard.saveAsKit}</h2>
           {room ? <div className="flex flex-wrap gap-2">
-            <label className="min-w-0 flex-1"><span className="sr-only">{kitText.name}</span><input data-testid="brand-kit-save-name" name="kitName" maxLength={KIT_NAME_MAX} className={accountField} /></label>
+            <label className="min-w-0 flex-[1_1_180px]"><span className="sr-only">{kitText.name}</span><input data-testid="brand-kit-save-name" name="kitName" placeholder={kitText.name} maxLength={KIT_NAME_MAX} className={accountField} /></label>
             <button formAction={createAction} type="submit" data-testid="brand-kit-save" disabled={busy} className={accountQuiet}>{creating ? kitText.saving : kitText.save}</button>
           </div> : <p className="text-muted">{kitText.full}</p>}
           {(created.error || created.saved) && <p role="status" className={created.error ? "text-alert" : "text-muted"}>{created.error ? kitText.errors[created.error] : kitText.saved}</p>}

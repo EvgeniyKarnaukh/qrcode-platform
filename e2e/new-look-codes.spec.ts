@@ -216,7 +216,9 @@ test("new look My codes, code detail, account and sheets", async ({ page, contex
     await capture(viewer, "empty");
     // A foreign code id must never return that code, nor offer any actions.
     await viewer.goto(`/dashboard/codes/${menu.id}`);
-    await expect(viewer.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+    // Next.js adds its own tag to the page's one; none of them may allow indexing.
+    await expect(viewer.locator('meta[name="robots"][content*="noindex"]').first()).toBeAttached();
+    await expect(viewer.locator('meta[name="robots"]:not([content*="noindex"])')).toHaveCount(0);
     await expect(viewer.getByTestId("code-not-found")).toBeVisible();
     await expect(viewer.getByTestId(`code-details-${menu.id}`)).toHaveCount(0);
     await viewer.goto("/dashboard");

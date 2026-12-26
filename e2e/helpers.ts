@@ -194,7 +194,8 @@ export async function closeDialog(page: Page, id: string) {
 }
 
 export async function openAccountMenu(page: Page) {
-  await openSheet(page.getByTestId("account-menu"), page.getByTestId("account-menu-sheet"));
+  // Next.js keeps the page we came from in the document, hidden, with its own header.
+  await openSheet(page.getByTestId("account-menu").filter({ visible: true }), page.getByTestId("account-menu-sheet"));
 }
 
 export async function openCardRow(card: Locator, testId: string) {

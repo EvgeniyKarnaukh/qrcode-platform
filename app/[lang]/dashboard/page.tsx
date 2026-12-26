@@ -37,9 +37,12 @@ export default async function DashboardPage({ searchParams }: PageProps<"/[lang]
   const { dashboardUi: copy } = await getMessages(siteMessages);
   return <div className="flex flex-col bg-white">
     <div className="min-h-dvh">
-      <Suspense fallback={<><AccountHeader active="codes" root /><main className="mx-auto max-w-[900px] px-5 pt-5 sm:px-8 sm:pt-14"><h1 className={accountHeading}>{copy.title}</h1><p>{copy.loading}</p></main></>}>
-        <Codes searchParams={searchParams} />
-      </Suspense>
+      <AccountHeader active="codes" root />
+      <main className="mx-auto w-full max-w-[900px] px-5 pt-5 pb-12 sm:px-8 sm:pt-14 sm:pb-16">
+        <Suspense fallback={<><h1 className={accountHeading}>{copy.title}</h1><p className="mt-4 text-muted">{copy.loading}</p></>}>
+          <Codes searchParams={searchParams} />
+        </Suspense>
+      </main>
     </div>
     <SiteFooter languages />
   </div>;
@@ -54,7 +57,7 @@ async function Codes({ searchParams }: { searchParams: Promise<Record<string, st
   const account = await getAccountContext(user.id, user.email);
   const canCreate = hasPermission(account, "codes.create");
   if (canCreate) await finishCodesPaidWithCredits(account.accountId);
-  if (!hasPermission(account, "codes.read")) return <><AccountHeader active="codes" root /><main role="alert">{team.notAllowed}</main></>;
+  if (!hasPermission(account, "codes.read")) return <p role="alert">{team.notAllowed}</p>;
   const filters = parseCodeFilters(params);
   const clientFilter = isLabelId(params.client) ? params.client : "";
   const filtered = filtersActive(filters) || !!clientFilter;
@@ -106,36 +109,33 @@ async function Codes({ searchParams }: { searchParams: Promise<Record<string, st
     </li>;
   }
   return <>
-    <AccountHeader active="codes" root />
-    <main className="mx-auto w-full max-w-[900px] px-5 pt-5 pb-12 sm:px-8 sm:pt-14 sm:pb-16">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className={accountHeading}>{copy.title}</h1>
-        {!empty && newCode()}
+    <div className="flex flex-wrap items-center justify-between gap-3">
+      <h1 className={accountHeading}>{copy.title}</h1>
+      {!empty && newCode()}
+    </div>
+    {account.isOwner && <Suspense><PaymentWarning userId={user.id} /></Suspense>}
+    {!empty ? <>
+      <div className="mt-4">
+        <ListControls key={account.accountId} filters={filters} labels={labels} href={to("/dashboard")} t={t} close={copy.close}
+          clientFilter={clientsIncluded || clientFilter || clients.length ? { value: clientFilter, clients, label: team.clientLabel, all: team.allClients } : undefined}
+          count={{ value: filtered ? codes.length : visible.length, text: filtered ? codes.length ? plural(locale, codes.length, t.found) : t.noResults : plural(locale, visible.length, t.codeCount) }}
+          credits={balance > 0 || !account.isOwner ? { value: balance, text: plural(locale, balance, t.creditsLeft) } : undefined} />
+        {!account.isOwner && <p className="mt-2 text-[15px] text-muted [overflow-wrap:anywhere]">{format(t.inAccount, { email: accountEmail })}</p>}
       </div>
-      {account.isOwner && <Suspense><PaymentWarning userId={user.id} /></Suspense>}
-      {!empty ? <>
-        <div className="mt-4">
-          <ListControls key={account.accountId} filters={filters} labels={labels} href={to("/dashboard")} t={t} close={copy.close}
-            clientFilter={clientsIncluded || clientFilter || clients.length ? { value: clientFilter, clients, label: team.clientLabel, all: team.allClients } : undefined}
-            count={{ value: filtered ? codes.length : visible.length, text: filtered ? codes.length ? plural(locale, codes.length, t.found) : t.noResults : plural(locale, visible.length, t.codeCount) }}
-            credits={balance > 0 || !account.isOwner ? { value: balance, text: plural(locale, balance, t.creditsLeft) } : undefined} />
-          {!account.isOwner && <p className="mt-2 text-[15px] text-muted [overflow-wrap:anywhere]">{format(t.inAccount, { email: accountEmail })}</p>}
-        </div>
-        <ul className="mt-5 divide-line">{visible.map(row)}</ul>
-        {!!archived.length && <details open={filtered || undefined} className="group/row border-t border-line">
-          <summary className="flex min-h-[52px] cursor-pointer list-none items-center justify-between gap-2 font-medium [&::-webkit-details-marker]:hidden">
-            {format(copy.archived, { count: archived.length })}<Icon name="chevron-down" className="text-muted group-open/row:rotate-180" />
-          </summary><ul>{archived.map(row)}</ul>
-        </details>}
-      </> : <div className="mx-auto mt-16 flex max-w-lg flex-col items-center gap-4 text-center">
-        {!account.isOwner && <p className="text-muted [overflow-wrap:anywhere]">{format(t.inAccount, { email: accountEmail })}</p>}
-        {balance > 0 || !account.isOwner ? <span data-testid="credits-balance" data-balance={balance} className="text-muted">{plural(locale, balance, t.creditsLeft)}</span> : null}
-        {account.isOwner || canCreate ? <>
-          <span aria-hidden="true" className="[&>svg]:size-24 sm:[&>svg]:size-28"><LogoMark /></span>
-          <h2 className="font-display text-[40px] font-semibold leading-tight sm:text-[52px]">{t.emptyTitle}</h2><p className="text-muted">{t.emptyText}</p>{newCode(true)}
-        </> : <p>{format(copy.empty, { email: accountEmail })}</p>}
-      </div>}
-    </main>
+      {!!visible.length && <ul className="mt-5 border-b border-line">{visible.map(row)}</ul>}
+      {!!archived.length && <details open={filtered || undefined} className="group/row border-b border-line">
+        <summary className="flex min-h-[52px] cursor-pointer list-none items-center justify-between gap-2 font-medium [&::-webkit-details-marker]:hidden">
+          {format(copy.archived, { count: archived.length })}<Icon name="chevron-down" className="text-muted group-open/row:rotate-180" />
+        </summary><ul>{archived.map(row)}</ul>
+      </details>}
+    </> : <div className="mx-auto mt-16 flex max-w-lg flex-col items-center gap-4 text-center">
+      {!account.isOwner && <p className="text-muted [overflow-wrap:anywhere]">{format(t.inAccount, { email: accountEmail })}</p>}
+      {balance > 0 || !account.isOwner ? <span data-testid="credits-balance" data-balance={balance} className="text-muted">{plural(locale, balance, t.creditsLeft)}</span> : null}
+      {account.isOwner || canCreate ? <>
+        <span aria-hidden="true" className="[&>svg]:size-24 sm:[&>svg]:size-28"><LogoMark /></span>
+        <h2 className="font-display text-[40px] font-semibold leading-tight sm:text-[52px]">{t.emptyTitle}</h2><p className="text-muted">{t.emptyText}</p>{newCode(true)}
+      </> : <p>{format(copy.empty, { email: accountEmail })}</p>}
+    </div>}
   </>;
 }
 

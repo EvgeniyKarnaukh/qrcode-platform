@@ -35,7 +35,7 @@ export default async function CodePage({ params, searchParams }: PageProps<"/[la
   const { dashboardUi: t } = await getMessages(siteCopy);
   return <div className="flex flex-col bg-white">
     <div className="min-h-dvh">
-      <Suspense fallback={<main className="mx-auto max-w-[900px] px-5 pt-5"><p>{t.loading}</p></main>}>
+      <Suspense fallback={<><AccountHeader active="codes" loading /><div className="mx-auto max-w-[900px] px-5 pt-5 sm:px-8 sm:pt-10"><p className="text-muted">{t.loading}</p></div></>}>
         <Detail params={params} searchParams={searchParams} />
       </Suspense>
     </div>
