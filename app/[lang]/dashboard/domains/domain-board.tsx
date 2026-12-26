@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, useTransition, type FormEvent, type RefObject, type ReactNode } from "react";
 import { Icon } from "@/app/_components/icon";
-import { accountDanger, accountField, accountHeading, accountPrimary, accountQuiet, accountSheetHeading } from "@/app/_components/chrome-classes";
+import { accountDanger, accountField, accountHeading, accountPair, accountPrimary, accountQuiet, accountSheetHeading } from "@/app/_components/chrome-classes";
 import { Sheet } from "@/app/_components/account/sheet";
 import type { DomainsMessages as Copy } from "@/messages/domains";
 import type { CustomDomain } from "@/modules/domains";
@@ -11,7 +11,6 @@ import { createMatrix, matrixToPath, QUIET_ZONE } from "@/modules/qr-render";
 import { addDomainAction, checkDomainAction, removeDomainAction, setForAllAction, type DomainState } from "./actions";
 
 const quietAction = "min-h-11 cursor-pointer py-2 text-[15px] font-medium text-muted hover:text-ink disabled:opacity-50";
-const pair = "grid grid-cols-2 gap-2.5 [&>button]:min-w-0 [&>button]:px-3 [&>button]:[overflow-wrap:anywhere]";
 
 function useDomainAction(t: Copy) {
   const [busy, transition] = useTransition();
@@ -57,7 +56,7 @@ function DomainInput({ t, closeText, opener, onClose }: {
       </div>
       {!onClose && <button data-testid="domain-add" data-account-main-button disabled={busy} className={`${accountPrimary} min-h-14`}>{busy ? t.adding : t.connect}</button>}
     </div>
-    {onClose && <div className={pair}>
+    {onClose && <div className={accountPair}>
       <button data-testid="domain-add" disabled={busy} className={accountPrimary}>{busy ? t.adding : t.connect}</button>
       <button type="button" disabled={busy} className={accountQuiet} onClick={onClose}>{closeText}</button>
     </div>}
@@ -139,7 +138,7 @@ function DisconnectSheet({ domain, t, opener, close }: { domain: CustomDomain; t
     <h2 className={accountSheetHeading}>{title}</h2>
     {domain.status !== "waiting_dns" && <p className="text-muted">{t.removeText}</p>}
     <p role="alert" data-testid="domain-remove-status" className="text-alert empty:hidden">{error}</p>
-    <div className={pair}>
+    <div className={accountPair}>
       <button type="button" data-testid="domain-remove" disabled={busy} className={accountDanger} onClick={() => run(() => removeDomainAction(domain.id), close)}>{t.remove}</button>
       <button type="button" data-sheet-focus data-testid="domain-remove-keep" disabled={busy} className={accountQuiet} onClick={close}>{t.keep}</button>
     </div>

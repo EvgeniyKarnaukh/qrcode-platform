@@ -4,8 +4,15 @@ import { localDb, openSheet, signInBuyer, uniqueEmail } from "./helpers";
 
 /** The question is open: it fits the screen, passes axe, and "keep" changes nothing. */
 async function checkQuestion(page: Page, info: TestInfo, testId: string, name: string) {
-  const opener = page.getByTestId(testId === "remove-member" ? "member-menu" : testId);
-  if (testId === "remove-member") await openSheet(opener, page.getByTestId("member-menu-panel"));
+  const menus: Record<string, [string, string]> = {
+    "remove-member": ["member-menu", "member-menu-panel"],
+    "brand-kit-delete": ["brand-kit-open", "brand-kit-sheet"],
+    "api-key-revoke": ["api-key-menu", "api-key-menu-panel"],
+    "webhook-remove": ["webhook-menu", "webhook-menu-panel"],
+  };
+  const [trigger, panel] = menus[testId];
+  const opener = page.getByTestId(trigger);
+  await openSheet(opener, page.getByTestId(panel));
   await openSheet(page.getByTestId(testId), page.getByTestId(`${testId}-question`));
   await expect(page.getByTestId(`${testId}-question`)).toBeVisible();
   await expect(page.getByTestId(`${testId}-keep`)).toBeFocused();
@@ -46,22 +53,31 @@ test("deleting in the account asks first, and only yes deletes", async ({ page, 
   await expect(page.getByTestId("team-member")).toHaveCount(0);
 
   await page.goto("/dashboard/brand-kits");
+  await page.getByTestId("brand-kit-new").click();
   await page.getByTestId("brand-kit-name").fill("Example colours");
   await page.getByTestId("brand-kit-create").click();
   await checkQuestion(page, info, "brand-kit-delete", "brand-kit");
   await expect(page.getByTestId("brand-kit-row")).toHaveCount(1);
 
   await page.goto("/dashboard/api");
+  await openSheet(page.getByTestId("open-new-key"), page.getByTestId("new-key-sheet"));
   await page.getByTestId("api-key-name").fill("Example integration");
   await page.getByTestId("api-key-create").click();
+  await page.getByTestId("secret-saved").click();
   await checkQuestion(page, info, "api-key-revoke", "api-key");
-  await page.locator("#webhook-url").fill("https://example.com/ltqr-webhook");
-  await page.locator("form", { has: page.locator("#webhook-url") }).locator("button[type=submit]").click();
+  await openSheet(page.getByTestId("open-new-webhook"), page.getByTestId("new-webhook-sheet"));
+  await page.getByTestId("webhook-url").fill("https://example.com/ltqr-webhook");
+  await page.getByTestId("webhook-create").click();
+  await page.getByTestId("secret-saved").click();
   await checkQuestion(page, info, "webhook-remove", "webhook");
-  await page.getByTestId("webhook-remove").click();
+  await openSheet(page.getByTestId("webhook-menu"), page.getByTestId("webhook-menu-panel"));
+  await openSheet(page.getByTestId("webhook-remove"), page.getByTestId("webhook-remove-question"));
   await page.getByTestId("webhook-remove-yes").click();
   await expect(page.getByTestId("webhook-remove")).toHaveCount(0);
-  await page.getByTestId("api-key-revoke").click();
+  await expect(page.getByTestId("webhook-row")).toHaveCount(0);
+  await openSheet(page.getByTestId("api-key-menu"), page.getByTestId("api-key-menu-panel"));
+  await openSheet(page.getByTestId("api-key-revoke"), page.getByTestId("api-key-revoke-question"));
   await page.getByTestId("api-key-revoke-yes").click();
   await expect(page.getByTestId("api-key-revoke")).toHaveCount(0);
+  await expect(page.getByTestId("api-key-row")).toHaveCount(0);
 });

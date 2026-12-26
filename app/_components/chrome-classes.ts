@@ -22,3 +22,6 @@ export const accountDanger = `${accountButton} bg-alert text-white hover:bg-[#87
 export const accountHeading = "font-display text-[36px] font-semibold leading-[1.08] tracking-[-.02em] [overflow-wrap:anywhere] sm:text-[40px]";
 export const accountSheetHeading = "font-display text-[25px] font-semibold leading-[1.08] tracking-[-.02em] [overflow-wrap:anywhere]";
 export const accountField = "h-14 w-full min-w-0 rounded-control border-[1.5px] border-line-strong bg-white px-4 text-[17px] text-ink placeholder:text-muted";
+
+/** The two buttons at the end of a sheet, side by side; long words wrap. */
+export const accountPair = "grid grid-cols-2 gap-2.5 [&>button]:min-w-0 [&>button]:px-3 [&>button]:[overflow-wrap:anywhere]";

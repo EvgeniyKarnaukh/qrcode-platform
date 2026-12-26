@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRef, useState, useTransition, type FormEvent, type ReactNode, type RefObject } from "react";
 import { Icon } from "@/app/_components/icon";
-import { accountField, accountHeading, accountPrimary, accountQuiet, accountSheetHeading } from "@/app/_components/chrome-classes";
+import { accountField, accountHeading, accountPair, accountPrimary, accountQuiet, accountSheetHeading } from "@/app/_components/chrome-classes";
 import { Sheet, restoreAccountFocus } from "@/app/_components/account/sheet";
 import { RowMenu, type RowMenuAction } from "@/app/_components/account/row-menu";
 import { format, formatNumber, href, plural, type Locale } from "@/modules/i18n";
@@ -13,7 +13,6 @@ import type { DashboardTeamMessages as Copy } from "@/messages/dashboard-team";
 import { createClientAction, updateClientAction, setClientArchivedAction, type WorkspaceActionState } from "../workspace-actions";
 
 const tints = ["#ddf3ef", "#ffe3db", "#e3e9fb", "#fdf0cf", "#f0e4f7"];
-const pair = "grid grid-cols-2 gap-2.5 [&>button]:min-w-0 [&>button]:px-3 [&>button]:[overflow-wrap:anywhere]";
 
 function useClientAction(failedText: string) {
   const [busy, startTransition] = useTransition();
@@ -61,7 +60,7 @@ function ClientSheet({ client, t, closeText, opener, onClose, onSaved, failedTex
         <input data-testid="client-email" type="email" name="contactEmail" maxLength={254} className={accountField} value={email} onChange={event => setEmail(event.target.value)} />
       </label>
       {error && <p role="alert" data-testid="client-sheet-error" className="text-alert">{error}</p>}
-      <div className={pair}>
+      <div className={accountPair}>
         <button data-testid={client ? "rename-client" : "create-client"} disabled={busy} className={accountPrimary}>{client ? t.save : t.addClient}</button>
         <button type="button" disabled={busy} className={accountQuiet} onClick={onClose}>{closeText}</button>
       </div>

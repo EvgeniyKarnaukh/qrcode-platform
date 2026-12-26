@@ -15,10 +15,10 @@ const isDesktop = () => window.matchMedia(desktopQuery).matches;
 
 export type RowMenuAction = { label: string; testId: string; danger?: boolean; run: () => void };
 
-export function RowMenu({ open, onOpen, onClose, label, name, subtitle, actions, closeText, testId, busy = false, error }: {
+export function RowMenu({ open, onOpen, onClose, label, name, subtitle, actions, closeText, testId, busy = false, error, desktopSubtitle }: {
   open: boolean; onOpen: (button: HTMLButtonElement) => void; onClose: () => void;
   label: string; name: string; subtitle: ReactNode; actions: RowMenuAction[];
-  closeText: string; testId: string; busy?: boolean; error?: string;
+  closeText: string; testId: string; busy?: boolean; error?: string; desktopSubtitle?: ReactNode;
 }) {
   const desktop = useSyncExternalStore(subscribe, isDesktop, () => false);
   const button = useRef<HTMLButtonElement>(null);
@@ -30,8 +30,11 @@ export function RowMenu({ open, onOpen, onClose, label, name, subtitle, actions,
     const node = panel.current;
     const trigger = button.current;
     if (!open || !desktop || !node || !trigger) return;
-    // Keep the last row's menu inside the viewport if there is less room below than above.
-    if (node.getBoundingClientRect().bottom > window.innerHeight &&
+    // Open upwards when the end of the menu is off the screen or under something fixed, such as the
+    // cookie bar, and there is room above.
+    const box = node.getBoundingClientRect();
+    const last = document.elementFromPoint(box.left + box.width / 2, box.bottom - 8);
+    if (!(last && node.contains(last)) &&
         trigger.getBoundingClientRect().top > node.offsetHeight) {
       node.style.top = "auto";
       node.style.bottom = "calc(100% + 4px)";
@@ -80,7 +83,7 @@ export function RowMenu({ open, onOpen, onClose, label, name, subtitle, actions,
     {open && (desktop
       ? <div role="dialog" aria-label={label} ref={panel} data-testid={`${testId}-panel`}
           className="absolute right-0 top-[calc(100%+4px)] z-20 w-[230px] rounded-[14px] border border-line bg-white px-3.5 py-1.5 shadow-[0_12px_32px_rgb(11_42_59_/_0.16)]">
-          {feedback}{items}
+          {desktopSubtitle && <div className="border-b border-line py-2 text-sm text-muted [overflow-wrap:anywhere]">{desktopSubtitle}</div>}{feedback}{items}
         </div>
       : <Sheet open onClose={onClose} label={label} testId={`${testId}-panel`} busy={busy} opener={button}>
           <div className="[overflow-wrap:anywhere]">
