@@ -96,6 +96,11 @@ test("Business can create, apply and manage a kit, compare scans and export hist
   await expect(page.getByTestId("brand-kit-usage")).toContainText("3 of 3");
   await expect(page.getByTestId("brand-kit-limit")).toBeVisible();
   await page.getByTestId("brand-kit-row").first().getByTestId("brand-kit-delete").click();
+  // One tap only asks; nothing is deleted before the yes.
+  await page.getByTestId("brand-kit-delete-keep").click();
+  await expect(page.getByTestId("brand-kit-usage")).toContainText("3 of 3");
+  await page.getByTestId("brand-kit-row").first().getByTestId("brand-kit-delete").click();
+  await page.getByTestId("brand-kit-delete-yes").click();
   await expect(page.getByTestId("brand-kit-usage")).toContainText("2 of 3");
 
   const today = new Date().toISOString().slice(0, 10);

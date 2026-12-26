@@ -226,6 +226,12 @@ test("Agency manages clients, invites a viewer and enforces the selected account
     await viewer.goto("/dashboard/clients");
     await expect(viewer.getByTestId("create-client-form")).toHaveCount(0);
     await member.getByTestId("remove-member").click();
+    // One tap only asks; the member stays until the person says yes.
+    await expect(member.getByTestId("remove-member-keep")).toBeFocused();
+    await member.getByTestId("remove-member-keep").click();
+    await expect(member.getByTestId("remove-member")).toBeFocused();
+    await member.getByTestId("remove-member").click();
+    await member.getByTestId("remove-member-yes").click();
     await expect(member).toHaveCount(0);
     await viewer.goto("/dashboard");
     await expect(sharedCard).toHaveCount(0);

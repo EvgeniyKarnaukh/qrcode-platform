@@ -1,5 +1,6 @@
 "use client";
 import { useActionState } from "react";
+import { ConfirmAction } from "../confirm-action";
 import { buttonPrimary, buttonSecondary, inputClass } from "@/app/_components/chrome-classes";
 import { CodeStyleField } from "@/app/_components/style/code-style-field";
 import { StyledPicture } from "@/app/_components/style/styled-code";
@@ -37,7 +38,7 @@ export function KitRow({ kit, t, editable }: { kit: BrandKit; t: BrandKitMessage
         <button data-testid="brand-kit-rename" disabled={renaming || deleting} className={buttonSecondary}>{t.rename}</button>
       </form>
       <Status state={renameState} t={t} success={t.renamed} />
-      <form action={deleteAction}><button data-testid="brand-kit-delete" disabled={renaming || deleting} className={buttonSecondary}>{t.delete}</button></form>
+      <form action={deleteAction}><ConfirmAction testId="brand-kit-delete" label={t.delete} question={t.deleteQuestion} yes={t.deleteYes} keep={t.keep} busy={renaming || deleting} /></form>
       <Status state={deleteState} t={t} success={t.deleted} />
     </> : null}
   </li>;
