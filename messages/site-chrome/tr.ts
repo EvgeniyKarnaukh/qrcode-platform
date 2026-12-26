@@ -1,4 +1,5 @@
 const tr = {
+  close: "Kapat",
   language: "Dil",
   main: "Ana menü",
   about: "Hakkımızda",

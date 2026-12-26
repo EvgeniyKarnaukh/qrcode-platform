@@ -1,0 +1,64 @@
+import Link from "next/link";
+import { Suspense } from "react";
+import { LogoMark } from "../site-chrome";
+import { Icon } from "../icon";
+import { site } from "@/app/_lib/site";
+import { getCurrentUser } from "@/modules/auth/server";
+import { getAccountContext, hasPermission } from "@/modules/workspaces/server";
+import { customDomainsEnabled } from "@/modules/domains/server";
+import { getMessages, getHref } from "@/modules/i18n/server";
+import siteCopy from "@/messages/site";
+import teamCopy from "@/messages/dashboard-team";
+import domainCopy from "@/messages/domains";
+import kitCopy from "@/messages/brand-kits";
+
+type Tab = "codes" | "clients" | "team" | "domains" | "kits" | "api";
+type TabLink = { id: Tab; text: string; href: string };
+const tabHeight = "h-16";
+
+/** The signed-in sections share navigation, but the phone only shows the parent. */
+export async function AccountHeader({ active, parent = "codes" }: { active?: Tab; parent?: Tab | { text: string; href: string } }) {
+  const [to, s, t, d, k] = await Promise.all([
+    getHref(), getMessages(siteCopy), getMessages(teamCopy), getMessages(domainCopy), getMessages(kitCopy),
+  ]);
+  const tabs: TabLink[] = [
+    { id: "codes", text: s.dashboardUi.title, href: to("/dashboard") },
+    { id: "clients", text: t.clients, href: to("/dashboard/clients") },
+    { id: "team", text: t.team, href: to("/dashboard/team") },
+    { id: "domains", text: d.nav, href: to("/dashboard/domains") },
+    { id: "kits", text: k.heading, href: to("/dashboard/brand-kits") },
+    { id: "api", text: "API", href: to("/dashboard/api") },
+  ];
+  const back = typeof parent === "string" ? tabs.find(tab => tab.id === parent)! : parent;
+  const logo = <Link href={to("/")} aria-label={site.brandName} prefetch={false}
+    className="inline-flex size-11 shrink-0 items-center justify-center sm:[&>svg]:size-[34px]"><LogoMark /></Link>;
+  return <header className="bg-white">
+    <div className="flex h-[60px] items-center justify-between pl-3 pr-4 sm:hidden">
+      <Link href={back.href} className="inline-flex min-h-11 items-center gap-1 pr-2 font-medium text-muted no-underline hover:text-ink">
+        <Icon name="chevron-left" className="size-[22px]" />{back.text}
+      </Link>
+      {logo}
+    </div>
+    <div className="hidden items-center gap-5 border-b border-line px-6 sm:flex lg:gap-7 lg:px-8">
+      {logo}
+      <Suspense fallback={<div aria-hidden="true" className={tabHeight} />}>
+        <AccountTabs tabs={tabs} active={active} label={t.account} />
+      </Suspense>
+    </div>
+  </header>;
+}
+
+async function AccountTabs({ tabs, active, label }: { tabs: TabLink[]; active?: Tab; label: string }) {
+  const user = await getCurrentUser();
+  const account = user ? await getAccountContext(user.id, user.email) : null;
+  const visible = tabs.filter(({ id }) =>
+    (id !== "domains" || customDomainsEnabled()) &&
+    (id !== "api" || (account && hasPermission(account, "api.manage"))));
+  return <nav aria-label={label} data-testid="account-nav" className={`flex min-w-0 items-center ${tabHeight}`}>
+    {visible.map(tab => <Link key={tab.id} href={tab.href} data-testid={`account-tab-${tab.id}`}
+      aria-current={tab.id === active ? "page" : undefined}
+      className={`inline-flex h-16 items-center px-2 text-center text-[15px] leading-tight no-underline lg:px-3.5 ${tab.id === active ? "font-semibold text-ink shadow-[inset_0_-2px_0_var(--color-ink)]" : "font-medium text-muted hover:text-ink"}`}>
+      {tab.text}
+    </Link>)}
+  </nav>;
+}

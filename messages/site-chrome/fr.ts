@@ -1,4 +1,5 @@
 const fr = {
+  "close": "Fermer",
   "language": "Langue",
   "main": "Navigation principale",
   "about": "À propos",

@@ -74,7 +74,7 @@ function FooterGroup({ title, wide = false, children }: { title: string; wide?: 
   );
 }
 
-export async function SiteFooter({ tagline }: { tagline?: string }) {
+export async function SiteFooter({ tagline, languages = false }: { tagline?: string; languages?: boolean }) {
   const [locale, t, report, consent, faq, api, codex] = await Promise.all([
     getLocale(),
     getMessages(chromeMessages),
@@ -131,6 +131,7 @@ export async function SiteFooter({ tagline }: { tagline?: string }) {
             © {site.copyrightYear} {legal.name}. {t.footer.trademark}{" "}
             <a href="/licenses.txt" data-testid="footer-licences" className={textLinkClass}>{t.footer.licences}</a>
           </p>
+          {languages && <div className="pt-2"><LanguageSwitcher locale={locale} label={t.language} options={languageOptions} /></div>}
         </div>
       </div>
     </footer>

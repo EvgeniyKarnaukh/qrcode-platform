@@ -5,14 +5,13 @@ import { CompactRow } from "../compact-row";
 import { useActionState } from "react";
 import { useRouter } from "next/navigation";
 import { format } from "@/modules/i18n";
-import type { AccountChoice, Client, OpenTransfer, TeamMember } from "@/modules/workspaces/server";
-import { MEMBER_ROLES, CLIENT_NAME_MAX } from "@/modules/workspaces";
-import { ConfirmAction } from "../confirm-action";
+import type { AccountChoice, Client, OpenTransfer } from "@/modules/workspaces/server";
+import { CLIENT_NAME_MAX } from "@/modules/workspaces";
 import type { DashboardTeamMessages as Copy } from "@/messages/dashboard-team";
 import type { WorkspacesMessages } from "@/messages/workspaces";
 import { buttonPrimary, buttonSecondary, inputClass } from "@/app/_components/chrome-classes";
 import {
-  switchAccountAction, inviteMemberAction, changeMemberRoleAction, removeMemberAction,
+  switchAccountAction,
   createClientAction, updateClientAction, setClientArchivedAction, assignCodeToClientAction,
   startTransferAction, cancelTransferAction, type WorkspaceActionState,
 } from "../workspace-actions";
@@ -42,50 +41,6 @@ export function AccountSwitcher({ accounts, current, href, t, roles }: { account
       {state.error && <Feedback state={state} t={t} />}
     </form>
   );
-}
-
-function RoleSelect({ roles, value = "viewer" }: { roles: Roles; value?: TeamMember["role"] }) {
-  return <select name="role" data-testid="member-role-select" defaultValue={value} className={inputClass}>
-    {MEMBER_ROLES.map(role => <option key={role} value={role}>{roles[role]}</option>)}
-  </select>;
-}
-
-export function InviteForm({ t, roles }: { t: Copy; roles: Roles }) {
-  const [state, action, pending] = useActionState(inviteMemberAction, {});
-  return <form data-testid="invite-member-form" action={action} className="flex flex-col gap-3 rounded-card border border-line bg-surface p-5">
-    <label className="flex flex-col gap-1 text-sm font-medium">{t.email}
-      <input data-testid="invite-member-email" name="email" type="email" required maxLength={254} className={inputClass} />
-    </label>
-    <label className="flex flex-col gap-1 text-sm font-medium">{t.role}<RoleSelect roles={roles} /></label>
-    <button data-testid="invite-member" type="submit" disabled={pending} className={buttonPrimary}>{t.invite}</button>
-    <Feedback state={state} t={t} />
-  </form>;
-}
-
-export function MemberControls({ member, t, roles }: { member: TeamMember; t: Copy; roles: Roles }) {
-  const [roleState, changeRole, changing] = useActionState(async (_: WorkspaceActionState, form: FormData) =>
-    changeMemberRoleAction(member.id, String(form.get("role") ?? "")), {});
-  const [removeState, remove, removing] = useActionState(async () => removeMemberAction(member.id), {});
-  const [resendState, resend, resending] = useActionState(inviteMemberAction, {});
-  const busy = changing || removing || resending;
-  return <div className="flex flex-col gap-2">
-    {member.state === "joined" ? <form action={changeRole} className="flex flex-wrap items-end gap-2">
-      <label className="flex min-w-48 flex-1 flex-col gap-1 text-sm font-medium">{t.role}<RoleSelect roles={roles} value={member.role} /></label>
-      <button data-testid="change-member-role" type="submit" disabled={busy} className={buttonSecondary}>{t.changeRole}</button>
-      <Feedback state={roleState} t={t} />
-    </form> : <form action={resend} className="flex flex-wrap items-end gap-2">
-      <input type="hidden" name="email" value={member.email} />
-      <label className="flex min-w-48 flex-1 flex-col gap-1 text-sm font-medium">{t.role}<RoleSelect roles={roles} value={member.role} /></label>
-      <button data-testid="resend-member-invite" type="submit" disabled={busy} className={buttonSecondary}>{t.resend}</button>
-      <Feedback state={resendState} t={t} />
-    </form>}
-    <form action={remove} className="flex flex-wrap items-center gap-2">
-      <ConfirmAction testId="remove-member" label={t.remove} busy={busy} keep={t.keep}
-        question={member.state === "joined" ? t.removeQuestion : t.cancelInviteQuestion}
-        yes={member.state === "joined" ? t.removeYes : t.cancelInviteYes} />
-      <Feedback state={removeState} t={t} />
-    </form>
-  </div>;
 }
 
 export function ClientForm({ client, t }: { client?: Client; t: Copy }) {

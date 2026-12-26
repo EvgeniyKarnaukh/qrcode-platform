@@ -5,6 +5,7 @@
    name and is now the deep teal of the tortoise. */
 @theme inline {
   --color-ground: #f6fbfa;
+  --color-quiet: #eef5f4;
   --color-surface: #ffffff;
   --color-ink: #0b2a3b;
   --color-ink-soft: #2c4857;
@@ -108,4 +109,27 @@ body {
 
 @keyframes turtle-confetti {
   from { opacity: 0; transform: translateY(80px) scale(0.2); }
+}
+
+
+/* Account sheets: native modal focus/inertness, with a bottom sheet on phones. */
+.account-sheet::backdrop {
+  background: rgb(11 42 59 / .38);
+}
+
+@media (width < 640px) {
+  html:has(.account-sheet[open]) {
+    overflow: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (width < 640px) {
+  .account-sheet[open] {
+    animation: account-sheet-in 180ms ease-out;
+  }
+}
+
+@keyframes account-sheet-in {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
 }

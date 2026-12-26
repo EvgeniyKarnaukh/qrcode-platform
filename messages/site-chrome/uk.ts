@@ -1,4 +1,5 @@
 const uk = {
+  close: "Закрити",
   language: "Мова",
   main: "Головне меню",
   about: "Про нас",
