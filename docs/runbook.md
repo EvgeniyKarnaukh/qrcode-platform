@@ -126,3 +126,10 @@ fix, what prevents a repeat. If a paid code failed for over 5 working days, the 
   `CRON_SECRET`: change it in Vercel and GitHub, redeploy the site, then run Actions → "Deploy redirect
   and scan workers" → production (its "Set cron secret" step gives the Worker the new value).
 - Accounts: Cloudflare, Vercel, Supabase, Stripe, Resend, GitHub belong to the founder; 2FA on all.
+
+## Where the site's server code runs
+
+Vercel Functions run in Dublin (`"regions": ["dub1"]` in `vercel.json`), next to the Supabase database in
+Ireland (eu-west-1). Before 26 Dec 2026 they ran in Washington: one read took 114 ms at best and about
+220 ms usually, against under 1 ms inside the database, and an account page needs up to six reads in a row.
+Create the production database in eu-west-1 too, or move both together.

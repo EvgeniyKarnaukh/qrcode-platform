@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
 import { getCurrentUser } from "@/modules/auth/server";
@@ -16,7 +15,6 @@ import { inputFromHosted } from "@/app/_lib/hosted-input";
 import { seoMetadata } from "@/app/_lib/seo";
 import { AccountHeader } from "@/app/_components/account/account-header";
 import { SiteFooter } from "@/app/_components/site-chrome";
-import { Icon } from "@/app/_components/icon";
 import { accountHeading } from "@/app/_components/chrome-classes";
 import siteCopy from "@/messages/site";
 import dashboardCopy from "@/messages/dashboard";
@@ -27,6 +25,7 @@ import analyticsCopy from "@/messages/analytics";
 import kitCopy from "@/messages/brand-kits";
 import styleCopy from "@/messages/code-style";
 import { CodeDetail } from "./code-detail";
+import { CodeBack, CodeScreen } from "./code-screen";
 import { DesignEditor } from "../../design-editor";
 
 export function generateMetadata() { return seoMetadata("/dashboard/codes/[id]"); }
@@ -73,22 +72,21 @@ async function Detail({ params, searchParams }: Pick<PageProps<"/[lang]/dashboar
   const parts = shortLinkPartsFor(origin, code);
   const working = code.status === "active" || code.status === "archived";
   const editable = hasPermission(account, "codes.edit") && working;
-  const designing = query.design === "1" && editable;
   const transfer = transfers.find(x => x.codeId === id);
   const clientOptions = clients.ok ? clients.clients.map(({ id, name, archived }) => ({ id, name, archived })) : [];
   const client = clientOptions.find(c => c.id === code.clientId);
   const hosted = code.contentType === "url" ? null : hostedContentFor(code.contentType, code.destination);
   const name = code.name ?? code.slug;
-  const parent = designing ? { text: name, href: codeHref } : { text: copy.title, href: back };
+  const backTo = { designable: editable, code: { text: name, href: codeHref }, list: { text: copy.title, href: back } };
   return <>
-    <AccountHeader active="codes" parent={parent} />
+    <AccountHeader active="codes" backLink={<CodeBack {...backTo} header />} />
     <main data-testid={`code-details-${id}`} data-code-id={id} data-slug={code.slug} data-status={code.status}
       className="mx-auto w-full max-w-[900px] px-5 pt-4 pb-12 sm:px-8 sm:pt-10 sm:pb-16">
-      <Link href={parent.href} data-testid="code-back" className="mb-3 hidden min-h-11 items-center gap-1 font-medium text-muted no-underline sm:inline-flex"><Icon name="chevron-left" />{parent.text}</Link>
-      {designing ? <>
+      <CodeBack {...backTo} />
+      <CodeScreen designable={editable} designer={<>
         <h1 className={`${accountHeading} mb-6`}>{t.designTitle}</h1>
         <DesignEditor codeId={id} qrText={parts.qrText} style={styles} t={design} dashboard={t} codeHref={codeHref} kitMessages={kitMessages} />
-      </> : <CodeDetail key={id}
+      </>} detail={<CodeDetail key={id}
         code={{ id, slug: code.slug, name: code.name, destination: code.destination, status: code.status, ...parts,
           style: styles, createdAt: code.createdAt, content: hosted ? inputFromHosted(hosted) : undefined,
           scans: { label: code.analyticsEnabled ? plural(locale, stats?.stats.total ?? 0, analytics.compactScanPeriod) : analytics.cardCountingOff,
@@ -99,8 +97,7 @@ async function Detail({ params, searchParams }: Pick<PageProps<"/[lang]/dashboar
         transfer={transfer ? { id: transfer.id, text: format(team.pendingTransfer, { email: transfer.toEmail, date: formatDate(locale, transfer.expiresAt) }) } : undefined}
         transferable={working && hasPermission(account, "codes.transfer") && !transfer}
         editable={editable} copy={copy} t={t} team={team} domains={domains} generator={generator} design={design}
-        pictureAlt={format(copy.codeAlt, { link: parts.link })} designHref={designHref}
-        designSaved={query.designSaved === "1"} />}
+        pictureAlt={format(copy.codeAlt, { link: parts.link })} designHref={designHref} />} />
     </main>
   </>;
 }

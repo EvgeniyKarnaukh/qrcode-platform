@@ -27,9 +27,8 @@ export const getPlans = cache(async (): Promise<Record<PlanId, PlanDefinition>> 
 
 /** What this user may do now. Signed-out visitors and code buyers without a subscription get "free". */
 export const getEntitlements = cache(async (userId: string | null | undefined): Promise<Entitlements> => {
-  const plans = await getPlans();
+  const [plans, subscription] = await Promise.all([getPlans(), userId ? currentSubscriptionFor(userId) : null]);
   if (!userId) return entitlementsFor("free", plans);
-  const subscription = await currentSubscriptionFor(userId);
   return entitlementsFor(planFor(subscription), plans);
 });
 
