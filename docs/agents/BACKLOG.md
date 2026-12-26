@@ -572,7 +572,7 @@ How to read it:
 - C-25 Clients and Own domain (files `clients.md`, `domain.md`, `clients-domain-texts.json`; may touch those two
   routes, their catalogs and e2e; everything else as in C-23) · C-26 Brand kits and API (files `brand-kits.md`, `api.md`, `kits-api-texts.json`; may touch
   those two routes, `app/_components/style/` without any visible change elsewhere, `sheet.tsx`, their catalogs and e2e) · C-27 Many codes, Scans and Receipts (files `many-codes.md`, `scans.md`, `receipts.md`, `bulk-scans-receipts-texts.json`; may touch `dashboard/bulk`, `dashboard/scans`, `dashboard/receipts`, `modules/bulk/server` as `many-codes.md` says, their catalogs and e2e; no change to the printed receipt, billing or analytics logic) ·
-  C-28 After purchase, invitation and transfer pages · C-29 Admin · C-30 My codes, **right after C-26**
+  C-28 After purchase, invitation and transfer pages (files `after-purchase.md`, `after-purchase-texts.json`; its section "Files" says what may be touched) · C-29 Admin · C-30 My codes, **right after C-26**
   (files `codes.md`, `codes-texts.json`; may touch `app/[lang]/dashboard/*.tsx`, the new route `dashboard/codes/[id]`, the read-only function and the
   `revalidatePath` lines named in `codes.md`, `app/_components/account/`, `workspace-controls.tsx`, `domain-forms.tsx`, `app/_lib/seo.ts` (one line), the catalogs of the texts it uses, and e2e).
 - The printed receipt and invoice documents do not change.

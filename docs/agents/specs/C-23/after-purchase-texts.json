@@ -1,0 +1,427 @@
+{
+ "_note": "New keys: code -> messages/site (new object codeDone), pack -> messages/packs (new object packDone), plan -> messages/pricing (new object planDone), invite, transfer and link -> messages/workspaces (new objects inviteScreen, transferScreen, linkScreen). Existing keys keep their text.",
+ "en": {
+  "code": {
+   "ready": "It’s ready",
+   "opens": "It opens {destination}. Change that link any time, the printed code stays the same.",
+   "download": "Download",
+   "pngText": "Picture for screens and printers",
+   "svgText": "For designers and big prints",
+   "pdfText": "Ready to print, choose the size",
+   "openCodes": "Open my codes",
+   "findUnder": "You can find it under {email}. We send a link to sign in, no password."
+  },
+  "pack": {
+   "title": {
+    "one": "{count} code is yours",
+    "other": "{count} codes are yours"
+   },
+   "text": "Use them now or later. They never expire.",
+   "oneByOne": "One by one"
+  },
+  "plan": {
+   "welcome": "Welcome to {plan}",
+   "openAccount": "Open my account"
+  },
+  "invite": {
+   "title": "Join the team",
+   "leadAdmin": "{inviter} invites you to work on their QR codes as an admin.",
+   "leadEditor": "{inviter} invites you to work on their QR codes as an editor.",
+   "leadViewer": "{inviter} invites you to look at their QR codes and scans.",
+   "join": "Join",
+   "joinAs": "You join as {email}",
+   "signIn": "Sign in to join",
+   "joined": "You’re on the team."
+  },
+  "transfer": {
+   "title": "This code can be yours",
+   "lead": "{sender} is giving you “{name}”. You decide where it opens, and it keeps working for life.",
+   "signIn": "Sign in to accept"
+  },
+  "link": {
+   "expired": "This link no longer works"
+  }
+ },
+ "de": {
+  "code": {
+   "ready": "Ihr Code ist fertig",
+   "opens": "Er öffnet {destination}. Sie können diesen Link jederzeit ändern, der gedruckte Code bleibt gleich.",
+   "download": "Herunterladen",
+   "pngText": "Bild für Bildschirm und Drucker",
+   "svgText": "Für Designer und große Drucke",
+   "pdfText": "Druckfertig, Größe wählbar",
+   "openCodes": "Meine Codes öffnen",
+   "findUnder": "Sie finden ihn unter {email}. Wir senden einen Link zum Anmelden, kein Passwort nötig."
+  },
+  "pack": {
+   "title": {
+    "one": "{count} Code gehört Ihnen",
+    "other": "{count} Codes gehören Ihnen"
+   },
+   "text": "Nutzen Sie sie jetzt oder später. Sie verfallen nie.",
+   "oneByOne": "Einzeln erstellen"
+  },
+  "plan": {
+   "welcome": "Willkommen bei {plan}",
+   "openAccount": "Mein Konto öffnen"
+  },
+  "invite": {
+   "title": "Dem Team beitreten",
+   "leadAdmin": "{inviter} lädt Sie ein, als Admin an den QR-Codes des Kontos zu arbeiten.",
+   "leadEditor": "{inviter} lädt Sie ein, die QR-Codes des Kontos zu bearbeiten.",
+   "leadViewer": "{inviter} lädt Sie ein, die QR-Codes und Scans des Kontos anzusehen.",
+   "join": "Beitreten",
+   "joinAs": "Sie treten als {email} bei",
+   "signIn": "Anmelden und beitreten",
+   "joined": "Sie sind im Team."
+  },
+  "transfer": {
+   "title": "Dieser Code kann Ihnen gehören",
+   "lead": "{sender} übergibt Ihnen „{name}“. Sie bestimmen, was er öffnet, und er funktioniert ein Leben lang.",
+   "signIn": "Anmelden und annehmen"
+  },
+  "link": {
+   "expired": "Dieser Link funktioniert nicht mehr"
+  }
+ },
+ "es": {
+  "code": {
+   "ready": "Su código está listo",
+   "opens": "Abre {destination}. Puede cambiar ese enlace cuando quiera, el código impreso sigue igual.",
+   "download": "Descargar",
+   "pngText": "Imagen para pantallas e impresoras",
+   "svgText": "Para diseñadores e impresiones grandes",
+   "pdfText": "Listo para imprimir, elija el tamaño",
+   "openCodes": "Abrir mis códigos",
+   "findUnder": "Lo encontrará en la cuenta {email}. Enviamos un enlace para entrar, sin contraseña."
+  },
+  "pack": {
+   "title": {
+    "one": "{count} código es suyo",
+    "other": "{count} códigos son suyos"
+   },
+   "text": "Úselos ahora o más adelante. No caducan nunca.",
+   "oneByOne": "Uno a uno"
+  },
+  "plan": {
+   "welcome": "Le damos la bienvenida a {plan}",
+   "openAccount": "Abrir mi cuenta"
+  },
+  "invite": {
+   "title": "Únase al equipo",
+   "leadAdmin": "{inviter} le invita a trabajar con sus códigos QR como administrador.",
+   "leadEditor": "{inviter} le invita a editar sus códigos QR.",
+   "leadViewer": "{inviter} le invita a ver sus códigos QR y sus escaneos.",
+   "join": "Unirse",
+   "joinAs": "Se une como {email}",
+   "signIn": "Entrar para unirse",
+   "joined": "Ya forma parte del equipo."
+  },
+  "transfer": {
+   "title": "Este código puede ser suyo",
+   "lead": "{sender} le entrega «{name}». Usted decide qué abre, y funciona de por vida.",
+   "signIn": "Entrar para aceptar"
+  },
+  "link": {
+   "expired": "Este enlace ya no funciona"
+  }
+ },
+ "fr": {
+  "code": {
+   "ready": "Votre code est prêt",
+   "opens": "Il ouvre {destination}. Changez ce lien quand vous voulez, le code imprimé reste le même.",
+   "download": "Télécharger",
+   "pngText": "Image pour écrans et imprimantes",
+   "svgText": "Pour les graphistes et les grands formats",
+   "pdfText": "Prêt à imprimer, choisissez la taille",
+   "openCodes": "Ouvrir mes codes",
+   "findUnder": "Vous le trouverez dans le compte {email}. Nous envoyons un lien de connexion, sans mot de passe."
+  },
+  "pack": {
+   "title": {
+    "one": "{count} code est à vous",
+    "other": "{count} codes sont à vous"
+   },
+   "text": "Utilisez-les maintenant ou plus tard. Ils n’expirent jamais.",
+   "oneByOne": "Un par un"
+  },
+  "plan": {
+   "welcome": "Bienvenue dans {plan}",
+   "openAccount": "Ouvrir mon compte"
+  },
+  "invite": {
+   "title": "Rejoindre l’équipe",
+   "leadAdmin": "{inviter} vous invite à gérer ses codes QR en tant qu’administrateur.",
+   "leadEditor": "{inviter} vous invite à modifier ses codes QR.",
+   "leadViewer": "{inviter} vous invite à consulter ses codes QR et leurs scans.",
+   "join": "Rejoindre",
+   "joinAs": "Vous rejoignez l’équipe avec {email}",
+   "signIn": "Se connecter pour rejoindre",
+   "joined": "Vous faites partie de l’équipe."
+  },
+  "transfer": {
+   "title": "Ce code peut être à vous",
+   "lead": "{sender} vous donne « {name} ». Vous décidez de ce qu’il ouvre, et il fonctionne à vie.",
+   "signIn": "Se connecter pour accepter"
+  },
+  "link": {
+   "expired": "Ce lien ne fonctionne plus"
+  }
+ },
+ "it": {
+  "code": {
+   "ready": "Il tuo codice è pronto",
+   "opens": "Apre {destination}. Puoi cambiare quel link quando vuoi, il codice stampato resta lo stesso.",
+   "download": "Scarica",
+   "pngText": "Immagine per schermi e stampanti",
+   "svgText": "Per grafici e stampe grandi",
+   "pdfText": "Pronto per la stampa, scegli la misura",
+   "openCodes": "Apri i miei codici",
+   "findUnder": "Lo trovi nell’account {email}. Inviamo un link per accedere, senza password."
+  },
+  "pack": {
+   "title": {
+    "one": "{count} codice è tuo",
+    "other": "{count} codici sono tuoi"
+   },
+   "text": "Usali ora o più avanti. Non scadono mai.",
+   "oneByOne": "Uno alla volta"
+  },
+  "plan": {
+   "welcome": "Ti diamo il benvenuto in {plan}",
+   "openAccount": "Apri il mio account"
+  },
+  "invite": {
+   "title": "Entra nel team",
+   "leadAdmin": "{inviter} ti invita a lavorare sui suoi codici QR come amministratore.",
+   "leadEditor": "{inviter} ti invita a modificare i suoi codici QR.",
+   "leadViewer": "{inviter} ti invita a vedere i suoi codici QR e le scansioni.",
+   "join": "Entra",
+   "joinAs": "Entri come {email}",
+   "signIn": "Accedi per entrare",
+   "joined": "Fai parte del team."
+  },
+  "transfer": {
+   "title": "Questo codice può essere tuo",
+   "lead": "{sender} ti cede «{name}». Decidi tu che cosa apre, e funziona per sempre.",
+   "signIn": "Accedi per accettare"
+  },
+  "link": {
+   "expired": "Questo link non funziona più"
+  }
+ },
+ "nl": {
+  "code": {
+   "ready": "Je code is klaar",
+   "opens": "Hij opent {destination}. Je kunt die link altijd wijzigen, de gedrukte code blijft hetzelfde.",
+   "download": "Downloaden",
+   "pngText": "Afbeelding voor scherm en printer",
+   "svgText": "Voor ontwerpers en groot drukwerk",
+   "pdfText": "Klaar om te printen, kies het formaat",
+   "openCodes": "Mijn codes openen",
+   "findUnder": "Je vindt hem in het account {email}. We sturen een link om in te loggen, zonder wachtwoord."
+  },
+  "pack": {
+   "title": {
+    "one": "{count} code is van jou",
+    "other": "{count} codes zijn van jou"
+   },
+   "text": "Gebruik ze nu of later. Ze verlopen nooit.",
+   "oneByOne": "Eén voor één"
+  },
+  "plan": {
+   "welcome": "Welkom bij {plan}",
+   "openAccount": "Mijn account openen"
+  },
+  "invite": {
+   "title": "Kom bij het team",
+   "leadAdmin": "{inviter} nodigt je uit om als beheerder aan hun QR-codes te werken.",
+   "leadEditor": "{inviter} nodigt je uit om hun QR-codes te bewerken.",
+   "leadViewer": "{inviter} nodigt je uit om hun QR-codes en scans te bekijken.",
+   "join": "Deelnemen",
+   "joinAs": "Je doet mee als {email}",
+   "signIn": "Inloggen en deelnemen",
+   "joined": "Je zit in het team."
+  },
+  "transfer": {
+   "title": "Deze code kan van jou zijn",
+   "lead": "{sender} geeft je ‘{name}’. Jij bepaalt wat hij opent, en hij werkt voor altijd.",
+   "signIn": "Inloggen en accepteren"
+  },
+  "link": {
+   "expired": "Deze link werkt niet meer"
+  }
+ },
+ "pl": {
+  "code": {
+   "ready": "Twój kod jest gotowy",
+   "opens": "Otwiera {destination}. Ten link możesz zmienić w każdej chwili, wydrukowany kod pozostaje ten sam.",
+   "download": "Pobierz",
+   "pngText": "Obraz na ekrany i drukarki",
+   "svgText": "Dla projektantów i dużych wydruków",
+   "pdfText": "Gotowy do druku, wybierz rozmiar",
+   "openCodes": "Otwórz moje kody",
+   "findUnder": "Znajdziesz go na koncie {email}. Wysyłamy link do logowania, bez hasła."
+  },
+  "pack": {
+   "title": {
+    "one": "{count} kod jest Twój",
+    "few": "{count} kody są Twoje",
+    "many": "{count} kodów jest Twoich",
+    "other": "{count} kodu jest Twoje"
+   },
+   "text": "Użyj ich teraz lub później. Nigdy nie wygasają.",
+   "oneByOne": "Pojedynczo"
+  },
+  "plan": {
+   "welcome": "Witamy w {plan}",
+   "openAccount": "Otwórz moje konto"
+  },
+  "invite": {
+   "title": "Dołącz do zespołu",
+   "leadAdmin": "{inviter} zaprasza Cię do pracy nad swoimi kodami QR jako administrator.",
+   "leadEditor": "{inviter} zaprasza Cię do edytowania swoich kodów QR.",
+   "leadViewer": "{inviter} zaprasza Cię do przeglądania swoich kodów QR i skanów.",
+   "join": "Dołącz",
+   "joinAs": "Dołączasz jako {email}",
+   "signIn": "Zaloguj się, aby dołączyć",
+   "joined": "Jesteś w zespole."
+  },
+  "transfer": {
+   "title": "Ten kod może być Twój",
+   "lead": "{sender} przekazuje Ci „{name}”. Ty decydujesz, co otwiera, a kod działa na zawsze.",
+   "signIn": "Zaloguj się, aby przyjąć"
+  },
+  "link": {
+   "expired": "Ten link już nie działa"
+  }
+ },
+ "pt": {
+  "code": {
+   "ready": "O seu código está pronto",
+   "opens": "Abre {destination}. Pode alterar esse link quando quiser, o código impresso mantém-se igual.",
+   "download": "Transferir",
+   "pngText": "Imagem para ecrãs e impressoras",
+   "svgText": "Para designers e impressões grandes",
+   "pdfText": "Pronto a imprimir, escolha o tamanho",
+   "openCodes": "Abrir os meus códigos",
+   "findUnder": "Encontra-o na conta {email}. Enviamos um link para entrar, sem palavra-passe."
+  },
+  "pack": {
+   "title": {
+    "one": "{count} código é seu",
+    "other": "{count} códigos são seus"
+   },
+   "text": "Use-os agora ou mais tarde. Nunca expiram.",
+   "oneByOne": "Um a um"
+  },
+  "plan": {
+   "welcome": "Boas-vindas ao {plan}",
+   "openAccount": "Abrir a minha conta"
+  },
+  "invite": {
+   "title": "Junte-se à equipa",
+   "leadAdmin": "{inviter} enviou-lhe um convite para trabalhar nos códigos QR desta conta como administrador.",
+   "leadEditor": "{inviter} enviou-lhe um convite para editar os códigos QR desta conta.",
+   "leadViewer": "{inviter} enviou-lhe um convite para ver os códigos QR e as leituras desta conta.",
+   "join": "Juntar-me",
+   "joinAs": "Junta-se como {email}",
+   "signIn": "Entrar para se juntar",
+   "joined": "Já faz parte da equipa."
+  },
+  "transfer": {
+   "title": "Este código pode ser seu",
+   "lead": "{sender} está a dar-lhe «{name}». É você que decide o que abre, e funciona para sempre.",
+   "signIn": "Entrar para aceitar"
+  },
+  "link": {
+   "expired": "Este link já não funciona"
+  }
+ },
+ "tr": {
+  "code": {
+   "ready": "Kodunuz hazır",
+   "opens": "{destination} adresini açar. Bu bağlantıyı istediğiniz zaman değiştirebilirsiniz, basılı kod aynı kalır.",
+   "download": "İndir",
+   "pngText": "Ekran ve yazıcı için görsel",
+   "svgText": "Tasarımcılar ve büyük baskılar için",
+   "pdfText": "Baskıya hazır, boyutu seçin",
+   "openCodes": "Kodlarımı aç",
+   "findUnder": "{email} hesabında bulabilirsiniz. Giriş için bağlantı göndeririz, şifre gerekmez."
+  },
+  "pack": {
+   "title": {
+    "one": "{count} kod sizin",
+    "other": "{count} kod sizin"
+   },
+   "text": "Şimdi veya daha sonra kullanın. Süreleri hiç dolmaz.",
+   "oneByOne": "Tek tek"
+  },
+  "plan": {
+   "welcome": "{plan} planına hoş geldiniz",
+   "openAccount": "Hesabımı aç"
+  },
+  "invite": {
+   "title": "Ekibe katılın",
+   "leadAdmin": "{inviter} sizi QR kodları üzerinde yönetici olarak çalışmaya davet ediyor.",
+   "leadEditor": "{inviter} sizi QR kodlarını düzenlemeye davet ediyor.",
+   "leadViewer": "{inviter} sizi QR kodlarını ve taramalarını görüntülemeye davet ediyor.",
+   "join": "Katıl",
+   "joinAs": "{email} olarak katılıyorsunuz",
+   "signIn": "Katılmak için giriş yap",
+   "joined": "Ekiptesiniz."
+  },
+  "transfer": {
+   "title": "Bu kod sizin olabilir",
+   "lead": "{sender} size “{name}” kodunu veriyor. Neyi açacağına siz karar verirsiniz ve kod ömür boyu çalışır.",
+   "signIn": "Kabul etmek için giriş yap"
+  },
+  "link": {
+   "expired": "Bu bağlantı artık çalışmıyor"
+  }
+ },
+ "uk": {
+  "code": {
+   "ready": "Ваш код готовий",
+   "opens": "Він відкриває {destination}. Це посилання можна змінити будь-коли, надрукований код залишиться тим самим.",
+   "download": "Завантажити",
+   "pngText": "Зображення для екранів і принтерів",
+   "svgText": "Для дизайнерів і великого друку",
+   "pdfText": "Готовий до друку, виберіть розмір",
+   "openCodes": "Відкрити мої коди",
+   "findUnder": "Ви знайдете його в акаунті {email}. Ми надсилаємо посилання для входу, без пароля."
+  },
+  "pack": {
+   "title": {
+    "one": "{count} код тепер ваш",
+    "few": "{count} коди тепер ваші",
+    "many": "{count} кодів тепер ваші",
+    "other": "{count} коду тепер ваші"
+   },
+   "text": "Використайте їх зараз або пізніше. Вони ніколи не згорають.",
+   "oneByOne": "По одному"
+  },
+  "plan": {
+   "welcome": "Вітаємо в {plan}",
+   "openAccount": "Відкрити мій акаунт"
+  },
+  "invite": {
+   "title": "Приєднайтеся до команди",
+   "leadAdmin": "{inviter} запрошує вас працювати з QR-кодами свого акаунта як адміністратор.",
+   "leadEditor": "{inviter} запрошує вас редагувати QR-коди свого акаунта.",
+   "leadViewer": "{inviter} запрошує вас переглядати QR-коди та сканування свого акаунта.",
+   "join": "Приєднатися",
+   "joinAs": "Ви приєднуєтеся як {email}",
+   "signIn": "Увійти та приєднатися",
+   "joined": "Ви в команді."
+  },
+  "transfer": {
+   "title": "Цей код може стати вашим",
+   "lead": "{sender} передає вам «{name}». Ви вирішуєте, що він відкриває, і він працює довічно.",
+   "signIn": "Увійти та прийняти"
+  },
+  "link": {
+   "expired": "Це посилання більше не працює"
+  }
+ }
+}
