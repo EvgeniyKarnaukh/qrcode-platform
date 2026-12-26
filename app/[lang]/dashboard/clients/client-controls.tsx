@@ -109,8 +109,8 @@ export function ClientsBoard({ clients, limit, manage, locale, t, closeText, fai
     <p data-testid="client-usage" className="mt-1.5 text-muted">{format(t.clientSlots, { used: formatNumber(locale, active.length), limit: formatNumber(locale, limit) })}</p>
     <p role="status" data-testid="clients-status" className="text-[15px] text-evergreen empty:hidden">{status}</p>
     <div className="mt-6">{active.length ? rows(active) : <p className="text-muted">{t.noClients}</p>}</div>
-    {!!archived.length && <details data-testid="archived-clients" className="mt-3">
-      <summary className="min-h-11 cursor-pointer py-3 text-[15px] font-medium text-muted">{t.archived} ({formatNumber(locale, archived.length)})</summary>
+    {!!archived.length && <details data-testid="archived-clients" className="group mt-3">
+      <summary className="flex min-h-11 cursor-pointer list-none items-center gap-1.5 text-[15px] font-medium text-muted [&::-webkit-details-marker]:hidden">{t.archived} ({formatNumber(locale, archived.length)})<Icon name="chevron-down" className="group-open:rotate-180" /></summary>
       {rows(archived)}
     </details>}
     {add && manage && <ClientSheet t={t} closeText={closeText} opener={opener} failedText={failedText}

@@ -85,7 +85,7 @@ export function DomainStart({ t, logo, manage }: { t: Copy; logo: ReactNode; man
   return <div className="flex min-h-[calc(100dvh-112px)] sm:min-h-[calc(100dvh-184px)] flex-col items-center text-center">
     <div className="flex w-full flex-1 flex-col items-center justify-center gap-6 pb-10">
       <div className="[&>svg]:size-24 sm:[&>svg]:size-28">{logo}</div>
-      <h1 className="max-w-[520px] font-display text-[40px] font-semibold leading-[1.08] tracking-[-.02em] [overflow-wrap:anywhere] sm:text-[52px]" tabIndex={-1} data-account-fallback>{t.startTitle}</h1>
+      <h1 className="max-w-[520px] text-balance font-display text-[40px] font-semibold leading-[1.08] tracking-[-.02em] [overflow-wrap:anywhere] sm:text-[52px]" tabIndex={-1} data-account-fallback>{t.startTitle}</h1>
       <p className="max-w-[420px] text-[17px] text-muted">{t.startText}</p>
       {manage ? <DomainInput t={t} /> : <p className="text-muted">{t.readOnly}</p>}
     </div>
@@ -202,8 +202,8 @@ export function DomainScreen({ domain, locale, manage, included, canAdd, closeTe
         onClick={() => check.run(() => checkDomainAction(domain.id))}>{check.busy ? t.checking : t.check}</button>
       <p role="status" data-testid="domain-check-status" className={`mt-3.5 text-[15px] ${check.error ? "text-alert" : "text-muted"}`}>{check.error || (check.result.done && domain.status === "waiting_dns" ? t.notYet : t.autoCheck)}</p>
     </>}
-    <details className="mb-6 mt-2 text-[15px]">
-      <summary className="min-h-11 cursor-pointer py-3 font-medium">{t.notWorking}</summary>
+    <details className="group mb-6 mt-2 text-[15px]">
+      <summary className="flex min-h-11 cursor-pointer list-none items-center gap-1.5 self-start font-medium [&::-webkit-details-marker]:hidden">{t.notWorking}<Icon name="chevron-down" className="text-muted group-open:rotate-180" /></summary>
       <p className="text-muted [overflow-wrap:anywhere]">{threeParts ? format(t.fullNameHint, { host: domain.hostname }) : t.recordNameHint} {t.proxyNote}</p>
     </details>
     <div className="mt-auto"><DomainPromise t={t} /></div>

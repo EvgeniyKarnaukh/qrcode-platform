@@ -3,6 +3,8 @@ import { expect, test, type Page, type TestInfo } from "@playwright/test";
 import { localDb, openSheet, signInBuyer, uniqueEmail } from "./helpers";
 
 async function capture(page: Page, info: TestInfo, name: string) {
+  // Text checks also match streamed content that is still hidden, so wait until it is shown.
+  await expect.poll(() => page.evaluate(() => document.querySelectorAll('[hidden][id^="S:"]').length)).toBe(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   await page.evaluate(() => document.fonts.ready.then(() => undefined));
   await info.attach(name, { body: await page.screenshot({ fullPage: true, animations: "disabled" }), contentType: "image/png" });

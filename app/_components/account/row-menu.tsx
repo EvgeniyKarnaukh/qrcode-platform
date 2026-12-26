@@ -44,7 +44,13 @@ export function RowMenu({ open, onOpen, onClose, label, name, subtitle, actions,
     const escape = (event: KeyboardEvent) => {
       if (event.key === "Escape") { event.preventDefault(); close(); }
     };
-    const scroll = (event: Event) => { if (!(event.target instanceof Node && node.contains(event.target))) close(); };
+    // A scroll that ended just before the tap still reports its event after the menu opens.
+    // Only a page that really moved under the menu closes it.
+    const openedAt = trigger.getBoundingClientRect().top;
+    const scroll = (event: Event) => {
+      if (event.target instanceof Node && node.contains(event.target)) return;
+      if (Math.abs(trigger.getBoundingClientRect().top - openedAt) > 4) close();
+    };
     document.addEventListener("pointerdown", outside);
     document.addEventListener("keydown", escape);
     document.addEventListener("scroll", scroll, true);

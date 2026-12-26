@@ -3,6 +3,8 @@ import { expect, test, type Page, type TestInfo } from "@playwright/test";
 import { localDb, openSheet, signInBuyer, uniqueEmail } from "./helpers";
 
 async function capture(page: Page, info: TestInfo, name: string) {
+  // Text checks also match streamed content that is still hidden, so wait until it is shown.
+  await expect.poll(() => page.evaluate(() => document.querySelectorAll('[hidden][id^="S:"]').length)).toBe(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   await page.evaluate(() => document.fonts.ready.then(() => undefined));
   await info.attach(name, { body: await page.screenshot({ fullPage: true, animations: "disabled" }), contentType: "image/png" });
@@ -79,6 +81,16 @@ test("Clients list, reports, forms, archive and restore", async ({ page, context
   await openSheet(page.getByTestId("client-menu"), menu);
   await expect(page.getByTestId("print-report")).toBeVisible();
   await capture(page, info, "client-menu");
+  if (info.project.name === "desktop") {
+    // A late scroll event of a page that did not move keeps the menu; real scrolling closes it.
+    await page.evaluate(() => { document.dispatchEvent(new Event("scroll")); });
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    await expect(menu).toBeVisible();
+    await page.mouse.move(640, 600);
+    await page.mouse.wheel(0, 200);
+    await expect(menu).toHaveCount(0);
+    await openSheet(page.getByTestId("client-menu"), menu);
+  }
   await openSheet(page.getByTestId("edit-client"), page.getByTestId("edit-client-sheet"));
   await expect(menu).toBeHidden();
   await expect(page.getByTestId("client-name")).toBeFocused();
