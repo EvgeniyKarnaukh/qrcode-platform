@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { createClient } from "@supabase/supabase-js";
-import { openDashboardCard, closeDialog, openAccountMenu, signInEmailFor, signInLinkFor, uniqueEmail } from "./helpers";
+import { openDashboardCard, openSheet, closeDialog, openAccountMenu, signInEmailFor, signInLinkFor, uniqueEmail } from "./helpers";
 
 const db = () => createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SECRET_KEY!, { auth: { persistSession: false } });
 
@@ -41,7 +41,10 @@ test("a Ukrainian buyer stays in Ukrainian from the first error to sign-out", as
   const purchase = await (await request.get(`http://localhost:12111/__emails/latest?to=${encodeURIComponent(email)}&kind=purchase`)).json();
   expect(purchase.subject).toContain("Ваш постійний QR-код готовий");
   expect(purchase.html).toContain('lang="uk"');
-  await expect(page.getByTestId("download-png")).toHaveText("Завантажити PNG");
+  await expect(page.getByTestId("done-download")).toHaveText("Завантажити");
+  await openSheet(page.getByTestId("done-download"), page.getByTestId("done-download-sheet"));
+  await expect(page.getByTestId("download-png")).toContainText("Зображення для екранів і принтерів");
+  await page.getByTestId("done-download-close").click();
   await page.getByTestId("open-dashboard").click();
   await expect(page.getByTestId("login-email")).toHaveCount(1);
   await page.getByTestId("login-submit").click();

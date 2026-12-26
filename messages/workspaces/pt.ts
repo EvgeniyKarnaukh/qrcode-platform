@@ -1,4 +1,23 @@
 const pt = {
+  inviteScreen: {
+    "title": "Junte-se à equipa",
+    "leadAdmin": "{inviter} enviou-lhe um convite para trabalhar nos códigos QR desta conta como administrador.",
+    "leadEditor": "{inviter} enviou-lhe um convite para editar os códigos QR desta conta.",
+    "leadViewer": "{inviter} enviou-lhe um convite para ver os códigos QR e as leituras desta conta.",
+    "join": "Juntar-me",
+    "joinAs": "Junta-se como {email}",
+    "signIn": "Entrar para se juntar",
+    "joined": "Já faz parte da equipa."
+  },
+  transferScreen: {
+    "title": "Este código pode ser seu",
+    "lead": "{sender} está a dar-lhe «{name}». É você que decide o que abre, e funciona para sempre.",
+    "signIn": "Entrar para aceitar"
+  },
+  linkScreen: {
+    "expired": "Este link já não funciona"
+  },
+
   roles: { owner: "Titular", admin: "Administrador", editor: "Editor", viewer: "Leitor" },
   errors: {
     signedOut: "A sua sessão terminou. Inicie sessão de novo.",
@@ -18,28 +37,17 @@ const pt = {
   },
   invite: {
     metaTitle: "Entrar numa equipa | Lifetime QR Code",
-    title: "Entrar numa equipa em Lifetime QR Code",
-    lead: "Recebeu um convite de {inviter} para trabalhar, com o email {email}, nos códigos QR dessa conta com a função {role}.",
-    signIn: "Iniciar sessão como {email} para aceitar",
-    accept: "Aceitar convite",
-    accepted: "Já faz parte da equipa. Escolha a conta no seu painel.",
-    toDashboard: "Ir para o painel",
     wrongEmail: "Este convite é para {email}, mas tem sessão iniciada como {current}. Termine a sessão e inicie com {email}.",
     invalid: "Este link de convite já não é válido. Peça um novo.",
     seatsFull: "De momento, todos os lugares desta equipa estão ocupados. Peça a quem enviou o convite que liberte um.",
   },
   transfer: {
     metaTitle: "Receber um código QR | Lifetime QR Code",
-    title: "Receber um código QR",
-    lead: "{sender} quer ceder-lhe o código permanente {shortLink} ({name}). Depois de aceitar, o código é seu: pode alterar o destino e continua a funcionar para sempre.",
     note: "As cópias impressas continuam a funcionar durante e depois da transferência. Para quem as lê, nada muda.",
-    signIn: "Iniciar sessão como {email} para aceitar",
     accept: "Aceitar o código",
     accepted: "O código está agora na sua conta.",
-    toDashboard: "Ir para os meus códigos",
     wrongEmail: "Este código foi oferecido a {email}, mas tem sessão iniciada como {current}. Termine a sessão e inicie com {email}.",
     invalid: "Este link de transferência já não é válido. Peça um novo a quem o enviou.",
-    unnamed: "sem nome",
   },
   emails: {
     inviteSubject: "Convite de {inviter} para uma equipa em Lifetime QR Code",

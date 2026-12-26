@@ -1,5 +1,10 @@
 /** English texts for /pricing. Placeholders like {price} are filled with format(). */
 const en = {
+  planDone: {
+    "welcome": "Welcome to {plan}",
+    "openAccount": "Open my account"
+  },
+
   meta: {
     title: "Pricing: permanent QR codes from €29 once, no subscription | Lifetime QR Code",
     description:
@@ -116,12 +121,10 @@ const en = {
     }
   },
   done: {
-    "title": "Your subscription details",
     "processingTitle": "Your subscription is still processing",
     "processingBody": "Refresh in a minute to check again. If you did not complete payment, return to pricing.",
     "checkAgain": "Check again",
     "back": "Back to pricing",
-    "goToCodes": "Go to my codes",
     "signInNote": "Sign in with the email you used at checkout.",
     "confirming": "Checking your subscription…"
   },

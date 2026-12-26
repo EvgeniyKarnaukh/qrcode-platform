@@ -1,4 +1,13 @@
 const nl = {
+  packDone: {
+    "title": {
+      "one": "{count} code is van jou",
+      "other": "{count} codes zijn van jou"
+    },
+    "text": "Gebruik ze nu of later. Ze verlopen nooit.",
+    "oneByOne": "Eén voor één"
+  },
+
   meta: {
     title: "Pakketten QR-codes: 10 voor {price10}, 50 voor {price50} | {brand}",
     description:
@@ -46,9 +55,6 @@ const nl = {
     notFoundTitle: "We konden deze betaling niet vinden",
     notFoundBody: "Als je hebt betaald, zijn je credits veilig. Log in met het e-mailadres waarmee je hebt betaald om ze te zien.",
     signIn: "Inloggen",
-    paid: "Betaald. Bedankt!",
-    title: "{count} codecredits toegevoegd",
-    body: "Met elke credit maak je één permanente QR-code. Plak een lijst met links of upload een CSV-bestand om ze allemaal tegelijk te maken, of maak ze één voor één wanneer je ze nodig hebt. Credits verlopen niet.",
     balance: { one: "Je hebt nu {count} credit.", other: "Je hebt nu {count} credits." },
     makeCodes: "Mijn codes maken",
     otherEmail: "De credits staan op {email}. Log in met dat e-mailadres om ze te gebruiken. We sturen een eenmalige link, een wachtwoord is niet nodig.",

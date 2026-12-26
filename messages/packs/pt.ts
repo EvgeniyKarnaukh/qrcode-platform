@@ -1,4 +1,13 @@
 const pt = {
+  packDone: {
+    "title": {
+      "one": "{count} código é seu",
+      "other": "{count} códigos são seus"
+    },
+    "text": "Use-os agora ou mais tarde. Nunca expiram.",
+    "oneByOne": "Um a um"
+  },
+
   meta: {
     title: "Pacotes de códigos QR: 10 por {price10}, 50 por {price50} | {brand}",
     description:
@@ -46,9 +55,6 @@ const pt = {
     notFoundTitle: "Não encontrámos este pagamento",
     notFoundBody: "Se pagou, os seus créditos estão seguros. Inicie sessão com o email usado no pagamento para os ver.",
     signIn: "Iniciar sessão",
-    paid: "Pago. Obrigado!",
-    title: "{count} créditos para códigos adicionados",
-    body: "Cada crédito cria um código QR permanente. Cole uma lista de links ou carregue um ficheiro CSV para os criar todos de uma vez, ou crie-os um a um quando precisar. Os créditos não expiram.",
     balance: { one: "Tem agora {count} crédito.", other: "Tem agora {count} créditos." },
     makeCodes: "Criar os meus códigos",
     otherEmail: "Os créditos estão em {email}. Inicie sessão com esse email para os usar. Enviamos um link de utilização única, sem palavra-passe.",

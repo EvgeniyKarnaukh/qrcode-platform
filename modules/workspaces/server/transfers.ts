@@ -2,7 +2,7 @@ import "server-only";
 import { serviceSupabase } from "@/modules/core/server";
 import type { Locale } from "@/modules/i18n";
 import { getUserEmails } from "@/modules/auth/server";
-import { getCodeById, shortLinkFor, transferCodeOwnership } from "@/modules/codes/server";
+import { getCodeById, shortLinkFor, shortLinkPartsFor, transferCodeOwnership } from "@/modules/codes/server";
 import { expiresAt, isExpired, isTokenShaped, normalizeEmail, TRANSFER_TTL_DAYS } from "../domain/roles.ts";
 import { fail, hasPermission, isUuid, type AccountContext, type WorkspaceResult } from "./context.ts";
 import { sendTransferEmail, siteUrl } from "./emails.ts";
@@ -125,7 +125,7 @@ async function openTransferByToken(token: unknown): Promise<TransferRow | null> 
 
 export type TransferOfferView =
   | { state: "invalid" }
-  | { state: "open"; toEmail: string; senderEmail: string; shortLink: string; name: string | null };
+  | { state: "open"; toEmail: string; senderEmail: string; shortLink: string; name: string | null; qrText: string; style: unknown };
 
 /** What the transfer page shows. The destination is not shown: it is the sender's business. */
 export async function getTransferOffer(token: unknown): Promise<TransferOfferView> {
@@ -134,11 +134,14 @@ export async function getTransferOffer(token: unknown): Promise<TransferOfferVie
   const code = await getCodeById(row.code_id);
   if (!code || code.ownerId !== row.from_account_id) return { state: "invalid" };
   const emails = await getUserEmails([row.from_account_id]);
+  const { link, qrText } = shortLinkPartsFor(siteUrl(), code);
   return {
     state: "open",
     toEmail: row.to_email,
     senderEmail: emails.get(row.from_account_id) ?? "",
-    shortLink: shortLinkFor(siteUrl(), code),
+    shortLink: link,
+    qrText,
+    style: code.style,
     name: code.name,
   };
 }

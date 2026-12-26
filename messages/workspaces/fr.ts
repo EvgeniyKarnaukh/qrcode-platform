@@ -1,4 +1,23 @@
 const fr = {
+  inviteScreen: {
+    "title": "Rejoindre l’équipe",
+    "leadAdmin": "{inviter} vous invite à gérer ses codes QR en tant qu’administrateur.",
+    "leadEditor": "{inviter} vous invite à modifier ses codes QR.",
+    "leadViewer": "{inviter} vous invite à consulter ses codes QR et leurs scans.",
+    "join": "Rejoindre",
+    "joinAs": "Vous rejoignez l’équipe avec {email}",
+    "signIn": "Se connecter pour rejoindre",
+    "joined": "Vous faites partie de l’équipe."
+  },
+  transferScreen: {
+    "title": "Ce code peut être à vous",
+    "lead": "{sender} vous donne « {name} ». Vous décidez de ce qu’il ouvre, et il fonctionne à vie.",
+    "signIn": "Se connecter pour accepter"
+  },
+  linkScreen: {
+    "expired": "Ce lien ne fonctionne plus"
+  },
+
   roles: { owner: "Propriétaire", admin: "Administrateur", editor: "Éditeur", viewer: "Lecteur" },
   errors: {
     signedOut: "Votre session a expiré. Connectez-vous de nouveau.",
@@ -18,28 +37,17 @@ const fr = {
   },
   invite: {
     metaTitle: "Rejoindre une équipe | Lifetime QR Code",
-    title: "Rejoindre une équipe sur Lifetime QR Code",
-    lead: "{inviter} invite {email} à travailler sur les QR codes de l’équipe avec le rôle {role}.",
-    signIn: "Se connecter en tant que {email} pour accepter",
-    accept: "Accepter l’invitation",
-    accepted: "Vous faites maintenant partie de l’équipe. Sélectionnez le compte dans votre tableau de bord.",
-    toDashboard: "Accéder au tableau de bord",
     wrongEmail: "Cette invitation est destinée à {email}, mais vous êtes connecté avec {current}. Déconnectez-vous, puis reconnectez-vous avec {email}.",
     invalid: "Ce lien d’invitation n’est plus valide. Demandez une nouvelle invitation.",
     seatsFull: "Toutes les places de cette équipe sont actuellement occupées. Demandez à la personne qui vous a invité de libérer une place.",
   },
   transfer: {
     metaTitle: "Recevoir un QR code | Lifetime QR Code",
-    title: "Recevoir un QR code",
-    lead: "{sender} vous cède le code permanent {shortLink} ({name}). Une fois accepté, il vous appartient : vous pouvez modifier sa destination, et il continue de fonctionner à vie.",
     note: "Les exemplaires imprimés continuent de fonctionner pendant et après le transfert. Rien ne change pour les personnes qui scannent le code.",
-    signIn: "Se connecter en tant que {email} pour accepter",
     accept: "Accepter le code",
     accepted: "Le code se trouve maintenant dans votre compte.",
-    toDashboard: "Accéder à mes codes",
     wrongEmail: "Ce code est proposé à {email}, mais vous êtes connecté avec {current}. Déconnectez-vous, puis reconnectez-vous avec {email}.",
     invalid: "Ce lien de transfert n’est plus valide. Demandez-en un nouveau à l’expéditeur.",
-    unnamed: "sans nom",
   },
   emails: {
     inviteSubject: "{inviter} vous invite à rejoindre son équipe sur Lifetime QR Code",

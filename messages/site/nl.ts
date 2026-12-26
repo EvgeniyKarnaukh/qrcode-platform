@@ -1,4 +1,15 @@
 const nl = {
+  codeDone: {
+    "ready": "Je code is klaar",
+    "opens": "Hij opent {destination}. Je kunt die link altijd wijzigen, de gedrukte code blijft hetzelfde.",
+    "download": "Downloaden",
+    "pngText": "Afbeelding voor scherm en printer",
+    "svgText": "Voor ontwerpers en groot drukwerk",
+    "pdfText": "Klaar om te printen, kies het formaat",
+    "openCodes": "Mijn codes openen",
+    "findUnder": "Je vindt hem in het account {email}. We sturen een link om in te loggen, zonder wachtwoord."
+  },
+
   meta: {
     title: "Gratis QR-codegenerator: website, wifi, WhatsApp, zonder registratie | {brand}",
     description: "Gratis QR-codes voor links, wifi, contacten, WhatsApp, e-mail, sms en kaarten. PNG, SVG of drukklare PDF, zonder registratie en zonder watermerk. Na het drukken nog wijzigen? Maak hem permanent.",
@@ -78,7 +89,6 @@ const nl = {
   },
   doneUi: {
     opensContent: "De code opent jouw inhoud. Je kunt die altijd wijzigen in je dashboard. De gedrukte code blijft hetzelfde.",
-    editContent: "Wil je de inhoud wijzigen of deze code later terugzien, log dan in met {email}. We sturen een eenmalige link, een wachtwoord is niet nodig.",
     processing: "De betaling wordt verwerkt",
     processingBody: "Je bank is de betaling nog aan het bevestigen. Laad deze pagina opnieuw om het nog eens te controleren. Je code verschijnt in je dashboard zodra de betaling binnen is.",
     again: "Opnieuw controleren",
@@ -87,12 +97,7 @@ const nl = {
     gone: "Deze pagina toont de code niet meer",
     goneBody: "De code is misschien overgedragen aan een ander account, of hij is gestopt omdat de betaling is terugbetaald of betwist, of omdat de code wordt gecontroleerd. Log in om je codes en bonnen te zien.",
     signIn: "Inloggen",
-    paid: "Betaald. Bedankt!",
-    ready: "Je permanente QR-code is klaar",
-    opens: "Hij opent {destination}. Je kunt die link altijd wijzigen, de gedrukte code blijft hetzelfde.",
     short: "Korte link in de code",
-    edit: "Wil je de link wijzigen of deze code later terugzien, log dan in met {email}. We sturen een eenmalige link, een wachtwoord is niet nodig.",
-    dashboard: "Mijn dashboard openen",
   },
   dashboardUi: {
     downloadAll: "Alles downloaden",

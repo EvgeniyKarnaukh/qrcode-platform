@@ -1,4 +1,9 @@
 const fr = {
+  planDone: {
+    "welcome": "Bienvenue dans {plan}",
+    "openAccount": "Ouvrir mon compte"
+  },
+
   meta: {
     title: "Tarifs : QR codes permanents dès 29 €, sans abonnement | Lifetime QR Code",
     description:
@@ -115,12 +120,10 @@ const fr = {
     },
   },
   done: {
-    title: "Détails de votre abonnement",
     processingTitle: "Votre abonnement est encore en cours de traitement",
     processingBody: "Actualisez la page dans une minute pour vérifier. Si vous n’avez pas terminé le paiement, retournez aux tarifs.",
     checkAgain: "Vérifier de nouveau",
     back: "Retour aux tarifs",
-    goToCodes: "Aller à mes codes",
     signInNote: "Connectez-vous avec l’adresse e-mail utilisée lors du paiement.",
     confirming: "Vérification de votre abonnement…",
   },

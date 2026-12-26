@@ -1,4 +1,15 @@
 const tr = {
+  codeDone: {
+    "ready": "Kodunuz hazır",
+    "opens": "{destination} adresini açar. Bu bağlantıyı istediğiniz zaman değiştirebilirsiniz, basılı kod aynı kalır.",
+    "download": "İndir",
+    "pngText": "Ekran ve yazıcı için görsel",
+    "svgText": "Tasarımcılar ve büyük baskılar için",
+    "pdfText": "Baskıya hazır, boyutu seçin",
+    "openCodes": "Kodlarımı aç",
+    "findUnder": "{email} hesabında bulabilirsiniz. Giriş için bağlantı göndeririz, şifre gerekmez."
+  },
+
   meta: {
     title: "Ücretsiz QR kod oluşturucu: web sitesi, Wi-Fi, WhatsApp, üyeliksiz | {brand}",
     description: "Bağlantı, Wi-Fi, kişi, WhatsApp, e-posta, SMS ve harita için ücretsiz QR kodlar. PNG, SVG veya baskıya hazır PDF, üyelik ve filigran yok. Baskıdan sonra değiştirmek mi istiyorsunuz? Kalıcı yapın.",
@@ -78,7 +89,6 @@ const tr = {
   },
   doneUi: {
     opensContent: "Kod içeriğinizi açar. Panelinizden istediğiniz zaman değiştirebilirsiniz. Basılı kod aynı kalır.",
-    editContent: "İçeriği değiştirmek veya bu kodu daha sonra görmek için {email} adresiyle giriş yapın. Tek kullanımlık bir bağlantı göndeririz, şifre gerekmez.",
     processing: "Ödeme işleniyor",
     processingBody: "Bankanız ödemeyi hâlâ onaylıyor. Tekrar kontrol etmek için bu sayfayı yenileyin. Ödeme tamamlandığında kodunuz panelinizde görünür.",
     again: "Tekrar kontrol et",
@@ -87,12 +97,7 @@ const tr = {
     gone: "Bu sayfa kodu artık göstermiyor",
     goneBody: "Kod başka bir hesaba aktarılmış olabilir ya da ödeme iade edildiği veya ödemeye itiraz edildiği için ya da kod incelendiği için durdurulmuş olabilir. Kodlarınızı ve makbuzlarınızı görmek için giriş yapın.",
     signIn: "Giriş yap",
-    paid: "Ödendi. Teşekkürler!",
-    ready: "Kalıcı QR kodunuz hazır",
-    opens: "Açtığı adres: {destination}. Bu bağlantıyı istediğiniz zaman değiştirebilirsiniz, basılı kod aynı kalır.",
     short: "Kodun içindeki kısa bağlantı",
-    edit: "Bağlantıyı değiştirmek veya bu kodu daha sonra görmek için {email} adresiyle giriş yapın. Tek kullanımlık bir bağlantı göndeririz, şifre gerekmez.",
-    dashboard: "Panelimi aç",
   },
   dashboardUi: {
     downloadAll: "Tümünü indir",

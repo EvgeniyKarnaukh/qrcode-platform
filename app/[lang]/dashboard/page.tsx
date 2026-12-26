@@ -28,6 +28,8 @@ import packsMessages from "@/messages/packs";
 import { PastDueWarning } from "./subscription-card";
 import { manageSubscription } from "./billing-actions";
 import dashboardMessages from "@/messages/dashboard";
+import workspacesMessages from "@/messages/workspaces";
+import { AccountNotice } from "./account-notice";
 import teamCopy from "@/messages/dashboard-team";
 import { ListControls, NewCode } from "./code-list-controls";
 
@@ -108,11 +110,13 @@ async function Codes({ searchParams }: { searchParams: Promise<Record<string, st
       </Link>
     </li>;
   }
+  const notice = params.joined === "1" || params.received === "1" ? await getMessages(workspacesMessages) : null;
   return <>
     <div className="flex flex-wrap items-center justify-between gap-3">
       <h1 className={accountHeading}>{copy.title}</h1>
       {!empty && newCode()}
     </div>
+    {notice && <AccountNotice message={params.joined === "1" ? notice.inviteScreen.joined : notice.transfer.accepted} />}
     {account.isOwner && <Suspense><PaymentWarning userId={user.id} /></Suspense>}
     {!empty ? <>
       <div className="mt-4">

@@ -1,4 +1,15 @@
 const pt = {
+  codeDone: {
+    "ready": "O seu código está pronto",
+    "opens": "Abre {destination}. Pode alterar esse link quando quiser, o código impresso mantém-se igual.",
+    "download": "Transferir",
+    "pngText": "Imagem para ecrãs e impressoras",
+    "svgText": "Para designers e impressões grandes",
+    "pdfText": "Pronto a imprimir, escolha o tamanho",
+    "openCodes": "Abrir os meus códigos",
+    "findUnder": "Encontra-o na conta {email}. Enviamos um link para entrar, sem palavra-passe."
+  },
+
   meta: {
     title: "Gerador de códigos QR grátis: sites, Wi-Fi, WhatsApp, sem registo | {brand}",
     description: "Códigos QR grátis para links, Wi-Fi, contactos, WhatsApp, email, SMS e mapas. PNG, SVG ou PDF pronto a imprimir, sem registo e sem marca de água. Precisa de editar depois de imprimir? Torne-o permanente.",
@@ -78,7 +89,6 @@ const pt = {
   },
   doneUi: {
     opensContent: "O código abre o seu conteúdo. Pode alterá-lo em qualquer altura no seu painel. O código impresso continua o mesmo.",
-    editContent: "Para editar o conteúdo ou voltar a ver este código, inicie sessão com {email}. Enviamos um link de utilização única, sem palavra-passe.",
     processing: "O pagamento está a ser processado",
     processingBody: "O seu banco ainda está a confirmar o pagamento. Recarregue esta página para verificar de novo. O código aparecerá no seu painel quando o pagamento for confirmado.",
     again: "Verificar de novo",
@@ -87,12 +97,7 @@ const pt = {
     gone: "Esta página já não mostra o código",
     goneBody: "O código pode ter sido transferido para outra conta, ou foi parado porque o pagamento foi reembolsado ou contestado, ou porque o código está em análise. Inicie sessão para ver os seus códigos e recibos.",
     signIn: "Iniciar sessão",
-    paid: "Pago. Obrigado!",
-    ready: "O seu código QR permanente está pronto",
-    opens: "Abre {destination}. Pode alterar esse link em qualquer altura, o código impresso continua o mesmo.",
     short: "Link curto dentro do código",
-    edit: "Para editar o link ou voltar a ver este código, inicie sessão com {email}. Enviamos um link de utilização única, sem palavra-passe.",
-    dashboard: "Abrir o meu painel",
   },
   dashboardUi: {
     downloadAll: "Descarregar tudo",

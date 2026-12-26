@@ -1,4 +1,13 @@
 const tr = {
+  packDone: {
+    "title": {
+      "one": "{count} kod sizin",
+      "other": "{count} kod sizin"
+    },
+    "text": "Şimdi veya daha sonra kullanın. Süreleri hiç dolmaz.",
+    "oneByOne": "Tek tek"
+  },
+
   meta: {
     title: "QR kod paketleri: 10 adet {price10}, 50 adet {price50} | {brand}",
     description:
@@ -46,9 +55,6 @@ const tr = {
     notFoundTitle: "Bu ödemeyi bulamadık",
     notFoundBody: "Ödeme yaptıysanız kredileriniz güvende. Görmek için ödeme yaptığınız e-posta adresiyle giriş yapın.",
     signIn: "Giriş yap",
-    paid: "Ödendi. Teşekkürler!",
-    title: "{count} kod kredisi eklendi",
-    body: "Her kredi bir kalıcı QR kod oluşturur. Hepsini bir kerede oluşturmak için bir bağlantı listesi yapıştırın veya CSV dosyası yükleyin ya da ihtiyacınız oldukça tek tek oluşturun. Kredilerin süresi dolmaz.",
     balance: { one: "Şu anda {count} krediniz var.", other: "Şu anda {count} krediniz var." },
     makeCodes: "Kodlarımı oluştur",
     otherEmail: "Krediler {email} hesabında. Kullanmak için o e-posta adresiyle giriş yapın. Tek kullanımlık bir bağlantı göndeririz, şifre gerekmez.",

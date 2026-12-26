@@ -1,4 +1,15 @@
 const it = {
+  codeDone: {
+    "ready": "Il tuo codice è pronto",
+    "opens": "Apre {destination}. Puoi cambiare quel link quando vuoi, il codice stampato resta lo stesso.",
+    "download": "Scarica",
+    "pngText": "Immagine per schermi e stampanti",
+    "svgText": "Per grafici e stampe grandi",
+    "pdfText": "Pronto per la stampa, scegli la misura",
+    "openCodes": "Apri i miei codici",
+    "findUnder": "Lo trovi nell’account {email}. Inviamo un link per accedere, senza password."
+  },
+
   meta: {
     title: "Generatore di codici QR gratis: siti, Wi-Fi, WhatsApp, senza registrazione | {brand}",
     description: "Codici QR gratis per link, Wi-Fi, contatti, WhatsApp, email, SMS e mappe. PNG, SVG o PDF pronto per la stampa, senza registrazione né filigrana. Vuoi modificarlo dopo la stampa? Rendilo permanente.",
@@ -78,7 +89,6 @@ const it = {
   },
   doneUi: {
     opensContent: "Il codice apre il tuo contenuto. Puoi cambiarlo in qualsiasi momento nel tuo pannello. Il codice stampato resta lo stesso.",
-    editContent: "Per modificare il contenuto o rivedere questo codice più avanti, accedi con {email}. Ti inviamo un link valido una sola volta, senza password.",
     processing: "Pagamento in elaborazione",
     processingBody: "La tua banca sta ancora confermando il pagamento. Ricarica la pagina per controllare di nuovo. Il codice comparirà nel tuo pannello quando il pagamento sarà confermato.",
     again: "Controlla di nuovo",
@@ -87,12 +97,7 @@ const it = {
     gone: "Questa pagina non mostra più il codice",
     goneBody: "Il codice potrebbe essere passato a un altro account, oppure è stato fermato perché il pagamento è stato rimborsato o contestato, o perché il codice è in fase di verifica. Accedi per vedere i tuoi codici e le tue ricevute.",
     signIn: "Accedi",
-    paid: "Pagato. Grazie!",
-    ready: "Il tuo codice QR permanente è pronto",
-    opens: "Apre {destination}. Puoi cambiare questo link in qualsiasi momento, il codice stampato resta lo stesso.",
     short: "Link breve dentro il codice",
-    edit: "Per modificare il link o rivedere questo codice più avanti, accedi con {email}. Ti inviamo un link valido una sola volta, senza password.",
-    dashboard: "Apri il mio pannello",
   },
   dashboardUi: {
     downloadAll: "Scarica tutto",

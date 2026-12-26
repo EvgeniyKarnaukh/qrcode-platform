@@ -1,4 +1,13 @@
 const de = {
+  packDone: {
+    "title": {
+      "one": "{count} Code gehört Ihnen",
+      "other": "{count} Codes gehören Ihnen"
+    },
+    "text": "Nutzen Sie sie jetzt oder später. Sie verfallen nie.",
+    "oneByOne": "Einzeln erstellen"
+  },
+
   meta: {
     title: "QR-Code-Pakete: 10 für {price10}, 50 für {price50} | {brand}",
     description:
@@ -46,9 +55,6 @@ const de = {
     notFoundTitle: "Wir konnten diese Zahlung nicht finden",
     notFoundBody: "Wenn Sie bezahlt haben, ist Ihr Guthaben sicher. Melden Sie sich mit der E-Mail-Adresse an, mit der Sie bezahlt haben, um es zu sehen.",
     signIn: "Anmelden",
-    paid: "Bezahlt. Vielen Dank!",
-    title: "{count} Code-Guthaben gutgeschrieben",
-    body: "Jedes Guthaben ergibt einen dauerhaften QR-Code. Fügen Sie eine Liste mit Links ein oder laden Sie eine CSV-Datei hoch, um alle auf einmal zu erstellen. Oder erstellen Sie sie einzeln, wenn Sie sie brauchen. Guthaben verfällt nicht.",
     balance: { one: "Sie haben jetzt {count} Guthaben.", other: "Sie haben jetzt {count} Guthaben." },
     makeCodes: "Meine Codes erstellen",
     otherEmail: "Das Guthaben gehört zu {email}. Melden Sie sich mit dieser Adresse an, um es zu nutzen. Wir senden Ihnen einen einmaligen Link, ein Passwort ist nicht nötig.",

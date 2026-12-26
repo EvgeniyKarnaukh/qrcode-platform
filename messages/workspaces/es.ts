@@ -1,4 +1,23 @@
 const es = {
+  inviteScreen: {
+    "title": "Únase al equipo",
+    "leadAdmin": "{inviter} le invita a trabajar con sus códigos QR como administrador.",
+    "leadEditor": "{inviter} le invita a editar sus códigos QR.",
+    "leadViewer": "{inviter} le invita a ver sus códigos QR y sus escaneos.",
+    "join": "Unirse",
+    "joinAs": "Se une como {email}",
+    "signIn": "Entrar para unirse",
+    "joined": "Ya forma parte del equipo."
+  },
+  transferScreen: {
+    "title": "Este código puede ser suyo",
+    "lead": "{sender} le entrega «{name}». Usted decide qué abre, y funciona de por vida.",
+    "signIn": "Entrar para aceptar"
+  },
+  linkScreen: {
+    "expired": "Este enlace ya no funciona"
+  },
+
   roles: { owner: "Titular", admin: "Administrador", editor: "Editor", viewer: "Lector" },
   errors: {
     signedOut: "Su sesión ha caducado. Inicie sesión de nuevo.",
@@ -18,28 +37,17 @@ const es = {
   },
   invite: {
     metaTitle: "Unirse a un equipo | Lifetime QR Code",
-    title: "Unirse a un equipo en Lifetime QR Code",
-    lead: "{inviter} ha invitado a {email} a trabajar en los códigos QR del equipo con el rol de {role}.",
-    signIn: "Iniciar sesión como {email} para aceptar",
-    accept: "Aceptar invitación",
-    accepted: "Ya forma parte del equipo. Seleccione la cuenta en su panel.",
-    toDashboard: "Ir al panel",
     wrongEmail: "Esta invitación está destinada a {email}, pero ha iniciado sesión como {current}. Cierre sesión y vuelva a iniciarla con {email}.",
     invalid: "Este enlace de invitación ya no es válido. Solicite una nueva invitación.",
     seatsFull: "Todas las plazas de este equipo están ocupadas en este momento. Pida a la persona que le invitó que libere una plaza.",
   },
   transfer: {
     metaTitle: "Recibir un código QR | Lifetime QR Code",
-    title: "Recibir un código QR",
-    lead: "{sender} le cede el código permanente {shortLink} ({name}). Una vez que lo acepte, será suyo: podrá cambiar su destino y seguirá funcionando de por vida.",
     note: "Las copias impresas siguen funcionando durante y después de la transferencia. Nada cambia para quienes escanean el código.",
-    signIn: "Iniciar sesión como {email} para aceptar",
     accept: "Aceptar el código",
     accepted: "El código ya está en su cuenta.",
-    toDashboard: "Ir a mis códigos",
     wrongEmail: "Este código se ofrece a {email}, pero ha iniciado sesión como {current}. Cierre sesión y vuelva a iniciarla con {email}.",
     invalid: "Este enlace de transferencia ya no es válido. Solicite uno nuevo al remitente.",
-    unnamed: "sin nombre",
   },
   emails: {
     inviteSubject: "{inviter} le ha invitado a su equipo en Lifetime QR Code",

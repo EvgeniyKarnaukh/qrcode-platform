@@ -6,10 +6,10 @@ import { conversionValue } from "@/modules/consent";
 import { PurchaseConversion } from "@/app/_components/consent/conversion";
 import { getCurrentUser } from "@/modules/auth/server";
 import { checkoutResult, creditBalance, sendPurchaseConfirmation } from "@/modules/billing/server";
-import { format, formatParts, plural, type Locale } from "@/modules/i18n";
+import { formatParts, plural, type Locale } from "@/modules/i18n";
 import { getHref, getLocale, getMessages } from "@/modules/i18n/server";
 import messages, { type PacksMessages } from "@/messages/packs";
-import { buttonPrimary, buttonSecondary, SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
+import { Moment, MomentContent, MomentMark, MomentWaiting, momentPrimary, momentTextButton } from "@/app/_components/account/moment";
 import { HappyTurtle } from "@/app/_components/turtle";
 import { requestOrigin } from "@/app/_lib/origin";
 
@@ -19,27 +19,23 @@ export function generateMetadata() {
 
 export default async function PackDonePage({ searchParams }: PageProps<"/[lang]/packs/done">) {
   const [t, locale, to] = await Promise.all([getMessages(messages), getLocale(), getHref()]);
-  return (
-    <div className="flex min-h-screen flex-col bg-ground">
-      <SiteHeader />
-      <main className="mx-auto w-full max-w-[760px] px-4 sm:px-6 py-9 sm:py-14">
-        <Suspense fallback={<p className="text-muted">{t.done.confirming}</p>}>
-          <Result searchParams={searchParams} t={t.done} locale={locale} to={to} />
-        </Suspense>
-      </main>
-      <SiteFooter />
-    </div>
-  );
+  return <Moment>
+    <Suspense fallback={<MomentWaiting>{t.done.confirming}</MomentWaiting>}>
+      <Result searchParams={searchParams} t={t.done} copy={t.packDone} locale={locale} to={to} />
+    </Suspense>
+  </Moment>;
 }
 
 async function Result({
   searchParams,
   t,
+  copy,
   locale,
   to,
 }: {
   searchParams: PageProps<"/[lang]/packs/done">["searchParams"];
   t: PacksMessages["done"];
+  copy: PacksMessages["packDone"];
   locale: Locale;
   to: (path: string) => string;
 }) {
@@ -55,58 +51,29 @@ async function Result({
   }
 
   if (result.state === "processing") {
-    return (
-      <div className="flex flex-col gap-4">
-        <h1 className="font-display text-4xl font-semibold">{t.processingTitle}</h1>
-        <p className="text-muted">{t.processingBody}</p>
-        <Link href={`${to("/packs/done")}?session_id=${encodeURIComponent(sessionId)}`} className={buttonSecondary}>
-          {t.checkAgain}
-        </Link>
-      </div>
-    );
+    return <MomentContent picture={<MomentMark />} title={t.processingTitle} lead={<p>{t.processingBody}</p>} testId="pack-processing">
+      <Link href={`${to("/packs/done")}?session_id=${encodeURIComponent(sessionId)}`} className={momentPrimary}>{t.checkAgain}</Link>
+    </MomentContent>;
   }
 
   if (result.state !== "paid-pack") {
-    return (
-      <div className="flex flex-col gap-4">
-        <h1 className="font-display text-4xl font-semibold">{t.notFoundTitle}</h1>
-        <p className="text-muted">{t.notFoundBody}</p>
-        <Link href={`${to("/login")}?next=${encodeURIComponent(to("/dashboard/bulk"))}`} className={buttonPrimary}>
-          {t.signIn}
-        </Link>
-      </div>
-    );
+    return <MomentContent picture={<MomentMark />} title={t.notFoundTitle} lead={<p>{t.notFoundBody}</p>} testId="pack-missing">
+      <Link href={`${to("/login")}?next=${encodeURIComponent(to("/dashboard/bulk"))}`} className={momentPrimary}>{t.signIn}</Link>
+    </MomentContent>;
   }
 
   const value = conversionValue(result.paid);
   const user = await getCurrentUser();
   const signedInAsBuyer = user?.id === result.userId;
   const balance = signedInAsBuyer ? await creditBalance(result.userId) : null;
-  return (
-    <div className="flex flex-col gap-6">
-      {value !== null && <PurchaseConversion sessionId={sessionId} value={value} />}
-      <HappyTurtle />
-      <p className="w-fit rounded-full bg-evergreen-soft px-3 py-1 text-sm font-semibold text-evergreen-deep">{t.paid}</p>
-      <h1 className="font-display text-4xl font-semibold">{format(t.title, { count: result.credits })}</h1>
-      <p className="text-ink-soft">{t.body}</p>
-      {balance !== null ? <p className="text-ink-soft">{plural(locale, balance, t.balance)}</p> : null}
-      {signedInAsBuyer ? (
-        <Link href={to("/dashboard/bulk")} className={buttonPrimary}>
-          {t.makeCodes}
-        </Link>
-      ) : (
-        <>
-          <p className="text-[15px] text-ink-soft">
-            {formatParts(t.otherEmail, { email: <strong key="email">{result.email}</strong> })}
-          </p>
-          <Link
-            href={`${to("/login")}?email=${encodeURIComponent(result.email)}&next=${encodeURIComponent(to("/dashboard/bulk"))}`}
-            className={buttonPrimary}
-          >
-            {t.signInAndMake}
-          </Link>
-        </>
-      )}
-    </div>
-  );
+  return <MomentContent picture={<HappyTurtle />} title={plural(locale, result.credits, copy.title)}
+    testId="pack-ready" data={{ "data-credits": result.credits }}
+    lead={<><p>{copy.text}</p>{balance !== null && balance > result.credits && <p>{plural(locale, balance, t.balance)}</p>}</>}
+    note={!signedInAsBuyer && <p>{formatParts(t.otherEmail, { email: <strong key="email" className="text-ink">{result.email}</strong> })}</p>}>
+    {value !== null && <PurchaseConversion sessionId={sessionId} value={value} />}
+    {signedInAsBuyer ? <>
+      <Link href={to("/dashboard/bulk")} className={momentPrimary} data-testid="pack-make">{t.makeCodes}</Link>
+      <Link href={to("/create")} className={momentTextButton} data-testid="pack-one">{copy.oneByOne}</Link>
+    </> : <Link data-testid="pack-make" href={`${to("/login")}?email=${encodeURIComponent(result.email)}&next=${encodeURIComponent(to("/dashboard/bulk"))}`} className={momentPrimary}>{t.signInAndMake}</Link>}
+  </MomentContent>;
 }

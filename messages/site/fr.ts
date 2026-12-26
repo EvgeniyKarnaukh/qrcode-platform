@@ -1,4 +1,15 @@
 const fr = {
+  codeDone: {
+    "ready": "Votre code est prêt",
+    "opens": "Il ouvre {destination}. Changez ce lien quand vous voulez, le code imprimé reste le même.",
+    "download": "Télécharger",
+    "pngText": "Image pour écrans et imprimantes",
+    "svgText": "Pour les graphistes et les grands formats",
+    "pdfText": "Prêt à imprimer, choisissez la taille",
+    "openCodes": "Ouvrir mes codes",
+    "findUnder": "Vous le trouverez dans le compte {email}. Nous envoyons un lien de connexion, sans mot de passe."
+  },
+
   "meta": {
     "title": "Générateur de QR codes gratuit : site web, Wi-Fi, WhatsApp, sans inscription | {brand}",
     "description": "QR codes gratuits pour liens, Wi-Fi, contacts, WhatsApp, e-mail, SMS et cartes. PNG, SVG ou PDF prêt à imprimer, sans inscription ni filigrane. Besoin de le modifier après l’impression ? Rendez-le permanent."
@@ -78,7 +89,6 @@ const fr = {
   },
   "doneUi": {
     "opensContent": "Le code ouvre votre contenu. Vous pouvez le modifier à tout moment dans votre tableau de bord. Le code imprimé reste identique.",
-    "editContent": "Pour modifier le contenu ou retrouver ce code, connectez-vous avec {email}. Nous vous envoyons un lien à usage unique, sans mot de passe.",
     "processing": "Paiement en cours",
     "processingBody": "Votre banque confirme encore le paiement. Rechargez la page pour vérifier. Le code apparaîtra dans votre tableau de bord une fois le paiement confirmé.",
     "again": "Vérifier à nouveau",
@@ -87,12 +97,7 @@ const fr = {
     "gone": "Cette page n’affiche plus le code",
     "goneBody": "Le code a peut-être été transféré vers un autre compte, ou il a été arrêté parce que le paiement a été remboursé ou contesté, ou parce que le code est en cours de vérification. Connectez-vous pour voir vos codes et vos reçus.",
     "signIn": "Se connecter",
-    "paid": "Payé. Merci !",
-    "ready": "Votre QR code permanent est prêt",
-    "opens": "Il ouvre {destination}. Vous pouvez modifier le lien à tout moment, le code imprimé reste le même.",
     "short": "Lien court dans le code",
-    "edit": "Pour modifier le lien ou retrouver le code, connectez-vous avec {email}. Nous envoyons un lien à usage unique, sans mot de passe.",
-    "dashboard": "Ouvrir mon tableau de bord"
   },
   "dashboardUi": {
     downloadAll: "Tout télécharger",

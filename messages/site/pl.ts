@@ -1,4 +1,15 @@
 const pl = {
+  codeDone: {
+    "ready": "Twój kod jest gotowy",
+    "opens": "Otwiera {destination}. Ten link możesz zmienić w każdej chwili, wydrukowany kod pozostaje ten sam.",
+    "download": "Pobierz",
+    "pngText": "Obraz na ekrany i drukarki",
+    "svgText": "Dla projektantów i dużych wydruków",
+    "pdfText": "Gotowy do druku, wybierz rozmiar",
+    "openCodes": "Otwórz moje kody",
+    "findUnder": "Znajdziesz go na koncie {email}. Wysyłamy link do logowania, bez hasła."
+  },
+
   meta: {
     title: "Darmowy generator kodów QR: strona, Wi-Fi, WhatsApp, bez rejestracji | {brand}",
     description: "Darmowe kody QR do linków, Wi-Fi, kontaktów, WhatsAppa, e-maili, SMS-ów i map. PNG, SVG lub PDF gotowy do druku, bez rejestracji i znaku wodnego. Chcesz zmieniać link po wydruku? Wybierz stały kod.",
@@ -78,7 +89,6 @@ const pl = {
   },
   doneUi: {
     opensContent: "Kod otwiera twoją treść. Możesz ją zmienić w panelu w każdej chwili. Wydrukowany kod pozostaje ten sam.",
-    editContent: "Aby zmienić treść lub zobaczyć ten kod później, zaloguj się adresem {email}. Wyślemy jednorazowy link, hasło nie jest potrzebne.",
     processing: "Płatność jest przetwarzana",
     processingBody: "Bank wciąż potwierdza płatność. Odśwież tę stronę, aby sprawdzić ponownie. Kod pojawi się w panelu, gdy płatność zostanie zaksięgowana.",
     again: "Sprawdź ponownie",
@@ -87,12 +97,7 @@ const pl = {
     gone: "Ta strona nie pokazuje już tego kodu",
     goneBody: "Kod mógł zostać przeniesiony na inne konto albo został zatrzymany, ponieważ płatność zwrócono lub zakwestionowano albo kod jest właśnie sprawdzany. Zaloguj się, aby zobaczyć swoje kody i potwierdzenia.",
     signIn: "Zaloguj się",
-    paid: "Zapłacono. Dziękujemy!",
-    ready: "Twój stały kod QR jest gotowy",
-    opens: "Otwiera {destination}. Możesz zmienić ten link w każdej chwili, a wydrukowany kod pozostaje ten sam.",
     short: "Krótki link w kodzie",
-    edit: "Aby zmienić link lub zobaczyć ten kod później, zaloguj się adresem {email}. Wyślemy jednorazowy link, hasło nie jest potrzebne.",
-    dashboard: "Otwórz mój panel",
   },
   dashboardUi: {
     downloadAll: "Pobierz wszystko",

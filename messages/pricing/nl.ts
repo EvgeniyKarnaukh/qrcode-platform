@@ -1,4 +1,9 @@
 const nl = {
+  planDone: {
+    "welcome": "Welkom bij {plan}",
+    "openAccount": "Mijn account openen"
+  },
+
   meta: {
     title: "Prijzen: permanente QR-codes vanaf eenmalig € 29, zonder abonnement | Lifetime QR Code",
     description:
@@ -115,12 +120,10 @@ const nl = {
     },
   },
   done: {
-    title: "De gegevens van je abonnement",
     processingTitle: "Je abonnement wordt nog verwerkt",
     processingBody: "Vernieuw de pagina over een minuut om het opnieuw te controleren. Heb je de betaling niet afgerond, ga dan terug naar de prijzen.",
     checkAgain: "Opnieuw controleren",
     back: "Terug naar de prijzen",
-    goToCodes: "Naar mijn codes",
     signInNote: "Log in met het e-mailadres dat je bij het afrekenen gebruikte.",
     confirming: "Je abonnement wordt gecontroleerd…",
   },

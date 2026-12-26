@@ -6,7 +6,12 @@ import { getHref, getMessages } from "@/modules/i18n/server";
 import { getCurrentUser } from "@/modules/auth/server";
 import { getTransferOffer } from "@/modules/workspaces/server";
 import messages, { type WorkspacesMessages } from "@/messages/workspaces";
-import { SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
+import { Moment, MomentContent, MomentMark, MomentWaiting, momentPrimary } from "@/app/_components/account/moment";
+import siteMessages from "@/messages/site";
+import { loadDesign } from "@/modules/files/server";
+import { createMatrix, parseQrStyle, styleEcc } from "@/modules/qr-render";
+import { StyledPicture } from "@/app/_components/style/styled-code";
+import { AcceptButton } from "@/app/[lang]/invite/[token]/accept-button";
 import { acceptTransferAction } from "./actions";
 
 export function generateMetadata() {
@@ -15,20 +20,11 @@ export function generateMetadata() {
 
 export default async function TransferPage({ params, searchParams }: PageProps<"/[lang]/transfer/[token]">) {
   const t = await getMessages(messages);
-  return (
-    <div className="flex min-h-screen flex-col bg-ground">
-      <SiteHeader />
-      <main className="mx-auto flex w-full max-w-[560px] flex-col gap-6 px-4 sm:px-6 py-9 sm:py-14">
-        <h1 className="font-display text-4xl font-semibold">{t.transfer.title}</h1>
-        <div className="rounded-card border border-line bg-surface p-5 sm:p-8">
-          <Suspense fallback={<p className="text-muted">…</p>}>
-            <Offer params={params} searchParams={searchParams} t={t} />
-          </Suspense>
-        </div>
-      </main>
-      <SiteFooter />
-    </div>
-  );
+  return <Moment>
+    <Suspense fallback={<MomentWaiting>…</MomentWaiting>}>
+      <Offer params={params} searchParams={searchParams} t={t} />
+    </Suspense>
+  </Moment>;
 }
 
 async function Offer({
@@ -39,40 +35,25 @@ async function Offer({
   const [{ token, lang }, { error }, to] = await Promise.all([params, searchParams, getHref()]);
   const offer = await getTransferOffer(token);
   if (offer.state === "invalid" || error === "invalid") {
-    return <p data-testid="transfer-invalid">{t.transfer.invalid}</p>;
+    return <MomentContent testId="transfer-invalid" picture={<MomentMark />} title={t.linkScreen.expired} lead={<p>{t.transfer.invalid}</p>} />;
   }
-  const user = await getCurrentUser();
-  const lead = format(t.transfer.lead, { sender: offer.senderEmail, shortLink: offer.shortLink, name: offer.name ?? t.transfer.unnamed });
-  const button = "rounded-control bg-ink px-5 py-3 text-center font-semibold text-white hover:opacity-90";
-  if (!user) {
-    const next = `/transfer/${token}`;
-    return (
-      <div className="flex flex-col gap-5">
-        <p>{lead}</p>
-        <p className="text-sm text-muted">{t.transfer.note}</p>
-        <Link
-          data-testid="transfer-sign-in"
-          className={button}
-          href={to(`/login?email=${encodeURIComponent(offer.toEmail)}&next=${encodeURIComponent(next)}`)}
-        >
-          {format(t.transfer.signIn, { email: offer.toEmail })}
-        </Link>
-      </div>
-    );
+  const [user, site, storedDesign] = await Promise.all([getCurrentUser(), getMessages(siteMessages), loadDesign(offer.style)]);
+  const style = parseQrStyle(storedDesign);
+  const picture = <div className="w-[190px] max-w-full" data-testid="transfer-qr"><StyledPicture matrix={createMatrix(offer.qrText, styleEcc(style, "Q"))} style={style} label={format(site.dashboardUi.codeAlt, { link: offer.shortLink })} /></div>;
+  const copy = t.transferScreen;
+  if (user && user.email.toLowerCase() !== offer.toEmail) {
+    return <MomentContent picture={picture} title={copy.title} lead={<p data-testid="transfer-wrong-email">{format(t.transfer.wrongEmail, { email: offer.toEmail, current: user.email })}</p>}>
+      <Link href={to("/dashboard")} className={momentPrimary}>{site.codeDone.openCodes}</Link>
+    </MomentContent>;
   }
-  if (user.email.toLowerCase() !== offer.toEmail) {
-    return (
-      <p data-testid="transfer-wrong-email">{format(t.transfer.wrongEmail, { email: offer.toEmail, current: user.email })}</p>
-    );
-  }
-  return (
-    <form action={acceptTransferAction.bind(null, token, lang)} className="flex flex-col gap-5">
-      <p>{lead}</p>
-      <p className="text-sm text-muted">{t.transfer.note}</p>
-      {error === "failed" ? <p role="alert">{t.errors.failed}</p> : null}
-      <button data-testid="transfer-accept" type="submit" className={button}>
-        {t.transfer.accept}
-      </button>
-    </form>
-  );
+  return <MomentContent picture={picture} title={copy.title}
+    lead={<p>{format(copy.lead, { sender: offer.senderEmail, name: offer.name ?? offer.shortLink })}</p>}
+    note={<p>{t.transfer.note}</p>}>
+    {!user ? <Link data-testid="transfer-sign-in" className={momentPrimary}
+      href={to(`/login?email=${encodeURIComponent(offer.toEmail)}&next=${encodeURIComponent(`/transfer/${token}`)}`)}>{copy.signIn}</Link>
+      : <form action={acceptTransferAction.bind(null, token, lang)} className="flex w-full max-w-[400px] flex-col gap-4 sm:w-auto sm:min-w-[260px]">
+        {error === "failed" && <p data-testid="transfer-error" role="alert" className="text-alert">{t.errors.failed}</p>}
+        <AcceptButton testId="transfer-accept">{t.transfer.accept}</AcceptButton>
+      </form>}
+  </MomentContent>;
 }
