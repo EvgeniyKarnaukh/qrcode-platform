@@ -570,7 +570,8 @@ How to read it:
 - **Owner:** codex · **Status:** C-25 ready (26 Dec); the rest queued. One card at a time: Claude writes the exact file in
   `docs/agents/specs/C-23/` and sets the card to `ready` after the one before is merged. Do not start earlier.
 - C-25 Clients and Own domain (files `clients.md`, `domain.md`, `clients-domain-texts.json`; may touch those two
-  routes, their catalogs and e2e; everything else as in C-23) · C-26 Brand kits and API · C-27 Many codes, Scans and Receipts ·
+  routes, their catalogs and e2e; everything else as in C-23) · C-26 Brand kits and API (files `brand-kits.md`, `api.md`, `kits-api-texts.json`; may touch
+  those two routes, `app/_components/style/` without any visible change elsewhere, `sheet.tsx`, their catalogs and e2e) · C-27 Many codes, Scans and Receipts ·
   C-28 After purchase, invitation and transfer pages · C-29 Admin · C-30 "My codes" (new header; Claude
   draws it first and the founder approves it).
 - The printed receipt and invoice documents do not change.
