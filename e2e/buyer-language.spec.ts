@@ -41,8 +41,9 @@ test("a Ukrainian buyer stays in Ukrainian from the first error to sign-out", as
   const purchase = await (await request.get(`http://localhost:12111/__emails/latest?to=${encodeURIComponent(email)}&kind=purchase`)).json();
   expect(purchase.subject).toContain("Ваш постійний QR-код готовий");
   expect(purchase.html).toContain('lang="uk"');
+  await expect(page.getByTestId("done-download")).toHaveText("Завантажити");
   await openSheet(page.getByTestId("done-download"), page.getByTestId("done-download-sheet"));
-  await expect(page.getByTestId("download-png")).toHaveAccessibleName("Завантажити PNG");
+  await expect(page.getByTestId("download-png")).toContainText("Зображення для екранів і принтерів");
   await page.getByTestId("done-download-close").click();
   await page.getByTestId("open-dashboard").click();
   await expect(page.getByTestId("login-email")).toHaveCount(1);

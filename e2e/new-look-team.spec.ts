@@ -13,6 +13,8 @@ async function capture(page: Page, info: TestInfo, name: string) {
   await fits(page);
   await page.evaluate(() => document.fonts.ready.then(() => undefined));
   await info.attach(name, { body: await page.screenshot({ fullPage: true, animations: "disabled" }), contentType: "image/png" });
+  // The title streams in with the page; axe must not look between two pages.
+  await expect(page).toHaveTitle(/\S/);
   const result = await new AxeBuilder({ page }).withTags(tags).analyze();
   expect(result.violations.map(({ id, nodes }) => ({ id, targets: nodes.map(n => n.target) })), name).toEqual([]);
 }

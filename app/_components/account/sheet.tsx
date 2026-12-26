@@ -32,7 +32,7 @@ export function Sheet({ open, onClose, label, children, testId, busy = false, op
   }, [open, opener]);
 
   return <dialog ref={dialog} aria-label={label} data-testid={testId}
-    className="account-sheet fixed inset-x-0 top-auto bottom-0 m-0 max-h-[90dvh] w-full max-w-none overflow-y-auto overscroll-contain rounded-t-[24px] bg-white px-5 pt-7 pb-[calc(32px+env(safe-area-inset-bottom))] text-ink sm:inset-0 sm:m-auto sm:w-[440px] sm:max-w-[calc(100%-32px)] sm:rounded-[20px] sm:p-7"
+    className="account-sheet text-left fixed inset-x-0 top-auto bottom-0 m-0 max-h-[90dvh] w-full max-w-none overflow-y-auto overscroll-contain rounded-t-[24px] bg-white px-5 pt-7 pb-[calc(32px+env(safe-area-inset-bottom))] text-ink sm:inset-0 sm:m-auto sm:w-[440px] sm:max-w-[calc(100%-32px)] sm:rounded-[20px] sm:p-7"
     onCancel={event => { event.preventDefault(); if (!busy && dismissible) onClose(); }}
     onClick={event => {
       if (event.target !== event.currentTarget || busy || !dismissible) return;
