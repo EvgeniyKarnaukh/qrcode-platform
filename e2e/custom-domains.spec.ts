@@ -1,6 +1,6 @@
 import { expect, test, type APIRequestContext, type Page } from "@playwright/test";
 import { createClient } from "@supabase/supabase-js";
-import { openCardRow, openDashboardCard, signInBuyer, uniqueEmail } from "./helpers";
+import { openCardRow, openDashboardCard, openSheet, signInBuyer, uniqueEmail } from "./helpers";
 
 /** Own domains (ADR 0015): connect, use, move, disconnect. The outside world is e2e/fake-domains.mjs. */
 const FAKE = "http://localhost:12113";
@@ -72,7 +72,7 @@ test("Business connects a domain, puts it on codes, and disconnects it", async (
   // Someone else's record proves nothing.
   await outside(request, { hostname: host, cname: "aaaaaaaaaaaaaaaa.customers.ltqr.net" });
   await page.getByTestId("domain-check").click();
-  await expect(page.getByTestId("domain-check-status")).not.toBeEmpty();
+  await expect(page.getByTestId("domain-check-status")).toContainText("We do not see the record yet");
   await expect(card).toHaveAttribute("data-state", "waiting_dns");
 
   await outside(request, { hostname: host, cname: target });
@@ -98,11 +98,14 @@ test("Business connects a domain, puts it on codes, and disconnects it", async (
   await expect(cardOf(page, flyer.slug)).not.toContainText(`https://${host}/`);
   await page.goto("/dashboard/domains");
   await page.getByTestId("domain-use-all").click();
+  await expect(page.getByTestId("domain-codes")).toContainText("Changed 1 code");
+  // The new screen replaces the count with its success message until the next load.
+  await page.reload();
   await expect(page.getByTestId("domain-codes")).toContainText("2 codes");
 
   // In use: cannot be disconnected.
-  await page.getByTestId("domain-remove-open").click();
-  await page.getByTestId("domain-remove-confirm").check();
+  await openSheet(page.getByTestId("domain-remove-open"), page.getByTestId("domain-remove-sheet"));
+  await expect(page.getByTestId("domain-remove-keep")).toBeFocused();
   await page.getByTestId("domain-remove").click();
   await expect(page.getByTestId("domain-remove-status")).not.toBeEmpty();
   await expect(card).toHaveCount(1);
@@ -124,8 +127,8 @@ test("Business connects a domain, puts it on codes, and disconnects it", async (
   // Nobody shows it any more: disconnect. Codes stop there and keep working on ltqr.net.
   await db().from("codes").update({ link_host: null }).eq("id", flyer.id);
   await page.reload();
-  await page.getByTestId("domain-remove-open").click();
-  await page.getByTestId("domain-remove-confirm").check();
+  await openSheet(page.getByTestId("domain-remove-open"), page.getByTestId("domain-remove-sheet"));
+  await expect(page.getByTestId("domain-remove-keep")).toBeFocused();
   await page.getByTestId("domain-remove").click();
   await expect(card).toHaveCount(0);
   for (const { slug } of [menu, flyer]) {

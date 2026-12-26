@@ -2,57 +2,82 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
 import { seoMetadata } from "@/app/_lib/seo";
-import { SiteHeader, SiteFooter, navLinkClass, buttonSecondary } from "@/app/_components/site-chrome";
+import { SiteFooter } from "@/app/_components/site-chrome";
+import { AccountHeader } from "@/app/_components/account/account-header";
+import { accountHeading, accountQuiet } from "@/app/_components/chrome-classes";
+import { Icon } from "@/app/_components/icon";
 import { getCurrentUser } from "@/modules/auth/server";
-import { getAccountContext } from "@/modules/workspaces/server";
+import { getAccountContext, hasPermission } from "@/modules/workspaces/server";
 import { getMessages, getLocale, getHref } from "@/modules/i18n/server";
 import { formatNumber } from "@/modules/i18n";
 import copy from "@/messages/dashboard-team";
-import { PrintReport } from "../../team/workspace-controls";
+import chromeCopy from "@/messages/site-chrome";
+import workspaceCopy from "@/messages/workspaces";
+import { ClientHeading } from "../client-controls";
 import { readClientReport } from "./report-read";
 
 export function generateMetadata() { return seoMetadata("/dashboard/clients/[id]", "/dashboard/clients"); }
 
 export default async function ClientPage({ params }: PageProps<"/[lang]/dashboard/clients/[id]">) {
   const [t, to] = await Promise.all([getMessages(copy), getHref()]);
-  return <div className="flex min-h-screen flex-col bg-ground print:bg-white">
-    <div className="print:hidden"><SiteHeader><Link className={navLinkClass} href={to("/dashboard/clients")}>{t.clients}</Link><Link href={to("/dashboard")} className={navLinkClass}>{t.back}</Link></SiteHeader></div>
-    <main className="mx-auto flex w-full max-w-[1000px] flex-col gap-6 px-4 sm:px-6 py-8 sm:py-12 print:p-0">
-      <Suspense fallback={<p className="text-muted">{t.loading}</p>}><ClientContent params={params} /></Suspense>
-    </main>
-    <div className="print:hidden"><SiteFooter /></div>
+  return <div className="flex flex-col bg-white">
+    <div className="min-h-dvh print:min-h-0">
+      <div className="print:hidden"><AccountHeader active="clients" parent="clients" /></div>
+      <main className="mx-auto w-full max-w-[824px] px-5 pt-5 pb-8 sm:px-8 sm:pt-14 sm:pb-16 print:max-w-none print:p-0">
+        <Link href={to("/dashboard/clients")} className="mb-4 hidden min-h-11 items-center gap-1 text-muted no-underline sm:inline-flex print:hidden"><Icon name="chevron-left" />{t.clients}</Link>
+        <Suspense fallback={<p className="text-muted">{t.loading}</p>}><ClientContent params={params} /></Suspense>
+      </main>
+    </div>
+    <div className="print:hidden"><SiteFooter languages /></div>
   </div>;
 }
 
 async function ClientContent({ params }: { params: PageProps<"/[lang]/dashboard/clients/[id]">["params"] }) {
-  const [{ id }, user, locale, t, to] = await Promise.all([params, getCurrentUser(), getLocale(), getMessages(copy), getHref()]);
+  const [{ id }, user, locale, t, to, chrome, w] = await Promise.all([params, getCurrentUser(), getLocale(), getMessages(copy), getHref(), getMessages(chromeCopy), getMessages(workspaceCopy)]);
   if (!user) redirect(`${to("/login")}?next=${encodeURIComponent(to(`/dashboard/clients/${id}`))}`);
   const account = await getAccountContext(user.id, user.email);
   const result = await readClientReport(account, id);
   if (result.state === "forbidden" || result.state === "missing") notFound();
-  if (result.state === "plan") return <p data-testid="clients-plan-note">{t.clientNote} <Link href={to("/pricing")} className="underline">{t.plans}</Link></p>;
+  if (result.state === "plan") return <><h1 className={accountHeading}>{t.clients}</h1><p data-testid="clients-plan-note">{t.clientNote} <Link href={to("/pricing")} className="underline">{t.plans}</Link></p></>;
   const { client, rows, included } = result;
+  const max = rows.reduce((value, row) => Math.max(value, row.scans), 0);
+  const total = rows.reduce((value, row) => value + row.scans, 0);
   return <>
-    <h1 className="font-display text-4xl font-semibold break-words">{client.name}</h1>
-    <p className="text-muted">{client.archived ? t.archived : t.active}</p>
-    {included ? <section className="flex flex-col gap-3">
-      <h2 className="text-xl font-semibold">{t.report}</h2>
-      <p className="text-muted">{t.reportPeriod}</p>
-      <div className="flex flex-wrap gap-3 print:hidden">
-        <a data-testid="client-report-csv" href={to(`/dashboard/clients/${client.id}/report`)} download className={buttonSecondary}>{t.reportCsv}</a>
-        <PrintReport t={t} />
-      </div>
-    </section> : <p>{t.reportUnavailable} <Link href={to("/pricing")} className="underline">{t.plans}</Link></p>}
-    {rows.length ? <table data-testid="client-report" className="w-full table-fixed rounded-card border border-line bg-surface text-left text-[13px] sm:text-sm print:border-black">
+    <div className="print:hidden">
+      <ClientHeading client={client} manage={hasPermission(account, "clients.manage")} included={included} t={t} closeText={chrome.close} failedText={w.errors.failed} />
+      {included ? !!rows.length && <div className="my-7">
+        <p data-testid="client-total" className="font-display text-[72px] font-semibold leading-none text-evergreen tracking-[-.01em] [overflow-wrap:anywhere] sm:text-[88px]">{formatNumber(locale, total)}</p>
+        <p className="mt-2 text-muted">{t.reportPeriod}</p>
+      </div> : <p className="my-7">{t.reportUnavailable} <Link href={to("/pricing")} className="underline">{t.plans}</Link></p>}
+      {rows.length ? <>
+        <ul className="mt-7 flex flex-col gap-5">
+          {rows.map(row => <li key={row.id} data-testid="client-report-row">
+            <div className="flex items-start justify-between gap-4">
+              <Link href={to(`/dashboard/scans/${row.id}`)} className="min-w-0 font-medium text-ink no-underline [overflow-wrap:anywhere] hover:text-evergreen">{row.name}</Link>
+              {included && <span data-testid="client-scans" className="font-semibold tabular-nums">{formatNumber(locale, row.scans)}</span>}
+            </div>
+            {included && <div aria-hidden="true" className="mt-2 h-2 overflow-hidden rounded bg-quiet"><div className="h-full rounded bg-aqua" style={{ width: `${max ? row.scans / max * 100 : 0}%` }} /></div>}
+          </li>)}
+        </ul>
+        {included && <a data-testid="client-report-csv" href={to(`/dashboard/clients/${client.id}/report`)} download className={`${accountQuiet} mt-8 w-full sm:w-auto`}>{t.downloadReport}</a>}
+      </> : <p className="mt-7 text-muted">{t.noCodes}</p>}
+    </div>
+    <div className="hidden print:block">
+      <h1 className="font-display text-4xl font-semibold break-words">{client.name}</h1>
+      <p className="text-muted">{client.archived ? t.archived : t.active}</p>
+      {included && <><h2 className="text-xl font-semibold">{t.report}</h2><p>{t.reportPeriod}</p></>}
+    </div>
+    {!!rows.length && <table data-testid="client-report" className="hidden w-full table-fixed border border-black text-left text-sm print:table">
       <thead><tr className="border-b border-line">
-        <th scope="col" className="p-2 sm:p-3">{t.code}</th><th scope="col" className="p-2 sm:p-3">{t.shortLink}</th>
-        {included && <th scope="col" className="w-[34%] p-2 sm:p-3 text-right sm:w-[28%]">{t.scans}</th>}
+        <th scope="col" className="p-3">{t.code}</th><th scope="col" className="p-3">{t.shortLink}</th>
+        {included && <th scope="col" className="w-[28%] p-3 text-right">{t.scans}</th>}
       </tr></thead>
-      <tbody>{rows.map(row => <tr key={row.id} data-testid="client-report-row" className="border-b border-line last:border-none print:break-inside-avoid">
-        <th scope="row" className="p-2 sm:p-3 break-words font-medium"><Link href={to(`/dashboard/scans/${row.id}`)} className="underline print:no-underline">{row.name}</Link></th>
-        <td className="p-2 sm:p-3 break-all">{row.shortLink}</td>
-        {included && <td data-testid="client-scans" className="p-2 sm:p-3 text-right tabular-nums">{formatNumber(locale, row.scans)}</td>}
+      <tbody>{rows.map(row => <tr key={row.id} className="border-b border-line last:border-none print:break-inside-avoid">
+        <th scope="row" className="p-3 break-words font-medium">{row.name}</th>
+        <td className="p-3 break-all">{row.shortLink}</td>
+        {included && <td className="p-3 text-right tabular-nums">{formatNumber(locale, row.scans)}</td>}
       </tr>)}</tbody>
-    </table> : <p className="text-muted">{t.noCodes}</p>}
+    </table>}
+    {!rows.length && <p className="hidden print:block">{t.noCodes}</p>}
   </>;
 }
