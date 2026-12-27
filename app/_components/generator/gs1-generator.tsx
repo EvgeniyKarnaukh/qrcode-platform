@@ -13,6 +13,8 @@ import { Turtle } from "../turtle";
 import { DownloadBar } from "./download-bar";
 import { Field, inputClass } from "./type-forms";
 
+const gs1InputClass = `${inputClass} min-w-0 border-[1.5px]`;
+
 const EXAMPLE = createMatrix("https://example.com/01/09520123456788", "M");
 const EMPTY: DigitalLinkInput = { website: "", gtin: "", batch: "", serial: "", expiry: "" };
 
@@ -83,7 +85,7 @@ export function Gs1Generator({
                 value={input.gtin}
                 onChange={set("gtin")}
                 onBlur={() => setLeft({ ...left, gtin: true })}
-                className={inputClass}
+                className={gs1InputClass}
               />
             )}
           </Field>
@@ -100,7 +102,7 @@ export function Gs1Generator({
                 value={input.website}
                 onChange={set("website")}
                 onBlur={() => setLeft({ ...left, website: true })}
-                className={inputClass}
+                className={gs1InputClass}
               />
             )}
           </Field>
@@ -113,17 +115,17 @@ export function Gs1Generator({
               <p className="text-sm text-muted">{t.moreHint}</p>
               <Field label={t.batch.label} error={errorFor("batch-invalid")}>
                 {(props) => (
-                  <input {...props} data-testid="gs1-batch" autoComplete="off" spellCheck={false} placeholder={t.batch.placeholder} value={input.batch} onChange={set("batch")} className={inputClass} />
+                  <input {...props} data-testid="gs1-batch" autoComplete="off" spellCheck={false} placeholder={t.batch.placeholder} value={input.batch} onChange={set("batch")} className={gs1InputClass} />
                 )}
               </Field>
               <Field label={t.serial.label} error={errorFor("serial-invalid")}>
                 {(props) => (
-                  <input {...props} data-testid="gs1-serial" autoComplete="off" spellCheck={false} placeholder={t.serial.placeholder} value={input.serial} onChange={set("serial")} className={inputClass} />
+                  <input {...props} data-testid="gs1-serial" autoComplete="off" spellCheck={false} placeholder={t.serial.placeholder} value={input.serial} onChange={set("serial")} className={gs1InputClass} />
                 )}
               </Field>
               <Field label={t.expiry.label} error={errorFor("expiry-invalid")}>
                 {(props) => (
-                  <input {...props} data-testid="gs1-expiry" type="date" min="2000-01-01" max="2099-12-31" value={input.expiry} onChange={set("expiry")} className={inputClass} />
+                  <input {...props} data-testid="gs1-expiry" type="date" min="2000-01-01" max="2099-12-31" value={input.expiry} onChange={set("expiry")} className={gs1InputClass} />
                 )}
               </Field>
             </div>

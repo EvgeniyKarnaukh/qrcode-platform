@@ -29,17 +29,11 @@ export interface LandingContent {
 
 const en = {
   breadcrumbHome: "Home",
-  myCodes: "My codes",
   stepsHeading: "How to make it",
   faqHeading: "Questions",
   typesHeading: "All free QR code types",
   usesHeading: "QR codes for your business",
   directoryIntro: "Every type is free, with no sign-up and no watermark. Download PNG, SVG or a print-ready PDF.",
-  permanent: {
-    title: "Printing it on something that lasts?",
-    text: "A free code can never change after printing. A permanent code can: change the link any time, see scans, and it keeps working even if you stop paying us.",
-    cta: "Make a permanent code, {price} once",
-  },
   pages: {
     "url-qr-code-generator": {
       kind: "website",

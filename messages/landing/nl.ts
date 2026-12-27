@@ -1,16 +1,10 @@
 const nl = {
   breadcrumbHome: "Home",
-  myCodes: "Mijn codes",
   stepsHeading: "Zo maak je hem",
   faqHeading: "Vragen",
   typesHeading: "Alle soorten gratis QR-codes",
   usesHeading: "QR-codes voor je bedrijf",
   directoryIntro: "Elke soort is gratis, zonder registratie en zonder watermerk. Download PNG, SVG of een drukklare PDF.",
-  permanent: {
-    title: "Druk je hem op iets dat lang meegaat?",
-    text: "Een gratis code kan na het drukken nooit meer veranderen. Een permanente code wel: wijzig de link wanneer je wilt, bekijk de scans, en hij blijft werken, ook als je ons niet meer betaalt.",
-    cta: "Maak een permanente code, eenmalig {price}",
-  },
   pages: {
     "url-qr-code-generator": {
       kind: "website",

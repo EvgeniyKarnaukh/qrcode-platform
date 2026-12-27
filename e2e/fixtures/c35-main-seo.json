@@ -1,0 +1,838 @@
+{
+  "/url-qr-code-generator": {
+    "title": "Free URL QR code generator",
+    "description": "Turn a website link into a free QR code without an account. Download PNG, SVG or PDF and test it before printing.",
+    "canonical": "https://lifetimeqrcode.com/url-qr-code-generator",
+    "alternates": {
+      "en": "https://lifetimeqrcode.com/url-qr-code-generator",
+      "de": "https://lifetimeqrcode.com/de/url-qr-code-generator",
+      "fr": "https://lifetimeqrcode.com/fr/url-qr-code-generator",
+      "es": "https://lifetimeqrcode.com/es/url-qr-code-generator",
+      "it": "https://lifetimeqrcode.com/it/url-qr-code-generator",
+      "pt": "https://lifetimeqrcode.com/pt/url-qr-code-generator",
+      "nl": "https://lifetimeqrcode.com/nl/url-qr-code-generator",
+      "pl": "https://lifetimeqrcode.com/pl/url-qr-code-generator",
+      "uk": "https://lifetimeqrcode.com/uk/url-qr-code-generator",
+      "tr": "https://lifetimeqrcode.com/tr/url-qr-code-generator",
+      "x-default": "https://lifetimeqrcode.com/url-qr-code-generator"
+    },
+    "jsonLdSha256": "86bf95f0bd98f547f5ac5b5796c0c973761540cdca70da4ca45acc48cef5529f"
+  },
+  "/wifi-qr-code-generator": {
+    "title": "Free Wi-Fi QR code generator",
+    "description": "Create a QR code that lets guests join your Wi-Fi without typing the password. Download and print it for free.",
+    "canonical": "https://lifetimeqrcode.com/wifi-qr-code-generator",
+    "alternates": {
+      "en": "https://lifetimeqrcode.com/wifi-qr-code-generator",
+      "de": "https://lifetimeqrcode.com/de/wifi-qr-code-generator",
+      "fr": "https://lifetimeqrcode.com/fr/wifi-qr-code-generator",
+      "es": "https://lifetimeqrcode.com/es/wifi-qr-code-generator",
+      "it": "https://lifetimeqrcode.com/it/wifi-qr-code-generator",
+      "pt": "https://lifetimeqrcode.com/pt/wifi-qr-code-generator",
+      "nl": "https://lifetimeqrcode.com/nl/wifi-qr-code-generator",
+      "pl": "https://lifetimeqrcode.com/pl/wifi-qr-code-generator",
+      "uk": "https://lifetimeqrcode.com/uk/wifi-qr-code-generator",
+      "tr": "https://lifetimeqrcode.com/tr/wifi-qr-code-generator",
+      "x-default": "https://lifetimeqrcode.com/wifi-qr-code-generator"
+    },
+    "jsonLdSha256": "a82f89392a778dbab9a8938b18724de8c6550858d709e75b90936dbe579e37f3"
+  },
+  "/vcard-qr-code-generator": {
+    "title": "Free vCard QR code generator",
+    "description": "Share your contact details with a QR code. Create a free vCard code that opens a contact on a compatible phone.",
+    "canonical": "https://lifetimeqrcode.com/vcard-qr-code-generator",
+    "alternates": {
+      "en": "https://lifetimeqrcode.com/vcard-qr-code-generator",
+      "de": "https://lifetimeqrcode.com/de/vcard-qr-code-generator",
+      "fr": "https://lifetimeqrcode.com/fr/vcard-qr-code-generator",
+      "es": "https://lifetimeqrcode.com/es/vcard-qr-code-generator",
+      "it": "https://lifetimeqrcode.com/it/vcard-qr-code-generator",
+      "pt": "https://lifetimeqrcode.com/pt/vcard-qr-code-generator",
+      "nl": "https://lifetimeqrcode.com/nl/vcard-qr-code-generator",
+      "pl": "https://lifetimeqrcode.com/pl/vcard-qr-code-generator",
+      "uk": "https://lifetimeqrcode.com/uk/vcard-qr-code-generator",
+      "tr": "https://lifetimeqrcode.com/tr/vcard-qr-code-generator",
+      "x-default": "https://lifetimeqrcode.com/vcard-qr-code-generator"
+    },
+    "jsonLdSha256": "c255d0fc8cbe847e2389e7dbbd9dd42d08ca67a0f24b703c8285eb0bbc470b97"
+  },
+  "/whatsapp-qr-code-generator": {
+    "title": "Free WhatsApp QR code generator",
+    "description": "Create a QR code that opens a WhatsApp conversation. Add a number and optional message, then download it for free.",
+    "canonical": "https://lifetimeqrcode.com/whatsapp-qr-code-generator",
+    "alternates": {
+      "en": "https://lifetimeqrcode.com/whatsapp-qr-code-generator",
+      "de": "https://lifetimeqrcode.com/de/whatsapp-qr-code-generator",
+      "fr": "https://lifetimeqrcode.com/fr/whatsapp-qr-code-generator",
+      "es": "https://lifetimeqrcode.com/es/whatsapp-qr-code-generator",
+      "it": "https://lifetimeqrcode.com/it/whatsapp-qr-code-generator",
+      "pt": "https://lifetimeqrcode.com/pt/whatsapp-qr-code-generator",
+      "nl": "https://lifetimeqrcode.com/nl/whatsapp-qr-code-generator",
+      "pl": "https://lifetimeqrcode.com/pl/whatsapp-qr-code-generator",
+      "uk": "https://lifetimeqrcode.com/uk/whatsapp-qr-code-generator",
+      "tr": "https://lifetimeqrcode.com/tr/whatsapp-qr-code-generator",
+      "x-default": "https://lifetimeqrcode.com/whatsapp-qr-code-generator"
+    },
+    "jsonLdSha256": "4d495a0fa72b28fd1dabfd54897d123e98aa4d01b92f946e85541a6e084bc1bb"
+  },
+  "/text-qr-code-generator": {
+    "title": "Free text QR code generator",
+    "description": "Store a short plain-text message in a free QR code. Download the image and share it without a sign-in.",
+    "canonical": "https://lifetimeqrcode.com/text-qr-code-generator",
+    "alternates": {
+      "en": "https://lifetimeqrcode.com/text-qr-code-generator",
+      "de": "https://lifetimeqrcode.com/de/text-qr-code-generator",
+      "fr": "https://lifetimeqrcode.com/fr/text-qr-code-generator",
+      "es": "https://lifetimeqrcode.com/es/text-qr-code-generator",
+      "it": "https://lifetimeqrcode.com/it/text-qr-code-generator",
+      "pt": "https://lifetimeqrcode.com/pt/text-qr-code-generator",
+      "nl": "https://lifetimeqrcode.com/nl/text-qr-code-generator",
+      "pl": "https://lifetimeqrcode.com/pl/text-qr-code-generator",
+      "uk": "https://lifetimeqrcode.com/uk/text-qr-code-generator",
+      "tr": "https://lifetimeqrcode.com/tr/text-qr-code-generator",
+      "x-default": "https://lifetimeqrcode.com/text-qr-code-generator"
+    },
+    "jsonLdSha256": "4245a4371e7cf52f61e049952f3c58a5fb395f72c41fbfc2bc69c3b0addb89e6"
+  },
+  "/email-qr-code-generator": {
+    "title": "Free email QR code generator",
+    "description": "Make a free QR code to open a new email with the recipient, subject and message filled in.",
+    "canonical": "https://lifetimeqrcode.com/email-qr-code-generator",
+    "alternates": {
+      "en": "https://lifetimeqrcode.com/email-qr-code-generator",
+      "de": "https://lifetimeqrcode.com/de/email-qr-code-generator",
+      "fr": "https://lifetimeqrcode.com/fr/email-qr-code-generator",
+      "es": "https://lifetimeqrcode.com/es/email-qr-code-generator",
+      "it": "https://lifetimeqrcode.com/it/email-qr-code-generator",
+      "pt": "https://lifetimeqrcode.com/pt/email-qr-code-generator",
+      "nl": "https://lifetimeqrcode.com/nl/email-qr-code-generator",
+      "pl": "https://lifetimeqrcode.com/pl/email-qr-code-generator",
+      "uk": "https://lifetimeqrcode.com/uk/email-qr-code-generator",
+      "tr": "https://lifetimeqrcode.com/tr/email-qr-code-generator",
+      "x-default": "https://lifetimeqrcode.com/email-qr-code-generator"
+    },
+    "jsonLdSha256": "a480aa706c1afd9d8bc8b94e8ea596ea690df60123ae56c4c9968407c1cdaf80"
+  },
+  "/phone-qr-code-generator": {
+    "title": "Free phone number QR code generator",
+    "description": "Create a free QR code that opens a phone number in the dialer. Download and test it before you print.",
+    "canonical": "https://lifetimeqrcode.com/phone-qr-code-generator",
+    "alternates": {
+      "en": "https://lifetimeqrcode.com/phone-qr-code-generator",
+      "de": "https://lifetimeqrcode.com/de/phone-qr-code-generator",
+      "fr": "https://lifetimeqrcode.com/fr/phone-qr-code-generator",
+      "es": "https://lifetimeqrcode.com/es/phone-qr-code-generator",
+      "it": "https://lifetimeqrcode.com/it/phone-qr-code-generator",
+      "pt": "https://lifetimeqrcode.com/pt/phone-qr-code-generator",
+      "nl": "https://lifetimeqrcode.com/nl/phone-qr-code-generator",
+      "pl": "https://lifetimeqrcode.com/pl/phone-qr-code-generator",
+      "uk": "https://lifetimeqrcode.com/uk/phone-qr-code-generator",
+      "tr": "https://lifetimeqrcode.com/tr/phone-qr-code-generator",
+      "x-default": "https://lifetimeqrcode.com/phone-qr-code-generator"
+    },
+    "jsonLdSha256": "df60bf5a58c2ba41b9c45fa51c539c6ceddcdde283a97697df946a72608f5a06"
+  },
+  "/sms-qr-code-generator": {
+    "title": "Free SMS QR code generator",
+    "description": "Create a free QR code that opens a text message to a chosen number, with an optional prefilled message.",
+    "canonical": "https://lifetimeqrcode.com/sms-qr-code-generator",
+    "alternates": {
+      "en": "https://lifetimeqrcode.com/sms-qr-code-generator",
+      "de": "https://lifetimeqrcode.com/de/sms-qr-code-generator",
+      "fr": "https://lifetimeqrcode.com/fr/sms-qr-code-generator",
+      "es": "https://lifetimeqrcode.com/es/sms-qr-code-generator",
+      "it": "https://lifetimeqrcode.com/it/sms-qr-code-generator",
+      "pt": "https://lifetimeqrcode.com/pt/sms-qr-code-generator",
+      "nl": "https://lifetimeqrcode.com/nl/sms-qr-code-generator",
+      "pl": "https://lifetimeqrcode.com/pl/sms-qr-code-generator",
+      "uk": "https://lifetimeqrcode.com/uk/sms-qr-code-generator",
+      "tr": "https://lifetimeqrcode.com/tr/sms-qr-code-generator",
+      "x-default": "https://lifetimeqrcode.com/sms-qr-code-generator"
+    },
+    "jsonLdSha256": "7ed3ab54887c6e7f6e105b9bd03ef8d36111d386a3835439a60ad17d04d19a1f"
+  },
+  "/location-qr-code-generator": {
+    "title": "Free location QR code generator",
+    "description": "Share a location with a free QR code that opens map coordinates. Download PNG, SVG or PDF for printing.",
+    "canonical": "https://lifetimeqrcode.com/location-qr-code-generator",
+    "alternates": {
+      "en": "https://lifetimeqrcode.com/location-qr-code-generator",
+      "de": "https://lifetimeqrcode.com/de/location-qr-code-generator",
+      "fr": "https://lifetimeqrcode.com/fr/location-qr-code-generator",
+      "es": "https://lifetimeqrcode.com/es/location-qr-code-generator",
+      "it": "https://lifetimeqrcode.com/it/location-qr-code-generator",
+      "pt": "https://lifetimeqrcode.com/pt/location-qr-code-generator",
+      "nl": "https://lifetimeqrcode.com/nl/location-qr-code-generator",
+      "pl": "https://lifetimeqrcode.com/pl/location-qr-code-generator",
+      "uk": "https://lifetimeqrcode.com/uk/location-qr-code-generator",
+      "tr": "https://lifetimeqrcode.com/tr/location-qr-code-generator",
+      "x-default": "https://lifetimeqrcode.com/location-qr-code-generator"
+    },
+    "jsonLdSha256": "4e5de16a40ffe0dd18e6a6e14fa7a71353085fadd283b3d08f65bbdbb2fb8f0c"
+  },
+  "/dynamic-qr-code": {
+    "title": "Dynamic QR codes that you can edit",
+    "description": "Learn how dynamic QR codes let you change the destination without reprinting. Buy a permanent code with a one-time payment.",
+    "canonical": "https://lifetimeqrcode.com/dynamic-qr-code",
+    "alternates": {
+      "en": "https://lifetimeqrcode.com/dynamic-qr-code",
+      "de": "https://lifetimeqrcode.com/de/dynamic-qr-code",
+      "fr": "https://lifetimeqrcode.com/fr/dynamic-qr-code",
+      "es": "https://lifetimeqrcode.com/es/dynamic-qr-code",
+      "it": "https://lifetimeqrcode.com/it/dynamic-qr-code",
+      "pt": "https://lifetimeqrcode.com/pt/dynamic-qr-code",
+      "nl": "https://lifetimeqrcode.com/nl/dynamic-qr-code",
+      "pl": "https://lifetimeqrcode.com/pl/dynamic-qr-code",
+      "uk": "https://lifetimeqrcode.com/uk/dynamic-qr-code",
+      "tr": "https://lifetimeqrcode.com/tr/dynamic-qr-code",
+      "x-default": "https://lifetimeqrcode.com/dynamic-qr-code"
+    },
+    "jsonLdSha256": "04390651f258f06c5c4e09a73f4a9bb2b6940b3d1c76023b4877a18b82966388"
+  },
+  "/qr-code-for-restaurant-menu": {
+    "title": "QR codes for restaurant menus",
+    "description": "Share your menu with a QR code on table cards or signs. Choose a free static link or a permanent code you can edit.",
+    "canonical": "https://lifetimeqrcode.com/qr-code-for-restaurant-menu",
+    "alternates": {
+      "en": "https://lifetimeqrcode.com/qr-code-for-restaurant-menu",
+      "de": "https://lifetimeqrcode.com/de/qr-code-for-restaurant-menu",
+      "fr": "https://lifetimeqrcode.com/fr/qr-code-for-restaurant-menu",
+      "es": "https://lifetimeqrcode.com/es/qr-code-for-restaurant-menu",
+      "it": "https://lifetimeqrcode.com/it/qr-code-for-restaurant-menu",
+      "pt": "https://lifetimeqrcode.com/pt/qr-code-for-restaurant-menu",
+      "nl": "https://lifetimeqrcode.com/nl/qr-code-for-restaurant-menu",
+      "pl": "https://lifetimeqrcode.com/pl/qr-code-for-restaurant-menu",
+      "uk": "https://lifetimeqrcode.com/uk/qr-code-for-restaurant-menu",
+      "tr": "https://lifetimeqrcode.com/tr/qr-code-for-restaurant-menu",
+      "x-default": "https://lifetimeqrcode.com/qr-code-for-restaurant-menu"
+    },
+    "jsonLdSha256": "a3cbf1fe735a0005fd3b35717747a3ca209d8955e35515c58cf04ee63eee65ab"
+  },
+  "/qr-code-for-business-cards": {
+    "title": "QR codes for business cards",
+    "description": "Share contact details from a printed business card. Use a free contact QR code or choose a permanent editable code.",
+    "canonical": "https://lifetimeqrcode.com/qr-code-for-business-cards",
+    "alternates": {
+      "en": "https://lifetimeqrcode.com/qr-code-for-business-cards",
+      "de": "https://lifetimeqrcode.com/de/qr-code-for-business-cards",
+      "fr": "https://lifetimeqrcode.com/fr/qr-code-for-business-cards",
+      "es": "https://lifetimeqrcode.com/es/qr-code-for-business-cards",
+      "it": "https://lifetimeqrcode.com/it/qr-code-for-business-cards",
+      "pt": "https://lifetimeqrcode.com/pt/qr-code-for-business-cards",
+      "nl": "https://lifetimeqrcode.com/nl/qr-code-for-business-cards",
+      "pl": "https://lifetimeqrcode.com/pl/qr-code-for-business-cards",
+      "uk": "https://lifetimeqrcode.com/uk/qr-code-for-business-cards",
+      "tr": "https://lifetimeqrcode.com/tr/qr-code-for-business-cards",
+      "x-default": "https://lifetimeqrcode.com/qr-code-for-business-cards"
+    },
+    "jsonLdSha256": "30e4cc2c3fca8ae27e1bb42f3efcb093332c572babaea847017aaa1a5030489a"
+  },
+  "/qr-code-for-google-reviews": {
+    "title": "QR codes for Google reviews",
+    "description": "Help customers find your Google review link with a QR code on receipts, signs or cards. Create and test your code for free.",
+    "canonical": "https://lifetimeqrcode.com/qr-code-for-google-reviews",
+    "alternates": {
+      "en": "https://lifetimeqrcode.com/qr-code-for-google-reviews",
+      "de": "https://lifetimeqrcode.com/de/qr-code-for-google-reviews",
+      "fr": "https://lifetimeqrcode.com/fr/qr-code-for-google-reviews",
+      "es": "https://lifetimeqrcode.com/es/qr-code-for-google-reviews",
+      "it": "https://lifetimeqrcode.com/it/qr-code-for-google-reviews",
+      "pt": "https://lifetimeqrcode.com/pt/qr-code-for-google-reviews",
+      "nl": "https://lifetimeqrcode.com/nl/qr-code-for-google-reviews",
+      "pl": "https://lifetimeqrcode.com/pl/qr-code-for-google-reviews",
+      "uk": "https://lifetimeqrcode.com/uk/qr-code-for-google-reviews",
+      "tr": "https://lifetimeqrcode.com/tr/qr-code-for-google-reviews",
+      "x-default": "https://lifetimeqrcode.com/qr-code-for-google-reviews"
+    },
+    "jsonLdSha256": "adf9fab2a047dae05a2d817448498287256be6e0bee82a929a6edcd298cc2656"
+  },
+  "/qr-code-for-packaging": {
+    "title": "QR codes for product packaging",
+    "description": "Link printed packaging to instructions, product information or a website. Choose a free static code or an editable permanent code.",
+    "canonical": "https://lifetimeqrcode.com/qr-code-for-packaging",
+    "alternates": {
+      "en": "https://lifetimeqrcode.com/qr-code-for-packaging",
+      "de": "https://lifetimeqrcode.com/de/qr-code-for-packaging",
+      "fr": "https://lifetimeqrcode.com/fr/qr-code-for-packaging",
+      "es": "https://lifetimeqrcode.com/es/qr-code-for-packaging",
+      "it": "https://lifetimeqrcode.com/it/qr-code-for-packaging",
+      "pt": "https://lifetimeqrcode.com/pt/qr-code-for-packaging",
+      "nl": "https://lifetimeqrcode.com/nl/qr-code-for-packaging",
+      "pl": "https://lifetimeqrcode.com/pl/qr-code-for-packaging",
+      "uk": "https://lifetimeqrcode.com/uk/qr-code-for-packaging",
+      "tr": "https://lifetimeqrcode.com/tr/qr-code-for-packaging",
+      "x-default": "https://lifetimeqrcode.com/qr-code-for-packaging"
+    },
+    "jsonLdSha256": "fd9210b76563267396bbc39ec16670f4fb63c891c6533b61d70ed1acd772a71f"
+  },
+  "/gs1-digital-link-generator": {
+    "title": "Free GS1 Digital Link QR code generator",
+    "description": "Enter a GTIN and your website to make a GS1 Digital Link QR code for packaging. Free, no sign-up. Download SVG, PNG or PDF.",
+    "canonical": "https://lifetimeqrcode.com/gs1-digital-link-generator",
+    "alternates": {
+      "en": "https://lifetimeqrcode.com/gs1-digital-link-generator",
+      "de": "https://lifetimeqrcode.com/de/gs1-digital-link-generator",
+      "fr": "https://lifetimeqrcode.com/fr/gs1-digital-link-generator",
+      "es": "https://lifetimeqrcode.com/es/gs1-digital-link-generator",
+      "it": "https://lifetimeqrcode.com/it/gs1-digital-link-generator",
+      "pt": "https://lifetimeqrcode.com/pt/gs1-digital-link-generator",
+      "nl": "https://lifetimeqrcode.com/nl/gs1-digital-link-generator",
+      "pl": "https://lifetimeqrcode.com/pl/gs1-digital-link-generator",
+      "uk": "https://lifetimeqrcode.com/uk/gs1-digital-link-generator",
+      "tr": "https://lifetimeqrcode.com/tr/gs1-digital-link-generator",
+      "x-default": "https://lifetimeqrcode.com/gs1-digital-link-generator"
+    },
+    "jsonLdSha256": "93de0b246434b8620d7331e521e34967efb40c1d7f5519e5a99aa5f7bfe56b7e"
+  },
+  "/qr-code-for-events": {
+    "title": "QR codes for events",
+    "description": "Share event information or schedules with a QR code on tickets and posters. Choose a static or editable permanent code.",
+    "canonical": "https://lifetimeqrcode.com/qr-code-for-events",
+    "alternates": {
+      "en": "https://lifetimeqrcode.com/qr-code-for-events",
+      "de": "https://lifetimeqrcode.com/de/qr-code-for-events",
+      "fr": "https://lifetimeqrcode.com/fr/qr-code-for-events",
+      "es": "https://lifetimeqrcode.com/es/qr-code-for-events",
+      "it": "https://lifetimeqrcode.com/it/qr-code-for-events",
+      "pt": "https://lifetimeqrcode.com/pt/qr-code-for-events",
+      "nl": "https://lifetimeqrcode.com/nl/qr-code-for-events",
+      "pl": "https://lifetimeqrcode.com/pl/qr-code-for-events",
+      "uk": "https://lifetimeqrcode.com/uk/qr-code-for-events",
+      "tr": "https://lifetimeqrcode.com/tr/qr-code-for-events",
+      "x-default": "https://lifetimeqrcode.com/qr-code-for-events"
+    },
+    "jsonLdSha256": "f58336a7d0c60ec81a6851739e32fc252cf0bf07dadecaa6c37b1b2bc52aac08"
+  },
+  "/qr-code-for-real-estate": {
+    "title": "QR codes for real estate",
+    "description": "Share property listings from signs and flyers using QR codes. Choose a permanent code if the listing link may change.",
+    "canonical": "https://lifetimeqrcode.com/qr-code-for-real-estate",
+    "alternates": {
+      "en": "https://lifetimeqrcode.com/qr-code-for-real-estate",
+      "de": "https://lifetimeqrcode.com/de/qr-code-for-real-estate",
+      "fr": "https://lifetimeqrcode.com/fr/qr-code-for-real-estate",
+      "es": "https://lifetimeqrcode.com/es/qr-code-for-real-estate",
+      "it": "https://lifetimeqrcode.com/it/qr-code-for-real-estate",
+      "pt": "https://lifetimeqrcode.com/pt/qr-code-for-real-estate",
+      "nl": "https://lifetimeqrcode.com/nl/qr-code-for-real-estate",
+      "pl": "https://lifetimeqrcode.com/pl/qr-code-for-real-estate",
+      "uk": "https://lifetimeqrcode.com/uk/qr-code-for-real-estate",
+      "tr": "https://lifetimeqrcode.com/tr/qr-code-for-real-estate",
+      "x-default": "https://lifetimeqrcode.com/qr-code-for-real-estate"
+    },
+    "jsonLdSha256": "0aafa3234093c13f93b084928cbf89a4101021bdfbde802297e15435c0be8968"
+  },
+  "/de/wifi-qr-code-generator": {
+    "title": "Kostenloser WLAN-QR-Code-Generator",
+    "description": "Erstellen Sie einen QR-Code, mit dem Gäste ohne Passworteingabe in Ihr WLAN kommen. Kostenlos herunterladen und drucken.",
+    "canonical": "https://lifetimeqrcode.com/de/wifi-qr-code-generator",
+    "alternates": {
+      "en": "https://lifetimeqrcode.com/wifi-qr-code-generator",
+      "de": "https://lifetimeqrcode.com/de/wifi-qr-code-generator",
+      "fr": "https://lifetimeqrcode.com/fr/wifi-qr-code-generator",
+      "es": "https://lifetimeqrcode.com/es/wifi-qr-code-generator",
+      "it": "https://lifetimeqrcode.com/it/wifi-qr-code-generator",
+      "pt": "https://lifetimeqrcode.com/pt/wifi-qr-code-generator",
+      "nl": "https://lifetimeqrcode.com/nl/wifi-qr-code-generator",
+      "pl": "https://lifetimeqrcode.com/pl/wifi-qr-code-generator",
+      "uk": "https://lifetimeqrcode.com/uk/wifi-qr-code-generator",
+      "tr": "https://lifetimeqrcode.com/tr/wifi-qr-code-generator",
+      "x-default": "https://lifetimeqrcode.com/wifi-qr-code-generator"
+    },
+    "jsonLdSha256": "5426de5a00b75fbbacdbcee4ef50950c041e4bc1d93eaf9623feffca00818286"
+  },
+  "/de/qr-code-for-restaurant-menu": {
+    "title": "QR-Codes für Speisekarten",
+    "description": "Zeigen Sie Ihre Speisekarte per QR-Code auf Tischkarten oder Schildern. Kostenlos und statisch oder dauerhaft und änderbar.",
+    "canonical": "https://lifetimeqrcode.com/de/qr-code-for-restaurant-menu",
+    "alternates": {
+      "en": "https://lifetimeqrcode.com/qr-code-for-restaurant-menu",
+      "de": "https://lifetimeqrcode.com/de/qr-code-for-restaurant-menu",
+      "fr": "https://lifetimeqrcode.com/fr/qr-code-for-restaurant-menu",
+      "es": "https://lifetimeqrcode.com/es/qr-code-for-restaurant-menu",
+      "it": "https://lifetimeqrcode.com/it/qr-code-for-restaurant-menu",
+      "pt": "https://lifetimeqrcode.com/pt/qr-code-for-restaurant-menu",
+      "nl": "https://lifetimeqrcode.com/nl/qr-code-for-restaurant-menu",
+      "pl": "https://lifetimeqrcode.com/pl/qr-code-for-restaurant-menu",
+      "uk": "https://lifetimeqrcode.com/uk/qr-code-for-restaurant-menu",
+      "tr": "https://lifetimeqrcode.com/tr/qr-code-for-restaurant-menu",
+      "x-default": "https://lifetimeqrcode.com/qr-code-for-restaurant-menu"
+    },
+    "jsonLdSha256": "f72ceda294604d162a049a01ef7e1b217de2602b01434db6aafa1f003733f9bf"
+  },
+  "/de/gs1-digital-link-generator": {
+    "title": "Kostenloser QR-Code-Generator für GS1 Digital Link",
+    "description": "GTIN und Website eingeben und einen QR-Code mit GS1 Digital Link für Verpackungen erstellen. Kostenlos, ohne Anmeldung, als SVG, PNG oder PDF.",
+    "canonical": "https://lifetimeqrcode.com/de/gs1-digital-link-generator",
+    "alternates": {
+      "en": "https://lifetimeqrcode.com/gs1-digital-link-generator",
+      "de": "https://lifetimeqrcode.com/de/gs1-digital-link-generator",
+      "fr": "https://lifetimeqrcode.com/fr/gs1-digital-link-generator",
+      "es": "https://lifetimeqrcode.com/es/gs1-digital-link-generator",
+      "it": "https://lifetimeqrcode.com/it/gs1-digital-link-generator",
+      "pt": "https://lifetimeqrcode.com/pt/gs1-digital-link-generator",
+      "nl": "https://lifetimeqrcode.com/nl/gs1-digital-link-generator",
+      "pl": "https://lifetimeqrcode.com/pl/gs1-digital-link-generator",
+      "uk": "https://lifetimeqrcode.com/uk/gs1-digital-link-generator",
+      "tr": "https://lifetimeqrcode.com/tr/gs1-digital-link-generator",
+      "x-default": "https://lifetimeqrcode.com/gs1-digital-link-generator"
+    },
+    "jsonLdSha256": "844ba1589690765c93d219c8c8fc8668e27425373562ffcb20df852248ed5637"
+  },
+  "/fr/wifi-qr-code-generator": {
+    "title": "Générateur de QR code Wi-Fi gratuit",
+    "description": "Créez un QR code pour que vos invités rejoignent votre Wi-Fi sans taper le mot de passe. Téléchargez et imprimez-le gratuitement.",
+    "canonical": "https://lifetimeqrcode.com/fr/wifi-qr-code-generator",
+    "alternates": {
+      "en": "https://lifetimeqrcode.com/wifi-qr-code-generator",
+      "de": "https://lifetimeqrcode.com/de/wifi-qr-code-generator",
+      "fr": "https://lifetimeqrcode.com/fr/wifi-qr-code-generator",
+      "es": "https://lifetimeqrcode.com/es/wifi-qr-code-generator",
+      "it": "https://lifetimeqrcode.com/it/wifi-qr-code-generator",
+      "pt": "https://lifetimeqrcode.com/pt/wifi-qr-code-generator",
+      "nl": "https://lifetimeqrcode.com/nl/wifi-qr-code-generator",
+      "pl": "https://lifetimeqrcode.com/pl/wifi-qr-code-generator",
+      "uk": "https://lifetimeqrcode.com/uk/wifi-qr-code-generator",
+      "tr": "https://lifetimeqrcode.com/tr/wifi-qr-code-generator",
+      "x-default": "https://lifetimeqrcode.com/wifi-qr-code-generator"
+    },
+    "jsonLdSha256": "48bac89475d552b7f567dc77095e204c5e84dba6413e35c7e35cc0345f22b848"
+  },
+  "/fr/qr-code-for-restaurant-menu": {
+    "title": "QR codes pour menus de restaurant",
+    "description": "Partagez votre menu avec un QR code sur les chevalets ou les panneaux. Lien statique gratuit ou code permanent modifiable.",
+    "canonical": "https://lifetimeqrcode.com/fr/qr-code-for-restaurant-menu",
+    "alternates": {
+      "en": "https://lifetimeqrcode.com/qr-code-for-restaurant-menu",
+      "de": "https://lifetimeqrcode.com/de/qr-code-for-restaurant-menu",
+      "fr": "https://lifetimeqrcode.com/fr/qr-code-for-restaurant-menu",
+      "es": "https://lifetimeqrcode.com/es/qr-code-for-restaurant-menu",
+      "it": "https://lifetimeqrcode.com/it/qr-code-for-restaurant-menu",
+      "pt": "https://lifetimeqrcode.com/pt/qr-code-for-restaurant-menu",
+      "nl": "https://lifetimeqrcode.com/nl/qr-code-for-restaurant-menu",
+      "pl": "https://lifetimeqrcode.com/pl/qr-code-for-restaurant-menu",
+      "uk": "https://lifetimeqrcode.com/uk/qr-code-for-restaurant-menu",
+      "tr": "https://lifetimeqrcode.com/tr/qr-code-for-restaurant-menu",
+      "x-default": "https://lifetimeqrcode.com/qr-code-for-restaurant-menu"
+    },
+    "jsonLdSha256": "a56aa494667d7a872e0ddb7abaa760b538489592714043a04db71f6bd1ef04d1"
+  },
+  "/fr/gs1-digital-link-generator": {
+    "title": "Générateur gratuit de QR codes GS1 Digital Link",
+    "description": "Saisissez un GTIN et votre site pour créer un QR code GS1 Digital Link pour vos emballages. Gratuit, sans inscription, en SVG, PNG ou PDF.",
+    "canonical": "https://lifetimeqrcode.com/fr/gs1-digital-link-generator",
+    "alternates": {
+      "en": "https://lifetimeqrcode.com/gs1-digital-link-generator",
+      "de": "https://lifetimeqrcode.com/de/gs1-digital-link-generator",
+      "fr": "https://lifetimeqrcode.com/fr/gs1-digital-link-generator",
+      "es": "https://lifetimeqrcode.com/es/gs1-digital-link-generator",
+      "it": "https://lifetimeqrcode.com/it/gs1-digital-link-generator",
+      "pt": "https://lifetimeqrcode.com/pt/gs1-digital-link-generator",
+      "nl": "https://lifetimeqrcode.com/nl/gs1-digital-link-generator",
+      "pl": "https://lifetimeqrcode.com/pl/gs1-digital-link-generator",
+      "uk": "https://lifetimeqrcode.com/uk/gs1-digital-link-generator",
+      "tr": "https://lifetimeqrcode.com/tr/gs1-digital-link-generator",
+      "x-default": "https://lifetimeqrcode.com/gs1-digital-link-generator"
+    },
+    "jsonLdSha256": "8a6967e99b082867aa42df23c0f01bbd2fafcf1cde16f2cd7b8ba4475ee2dde2"
+  },
+  "/es/wifi-qr-code-generator": {
+    "title": "Generador de códigos QR para Wi-Fi gratis",
+    "description": "Cree un código QR para que sus invitados se conecten al Wi-Fi sin escribir la contraseña. Descárguelo e imprímalo gratis.",
+    "canonical": "https://lifetimeqrcode.com/es/wifi-qr-code-generator",
+    "alternates": {
+      "en": "https://lifetimeqrcode.com/wifi-qr-code-generator",
+      "de": "https://lifetimeqrcode.com/de/wifi-qr-code-generator",
+      "fr": "https://lifetimeqrcode.com/fr/wifi-qr-code-generator",
+      "es": "https://lifetimeqrcode.com/es/wifi-qr-code-generator",
+      "it": "https://lifetimeqrcode.com/it/wifi-qr-code-generator",
+      "pt": "https://lifetimeqrcode.com/pt/wifi-qr-code-generator",
+      "nl": "https://lifetimeqrcode.com/nl/wifi-qr-code-generator",
+      "pl": "https://lifetimeqrcode.com/pl/wifi-qr-code-generator",
+      "uk": "https://lifetimeqrcode.com/uk/wifi-qr-code-generator",
+      "tr": "https://lifetimeqrcode.com/tr/wifi-qr-code-generator",
+      "x-default": "https://lifetimeqrcode.com/wifi-qr-code-generator"
+    },
+    "jsonLdSha256": "618c04e522947ae10137d5cde2b7f059fbdfa0f87f2acddc612369d93f58bb29"
+  },
+  "/es/qr-code-for-restaurant-menu": {
+    "title": "Códigos QR para menús de restaurante",
+    "description": "Comparta su menú con un código QR en tarjetas de mesa o carteles. Enlace estático gratis o código permanente que puede cambiar.",
+    "canonical": "https://lifetimeqrcode.com/es/qr-code-for-restaurant-menu",
+    "alternates": {
+      "en": "https://lifetimeqrcode.com/qr-code-for-restaurant-menu",
+      "de": "https://lifetimeqrcode.com/de/qr-code-for-restaurant-menu",
+      "fr": "https://lifetimeqrcode.com/fr/qr-code-for-restaurant-menu",
+      "es": "https://lifetimeqrcode.com/es/qr-code-for-restaurant-menu",
+      "it": "https://lifetimeqrcode.com/it/qr-code-for-restaurant-menu",
+      "pt": "https://lifetimeqrcode.com/pt/qr-code-for-restaurant-menu",
+      "nl": "https://lifetimeqrcode.com/nl/qr-code-for-restaurant-menu",
+      "pl": "https://lifetimeqrcode.com/pl/qr-code-for-restaurant-menu",
+      "uk": "https://lifetimeqrcode.com/uk/qr-code-for-restaurant-menu",
+      "tr": "https://lifetimeqrcode.com/tr/qr-code-for-restaurant-menu",
+      "x-default": "https://lifetimeqrcode.com/qr-code-for-restaurant-menu"
+    },
+    "jsonLdSha256": "f7d800570726d60a9b8c215b4851b4df1d87f12cabbb3d3006e2d9bc401295df"
+  },
+  "/es/gs1-digital-link-generator": {
+    "title": "Generador gratis de códigos QR GS1 Digital Link",
+    "description": "Escriba un GTIN y su sitio web para crear un código QR GS1 Digital Link para envases. Gratis y sin registro. Descargue SVG, PNG o PDF.",
+    "canonical": "https://lifetimeqrcode.com/es/gs1-digital-link-generator",
+    "alternates": {
+      "en": "https://lifetimeqrcode.com/gs1-digital-link-generator",
+      "de": "https://lifetimeqrcode.com/de/gs1-digital-link-generator",
+      "fr": "https://lifetimeqrcode.com/fr/gs1-digital-link-generator",
+      "es": "https://lifetimeqrcode.com/es/gs1-digital-link-generator",
+      "it": "https://lifetimeqrcode.com/it/gs1-digital-link-generator",
+      "pt": "https://lifetimeqrcode.com/pt/gs1-digital-link-generator",
+      "nl": "https://lifetimeqrcode.com/nl/gs1-digital-link-generator",
+      "pl": "https://lifetimeqrcode.com/pl/gs1-digital-link-generator",
+      "uk": "https://lifetimeqrcode.com/uk/gs1-digital-link-generator",
+      "tr": "https://lifetimeqrcode.com/tr/gs1-digital-link-generator",
+      "x-default": "https://lifetimeqrcode.com/gs1-digital-link-generator"
+    },
+    "jsonLdSha256": "30b08071cb7804a61396b0962e0a222862740ac7369be4ee0d6a636f713337e4"
+  },
+  "/it/wifi-qr-code-generator": {
+    "title": "Generatore gratuito di codici QR per il Wi-Fi",
+    "description": "Crea un codice QR che permette agli ospiti di connettersi al Wi-Fi senza digitare la password. Scaricalo e stampalo gratis.",
+    "canonical": "https://lifetimeqrcode.com/it/wifi-qr-code-generator",
+    "alternates": {
+      "en": "https://lifetimeqrcode.com/wifi-qr-code-generator",
+      "de": "https://lifetimeqrcode.com/de/wifi-qr-code-generator",
+      "fr": "https://lifetimeqrcode.com/fr/wifi-qr-code-generator",
+      "es": "https://lifetimeqrcode.com/es/wifi-qr-code-generator",
+      "it": "https://lifetimeqrcode.com/it/wifi-qr-code-generator",
+      "pt": "https://lifetimeqrcode.com/pt/wifi-qr-code-generator",
+      "nl": "https://lifetimeqrcode.com/nl/wifi-qr-code-generator",
+      "pl": "https://lifetimeqrcode.com/pl/wifi-qr-code-generator",
+      "uk": "https://lifetimeqrcode.com/uk/wifi-qr-code-generator",
+      "tr": "https://lifetimeqrcode.com/tr/wifi-qr-code-generator",
+      "x-default": "https://lifetimeqrcode.com/wifi-qr-code-generator"
+    },
+    "jsonLdSha256": "a1c57e1ef3d54918eecd5fcb720f7519c8b813cba944f1bd22a8e0297c473f57"
+  },
+  "/it/qr-code-for-restaurant-menu": {
+    "title": "Codici QR per menu di ristoranti",
+    "description": "Condividi il menu con un codice QR su cartoncini da tavolo o cartelli. Scegli un link statico gratuito o un codice permanente modificabile.",
+    "canonical": "https://lifetimeqrcode.com/it/qr-code-for-restaurant-menu",
+    "alternates": {
+      "en": "https://lifetimeqrcode.com/qr-code-for-restaurant-menu",
+      "de": "https://lifetimeqrcode.com/de/qr-code-for-restaurant-menu",
+      "fr": "https://lifetimeqrcode.com/fr/qr-code-for-restaurant-menu",
+      "es": "https://lifetimeqrcode.com/es/qr-code-for-restaurant-menu",
+      "it": "https://lifetimeqrcode.com/it/qr-code-for-restaurant-menu",
+      "pt": "https://lifetimeqrcode.com/pt/qr-code-for-restaurant-menu",
+      "nl": "https://lifetimeqrcode.com/nl/qr-code-for-restaurant-menu",
+      "pl": "https://lifetimeqrcode.com/pl/qr-code-for-restaurant-menu",
+      "uk": "https://lifetimeqrcode.com/uk/qr-code-for-restaurant-menu",
+      "tr": "https://lifetimeqrcode.com/tr/qr-code-for-restaurant-menu",
+      "x-default": "https://lifetimeqrcode.com/qr-code-for-restaurant-menu"
+    },
+    "jsonLdSha256": "b98d81e48174b5ca507ea15eac919de65dd497298bf2be09b23d0636b5a38b1b"
+  },
+  "/it/gs1-digital-link-generator": {
+    "title": "Generatore gratuito di codici QR GS1 Digital Link",
+    "description": "Inserisci un GTIN e il tuo sito per creare un codice QR GS1 Digital Link per le confezioni. Gratis, senza registrazione. Scarica SVG, PNG o PDF.",
+    "canonical": "https://lifetimeqrcode.com/it/gs1-digital-link-generator",
+    "alternates": {
+      "en": "https://lifetimeqrcode.com/gs1-digital-link-generator",
+      "de": "https://lifetimeqrcode.com/de/gs1-digital-link-generator",
+      "fr": "https://lifetimeqrcode.com/fr/gs1-digital-link-generator",
+      "es": "https://lifetimeqrcode.com/es/gs1-digital-link-generator",
+      "it": "https://lifetimeqrcode.com/it/gs1-digital-link-generator",
+      "pt": "https://lifetimeqrcode.com/pt/gs1-digital-link-generator",
+      "nl": "https://lifetimeqrcode.com/nl/gs1-digital-link-generator",
+      "pl": "https://lifetimeqrcode.com/pl/gs1-digital-link-generator",
+      "uk": "https://lifetimeqrcode.com/uk/gs1-digital-link-generator",
+      "tr": "https://lifetimeqrcode.com/tr/gs1-digital-link-generator",
+      "x-default": "https://lifetimeqrcode.com/gs1-digital-link-generator"
+    },
+    "jsonLdSha256": "ee94338181a61bc54ac6dded4454f20b9039d6eb5f72d83f678bb817bdb93783"
+  },
+  "/pt/wifi-qr-code-generator": {
+    "title": "Gerador gratuito de códigos QR para Wi-Fi",
+    "description": "Crie um código QR que permite aos convidados ligar-se ao Wi-Fi sem escrever a palavra-passe. Descarregue e imprima grátis.",
+    "canonical": "https://lifetimeqrcode.com/pt/wifi-qr-code-generator",
+    "alternates": {
+      "en": "https://lifetimeqrcode.com/wifi-qr-code-generator",
+      "de": "https://lifetimeqrcode.com/de/wifi-qr-code-generator",
+      "fr": "https://lifetimeqrcode.com/fr/wifi-qr-code-generator",
+      "es": "https://lifetimeqrcode.com/es/wifi-qr-code-generator",
+      "it": "https://lifetimeqrcode.com/it/wifi-qr-code-generator",
+      "pt": "https://lifetimeqrcode.com/pt/wifi-qr-code-generator",
+      "nl": "https://lifetimeqrcode.com/nl/wifi-qr-code-generator",
+      "pl": "https://lifetimeqrcode.com/pl/wifi-qr-code-generator",
+      "uk": "https://lifetimeqrcode.com/uk/wifi-qr-code-generator",
+      "tr": "https://lifetimeqrcode.com/tr/wifi-qr-code-generator",
+      "x-default": "https://lifetimeqrcode.com/wifi-qr-code-generator"
+    },
+    "jsonLdSha256": "5e548b4b4e5fd6f06216bd90c991c4a6e2b51c76c97846ef958b4fee5a10c9d7"
+  },
+  "/pt/qr-code-for-restaurant-menu": {
+    "title": "Códigos QR para ementas de restaurantes",
+    "description": "Partilhe a ementa com um código QR em cartões de mesa ou letreiros. Escolha um link estático gratuito ou um código permanente editável.",
+    "canonical": "https://lifetimeqrcode.com/pt/qr-code-for-restaurant-menu",
+    "alternates": {
+      "en": "https://lifetimeqrcode.com/qr-code-for-restaurant-menu",
+      "de": "https://lifetimeqrcode.com/de/qr-code-for-restaurant-menu",
+      "fr": "https://lifetimeqrcode.com/fr/qr-code-for-restaurant-menu",
+      "es": "https://lifetimeqrcode.com/es/qr-code-for-restaurant-menu",
+      "it": "https://lifetimeqrcode.com/it/qr-code-for-restaurant-menu",
+      "pt": "https://lifetimeqrcode.com/pt/qr-code-for-restaurant-menu",
+      "nl": "https://lifetimeqrcode.com/nl/qr-code-for-restaurant-menu",
+      "pl": "https://lifetimeqrcode.com/pl/qr-code-for-restaurant-menu",
+      "uk": "https://lifetimeqrcode.com/uk/qr-code-for-restaurant-menu",
+      "tr": "https://lifetimeqrcode.com/tr/qr-code-for-restaurant-menu",
+      "x-default": "https://lifetimeqrcode.com/qr-code-for-restaurant-menu"
+    },
+    "jsonLdSha256": "8bd37d626880c350650796013ecae89343acc5e710a33e7cf1b0693624f23530"
+  },
+  "/pt/gs1-digital-link-generator": {
+    "title": "Gerador gratuito de códigos QR GS1 Digital Link",
+    "description": "Indique um GTIN e o seu site para criar um código QR GS1 Digital Link para embalagens. Grátis e sem registo. Descarregue SVG, PNG ou PDF.",
+    "canonical": "https://lifetimeqrcode.com/pt/gs1-digital-link-generator",
+    "alternates": {
+      "en": "https://lifetimeqrcode.com/gs1-digital-link-generator",
+      "de": "https://lifetimeqrcode.com/de/gs1-digital-link-generator",
+      "fr": "https://lifetimeqrcode.com/fr/gs1-digital-link-generator",
+      "es": "https://lifetimeqrcode.com/es/gs1-digital-link-generator",
+      "it": "https://lifetimeqrcode.com/it/gs1-digital-link-generator",
+      "pt": "https://lifetimeqrcode.com/pt/gs1-digital-link-generator",
+      "nl": "https://lifetimeqrcode.com/nl/gs1-digital-link-generator",
+      "pl": "https://lifetimeqrcode.com/pl/gs1-digital-link-generator",
+      "uk": "https://lifetimeqrcode.com/uk/gs1-digital-link-generator",
+      "tr": "https://lifetimeqrcode.com/tr/gs1-digital-link-generator",
+      "x-default": "https://lifetimeqrcode.com/gs1-digital-link-generator"
+    },
+    "jsonLdSha256": "edbd71e2ba16d3a372da11bd25748e59a967b2389e5c1a539a254c9e33c2024b"
+  },
+  "/nl/wifi-qr-code-generator": {
+    "title": "Gratis generator voor wifi-QR-codes",
+    "description": "Maak een QR-code waarmee gasten met je wifi verbinden zonder het wachtwoord te typen. Download en druk hem gratis af.",
+    "canonical": "https://lifetimeqrcode.com/nl/wifi-qr-code-generator",
+    "alternates": {
+      "en": "https://lifetimeqrcode.com/wifi-qr-code-generator",
+      "de": "https://lifetimeqrcode.com/de/wifi-qr-code-generator",
+      "fr": "https://lifetimeqrcode.com/fr/wifi-qr-code-generator",
+      "es": "https://lifetimeqrcode.com/es/wifi-qr-code-generator",
+      "it": "https://lifetimeqrcode.com/it/wifi-qr-code-generator",
+      "pt": "https://lifetimeqrcode.com/pt/wifi-qr-code-generator",
+      "nl": "https://lifetimeqrcode.com/nl/wifi-qr-code-generator",
+      "pl": "https://lifetimeqrcode.com/pl/wifi-qr-code-generator",
+      "uk": "https://lifetimeqrcode.com/uk/wifi-qr-code-generator",
+      "tr": "https://lifetimeqrcode.com/tr/wifi-qr-code-generator",
+      "x-default": "https://lifetimeqrcode.com/wifi-qr-code-generator"
+    },
+    "jsonLdSha256": "af24301bc67eaf6a9c97ff3c6631dfc6a3c3ea1883eba9798423bfcf68ba37f5"
+  },
+  "/nl/qr-code-for-restaurant-menu": {
+    "title": "QR-codes voor menukaarten van restaurants",
+    "description": "Deel je menu met een QR-code op tafelkaarten of borden. Kies een gratis statische link of een permanente code die je kunt wijzigen.",
+    "canonical": "https://lifetimeqrcode.com/nl/qr-code-for-restaurant-menu",
+    "alternates": {
+      "en": "https://lifetimeqrcode.com/qr-code-for-restaurant-menu",
+      "de": "https://lifetimeqrcode.com/de/qr-code-for-restaurant-menu",
+      "fr": "https://lifetimeqrcode.com/fr/qr-code-for-restaurant-menu",
+      "es": "https://lifetimeqrcode.com/es/qr-code-for-restaurant-menu",
+      "it": "https://lifetimeqrcode.com/it/qr-code-for-restaurant-menu",
+      "pt": "https://lifetimeqrcode.com/pt/qr-code-for-restaurant-menu",
+      "nl": "https://lifetimeqrcode.com/nl/qr-code-for-restaurant-menu",
+      "pl": "https://lifetimeqrcode.com/pl/qr-code-for-restaurant-menu",
+      "uk": "https://lifetimeqrcode.com/uk/qr-code-for-restaurant-menu",
+      "tr": "https://lifetimeqrcode.com/tr/qr-code-for-restaurant-menu",
+      "x-default": "https://lifetimeqrcode.com/qr-code-for-restaurant-menu"
+    },
+    "jsonLdSha256": "8b8d5bfd1782e20777d38812f85ed5346a97ec30cc1185865dea9a0d2bee7bce"
+  },
+  "/nl/gs1-digital-link-generator": {
+    "title": "Gratis QR-codegenerator voor GS1 Digital Link",
+    "description": "Vul een GTIN en je website in en maak een QR-code met GS1 Digital Link voor verpakkingen. Gratis, zonder account. Download SVG, PNG of PDF.",
+    "canonical": "https://lifetimeqrcode.com/nl/gs1-digital-link-generator",
+    "alternates": {
+      "en": "https://lifetimeqrcode.com/gs1-digital-link-generator",
+      "de": "https://lifetimeqrcode.com/de/gs1-digital-link-generator",
+      "fr": "https://lifetimeqrcode.com/fr/gs1-digital-link-generator",
+      "es": "https://lifetimeqrcode.com/es/gs1-digital-link-generator",
+      "it": "https://lifetimeqrcode.com/it/gs1-digital-link-generator",
+      "pt": "https://lifetimeqrcode.com/pt/gs1-digital-link-generator",
+      "nl": "https://lifetimeqrcode.com/nl/gs1-digital-link-generator",
+      "pl": "https://lifetimeqrcode.com/pl/gs1-digital-link-generator",
+      "uk": "https://lifetimeqrcode.com/uk/gs1-digital-link-generator",
+      "tr": "https://lifetimeqrcode.com/tr/gs1-digital-link-generator",
+      "x-default": "https://lifetimeqrcode.com/gs1-digital-link-generator"
+    },
+    "jsonLdSha256": "ce44e2036ee1d64cb9ba6c08bfb8e7748b5dc40aeaf6b69d6ee0fa5cd4ecf0d7"
+  },
+  "/pl/wifi-qr-code-generator": {
+    "title": "Darmowy generator kodów QR do Wi-Fi",
+    "description": "Utwórz kod QR, dzięki któremu goście połączą się z Wi-Fi bez wpisywania hasła. Pobierz go i wydrukuj za darmo.",
+    "canonical": "https://lifetimeqrcode.com/pl/wifi-qr-code-generator",
+    "alternates": {
+      "en": "https://lifetimeqrcode.com/wifi-qr-code-generator",
+      "de": "https://lifetimeqrcode.com/de/wifi-qr-code-generator",
+      "fr": "https://lifetimeqrcode.com/fr/wifi-qr-code-generator",
+      "es": "https://lifetimeqrcode.com/es/wifi-qr-code-generator",
+      "it": "https://lifetimeqrcode.com/it/wifi-qr-code-generator",
+      "pt": "https://lifetimeqrcode.com/pt/wifi-qr-code-generator",
+      "nl": "https://lifetimeqrcode.com/nl/wifi-qr-code-generator",
+      "pl": "https://lifetimeqrcode.com/pl/wifi-qr-code-generator",
+      "uk": "https://lifetimeqrcode.com/uk/wifi-qr-code-generator",
+      "tr": "https://lifetimeqrcode.com/tr/wifi-qr-code-generator",
+      "x-default": "https://lifetimeqrcode.com/wifi-qr-code-generator"
+    },
+    "jsonLdSha256": "4c46f72f284509c4d05f525a762c155587e290ebfc9e3c629998b9ab326ba70c"
+  },
+  "/pl/qr-code-for-restaurant-menu": {
+    "title": "Kody QR do menu restauracji",
+    "description": "Udostępnij menu kodem QR na kartach stołowych lub szyldach. Wybierz darmowy link statyczny lub stały kod, który możesz zmieniać.",
+    "canonical": "https://lifetimeqrcode.com/pl/qr-code-for-restaurant-menu",
+    "alternates": {
+      "en": "https://lifetimeqrcode.com/qr-code-for-restaurant-menu",
+      "de": "https://lifetimeqrcode.com/de/qr-code-for-restaurant-menu",
+      "fr": "https://lifetimeqrcode.com/fr/qr-code-for-restaurant-menu",
+      "es": "https://lifetimeqrcode.com/es/qr-code-for-restaurant-menu",
+      "it": "https://lifetimeqrcode.com/it/qr-code-for-restaurant-menu",
+      "pt": "https://lifetimeqrcode.com/pt/qr-code-for-restaurant-menu",
+      "nl": "https://lifetimeqrcode.com/nl/qr-code-for-restaurant-menu",
+      "pl": "https://lifetimeqrcode.com/pl/qr-code-for-restaurant-menu",
+      "uk": "https://lifetimeqrcode.com/uk/qr-code-for-restaurant-menu",
+      "tr": "https://lifetimeqrcode.com/tr/qr-code-for-restaurant-menu",
+      "x-default": "https://lifetimeqrcode.com/qr-code-for-restaurant-menu"
+    },
+    "jsonLdSha256": "e08961b2b878a9d12f9c2f82faf732747f21565e64c45a495aa03077b93a25e4"
+  },
+  "/pl/gs1-digital-link-generator": {
+    "title": "Darmowy generator kodów QR GS1 Digital Link",
+    "description": "Wpisz GTIN i adres strony, aby utworzyć kod QR GS1 Digital Link na opakowanie. Za darmo, bez rejestracji. Pobierz SVG, PNG lub PDF.",
+    "canonical": "https://lifetimeqrcode.com/pl/gs1-digital-link-generator",
+    "alternates": {
+      "en": "https://lifetimeqrcode.com/gs1-digital-link-generator",
+      "de": "https://lifetimeqrcode.com/de/gs1-digital-link-generator",
+      "fr": "https://lifetimeqrcode.com/fr/gs1-digital-link-generator",
+      "es": "https://lifetimeqrcode.com/es/gs1-digital-link-generator",
+      "it": "https://lifetimeqrcode.com/it/gs1-digital-link-generator",
+      "pt": "https://lifetimeqrcode.com/pt/gs1-digital-link-generator",
+      "nl": "https://lifetimeqrcode.com/nl/gs1-digital-link-generator",
+      "pl": "https://lifetimeqrcode.com/pl/gs1-digital-link-generator",
+      "uk": "https://lifetimeqrcode.com/uk/gs1-digital-link-generator",
+      "tr": "https://lifetimeqrcode.com/tr/gs1-digital-link-generator",
+      "x-default": "https://lifetimeqrcode.com/gs1-digital-link-generator"
+    },
+    "jsonLdSha256": "59d8fbaea2fc228ffad1c7ec4717115a4d4ff25c22b464b6b3fd0a774b7d5195"
+  },
+  "/uk/wifi-qr-code-generator": {
+    "title": "Безкоштовний генератор QR-кодів для Wi-Fi",
+    "description": "Створіть QR-код, щоб гості підключалися до Wi-Fi без введення пароля. Завантажте та надрукуйте його безкоштовно.",
+    "canonical": "https://lifetimeqrcode.com/uk/wifi-qr-code-generator",
+    "alternates": {
+      "en": "https://lifetimeqrcode.com/wifi-qr-code-generator",
+      "de": "https://lifetimeqrcode.com/de/wifi-qr-code-generator",
+      "fr": "https://lifetimeqrcode.com/fr/wifi-qr-code-generator",
+      "es": "https://lifetimeqrcode.com/es/wifi-qr-code-generator",
+      "it": "https://lifetimeqrcode.com/it/wifi-qr-code-generator",
+      "pt": "https://lifetimeqrcode.com/pt/wifi-qr-code-generator",
+      "nl": "https://lifetimeqrcode.com/nl/wifi-qr-code-generator",
+      "pl": "https://lifetimeqrcode.com/pl/wifi-qr-code-generator",
+      "uk": "https://lifetimeqrcode.com/uk/wifi-qr-code-generator",
+      "tr": "https://lifetimeqrcode.com/tr/wifi-qr-code-generator",
+      "x-default": "https://lifetimeqrcode.com/wifi-qr-code-generator"
+    },
+    "jsonLdSha256": "f7be56508bd58a1c524219d655f624fdd961312faa9dce5d8f8b53d94f3598b0"
+  },
+  "/uk/qr-code-for-restaurant-menu": {
+    "title": "QR-коди для меню ресторанів",
+    "description": "Поділіться меню за допомогою QR-коду на картках чи вивісках. Виберіть безкоштовне статичне посилання або постійний код, який можна змінювати.",
+    "canonical": "https://lifetimeqrcode.com/uk/qr-code-for-restaurant-menu",
+    "alternates": {
+      "en": "https://lifetimeqrcode.com/qr-code-for-restaurant-menu",
+      "de": "https://lifetimeqrcode.com/de/qr-code-for-restaurant-menu",
+      "fr": "https://lifetimeqrcode.com/fr/qr-code-for-restaurant-menu",
+      "es": "https://lifetimeqrcode.com/es/qr-code-for-restaurant-menu",
+      "it": "https://lifetimeqrcode.com/it/qr-code-for-restaurant-menu",
+      "pt": "https://lifetimeqrcode.com/pt/qr-code-for-restaurant-menu",
+      "nl": "https://lifetimeqrcode.com/nl/qr-code-for-restaurant-menu",
+      "pl": "https://lifetimeqrcode.com/pl/qr-code-for-restaurant-menu",
+      "uk": "https://lifetimeqrcode.com/uk/qr-code-for-restaurant-menu",
+      "tr": "https://lifetimeqrcode.com/tr/qr-code-for-restaurant-menu",
+      "x-default": "https://lifetimeqrcode.com/qr-code-for-restaurant-menu"
+    },
+    "jsonLdSha256": "fdea584be8b2b477e6e9aa3c3df9b1df9e0f73a51d0600e13cc3ac30c34488b1"
+  },
+  "/uk/gs1-digital-link-generator": {
+    "title": "Безкоштовний генератор QR-кодів GS1 Digital Link",
+    "description": "Вкажіть GTIN і свій сайт, щоб створити QR-код GS1 Digital Link для упаковки. Безкоштовно й без реєстрації. Формати SVG, PNG і PDF.",
+    "canonical": "https://lifetimeqrcode.com/uk/gs1-digital-link-generator",
+    "alternates": {
+      "en": "https://lifetimeqrcode.com/gs1-digital-link-generator",
+      "de": "https://lifetimeqrcode.com/de/gs1-digital-link-generator",
+      "fr": "https://lifetimeqrcode.com/fr/gs1-digital-link-generator",
+      "es": "https://lifetimeqrcode.com/es/gs1-digital-link-generator",
+      "it": "https://lifetimeqrcode.com/it/gs1-digital-link-generator",
+      "pt": "https://lifetimeqrcode.com/pt/gs1-digital-link-generator",
+      "nl": "https://lifetimeqrcode.com/nl/gs1-digital-link-generator",
+      "pl": "https://lifetimeqrcode.com/pl/gs1-digital-link-generator",
+      "uk": "https://lifetimeqrcode.com/uk/gs1-digital-link-generator",
+      "tr": "https://lifetimeqrcode.com/tr/gs1-digital-link-generator",
+      "x-default": "https://lifetimeqrcode.com/gs1-digital-link-generator"
+    },
+    "jsonLdSha256": "1f0afd5e546be4175ce5042e815cc77e7dcb2d2c8cd1b83e6178be0ff86280d3"
+  },
+  "/tr/wifi-qr-code-generator": {
+    "title": "Ücretsiz Wi-Fi QR kod oluşturucu",
+    "description": "Misafirlerin şifre yazmadan Wi-Fi ağınıza bağlanmasını sağlayan bir QR kod oluşturun. Ücretsiz indirin ve basın.",
+    "canonical": "https://lifetimeqrcode.com/tr/wifi-qr-code-generator",
+    "alternates": {
+      "en": "https://lifetimeqrcode.com/wifi-qr-code-generator",
+      "de": "https://lifetimeqrcode.com/de/wifi-qr-code-generator",
+      "fr": "https://lifetimeqrcode.com/fr/wifi-qr-code-generator",
+      "es": "https://lifetimeqrcode.com/es/wifi-qr-code-generator",
+      "it": "https://lifetimeqrcode.com/it/wifi-qr-code-generator",
+      "pt": "https://lifetimeqrcode.com/pt/wifi-qr-code-generator",
+      "nl": "https://lifetimeqrcode.com/nl/wifi-qr-code-generator",
+      "pl": "https://lifetimeqrcode.com/pl/wifi-qr-code-generator",
+      "uk": "https://lifetimeqrcode.com/uk/wifi-qr-code-generator",
+      "tr": "https://lifetimeqrcode.com/tr/wifi-qr-code-generator",
+      "x-default": "https://lifetimeqrcode.com/wifi-qr-code-generator"
+    },
+    "jsonLdSha256": "5b2e8111d4312dec971b1804ca0a9809de926f06cbd1d1948bf8b060cc4beded"
+  },
+  "/tr/qr-code-for-restaurant-menu": {
+    "title": "Restoran menüleri için QR kodlar",
+    "description": "Menünüzü masa kartları veya tabelalardaki QR kodla paylaşın. Ücretsiz statik bağlantı veya değiştirebileceğiniz kalıcı kod seçin.",
+    "canonical": "https://lifetimeqrcode.com/tr/qr-code-for-restaurant-menu",
+    "alternates": {
+      "en": "https://lifetimeqrcode.com/qr-code-for-restaurant-menu",
+      "de": "https://lifetimeqrcode.com/de/qr-code-for-restaurant-menu",
+      "fr": "https://lifetimeqrcode.com/fr/qr-code-for-restaurant-menu",
+      "es": "https://lifetimeqrcode.com/es/qr-code-for-restaurant-menu",
+      "it": "https://lifetimeqrcode.com/it/qr-code-for-restaurant-menu",
+      "pt": "https://lifetimeqrcode.com/pt/qr-code-for-restaurant-menu",
+      "nl": "https://lifetimeqrcode.com/nl/qr-code-for-restaurant-menu",
+      "pl": "https://lifetimeqrcode.com/pl/qr-code-for-restaurant-menu",
+      "uk": "https://lifetimeqrcode.com/uk/qr-code-for-restaurant-menu",
+      "tr": "https://lifetimeqrcode.com/tr/qr-code-for-restaurant-menu",
+      "x-default": "https://lifetimeqrcode.com/qr-code-for-restaurant-menu"
+    },
+    "jsonLdSha256": "767cd9b55f1e51f5d93a1967947bc58c937785db4d9e60d11423a2f3d175bb8b"
+  },
+  "/tr/gs1-digital-link-generator": {
+    "title": "Ücretsiz GS1 Digital Link QR kod oluşturucu",
+    "description": "Ambalaj için GS1 Digital Link QR kodu oluşturmak üzere GTIN’i ve web sitenizi girin. Ücretsiz, üyeliksiz. SVG, PNG veya PDF indirin.",
+    "canonical": "https://lifetimeqrcode.com/tr/gs1-digital-link-generator",
+    "alternates": {
+      "en": "https://lifetimeqrcode.com/gs1-digital-link-generator",
+      "de": "https://lifetimeqrcode.com/de/gs1-digital-link-generator",
+      "fr": "https://lifetimeqrcode.com/fr/gs1-digital-link-generator",
+      "es": "https://lifetimeqrcode.com/es/gs1-digital-link-generator",
+      "it": "https://lifetimeqrcode.com/it/gs1-digital-link-generator",
+      "pt": "https://lifetimeqrcode.com/pt/gs1-digital-link-generator",
+      "nl": "https://lifetimeqrcode.com/nl/gs1-digital-link-generator",
+      "pl": "https://lifetimeqrcode.com/pl/gs1-digital-link-generator",
+      "uk": "https://lifetimeqrcode.com/uk/gs1-digital-link-generator",
+      "tr": "https://lifetimeqrcode.com/tr/gs1-digital-link-generator",
+      "x-default": "https://lifetimeqrcode.com/gs1-digital-link-generator"
+    },
+    "jsonLdSha256": "fa29e8ed668f6444f12e46c8fabc9abfde7a812c7628595d2577833af69a1601"
+  }
+}

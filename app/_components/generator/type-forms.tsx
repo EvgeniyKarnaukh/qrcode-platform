@@ -4,6 +4,7 @@ import { useId, type ReactNode } from "react";
 import type { WifiInput } from "@/modules/qr-render";
 import type { GeneratorMessages } from "@/messages/generator";
 import type { GeneratorInput, Issue, Kind } from "./kinds";
+import { Icon } from "../icon";
 
 export const inputClass =
   "min-h-14 w-full rounded-control border border-line-strong bg-surface px-4 text-[17px] text-ink placeholder:text-muted aria-[invalid=true]:border-2 aria-[invalid=true]:border-alert";
@@ -145,21 +146,6 @@ export function TypeForm({
             value={wifi.ssid}
             onChange={(ssid) => setWifi({ ssid })}
           />
-          <div className="flex flex-col gap-2">
-            <label htmlFor="wifi-security" className={labelClass}>
-              {f.security.label}
-            </label>
-            <select
-              id="wifi-security"
-              value={wifi.security}
-              onChange={(event) => setWifi({ security: event.target.value as WifiInput["security"] })}
-              className={inputClass}
-            >
-              <option value="WPA">{f.security.wpa}</option>
-              <option value="WEP">{f.security.wep}</option>
-              <option value="nopass">{f.security.none}</option>
-            </select>
-          </div>
           {wifi.security !== "nopass" ? (
             <TextInput
               testId={compact ? "free-wifi-password" : undefined}
@@ -169,15 +155,40 @@ export function TypeForm({
               error={errorFor("password-too-short")}
             />
           ) : null}
-          <label className="flex min-h-11 cursor-pointer items-center gap-3 text-[15px]">
-            <input
-              type="checkbox"
-              checked={wifi.hidden}
-              onChange={(event) => setWifi({ hidden: event.target.checked })}
-              className="size-5 accent-ink"
-            />
-            {f.hidden.label}
-          </label>
+          <details className="public-details">
+            <summary data-testid="wifi-options" className="flex min-h-11 cursor-pointer items-center gap-1.5 text-base font-medium text-muted [overflow-wrap:anywhere]">
+              <span>{f.security.label}: {wifi.security === "nopass" ? f.security.none : wifi.security}</span>
+              <Icon name="chevron-down" className="details-chevron size-[18px]" />
+            </summary>
+            <div className="flex flex-col gap-3 pt-1">
+              <div className="flex flex-col gap-2">
+                <label htmlFor="wifi-security" className={labelClass}>
+                  {f.security.label}
+                </label>
+                <select
+                  id="wifi-security"
+                  data-testid="wifi-security"
+                  value={wifi.security}
+                  onChange={(event) => setWifi({ security: event.target.value as WifiInput["security"] })}
+                  className={inputClass}
+                >
+                  <option value="WPA">{f.security.wpa}</option>
+                  <option value="WEP">{f.security.wep}</option>
+                  <option value="nopass">{f.security.none}</option>
+                </select>
+              </div>
+              <label className="flex min-h-11 cursor-pointer items-center gap-3 text-[15px]">
+                <input
+                  type="checkbox"
+                  data-testid="wifi-hidden"
+                  checked={wifi.hidden}
+                  onChange={(event) => setWifi({ hidden: event.target.checked })}
+                  className="size-5 accent-ink"
+                />
+                {f.hidden.label}
+              </label>
+            </div>
+          </details>
         </>
       );
     }
@@ -272,6 +283,7 @@ export function TypeForm({
     case "text":
       return (
         <TextInput
+          testId="free-text"
           label={f.text.label}
           hideLabel={compact}
           hint={f.text.hint}
@@ -286,6 +298,7 @@ export function TypeForm({
       return (
         <>
           <TextInput
+            testId="email-to"
             label={f.emailTo.label}
             type="email"
             autoComplete="email"
@@ -295,12 +308,14 @@ export function TypeForm({
             error={errorFor("email-invalid")}
           />
           <TextInput
+            testId="email-subject"
             label={f.emailSubject.label}
             placeholder={f.emailSubject.placeholder}
             value={input.email.subject}
             onChange={(subject) => set("email", { ...input.email, subject })}
           />
           <TextInput
+            testId="email-body"
             label={f.emailBody.label}
             placeholder={f.emailBody.placeholder}
             multiline
@@ -313,6 +328,7 @@ export function TypeForm({
     case "phone":
       return (
         <TextInput
+          testId="free-phone"
           label={f.phone.label}
           hideLabel={compact}
           hint={f.phone.hint}
@@ -329,6 +345,7 @@ export function TypeForm({
       return (
         <>
           <TextInput
+            testId="sms-phone"
             label={f.smsPhone.label}
             type="tel"
             autoComplete="tel"
@@ -338,6 +355,7 @@ export function TypeForm({
             error={errorFor("phone-invalid")}
           />
           <TextInput
+            testId="sms-message"
             label={f.smsMessage.label}
             hint={f.smsMessage.hint}
             placeholder={f.smsMessage.placeholder}
@@ -352,6 +370,7 @@ export function TypeForm({
       return (
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           <TextInput
+            testId="location-latitude"
             label={f.latitude.label}
             hint={errorFor("latitude-invalid") ? undefined : f.latitude.hint}
             placeholder={f.latitude.placeholder}
@@ -360,6 +379,7 @@ export function TypeForm({
             error={errorFor("latitude-invalid")}
           />
           <TextInput
+            testId="location-longitude"
             label={f.longitude.label}
             placeholder={f.longitude.placeholder}
             value={input.location.longitude}

@@ -1,16 +1,10 @@
 const tr = {
   breadcrumbHome: "Ana sayfa",
-  myCodes: "Kodlarım",
   stepsHeading: "Nasıl oluşturulur",
   faqHeading: "Sorular",
   typesHeading: "Tüm ücretsiz QR kod türleri",
   usesHeading: "İşletmeniz için QR kodlar",
   directoryIntro: "Her tür ücretsizdir, üyelik ve filigran yoktur. PNG, SVG veya baskıya hazır PDF indirin.",
-  permanent: {
-    title: "Uzun ömürlü bir şeye mi basıyorsunuz?",
-    text: "Ücretsiz bir kod baskıdan sonra asla değişemez. Kalıcı kod değişebilir: bağlantıyı istediğiniz zaman değiştirin, taramaları görün, bize ödeme yapmayı bıraksanız bile çalışmaya devam eder.",
-    cta: "Kalıcı kod oluştur, tek seferlik {price}",
-  },
   pages: {
     "url-qr-code-generator": {
       kind: "website",
