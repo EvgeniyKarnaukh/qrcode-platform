@@ -311,6 +311,12 @@ const tr = {
     "title": "Ücretsiz GS1 Digital Link QR kod oluşturucu",
     "description": "Ambalaj için GS1 Digital Link QR kodu oluşturmak üzere GTIN’i ve web sitenizi girin. Ücretsiz, üyeliksiz. SVG, PNG veya PDF indirin."
   },
+  "/cancel": { title: "Sözleşmeden cayma veya iptal | Lifetime QR Code", description: "Business veya Agency planından ya da kod paketinden çevrimiçi cayın veya planı iptal edin. Oturum açmanız gerekmez, kodlarınız çalışır." },
+  "/dashboard/plan": { title: "Planınız | Lifetime QR Code", description: "Hesabınızın planını görün, değiştirin veya iptal edin." },
+  "/dashboard/plan/cancel": { title: "Planı iptal edin | Lifetime QR Code", description: "Planınızın ne zaman biteceğini seçin ve onaylayın." },
+  "/dashboard/receipts/[orderId]/cancel": { title: "Paketten cayma | Lifetime QR Code", description: "Paketten cayın ve kullanılmayan kodların ücretini geri alın." },
+  "/dashboard/cancelled/[id]": { title: "Sözleşme sona erdi | Lifetime QR Code", description: "Cayma veya iptal talebinizin onayı." },
+  "/admin/cancellations": { title: "QR code admin cancellations", description: "Restricted administrative list of cancelled contracts and requests." },
 };
 
 export default tr;

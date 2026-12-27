@@ -3,6 +3,7 @@ import { CookieSettingsButton } from "./consent/settings-button";
 import type { ReactNode } from "react";
 import chromeMessages from "@/messages/site-chrome";
 import codexMessages from "@/messages/codex";
+import cancelMessages from "@/messages/cancel";
 import consentMessages from "@/messages/consent";
 import reportMessages from "@/messages/report";
 import faqCatalog from "@/messages/faq";
@@ -75,7 +76,7 @@ function FooterGroup({ title, wide = false, children }: { title: string; wide?: 
 }
 
 export async function SiteFooter({ tagline, languages = false }: { tagline?: string; languages?: boolean }) {
-  const [locale, t, report, consent, faq, api, codex] = await Promise.all([
+  const [locale, t, report, consent, faq, api, codex, cancel] = await Promise.all([
     getLocale(),
     getMessages(chromeMessages),
     getMessages(reportMessages),
@@ -83,6 +84,7 @@ export async function SiteFooter({ tagline, languages = false }: { tagline?: str
     getMessages(faqCatalog),
     getMessages(apiMessages),
     getMessages(codexMessages),
+    getMessages(cancelMessages),
   ]);
   const { legal } = site;
   const link = (path: string, label: string, testId?: string) => (
@@ -120,6 +122,7 @@ export async function SiteFooter({ tagline, languages = false }: { tagline?: str
               {link("/codex", t.footer.codex)}
               {link("/terms", t.footer.terms)}
               {link("/refund-policy", t.footer.refund)}
+              {link("/cancel", cancel.cancelHere, "footer-cancel")}
               {link("/privacy", t.footer.privacy)}
               <li><CookieSettingsButton label={consent.footer} className={footerLink} /></li>
             </FooterGroup>

@@ -178,7 +178,7 @@ const copy = {
       summary: "Cambie de plan Business o Agency sin perder sus códigos.",
       steps: [
         "Inicie sesión y abra el menú redondo de la cuenta en Mis códigos para encontrar su plan.",
-        "Elija «Gestionar» junto a su plan para abrir el portal de facturación. Revise allí el cambio o la cancelación y confirme.",
+        "Elija «Gestionar» junto a su plan para abrir su plan. Allí puede cambiar el plan o la tarjeta, o cancelar y confirmar.",
         "Si cancela, las herramientas del plan siguen disponibles hasta el final del periodo pagado. Sus códigos y los créditos sin usar siguen siendo suyos.",
       ],
     },

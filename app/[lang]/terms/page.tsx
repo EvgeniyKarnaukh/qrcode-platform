@@ -111,8 +111,8 @@ export default async function TermsPage() {
           chose, until you cancel. We charge the payment method you gave at the start of each period.
         </li>
         <li>
-          <strong>Cancel any time.</strong> You can cancel at any time from the Subscription block in your
-          dashboard, with one confirmation. A plan sold through Link can also be cancelled in your Link account. The plan
+          <strong>Cancel any time.</strong> You can cancel at any time on the page of your plan (My codes, account
+          menu, Manage), with one confirmation. A plan sold through Link can also be cancelled in your Link account. The plan
           stays on until the end of the period you paid for and then ends. We do not refund the rest of a period you
           cancel, except under section 5 and the refund policy.
         </li>
@@ -138,7 +138,7 @@ export default async function TermsPage() {
           plan. It starts at your next renewal after that notice, and you can cancel before it does.
         </li>
         <li>
-          <strong>Changing plans.</strong> You can switch between plans and periods from the Subscription block in your dashboard. Stripe shows the
+          <strong>Changing plans.</strong> You can switch between plans and periods on the page of your plan. Stripe shows the
           amount before you confirm.
         </li>
       </ul>
@@ -148,14 +148,23 @@ export default async function TermsPage() {
         <strong>Codes and packs.</strong> A code is delivered right after payment, on screen and in your dashboard,
         and pack credits are added to your account at once. Before paying, you ask us to deliver immediately and
         confirm that you know the 14-day statutory right of withdrawal for digital content ends for each code when
-        it is made. Within 14 days of buying a pack, a consumer can still withdraw for the credits not yet used: we
+        it is made. Within 14 days of buying a pack, a consumer can still cancel for the credits not yet used: we
         refund them at the pack&rsquo;s price per code and remove them.
       </p>
       <p>
-        <strong>Subscriptions.</strong> If you are a consumer, you can withdraw from a new subscription within 14 days
-        of starting it by writing to {email}. At checkout you asked us to start the plan at once, so we refund the
-        first payment minus a proportional amount for the days you had the plan. Codes you already made stay yours
-        and keep working; included codes you have not used are removed.
+        <strong>Subscriptions.</strong> If you are a consumer, you can cancel a new subscription within 14 days of
+        starting it. At checkout you asked us to start the plan at once, so you pay for what you used and we refund
+        the rest. What you used is the larger of two shares: the days you had the plan, or the included codes you
+        made. For example, a yearly Business plan costs &euro;290 and includes 24 codes. If you cancel after 3 days
+        and made 2 codes, you pay for 2 of 24 codes, &euro;24.17, and get &euro;265.83 back. Codes you already made
+        stay yours and keep working; included codes you have not used are removed.
+      </p>
+      <p>
+        <strong>How to cancel.</strong> Press &ldquo;Cancel contract here&rdquo; on the page of your plan or on the
+        receipt of your pack. Without signing in, use <Link href={to("/cancel")}>the same button</Link> at the bottom
+        of every page. You can also write to {email}. We confirm by email at once, with the date and time. If the
+        last of the 14 days is a weekend or a public holiday in Ireland, you have until the next working day. The
+        money goes back to the payment method you used within 14 days of your cancellation.
       </p>
       <p>
         If a code does not work because of a fault on our side, the <Link href={to("/refund-policy")}>refund policy</Link>{" "}

@@ -14,6 +14,7 @@ const invoices = new Map();
 const missing = (message) => ({ error: { type: "invalid_request_error", code: "resource_missing", message } });
 /** Refunds and disputes per payment intent, set by /__payments. */
 const payments = new Map();
+const refunds = [];
 const emails = [];
 const subscriptionAmounts = {
   ltqr_business_monthly_eur: 2900, ltqr_business_yearly_eur: 29000,
@@ -173,6 +174,30 @@ const server = createServer(async (req, res) => {
   if (req.method === "GET" && subscription) {
     const sub = subscriptions.get(decodeURIComponent(subscription[1]));
     return json(res, sub ? 200 : 404, sub ?? missing("No such subscription"));
+  }
+  // Ending a plan with its period, or keeping it after all.
+  if (req.method === "POST" && subscription) {
+    const sub = subscriptions.get(decodeURIComponent(subscription[1]));
+    if (!sub) return json(res, 404, missing("No such subscription"));
+    const form = parseForm(await readBody(req));
+    if (form.cancel_at_period_end !== undefined) sub.cancel_at_period_end = form.cancel_at_period_end === "true";
+    return json(res, 200, sub);
+  }
+  if (req.method === "DELETE" && subscription) {
+    const sub = subscriptions.get(decodeURIComponent(subscription[1]));
+    if (!sub) return json(res, 404, missing("No such subscription"));
+    const now = Math.floor(Date.now() / 1000);
+    return json(res, 200, Object.assign(sub, { status: "canceled", canceled_at: now, ended_at: now }));
+  }
+  if (req.method === "GET" && path === "/v1/refunds") {
+    const data = refunds.filter((refund) => refund.payment_intent === url.searchParams.get("payment_intent"));
+    return json(res, 200, { object: "list", has_more: false, url: path, data });
+  }
+  if (req.method === "POST" && path === "/v1/refunds") {
+    const form = parseForm(await readBody(req));
+    const refund = { id: `re_e2e_${++counter}`, object: "refund", status: "succeeded", payment_intent: form.payment_intent, amount: Number(form.amount), metadata: form.metadata ?? {} };
+    refunds.push(refund);
+    return json(res, 200, refund);
   }
   const customer = /^\/v1\/customers\/([^/]+)$/.exec(path);
   if (req.method === "GET" && customer) {

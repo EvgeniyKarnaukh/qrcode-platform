@@ -15,7 +15,7 @@ import { site } from "./site.ts";
 export const LANDING_PATHS = (Object.keys(landingCatalog.en.pages) as LandingSlug[]).map((slug) => `/${slug}` as const);
 export const INDEXABLE_PATHS = [
   "/", "/create", "/pricing", "/packs", "/codex", "/developers", "/support",
-  "/terms", "/refund-policy", "/privacy", "/dpa", "/faq", "/help",
+  "/terms", "/refund-policy", "/privacy", "/dpa", "/cancel", "/faq", "/help",
   ...HELP_SLUGS.map((slug) => `/help/${slug}` as const), ...LANDING_PATHS,
 ] as const satisfies readonly SeoPath[];
 
@@ -25,6 +25,8 @@ export function isIndexable(path: SeoPath): boolean {
 
 const PRIVATE_CANONICAL: Partial<Record<SeoPath, string>> = {
   "/dashboard/receipts/[orderId]": "/dashboard/receipts",
+  "/dashboard/receipts/[orderId]/cancel": "/dashboard/receipts",
+  "/dashboard/cancelled/[id]": "/dashboard/plan",
   "/dashboard/scans/[id]": "/dashboard",
   "/dashboard/codes/[id]": "/dashboard",
   "/dashboard/clients/[id]": "/dashboard/clients",

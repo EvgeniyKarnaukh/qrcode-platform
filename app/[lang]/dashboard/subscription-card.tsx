@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState } from "react";
 import type { CustomerSubscription } from "@/modules/billing/server";
 import { format, formatDate, type Locale } from "@/modules/i18n";
@@ -8,18 +9,16 @@ import { accountQuiet } from "@/app/_components/chrome-classes";
 import { subscriptionDateKey, subscriptionStatusLabel } from "../pricing/plans";
 import type { PortalState } from "./billing-actions";
 
-export function SubscriptionCard({ sub, name, t, locale, action }: {
+export function SubscriptionCard({ sub, name, t, locale, href }: {
   sub: Pick<CustomerSubscription, "plan" | "period" | "status" | "currentPeriodEnd" | "cancelAtPeriodEnd">;
   name: string;
   t: PricingMessages["subscription"];
   locale: Locale;
-  action: (prev: PortalState, form: FormData) => Promise<PortalState>;
+  href: string;
 }) {
-  const [state, submit, pending] = useActionState<PortalState, FormData>(action, {});
   const dateKey = subscriptionDateKey(sub.status, sub.cancelAtPeriodEnd);
   const good = sub.status === "active" || sub.status === "trialing";
   return <section data-testid="subscription-card" data-plan={sub.plan} data-status={sub.status} className="min-w-0">
-    <form action={submit}>
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0 text-[15px] text-muted">
           {!good && <p className="text-alert">{subscriptionStatusLabel(sub.status, t.statuses)}</p>}
@@ -27,11 +26,9 @@ export function SubscriptionCard({ sub, name, t, locale, action }: {
           <span className="sr-only">{good ? subscriptionStatusLabel(sub.status, t.statuses) : ""}</span>
           <p>{sub.currentPeriodEnd ? format(t.dateLines[dateKey], { period: t.periods[sub.period], date: formatDate(locale, sub.currentPeriodEnd) }) : t.periods[sub.period]}</p>
         </div>
-        <button type="submit" data-testid="manage-subscription" disabled={pending} className="min-h-11 shrink-0 cursor-pointer font-semibold text-evergreen-deep disabled:opacity-50"
-          aria-label={pending ? t.opening : t.manage}>{pending ? t.opening : t.manageShort}</button>
+        <Link href={href} data-testid="manage-subscription" className="inline-flex min-h-11 shrink-0 items-center font-semibold text-evergreen-deep no-underline"
+          aria-label={t.manage}>{t.manageShort}</Link>
       </div>
-      {state.error && <p role="alert" className="text-alert">{t.errors[state.error]}</p>}
-    </form>
   </section>;
 }
 

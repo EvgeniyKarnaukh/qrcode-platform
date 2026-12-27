@@ -56,19 +56,20 @@ export default async function RefundPolicyPage() {
       <p>
         The same rule applies to each code created from a pack. Within 14 days of buying, a consumer can get the
         unused credits refunded at the pack&rsquo;s price per code, as section 5 of the{" "}
-        <Link href={to("/terms#withdrawal")}>terms</Link> explains.
+        <Link href={to("/terms#withdrawal")}>terms</Link> explains. The button &ldquo;Cancel contract here&rdquo; is on
+        the receipt of the pack.
       </p>
 
       <h2>Business and Agency plans</h2>
       <ul>
         <li>
-          You can cancel at any time in your dashboard. The plan runs to the end of the period you paid for; we do
+          You can cancel at any time on the page of your plan. The plan runs to the end of the period you paid for; we do
           not refund the rest of that period.
         </li>
         <li>
-          If you are a consumer, you can withdraw from a new subscription within 14 days and get the first payment
-          back, minus the days used, as section 5 of the{" "}
-          <Link href={to("/terms#withdrawal")}>terms</Link> explains.
+          If you are a consumer, you can cancel a new subscription within 14 days and get your money back, minus what
+          you used: the days or the included codes you made, whichever is the larger share. Section 5 of the{" "}
+          <Link href={to("/terms#withdrawal")}>terms</Link> has an example.
         </li>
         <li>
           If a plan tool does not work because of a fault on our side and we cannot fix it within 5 working days of
@@ -76,10 +77,17 @@ export default async function RefundPolicyPage() {
           working.
         </li>
         <li>
-          A partial refund, including a withdrawal, never stops a code. Only a full refund of a payment stops the
+          A partial refund, including one after you cancel within 14 days, never stops a code. Only a full refund of a payment stops the
           codes made from that payment&rsquo;s included credits, as with packs.
         </li>
       </ul>
+
+      <h2>How to cancel within 14 days</h2>
+      <p>
+        Press &ldquo;Cancel contract here&rdquo; on the page of your plan or on the receipt of your pack, or{" "}
+        <Link href={to("/cancel")}>cancel without signing in</Link>. We confirm by email at once and send the money
+        back within 14 days.
+      </p>
 
       <h2>Chargebacks</h2>
       <p>

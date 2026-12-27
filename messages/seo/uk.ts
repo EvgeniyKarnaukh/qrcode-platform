@@ -311,6 +311,12 @@ const uk = {
     "title": "Безкоштовний генератор QR-кодів GS1 Digital Link",
     "description": "Вкажіть GTIN і свій сайт, щоб створити QR-код GS1 Digital Link для упаковки. Безкоштовно й без реєстрації. Формати SVG, PNG і PDF."
   },
+  "/cancel": { title: "Відмова від договору | Lifetime QR Code", description: "Відмовтеся від тарифу Business чи Agency або пакета кодів чи скасуйте тариф онлайн, без входу в акаунт. Ваші коди працюють далі." },
+  "/dashboard/plan": { title: "Ваш тариф | Lifetime QR Code", description: "Перегляньте, змініть або скасуйте тариф свого акаунта." },
+  "/dashboard/plan/cancel": { title: "Скасування тарифу | Lifetime QR Code", description: "Виберіть, коли закінчиться тариф, і підтвердьте." },
+  "/dashboard/receipts/[orderId]/cancel": { title: "Повернення пакета | Lifetime QR Code", description: "Відмовтеся від пакета й поверніть гроші за невикористані коди." },
+  "/dashboard/cancelled/[id]": { title: "Договір припинено | Lifetime QR Code", description: "Підтвердження відмови від договору або скасування тарифу." },
+  "/admin/cancellations": { title: "QR code admin cancellations", description: "Restricted administrative list of cancelled contracts and requests." },
 };
 
 export default uk;

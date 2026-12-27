@@ -311,6 +311,12 @@ const pl = {
     "title": "Darmowy generator kodów QR GS1 Digital Link",
     "description": "Wpisz GTIN i adres strony, aby utworzyć kod QR GS1 Digital Link na opakowanie. Za darmo, bez rejestracji. Pobierz SVG, PNG lub PDF."
   },
+  "/cancel": { title: "Odstąpienie od umowy | Lifetime QR Code", description: "Odstąp od umowy na plan Business lub Agency albo pakiet kodów lub anuluj plan online, bez logowania. Twoje kody działają dalej." },
+  "/dashboard/plan": { title: "Twój plan | Lifetime QR Code", description: "Zobacz, zmień lub anuluj plan swojego konta." },
+  "/dashboard/plan/cancel": { title: "Anuluj plan | Lifetime QR Code", description: "Wybierz, kiedy plan ma się zakończyć, i potwierdź." },
+  "/dashboard/receipts/[orderId]/cancel": { title: "Zwrot pakietu | Lifetime QR Code", description: "Odstąp od umowy na pakiet i odzyskaj pieniądze za niewykorzystane kody." },
+  "/dashboard/cancelled/[id]": { title: "Umowa zakończona | Lifetime QR Code", description: "Potwierdzenie odstąpienia od umowy lub anulowania planu." },
+  "/admin/cancellations": { title: "QR code admin cancellations", description: "Restricted administrative list of cancelled contracts and requests." },
 };
 
 export default pl;

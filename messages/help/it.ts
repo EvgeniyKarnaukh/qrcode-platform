@@ -178,7 +178,7 @@ const copy = {
       summary: "Cambia il piano Business o Agency senza perdere i tuoi codici.",
       steps: [
         "Accedi e apri il menu rotondo dell’account in I miei codici per trovare il tuo piano.",
-        "Scegli Gestisci accanto al piano per aprire il portale di fatturazione. Controlla la modifica o la disdetta e confermala lì.",
+        "Scegli Gestisci accanto al piano per aprire il tuo piano. Lì puoi cambiare piano o carta, oppure disdire e confermare.",
         "Se disdici, gli strumenti del piano restano disponibili fino alla fine del periodo pagato. I tuoi codici e i crediti non usati restano tuoi.",
       ],
     },

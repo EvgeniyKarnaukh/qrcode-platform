@@ -109,7 +109,7 @@ const en = {
   checkout: {
     "subscribe": "Subscribe",
     "opening": "Opening secure checkout…",
-    consent: "Start my plan now. If I change my mind within the first 14 days, I pay only for the days used.",
+    consent: "Start my plan now. If I change my mind within the first 14 days, I pay only for what I used: days or codes, whichever is more.",
     accept: "By paying, you accept the {terms} and the {refund}.",
     "terms": "Terms",
     "refund": "refund policy",

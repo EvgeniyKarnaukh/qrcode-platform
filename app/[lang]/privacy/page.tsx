@@ -55,6 +55,11 @@ export default async function PrivacyPage() {
           subscription references. Legal basis: contract and our duty to keep accounting records.
         </li>
         <li>
+          <strong>Cancellations</strong>: the name and email you give, the contract, the date and time, and, if you
+          cancel without signing in, a scrambled form of your IP address that stops abuse of the form. Legal basis:
+          our legal duty to accept and confirm cancellations.
+        </li>
+        <li>
           <strong>Teams and clients</strong>: the email and role of each person invited to an account, when they
           joined, client names and contact emails used to group codes, and the email a code is offered to when it is
           transferred (the offer lapses after 14 days). We process this for the account holder, as described below.
@@ -98,7 +103,7 @@ export default async function PrivacyPage() {
       <h2>How long we keep it</h2>
       <ul>
         <li>Account and codes: while your account exists.</li>
-        <li>Purchase records: 6 years after the end of the tax year, as Irish tax law requires.</li>
+        <li>Purchase and cancellation records: 6 years after the end of the tax year, as Irish tax law requires.</li>
         <li>Scan records: while the code exists in your account.</li>
         <li>Logos you upload: while a design uses them, then up to 31 days.</li>
         <li>

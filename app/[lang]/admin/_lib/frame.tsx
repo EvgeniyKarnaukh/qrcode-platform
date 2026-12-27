@@ -16,6 +16,7 @@ const SECTIONS: { id: AdminSection; path: string }[] = [
   { id: "codes", path: "/admin/codes" },
   { id: "orders", path: "/admin/orders" },
   { id: "invoices", path: "/admin/invoices" },
+  { id: "cancellations", path: "/admin/cancellations" },
   { id: "users", path: "/admin/users" },
   { id: "waitlist", path: "/admin/waitlist" },
 ];

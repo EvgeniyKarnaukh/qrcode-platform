@@ -21,3 +21,19 @@ export {
   openBillingPortal,
   startSubscriptionCheckout,
 } from "./server/subscriptions.ts";
+export type { AnswerResult, Cancellation, CancelOffer, ContractRef, MatchingContract, PlanView, WithdrawResult } from "./server/cancellations.ts";
+export {
+  answerRequest,
+  cancellationFor,
+  contractsForRequest,
+  countOpenCancellations,
+  endPlan,
+  getCancellation,
+  keepPlan,
+  listCancellations,
+  packCancellationFor,
+  planFor,
+  requestCancellation,
+  runCancellationsJob,
+  withdraw,
+} from "./server/cancellations.ts";
