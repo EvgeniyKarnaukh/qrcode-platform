@@ -54,8 +54,8 @@ export default async function Home() {
 
         <section id="permanent" aria-labelledby="how" className={section}>
           <h2 id="how" className={heading}>{h.compare}</h2>
-          <table className="w-full table-fixed border-collapse text-[15px] sm:text-base">
-            <colgroup><col className="w-[30%] sm:w-[40%]" /><col className="w-[40%] sm:w-[30%]" /><col className="w-[30%]" /></colgroup>
+          <table className="w-full border-collapse sm:table-fixed text-[15px] sm:text-base">
+            <colgroup><col className="sm:w-[40%]" /><col className="sm:w-[30%]" /><col className="sm:w-[30%]" /></colgroup>
             <thead>
               <tr className="border-b border-line">
                 <td />
@@ -65,7 +65,7 @@ export default async function Home() {
             </thead>
             <tbody>{comparison.map(([label, free, paid]) => (
               <tr key={label} className="min-h-[54px] border-b border-line">
-                <th scope="row" className="py-3 text-left font-medium [overflow-wrap:anywhere]">{label}</th>
+                <th scope="row" className="py-3 pr-1 text-left font-medium max-[359px]:text-[14px]">{label}</th>
                 {[free, paid].map((yes, index) => <td key={index} className="py-3 text-center">
                   <Icon name={yes ? "check" : "minus"} className={`mx-auto size-6 ${yes ? "text-evergreen" : "text-line-strong"}`} />
                   <span className="sr-only">{yes ? h.yes : h.no}</span>
