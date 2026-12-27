@@ -2,7 +2,17 @@ import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { expect, test, type Page } from "@playwright/test";
 import jsQR from "jsqr";
-import landing from "@/messages/landing";
+import type { LandingMessages } from "@/messages/landing";
+import en from "@/messages/landing/en";
+import de from "@/messages/landing/de";
+import fr from "@/messages/landing/fr";
+import es from "@/messages/landing/es";
+import it from "@/messages/landing/it";
+import pt from "@/messages/landing/pt";
+import nl from "@/messages/landing/nl";
+import pl from "@/messages/landing/pl";
+import uk from "@/messages/landing/uk";
+import tr from "@/messages/landing/tr";
 import generator from "@/messages/generator";
 import { href, LOCALES, type Locale } from "@/modules/i18n";
 import { LANDING_SLUGS } from "../app/_components/landing/slugs";
@@ -13,6 +23,9 @@ import { captureC27, dismissCookies } from "./new-look-c27-helpers";
 // Snapshot from the unmodified main (91fde44): exact title, description,
 // canonical/hreflang and digest of the complete emitted JSON-LD script.
 // Do not regenerate these from the implementation under test.
+// Imported directly: Playwright wraps the lazy imports of landing.load() once more, so it would
+// quietly answer with the English fallback in every language.
+const landing: Record<Locale, LandingMessages> = { en, de, fr, es, it, pt, nl, pl, uk, tr };
 const localizedSlugs = ["wifi-qr-code-generator", "qr-code-for-restaurant-menu", "gs1-digital-link-generator"] as const;
 const normal = (text: string) => text.replace(/\s+/gu, " ").trim();
 
@@ -24,7 +37,7 @@ test.beforeEach(async ({ page }, info) => {
 test("C-35 server HTML preserves every passage, link and main's SEO", async ({ page, request }) => {
   test.setTimeout(180_000);
   for (const locale of LOCALES) {
-    const copy = await landing.load(locale);
+    const copy = landing[locale];
     for (const slug of locale === "en" ? LANDING_SLUGS : localizedSlugs) {
       const path = href(locale, `/${slug}`);
       const response = await request.get(path);
@@ -177,7 +190,7 @@ async function narrow(page: Page, locale: Locale) {
     await page.goto(href(locale, `/${slug}`));
     await dismissCookies(page);
     await expect(page.getByTestId(`landing-link-${slug}`)).toBeAttached();
-    const content = (await landing.load(locale)).pages[slug];
+    const content = landing[locale].pages[slug];
     for (let i = 0; i < content.faq.length; i++) await page.getByTestId(`landing-faq-${i}`).click();
     if (content.kind === "wifi") await page.getByTestId("wifi-options").click();
     if (content.kind === "gs1") await page.getByTestId("gs1-more").click();

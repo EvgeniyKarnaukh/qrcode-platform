@@ -92,7 +92,7 @@ export async function LandingPage({
 
       <main>
         <section className="bg-aqua-soft">
-          <div className="mx-auto max-w-[1200px] px-5 pt-8 pb-7 lg:px-[60px] lg:pt-16 lg:pb-[76px]">
+          <div className="mx-auto max-w-[1200px] px-5 md:px-8 pt-8 pb-7 lg:px-[60px] lg:pt-16 lg:pb-[76px]">
             {ownGenerator ?? (
               <FreeGenerator m={generator} styleMessages={styleMessages} createHref={to("/create")} price={price} initialKind={kind} heading={fill(content.h1)} intro={fill(content.intro)} labels={copy.dashboardUi} />
             )}
@@ -100,7 +100,7 @@ export async function LandingPage({
         </section>
 
         <section aria-labelledby="steps" className="bg-white">
-          <div className="mx-auto grid max-w-[1200px] grid-cols-1 gap-11 px-5 py-[52px] lg:grid-cols-2 lg:gap-20 lg:px-[60px] lg:py-[88px]">
+          <div className="mx-auto grid max-w-[1200px] grid-cols-1 gap-11 px-5 md:px-8 py-[52px] lg:grid-cols-2 lg:gap-20 lg:px-[60px] lg:py-[88px]">
             <div className="flex min-w-0 flex-col gap-6">
               <h2 id="steps" className="font-display text-[30px] font-semibold leading-[1.08] tracking-[-0.02em] text-balance lg:text-[40px]">
                 {landing.stepsHeading}
@@ -130,7 +130,7 @@ export async function LandingPage({
         </section>
 
         <section aria-labelledby="faq-title" className="bg-white">
-          <div className="mx-auto max-w-[800px] px-5 pb-12 lg:max-w-[880px] lg:px-[60px] lg:pb-20">
+          <div className="mx-auto max-w-[800px] px-5 md:px-8 pb-12 lg:max-w-[880px] lg:px-[60px] lg:pb-20">
             <h2 id="faq-title" className="mb-2.5 font-display text-[30px] font-semibold leading-[1.08] tracking-[-0.02em] text-balance lg:text-[40px]">
               {landing.faqHeading}
             </h2>
@@ -146,7 +146,7 @@ export async function LandingPage({
         </section>
 
         <section className="bg-quiet">
-          <div className="mx-auto max-w-[1200px] px-5 pt-10 pb-3 lg:px-[60px] lg:pt-16 lg:pb-10">
+          <div className="mx-auto max-w-[1200px] px-5 md:px-8 pt-10 pb-3 lg:px-[60px] lg:pt-16 lg:pb-10">
             <LandingDirectory current={slug} />
           </div>
         </section>
