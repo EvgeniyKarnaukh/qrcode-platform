@@ -44,11 +44,11 @@ export async function AccountMenuData({ root }: { root: boolean }) {
     read ? getEntitlements(account.accountId).catch(() => null) : null,
   ]);
   const links = [
-    { href: to("/dashboard/clients"), label: team.clients, testId: "dashboard-clients-link", note: clients?.ok && clients.included ? formatNumber(locale, clients.clients.filter(c => !c.archived).length) : undefined },
-    { href: to("/dashboard/team"), label: team.team, testId: "dashboard-team-link", note: people?.ok && people.team.teamIncluded ? plural(locale, people.team.members.filter(m => m.state === "joined").length + 1, t.people) : undefined },
-    ...(customDomainsEnabled() ? [{ href: to("/dashboard/domains"), label: domains.nav, testId: "dashboard-domains-link", note: hosts.length === 1 ? hosts[0] : undefined }] : []),
-    { href: to("/dashboard/brand-kits"), label: kits.heading, testId: "dashboard-kits-link", note: brandKits?.ok && brandKits.view.included ? formatNumber(locale, brandKits.view.kits.length) : undefined },
-    ...(hasPermission(account, "api.manage") ? [{ href: to("/dashboard/api"), label: "API", testId: "dashboard-api-link" }] : []),
+    { href: to("/dashboard/clients"), label: team.clients, testId: "dashboard-clients-link", icon: "briefcase" as const, note: clients?.ok && clients.included ? formatNumber(locale, clients.clients.filter(c => !c.archived).length) : undefined },
+    { href: to("/dashboard/team"), label: team.team, testId: "dashboard-team-link", icon: "people" as const, note: people?.ok && people.team.teamIncluded ? plural(locale, people.team.members.filter(m => m.state === "joined").length + 1, t.people) : undefined },
+    ...(customDomainsEnabled() ? [{ href: to("/dashboard/domains"), label: domains.nav, testId: "dashboard-domains-link", icon: "globe" as const, note: hosts.length === 1 ? hosts[0] : undefined }] : []),
+    { href: to("/dashboard/brand-kits"), label: kits.heading, testId: "dashboard-kits-link", icon: "design" as const, note: brandKits?.ok && brandKits.view.included ? formatNumber(locale, brandKits.view.kits.length) : undefined },
+    ...(hasPermission(account, "api.manage") ? [{ href: to("/dashboard/api"), label: "API", testId: "dashboard-api-link", icon: "code" as const }] : []),
   ];
   const downloadRow = "flex min-h-[50px] items-center gap-2 border-t border-line font-medium no-underline [overflow-wrap:anywhere]";
   const download = <>
@@ -62,9 +62,9 @@ export async function AccountMenuData({ root }: { root: boolean }) {
     </div><p className="text-sm text-muted">{data.teamHint}</p>
   </>;
   return <AccountMenu key={account.accountId} t={t} email={user.email} closeText={site.dashboardUi.close} saveText={site.dashboardUi.save} links={links}
-    receipts={account.isOwner ? { href: to("/dashboard/receipts"), label: receipt.nav, testId: "dashboard-receipts-link" } : undefined}
+    receipts={account.isOwner ? { href: to("/dashboard/receipts"), label: receipt.nav, testId: "dashboard-receipts-link", icon: "receipt" as const } : undefined}
     signOut={site.dashboardUi.signOut} signOutAction={`/auth/sign-out?lang=${locale}`}
-    language={<><span>{chrome.language}</span><LanguageSwitcher locale={locale} label={chrome.language} options={languageOptions} /></>}
+    languageLabel={chrome.language} language={<LanguageSwitcher row locale={locale} label={chrome.language} options={languageOptions} />}
     subscription={sub ? <SubscriptionCard sub={sub} name={pricing.subs[sub.plan].name} t={pricing.subscription} locale={locale} href={to("/dashboard/plan")} /> : undefined}
     switcher={accounts.length > 1 ? <AccountSwitcher key={account.accountId} accounts={accounts} current={account.accountId} href={to("/dashboard")} roles={workspace.roles} t={team} /> : undefined}
     labels={labels} download={download} root={root} />;

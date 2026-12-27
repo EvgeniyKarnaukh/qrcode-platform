@@ -142,7 +142,8 @@ const es = {
     confirming: "Comprobando su suscripción…",
   },
   subscription: {
-    manageShort: "Gestionar",
+    planName: "Plan {plan}",
+    shortDates: {"renews": "Se renueva el {date}", "ends": "Termina el {date}", "periodEnd": "El periodo de facturación termina el {date}"},
     dateLines: { renews: "{period}, próxima renovación {date}", ends: "{period}, termina el {date}", periodEnd: "{period}, el periodo de facturación termina el {date}" },
     title: "Suscripción",
     plan: "Plan",

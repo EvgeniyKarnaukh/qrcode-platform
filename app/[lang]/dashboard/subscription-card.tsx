@@ -5,6 +5,7 @@ import { useActionState } from "react";
 import type { CustomerSubscription } from "@/modules/billing/server";
 import { format, formatDate, type Locale } from "@/modules/i18n";
 import type { PricingMessages } from "@/messages/pricing";
+import { Icon } from "@/app/_components/icon";
 import { accountQuiet } from "@/app/_components/chrome-classes";
 import { subscriptionDateKey, subscriptionStatusLabel } from "../pricing/plans";
 import type { PortalState } from "./billing-actions";
@@ -18,17 +19,20 @@ export function SubscriptionCard({ sub, name, t, locale, href }: {
 }) {
   const dateKey = subscriptionDateKey(sub.status, sub.cancelAtPeriodEnd);
   const good = sub.status === "active" || sub.status === "trialing";
+  const date = sub.currentPeriodEnd ? format(t.shortDates[dateKey], { date: formatDate(locale, sub.currentPeriodEnd) }) : t.periods[sub.period];
   return <section data-testid="subscription-card" data-plan={sub.plan} data-status={sub.status} className="min-w-0">
-      <div className="flex items-start justify-between gap-2">
-        <div className="min-w-0 text-[15px] text-muted">
-          {!good && <p className="text-alert">{subscriptionStatusLabel(sub.status, t.statuses)}</p>}
-          <span className="font-medium">{name}</span>
-          <span className="sr-only">{good ? subscriptionStatusLabel(sub.status, t.statuses) : ""}</span>
-          <p>{sub.currentPeriodEnd ? format(t.dateLines[dateKey], { period: t.periods[sub.period], date: formatDate(locale, sub.currentPeriodEnd) }) : t.periods[sub.period]}</p>
-        </div>
-        <Link href={href} data-testid="manage-subscription" className="inline-flex min-h-11 shrink-0 items-center font-semibold text-evergreen-deep no-underline"
-          aria-label={t.manage}>{t.manageShort}</Link>
-      </div>
+    <Link href={href} data-testid="manage-subscription"
+      className="flex min-h-16 w-full items-center gap-[14px] px-[14px] py-2 text-start leading-[1.35] text-ink no-underline hover:bg-ground active:bg-ground focus-visible:outline-offset-[-3px]">
+      <Icon name="card" className="size-[21px]! text-evergreen" />
+      <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">
+        {/* The row is named by its own content, so that a screen reader hears what is on screen. */}
+        <span className="sr-only">{t.manage}</span>
+        <span className="block text-[17px] font-semibold">{format(t.planName, { plan: name })}</span>
+        <span className={good ? "sr-only" : "block text-[15px] text-alert"}>{subscriptionStatusLabel(sub.status, t.statuses)}</span>
+        <span className="block text-[15px] text-muted">{date}</span>
+      </span>
+      <Icon name="chevron-right" className="size-[18px]! text-muted" />
+    </Link>
   </section>;
 }
 

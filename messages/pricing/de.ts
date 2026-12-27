@@ -128,7 +128,8 @@ const de = {
     confirming: "Ihr Abo wird geprüft…",
   },
   subscription: {
-    manageShort: "Verwalten",
+    planName: "Tarif {plan}",
+    shortDates: {"renews": "Verlängert sich am {date}", "ends": "Endet am {date}", "periodEnd": "Abrechnungszeitraum endet am {date}"},
     dateLines: { renews: "{period}, nächste Verlängerung {date}", ends: "{period}, endet am {date}", periodEnd: "{period}, Abrechnungszeitraum endet am {date}" },
     title: "Abonnement",
     plan: "Tarif",

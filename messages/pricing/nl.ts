@@ -128,7 +128,8 @@ const nl = {
     confirming: "Je abonnement wordt gecontroleerd…",
   },
   subscription: {
-    manageShort: "Beheren",
+    planName: "{plan}-abonnement",
+    shortDates: {"renews": "Wordt verlengd op {date}", "ends": "Eindigt op {date}", "periodEnd": "Factureringsperiode eindigt op {date}"},
     dateLines: { renews: "{period}, volgende verlenging {date}", ends: "{period}, eindigt op {date}", periodEnd: "{period}, factureringsperiode eindigt op {date}" },
     title: "Abonnement",
     plan: "Abonnement",
