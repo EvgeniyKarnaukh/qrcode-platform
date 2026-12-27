@@ -133,3 +133,14 @@ Vercel Functions run in Dublin (`"regions": ["dub1"]` in `vercel.json`), next to
 Ireland (eu-west-1). Before 26 Dec 2026 they ran in Washington: one read took 114 ms at best and about
 220 ms usually, against under 1 ms inside the database, and an account page needs up to six reads in a row.
 Create the production database in eu-west-1 too, or move both together.
+
+## Site builds
+
+Vercel bills builds by machine size and time (whole minutes). The size is set in Vercel,
+Settings, Build and Deployment, and only a team owner can change it. Use Standard (4 vCPU). Turbo (30 vCPU)
+costs 7.5 times more per minute, and our build took under a minute there on 26 Dec 2026.
+
+`scripts/skip-build.sh` skips a build when only `docs/`, `.github/` or `*.md` files changed since the last built
+version of the branch. Such a deployment shows as "Canceled" in Vercel, which is expected. The site then keeps
+running the previous version. To apply a changed environment variable, redeploy the latest **Ready** deployment,
+not a canceled one.
