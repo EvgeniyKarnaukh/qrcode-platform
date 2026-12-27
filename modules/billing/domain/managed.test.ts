@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { isManagedValue, returningCustomerParams, sellerCheckoutParams, sellerOf } from "./managed.ts";
+import { invoiceSeller, isManagedValue, returningCustomerParams, sellerCheckoutParams, sellerOf } from "./managed.ts";
 
 const shared = { branding_settings: { display_name: "Lifetime QR Code" } };
 
@@ -38,4 +38,10 @@ test("the seller comes from the session itself", () => {
   assert.equal(sellerOf({ managed_payments: { enabled: false } }), "axion");
   assert.equal(sellerOf({ managed_payments: null }), "axion");
   assert.equal(sellerOf({}), "axion");
+});
+
+test("Link sold what an invoice issued by Stripe itself charges; anything else is ours", () => {
+  assert.equal(invoiceSeller({ issuer: { type: "stripe" } }), "link");
+  assert.equal(invoiceSeller({ issuer: { type: "self" } }), "axion");
+  assert.equal(invoiceSeller({ issuer: null }), "axion");
 });

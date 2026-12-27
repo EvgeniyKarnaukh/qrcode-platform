@@ -13,5 +13,7 @@ const pl = {
   testNotice: "Zakup testowy. Nie pobrano pieniędzy.",
   companyLine: "Spółka zarejestrowana w Irlandii, nr {cro}",
   linkMissing: "Nie możemy teraz otworzyć faktury od Link. Znajdziesz ją w e-mailu wysłanym przez Link po płatności.",
+  openPlanInvoice: "Otwórz fakturę",
+  planInvoiceMissing: "Nie możemy teraz otworzyć faktury. Spróbuj ponownie później.",
 };
 export default pl;

@@ -13,6 +13,8 @@ const nl = {
   testNotice: "Testaankoop. Er is geen geld afgeschreven.",
   companyLine: "Geregistreerd in Ierland, bedrijfsnr. {cro}",
   linkMissing: "We kunnen de factuur van Link nu niet openen. Je vindt hem in de e-mail die Link je na de betaling heeft gestuurd.",
+  openPlanInvoice: "Factuur openen",
+  planInvoiceMissing: "We kunnen de factuur nu niet openen. Probeer het later opnieuw.",
 };
 
 export default nl;

@@ -233,6 +233,12 @@ const server = createServer(async (req, res) => {
     invoices.set(session.invoice, { id: session.invoice, object: "invoice", hosted_invoice_url: `${BASE}/invoice/${session.invoice}` });
     return json(res, 200, session);
   }
+  // Test helper: the invoice of a plan payment. Stripe is the issuer when Link sold it.
+  if (req.method === "POST" && path === "/__invoices") {
+    const { id, issuer } = JSON.parse(await readBody(req));
+    invoices.set(id, { id, object: "invoice", status: "paid", issuer: { type: issuer }, hosted_invoice_url: `${BASE}/invoice/${id}` });
+    return json(res, 200, invoices.get(id));
+  }
   // Test helper: a data deletion request made to Link. The plan is gone and so is the customer.
   if (req.method === "POST" && path === "/__customers/erase") {
     const email = url.searchParams.get("email");

@@ -14,6 +14,8 @@ const en = {
   testNotice: "Test purchase. No money was taken.",
   companyLine: "Registered in Ireland, company no. {cro}",
   linkMissing: "We cannot open Link’s invoice right now. You will find it in the email that Link sent you after the payment.",
+  openPlanInvoice: "Open the invoice",
+  planInvoiceMissing: "We cannot open the invoice right now. Please try again later.",
 };
 
 export type ReceiptMessages = typeof en;

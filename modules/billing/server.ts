@@ -10,7 +10,7 @@ export { listOrdersForUser } from "./server/orders.ts";
 export type { AdminOrder } from "./server/admin.ts";
 export { listOrdersForAdmin, paidOrderTotals } from "./server/admin.ts";
 export { isManagedPayments } from "./server/stripe.ts";
-export type { LinkPurchase, PurchaseEmailResult, ReceiptForUser, ReceiptSummary } from "./server/receipts.ts";
+export type { LinkPurchase, PlanPayment, PurchaseEmailResult, ReceiptForUser, ReceiptSummary } from "./server/receipts.ts";
 export { getReceiptForUser, listReceiptsForUser, sendOrderConfirmation, sendPurchaseConfirmation } from "./server/receipts.ts";
 export type { BankInvoice, MarkPaidResult } from "./server/invoices.ts";
 export { cancelInvoice, createInvoice, getInvoice, invoiceBankDetails, listInvoices, markInvoicePaid, refundInvoice } from "./server/invoices.ts";
