@@ -18,17 +18,17 @@ const it = {
   nav: { oneCode: "Un codice", myCodes: "I miei codici", buyPack: "Compra un pacchetto" },
 
   packs: {
-    title: "Più codici, prezzo più basso per codice",
-    lead: "Un pacchetto aggiunge crediti al tuo account. Ogni credito crea un codice QR permanente, quando ti serve: uno alla volta, da un elenco incollato o da un file CSV. I crediti non scadono.",
+    "codeNote": "{perCode} per codice, risparmi il {percent}%",
+    "payFor": "Paga {price} per {count} codici",
+    "needOne": "Mi serve un solo codice, {price}",
+    title: "Compra un pacchetto di codici",
+    lead: "Paga una volta. Crea ogni codice quando ti serve.",
     canceled: "Pagamento annullato, non è stato addebitato nulla.",
     balance: { one: "Ti resta {count} credito.", other: "Ti restano {count} crediti." },
     makeNow: "Crea subito i codici",
-    save: "Risparmi il {percent}%",
-    once: "una volta sola, IVA inclusa",
-    perCode: "{perCode} per codice invece di {single}.",
     pack_10: { title: "10 codici permanenti", fit: "Tavoli, camere, un piccolo negozio o qualche annuncio." },
     pack_50: { title: "50 codici permanenti", fit: "Locali, agenzie immobiliari, prodotti, eventi." },
-    buy: "Compra {count} codici",
+    buy: "Compra un pacchetto",
     opening: "Apertura del pagamento sicuro…",
     consent: "Voglio creare subito i codici. Accetto che il mio diritto di recesso di 14 giorni termini per ogni codice quando lo creo.",
     accept: "Pagando accetti i {terms} e la {refund}.",
@@ -39,12 +39,7 @@ const it = {
       consent: "Spunta la casella per confermare. Ci serve il tuo consenso per consegnare subito i codici.",
       "checkout-failed": "Non siamo riusciti ad aprire la pagina di pagamento. Riprova tra un minuto.",
     },
-    promise: "Un codice pagato continua a funzionare anche se smetti di pagarci. Solo abuso, rimborso integrale o contestazione del pagamento possono fermarlo, come spiegato nelle nostre condizioni.",
-    points: [
-      "Cambia il link di qualsiasi codice dopo la stampa, tutte le volte che vuoi",
-      "Crea tanti codici insieme e scaricali in un unico ZIP di file SVG pronti per la stampa",
-      "Nessun abbonamento, nessun rinnovo, nessuna scadenza, né per i codici né per i crediti",
-    ],
+    points: ["I codici non usati non scadono mai","Cambia qualsiasi link dopo la stampa","Creane tanti insieme da un elenco o da un file CSV"],
   },
 
   done: {
@@ -102,8 +97,6 @@ const it = {
     makeMany: "Crea in serie",
     downloadAll: "Scarica tutto in ZIP",
     packsLink: "Pacchetti da 10 e da 50",
-    createMore: "Te ne servono di più? {link}",
-    createMoreLink: "10 codici a {price10}, 50 a {price50}",
     useCredit: { one: "Usa 1 credito (te ne resta {count})", other: "Usa 1 credito (te ne restano {count})" },
     making: "Creazione del codice…",
     errors: {

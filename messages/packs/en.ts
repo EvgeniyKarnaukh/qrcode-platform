@@ -19,17 +19,17 @@ const en = {
   nav: { oneCode: "One code", myCodes: "My codes", buyPack: "Buy a pack" },
 
   packs: {
-    title: "More codes, lower price per code",
-    lead: "A pack adds credits to your account. Each credit makes one permanent QR code, whenever you need it: one by one, from a pasted list or from a CSV file. Credits do not expire.",
+    "codeNote": "{perCode} each, save {percent}%",
+    "payFor": "Pay {price} for {count} codes",
+    "needOne": "I need one code, {price}",
+    title: "Buy codes in a pack",
+    lead: "Pay once. Make each code when you need it.",
     canceled: "Payment was cancelled, nothing was charged.",
     balance: { one: "You have {count} credit left.", other: "You have {count} credits left." },
     makeNow: "Make codes now",
-    save: "Save {percent}%",
-    once: "once, VAT included",
-    perCode: "{perCode} per code instead of {single}.",
     pack_10: { title: "10 permanent codes", fit: "Tables, rooms, a small shop or a few listings." },
     pack_50: { title: "50 permanent codes", fit: "Venues, estate agents, products, events." },
-    buy: "Buy {count} codes",
+    buy: "Buy a pack",
     opening: "Opening secure payment…",
     consent: "I want to make codes right away. I agree that my 14-day right to cancel ends for each code when I make it.",
     accept: "By paying, you accept the {terms} and the {refund}.",
@@ -40,12 +40,7 @@ const en = {
       consent: "Please tick the box to confirm. We need your agreement to deliver codes right away.",
       "checkout-failed": "We could not open the payment page. Please try again in a minute.",
     },
-    promise: "A paid code keeps working even if you stop paying us. Only abuse, a full refund or a payment dispute can stop it, as our terms explain.",
-    points: [
-      "Change any code's link after printing, as often as you like",
-      "Make many codes at once and download them as one ZIP of print-ready SVG files",
-      "No subscription, no renewal, no expiry date, for the codes or the credits",
-    ],
+    points: ["Unused codes never expire","Change any link after printing","Make many at once from a list or a CSV file"],
   },
 
   done: {
@@ -104,8 +99,6 @@ const en = {
     makeMany: "Make many",
     downloadAll: "Download all as ZIP",
     packsLink: "Packs of 10 and 50",
-    createMore: "Need more? {link}",
-    createMoreLink: "10 codes for {price10}, 50 for {price50}",
     useCredit: { one: "Use 1 credit ({count} left)", other: "Use 1 credit ({count} left)" },
     making: "Making your code…",
     errors: {

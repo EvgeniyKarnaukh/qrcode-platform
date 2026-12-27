@@ -18,6 +18,7 @@ test("a Ukrainian buyer stays in Ukrainian from the first error to sign-out", as
   // One mistake in the link must not untick the consent box.
   await expect(page.locator('input[name="consent"]')).toBeChecked();
   await destination.fill("https://example.com/menu");
+  await page.getByTestId("create-name-row").click();
   await page.locator('input[name="name"]').fill("Меню");
   await submit.click();
   await expect(page.getByTestId("fake-pay")).toBeVisible();

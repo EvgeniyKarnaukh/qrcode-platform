@@ -20,8 +20,11 @@ const pl = {
   nav: { oneCode: "Jeden kod", myCodes: "Moje kody", buyPack: "Kup pakiet" },
 
   packs: {
-    title: "Więcej kodów, niższa cena za kod",
-    lead: "Pakiet dodaje kredyty do twojego konta. Za każdy kredyt utworzysz jeden stały kod QR, kiedy go potrzebujesz: pojedynczo, z wklejonej listy lub z pliku CSV. Kredyty nie wygasają.",
+    "codeNote": "{perCode} za kod, oszczędzasz {percent}%",
+    "payFor": "Zapłać {price} za {count} kodów",
+    "needOne": "Potrzebuję jednego kodu, {price}",
+    title: "Kup pakiet kodów",
+    lead: "Zapłać raz. Twórz kody wtedy, gdy ich potrzebujesz.",
     canceled: "Płatność została anulowana, nic nie pobrano.",
     balance: {
       one: "Pozostał ci {count} kredyt.",
@@ -30,12 +33,9 @@ const pl = {
       other: "Pozostało ci {count} kredytu.",
     },
     makeNow: "Utwórz kody teraz",
-    save: "Oszczędzasz {percent}%",
-    once: "jednorazowo, z VAT",
-    perCode: "{perCode} za kod zamiast {single}.",
     pack_10: { title: "10 stałych kodów", fit: "Stoliki, pokoje, mały sklep lub kilka reklam." },
     pack_50: { title: "50 stałych kodów", fit: "Lokale, agenci nieruchomości, produkty, wydarzenia." },
-    buy: "Kup {count} kodów",
+    buy: "Kup pakiet",
     opening: "Otwieranie bezpiecznej płatności…",
     consent: "Chcę tworzyć kody od razu. Zgadzam się, że moje 14-dniowe prawo odstąpienia od umowy wygasa dla każdego kodu, gdy go utworzę.",
     accept: "Płacąc, akceptujesz {terms} oraz {refund}.",
@@ -46,12 +46,7 @@ const pl = {
       consent: "Zaznacz pole, aby potwierdzić. Potrzebujemy twojej zgody, aby dostarczać kody od razu.",
       "checkout-failed": "Nie udało się otworzyć strony płatności. Spróbuj ponownie za minutę.",
     },
-    promise: "Opłacony kod działa nadal, nawet jeśli przestaniesz nam płacić. Mogą go zatrzymać jedynie nadużycie, pełny zwrot pieniędzy lub spór dotyczący płatności, zgodnie z naszym regulaminem.",
-    points: [
-      "Zmieniaj link każdego kodu po wydruku tak często, jak chcesz",
-      "Twórz wiele kodów naraz i pobieraj je w jednym pliku ZIP z SVG gotowymi do druku",
-      "Bez abonamentu, bez odnawiania i bez daty ważności, zarówno kodów, jak i kredytów",
-    ],
+    points: ["Niewykorzystane kody nigdy nie wygasają","Zmieniaj każdy link po wydruku","Twórz wiele naraz z listy lub pliku CSV"],
   },
 
   done: {
@@ -124,8 +119,6 @@ const pl = {
     makeMany: "Utwórz zbiorczo",
     downloadAll: "Pobierz wszystko jako ZIP",
     packsLink: "Pakiety 10 i 50 kodów",
-    createMore: "Potrzebujesz więcej? {link}",
-    createMoreLink: "10 kodów za {price10}, 50 za {price50}",
     useCredit: {
       one: "Użyj 1 kredytu (masz {count})",
       few: "Użyj 1 kredytu (masz {count})",

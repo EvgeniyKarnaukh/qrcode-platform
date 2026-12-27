@@ -53,17 +53,24 @@ const de = {
     "moveA": "Ein kostenloser Code enthält den Link selbst und ist daher nicht bearbeitbar. Für einen dauerhaften Code drucken Sie ein neues Bild.",
   },
   "create": {
+    "lead": "Kein Abo. Er läuft nie ab.",
+    "editTitle": "Link nach dem Druck ändern",
+    "editText": "So oft Sie möchten",
+    "downloadTitle": "Direkt nach der Zahlung herunterladen",
+    "downloadText": "PNG, SVG und PDF für den Druck",
+    "worksTitle": "Er hört nie auf zu funktionieren",
+    "moreCodes": "Brauchen Sie mehr Codes?",
+    "moreCodesText": "10 für {price10}, 50 für {price50}",
     "canceled": "Die Zahlung wurde abgebrochen, es wurde nichts abgebucht. Ihre Angaben stehen noch im Formular. Sie können weitermachen, wenn Sie so weit sind.",
     "free": "Kostenloser Generator",
     "codes": "Meine Codes",
     "createTitle": "Ein dauerhafter QR-Code, einmalig {price}",
     "createPromise": "Ihr QR-Code funktioniert für immer. Auch wenn Sie uns nichts mehr bezahlen. Nur Missbrauch, eine vollständige Rückerstattung oder ein Zahlungsstreit können ihn stoppen, wie in unseren Bedingungen erklärt.",
-    "createEdit": "Link nach dem Drucken beliebig oft ändern",
-    "createNoSub": "Kein Abo, keine Verlängerung, kein Ablaufdatum",
-    "createDownload": "PNG, SVG und PDF für den Druck direkt nach der Zahlung herunterladen",
-    "createManage": "Mit Ihrer E-Mail im Dashboard verwalten"
   },
   "formUi": {
+    "nameShort": "Name",
+    "optional": "Optional",
+    "oneTime": "Eine Zahlung, inkl. MwSt.",
     "loading": "Das QR-Code-Formular wird geladen…",
     "contentErrors": {
       "empty": "Geben Sie ein, was der Code anzeigen soll.",
@@ -73,7 +80,6 @@ const de = {
     "contentHelp": "Beim Scannen öffnet der Code diesen Inhalt. Sie können ihn nach dem Drucken jederzeit ändern.",
     "link": "Link, den der Code öffnet",
     "linkHelp": "Sie können ihn nach dem Drucken jederzeit ändern.",
-    "name": "Name (optional)",
     "example": "Tischkarten, Dublin",
     "private": "Für berechtigte Personen in Ihrem Konto sichtbar, nicht für Personen, die den Code scannen.",
     consent: "Ich möchte meinen Code sofort erhalten. Ich bin einverstanden, dass mein 14-tägiges Widerrufsrecht endet, sobald ich ihn habe.",
@@ -83,7 +89,6 @@ const de = {
     "refund": "Rückerstattungsrichtlinie",
     "opening": "Sichere Zahlung wird geöffnet…",
     "pay": "{price} bezahlen und Code erhalten",
-    "payment": "Einmalzahlung inkl. MwSt. Per Karte, Apple Pay oder Google Pay über Stripe. Kein Abonnement."
   },
   "doneUi": {
     "opensContent": "Der Code öffnet Ihren Inhalt. Sie können ihn jederzeit in Ihrem Dashboard ändern. Der gedruckte Code bleibt gleich.",

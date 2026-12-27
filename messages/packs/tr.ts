@@ -18,17 +18,17 @@ const tr = {
   nav: { oneCode: "Tek kod", myCodes: "Kodlarım", buyPack: "Paket al" },
 
   packs: {
-    title: "Daha çok kod, kod başına daha düşük fiyat",
-    lead: "Paket, hesabınıza kredi ekler. Her krediyle, ihtiyacınız olduğunda bir kalıcı QR kod oluşturursunuz: tek tek, yapıştırılan bir listeden veya CSV dosyasından. Kredilerin süresi dolmaz.",
+    "codeNote": "Kod başına {perCode}, %{percent} tasarruf",
+    "payFor": "{count} kod için {price} öde",
+    "needOne": "Bana tek kod yeter, {price}",
+    title: "Paket halinde kod satın alın",
+    lead: "Bir kez ödeyin. Her kodu ihtiyacınız olduğunda oluşturun.",
     canceled: "Ödeme iptal edildi, hiçbir tahsilat yapılmadı.",
     balance: { one: "{count} krediniz kaldı.", other: "{count} krediniz kaldı." },
     makeNow: "Kodları şimdi oluştur",
-    save: "%{percent} tasarruf",
-    once: "tek seferlik, KDV dahil",
-    perCode: "{single} yerine kod başına {perCode}.",
     pack_10: { title: "10 kalıcı kod", fit: "Masalar, odalar, küçük bir mağaza veya birkaç reklam." },
     pack_50: { title: "50 kalıcı kod", fit: "Mekânlar, emlakçılar, ürünler, etkinlikler." },
-    buy: "{count} kod satın al",
+    buy: "Paket al",
     opening: "Güvenli ödeme açılıyor…",
     consent: "Hemen kod oluşturmak istiyorum. 14 günlük cayma hakkımın, her kod için onu oluşturduğum anda sona ermesini kabul ediyorum.",
     accept: "Ödeme yaparak {terms} ve {refund} metinlerini kabul edersiniz.",
@@ -39,12 +39,7 @@ const tr = {
       consent: "Onaylamak için kutuyu işaretleyin. Kodları hemen teslim etmek için onayınız gerekir.",
       "checkout-failed": "Ödeme sayfasını açamadık. Lütfen bir dakika sonra tekrar deneyin.",
     },
-    promise: "Ödenmiş bir kod, bize ödeme yapmayı bıraksanız bile çalışmaya devam eder. Koşullarımızda açıklandığı gibi yalnızca kötüye kullanım, tam para iadesi veya ödeme itirazı kodu durdurabilir.",
-    points: [
-      "Baskıdan sonra her kodun bağlantısını istediğiniz sıklıkta değiştirin",
-      "Birçok kodu aynı anda oluşturun ve baskıya hazır SVG dosyalarıyla tek ZIP olarak indirin",
-      "Kodlar için de krediler için de abonelik, yenileme veya son kullanma tarihi yok",
-    ],
+    points: ["Kullanılmayan kodların süresi hiç dolmaz","Baskıdan sonra her bağlantıyı değiştirin","Bir listeden veya CSV dosyasından aynı anda birçok kod oluşturun"],
   },
 
   done: {
@@ -105,8 +100,6 @@ const tr = {
     makeMany: "Toplu oluştur",
     downloadAll: "Tümünü ZIP olarak indir",
     packsLink: "10’lu ve 50’li paketler",
-    createMore: "Daha fazlası mı gerekiyor? {link}",
-    createMoreLink: "10 kod {price10}, 50 kod {price50}",
     useCredit: { one: "1 kredi kullan ({count} kaldı)", other: "1 kredi kullan ({count} kaldı)" },
     making: "Kodunuz oluşturuluyor…",
     errors: {

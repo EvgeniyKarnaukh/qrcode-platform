@@ -18,17 +18,17 @@ const es = {
   nav: { oneCode: "Un código", myCodes: "Mis códigos", buyPack: "Comprar un paquete" },
 
   packs: {
-    title: "Más códigos, menor precio por código",
-    lead: "Un paquete añade créditos a su cuenta. Cada crédito sirve para crear un código QR permanente cuando lo necesite: de uno en uno, desde una lista pegada o desde un archivo CSV. Los créditos no caducan.",
+    "codeNote": "{perCode} por código, ahorre un {percent} %",
+    "payFor": "Pagar {price} por {count} códigos",
+    "needOne": "Necesito un solo código, {price}",
+    title: "Compre un paquete de códigos",
+    lead: "Pague una vez. Cree cada código cuando lo necesite.",
     canceled: "El pago se ha cancelado y no se ha cobrado nada.",
     balance: { one: "Le queda {count} crédito.", other: "Le quedan {count} créditos." },
     makeNow: "Crear códigos ahora",
-    save: "Ahorre un {percent} %",
-    once: "una sola vez, IVA incluido",
-    perCode: "{perCode} por código en lugar de {single}.",
     pack_10: { title: "10 códigos permanentes", fit: "Para mesas, habitaciones, una tienda pequeña o unos cuantos anuncios." },
     pack_50: { title: "50 códigos permanentes", fit: "Para locales, inmobiliarias, productos y eventos." },
-    buy: "Comprar {count} códigos",
+    buy: "Comprar un paquete",
     opening: "Abriendo el pago seguro…",
     consent: "Quiero crear códigos de inmediato. Acepto que mi derecho de desistimiento de 14 días termine para cada código en cuanto lo cree.",
     accept: "Al pagar, acepta los {terms} y la {refund}.",
@@ -39,12 +39,7 @@ const es = {
       consent: "Marque la casilla para confirmar. Necesitamos su consentimiento para entregar los códigos de inmediato.",
       "checkout-failed": "No hemos podido abrir la página de pago. Inténtelo de nuevo en un minuto.",
     },
-    promise: "Un código pagado sigue funcionando aunque dejes de pagarnos. Solo el abuso, un reembolso total o una disputa de pago pueden detenerlo, como explican nuestras condiciones.",
-    points: [
-      "Cambie el enlace de cualquier código después de imprimirlo, tantas veces como quiera",
-      "Cree muchos códigos a la vez y descárguelos en un solo ZIP con archivos SVG listos para imprimir",
-      "Sin suscripción, sin renovación y sin fecha de caducidad, ni para los códigos ni para los créditos",
-    ],
+    points: ["Los códigos sin usar no caducan nunca","Cambie cualquier enlace después de imprimir","Cree muchos a la vez desde una lista o un archivo CSV"],
   },
 
   done: {
@@ -105,8 +100,6 @@ const es = {
     makeMany: "Crear en lote",
     downloadAll: "Descargar todo en ZIP",
     packsLink: "Paquetes de 10 y 50",
-    createMore: "¿Necesita más? {link}",
-    createMoreLink: "10 códigos por {price10}, 50 por {price50}",
     useCredit: { one: "Usar 1 crédito (queda {count})", other: "Usar 1 crédito (quedan {count})" },
     making: "Creando su código…",
     errors: {

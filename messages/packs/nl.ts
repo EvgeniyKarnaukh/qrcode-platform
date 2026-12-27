@@ -18,17 +18,17 @@ const nl = {
   nav: { oneCode: "Eén code", myCodes: "Mijn codes", buyPack: "Pakket kopen" },
 
   packs: {
-    title: "Meer codes, lagere prijs per code",
-    lead: "Een pakket voegt credits toe aan je account. Met elke credit maak je één permanente QR-code, wanneer je hem nodig hebt: één voor één, vanuit een geplakte lijst of een CSV-bestand. Credits verlopen niet.",
+    "codeNote": "{perCode} per code, bespaar {percent}%",
+    "payFor": "Betaal {price} voor {count} codes",
+    "needOne": "Ik heb één code nodig, {price}",
+    title: "Koop een pakket codes",
+    lead: "Betaal één keer. Maak elke code wanneer je hem nodig hebt.",
     canceled: "De betaling is geannuleerd, er is niets afgeschreven.",
     balance: { one: "Je hebt nog {count} credit.", other: "Je hebt nog {count} credits." },
     makeNow: "Nu codes maken",
-    save: "Bespaar {percent}%",
-    once: "eenmalig, inclusief btw",
-    perCode: "{perCode} per code in plaats van {single}.",
     pack_10: { title: "10 permanente codes", fit: "Tafels, kamers, een kleine winkel of een paar advertenties." },
     pack_50: { title: "50 permanente codes", fit: "Locaties, makelaars, producten, evenementen." },
-    buy: "{count} codes kopen",
+    buy: "Pakket kopen",
     opening: "Beveiligde betaling wordt geopend…",
     consent: "Ik wil direct codes maken. Ik ga ermee akkoord dat mijn herroepingsrecht van 14 dagen voor elke code vervalt zodra ik hem maak.",
     accept: "Door te betalen ga je akkoord met de {terms} en het {refund}.",
@@ -39,12 +39,7 @@ const nl = {
       consent: "Vink het vakje aan om te bevestigen. We hebben je akkoord nodig om codes direct te leveren.",
       "checkout-failed": "We konden de betaalpagina niet openen. Probeer het over een minuut opnieuw.",
     },
-    promise: "Een betaalde code blijft werken, ook als je ons niets meer betaalt. Alleen misbruik, volledige terugbetaling of een betwiste betaling kunnen hem stoppen, zoals onze voorwaarden uitleggen.",
-    points: [
-      "Wijzig na het drukken de link van elke code, zo vaak je wilt",
-      "Maak veel codes tegelijk en download ze in één ZIP met drukklare SVG-bestanden",
-      "Geen abonnement, geen verlenging, geen vervaldatum, niet voor de codes en niet voor de credits",
-    ],
+    points: ["Ongebruikte codes verlopen nooit","Wijzig elke link na het drukken","Maak er veel tegelijk vanuit een lijst of CSV-bestand"],
   },
 
   done: {
@@ -102,8 +97,6 @@ const nl = {
     makeMany: "In bulk maken",
     downloadAll: "Alles downloaden als ZIP",
     packsLink: "Pakketten van 10 en 50",
-    createMore: "Meer nodig? {link}",
-    createMoreLink: "10 codes voor {price10}, 50 voor {price50}",
     useCredit: { one: "1 credit gebruiken (nog {count})", other: "1 credit gebruiken (nog {count})" },
     making: "Je code wordt gemaakt…",
     errors: {

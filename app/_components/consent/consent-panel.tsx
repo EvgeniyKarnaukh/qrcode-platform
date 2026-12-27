@@ -8,6 +8,11 @@ import { applyGoogleChoice, measure, readChoice } from "./measurement";
 const button = "min-h-12 cursor-pointer rounded-control border border-line-strong bg-surface px-4 font-medium text-ink hover:border-ink focus-visible:outline-2";
 const primary = "min-h-12 cursor-pointer rounded-control bg-evergreen px-4 font-semibold text-white hover:bg-evergreen-deep focus-visible:outline-2";
 
+function writeChoice(next: Consent) {
+  delete document.documentElement.dataset.cookieAnswer;
+  document.cookie = `${CONSENT_COOKIE}=${serializeConsent(next)}; Path=/; Max-Age=${CONSENT_MAX_AGE}; SameSite=Lax${location.protocol === "https:" ? "; Secure" : ""}`;
+}
+
 export function ConsentPanel({ t }: { t: ConsentMessages }) {
   const [ready, setReady] = useState(false);
   const [choice, setChoice] = useState<Consent | null>(null);
@@ -16,7 +21,13 @@ export function ConsentPanel({ t }: { t: ConsentMessages }) {
   const banner = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const saved = readChoice();
+    // An answer tapped before this component was ready counts too.
+    const early = document.documentElement.dataset.cookieAnswer;
+    let saved = readChoice();
+    if (!saved && early) {
+      saved = early === "accept" ? { analytics: true, advertising: true } : DENIED;
+      writeChoice(saved);
+    }
     queueMicrotask(() => { setChoice(saved); setReady(true); });
     applyGoogleChoice(saved ?? DENIED);
     const openSettings = () => {
@@ -81,7 +92,7 @@ export function ConsentPanel({ t }: { t: ConsentMessages }) {
   }, [ready, choice]);
 
   function save(next: Consent) {
-    document.cookie = `${CONSENT_COOKIE}=${serializeConsent(next)}; Path=/; Max-Age=${CONSENT_MAX_AGE}; SameSite=Lax${location.protocol === "https:" ? "; Secure" : ""}`;
+    writeChoice(next);
     const revoke = choice?.advertising && !next.advertising;
     setChoice(next);
     applyGoogleChoice(next);
@@ -96,7 +107,8 @@ export function ConsentPanel({ t }: { t: ConsentMessages }) {
 
   const linkStart = t.description.lastIndexOf(t.descriptionSettings);
   return <>
-    {ready && !choice && <section ref={banner} data-testid="cookie-banner" aria-labelledby="cookie-title" className="fixed inset-x-3 bottom-3 z-40 rounded-[20px] bg-white p-4 shadow-[0_8px_32px_rgb(11_42_59_/_0.24)] sm:right-auto sm:w-[min(560px,calc(100%-24px))] print:hidden">
+    {/* In the HTML from the start, but shown only when cookieQuestionScript finds no answer yet. */}
+    {!choice && <section ref={banner} data-testid="cookie-banner" aria-labelledby="cookie-title" className={`${ready ? "" : "hidden in-data-[cookies=ask]:block"} fixed inset-x-3 bottom-3 z-40 rounded-[20px] bg-white p-4 shadow-[0_8px_32px_rgb(11_42_59_/_0.24)] sm:right-auto sm:w-[min(560px,calc(100%-24px))] print:hidden`}>
       <div className="flex flex-col gap-3">
         <h2 id="cookie-title" className="sr-only">{t.title}</h2>
         <p className="text-[15px] leading-snug text-ink">
@@ -106,8 +118,8 @@ export function ConsentPanel({ t }: { t: ConsentMessages }) {
           {t.description.slice(linkStart + t.descriptionSettings.length)}
         </p>
         <div className="grid grid-cols-2 gap-2 [&>button]:min-w-0 [&>button]:px-2 [&>button]:[overflow-wrap:anywhere]">
-          <button type="button" data-testid="cookie-accept" className={primary} onClick={() => save({ analytics: true, advertising: true })}>{t.accept}</button>
-          <button type="button" data-testid="cookie-reject" className={primary} onClick={() => save(DENIED)}>{t.reject}</button>
+          <button type="button" data-testid="cookie-accept" data-cookie-answer="accept" className={primary} onClick={() => save({ analytics: true, advertising: true })}>{t.accept}</button>
+          <button type="button" data-testid="cookie-reject" data-cookie-answer="reject" className={primary} onClick={() => save(DENIED)}>{t.reject}</button>
         </div>
       </div>
     </section>}

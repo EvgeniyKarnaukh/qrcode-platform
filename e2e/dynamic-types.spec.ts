@@ -12,6 +12,7 @@ test("paid text code opens a hosted page and can be changed", async ({ page, req
   const second = `Menu changed ${Date.now()}`;
 
   await page.goto(page$("/create"));
+  await page.getByTestId("create-kind-picker").click();
   await page.getByTestId("create-kind-text").click();
   await page.locator("form textarea").first().fill(first);
   await page.locator('input[name="consent"]').check();
