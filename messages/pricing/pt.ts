@@ -108,7 +108,7 @@ const pt = {
   checkout: {
     subscribe: "Subscrever",
     opening: "A abrir o pagamento seguro…",
-    consent: "Iniciem já o meu plano; se exercer a livre resolução no prazo de 14 dias, pago apenas os dias usados.",
+    consent: "Iniciem já o meu plano; se exercer a livre resolução no prazo de 14 dias, pago apenas o que usei: dias ou códigos, consoante o que for maior.",
     accept: "Ao pagar, aceita os {terms} e a {refund}.",
     terms: "Termos",
     refund: "política de reembolso",

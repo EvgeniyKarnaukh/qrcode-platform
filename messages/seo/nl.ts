@@ -311,6 +311,12 @@ const nl = {
     "title": "Gratis QR-codegenerator voor GS1 Digital Link",
     "description": "Vul een GTIN en je website in en maak een QR-code met GS1 Digital Link voor verpakkingen. Gratis, zonder account. Download SVG, PNG of PDF."
   },
+  "/cancel": { title: "Herroepen of opzeggen | Lifetime QR Code", description: "Herroep een abonnement Business of Agency of een pakket codes online, of zeg het op. Zonder in te loggen, en je codes blijven werken." },
+  "/dashboard/plan": { title: "Je abonnement | Lifetime QR Code", description: "Bekijk, wijzig of beëindig het abonnement van je account." },
+  "/dashboard/plan/cancel": { title: "Abonnement opzeggen | Lifetime QR Code", description: "Kies wanneer je abonnement eindigt en bevestig." },
+  "/dashboard/receipts/[orderId]/cancel": { title: "Pakket herroepen | Lifetime QR Code", description: "Herroep een pakket en krijg geld terug voor ongebruikte codes." },
+  "/dashboard/cancelled/[id]": { title: "Overeenkomst beëindigd | Lifetime QR Code", description: "Bevestiging van je herroeping of opzegging." },
+  "/admin/cancellations": { title: "QR code admin cancellations", description: "Restricted administrative list of cancelled contracts and requests." },
 };
 
 export default nl;

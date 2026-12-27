@@ -158,7 +158,7 @@ export async function startSubscriptionCheckout(input: {
     ...sellerCheckoutParams(
       managed,
       input.locale ?? DEFAULT_LOCALE,
-      "Your plan starts now, as you asked. If you withdraw within 14 days you pay only for the days used. Cancel any time: every code you made keeps working; only the tools stop.",
+      "Your plan starts now, as you asked. If you cancel within 14 days you pay only for what you used: days or codes, whichever is more. Cancel any time: every code you made keeps working; only the tools stop.",
     ),
     success_url: `${at(input.successPath ?? "/dashboard?subscription=started")}${
       (input.successPath ?? "?").includes("?") ? "&" : "?"

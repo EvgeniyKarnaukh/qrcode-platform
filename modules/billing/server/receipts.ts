@@ -223,6 +223,8 @@ export async function getReceiptForUser(orderId: string, userId: string): Promis
       .select(ORDER_COLUMNS)
       .eq("id", orderId)
       .eq("user_id", userId)
+      // Read again below in the same render: see loadOrder.
+      .abortSignal(new AbortController().signal)
       .maybeSingle<OrderRow>();
   let { data } = await load();
   const link = data ? linkPurchase(data) : null;

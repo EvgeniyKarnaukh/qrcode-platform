@@ -311,6 +311,12 @@ const de = {
     "title": "Kostenloser QR-Code-Generator für GS1 Digital Link",
     "description": "GTIN und Website eingeben und einen QR-Code mit GS1 Digital Link für Verpackungen erstellen. Kostenlos, ohne Anmeldung, als SVG, PNG oder PDF."
   },
+  "/cancel": { title: "Vertrag widerrufen oder kündigen | Lifetime QR Code", description: "Tarif Business oder Agency oder ein Code-Paket online widerrufen oder kündigen. Ohne Anmeldung, und Ihre Codes funktionieren weiter." },
+  "/dashboard/plan": { title: "Ihr Tarif | Lifetime QR Code", description: "Den Tarif Ihres Kontos ansehen, wechseln oder kündigen." },
+  "/dashboard/plan/cancel": { title: "Tarif kündigen | Lifetime QR Code", description: "Wählen Sie, wann Ihr Tarif endet, und bestätigen Sie." },
+  "/dashboard/receipts/[orderId]/cancel": { title: "Paket widerrufen | Lifetime QR Code", description: "Ein Code-Paket widerrufen und Geld für ungenutzte Codes zurückbekommen." },
+  "/dashboard/cancelled/[id]": { title: "Vertrag beendet | Lifetime QR Code", description: "Bestätigung Ihres Widerrufs oder Ihrer Kündigung." },
+  "/admin/cancellations": { title: "QR code admin cancellations", description: "Restricted administrative list of cancelled contracts and requests." },
 };
 
 export default de;

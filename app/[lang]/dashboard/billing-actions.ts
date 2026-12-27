@@ -9,7 +9,7 @@ import { requestOrigin } from "@/app/_lib/origin";
 export type PortalState = { error?: "sign-in" | "failed" };
 
 export async function manageSubscription(returnPath: string): Promise<PortalState> {
-  if (!LOCALES.some((locale) => returnPath === href(locale, "/dashboard"))) return { error: "failed" };
+  if (!LOCALES.some((locale) => ["/dashboard", "/dashboard/plan"].some((path) => returnPath === href(locale, path)))) return { error: "failed" };
   let url: string | null;
   try {
     const user = await getCurrentUser();

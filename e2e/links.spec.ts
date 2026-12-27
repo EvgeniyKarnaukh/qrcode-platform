@@ -155,7 +155,7 @@ test("all sitemap pages and their internal links have valid status, metadata and
   // These independently-known public pages must not disappear from the sitemap.
   const requiredRoutes = [
     "/", "/create", "/pricing", "/packs", "/codex", "/developers", "/support",
-    "/terms", "/privacy", "/refund-policy", "/dpa", "/faq", "/help",
+    "/terms", "/privacy", "/refund-policy", "/dpa", "/cancel", "/faq", "/help",
     "/help/create-free", "/help/create-permanent", "/help/sign-in", "/help/edit-destination",
     "/help/edit-content", "/help/style-qr-code", "/help/download-qr-code", "/help/print-qr-code",
     "/help/test-qr-code", "/help/buy-pack", "/help/use-credits", "/help/bulk-csv",
