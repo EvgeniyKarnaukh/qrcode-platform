@@ -7,6 +7,7 @@ import {
   DEFAULT_STYLE,
   fitsInCode,
   presetOf,
+  renderStyledSvg,
   styleEcc,
 } from "@/modules/qr-render";
 import type { CodeStyleMessages } from "@/messages/code-style";
@@ -22,6 +23,8 @@ import { Turtle } from "./turtle";
 import { ScanCheckNote, StyledPicture, useScanCheck } from "./style/styled-code";
 
 const EXAMPLE = createMatrix("https://example.com", "H");
+/** The first picture people see. Drawn into the page itself, it needs no image to load and decode on a slow phone. */
+const EXAMPLE_SVG = renderStyledSvg(EXAMPLE, DEFAULT_STYLE, { pixelWidth: 640 });
 
 export function FreeGenerator({
   m,
@@ -113,8 +116,12 @@ export function FreeGenerator({
         {/* The tortoise is drawn in percent of its parent, so the parent carries the width. */}
         <div className="w-full max-w-[300px] pt-2 lg:max-w-[400px] lg:pt-0">
           <Turtle assembleKey={ready ? kind : null}>
-            <StyledPicture matrix={shown} style={style} label={ready ? m.preview.yourCode : m.preview.exampleCode}
-              className={`rounded-lg transition-opacity ${ready ? "" : "opacity-25"}`} />
+            {/* Inline only this constant: whatever holds a visitor's text or logo stays an <img>, where nothing can run. */}
+            {!ready && style === DEFAULT_STYLE
+              ? <div role="img" aria-label={m.preview.exampleCode} dangerouslySetInnerHTML={{ __html: EXAMPLE_SVG }}
+                  className="rounded-lg opacity-25 [&>svg]:block [&>svg]:h-auto [&>svg]:w-full" />
+              : <StyledPicture matrix={shown} style={style} label={ready ? m.preview.yourCode : m.preview.exampleCode}
+                  className={`rounded-lg transition-opacity ${ready ? "" : "opacity-25"}`} />}
           </Turtle>
         </div>
         {ready ? <div data-testid="free-scan-warning"><ScanCheckNote state={scan} t={styleMessages} /></div> : <span aria-live="polite" className="sr-only">{m.preview.example}</span>}
@@ -131,7 +138,7 @@ export function FreeGenerator({
           <Icon name="chevron-right" className="size-[18px] text-muted" />
         </button>
       </div>
-      <Link href={createHref} className="flex items-center gap-3 rounded-[16px] bg-ink px-4 py-[18px] text-white no-underline lg:col-start-1 lg:row-start-3">
+      <Link href={createHref} prefetch={false} className="flex items-center gap-3 rounded-[16px] bg-ink px-4 py-[18px] text-white no-underline lg:col-start-1 lg:row-start-3">
         <span className="min-w-0 flex-1"><strong className="block text-[17px] font-semibold">{m.upsell.title}</strong>
           <span className="block text-[15px]">{m.upsell.text.replace("{price}", price)}</span></span>
         <Icon name="chevron-right" />
@@ -142,7 +149,7 @@ export function FreeGenerator({
           {sheet === "design" && <StyledPicture matrix={shown} style={style} label={styleMessages.previewLabel} maxWidth={140} />}
           {sheet === "design" && ready && <ScanCheckNote state={scan} t={styleMessages} />}
         </div>
-        <CodeStylePanel compact style={style} onChange={setStyle} t={styleMessages} />
+        <CodeStylePanel compact pictures={sheet === "design"} style={style} onChange={setStyle} t={styleMessages} />
         <button type="button" className={accountQuiet} data-testid="free-design-close" onClick={() => setSheet(null)}>{labels.close}</button>
       </Sheet>
       <Sheet open={sheet === "print"} onClose={() => setSheet(null)} label={labels.pdfPrint} testId="free-print-sheet">
