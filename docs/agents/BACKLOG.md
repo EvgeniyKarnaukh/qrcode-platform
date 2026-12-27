@@ -567,7 +567,7 @@ How to read it:
   5. `pnpm check` and `pnpm build` pass.
 
 ### C-25 to C-30 · New look of the account, the other sections
-- **Owner:** codex · **Status:** C-25 done (#97); C-26 done (#98); C-30 done (#100); C-27 done (#102); C-28 done (#106); C-29 done (#108, 27 Dec); the rest queued. One card at a time: Claude writes the exact file in
+- **Owner:** codex · **Status:** C-25 done (#97); C-26 done (#98); C-30 done (#100); C-27 done (#102); C-28 done (#106); C-29 done (#108, 27 Dec); all new-look cards are done. One card at a time: Claude writes the exact file in
   `docs/agents/specs/C-23/` and sets the card to `ready` after the one before is merged. Do not start earlier.
 - C-25 Clients and Own domain (files `clients.md`, `domain.md`, `clients-domain-texts.json`; may touch those two
   routes, their catalogs and e2e; everything else as in C-23) · C-26 Brand kits and API (files `brand-kits.md`, `api.md`, `kits-api-texts.json`; may touch
