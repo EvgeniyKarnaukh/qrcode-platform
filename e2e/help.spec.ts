@@ -1,16 +1,16 @@
 import { expect, test } from "@playwright/test";
 
 const locales = [
-  { prefix: "", lang: "en", faq: "Frequently asked questions", help: "Help center", article: "Create a free QR code" },
-  { prefix: "/de", lang: "de", faq: "Häufig gestellte Fragen", help: "Hilfe-Center", article: "Kostenlosen QR-Code erstellen" },
-  { prefix: "/fr", lang: "fr", faq: "Questions fréquentes", help: "Centre d’aide", article: "Créer un QR code gratuit" },
-  { prefix: "/es", lang: "es", faq: "Preguntas frecuentes", help: "Centro de ayuda", article: "Crear un código QR gratis" },
-  { prefix: "/it", lang: "it", faq: "Domande frequenti", help: "Centro assistenza", article: "Creare un codice QR gratuito" },
-  { prefix: "/pt", lang: "pt", faq: "Perguntas frequentes", help: "Centro de ajuda", article: "Criar um código QR gratuito" },
-  { prefix: "/nl", lang: "nl", faq: "Veelgestelde vragen", help: "Helpcentrum", article: "Een gratis QR-code maken" },
-  { prefix: "/pl", lang: "pl", faq: "Najczęstsze pytania", help: "Centrum pomocy", article: "Jak utworzyć darmowy kod QR" },
-  { prefix: "/uk", lang: "uk", faq: "Поширені питання", help: "Центр допомоги", article: "Як створити безкоштовний QR-код" },
-  { prefix: "/tr", lang: "tr", faq: "Sık sorulan sorular", help: "Yardım merkezi", article: "Ücretsiz QR kod oluşturma" },
+  { prefix: "", lang: "en", faq: "Frequently asked questions", help: "How can we help?", article: "Create a free QR code" },
+  { prefix: "/de", lang: "de", faq: "Häufig gestellte Fragen", help: "Wie können wir helfen?", article: "Kostenlosen QR-Code erstellen" },
+  { prefix: "/fr", lang: "fr", faq: "Questions fréquentes", help: "Comment pouvons-nous vous aider ?", article: "Créer un QR code gratuit" },
+  { prefix: "/es", lang: "es", faq: "Preguntas frecuentes", help: "¿Cómo podemos ayudarle?", article: "Crear un código QR gratis" },
+  { prefix: "/it", lang: "it", faq: "Domande frequenti", help: "Come possiamo aiutarti?", article: "Creare un codice QR gratuito" },
+  { prefix: "/pt", lang: "pt", faq: "Perguntas frequentes", help: "Como podemos ajudar?", article: "Criar um código QR gratuito" },
+  { prefix: "/nl", lang: "nl", faq: "Veelgestelde vragen", help: "Hoe kunnen we helpen?", article: "Een gratis QR-code maken" },
+  { prefix: "/pl", lang: "pl", faq: "Najczęstsze pytania", help: "Jak możemy pomóc?", article: "Jak utworzyć darmowy kod QR" },
+  { prefix: "/uk", lang: "uk", faq: "Поширені питання", help: "Чим допомогти?", article: "Як створити безкоштовний QR-код" },
+  { prefix: "/tr", lang: "tr", faq: "Sık sorulan sorular", help: "Nasıl yardımcı olabiliriz?", article: "Ücretsiz QR kod oluşturma" },
 ];
 
 for (const { prefix, lang, faq, help, article } of locales) {
@@ -31,6 +31,7 @@ for (const { prefix, lang, faq, help, article } of locales) {
     await expect(page.getByTestId("help-title")).toHaveText(help);
     const links = page.getByTestId("help-article-link");
     await expect(links).toHaveCount(20);
+    await page.getByTestId("help-group-summary").first().click();
     await links.first().click();
     await expect(page).toHaveURL(new RegExp(`${prefix}/help/create-free$`));
     await expect(page.getByTestId("help-article-title")).toHaveText(article);

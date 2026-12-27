@@ -1,4 +1,13 @@
 const copy = {
+  "ask": "Comment pouvons-nous vous aider ?",
+  "search": "Rechercher dans l’aide",
+  "searchExample": "Rechercher, par exemple : imprimer",
+  "start": "Pour commencer",
+  "nothing": "Aucun résultat. Essayez un autre mot ou écrivez-nous.",
+  "write": "Écrivez-nous",
+  "writeText": "Une personne répond sous 2 jours ouvrés",
+  "next": "À lire ensuite",
+  "results": "Articles trouvés : {count}",
   title: "Centre d’aide",
   lead: "Des guides pratiques pour créer, imprimer et gérer vos QR codes.",
   gettingStarted: "Premiers pas",

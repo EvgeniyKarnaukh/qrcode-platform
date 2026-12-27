@@ -1,4 +1,13 @@
 const copy = {
+  "ask": "Hoe kunnen we helpen?",
+  "search": "Zoeken in de hulp",
+  "searchExample": "Zoeken, bijvoorbeeld: drukken",
+  "start": "Begin hier",
+  "nothing": "Niets gevonden. Probeer een ander woord of schrijf ons.",
+  "write": "Schrijf ons",
+  "writeText": "Een mens antwoordt binnen 2 werkdagen",
+  "next": "Lees verder",
+  "results": "Gevonden artikelen: {count}",
   title: "Helpcentrum",
   lead: "Praktische uitleg over het maken, drukken en beheren van je QR-codes.",
   gettingStarted: "Aan de slag",

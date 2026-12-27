@@ -1,4 +1,13 @@
 const copy = {
+  "ask": "Jak możemy pomóc?",
+  "search": "Szukaj w pomocy",
+  "searchExample": "Szukaj, na przykład: druk",
+  "start": "Zacznij tutaj",
+  "nothing": "Nic nie znaleziono. Spróbuj innego słowa lub napisz do nas.",
+  "write": "Napisz do nas",
+  "writeText": "Człowiek odpowiada w ciągu 2 dni roboczych",
+  "next": "Czytaj dalej",
+  "results": "Znalezione artykuły: {count}",
   title: "Centrum pomocy",
   lead: "Praktyczne instrukcje tworzenia, drukowania i zarządzania kodami QR.",
   gettingStarted: "Pierwsze kroki",
