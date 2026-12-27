@@ -130,7 +130,8 @@ const pl = {
     confirming: "Sprawdzanie twojego planu…",
   },
   subscription: {
-    manageShort: "Zarządzaj",
+    planName: "Plan {plan}",
+    shortDates: {"renews": "Odnowi się {date}", "ends": "Kończy się {date}", "periodEnd": "Okres rozliczeniowy kończy się {date}"},
     dateLines: { renews: "{period}, następne odnowienie {date}", ends: "{period}, kończy się {date}", periodEnd: "{period}, okres rozliczeniowy kończy się {date}" },
     title: "Abonament",
     plan: "Plan",

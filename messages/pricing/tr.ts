@@ -128,7 +128,8 @@ const tr = {
     confirming: "Planınız kontrol ediliyor…",
   },
   subscription: {
-    manageShort: "Yönetin",
+    planName: "{plan} planı",
+    shortDates: {"renews": "{date} tarihinde yenilenir", "ends": "{date} tarihinde sona erer", "periodEnd": "Fatura dönemi {date} tarihinde sona erer"},
     dateLines: { renews: "{period}, sonraki yenileme {date}", ends: "{period}, bitiş {date}", periodEnd: "{period}, fatura dönemi bitişi {date}" },
     title: "Abonelik",
     plan: "Plan",

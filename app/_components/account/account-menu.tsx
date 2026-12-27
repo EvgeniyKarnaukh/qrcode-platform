@@ -5,7 +5,7 @@ import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, use
 import { usePathname } from "next/navigation";
 import { Sheet, restoreAccountFocus } from "./sheet";
 import { accountDanger, accountField, accountPair, accountPrimary, accountQuiet, accountSheetHeading } from "../chrome-classes";
-import { Icon } from "../icon";
+import { Icon, type IconName } from "../icon";
 import { format } from "@/modules/i18n";
 import { LABEL_MAX_LENGTH, type CodeLabel, type LabelKind } from "@/modules/codes";
 import type { DashboardMessages } from "@/messages/dashboard";
@@ -20,13 +20,19 @@ function subscribe(callback: () => void) {
 const isDesktop = () => window.matchMedia(media).matches;
 const row = "flex min-h-[50px] w-full min-w-0 items-center justify-between gap-2 text-start text-[17px] font-medium no-underline [overflow-wrap:anywhere]";
 
-type MenuLink = { href: string; label: string; testId: string; note?: string };
+const menuGroup = "overflow-hidden rounded-2xl bg-white [&>:not(:last-child)>span]:border-b [&>:not(:last-child)>span]:border-line";
+const menuRow = "flex min-h-12 w-full min-w-0 cursor-pointer items-center gap-[14px] px-[14px] text-start text-[17px] font-medium leading-tight text-ink no-underline hover:bg-ground active:bg-ground focus-visible:outline-offset-[-3px]";
+const rowBody = "flex min-h-12 min-w-0 flex-1 items-center gap-2.5 py-1";
+const rowIcon = "size-[21px]! text-evergreen";
+const arrow = "size-[18px]! text-muted";
+
+type MenuLink = { href: string; label: string; testId: string; icon: IconName; note?: string };
 type LabelEdit = { kind: LabelKind; label?: CodeLabel; confirm?: boolean };
 
 export function AccountMenu({ t, email, closeText, saveText, links, receipts, signOut, signOutAction, language, subscription,
-  switcher, labels, download, root }: {
+  switcher, labels, download, root, languageLabel }: {
   t: DashboardMessages; email: string; closeText: string; saveText: string; links: MenuLink[];
-  receipts?: MenuLink; signOut: string; signOutAction: string; language: ReactNode; subscription?: ReactNode;
+  receipts?: MenuLink; signOut: string; signOutAction: string; language: ReactNode; languageLabel: string; subscription?: ReactNode;
   switcher?: ReactNode; labels?: CodeLabel[]; download: ReactNode; root: boolean;
 }) {
   const desktop = useSyncExternalStore(subscribe, isDesktop, () => false);
@@ -98,21 +104,41 @@ export function AccountMenu({ t, email, closeText, saveText, links, receipts, si
       finally { inFlight.current = false; }
     });
   }
-  const linkRow = (item: MenuLink) => <Link key={item.testId} href={item.href} data-testid={item.testId} onClick={close} className={row}>
-    <span className="max-w-[60%] shrink-0">{item.label}</span>{item.note && <span className="min-w-0 text-right text-[15px] font-normal text-muted">{item.note}</span>}
+  const rowContent = (icon: IconName, label: string, note?: string, chevron = true) => <>
+    <Icon name={icon} className={rowIcon} />
+    <span className={rowBody}>
+      <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">{label}</span>
+      {note && <span title={note} className="min-w-0 max-w-[48%] truncate text-right text-[15px] font-normal text-muted">{note}</span>}
+      {chevron && <Icon name="chevron-right" className={arrow} />}
+    </span>
+  </>;
+  const linkRow = (item: MenuLink) => <Link key={item.testId} href={item.href} data-testid={item.testId} onClick={close} className={menuRow}>
+    {rowContent(item.icon, item.label, item.note)}
   </Link>;
-  const menu = <div className="divide-y divide-line">
-    <div className="pb-3"><h2 className="text-lg font-semibold [overflow-wrap:anywhere]">{email}</h2>{subscription}</div>
-    {switcher && <div className="py-2">{switcher}</div>}
-    <div className="py-2 sm:hidden">{links.map(linkRow)}</div>
-    <div className="py-2">
-      {receipts && linkRow(receipts)}
-      {labels && <button type="button" data-testid="manage-labels" className={row} onClick={() => show("labels")}>{t.foldersAndTags}</button>}
-      <button type="button" data-testid="your-data-toggle" className={row} onClick={() => show("download")}>{t.downloadEverything}</button>
-      <div className={row}>{language}</div>
+  const menu = <div className="flex flex-col gap-2.5">
+    <div className="flex min-h-11 items-center gap-2 pl-[14px]">
+      <p className="min-w-0 flex-1 text-[15px] text-muted [overflow-wrap:anywhere]">{email}</p>
+      {!desktop && <button type="button" data-testid="account-menu-close" aria-label={closeText} onClick={close} className="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-xl text-muted hover:bg-ground">
+        <Icon name="close" className="size-[22px]!" />
+      </button>}
     </div>
-    <form method="post" action={signOutAction} className="pt-2">
-      <button type="submit" data-testid="sign-out" className={row}>{signOut}</button>
+    {subscription && <div className={menuGroup}>{subscription}</div>}
+    {switcher && <div className={`${menuGroup} min-w-0 p-3`} data-testid="account-menu-switcher">{switcher}</div>}
+    <div className={`${menuGroup} sm:hidden`}>{links.map(linkRow)}</div>
+    <div className={menuGroup}>
+      {receipts && linkRow(receipts)}
+      {labels && <button type="button" data-testid="manage-labels" className={menuRow} onClick={() => show("labels")}>{rowContent("folder", t.foldersAndTags)}</button>}
+      <button type="button" data-testid="your-data-toggle" className={menuRow} onClick={() => show("download")}>{rowContent("download", t.downloadEverything)}</button>
+      <div className={`${menuRow} relative focus-within:outline-3 focus-within:outline-evergreen focus-within:outline-offset-[-3px] [&>select]:outline-none!`}>
+        <Icon name="language" className={rowIcon} />
+        <span className="min-w-0 max-w-[35%] flex-1 [overflow-wrap:anywhere]">{languageLabel}</span>
+        <span className="flex-1" />
+        <Icon name="chevron-down" className={arrow} />
+        {language}
+      </div>
+    </div>
+    <form method="post" action={signOutAction} className={menuGroup}>
+      <button type="submit" data-testid="sign-out" className={menuRow}>{rowContent("sign-out", signOut, undefined, false)}</button>
     </form>
   </div>;
   // The list refreshes after a saved label; that must not keep the sheet from closing.
@@ -124,8 +150,8 @@ export function AccountMenu({ t, email, closeText, saveText, links, receipts, si
       <span className="grid size-10 place-items-center rounded-full bg-[#ddf3ef] font-display text-xl font-semibold text-ink sm:size-11">{email.charAt(0).toUpperCase()}</span>
     </button>
     {view === "menu" && (desktop ? <div ref={panel} role="dialog" aria-label={t.openAccount} data-testid="account-menu-sheet"
-      className="absolute right-0 top-[calc(100%+8px)] z-30 max-h-[calc(100dvh-90px)] w-[340px] overflow-y-auto rounded-[14px] border border-line bg-white p-4 shadow-[0_12px_32px_rgb(11_42_59_/_0.16)]">{menu}</div>
-      : <Sheet open onClose={close} label={t.openAccount} testId="account-menu-sheet" opener={trigger}>{menu}{closeButton}</Sheet>)}
+      className="absolute right-0 top-[calc(100%+8px)] z-30 max-h-[calc(100dvh-90px)] w-[340px] overflow-y-auto rounded-[20px] border border-line bg-quiet px-2.5 pt-1.5 pb-2.5 shadow-[0_12px_32px_rgb(11_42_59_/_0.16)]">{menu}</div>
+      : <Sheet open onClose={close} label={t.openAccount} testId="account-menu-sheet" opener={trigger} accountMenu>{menu}</Sheet>)}
     {view === "labels" && <Sheet open onClose={close} label={t.foldersAndTags} testId="labels-sheet" busy={locked} opener={trigger}>
       {!edit ? <>
         <h2 ref={listTitle} tabIndex={-1} className={`${accountSheetHeading} outline-none!`}>{t.foldersAndTags}</h2>

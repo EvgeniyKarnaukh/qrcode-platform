@@ -128,7 +128,8 @@ const fr = {
     confirming: "Vérification de votre abonnement…",
   },
   subscription: {
-    manageShort: "Gérer",
+    planName: "Offre {plan}",
+    shortDates: {"renews": "Renouvellement le {date}", "ends": "Se termine le {date}", "periodEnd": "Fin de la période de facturation le {date}"},
     dateLines: { renews: "{period}, prochain renouvellement {date}", ends: "{period}, se termine le {date}", periodEnd: "{period}, fin de période de facturation le {date}" },
     title: "Abonnement",
     plan: "Offre",
