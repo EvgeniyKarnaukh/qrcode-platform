@@ -1,0 +1,573 @@
+{
+ "_note": "messages/<namespace>/<language>.ts. Keys that exist are replaced, the others are new. help: only the second step of the article manage-subscription changes.",
+ "support": {
+  "en": {
+   "lead": "We answer within 2 working days, Monday to Friday, Irish time.",
+   "draft": "We may use software to draft an answer. A person checks and sends every reply.",
+   "write": {
+    "text": "Tell us the short link of your code, like ltqr.net/ABC123, and the email you paid with.",
+    "button": "Show our email address"
+   },
+   "report": {
+    "text": "A person checks every report within 24 hours"
+   },
+   "self": {
+    "title": "Do it yourself",
+    "edit": "Change where a code leads",
+    "export": "Download all my codes and orders"
+   }
+  },
+  "uk": {
+   "lead": "Відповідаємо протягом 2 робочих днів, з понеділка до п’ятниці, за ірландським часом.",
+   "draft": "Чернетку відповіді може готувати програма. Кожну відповідь перевіряє та надсилає людина.",
+   "write": {
+    "text": "Вкажіть коротке посилання коду, наприклад ltqr.net/ABC123, та email, з яким ви платили.",
+    "button": "Показати нашу адресу"
+   },
+   "report": {
+    "text": "Людина перевіряє кожну скаргу протягом 24 годин"
+   },
+   "self": {
+    "title": "Зробіть самі",
+    "edit": "Змінити, куди веде код",
+    "export": "Завантажити всі мої коди та замовлення"
+   }
+  },
+  "de": {
+   "lead": "Wir antworten innerhalb von 2 Arbeitstagen, Montag bis Freitag, irische Zeit.",
+   "draft": "Beim Entwurf einer Antwort kann uns Software helfen. Ein Mensch prüft und sendet jede Antwort.",
+   "write": {
+    "text": "Nennen Sie uns den Kurzlink Ihres Codes, zum Beispiel ltqr.net/ABC123, und die E-Mail-Adresse, mit der Sie bezahlt haben.",
+    "button": "Unsere E-Mail-Adresse anzeigen"
+   },
+   "report": {
+    "text": "Ein Mensch prüft jede Meldung innerhalb von 24 Stunden"
+   },
+   "self": {
+    "title": "Selbst erledigen",
+    "edit": "Ändern, wohin ein Code führt",
+    "export": "Alle meine Codes und Bestellungen herunterladen"
+   }
+  },
+  "es": {
+   "lead": "Respondemos en un plazo de 2 días laborables, de lunes a viernes, hora de Irlanda.",
+   "draft": "Podemos usar software para preparar el borrador. Una persona revisa y envía cada respuesta.",
+   "write": {
+    "text": "Indíquenos el enlace corto de su código, por ejemplo ltqr.net/ABC123, y el correo con el que pagó.",
+    "button": "Mostrar nuestro correo"
+   },
+   "report": {
+    "text": "Una persona revisa cada denuncia en 24 horas"
+   },
+   "self": {
+    "title": "Hágalo usted mismo",
+    "edit": "Cambiar adónde lleva un código",
+    "export": "Descargar todos mis códigos y pedidos"
+   }
+  },
+  "fr": {
+   "lead": "Nous répondons sous 2 jours ouvrés, du lundi au vendredi, heure irlandaise.",
+   "draft": "Un logiciel peut nous aider à rédiger une réponse. Une personne vérifie et envoie chacune d’elles.",
+   "write": {
+    "text": "Indiquez le lien court de votre code, par exemple ltqr.net/ABC123, et l’adresse e-mail avec laquelle vous avez payé.",
+    "button": "Afficher notre adresse e-mail"
+   },
+   "report": {
+    "text": "Une personne vérifie chaque signalement sous 24 heures"
+   },
+   "self": {
+    "title": "À faire vous-même",
+    "edit": "Changer la destination d’un code",
+    "export": "Télécharger tous mes codes et commandes"
+   }
+  },
+  "it": {
+   "lead": "Rispondiamo entro 2 giorni lavorativi, dal lunedì al venerdì, ora irlandese.",
+   "draft": "Possiamo usare un software per la bozza. Una persona controlla e invia ogni risposta.",
+   "write": {
+    "text": "Indicaci il link breve del tuo codice, ad esempio ltqr.net/ABC123, e l’email con cui hai pagato.",
+    "button": "Mostra il nostro indirizzo email"
+   },
+   "report": {
+    "text": "Una persona controlla ogni segnalazione entro 24 ore"
+   },
+   "self": {
+    "title": "Fai da te",
+    "edit": "Cambia la destinazione di un codice",
+    "export": "Scarica tutti i miei codici e ordini"
+   }
+  },
+  "pt": {
+   "lead": "Respondemos no prazo de 2 dias úteis, de segunda a sexta-feira, hora da Irlanda.",
+   "draft": "Podemos usar software para preparar um rascunho. Uma pessoa verifica e envia cada resposta.",
+   "write": {
+    "text": "Indique o link curto do seu código, por exemplo ltqr.net/ABC123, e o email com que pagou.",
+    "button": "Mostrar o nosso email"
+   },
+   "report": {
+    "text": "Uma pessoa verifica cada denúncia no prazo de 24 horas"
+   },
+   "self": {
+    "title": "Faça você mesmo",
+    "edit": "Alterar o destino de um código",
+    "export": "Descarregar todos os meus códigos e encomendas"
+   }
+  },
+  "nl": {
+   "lead": "We antwoorden binnen 2 werkdagen, van maandag tot en met vrijdag, Ierse tijd.",
+   "draft": "Soms helpt software bij het opstellen van een antwoord. Een mens controleert en verstuurt elke reactie.",
+   "write": {
+    "text": "Stuur de korte link van je code mee, zoals ltqr.net/ABC123, en het e-mailadres waarmee je hebt betaald.",
+    "button": "Toon ons e-mailadres"
+   },
+   "report": {
+    "text": "Een mens controleert elke melding binnen 24 uur"
+   },
+   "self": {
+    "title": "Zelf doen",
+    "edit": "Wijzigen waar een code naartoe leidt",
+    "export": "Al mijn codes en bestellingen downloaden"
+   }
+  },
+  "pl": {
+   "lead": "Odpowiadamy w ciągu 2 dni roboczych, od poniedziałku do piątku, czasu irlandzkiego.",
+   "draft": "Szkic odpowiedzi może przygotować oprogramowanie. Każdą odpowiedź sprawdza i wysyła człowiek.",
+   "write": {
+    "text": "Podaj krótki link kodu, na przykład ltqr.net/ABC123, i adres e-mail użyty przy płatności.",
+    "button": "Pokaż nasz adres e-mail"
+   },
+   "report": {
+    "text": "Człowiek sprawdza każde zgłoszenie w ciągu 24 godzin"
+   },
+   "self": {
+    "title": "Zrób to samodzielnie",
+    "edit": "Zmień, dokąd prowadzi kod",
+    "export": "Pobierz wszystkie moje kody i zamówienia"
+   }
+  },
+  "tr": {
+   "lead": "Pazartesiden cumaya, İrlanda saatiyle, 2 iş günü içinde yanıtlarız.",
+   "draft": "Yanıt taslağında yazılımdan yararlanabiliriz. Her yanıtı bir insan kontrol eder ve gönderir.",
+   "write": {
+    "text": "Kodunuzun kısa bağlantısını, örneğin ltqr.net/ABC123, ve ödeme yaptığınız e-posta adresini belirtin.",
+    "button": "E-posta adresimizi göster"
+   },
+   "report": {
+    "text": "Bir insan her bildirimi 24 saat içinde kontrol eder"
+   },
+   "self": {
+    "title": "Kendiniz yapın",
+    "edit": "Bir kodun nereye götürdüğünü değiştir",
+    "export": "Tüm kodlarımı ve siparişlerimi indir"
+   }
+  }
+ },
+ "report": {
+  "en": {
+   "lead": "Did a code from us open a scam or a fake page? A person checks every report within 24 hours.",
+   "safetyTip": "Typed a password or card number there? Change the password and call your bank now.",
+   "form": {
+    "codeHelp": "Your camera shows it too when you scan.",
+    "categories": {
+     "phishing": "Fake login or payment page",
+     "malware": "Harmful download"
+    },
+    "more": "Add details or your email",
+    "optional": "Optional",
+    "detailsLabel": "What happened",
+    "emailLabel": "Your email",
+    "emailHelp": "Only to tell you what we decided.",
+    "doneText": "A person will check it within 24 hours. If the page is dangerous, we pause the code at once."
+   }
+  },
+  "uk": {
+   "lead": "Наш код відкрив шахрайську або підроблену сторінку? Людина перевіряє кожну скаргу протягом 24 годин.",
+   "safetyTip": "Ввели там пароль або номер картки? Змініть пароль і зателефонуйте до банку зараз.",
+   "form": {
+    "codeHelp": "Камера теж показує його, коли ви скануєте код.",
+    "categories": {
+     "phishing": "Підроблена сторінка входу або оплати",
+     "malware": "Шкідливе завантаження"
+    },
+    "more": "Додати подробиці або свій email",
+    "optional": "Необов’язково",
+    "detailsLabel": "Що сталося",
+    "emailLabel": "Ваш email",
+    "emailHelp": "Лише щоб повідомити вам наше рішення.",
+    "doneText": "Людина перевірить її протягом 24 годин. Якщо сторінка небезпечна, ми одразу призупинимо код."
+   }
+  },
+  "de": {
+   "lead": "Hat einer unserer Codes eine Betrugsseite oder eine gefälschte Seite geöffnet? Ein Mensch prüft jede Meldung innerhalb von 24 Stunden.",
+   "safetyTip": "Haben Sie dort ein Passwort oder eine Kartennummer eingegeben? Ändern Sie jetzt das Passwort und rufen Sie Ihre Bank an.",
+   "form": {
+    "codeHelp": "Ihre Kamera zeigt ihn beim Scannen auch an.",
+    "categories": {
+     "phishing": "Gefälschte Anmelde- oder Zahlungsseite",
+     "malware": "Schädlicher Download"
+    },
+    "more": "Details oder Ihre E-Mail-Adresse hinzufügen",
+    "optional": "Optional",
+    "detailsLabel": "Was ist passiert?",
+    "emailLabel": "Ihre E-Mail-Adresse",
+    "emailHelp": "Nur, um Ihnen unsere Entscheidung mitzuteilen.",
+    "doneText": "Ein Mensch prüft sie innerhalb von 24 Stunden. Wenn die Seite gefährlich ist, pausieren wir den Code sofort."
+   }
+  },
+  "es": {
+   "lead": "¿Uno de nuestros códigos abrió una estafa o una página falsa? Una persona revisa cada denuncia en 24 horas.",
+   "safetyTip": "¿Escribió allí una contraseña o un número de tarjeta? Cambie la contraseña y llame a su banco ahora mismo.",
+   "form": {
+    "codeHelp": "La cámara también lo muestra al escanear.",
+    "categories": {
+     "phishing": "Página de acceso o de pago falsa",
+     "malware": "Descarga dañina"
+    },
+    "more": "Añadir detalles o su correo",
+    "optional": "Opcional",
+    "detailsLabel": "Qué ha pasado",
+    "emailLabel": "Su correo",
+    "emailHelp": "Solo para comunicarle nuestra decisión.",
+    "doneText": "Una persona la revisará en 24 horas. Si la página es peligrosa, pausamos el código de inmediato."
+   }
+  },
+  "fr": {
+   "lead": "L’un de nos codes a ouvert une arnaque ou une fausse page ? Une personne vérifie chaque signalement sous 24 heures.",
+   "safetyTip": "Vous y avez saisi un mot de passe ou un numéro de carte ? Changez le mot de passe et appelez votre banque maintenant.",
+   "form": {
+    "codeHelp": "Votre appareil photo l’affiche aussi quand vous scannez.",
+    "categories": {
+     "phishing": "Fausse page de connexion ou de paiement",
+     "malware": "Téléchargement dangereux"
+    },
+    "more": "Ajouter des détails ou votre e-mail",
+    "optional": "Facultatif",
+    "detailsLabel": "Que s’est-il passé ?",
+    "emailLabel": "Votre e-mail",
+    "emailHelp": "Seulement pour vous communiquer notre décision.",
+    "doneText": "Une personne le vérifiera sous 24 heures. Si la page est dangereuse, nous suspendons le code aussitôt."
+   }
+  },
+  "it": {
+   "lead": "Un nostro codice ha aperto una truffa o una pagina falsa? Una persona controlla ogni segnalazione entro 24 ore.",
+   "safetyTip": "Hai inserito lì una password o un numero di carta? Cambia la password e chiama subito la tua banca.",
+   "form": {
+    "codeHelp": "Lo mostra anche la fotocamera quando scansioni.",
+    "categories": {
+     "phishing": "Falsa pagina di accesso o di pagamento",
+     "malware": "Download dannoso"
+    },
+    "more": "Aggiungi dettagli o la tua email",
+    "optional": "Facoltativo",
+    "detailsLabel": "Cosa è successo",
+    "emailLabel": "La tua email",
+    "emailHelp": "Solo per dirti che cosa abbiamo deciso.",
+    "doneText": "Una persona la controllerà entro 24 ore. Se la pagina è pericolosa, mettiamo subito in pausa il codice."
+   }
+  },
+  "pt": {
+   "lead": "Um código nosso abriu uma burla ou uma página falsa? Uma pessoa verifica cada denúncia no prazo de 24 horas.",
+   "safetyTip": "Introduziu lá uma palavra-passe ou um número de cartão? Altere a palavra-passe e ligue já ao seu banco.",
+   "form": {
+    "codeHelp": "A câmara também o mostra quando lê o código.",
+    "categories": {
+     "phishing": "Página de acesso ou de pagamento falsa",
+     "malware": "Transferência nociva"
+    },
+    "more": "Adicionar detalhes ou o seu email",
+    "optional": "Opcional",
+    "detailsLabel": "O que aconteceu",
+    "emailLabel": "O seu email",
+    "emailHelp": "Só para lhe dizer o que decidimos.",
+    "doneText": "Uma pessoa vai verificá-la no prazo de 24 horas. Se a página for perigosa, colocamos logo o código em pausa."
+   }
+  },
+  "nl": {
+   "lead": "Opende een code van ons een valse pagina of oplichting? Een mens controleert elke melding binnen 24 uur.",
+   "safetyTip": "Heb je daar een wachtwoord of kaartnummer ingevuld? Wijzig nu het wachtwoord en bel je bank.",
+   "form": {
+    "codeHelp": "Je camera toont hem ook als je scant.",
+    "categories": {
+     "phishing": "Valse inlog- of betaalpagina",
+     "malware": "Schadelijke download"
+    },
+    "more": "Voeg details of je e-mailadres toe",
+    "optional": "Optioneel",
+    "detailsLabel": "Wat is er gebeurd",
+    "emailLabel": "Je e-mailadres",
+    "emailHelp": "Alleen om je te vertellen wat we hebben besloten.",
+    "doneText": "Een mens controleert hem binnen 24 uur. Is de pagina gevaarlijk, dan pauzeren we de code meteen."
+   }
+  },
+  "pl": {
+   "lead": "Nasz kod otworzył oszustwo lub fałszywą stronę? Człowiek sprawdza każde zgłoszenie w ciągu 24 godzin.",
+   "safetyTip": "Podano tam hasło lub numer karty? Zmień teraz hasło i zadzwoń do banku.",
+   "form": {
+    "codeHelp": "Aparat też go pokazuje podczas skanowania.",
+    "categories": {
+     "phishing": "Fałszywa strona logowania lub płatności",
+     "malware": "Szkodliwe pobieranie"
+    },
+    "more": "Dodaj szczegóły lub swój e-mail",
+    "optional": "Opcjonalnie",
+    "detailsLabel": "Co się stało",
+    "emailLabel": "Twój e-mail",
+    "emailHelp": "Tylko po to, by przekazać ci naszą decyzję.",
+    "doneText": "Człowiek sprawdzi je w ciągu 24 godzin. Jeśli strona jest niebezpieczna, od razu wstrzymamy kod."
+   }
+  },
+  "tr": {
+   "lead": "Bir kodumuz dolandırıcılık sayfası veya sahte bir sayfa mı açtı? Bir insan her bildirimi 24 saat içinde kontrol eder.",
+   "safetyTip": "Oraya şifre veya kart numarası mı girdiniz? Şifrenizi hemen değiştirin ve bankanızı arayın.",
+   "form": {
+    "codeHelp": "Taradığınızda kameranız da gösterir.",
+    "categories": {
+     "phishing": "Sahte giriş veya ödeme sayfası",
+     "malware": "Zararlı indirme"
+    },
+    "more": "Ayrıntı veya e-posta adresinizi ekleyin",
+    "optional": "İsteğe bağlı",
+    "detailsLabel": "Ne oldu",
+    "emailLabel": "E-posta adresiniz",
+    "emailHelp": "Yalnızca kararımızı size bildirmek için.",
+    "doneText": "Bir insan 24 saat içinde kontrol edecek. Sayfa tehlikeliyse kodu hemen duraklatırız."
+   }
+  }
+ },
+ "codex": {
+  "en": {
+   "page": {
+    "lead": "Our public rules, and what is true today.",
+    "planSteps": "Read the {count} steps"
+   },
+   "rules": {
+    "easyCancel": {
+     "now": "Open the account menu in My codes and choose your plan: there you cancel in two clicks. No calls, no retention offers, and your codes keep working."
+    }
+   }
+  },
+  "uk": {
+   "page": {
+    "lead": "Наші публічні правила і те, що діє вже сьогодні.",
+    "planSteps": "Читати кроки: {count}"
+   },
+   "rules": {
+    "easyCancel": {
+     "now": "Відкрийте меню облікового запису в розділі Мої коди та виберіть свій тариф: там ви скасовуєте його у два кліки. Без дзвінків, без пропозицій залишитися, а ваші коди працюють далі."
+    }
+   }
+  },
+  "de": {
+   "page": {
+    "lead": "Unsere öffentlichen Regeln und was heute schon gilt.",
+    "planSteps": "Die {count} Schritte lesen"
+   },
+   "rules": {
+    "easyCancel": {
+     "now": "Öffnen Sie das Kontomenü unter „Meine Codes“ und wählen Sie Ihren Tarif: Dort kündigen Sie mit zwei Klicks. Keine Anrufe, keine Halteangebote, und Ihre Codes funktionieren weiter."
+    }
+   }
+  },
+  "es": {
+   "page": {
+    "lead": "Nuestras reglas públicas y lo que ya se cumple hoy.",
+    "planSteps": "Leer los {count} pasos"
+   },
+   "rules": {
+    "easyCancel": {
+     "now": "Abra el menú de la cuenta en «Mis códigos» y elija su plan: allí lo cancela en dos clics. Sin llamadas ni ofertas de retención, y sus códigos siguen funcionando."
+    }
+   }
+  },
+  "fr": {
+   "page": {
+    "lead": "Nos règles publiques, et ce qui est vrai aujourd’hui.",
+    "planSteps": "Lire les {count} étapes"
+   },
+   "rules": {
+    "easyCancel": {
+     "now": "Ouvrez le menu du compte dans « Mes codes » et choisissez votre offre : vous la résiliez là en deux clics. Pas d’appel, pas d’offre pour vous retenir, et vos codes continuent de fonctionner."
+    }
+   }
+  },
+  "it": {
+   "page": {
+    "lead": "Le nostre regole pubbliche e ciò che è vero oggi.",
+    "planSteps": "Leggi i {count} passaggi"
+   },
+   "rules": {
+    "easyCancel": {
+     "now": "Apri il menu dell’account in I miei codici e scegli il tuo piano: lì lo disdici in due clic. Nessuna telefonata, nessuna offerta per trattenerti, e i tuoi codici continuano a funzionare."
+    }
+   }
+  },
+  "pt": {
+   "page": {
+    "lead": "As nossas regras públicas e o que já é verdade hoje.",
+    "planSteps": "Ler os {count} passos"
+   },
+   "rules": {
+    "easyCancel": {
+     "now": "Abra o menu da conta em Os meus códigos e escolha o seu plano: aí cancela-o em dois cliques. Sem telefonemas, sem ofertas de retenção, e os seus códigos continuam a funcionar."
+    }
+   }
+  },
+  "nl": {
+   "page": {
+    "lead": "Onze openbare regels, en wat vandaag al klopt.",
+    "planSteps": "Lees de {count} stappen"
+   },
+   "rules": {
+    "easyCancel": {
+     "now": "Open het accountmenu in Mijn codes en kies je abonnement: daar zeg je het in twee klikken op. Geen telefoontjes, geen aanbiedingen om je te houden, en je codes blijven werken."
+    }
+   }
+  },
+  "pl": {
+   "page": {
+    "lead": "Nasze publiczne zasady i to, co działa już dziś.",
+    "planSteps": "Przeczytaj kroki: {count}"
+   },
+   "rules": {
+    "easyCancel": {
+     "now": "Otwórz menu konta w sekcji Moje kody i wybierz swój plan: tam anulujesz go w dwóch kliknięciach. Bez telefonów, bez ofert na zatrzymanie, a kody działają dalej."
+    }
+   }
+  },
+  "tr": {
+   "page": {
+    "lead": "Herkese açık kurallarımız ve bugün geçerli olanlar.",
+    "planSteps": "{count} adımı okuyun"
+   },
+   "rules": {
+    "easyCancel": {
+     "now": "Kodlarım bölümünde hesap menüsünü açın ve planınızı seçin: planı orada iki tıkla iptal edersiniz. Arama yok, vazgeçirme teklifi yok ve kodlarınız çalışmaya devam eder."
+    }
+   }
+  }
+ },
+ "api": {
+  "en": {
+   "docs": {
+    "lead": "Create codes, change links and read scans from your own system. Your codes keep working even if you stop paying.",
+    "basePath": "Every path starts with {base}",
+    "errorsIntro": "Every error has an HTTP status and a JSON body: {body}"
+   }
+  },
+  "uk": {
+   "docs": {
+    "lead": "Створюйте коди, змінюйте посилання та отримуйте статистику сканувань зі своєї системи. Коди працюють, навіть якщо ви перестанете платити.",
+    "basePath": "Кожен шлях починається з {base}",
+    "errorsIntro": "Кожна помилка має статус HTTP і тіло JSON: {body}"
+   }
+  },
+  "de": {
+   "docs": {
+    "lead": "Erstellen Sie Codes, ändern Sie Links und lesen Sie Scans aus Ihrem eigenen System. Ihre Codes funktionieren weiter, auch wenn Sie nichts mehr bezahlen.",
+    "basePath": "Jeder Pfad beginnt mit {base}",
+    "errorsIntro": "Jeder Fehler hat einen HTTP-Status und einen JSON-Body: {body}"
+   }
+  },
+  "es": {
+   "docs": {
+    "lead": "Cree códigos, cambie enlaces y consulte los escaneos desde su propio sistema. Sus códigos siguen funcionando aunque deje de pagar.",
+    "basePath": "Todas las rutas empiezan por {base}",
+    "errorsIntro": "Cada error tiene un estado HTTP y un cuerpo JSON: {body}"
+   }
+  },
+  "fr": {
+   "docs": {
+    "lead": "Créez des codes, changez les liens et consultez les scans depuis votre propre système. Vos codes continuent de fonctionner même si vous cessez de payer.",
+    "basePath": "Chaque chemin commence par {base}",
+    "errorsIntro": "Chaque erreur a un statut HTTP et un corps JSON : {body}"
+   }
+  },
+  "it": {
+   "docs": {
+    "lead": "Crea codici, cambia i link e leggi le scansioni dal tuo sistema. I tuoi codici continuano a funzionare anche se smetti di pagare.",
+    "basePath": "Ogni percorso inizia con {base}",
+    "errorsIntro": "Ogni errore ha uno stato HTTP e un corpo JSON: {body}"
+   }
+  },
+  "pt": {
+   "docs": {
+    "lead": "Crie códigos, altere links e consulte leituras a partir do seu próprio sistema. Os seus códigos continuam a funcionar mesmo que deixe de pagar.",
+    "basePath": "Todos os caminhos começam por {base}",
+    "errorsIntro": "Cada erro tem um estado HTTP e um corpo JSON: {body}"
+   }
+  },
+  "nl": {
+   "docs": {
+    "lead": "Maak codes, wijzig links en lees scans vanuit je eigen systeem. Je codes blijven werken, ook als je niet meer betaalt.",
+    "basePath": "Elk pad begint met {base}",
+    "errorsIntro": "Elke fout heeft een HTTP-status en een JSON-body: {body}"
+   }
+  },
+  "pl": {
+   "docs": {
+    "lead": "Twórz kody, zmieniaj linki i odczytuj skany z własnego systemu. Kody działają nadal, nawet jeśli przestaniesz płacić.",
+    "basePath": "Każda ścieżka zaczyna się od {base}",
+    "errorsIntro": "Każdy błąd ma status HTTP i treść JSON: {body}"
+   }
+  },
+  "tr": {
+   "docs": {
+    "lead": "Kendi sisteminizden kod oluşturun, bağlantıları değiştirin ve taramaları okuyun. Ödemeyi bıraksanız bile kodlarınız çalışmaya devam eder.",
+    "basePath": "Her yol {base} ile başlar",
+    "errorsIntro": "Her hatanın bir HTTP durumu ve JSON gövdesi vardır: {body}"
+   }
+  }
+ },
+ "help": {
+  "en": {
+   "manage-subscription": {
+    "step2": "Choose your plan in this menu to open it. Change it or your card there, or press Cancel and confirm."
+   }
+  },
+  "uk": {
+   "manage-subscription": {
+    "step2": "Виберіть у цьому меню свій тариф, щоб відкрити його. Там можна змінити тариф чи картку або скасувати тариф і підтвердити."
+   }
+  },
+  "de": {
+   "manage-subscription": {
+    "step2": "Wählen Sie in diesem Menü Ihren Tarif, um ihn zu öffnen. Dort wechseln Sie den Tarif oder die Karte oder kündigen und bestätigen."
+   }
+  },
+  "es": {
+   "manage-subscription": {
+    "step2": "Elija su plan en este menú para abrirlo. Allí puede cambiar el plan o la tarjeta, o cancelar y confirmar."
+   }
+  },
+  "fr": {
+   "manage-subscription": {
+    "step2": "Choisissez votre offre dans ce menu pour l’ouvrir. Vous pouvez y changer d’offre ou de carte, ou résilier et confirmer."
+   }
+  },
+  "it": {
+   "manage-subscription": {
+    "step2": "Scegli il tuo piano in questo menu per aprirlo. Lì puoi cambiare piano o carta, oppure disdire e confermare."
+   }
+  },
+  "pt": {
+   "manage-subscription": {
+    "step2": "Escolha o seu plano neste menu para o abrir. Aí pode mudar de plano ou de cartão, ou cancelar e confirmar."
+   }
+  },
+  "nl": {
+   "manage-subscription": {
+    "step2": "Kies je abonnement in dit menu om het te openen. Daar wijzig je je abonnement of kaart, of zeg je op en bevestig je dat."
+   }
+  },
+  "pl": {
+   "manage-subscription": {
+    "step2": "Wybierz swój plan w tym menu, aby go otworzyć. Tam zmienisz plan lub kartę albo anulujesz plan i potwierdzisz."
+   }
+  },
+  "tr": {
+   "manage-subscription": {
+    "step2": "Açmak için bu menüde planınızı seçin. Orada planı veya kartı değiştirin ya da iptal edip onaylayın."
+   }
+  }
+ }
+}
