@@ -70,7 +70,7 @@ How to read it:
 | L-15 | Tortoise brand character: logo, icons, palette, home and thank-you motion | claude | done | founder: sketch chosen 22 Dec | 24 Dec | #63, #65 |
 | L-17 | Fix the C-16 findings: P0 F01 F02 F08 F09 F10, then P1 F03–F07, P2 limit race | claude | done (all 10 + limit race, regression tests committed) | C-16 | 27 Dec | #80, #81, #82, #83 |
 | L-16 | Card payments through Stripe Managed Payments (switch STRIPE_MANAGED_PAYMENTS off by default; live mode needs founder's yes) | claude | done (test-mode purchases verified 23 Dec; live mode is L-12, founder's yes) | founder: separate live Stripe account | 30 Dec | #66, #74 |
-| L-19 | Receipts also list every payment for a plan: first, renewal, change of plan (founder's request 27 Dec) | claude | in-review | — | 27 Dec | |
+| L-19 | Receipts also list every payment for a plan: first, renewal, change of plan (founder's request 27 Dec) | claude | done | — | 27 Dec | #113 |
 | L-18 | Online "cancel contract" function (Irish Consumer Rights Act 2022, s. 115A) for every right to cancel; condition of L-12 | claude | done | — | before live payments | |
 
 ---
