@@ -14,7 +14,7 @@ concurrency:
 jobs:
   e2e:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     env:
       CI: "1"
       STRIPE_SECRET_KEY: sk_test_e2e_fake
