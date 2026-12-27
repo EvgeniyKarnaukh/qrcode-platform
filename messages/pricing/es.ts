@@ -11,20 +11,21 @@ const es = {
   },
   nav: { pricing: "Precios", freeGenerator: "Generador gratis", myCodes: "Mis códigos" },
   hero: {
+    vat: "Precios con IVA incluido.",
     title: "Pague una vez. Funciona para siempre.",
-    lead: "Cada código pagado sigue redirigiendo de por vida, aunque no vuelva a pagarnos nunca. Precios con IVA incluido.",
   },
   packs: {
+    singleName: "Un código",
+    packName: "Paquete de {count}",
+    chooseCount: "Cuántos códigos",
+    codeCount: {"one": "{count} código", "other": "{count} códigos"},
+    buySinglePrice: "Comprar un código, {price}",
+    buyPackPrice: "Comprar {count} códigos, {price}",
     title: "Códigos permanentes, un solo pago",
     once: "una sola vez",
-    singleName: "Un código",
     singleAudience: "Para un menú, un cartel o un folleto",
-    buySingle: "Comprar un código",
-    packName: "Paquete de {count}",
-    pack10Note: "19,90 € por código, ahorre un 31 %",
-    pack50Note: "13,80 € por código, ahorre un 52 %",
-    featuredBadge: "Ideal para pequeñas empresas",
-    buyPack: "Comprar {count} códigos",
+    pack10Note: "{price} por código, ahorre un {saving} %",
+    pack50Note: "{price} por código, ahorre un {saving} %",
     comingSoon: "Aún no disponible",
     included: [
       "Cambie el enlace en cualquier momento después de imprimir",
@@ -34,12 +35,14 @@ const es = {
     ],
   },
   subs: {
+    choose: "Elegir {plan}",
+    showMore: {"one": "Mostrar {count} más", "other": "Mostrar {count} más"},
+    showLess: "Mostrar menos",
     title: "Para equipos y agencias",
-    lead: "Elija un plan con herramientas y códigos permanentes. Si cancela, todos los códigos que haya creado siguen funcionando y conserva los créditos sin usar. Solo dejan de estar disponibles las herramientas del plan.",
+    lead: "Cancele cuando quiera. Sus códigos siguen funcionando y conserva los créditos sin usar.",
     periodGroup: "Periodo de facturación",
     monthly: "Mensual",
     yearly: "Anual, 2 meses gratis",
-    from: "desde",
     perMonth: "al mes",
     perYear: "al año",
     orPerMonth: "o {price} al mes",
@@ -48,6 +51,8 @@ const es = {
     business: { name: "Business", audience: "Para una empresa con muchos códigos" },
     agency: { name: "Agency", audience: "Para estudios que gestionan códigos de clientes" },
     partner: {
+      fromMonthly: "desde {price} al mes",
+
       name: "Partner",
       audience: "Para imprentas, rotulistas y marcas",
       features: ["API para grandes volúmenes", "Códigos con su marca", "Acuerdo de nivel de servicio", "Contrato y facturación"],
@@ -99,11 +104,6 @@ const es = {
       failed: "No hemos podido guardarlo en este momento. Inténtelo de nuevo en un minuto.",
     },
   },
-  promise: {
-    title: "Su código QR nunca dejará de funcionar. Aunque deje de pagarnos.",
-    text: "Un código pagado sigue funcionando aunque dejes de pagarnos. Solo el abuso, un reembolso total o una disputa de pago pueden detenerlo, como explican nuestras condiciones.",
-    rulesLink: "Lea las 10 reglas que nos imponemos",
-  },
   faq: {
     title: "Preguntas sobre precios",
     items: [
@@ -120,6 +120,8 @@ const es = {
     ],
   },
   checkout: {
+    renewsYearly: "Se renueva cada año hasta que lo cancele. Le escribimos antes de cada renovación.",
+    renewsMonthly: "Se renueva cada mes hasta que lo cancele. Le escribimos antes de cada renovación.",
     subscribe: "Suscribirse",
     opening: "Abriendo el pago seguro…",
     consent: "Quiero que mi plan empiece ahora; si desisto en un plazo de 14 días, solo pago lo que he usado: días o códigos, lo que sea mayor.",

@@ -1,12 +1,12 @@
 import { seoMetadata, SeoJsonLd } from "@/app/_lib/seo";
-import Link from "next/link";
 import { SKUS } from "@/modules/billing";
 import { formatPrice } from "@/modules/i18n";
 import { getHref, getLocale, getMessages } from "@/modules/i18n/server";
 import messages from "@/messages/pricing";
+import chromeMessages from "@/messages/site-chrome";
 import type { WaitlistPlan } from "@/modules/marketing";
 import { SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
-import { ShieldIcon } from "@/app/_components/free-generator";
+import { Icon } from "@/app/_components/icon";
 import { CanceledNotice } from "@/app/_components/canceled-notice";
 import { PlanChooser } from "./plan-chooser";
 import { subscribeAction } from "./actions";
@@ -34,59 +34,43 @@ function packLinks(to: (path: string) => string): Partial<Record<WaitlistPlan, s
 }
 
 export default async function PricingPage() {
-  const [t, to, locale] = await Promise.all([getMessages(messages), getHref(), getLocale()]);
+  const [t, chrome, to, locale] = await Promise.all([getMessages(messages), getMessages(chromeMessages), getHref(), getLocale()]);
   return (
-    <div className="flex min-h-screen flex-col bg-ground">
+    <div className="flex min-h-screen flex-col bg-white">
       <SeoJsonLd path="/pricing" />
       <SiteHeader currentPath="/pricing" />
 
-      <main className="mx-auto flex w-full max-w-[1200px] flex-col gap-16 px-4 sm:px-6 pt-9 sm:pt-14 pb-24">
-        <div className="flex flex-col items-center gap-4 text-center">
-          <h1 className="font-display text-[40px] leading-[1.05] font-semibold tracking-tight sm:text-[56px]">
+      <main className="w-full">
+        <div className="mx-auto max-w-[980px] px-5 pt-9 pb-7 text-center sm:pt-14">
+          <h1 className="font-display text-[42px] leading-[1.08] font-semibold tracking-[-.02em] text-balance [overflow-wrap:anywhere] sm:text-[64px]">
             {t.hero.title}
           </h1>
-          <p className="max-w-[600px] text-lg text-muted">
-            {t.hero.lead}
+          <p className="mt-3.5 text-[17px] text-muted">
+            {t.hero.vat}
           </p>
         </div>
 
-        <CanceledNotice label={t.checkout.canceled} />
+        <div className="mx-auto w-full max-w-[600px] px-5 [&:has(p)]:pb-4"><CanceledNotice label={t.checkout.canceled} /></div>
         <PlanChooser
           locale={locale}
           singlePrice={formatPrice(locale, single.amount, single.currency.toUpperCase())}
           packLinks={packLinks(to)}
           hrefs={{ create: to("/create"), privacy: to("/privacy"), terms: to("/terms"), refund: to("/refund-policy"), partner: to("/support#write") }}
           t={{ packs: t.packs, subs: t.subs, waitlist: t.waitlist, checkout: t.checkout }}
+          vat={t.hero.vat}
+          close={chrome.close}
           features={{ business: planFeatures("business", locale, t.subs, live), agency: planFeatures("agency", locale, t.subs, live) }}
           checkoutAction={subscribeAction.bind(null, { successPath: to("/pricing/done"), cancelPath: to("/pricing?canceled=1") })}
         />
 
-        <section className="flex items-start gap-4 rounded-card bg-evergreen-soft p-5 sm:p-8">
-          <span className="flex-none text-evergreen-deep">
-            <ShieldIcon size={32} />
-          </span>
-          <div className="flex flex-col gap-1.5">
-            <h2 className="font-display text-2xl font-semibold text-evergreen-deep">
-              {t.promise.title}
-            </h2>
-            <p className="text-evergreen-ink">
-              {t.promise.text}{" "}
-              <Link href={to("/codex")} className="text-evergreen-ink">
-                {t.promise.rulesLink}
-              </Link>
-              .
-            </p>
-          </div>
-        </section>
-
-        <section aria-labelledby="pfaq" className="mx-auto flex w-full max-w-[800px] flex-col gap-2">
-          <h2 id="pfaq" className="mb-2 font-display text-[26px] font-semibold sm:text-[28px]">
+        <section aria-labelledby="pfaq" className="mx-auto w-full max-w-[800px] px-5 pt-[52px] pb-[64px]">
+          <h2 id="pfaq" className="mb-5 font-display text-[30px] font-semibold leading-[1.08] tracking-[-.02em]">
             {t.faq.title}
           </h2>
-          {t.faq.items.map((item) => (
-            <details key={item.q} className="border-b border-line py-4">
-              <summary className="cursor-pointer text-[17px] font-semibold">{item.q}</summary>
-              <p className="mt-3 text-muted">{item.a}</p>
+          {t.faq.items.map((item, index) => (
+            <details key={item.q} className="public-details border-b border-line" data-testid={`pricing-faq-${index}`}>
+              <summary data-testid={`pricing-faq-toggle-${index}`} className="flex min-h-[54px] cursor-pointer items-center justify-between gap-3 py-2.5 text-[17px] font-medium">{item.q}<Icon name="chevron-down" className="details-chevron size-[18px] text-muted" /></summary>
+              <p className="pb-4 text-muted">{item.a}</p>
             </details>
           ))}
         </section>

@@ -1,3 +1,4 @@
+import { openSubscriptionSheet } from "./helpers";
 import { randomUUID } from "node:crypto";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type APIRequestContext, type Page } from "@playwright/test";
@@ -26,6 +27,7 @@ const emailTo = async (request: APIRequestContext, to: string) =>
 /** A yearly Business plan bought `days` ago, with some of its 24 credits already turned into codes. */
 async function buyPlan(page: Page, email: string, days: number, used: number) {
   await page.goto("/pricing");
+  await openSubscriptionSheet(page, "business");
   await page.getByTestId("subscription-consent-business").check();
   await page.getByTestId("subscribe-business").click();
   await page.getByTestId("fake-email").fill(email);

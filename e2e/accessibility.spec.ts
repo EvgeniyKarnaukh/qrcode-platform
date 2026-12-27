@@ -1,3 +1,4 @@
+import { openSubscriptionSheet } from "./helpers";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { openDashboardCard, openDashboardSearch, openSheet, localDb, sendStripeEvent, signInBuyer, uniqueEmail } from "./helpers";
@@ -36,7 +37,7 @@ async function visit(page: Page, path: string, marker?: string) {
 const publicPages: { path: string; marker?: string }[] = [
   { path: "/", marker: "kind-picker" },
   { path: "/create", marker: "create-kind-website" },
-  { path: "/pricing", marker: "subscribe-business" },
+  { path: "/pricing", marker: "choose-business" },
   { path: "/packs", marker: "pack-checkout-pack_10" },
   { path: "/login", marker: "login-email" },
   { path: "/codex" },
@@ -54,7 +55,7 @@ const publicPages: { path: string; marker?: string }[] = [
   { path: "/qr-code-for-restaurant-menu" },
   ...["de", "uk"].flatMap(lang => [
     { path: `/${lang}`, marker: "kind-picker" },
-    { path: `/${lang}/pricing`, marker: "subscribe-business" },
+    { path: `/${lang}/pricing`, marker: "choose-business" },
   ]),
 ];
 
@@ -106,7 +107,8 @@ test("axe: hosted contact and signed-in owner pages", async ({ page, context, re
   await visit(page, `/qr/${slug}`, "hosted-contact");
   await audit(page, "hosted vCard");
 
-  await visit(page, "/pricing", "subscribe-agency");
+  await visit(page, "/pricing", "choose-agency");
+  await openSubscriptionSheet(page, "agency");
   await page.getByTestId("subscription-consent-agency").check();
   await page.getByTestId("subscribe-agency").click();
   await page.getByTestId("fake-email").fill(email);
@@ -234,12 +236,20 @@ test("keyboard: cookie banner, language switcher, style panel and checkout contr
   await page.keyboard.press("Enter");
   await expect(page.getByTestId("fake-email")).toBeVisible();
 
-  await visit(page, "/pricing", "subscribe-agency");
+  await visit(page, "/pricing", "choose-agency");
   for (const plan of ["business", "agency"]) {
+    await tabTo(page, page.getByTestId(`choose-${plan}`));
+    await page.keyboard.press("Enter");
+    await expect(page.getByTestId("plan-sheet")).toBeVisible();
     await tabTo(page, page.getByTestId(`subscription-consent-${plan}`));
     await page.keyboard.press("Space");
     await expect(page.getByTestId(`subscription-consent-${plan}`)).toBeChecked();
     await tabTo(page, page.getByTestId(`subscribe-${plan}`));
+    if (plan === "business") {
+      await page.keyboard.press("Escape");
+      await expect(page.getByTestId("plan-sheet")).toBeHidden();
+      await expect(page.getByTestId("choose-business")).toBeFocused();
+    }
   }
   await page.keyboard.press("Enter");
   await expect(page.getByTestId("fake-email")).toBeVisible();

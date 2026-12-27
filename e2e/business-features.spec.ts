@@ -1,3 +1,4 @@
+import { openSubscriptionSheet } from "./helpers";
 import { expect, test, type BrowserContext, type Locator } from "@playwright/test";
 import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { createClient } from "@supabase/supabase-js";
@@ -50,6 +51,7 @@ test("Business can create, apply and manage a kit, compare scans and export hist
   const email = uniqueEmail(`business-kit-${info.project.name}`);
   // The same local fake Stripe checkout used in C-08.
   await page.goto("/pricing");
+  await openSubscriptionSheet(page, "business");
   await page.getByTestId("subscription-consent-business").check();
   await page.getByTestId("subscribe-business").click();
   await page.getByTestId("fake-email").fill(email);

@@ -1,3 +1,4 @@
+import { openSubscriptionSheet } from "./helpers";
 import { createHash, randomBytes } from "node:crypto";
 import { expect, test, type Page } from "@playwright/test";
 import { captureC27, dismissCookies, businessBuyer } from "./new-look-c27-helpers";
@@ -125,6 +126,7 @@ test("Pack and plan: processing, real purchases, guest and signed-in states", as
   await capture(page, "subscription-processing", "plan-processing");
   await expect(page.getByTestId("turtle")).toHaveCount(0);
   await page.goto("/pricing");
+  await openSubscriptionSheet(page, "agency");
   await page.getByTestId("subscription-consent-agency").check();
   await page.getByTestId("subscribe-agency").click();
   await page.getByTestId("fake-email").fill(email);

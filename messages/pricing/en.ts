@@ -12,20 +12,21 @@ const en = {
   },
   nav: { pricing: "Pricing", freeGenerator: "Free generator", myCodes: "My codes" },
   hero: {
+    vat: "Prices include VAT.",
     title: "Pay once. It works forever.",
-    lead: "Every paid code keeps redirecting for life, even if you never pay us again. Prices include VAT.",
   },
   packs: {
+    singleName: "One code",
+    packName: "Pack of {count}",
+    chooseCount: "How many codes",
+    codeCount: {"one": "{count} code", "other": "{count} codes"},
+    buySinglePrice: "Buy one code, {price}",
+    buyPackPrice: "Buy {count} codes, {price}",
     title: "Permanent codes, one-time payment",
     once: "once",
-    singleName: "One code",
     singleAudience: "For a single menu, sign or flyer",
-    buySingle: "Buy one code",
-    packName: "Pack of {count}",
-    pack10Note: "€19.90 per code, save 31%",
-    pack50Note: "€13.80 per code, save 52%",
-    featuredBadge: "Best for small business",
-    buyPack: "Buy {count} codes",
+    pack10Note: "{price} per code, save {saving}%",
+    pack50Note: "{price} per code, save {saving}%",
     comingSoon: "Not available yet",
     included: [
       "Edit the link any time after printing",
@@ -35,12 +36,14 @@ const en = {
     ],
   },
   subs: {
+    choose: "Choose {plan}",
+    showMore: {"one": "Show {count} more", "other": "Show {count} more"},
+    showLess: "Show less",
     title: "For teams and agencies",
-    lead: "Choose a plan for tools and permanent codes. If you cancel, every code you made keeps working and your unused credits stay yours; only the plan tools stop.",
+    lead: "Stop any time. Your codes keep working and unused credits stay yours.",
     periodGroup: "Billing period",
     monthly: "Monthly",
     yearly: "Yearly, 2 months free",
-    from: "from",
     perMonth: "per month",
     perYear: "per year",
     orPerMonth: "or {price} per month",
@@ -74,6 +77,8 @@ const en = {
       audience: "For studios managing client codes",
     },
     partner: {
+      fromMonthly: "from {price} per month",
+
       name: "Partner",
       audience: "For print shops, sign makers and brands",
       features: ["API for volume", "Codes under your brand", "Service level agreement", "Contract and invoicing"],
@@ -107,6 +112,8 @@ const en = {
     },
   },
   checkout: {
+    renewsYearly: "Renews every year until you stop it. We email you before each renewal.",
+    renewsMonthly: "Renews every month until you stop it. We email you before each renewal.",
     "subscribe": "Subscribe",
     "opening": "Opening secure checkout…",
     consent: "Start my plan now. If I change my mind within the first 14 days, I pay only for what I used: days or codes, whichever is more.",
@@ -162,11 +169,6 @@ const en = {
       "sign-in": "Please sign in again to manage your subscription.",
       "failed": "We could not open the billing portal. Please try again."
     }
-  },
-  promise: {
-    title: "Your QR code will never stop working. Even if you stop paying us.",
-    text: "A paid code keeps working even if you stop paying us. Only abuse, a full refund or a payment dispute can stop it, as our terms explain.",
-    rulesLink: "Read the 10 rules we hold ourselves to",
   },
   faq: {
     title: "Pricing questions",

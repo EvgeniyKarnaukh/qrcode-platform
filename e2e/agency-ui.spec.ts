@@ -1,3 +1,4 @@
+import { openSubscriptionSheet } from "./helpers";
 import { expect, test, type APIRequestContext, type Page } from "@playwright/test";
 import { createClient } from "@supabase/supabase-js";
 import { openCardRow, openDashboardCard, openSheet, signInLinkFor, uniqueEmail } from "./helpers";
@@ -39,6 +40,7 @@ test("Agency manages clients, invites a viewer and enforces the selected account
   const ownerEmail = uniqueEmail(`agency-owner-${info.project.name}`);
   const viewerEmail = uniqueEmail(`agency-viewer-${info.project.name}`);
   await page.goto("/pricing");
+  await openSubscriptionSheet(page, "agency");
   await page.getByTestId("subscription-consent-agency").check();
   await page.getByTestId("subscribe-agency").click();
   await page.getByTestId("fake-email").fill(ownerEmail);

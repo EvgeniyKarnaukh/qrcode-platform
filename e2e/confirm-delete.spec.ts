@@ -1,3 +1,4 @@
+import { openSubscriptionSheet } from "./helpers";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page, type TestInfo } from "@playwright/test";
 import { localDb, openSheet, signInBuyer, uniqueEmail } from "./helpers";
@@ -31,6 +32,7 @@ test("deleting in the account asks first, and only yes deletes", async ({ page, 
   const user = await localDb().auth.admin.createUser({ email, email_confirm: true });
   expect(user.error).toBeNull();
   await page.goto("/pricing");
+  await openSubscriptionSheet(page, "agency");
   await page.getByTestId("subscription-consent-agency").check();
   await page.getByTestId("subscribe-agency").click();
   await page.getByTestId("fake-email").fill(email);
