@@ -9,12 +9,12 @@ const it = {
   seePrices: "Vedi i prezzi: paghi una volta sola, da 29 €",
   status: { live: "Attuata", partly: "Attuata in parte", "with-plans": "Dal primo giorno dei piani", building: "In corso" },
   page: {
+    "planSteps": "Leggi i {count} passaggi",
     metaTitle: "Le 10 regole per codici QR onesti | Lifetime QR Code",
     metaDescription:
       "Dieci regole pubbliche con il loro stato: codici pagati senza costi di rinnovo, nessun periodo di prova nascosto, esportazione dati e assistenza umana.",
-    eyebrow: "Il nostro codice di condotta, versione 1.0",
     title: "10 regole per codici QR onesti",
-    lead: "Pubblichiamo le nostre regole. Ognuna indica se è già attuata e cosa resta da fare.",
+    lead: "Le nostre regole pubbliche e ciò che è vero oggi.",
     summary: "Oggi {live} regole su 10 sono pienamente attuate.",
     updated: "Ultimo aggiornamento: {date}.",
     nowLabel: "Già attuato",
@@ -24,8 +24,6 @@ const it = {
       "Un codice stampato può durare più di un abbonamento. Pubblichiamo regole verificabili al riguardo. Quando tutte le 10 regole saranno attuate, le pubblicheremo come standard aperto che qualsiasi azienda potrà firmare.",
     checkTitle: "Tienici d’occhio",
     checkText: "Se vedi che violiamo una regola, scrivici. Una persona legge ogni messaggio.",
-    support: "Contatta l’assistenza",
-    export: "Esporta i miei dati",
     navPricing: "Prezzi",
     navGenerator: "Generatore gratuito",
     navMyCodes: "I miei codici",
@@ -64,7 +62,7 @@ const it = {
     easyCancel: {
       title: "Disdici in due clic",
       text: "Nessuna telefonata, nessuna sfilza di offerte per trattenerti.",
-      now: "Nel menu dell’account in I miei codici, \"Gestisci\" apre il tuo piano, che disdici in due clic. Nessuna telefonata, nessuna offerta per trattenerti, e i tuoi codici continuano a funzionare.",
+      now: "Apri il menu dell’account in I miei codici e scegli il tuo piano: lì lo disdici in due clic. Nessuna telefonata, nessuna offerta per trattenerti, e i tuoi codici continuano a funzionare.",
       next: "",
     },
     yourCodes: {

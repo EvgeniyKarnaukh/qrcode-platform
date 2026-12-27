@@ -187,7 +187,7 @@ const copy = {
       "summary": "Change your Business or Agency plan without losing your codes.",
       "steps": [
         "Sign in and open the round account menu in My codes to find your plan.",
-        "Choose Manage next to your plan to open your plan. Change it or your card there, or press Cancel and confirm.",
+        "Choose your plan in this menu to open it. Change it or your card there, or press Cancel and confirm.",
         "If you cancel, plan tools remain available through the paid period. Your existing codes and unused credits stay yours."
       ]
     },

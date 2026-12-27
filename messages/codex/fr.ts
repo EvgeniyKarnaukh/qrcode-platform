@@ -9,12 +9,12 @@ const fr = {
   seePrices: "Voir les tarifs : payez une fois, dès 29 €",
   status: { live: "Appliquée", partly: "Partiellement appliquée", "with-plans": "Dès le lancement des offres", building: "En cours" },
   page: {
+    "planSteps": "Lire les {count} étapes",
     metaTitle: "Les 10 règles des QR codes honnêtes | Lifetime QR Code",
     metaDescription:
       "Dix règles publiques avec leur statut : codes payés sans frais de renouvellement, pas d'essais cachés, export des données et assistance humaine.",
-    eyebrow: "Notre code de conduite, version 1.0",
     title: "10 règles des QR codes honnêtes",
-    lead: "Nous publions nos propres règles. Chacune indique si elle est déjà en place et ce qui reste à faire.",
+    lead: "Nos règles publiques, et ce qui est vrai aujourd’hui.",
     summary: "{live} règles sur 10 sont entièrement appliquées aujourd’hui.",
     updated: "Dernière mise à jour : {date}.",
     nowLabel: "Déjà appliqué",
@@ -24,8 +24,6 @@ const fr = {
       "Un code imprimé peut durer plus longtemps qu'un abonnement. Nous publions des règles vérifiables à ce sujet. Quand les 10 règles seront en place, nous les publierons comme une norme ouverte que toute entreprise pourra signer.",
     checkTitle: "Prenez-nous au mot",
     checkText: "Si vous nous voyez enfreindre une règle, écrivez-nous. Une personne lit chaque message.",
-    support: "Contacter l’assistance",
-    export: "Exporter mes données",
     navPricing: "Tarifs",
     navGenerator: "Générateur gratuit",
     navMyCodes: "Mes codes",
@@ -64,7 +62,7 @@ const fr = {
     easyCancel: {
       title: "Résiliation en deux clics",
       text: "Pas d’appel téléphonique, pas de série d’offres pour vous retenir.",
-      now: "Dans le menu du compte de « Mes codes », « Gérer » ouvre votre offre, que vous résiliez en deux clics. Pas d’appel, pas d’offre pour vous retenir, et vos codes continuent de fonctionner.",
+      now: "Ouvrez le menu du compte dans « Mes codes » et choisissez votre offre : vous la résiliez là en deux clics. Pas d’appel, pas d’offre pour vous retenir, et vos codes continuent de fonctionner.",
       next: "",
     },
     yourCodes: {

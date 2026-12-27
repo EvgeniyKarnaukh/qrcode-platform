@@ -4,13 +4,7 @@ const copy = {
   "faqLink": "FAQ",
   "helpLink": "Help center",
   "allQuestions": "Read all questions",
-  "moreHelp": "Still need help?",
   "guides": "Step-by-step guides",
-  "promise": "Our promise",
-  "refund": "Refund policy",
-  "privacy": "Privacy policy",
-  "pricing": "Pricing",
-  "support": "Contact support",
   /** Shown with the payment questions while Stripe Managed Payments are on (ADR 0014). */
   "managedItems": [
     {

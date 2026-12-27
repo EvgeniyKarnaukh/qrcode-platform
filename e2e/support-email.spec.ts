@@ -40,7 +40,7 @@ test("a lost connection shows a message and the button stays", async ({ page }) 
 
 test.describe("without JavaScript", () => {
   test.use({ javaScriptEnabled: false });
-  for (const { path, id } of [{ path: "/support", id: "report-email" }, { path: "/de/support", id: "write-email" }, { path: "/privacy", id: "legal-email" }]) {
+  for (const { path, id } of [{ path: "/support", id: "write-email" }, { path: "/de/support", id: "write-email" }, { path: "/privacy", id: "legal-email" }]) {
     test(`the button works on ${path}`, async ({ page }) => {
       await page.goto(path);
       await page.getByTestId(`${id}-show`).click();

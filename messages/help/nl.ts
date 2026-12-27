@@ -187,7 +187,7 @@ const copy = {
       summary: "Wijzig je abonnement Business of Agency zonder je codes te verliezen.",
       steps: [
         "Log in en open het ronde accountmenu in Mijn codes om je abonnement te vinden.",
-        "Kies Beheren naast je abonnement om het te openen. Daar wijzig je je abonnement of kaart, of zeg je op en bevestig je dat.",
+        "Kies je abonnement in dit menu om het te openen. Daar wijzig je je abonnement of kaart, of zeg je op en bevestig je dat.",
         "Zeg je op, dan blijven de extra functies beschikbaar tot het einde van de betaalde periode. Je bestaande codes en ongebruikte credits blijven van jou.",
       ],
     },

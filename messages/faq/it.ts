@@ -4,13 +4,7 @@ const copy = {
   faqLink: "Domande frequenti",
   helpLink: "Centro assistenza",
   allQuestions: "Leggi tutte le domande",
-  moreHelp: "Hai ancora bisogno di aiuto?",
   guides: "Guide passo passo",
-  promise: "La nostra promessa",
-  refund: "Politica di rimborso",
-  privacy: "Informativa sulla privacy",
-  pricing: "Prezzi",
-  support: "Contatta l’assistenza",
   "managedItems": [
     {
       "q": "Perché nel mio pagamento compare Link?",

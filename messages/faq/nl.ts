@@ -4,13 +4,7 @@ const copy = {
   faqLink: "Veelgestelde vragen",
   helpLink: "Helpcentrum",
   allQuestions: "Lees alle vragen",
-  moreHelp: "Nog hulp nodig?",
   guides: "Stap-voor-stapuitleg",
-  promise: "Onze belofte",
-  refund: "Terugbetalingsbeleid",
-  privacy: "Privacybeleid",
-  pricing: "Prijzen",
-  support: "Neem contact op",
   "managedItems": [
     {
       "q": "Waarom staat er Link bij mijn betaling?",

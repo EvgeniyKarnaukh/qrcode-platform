@@ -23,7 +23,7 @@ export default async function DpaPage() {
         it by using the service; no signature is needed. If you need a signed copy, write to {email}.
       </p>
 
-      <h2>1. What we process</h2>
+      <h2 data-testid="legal-heading" id="what-we-process">1. What we process</h2>
       <ul>
         <li>
           <strong>Purpose:</strong> running your account: storing and showing your codes, hosted pages and scan
@@ -44,7 +44,7 @@ export default async function DpaPage() {
       </ul>
       <p>Do not put special categories of data (such as health data) into codes or hosted pages.</p>
 
-      <h2>2. Your instructions</h2>
+      <h2 data-testid="legal-heading" id="your-instructions">2. Your instructions</h2>
       <p>
         We process the data only to provide the service as described in the terms and as you set it up in your
         account. Using the dashboard or the API is your instruction. If we think an instruction breaks data
@@ -52,7 +52,7 @@ export default async function DpaPage() {
         first unless the law forbids it.
       </p>
 
-      <h2>3. Confidentiality and security</h2>
+      <h2 data-testid="legal-heading" id="confidentiality-and-security">3. Confidentiality and security</h2>
       <p>
         Only people who need it to run the service can access the data, and they are bound to confidentiality. We
         protect the data with measures that fit the risk, including:
@@ -65,7 +65,7 @@ export default async function DpaPage() {
         <li>monitoring of the service with alerts to us.</li>
       </ul>
 
-      <h2>4. Sub-processors</h2>
+      <h2 data-testid="legal-heading" id="sub-processors">4. Sub-processors</h2>
       <p>
         You allow us to use the sub-processors listed in our <Link href={to("/privacy#processors")}>privacy policy</Link>.
         We bind each of them to data protection terms at least as strict as these. We will announce a new
@@ -75,13 +75,13 @@ export default async function DpaPage() {
         and we cannot solve it, you may end your plan and we refund the unused part of the period you paid for.
       </p>
 
-      <h2>5. Transfers outside the EU</h2>
+      <h2 data-testid="legal-heading" id="transfers-outside-the-eu">5. Transfers outside the EU</h2>
       <p>
         Our database is in the EU (Ireland). Where a sub-processor handles data outside the EU, the transfer relies on
         the EU&ndash;US Data Privacy Framework or the European Commission&rsquo;s standard contractual clauses.
       </p>
 
-      <h2>6. Helping you</h2>
+      <h2 data-testid="legal-heading" id="helping-you">6. Helping you</h2>
       <ul>
         <li>
           <strong>Requests from people.</strong> Most data can be viewed, changed or exported by you in the dashboard. If a request reaches us directly, we pass it to you and help you answer it.
@@ -98,21 +98,21 @@ export default async function DpaPage() {
         </li>
       </ul>
 
-      <h2>7. When you leave</h2>
+      <h2 data-testid="legal-heading" id="when-you-leave">7. When you leave</h2>
       <p>
         You can export your codes at any time. When you ask us at {email} to delete your account, we delete the
         personal data we process for you within 30 days, except what the law requires us to keep. Copies in backups
         are overwritten within a further 30 days. Paid codes keep redirecting unless you ask us to stop them, and the hosted pages of codes that keep working stay public until you do.
       </p>
 
-      <h2>8. Audits</h2>
+      <h2 data-testid="legal-heading" id="audits">8. Audits</h2>
       <p>
         We make available the information needed to show that we meet this agreement. If that is not enough, you may
         audit us once a year, or after a breach, with 30 days&rsquo; notice, at your cost, through an independent
         auditor bound to confidentiality.
       </p>
 
-      <h2>9. Liability and precedence</h2>
+      <h2 data-testid="legal-heading" id="liability-and-precedence">9. Liability and precedence</h2>
       <p>
         The liability terms in our terms of service apply to this agreement, except where data protection law does not
         allow it. If this agreement and the terms differ on personal data, this agreement wins.

@@ -22,7 +22,7 @@ export default async function TermsPage() {
         API and the short links we print in codes. Questions: {email}.
       </p>
 
-      <h2 id="offer">1. What we offer</h2>
+      <h2 data-testid="legal-heading" id="offer">1. What we offer</h2>
       <ul>
         <li>
           <strong>Free QR codes.</strong> The free generator makes static codes in your browser. The content goes
@@ -51,7 +51,7 @@ export default async function TermsPage() {
         </li>
       </ul>
 
-      <h2 id="promise">2. Our promise</h2>
+      <h2 data-testid="legal-heading" id="promise">2. Our promise</h2>
       <p>
         A paid code keeps working even if you never pay us again. A permanent code has no expiry date. Moving a code
         to the archive only hides it in your dashboard, and ending a subscription only switches off the plan&rsquo;s
@@ -82,7 +82,7 @@ export default async function TermsPage() {
         the short link domain to a party that keeps the codes working.
       </p>
 
-      <h2 id="prices">3. Prices and payment</h2>
+      <h2 data-testid="legal-heading" id="prices">3. Prices and payment</h2>
       <p>
         Prices are shown in euro and include VAT or the sales tax of your country, where one is due. Payments are
         processed by Stripe; we never see your full card number. A receipt is available after every payment. If you
@@ -104,7 +104,7 @@ export default async function TermsPage() {
         invoice by bank transfer, {legal.name} is the seller and issues the VAT invoice.
       </p>
 
-      <h2 id="subscriptions">4. Subscriptions</h2>
+      <h2 data-testid="legal-heading" id="subscriptions">4. Subscriptions</h2>
       <ul>
         <li>
           <strong>Renewal.</strong> A Business or Agency plan renews automatically every month or every year, as you
@@ -112,7 +112,7 @@ export default async function TermsPage() {
         </li>
         <li>
           <strong>Cancel any time.</strong> You can cancel at any time on the page of your plan (My codes, account
-          menu, Manage), with one confirmation. A plan sold through Link can also be cancelled in your Link account. The plan
+          menu, your plan), with one confirmation. A plan sold through Link can also be cancelled in your Link account. The plan
           stays on until the end of the period you paid for and then ends. We do not refund the rest of a period you
           cancel, except under section 5 and the refund policy.
         </li>
@@ -143,7 +143,7 @@ export default async function TermsPage() {
         </li>
       </ul>
 
-      <h2 id="withdrawal">5. Delivery and your right of withdrawal</h2>
+      <h2 data-testid="legal-heading" id="withdrawal">5. Delivery and your right of withdrawal</h2>
       <p>
         <strong>Codes and packs.</strong> A code is delivered right after payment, on screen and in your dashboard,
         and pack credits are added to your account at once. Before paying, you ask us to deliver immediately and
@@ -171,7 +171,7 @@ export default async function TermsPage() {
         applies. Nothing in these terms limits your rights as a consumer under the law of the country where you live.
       </p>
 
-      <h2 id="teams">6. Teams and client workspaces</h2>
+      <h2 data-testid="legal-heading" id="teams">6. Teams and client workspaces</h2>
       <p>
         The person who pays for the plan holds the account. They can invite team members, give them a role (admin,
         editor or viewer) and remove them at any time. Members act on the account holder&rsquo;s behalf, and the
@@ -184,7 +184,7 @@ export default async function TermsPage() {
         no longer change it. A refund or chargeback of the original payment still stops it, as section 2 says.
       </p>
 
-      <h2 id="api">7. API</h2>
+      <h2 data-testid="legal-heading" id="api">7. API</h2>
       <ul>
         <li>
           Keep your API keys secret. Anything done with your key counts as done by you. If a key leaks, revoke it in
@@ -206,7 +206,7 @@ export default async function TermsPage() {
         </li>
       </ul>
 
-      <h2 id="support">8. Support</h2>
+      <h2 data-testid="legal-heading" id="support">8. Support</h2>
       <p>
         A person reads every message to {email} and replies within 2 working days, Monday to Friday, Irish time.
         Reports of harmful codes are checked within 24 hours, every day. Every customer gets the same promise. Two
@@ -214,7 +214,7 @@ export default async function TermsPage() {
         does not open. After those, Business and Agency customers are answered first.
       </p>
 
-      <h2 id="acceptable-use">9. Acceptable use</h2>
+      <h2 data-testid="legal-heading" id="acceptable-use">9. Acceptable use</h2>
       <p>You may not use our codes, hosted pages, short links or API for:</p>
       <ul>
         <li>phishing, malware, scams or anything that tricks people into giving money or data;</li>
@@ -228,14 +228,14 @@ export default async function TermsPage() {
         blocked for abuse.
       </p>
 
-      <h2 id="account">10. Your account</h2>
+      <h2 data-testid="legal-heading" id="account">10. Your account</h2>
       <p>
         You sign in with a one-time link sent to your email; there is no password. Keep access to that mailbox safe,
         because whoever controls it can change your codes. If you lose access, write to us from another address and we
         will help after checking that the codes are yours.
       </p>
 
-      <h2 id="content">11. Your content and personal data</h2>
+      <h2 data-testid="legal-heading" id="content">11. Your content and personal data</h2>
       <p>
         You are responsible for the destinations and hosted pages of your codes. You keep all rights to your content
         and give us only the permission we need to run the redirect, show hosted pages and show your codes in your
@@ -248,7 +248,7 @@ export default async function TermsPage() {
         customers&rsquo; data is described in the <Link href={to("/privacy")}>privacy policy</Link>.
       </p>
 
-      <h2 id="liability">12. Availability and liability</h2>
+      <h2 data-testid="legal-heading" id="liability">12. Availability and liability</h2>
       <p>
         We run redirects on a global network so that a code opens even when this website is down, but no online
         service can promise zero interruptions. To the extent the law allows, our total liability to you for any
@@ -257,14 +257,14 @@ export default async function TermsPage() {
         personal injury caused by negligence, or for fraud.
       </p>
 
-      <h2 id="changes">13. Changes to these terms</h2>
+      <h2 data-testid="legal-heading" id="changes">13. Changes to these terms</h2>
       <p>
         We may update these terms. We will publish the new version here with a new date and, for changes that matter
         to paying customers, email you at least 30 days in advance. A change never takes away the promise in section
         2 for codes you already have.
       </p>
 
-      <h2 id="law">14. Law and disputes</h2>
+      <h2 data-testid="legal-heading" id="law">14. Law and disputes</h2>
       <p>
         These terms are governed by Irish law. If you are a consumer, you can also rely on the mandatory consumer
         protection of the country where you live and bring a claim there. Please write to us first; most problems are

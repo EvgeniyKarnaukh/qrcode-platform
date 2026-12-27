@@ -9,12 +9,12 @@ const de = {
   seePrices: "Preise ansehen: einmal zahlen, ab 29 €",
   status: { live: "Umgesetzt", partly: "Teilweise umgesetzt", "with-plans": "Ab dem Start der Tarife", building: "In Arbeit" },
   page: {
+    "planSteps": "Die {count} Schritte lesen",
     metaTitle: "Die 10 Regeln für ehrliche QR-Codes | Lifetime QR Code",
     metaDescription:
       "Zehn öffentliche Regeln mit jeweiligem Status: bezahlte Codes ohne Verlängerungsgebühren, keine versteckten Testabos, Datenexport und persönlicher Support.",
-    eyebrow: "Unser Verhaltenskodex, Version 1.0",
     title: "10 Regeln für ehrliche QR-Codes",
-    lead: "Wir veröffentlichen unsere eigenen Regeln. Jede zeigt, ob sie bereits umgesetzt ist und was noch aussteht.",
+    lead: "Unsere öffentlichen Regeln und was heute schon gilt.",
     summary: "{live} von 10 Regeln sind heute vollständig umgesetzt.",
     updated: "Zuletzt aktualisiert am {date}.",
     nowLabel: "Bereits umgesetzt",
@@ -24,8 +24,6 @@ const de = {
       "Ein gedruckter Code kann länger als ein Abo bestehen. Wir veröffentlichen überprüfbare Regeln dazu. Sind alle 10 Regeln umgesetzt, veröffentlichen wir sie als offenen Standard, den jedes Unternehmen unterzeichnen kann.",
     checkTitle: "Nehmen Sie uns beim Wort",
     checkText: "Wenn Sie sehen, dass wir gegen eine Regel verstoßen, schreiben Sie uns. Ein Mensch liest jede Nachricht.",
-    support: "Support kontaktieren",
-    export: "Meine Daten exportieren",
     navPricing: "Preise",
     navGenerator: "Kostenloser Generator",
     navMyCodes: "Meine Codes",
@@ -64,7 +62,7 @@ const de = {
     easyCancel: {
       title: "Kündigen mit zwei Klicks",
       text: "Keine Anrufe, keine Kette von Halteangeboten.",
-      now: "Im Kontomenü unter „Meine Codes“ öffnet „Verwalten“ Ihren Tarif. Dort kündigen Sie mit zwei Klicks. Keine Anrufe, keine Halteangebote, und Ihre Codes funktionieren weiter.",
+      now: "Öffnen Sie das Kontomenü unter „Meine Codes“ und wählen Sie Ihren Tarif: Dort kündigen Sie mit zwei Klicks. Keine Anrufe, keine Halteangebote, und Ihre Codes funktionieren weiter.",
       next: "",
     },
     yourCodes: {

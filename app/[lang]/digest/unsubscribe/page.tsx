@@ -12,7 +12,7 @@ export function generateMetadata() {
 export default async function UnsubscribePage({ searchParams }: PageProps<"/[lang]/digest/unsubscribe">) {
   const t = await getMessages(messages);
   return (
-    <div className="flex min-h-screen flex-col bg-ground">
+    <div className="flex min-h-screen flex-col bg-white">
       <SiteHeader />
       <main className="mx-auto flex w-full max-w-[560px] flex-col gap-6 px-4 sm:px-6 py-9 sm:py-14">
         <h1 className="font-display text-4xl font-semibold">{t.unsubscribeTitle}</h1>

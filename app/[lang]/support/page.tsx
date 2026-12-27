@@ -2,65 +2,54 @@ import { seoMetadata, SeoJsonLd } from "@/app/_lib/seo";
 import Link from "next/link";
 import { getHref, getMessages } from "@/modules/i18n/server";
 import messages from "@/messages/support";
+import chrome from "@/messages/site-chrome";
 import { SupportEmail } from "@/app/_components/support-email";
-import { SiteFooter, SiteHeader, textLinkClass } from "@/app/_components/site-chrome";
+import { pageHeading } from "@/app/_components/chrome-classes";
+import { Icon, type IconName } from "@/app/_components/icon";
+import { SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
 
 export function generateMetadata() {
   return seoMetadata("/support");
 }
 
 export default async function SupportPage() {
-  const [t, to] = await Promise.all([getMessages(messages), getHref()]);
+  const [t, c, to] = await Promise.all([getMessages(messages), getMessages(chrome), getHref()]);
+  const rows: { href: string; icon: IconName; title: string }[] = [
+    { href: to("/dashboard"), icon: "edit", title: t.self.edit },
+    { href: to("/dashboard#your-data"), icon: "download", title: t.self.export },
+    { href: to("/help"), icon: "book", title: c.footer.help },
+  ];
   return (
-    <div className="flex min-h-screen flex-col bg-ground">
+    <div className="flex min-h-screen flex-col bg-white">
       <SeoJsonLd path="/support" />
       <SiteHeader />
-
-      <main className="mx-auto flex w-full max-w-[900px] flex-col gap-10 px-4 sm:px-6 py-9 sm:py-14">
-        <header className="flex flex-col gap-4">
-          <h1 className="font-display text-4xl font-semibold sm:text-5xl">{t.title}</h1>
-          <p className="max-w-[720px] text-lg text-ink-soft">{t.lead}</p>
+      <main className="mx-auto flex w-full max-w-[744px] flex-col gap-7 px-5 pt-8 pb-12 md:px-8 md:pt-[72px] md:pb-[88px] [overflow-wrap:anywhere]">
+        <header className="space-y-3">
+          <h1 className={pageHeading}>{t.title}</h1>
+          <p className="text-lg text-muted">{t.lead}</p>
         </header>
-
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-          <section aria-labelledby="write" className="flex flex-col gap-3 rounded-card border-2 border-evergreen bg-surface p-5 sm:p-7">
-            <h2 id="write" className="text-xl font-semibold">
-              {t.write.title}
-            </h2>
-            <p className="text-muted">{t.write.text}</p>
-            <SupportEmail testId="write-email" label={t.write.button} subject={t.write.subject} primary />
-          </section>
-          <section aria-labelledby="report" className="flex flex-col gap-3 rounded-card border border-line bg-surface p-5 sm:p-7">
-            <h2 id="report" className="text-xl font-semibold">
-              {t.report.title}
-            </h2>
-            <p className="text-muted">{t.report.text}</p>
-            <SupportEmail testId="report-email" label={t.report.button} subject={t.report.subject} />
-          </section>
-        </div>
-
-        <section aria-labelledby="self" className="flex flex-col gap-3">
-          <h2 id="self" className="font-display text-2xl font-semibold">
-            {t.self.title}
-          </h2>
-          <ul className="flex list-disc flex-col gap-1.5 pl-5">
-            <li>
-              <Link href={to("/dashboard")} className={textLinkClass}>{t.self.edit}</Link>
-            </li>
-            <li>
-              <Link href={to("/dashboard#your-data")} className={textLinkClass}>{t.self.export}</Link>
-            </li>
-            <li>
-              <Link href={to("/codex")} className={textLinkClass}>{t.self.codex}</Link>
-            </li>
-          </ul>
+        <section id="write" className="flex flex-col gap-3 rounded-[20px] bg-evergreen-soft p-5 sm:p-7 max-sm:[&_button]:w-full">
+          <h2 className="font-display text-[26px] font-semibold">{t.write.title}</h2>
+          <p className="text-[17px] text-ink">{t.write.text}</p>
+          <SupportEmail testId="write-email" label={t.write.button} subject={t.write.subject} primary />
         </section>
-
-        <p className="text-sm text-muted">
-          <Link href={to("/codex#humanSupport")} className="underline underline-offset-4">
-            {t.codexNote}
-          </Link>
-        </p>
+        <Link data-testid="support-report" href={to("/report")} className="flex min-h-[72px] items-center gap-3 rounded-2xl border border-line px-4 py-3 text-ink no-underline hover:text-evergreen">
+          <Icon name="flag" className="text-evergreen" />
+          <span className="min-w-0 flex-1"><span className="block font-medium">{t.report.title}</span><span className="block text-[15px] text-muted">{t.report.text}</span></span>
+          <Icon name="chevron-right" className="text-muted" />
+        </Link>
+        <section aria-labelledby="self">
+          <h2 id="self" className="text-lg font-semibold">{t.self.title}</h2>
+          <ul>{rows.map(row => <li key={row.href} className="border-b border-line">
+            <Link href={row.href} className="flex min-h-14 items-center gap-3 py-2 text-[17px] text-ink no-underline hover:text-evergreen">
+              <Icon name={row.icon} className="text-evergreen" /><span className="flex-1">{row.title}</span><Icon name="chevron-right" className="text-muted" />
+            </Link>
+          </li>)}</ul>
+        </section>
+        <div className="space-y-2 text-[15px] text-muted">
+          <p>{t.draft}</p>
+          <p><Link href={to("/codex#humanSupport")} className="underline underline-offset-4">{t.codexNote}</Link></p>
+        </div>
       </main>
       <SiteFooter />
     </div>

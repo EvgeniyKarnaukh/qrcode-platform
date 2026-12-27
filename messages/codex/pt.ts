@@ -9,12 +9,12 @@ const pt = {
   seePrices: "Ver preços: pague uma vez, desde 29 €",
   status: { live: "Implementada", partly: "Parcialmente implementada", "with-plans": "Desde o primeiro dia dos planos", building: "Em curso" },
   page: {
+    "planSteps": "Ler os {count} passos",
     metaTitle: "As 10 regras para códigos QR honestos | Lifetime QR Code",
     metaDescription:
       "Dez regras públicas com o respetivo estado: códigos pagos sem taxas de renovação, sem períodos experimentais ocultos, exportação de dados e apoio humano.",
-    eyebrow: "O nosso código de conduta, versão 1.0",
     title: "10 regras para códigos QR honestos",
-    lead: "Publicamos as nossas próprias regras. Cada uma indica se já está implementada e o que falta fazer.",
+    lead: "As nossas regras públicas e o que já é verdade hoje.",
     summary: "Hoje, {live} de 10 regras estão totalmente implementadas.",
     updated: "Última atualização: {date}.",
     nowLabel: "Já implementada",
@@ -24,8 +24,6 @@ const pt = {
       "Um código impresso pode durar mais do que uma subscrição. Publicamos regras verificáveis sobre isso. Quando as 10 regras estiverem implementadas, publicá-las-emos como norma aberta que qualquer empresa pode assinar.",
     checkTitle: "Cobre-nos a promessa",
     checkText: "Se vir que quebrámos uma regra, escreva-nos. Uma pessoa lê todas as mensagens.",
-    support: "Contactar o apoio",
-    export: "Exportar os meus dados",
     navPricing: "Preços",
     navGenerator: "Gerador gratuito",
     navMyCodes: "Os meus códigos",
@@ -64,7 +62,7 @@ const pt = {
     easyCancel: {
       title: "Cancele em dois cliques",
       text: "Sem telefonemas, sem uma série de ofertas para que fique.",
-      now: "No menu da conta em Os meus códigos, \"Gerir\" abre o seu plano, que cancela em dois cliques. Sem telefonemas, sem ofertas de retenção, e os seus códigos continuam a funcionar.",
+      now: "Abra o menu da conta em Os meus códigos e escolha o seu plano: aí cancela-o em dois cliques. Sem telefonemas, sem ofertas de retenção, e os seus códigos continuam a funcionar.",
       next: "",
     },
     yourCodes: {

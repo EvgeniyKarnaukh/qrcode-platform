@@ -187,7 +187,7 @@ const copy = {
       summary: "Ändern Sie Business oder Agency, ohne Ihre Codes zu verlieren.",
       steps: [
         "Melden Sie sich an und öffnen Sie das runde Kontomenü in Meine Codes, um Ihren Tarif zu finden.",
-        "Wählen Sie „Verwalten“ neben Ihrem Tarif, um Ihren Tarif zu öffnen. Dort wechseln Sie den Tarif oder die Karte oder kündigen und bestätigen.",
+        "Wählen Sie in diesem Menü Ihren Tarif, um ihn zu öffnen. Dort wechseln Sie den Tarif oder die Karte oder kündigen und bestätigen.",
         "Nach einer Kündigung bleiben die Werkzeuge des Tarifs bis zum Ende des bezahlten Zeitraums verfügbar. Ihre Codes und Ihr ungenutztes Guthaben behalten Sie.",
       ],
     },

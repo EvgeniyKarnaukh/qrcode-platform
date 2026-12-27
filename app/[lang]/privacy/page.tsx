@@ -20,13 +20,13 @@ export default async function PrivacyPage() {
         <a href="#contact">our support address</a>.
       </p>
 
-      <h2>Free QR codes</h2>
+      <h2 data-testid="legal-heading" id="free-qr-codes">Free QR codes</h2>
       <p>
         The free generator works in your browser. What you type into it (a link, Wi-Fi password, contact details) is
         not sent to us and we do not store it.
       </p>
 
-      <h2>What we keep, and why</h2>
+      <h2 data-testid="legal-heading" id="what-we-keep-and-why">What we keep, and why</h2>
       <ul>
         <li>
           <strong>Your email address</strong>, to create your account, send sign-in links and contact you about your
@@ -80,7 +80,7 @@ export default async function PrivacyPage() {
         <Link href={to("/dpa")}>data processing agreement</Link>.
       </p>
 
-      <h2 id="processors">Who processes data for us</h2>
+      <h2 data-testid="legal-heading" id="processors">Who processes data for us</h2>
       <ul>
         <li>Supabase: database and sign-in, hosted in the EU (Ireland).</li>
         <li>Vercel: hosting of this website.</li>
@@ -100,7 +100,7 @@ export default async function PrivacyPage() {
         example the order value, without your name or email) so we can measure our ads.
       </p>
 
-      <h2>How long we keep it</h2>
+      <h2 data-testid="legal-heading" id="how-long-we-keep-it">How long we keep it</h2>
       <ul>
         <li>Account and codes: while your account exists.</li>
         <li>Purchase and cancellation records: 6 years after the end of the tax year, as Irish tax law requires.</li>
@@ -116,7 +116,7 @@ export default async function PrivacyPage() {
         stop them, because people may still scan them from print.
       </p>
 
-      <h2 id="cookies">Cookies</h2>
+      <h2 data-testid="legal-heading" id="cookies">Cookies</h2>
       <p>
         We use only the cookies below. Necessary cookies need no consent because the site cannot work without them.
         You can change your analytics and advertising choice at any time with Cookie settings in the footer. We do
@@ -152,14 +152,14 @@ export default async function PrivacyPage() {
         the purchase or when you close the tab.
       </p>
 
-      <h2 id="breaches">If something goes wrong</h2>
+      <h2 data-testid="legal-heading" id="breaches">If something goes wrong</h2>
       <p>
         If a security incident puts your personal data at risk, we report it to the Irish Data Protection Commission
         within 72 hours of becoming aware, as the GDPR requires. If the risk to you is high, we also tell you
         directly by email without undue delay, with what happened, what it means for you and what we are doing.
       </p>
 
-      <h2>Your rights</h2>
+      <h2 data-testid="legal-heading" id="your-rights">Your rights</h2>
       <p>
         You can ask for a copy of your data, correct it, delete it, restrict or object to its use, or get it in a
         portable format. Email us and we will answer within one month. You can also complain to the Irish Data
@@ -167,7 +167,7 @@ export default async function PrivacyPage() {
         in your country.
       </p>
 
-      <h2>Changes</h2>
+      <h2 data-testid="legal-heading" id="changes">Changes</h2>
       <p>We will publish any change here with a new date and email account holders about important changes.</p>
     </LegalPage>
   );

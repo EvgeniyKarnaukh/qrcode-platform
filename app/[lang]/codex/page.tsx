@@ -1,11 +1,13 @@
 import { seoMetadata, SeoJsonLd } from "@/app/_lib/seo";
-import Link from "next/link";
 import { format, formatDate } from "@/modules/i18n";
 import { getHref, getLocale, getMessages } from "@/modules/i18n/server";
 import messages from "@/messages/codex";
-import { buttonPrimary, buttonSecondary, SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
-import { ShieldIcon } from "@/app/_components/free-generator";
-import { CODEX_RULES, CODEX_UPDATED, RULE_STATUS_CLASS } from "@/app/_lib/codex";
+import { SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
+import { pageHeading } from "@/app/_components/chrome-classes";
+import { Icon } from "@/app/_components/icon";
+import { CODEX_RULES, CODEX_UPDATED } from "@/app/_lib/codex";
+import { WriteToUs } from "../help/help-rows";
+import { OpenRuleAnchor } from "./open-rule-anchor";
 
 export function generateMetadata() {
   return seoMetadata("/codex");
@@ -16,96 +18,61 @@ export default async function CodexPage() {
   const t = codex.page;
   const liveCount = CODEX_RULES.filter((rule) => rule.status === "live").length;
   const updated = formatDate(locale, CODEX_UPDATED);
-
   return (
-    <div className="flex min-h-screen flex-col bg-ground">
+    <div className="flex min-h-screen flex-col bg-white">
       <SeoJsonLd path="/codex" />
       <SiteHeader currentPath="/codex" />
-
-      <main className="mx-auto flex w-full max-w-[900px] flex-col gap-12 px-4 sm:px-6 py-9 sm:py-14">
-        <header className="flex flex-col gap-4">
-          <span className="flex items-center gap-2 text-sm font-semibold tracking-wide text-evergreen-deep uppercase">
-            <ShieldIcon size={20} />
-            {t.eyebrow}
-          </span>
-          <h1 className="font-display text-4xl leading-tight font-semibold sm:text-5xl">{t.title}</h1>
-          <p className="max-w-[720px] text-lg text-ink-soft">{t.lead}</p>
-          <p className="text-muted">
-            <strong className="text-ink">{format(t.summary, { live: liveCount })}</strong>{" "}
-            {format(t.updated, { date: updated })}
-          </p>
+      <main className="mx-auto flex w-full max-w-[824px] flex-col gap-9 px-5 pt-8 pb-12 md:px-8 md:pt-[72px] md:pb-[88px] [overflow-wrap:anywhere]">
+        <header className="space-y-3">
+          <h1 className={pageHeading}>{t.title}</h1>
+          <p className="text-lg text-muted">{t.lead}</p>
+          <p className="text-muted"><strong className="text-ink">{format(t.summary, { live: liveCount })}</strong>{" "}{format(t.updated, { date: updated })}</p>
         </header>
-
-        <ol className="flex flex-col gap-4">
+        <OpenRuleAnchor />
+        <ol>
           {CODEX_RULES.map((rule, index) => {
             const detail = codex.rules[rule.id];
             return (
-              <li
-                key={rule.id}
-                id={rule.id}
-                className="flex scroll-mt-4 gap-5 rounded-card border border-line bg-surface p-5 sm:p-7"
-              >
-                <span aria-hidden="true" className="w-8 flex-none font-display text-3xl font-semibold text-muted">
-                  {index + 1}
-                </span>
-                <div className="flex min-w-0 flex-col gap-2">
-                  <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-                    <h2 className="text-xl font-semibold">{detail.title}</h2>
-                    <span className={`rounded-full px-2.5 py-0.5 text-sm font-medium ${RULE_STATUS_CLASS[rule.status]}`}>
-                      {codex.status[rule.status]}
+              <li key={rule.id} className="border-b border-line">
+                <details data-testid="codex-rule" className="public-details">
+                  <summary data-testid="codex-summary" className="flex cursor-pointer items-start gap-3 py-4">
+                    <span aria-hidden="true" className="w-8 shrink-0 font-display text-2xl font-semibold text-evergreen">{index + 1}</span>
+                    <div className="min-w-0 flex-1 space-y-1">
+                      <h2 className="text-lg font-semibold leading-snug">{detail.title}</h2>
+                      <p className="text-[15px] text-muted">{detail.text}</p>
+                    </div>
+                    <span className="flex shrink-0 items-center justify-end gap-2">
+                      {rule.status === "live" ? <span className="text-evergreen"><Icon name="check" /><span className="sr-only">{codex.status.live}</span></span> :
+                        <span className={"max-w-[96px] rounded-[14px] bg-alert-soft px-2 py-1 text-center text-xs font-medium text-ink sm:max-w-none"}>{codex.status[rule.status]}</span>}
+                      <Icon name="chevron-down" className="details-chevron text-muted" />
                     </span>
-                  </div>
-                  <p className="text-ink-soft">{detail.text}</p>
-                  <dl className="mt-1 grid grid-cols-1 gap-x-6 gap-y-2 text-[15px] sm:grid-cols-[auto_1fr]">
+                  </summary>
+                  <dl id={rule.id} className="scroll-mt-5 grid gap-2 pb-5 pl-11 text-[15px] sm:grid-cols-[auto_1fr] sm:gap-x-5">
                     <dt className="font-semibold">{t.nowLabel}</dt>
                     <dd className="text-muted">{detail.now}</dd>
-                    {detail.next ? (
-                      <>
-                        <dt className="font-semibold">{t.nextLabel}</dt>
-                        <dd className="text-muted">{detail.next}</dd>
-                      </>
-                    ) : null}
+                    {detail.next ? <><dt className="font-semibold">{t.nextLabel}</dt><dd className="text-muted">{detail.next}</dd></> : null}
                   </dl>
-                </div>
+                </details>
               </li>
             );
           })}
         </ol>
-
-        <section aria-labelledby="if-we-close" className="flex flex-col gap-3">
-          <h2 id="if-we-close" className="font-display text-2xl font-semibold">
-            {t.continuity.title}
-          </h2>
-          <p className="max-w-[720px] text-ink-soft">{t.continuity.lead}</p>
-          <ol className="flex max-w-[720px] list-decimal flex-col gap-2 pl-6 text-ink-soft">
-            {t.continuity.steps.map((step) => (
-              <li key={step}>{step}</li>
-            ))}
-          </ol>
-          <p className="max-w-[720px] text-sm text-muted">{t.continuity.status}</p>
+        <section aria-labelledby="if-we-close" className="space-y-3">
+          <h2 id="if-we-close" className="font-display text-[26px] font-semibold">{t.continuity.title}</h2>
+          <p className="text-muted">{t.continuity.lead}</p>
+          <details data-testid="codex-continuity" className="public-details rounded-2xl border border-line px-4">
+            <summary data-testid="codex-plan-summary" className="flex min-h-14 cursor-pointer items-center justify-between gap-3 py-2 font-medium">
+              {format(t.planSteps, { count: t.continuity.steps.length })}<Icon name="chevron-down" className="details-chevron text-muted" />
+            </summary>
+            <ol className="list-decimal space-y-2 pl-6">{t.continuity.steps.map(step => <li key={step}>{step}</li>)}</ol>
+            <p className="py-4 text-[15px] text-muted">{t.continuity.status}</p>
+          </details>
         </section>
-
-        <section aria-labelledby="why" className="flex flex-col gap-3 rounded-card bg-evergreen-soft p-5 sm:p-9">
-          <h2 id="why" className="font-display text-2xl font-semibold text-evergreen-deep">
-            {t.whyTitle}
-          </h2>
-          <p className="max-w-[720px] text-evergreen-ink">{t.whyText}</p>
+        <section aria-labelledby="why" className="space-y-3">
+          <h2 id="why" className="font-display text-[26px] font-semibold">{t.whyTitle}</h2>
+          <p className="text-muted">{t.whyText}</p>
         </section>
-
-        <section aria-labelledby="check" className="flex flex-col gap-4">
-          <h2 id="check" className="font-display text-2xl font-semibold">
-            {t.checkTitle}
-          </h2>
-          <p className="text-ink-soft">{t.checkText}</p>
-          <div className="flex flex-wrap gap-3">
-            <Link href={to("/support")} className={buttonPrimary}>
-              {t.support}
-            </Link>
-            <Link href={to("/dashboard#your-data")} className={buttonSecondary}>
-              {t.export}
-            </Link>
-          </div>
-        </section>
+        <WriteToUs href={to("/support")} write={t.checkTitle} writeText={t.checkText} />
       </main>
       <SiteFooter />
     </div>

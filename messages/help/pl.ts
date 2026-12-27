@@ -187,7 +187,7 @@ const copy = {
       summary: "Zmień plan Business lub Agency bez utraty kodów.",
       steps: [
         "Zaloguj się i otwórz okrągłe menu konta w Moje kody, aby znaleźć swój plan.",
-        "Wybierz Zarządzaj obok planu, aby otworzyć swój plan. Tam zmienisz plan lub kartę albo anulujesz plan i potwierdzisz.",
+        "Wybierz swój plan w tym menu, aby go otworzyć. Tam zmienisz plan lub kartę albo anulujesz plan i potwierdzisz.",
         "Po anulowaniu narzędzia planu działają do końca opłaconego okresu. Istniejące kody i niewykorzystane kredyty pozostają twoje.",
       ],
     },

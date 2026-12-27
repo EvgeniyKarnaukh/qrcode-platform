@@ -1,4 +1,6 @@
 const paths = {
+  "book": "M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11",
+  "warning": "M12 4l9 16H3zM12 10v4M12 17h.01",
   "download": "M12 3v12m-5-5 5 5 5-5M4 20h16",
   "chevron-down": "m6 9 6 6 6-6",
   "chevron-left": "M15 5l-7 7 7 7",
