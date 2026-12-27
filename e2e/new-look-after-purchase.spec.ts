@@ -39,10 +39,12 @@ test("One code: processing, real styled shell, download sheets, buyer and refund
   await page.goto("/create");
   await dismissCookies(page);
   await page.getByTestId("create-destination").fill(destination);
+  await page.getByTestId("create-design-row").click();
   await page.getByTestId("style-logo").click();
   await page.getByTestId("style-logo-star").click();
   await page.getByTestId("style-more-settings").click();
   await page.getByTestId("style-foreground").fill("#0b6b66");
+  await page.getByTestId("create-design-close").click();
   await page.getByTestId("create-consent").check();
   await page.getByTestId("create-checkout").click();
   await expect(page.getByTestId("fake-email")).toBeVisible();

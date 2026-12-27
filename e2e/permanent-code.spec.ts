@@ -17,6 +17,7 @@ test("buy → download → scan → sign in → edit → archive → refund", as
   // 1. Buy without an account.
   await page.goto(page$("/create"));
   await page.locator('input[name="destination"]').fill(first);
+  await page.getByTestId("create-name-row").click();
   await page.locator('input[name="name"]').fill("E2E table cards");
   await page.locator('input[name="consent"]').check();
   await page.locator('form button[type="submit"]').click();

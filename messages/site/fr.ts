@@ -53,17 +53,24 @@ const fr = {
     "moveA": "Un code gratuit contient le lien lui-même et ne peut donc pas être modifié. Un code permanent est une nouvelle image à imprimer une fois.",
   },
   "create": {
+    "lead": "Sans abonnement. Il n’expire jamais.",
+    "editTitle": "Changez le lien après l’impression",
+    "editText": "Aussi souvent que vous le souhaitez",
+    "downloadTitle": "Téléchargez dès le paiement",
+    "downloadText": "PNG, SVG et PDF pour l’impression",
+    "worksTitle": "Il ne cesse jamais de fonctionner",
+    "moreCodes": "Besoin de plus de codes ?",
+    "moreCodesText": "10 pour {price10}, 50 pour {price50}",
     "canceled": "Le paiement a été annulé, rien n’a été débité. Vos informations sont toujours dans le formulaire : continuez quand vous le souhaitez.",
     "free": "Générateur gratuit",
     "codes": "Mes codes",
     "createTitle": "Un QR code permanent, {price} une seule fois",
     "createPromise": "Votre QR code fonctionnera toujours. Même si vous cessez de nous payer. Seuls un abus, un remboursement intégral ou une contestation du paiement peuvent l'arrêter, comme l'expliquent nos conditions.",
-    "createEdit": "Modifier le lien après impression autant de fois que souhaité",
-    "createNoSub": "Sans abonnement, renouvellement ni date d’expiration",
-    "createDownload": "Télécharger en PNG, SVG et PDF pour l’impression dès le paiement",
-    "createManage": "Gérer le code dans votre tableau de bord avec votre e-mail"
   },
   "formUi": {
+    "nameShort": "Nom",
+    "optional": "Facultatif",
+    "oneTime": "Un seul paiement, TVA incluse.",
     "loading": "Chargement du formulaire du QR code…",
     "contentErrors": {
       "empty": "Renseignez le contenu que le code doit afficher.",
@@ -73,7 +80,6 @@ const fr = {
     "contentHelp": "Une fois scanné, le code ouvre ce contenu. Vous pouvez le modifier à tout moment après l’impression.",
     "link": "Lien ouvert par le code",
     "linkHelp": "Vous pouvez le modifier à tout moment après impression.",
-    "name": "Nom (facultatif)",
     "example": "Cartes de table, Dublin",
     "private": "Visible par les personnes autorisées de votre compte, pas par celles qui scannent le code.",
     consent: "Je veux recevoir mon code tout de suite. J’accepte que mon droit de rétractation de 14 jours prenne fin dès que je l’ai reçu.",
@@ -83,7 +89,6 @@ const fr = {
     "refund": "politique de remboursement",
     "opening": "Ouverture du paiement sécurisé…",
     "pay": "Payer {price} et recevoir mon code",
-    "payment": "Paiement unique, TVA incluse. Carte, Apple Pay ou Google Pay via Stripe. Sans abonnement."
   },
   "doneUi": {
     "opensContent": "Le code ouvre votre contenu. Vous pouvez le modifier à tout moment dans votre tableau de bord. Le code imprimé reste identique.",

@@ -53,17 +53,24 @@ const en = {
     "moveA": "A free code holds the link itself, so it cannot be edited. A permanent code is a new picture you print once.",
   },
   "create": {
+    "lead": "No subscription. It never expires.",
+    "editTitle": "Change the link after printing",
+    "editText": "As often as you like",
+    "downloadTitle": "Download right after payment",
+    "downloadText": "PNG, SVG and PDF for print",
+    "worksTitle": "It never stops working",
+    "moreCodes": "Need more codes?",
+    "moreCodesText": "10 for {price10}, 50 for {price50}",
     "canceled": "Payment was cancelled, nothing was charged. What you entered is still in the form, so you can continue when you are ready.",
     "free": "Free generator",
     "codes": "My codes",
     "createTitle": "A permanent QR code, {price} once",
     "createPromise": "Your QR code will never stop working. Even if you stop paying us. Only abuse, a full refund or a payment dispute can stop it, as our terms explain.",
-    "createEdit": "Change the link after printing, as often as you like",
-    "createNoSub": "No subscription, no renewal, no expiry date",
-    "createDownload": "Download PNG, SVG and PDF for print right after payment",
-    "createManage": "Manage it from your dashboard with your email"
   },
   "formUi": {
+    "nameShort": "Name",
+    "optional": "Optional",
+    "oneTime": "One payment, VAT included.",
     "loading": "Loading the QR code form…",
     "contentErrors": {
       "empty": "Fill in what the code should show.",
@@ -73,7 +80,6 @@ const en = {
     "contentHelp": "When scanned, the code opens this content. You can change it any time after printing.",
     "link": "Link the code opens",
     "linkHelp": "You can change it any time after printing.",
-    "name": "Name (optional)",
     "example": "Table cards, Dublin",
     "private": "Visible to authorized people in your account, not to people scanning the code.",
     consent: "Give me my code right away. I agree that my 14-day right to cancel ends once I have it.",
@@ -83,7 +89,6 @@ const en = {
     "refund": "refund policy",
     "opening": "Opening secure payment…",
     "pay": "Pay {price} and get my code",
-    "payment": "One-time payment, VAT included. Card, Apple Pay or Google Pay through Stripe. No subscription."
   },
   "doneUi": {
     "opensContent": "The code opens your content. You can change it any time in your dashboard. The printed code stays the same.",

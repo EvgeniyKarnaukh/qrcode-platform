@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState, useMemo, useState, useSyncExternalStore } from "react";
+import { useActionState, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { format, formatParts, href, plural, type Locale } from "@/modules/i18n";
 import type en from "@/messages/site/en";
 import type { Messages } from "@/modules/i18n";
@@ -9,8 +9,12 @@ type SiteMessages = Messages<typeof en>;
 import type { PacksMessages } from "@/messages/packs";
 import { createWithCredit, startCheckout, type CreateState, type CreditState } from "./actions";
 import { Icon } from "@/app/_components/icon";
-import { buttonPrimary, buttonSecondary, inputClass } from "@/app/_components/chrome-classes";
-import { CodeStyleField } from "@/app/_components/style/code-style-field";
+import { accountPrimary, accountQuiet, inputClass } from "@/app/_components/chrome-classes";
+import { CodeStylePanel } from "@/app/_components/style/code-style-panel";
+import { ScanCheckNote, StyledPicture, useScanCheck } from "@/app/_components/style/styled-code";
+import { Sheet } from "@/app/_components/account/sheet";
+import { Turtle } from "@/app/_components/turtle";
+import { createMatrix, DEFAULT_STYLE, isDefaultStyle, presetOf, styleEcc } from "@/modules/qr-render";
 import type { CodeStyleMessages } from "@/messages/code-style";
 import type { GeneratorMessages } from "@/messages/generator";
 import { EMPTY_INPUT, getOutcome, KINDS, type GeneratorInput, type Kind } from "@/app/_components/generator/kinds";
@@ -36,7 +40,10 @@ export interface CreditOption {
   t: Pick<PacksMessages["credits"], "useCredit" | "making" | "errors"> & { destination: PacksMessages["bulk"]["form"]["destination"] };
 }
 
-interface CreateFormProps {
+export interface CreateFormProps {
+  labels: { design: string; close: string };
+  heading?: ReactNode;
+  noScript?: boolean;
   price: string;
   copy: SiteMessages["formUi"];
   locale: Locale;
@@ -58,6 +65,9 @@ export function CreateForm(props: CreateFormProps) {
 
 function Fields({
   price,
+  labels,
+  heading,
+  noScript,
   copy,
   locale,
   styleMessages,
@@ -68,6 +78,22 @@ function Fields({
 }: CreateFormProps & { draft: CreateDraft | null }) {
   const [kind, setKind] = useState<Kind>(draft?.kind ?? "website");
   const [input, setInput] = useState<GeneratorInput>(draft?.input ?? EMPTY_INPUT);
+  const [style, setStyle] = useState(draft?.style ?? DEFAULT_STYLE);
+  const [kindsOpen, setKindsOpen] = useState(false);
+  const [sheetOpen, setSheetOpen] = useState(false);
+  const fields = useRef<HTMLDivElement>(null);
+  const focusField = useRef(false);
+  useLayoutEffect(() => {
+    if (focusField.current) {
+      focusField.current = false;
+      fields.current?.querySelector<HTMLElement>("input, textarea, select")?.focus();
+    }
+  }, [kind, kindsOpen]);
+  const ecc = styleEcc(style, "Q");
+  const matrix = useMemo(() => createMatrix(sampleText, ecc), [sampleText, ecc]);
+  const scan = useScanCheck(matrix, style, sampleText);
+  const preset = presetOf(style);
+  const row = "flex min-h-[54px] w-full cursor-pointer items-center gap-3 px-4 py-2 text-left text-[17px] font-medium";
   const outcome = kind === "website" ? null : getOutcome(kind, input);
   const [paid, action, pending] = useActionState<CreateState, FormData>(startCheckout, {});
   const [credit, creditAction, creditPending] = useActionState<CreditState, FormData>(createWithCredit, {});
@@ -80,7 +106,7 @@ function Fields({
   const payment = (
     <>
       <div className="flex flex-col gap-2">
-        <label className="flex items-start gap-3 text-[15px] leading-snug text-ink-soft">
+        <label className="flex cursor-pointer items-start gap-3 rounded-[14px] bg-white px-4 py-3.5 text-base leading-[1.45] text-ink">
           <input
             type="checkbox"
             name="consent"
@@ -89,7 +115,7 @@ function Fields({
             defaultChecked={paid.consent}
             aria-invalid={Boolean(paid.consentError)}
             aria-describedby={paid.consentError ? "consent-error" : undefined}
-            className="mt-0.5 size-5 flex-none accent-evergreen"
+            className="mt-0.5 size-6 flex-none accent-evergreen"
           />
           <span>{copy.consent}</span>
         </label>
@@ -103,116 +129,118 @@ function Fields({
         type="submit"
         data-testid="create-checkout"
         disabled={pending || creditPending}
-        className={hasCredits ? buttonSecondary : buttonPrimary}
+        className={`${accountPrimary} min-h-14 w-full [overflow-wrap:anywhere]`}
       >
         {pending ? copy.opening : format(copy.pay, { price })}
       </button>
       <p data-testid="create-accept" className="text-sm text-muted">
+        {copy.oneTime}{" "}
         {formatParts(copy.accept, {
           terms: <Link key="terms" href={href(locale, "/terms")} className={linkClass}>{copy.terms}</Link>,
           refund: <Link key="refund" href={href(locale, "/refund-policy")} className={linkClass}>{copy.refund}</Link>,
         })}
       </p>
-      <p className="text-sm text-muted">{copy.payment}</p>
     </>
   );
   return (
-    <form action={action} onSubmit={(event) => saveDraft(new FormData(event.currentTarget), input)} className="flex flex-col gap-5" noValidate>
+    <form action={action} onSubmit={(event) => saveDraft(new FormData(event.currentTarget), input)}
+      className="grid min-h-[800px] grid-cols-1 content-start items-start gap-4 lg:min-h-[590px] lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-x-12" noValidate={!noScript}>
       <input type="hidden" name="lang" value={locale} />
-      <fieldset className="flex flex-col gap-2.5">
-        <legend className="mb-2.5 text-sm font-medium">{generator.kindLegend}</legend>
-        <div className="flex flex-wrap gap-2" data-testid="create-kinds">
-          {KINDS.map((id) => (
-            <button
-              key={id}
-              type="button"
-              aria-pressed={kind === id}
-              onClick={() => setKind(id)}
-              data-testid={`create-kind-${id}`}
-              className="min-h-11 cursor-pointer rounded-full border border-line-strong bg-surface px-4 text-[15px] font-medium text-ink aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-white"
-            >
-              {generator.kinds[id]}
-            </button>
-          ))}
-        </div>
-      </fieldset>
       <input type="hidden" name="kind" value={kind} />
       <input type="hidden" name="content" value={contentJson(kind, input)} />
-      {kind !== "website" ? (
-        <div className="flex flex-col gap-4">
-          <TypeForm kind={kind} input={input} onChange={setInput} issue={outcome && "issue" in outcome ? outcome.issue : null} m={kind === "text" ? { ...generator, fields: { ...generator.fields, text: { ...generator.fields.text, hint: generator.paidTextHint } } } : generator} />
-          {contentIssue ? (
-            <span className="text-sm text-alert" role="status">
-              {contentIssue}
-            </span>
-          ) : null}
-          <span data-testid="paid-content-help" className="text-sm text-muted">
-            {copy.contentHelp}
-          </span>
+      <input type="hidden" name="style" value={isDefaultStyle(style) ? "" : JSON.stringify(style)} />
+      <div className="flex min-w-0 flex-col gap-5 lg:col-start-1 lg:row-start-1">
+        {heading}
+        <div className="flex min-w-0 flex-col gap-4 rounded-[20px] bg-white p-4">
+          {noScript ? <p className="font-semibold">{generator.kinds.website}</p> : (
+            <fieldset className="min-w-0">
+              <legend className="sr-only">{generator.kindLegend}</legend>
+              <button type="button" data-testid="create-kind-picker" aria-label={`${generator.kindLegend} ${generator.kinds[kind]}`} aria-expanded={kindsOpen}
+                onClick={() => setKindsOpen(!kindsOpen)} className="inline-flex min-h-11 max-w-full cursor-pointer items-center gap-2 rounded-full bg-quiet px-4 py-2 font-semibold">
+                {generator.kinds[kind]}<Icon name="chevron-down" className={kindsOpen ? "rotate-180" : ""} />
+              </button>
+              <div data-testid="create-kinds" hidden={!kindsOpen} className={kindsOpen ? "mt-3 flex flex-wrap gap-1.5" : "hidden"}>
+                {KINDS.map(id => (
+                  <button key={id} type="button" data-testid={`create-kind-${id}`} aria-pressed={kind === id}
+                    onClick={() => { focusField.current = true; setKind(id); setKindsOpen(false); }}
+                    className="min-h-11 cursor-pointer rounded-full bg-quiet px-3.5 text-[15px] font-medium text-ink aria-pressed:bg-ink aria-pressed:text-white">
+                    {generator.kinds[id]}
+                  </button>
+                ))}
+              </div>
+            </fieldset>
+          )}
+          <div ref={fields} className="flex min-w-0 flex-col gap-2">
+            {kind !== "website" ? (
+              <>
+                <TypeForm compact kind={kind} input={input} onChange={setInput} issue={outcome && "issue" in outcome ? outcome.issue : null} m={kind === "text" ? { ...generator, fields: { ...generator.fields, text: { ...generator.fields.text, hint: generator.paidTextHint } } } : generator} />
+                <span data-testid="paid-content-help" className={`text-sm ${contentIssue || state.error ? "text-alert" : "text-muted"}`} role="status">{contentIssue ?? state.error ?? copy.contentHelp}</span>
+              </>
+            ) : (
+              <>
+                <label htmlFor="destination" className="sr-only">{copy.link}</label>
+                <input id="destination" name="destination" data-testid="create-destination" type="url" inputMode="url"
+                  autoComplete="url" required pattern={noScript ? String.raw`[hH][tT][tT][pP][sS]:\/\/.+` : undefined} placeholder="https://yourcafe.com/menu" defaultValue={state.destination ?? draft?.destination}
+                  aria-invalid={Boolean(state.error)} aria-describedby="destination-help" className={inputClass} />
+                <span id="destination-help" className={`text-sm ${state.error ? "text-alert" : "text-muted"}`} role="status">
+                  {state.error ?? copy.linkHelp}
+                </span>
+              </>
+            )}
+          </div>
         </div>
-      ) : (
-      <div className="flex flex-col gap-2">
-        <label htmlFor="destination" className="text-sm font-medium">
-          {copy.link}
-        </label>
-        <input
-          id="destination"
-          name="destination"
-          data-testid="create-destination"
-          type="url"
-          inputMode="url"
-          autoComplete="url"
-          required
-          placeholder="https://yourcafe.com/menu"
-          defaultValue={state.destination ?? draft?.destination}
-          aria-invalid={Boolean(state.error)}
-          aria-describedby="destination-help"
-          className={inputClass}
-        />
-        <span id="destination-help" className={`text-sm ${state.error ? "text-alert" : "text-muted"}`} role="status">
-          {state.error ?? copy.linkHelp}
-        </span>
       </div>
-      )}
-      {kind !== "website" && state.error ? (
-        <span className="text-sm text-alert" role="status">
-          {state.error}
-        </span>
-      ) : null}
-      <div className="flex flex-col gap-2">
-        <label htmlFor="name" className="text-sm font-medium">
-          {copy.name}
-        </label>
-        <input
-          id="name"
-          name="name"
-          maxLength={120}
-          placeholder={copy.example}
-          defaultValue={state.name ?? draft?.name}
-          className={inputClass}
-        />
-        <span className="text-sm text-muted">{copy.private}</span>
+      <div className="mx-auto flex w-full min-w-0 flex-col items-center gap-2 lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:self-center">
+        <div className="w-full max-w-[260px] lg:max-w-[400px]">
+          <Turtle><StyledPicture matrix={matrix} style={style} label={styleMessages.previewLabel} /></Turtle>
+        </div>
+        {!noScript && <ScanCheckNote state={scan} t={styleMessages} />}
+        <p className="text-center text-sm text-muted">{styleMessages.sampleNote}</p>
       </div>
-      <div className="border-t border-line pt-5">
-        <CodeStyleField name="style" sampleText={sampleText} t={styleMessages} initial={draft?.style} note={styleMessages.sampleNote} />
-      </div>
-      {hasCredits ? (
-        <>
-          {/* The pack or plan was bought with this consent already, so a credit asks for nothing more. */}
-          <button type="submit" data-testid="create-use-credit" formAction={creditAction} disabled={pending || creditPending} className={buttonPrimary}>
-            {creditPending ? credits.t.making : plural(credits.locale, credits.count, credits.t.useCredit)}
-          </button>
-          <details className="group border-t border-line" open={paid.consentError || paid.error ? true : undefined}>
-            <summary data-testid="create-pay-instead" className="flex min-h-[50px] cursor-pointer list-none items-center justify-between gap-3 font-medium [&::-webkit-details-marker]:hidden">
-              {format(copy.payInstead, { price })}
-              <Icon name="chevron-down" className="text-muted group-open:rotate-180" />
+      <div className="flex min-w-0 flex-col gap-3.5 lg:col-start-1 lg:row-start-2">
+        <div className="divide-y divide-line rounded-2xl bg-white">
+          {!noScript && <button type="button" data-testid="create-design-row" aria-haspopup="dialog" className={row} onClick={() => setSheetOpen(true)}>
+            <Icon name="design" className="size-[21px] text-evergreen" /><span className="min-w-0 flex-1">{labels.design}</span>
+            {preset && <span className="text-right text-[15px] font-normal text-muted">{styleMessages.presets[preset]}</span>}
+            <Icon name="chevron-right" className="size-[18px] text-muted" />
+          </button>}
+          <details className="group" open={draft?.name || state.name ? true : undefined}>
+            <summary data-testid="create-name-row" className={`${row} list-none [&::-webkit-details-marker]:hidden`}>
+              <Icon name="tag" className="size-[21px] text-evergreen" /><span className="min-w-0 flex-1">{copy.nameShort}</span>
+              <span className="text-right text-[15px] font-normal text-muted">{copy.optional}</span>
+              <Icon name="chevron-down" className="size-[18px] text-muted group-open:rotate-180" />
             </summary>
-            <div className="flex flex-col gap-4 pt-1">{payment}</div>
+            <div className="flex flex-col gap-2 px-4 pb-4">
+              <input id="name" name="name" data-testid="create-name" aria-label={copy.nameShort} maxLength={120} placeholder={copy.example}
+                defaultValue={state.name ?? draft?.name} className={inputClass} />
+              <span className="text-sm text-muted">{copy.private}</span>
+            </div>
           </details>
-        </>
-      ) : (
-        payment
-      )}
+        </div>
+        {hasCredits ? (
+          <>
+            {/* The pack or plan was bought with this consent already, so a credit asks for nothing more. */}
+            <button type="submit" data-testid="create-use-credit" formAction={creditAction} disabled={pending || creditPending} className={`${accountPrimary} min-h-14 w-full`}>
+              {creditPending ? credits.t.making : plural(credits.locale, credits.count, credits.t.useCredit)}
+            </button>
+            <details className="group" open={paid.consentError || paid.error ? true : undefined}>
+              <summary data-testid="create-pay-instead" className="flex min-h-11 cursor-pointer list-none items-center justify-center gap-2 font-medium text-evergreen-deep [&::-webkit-details-marker]:hidden">
+                {format(copy.payInstead, { price })}<Icon name="chevron-down" className="text-muted group-open:rotate-180" />
+              </summary>
+              <div className="flex flex-col gap-3.5 pt-1">{payment}</div>
+            </details>
+          </>
+        ) : payment}
+      </div>
+      {!noScript && <Sheet open={sheetOpen} onClose={() => setSheetOpen(false)} label={labels.design} testId="create-design-sheet">
+        <div className="sticky -top-7 z-10 flex flex-col items-center gap-2 bg-white pb-3">
+          <h2 className="self-start font-display text-[25px] font-semibold">{labels.design}</h2>
+          {sheetOpen && <StyledPicture matrix={matrix} style={style} label={styleMessages.previewLabel} maxWidth={140} />}
+          {sheetOpen && <ScanCheckNote state={scan} t={styleMessages} />}
+        </div>
+        <CodeStylePanel compact pictures={sheetOpen} style={style} onChange={setStyle} t={styleMessages} />
+        <button type="button" className={accountQuiet} data-testid="create-design-close" onClick={() => setSheetOpen(false)}>{labels.close}</button>
+      </Sheet>}
     </form>
   );
 }

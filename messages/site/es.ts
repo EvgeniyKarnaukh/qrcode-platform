@@ -53,17 +53,24 @@ const es = {
     "moveA": "Un código gratis contiene el propio enlace, así que no se puede cambiar. Un código permanente es una imagen nueva que se imprime una vez.",
   },
   "create": {
+    "lead": "Sin suscripción. No caduca nunca.",
+    "editTitle": "Cambie el enlace después de imprimir",
+    "editText": "Tantas veces como quiera",
+    "downloadTitle": "Descárguelo justo después de pagar",
+    "downloadText": "PNG, SVG y PDF para imprimir",
+    "worksTitle": "Nunca deja de funcionar",
+    "moreCodes": "¿Necesita más códigos?",
+    "moreCodesText": "10 por {price10}, 50 por {price50}",
     "canceled": "El pago se ha cancelado y no se ha cobrado nada. Sus datos siguen en el formulario; continúe cuando quiera.",
     "free": "Generador gratis",
     "codes": "Mis códigos",
     "createTitle": "Un código QR permanente, {price} una sola vez",
     "createPromise": "Su código QR nunca dejará de funcionar. Aunque deje de pagarnos. Solo el abuso, un reembolso total o una disputa de pago pueden detenerlo, como explican nuestras condiciones.",
-    "createEdit": "Cambie el enlace después de imprimirlo, tantas veces como quiera",
-    "createNoSub": "Sin suscripción, sin renovación y sin fecha de caducidad",
-    "createDownload": "Descargue el PNG, el SVG y el PDF para imprimir justo después del pago",
-    "createManage": "Gestiónelo en su panel con su correo"
   },
   "formUi": {
+    "nameShort": "Nombre",
+    "optional": "Opcional",
+    "oneTime": "Un solo pago, IVA incluido.",
     "loading": "Cargando el formulario del código QR…",
     "contentErrors": {
       "empty": "Introduzca lo que debe mostrar el código.",
@@ -73,7 +80,6 @@ const es = {
     "contentHelp": "Al escanearlo, el código abre este contenido. Puede cambiarlo en cualquier momento después de imprimirlo.",
     "link": "Enlace que abre el código",
     "linkHelp": "Puede cambiarlo en cualquier momento después de imprimirlo.",
-    "name": "Nombre (opcional)",
     "example": "Tarjetas de mesa, Dublín",
     "private": "Visible para las personas autorizadas de tu cuenta, no para quienes escanean el código.",
     consent: "Quiero recibir mi código de inmediato. Acepto que mi derecho de desistimiento de 14 días termine en cuanto lo reciba.",
@@ -83,7 +89,6 @@ const es = {
     "refund": "política de reembolso",
     "opening": "Abriendo el pago seguro…",
     "pay": "Pagar {price} y obtener mi código",
-    "payment": "Pago único, IVA incluido. Tarjeta, Apple Pay o Google Pay mediante Stripe. Sin suscripción."
   },
   "doneUi": {
     "opensContent": "El código abre su contenido. Puede cambiarlo en cualquier momento en su panel. El código impreso no cambia.",

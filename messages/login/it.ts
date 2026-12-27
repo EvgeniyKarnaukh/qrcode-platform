@@ -1,15 +1,17 @@
 const it = {
   meta: { title: "Accedi | {brand}" },
-  title: "Accedi ai tuoi codici",
-  intro: "Cambia la destinazione dei tuoi codici, guarda quante volte vengono scansionati e scaricali di nuovo per la stampa.",
+  title: "Accedi",
+  intro: "Senza password. Ti inviamo un link per email.",
   linkExpired: "Questo link di accesso è scaduto o è già stato usato. Richiedine uno nuovo qui sotto.",
   form: {
+    "sentNote": "Aprilo su questo dispositivo. Funziona una sola volta, per un’ora.",
+    "otherEmail": "Usa un’altra email",
     email: "Email",
-    help: "Usa l’email con cui hai pagato. Non serve una password.",
-    submit: "Inviami il link di accesso",
+    help: "Usa l’email con cui hai pagato.",
+    submit: "Inviami un link",
     sending: "Invio…",
     sentTitle: "Controlla la tua posta",
-    sentBody: "Abbiamo inviato un link di accesso a {email}. Aprilo su questo dispositivo. Funziona una sola volta e scade dopo un’ora.",
+    sentBody: "Abbiamo inviato un link a {email}.",
     errors: {
       "invalid-email": "Controlla l’indirizzo email, ad esempio anna@yourcafe.com",
       "send-failed": "In questo momento non riusciamo a inviare il link. Riprova tra un minuto.",

@@ -82,6 +82,7 @@ test("new paid content and API pages render translated copy", async ({ page }) =
   ];
   for (const { lang, help, signIn, auth } of cases) {
     await page.goto(`/${lang}/create`);
+    await page.getByTestId("create-kind-picker").click();
     await page.getByTestId("create-kind-text").click();
     await expect(page.getByTestId("paid-content-help")).toContainText(help);
     await page.goto(`/${lang}/create/done`);

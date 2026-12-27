@@ -16,7 +16,8 @@ const missing = (message) => ({ error: { type: "invalid_request_error", code: "r
 const payments = new Map();
 const refunds = [];
 const emails = [];
-const subscriptionAmounts = {
+const priceAmounts = {
+  ltqr_permanent_single_eur: 2900, ltqr_pack_10_eur: 19900, ltqr_pack_50_eur: 69000,
   ltqr_business_monthly_eur: 2900, ltqr_business_yearly_eur: 29000,
   ltqr_agency_monthly_eur: 9900, ltqr_agency_yearly_eur: 99000,
 };
@@ -70,7 +71,7 @@ const server = createServer(async (req, res) => {
 
   if (req.method === "GET" && path === "/v1/prices") {
     const lookupKey = url.searchParams.get("lookup_keys[0]");
-    const price = { id: `price_e2e_${lookupKey ?? "default"}`, object: "price", active: true, currency: "eur", unit_amount: subscriptionAmounts[lookupKey] ?? 2900, lookup_key: lookupKey };
+    const price = { id: `price_e2e_${lookupKey ?? "default"}`, object: "price", active: true, currency: "eur", unit_amount: priceAmounts[lookupKey] ?? 2900, lookup_key: lookupKey };
     prices.set(price.id, price);
     return json(res, 200, { object: "list", has_more: false, url: "/v1/prices", data: [price] });
   }
@@ -79,7 +80,7 @@ const server = createServer(async (req, res) => {
     const form = parseForm(await readBody(req));
     const id = `cs_test_e2e_${++counter}_${Date.now()}`;
     const price = prices.get(form.line_items?.["0"]?.price);
-    // Keep the original one-time checkout behavior; subscription mode uses the selected price.
+    // All checkout modes use the selected price, including one-time packs.
     const session = {
       id,
       object: "checkout.session",
@@ -93,7 +94,7 @@ const server = createServer(async (req, res) => {
       payment_status: "unpaid",
       status: "open",
       payment_intent: null,
-      amount_total: (form.mode === "subscription" ? price?.unit_amount ?? 0 : 2900) * Number(form.line_items?.["0"]?.quantity ?? 1),
+      amount_total: (price?.unit_amount ?? 0) * Number(form.line_items?.["0"]?.quantity ?? 1),
       ...(form.mode === "subscription" ? { test_price: price, test_subscription_metadata: form.subscription_data?.metadata ?? {}, customer: form.customer ?? null, subscription: null } : {}),
       currency: "eur",
       success_url: form.success_url,

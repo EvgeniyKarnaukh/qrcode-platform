@@ -18,17 +18,17 @@ const de = {
   nav: { oneCode: "Einzelner Code", myCodes: "Meine Codes", buyPack: "Paket kaufen" },
 
   packs: {
-    title: "Mehr Codes, weniger pro Code",
-    lead: "Mit einem Paket erhalten Sie Guthaben auf Ihrem Konto. Jedes Guthaben ergibt einen dauerhaften QR-Code, wann immer Sie ihn brauchen: einzeln, aus einer eingefügten Liste oder aus einer CSV-Datei. Guthaben verfällt nicht.",
+    "codeNote": "{perCode} pro Code, {percent} % sparen",
+    "payFor": "{price} für {count} Codes bezahlen",
+    "needOne": "Ich brauche nur einen Code, {price}",
+    title: "Codes im Paket kaufen",
+    lead: "Einmal zahlen. Jeden Code dann erstellen, wenn Sie ihn brauchen.",
     canceled: "Die Zahlung wurde abgebrochen, es wurde nichts abgebucht.",
     balance: { one: "Sie haben noch {count} Guthaben.", other: "Sie haben noch {count} Guthaben." },
     makeNow: "Jetzt Codes erstellen",
-    save: "{percent} % sparen",
-    once: "einmalig, inkl. MwSt.",
-    perCode: "{perCode} pro Code statt {single}.",
     pack_10: { title: "10 dauerhafte Codes", fit: "Für Tische, Zimmer, einen kleinen Laden oder ein paar Anzeigen." },
     pack_50: { title: "50 dauerhafte Codes", fit: "Für Veranstaltungsorte, Immobilienmakler, Produkte und Veranstaltungen." },
-    buy: "{count} Codes kaufen",
+    buy: "Paket kaufen",
     opening: "Sichere Zahlung wird geöffnet…",
     consent: "Ich möchte sofort Codes erstellen. Ich bin einverstanden, dass mein 14-tägiges Widerrufsrecht für jeden Code endet, sobald ich ihn erstelle.",
     accept: "Mit der Zahlung akzeptieren Sie die {terms} und die {refund}.",
@@ -39,12 +39,7 @@ const de = {
       consent: "Bitte setzen Sie das Häkchen. Wir brauchen Ihre Zustimmung, um Codes sofort zu liefern.",
       "checkout-failed": "Die Zahlungsseite ließ sich nicht öffnen. Bitte versuchen Sie es in einer Minute noch einmal.",
     },
-    promise: "Ein bezahlter Code funktioniert auch dann weiter, wenn Sie uns nichts mehr bezahlen. Nur Missbrauch, eine vollständige Rückerstattung oder ein Zahlungsstreit können ihn stoppen, wie in unseren Bedingungen erklärt.",
-    points: [
-      "Ändern Sie den Link jedes Codes nach dem Druck, so oft Sie möchten",
-      "Erstellen Sie viele Codes auf einmal und laden Sie alle druckfertigen SVG-Dateien als ein ZIP herunter",
-      "Kein Abo, keine Verlängerung, kein Ablaufdatum, weder für Codes noch für Guthaben",
-    ],
+    points: ["Ungenutzte Codes verfallen nie","Jeden Link nach dem Druck ändern","Viele auf einmal aus einer Liste oder CSV-Datei erstellen"],
   },
 
   done: {
@@ -105,8 +100,6 @@ const de = {
     makeMany: "Viele erstellen",
     downloadAll: "Alle als ZIP herunterladen",
     packsLink: "Pakete mit 10 und 50 Codes",
-    createMore: "Brauchen Sie mehr? {link}",
-    createMoreLink: "10 Codes für {price10}, 50 für {price50}",
     useCredit: { one: "1 Guthaben einlösen (noch {count})", other: "1 Guthaben einlösen (noch {count})" },
     making: "Ihr Code wird erstellt…",
     errors: {

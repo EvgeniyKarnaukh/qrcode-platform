@@ -36,7 +36,7 @@ async function visit(page: Page, path: string, marker?: string) {
 
 const publicPages: { path: string; marker?: string }[] = [
   { path: "/", marker: "kind-picker" },
-  { path: "/create", marker: "create-kind-website" },
+  { path: "/create", marker: "create-kind-picker" },
   { path: "/pricing", marker: "choose-business" },
   { path: "/packs", marker: "pack-checkout-pack_10" },
   { path: "/login", marker: "login-email" },
@@ -68,7 +68,7 @@ for (const { path, marker } of publicPages) {
     await expect(page.getByTestId("cookie-banner")).toHaveCount(0);
     await audit(page, path);
     if (path === "/" || path === "/create") {
-      if (path === "/") await page.getByTestId("free-design").click();
+      await page.getByTestId(path === "/" ? "free-design" : "create-design-row").click();
       await page.getByTestId("style-logo").click();
       await page.getByTestId("style-more-settings").click();
       await audit(page, `${path} expanded style panel`);
@@ -84,8 +84,9 @@ test("axe: hosted contact and signed-in owner pages", async ({ page, context, re
   localDb(); // refuses non-local Supabase
   expect(process.env.STRIPE_API_BASE).toBe("http://localhost:12111");
   const email = uniqueEmail(`accessibility-${info.project.name}`);
-  await visit(page, "/create", "create-kind-contact");
+  await visit(page, "/create", "create-kind-picker");
   await page.getByTestId("cookie-reject").click();
+  await page.getByTestId("create-kind-picker").click();
   await page.getByTestId("create-kind-contact").click();
   await page.getByTestId("contact-firstName").fill("Accessibility");
   await page.getByTestId("contact-lastName").fill("Test");
@@ -227,12 +228,16 @@ test("keyboard: cookie banner, language switcher, style panel and checkout contr
   await expect(page.getByTestId("fake-email")).toBeVisible();
 
   await visit(page, "/packs", "pack-checkout-pack_10");
-  for (const sku of ["pack_10", "pack_50"]) {
-    await tabTo(page, page.getByTestId(`pack-consent-${sku}`));
-    await page.keyboard.press("Space");
-    await expect(page.getByTestId(`pack-consent-${sku}`)).toBeChecked();
-    await tabTo(page, page.getByTestId(`pack-checkout-${sku}`));
-  }
+  await tabTo(page, page.getByTestId("pack-consent-pack_10"));
+  await page.keyboard.press("Space");
+  await expect(page.getByTestId("pack-consent-pack_10")).toBeChecked();
+  await tabTo(page, page.getByTestId("pack-checkout-pack_10"));
+  await tabTo(page, page.getByTestId("pack-option-pack_10"));
+  await page.keyboard.press("ArrowRight");
+  await expect(page.getByTestId("pack-option-pack_50")).toBeChecked();
+  await tabTo(page, page.getByTestId("pack-consent-pack_50"));
+  await expect(page.getByTestId("pack-consent-pack_50")).toBeChecked();
+  await tabTo(page, page.getByTestId("pack-checkout-pack_50"));
   await page.keyboard.press("Enter");
   await expect(page.getByTestId("fake-email")).toBeVisible();
 
