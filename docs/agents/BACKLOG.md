@@ -44,7 +44,7 @@ How to read it:
 | C-24 | New look of the public pages: header, menu, footer, cookies, generator, home (approved 27 Dec) | codex | done | C-31 | 29 Dec | #114 |
 | C-32 | New look: Prices (approved 27 Dec) | codex | done | C-24 | 30 Dec | #115 |
 | C-33 | New look: Help (approved 27 Dec) | codex | done | C-32 | 31 Dec | #116 |
-| C-34 | New look: sign in, create a code, packs (approved 27 Dec) | codex | ready | C-33 | after C-33 | |
+| C-34 | New look: sign in, create a code, packs (approved 27 Dec) | codex | in-review | C-33 | after C-33 | #118 |
 | C-35 | New look: the 17 pages for search engines (approved 27 Dec) | codex | queued | C-34 | after C-34 | |
 | C-36 | New look: support, report, questions, 10 rules, API, legal pages, not found (approved 27 Dec) | codex | queued | C-35 | after C-35 | |
 | C-25 | New look: Clients and Own domain | codex | done | C-23 | 27 Dec | #97 |
@@ -596,7 +596,7 @@ How to read it:
 - The other public pages change only as `home.md`, section 6, says. Their new look is C-34 to C-36.
 
 ### C-34, C-35, C-36 · New look of all other public pages
-- **Owner:** codex · **Status:** C-34 ready (27 Dec); C-35 and C-36 queued, one card at a time, in this order. **Approved by:** Yevhen, 27 Dec, after seeing the mockups of all pages.
+- **Owner:** codex · **Status:** C-34 in review (#118, 27 Dec); C-35 and C-36 queued, one card at a time, in this order. **Approved by:** Yevhen, 27 Dec, after seeing the mockups of all pages.
 - **Specification:** `docs/agents/specs/C-34/README.md` first (it builds on `C-24/README.md`), then `buy.md` (C-34), `landing.md` (C-35), `rest.md` (C-36) with their texts. Each has the sections "Files" and "Tests".
 - **Acceptance criteria:** as for C-24, C-32 and C-33. C-34 carries the purchase: every old check of buying, credits and consent stays.
 - **Phrase in the terms** (`rest.md`, section 6): approved by the founder, 27 Dec 2026 ("your plan" instead of "Manage"). Change it in C-36.
