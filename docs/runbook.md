@@ -141,6 +141,6 @@ Settings, Build and Deployment, and only a team owner can change it. Use Standar
 costs 7.5 times more per minute, and our build took under a minute there on 26 Dec 2026.
 
 `scripts/skip-build.sh` skips a build when only `docs/`, `.github/` or `*.md` files changed since the last built
-version of the branch. Such a deployment shows as "Canceled" in Vercel, which is expected. The site then keeps
+version of the branch. Such a deployment shows as "Canceled" in Vercel, which is expected. A new branch is always built once. The site then keeps
 running the previous version. To apply a changed environment variable, redeploy the latest **Ready** deployment,
 not a canceled one.
