@@ -1,6 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "regions": ["dub1"],
+  "ignoreCommand": "sh scripts/skip-build.sh",
   "crons": [
     { "path": "/api/cron/edge-sync?job=reconcile", "schedule": "17 3 * * *" },
     { "path": "/api/cron/files", "schedule": "40 3 * * *" },
