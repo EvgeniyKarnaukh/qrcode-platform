@@ -3,8 +3,9 @@ import { format, formatDate } from "@/modules/i18n";
 import { getHref, getLocale, getMessages } from "@/modules/i18n/server";
 import messages from "@/messages/codex";
 import { SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
+import { pageHeading } from "@/app/_components/chrome-classes";
 import { Icon } from "@/app/_components/icon";
-import { CODEX_RULES, CODEX_UPDATED, RULE_STATUS_CLASS } from "@/app/_lib/codex";
+import { CODEX_RULES, CODEX_UPDATED } from "@/app/_lib/codex";
 import { WriteToUs } from "../help/help-rows";
 import { OpenRuleAnchor } from "./open-rule-anchor";
 
@@ -18,12 +19,12 @@ export default async function CodexPage() {
   const liveCount = CODEX_RULES.filter((rule) => rule.status === "live").length;
   const updated = formatDate(locale, CODEX_UPDATED);
   return (
-    <div className="flex min-h-screen flex-col bg-ground">
+    <div className="flex min-h-screen flex-col bg-white">
       <SeoJsonLd path="/codex" />
       <SiteHeader currentPath="/codex" />
-      <main className="mx-auto flex w-full max-w-[760px] flex-col gap-9 px-4 py-9 sm:px-6 sm:py-14 [overflow-wrap:anywhere]">
+      <main className="mx-auto flex w-full max-w-[824px] flex-col gap-9 px-5 pt-8 pb-12 md:px-8 md:pt-[72px] md:pb-[88px] [overflow-wrap:anywhere]">
         <header className="space-y-3">
-          <h1 className="font-display text-[38px] leading-tight font-semibold sm:text-[56px]">{t.title}</h1>
+          <h1 className={pageHeading}>{t.title}</h1>
           <p className="text-lg text-muted">{t.lead}</p>
           <p className="text-muted"><strong className="text-ink">{format(t.summary, { live: liveCount })}</strong>{" "}{format(t.updated, { date: updated })}</p>
         </header>
@@ -40,9 +41,9 @@ export default async function CodexPage() {
                       <h2 className="text-lg font-semibold leading-snug">{detail.title}</h2>
                       <p className="text-[15px] text-muted">{detail.text}</p>
                     </div>
-                    <span className="flex max-w-[35%] shrink-0 flex-wrap items-center justify-end gap-1">
+                    <span className="flex shrink-0 items-center justify-end gap-2">
                       {rule.status === "live" ? <span className="text-evergreen"><Icon name="check" /><span className="sr-only">{codex.status.live}</span></span> :
-                        <span className={`rounded-full px-2 py-1 text-xs font-medium ${RULE_STATUS_CLASS[rule.status]}`}>{codex.status[rule.status]}</span>}
+                        <span className={"max-w-[96px] rounded-[14px] bg-alert-soft px-2 py-1 text-center text-xs font-medium text-ink sm:max-w-none"}>{codex.status[rule.status]}</span>}
                       <Icon name="chevron-down" className="details-chevron text-muted" />
                     </span>
                   </summary>

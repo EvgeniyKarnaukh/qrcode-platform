@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { seoMetadata, SeoJsonLd } from "@/app/_lib/seo";
 import { SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
+import { pageHeading } from "@/app/_components/chrome-classes";
 import { Icon } from "@/app/_components/icon";
 import { WriteToUs } from "../help/help-rows";
 import landing from "@/messages/landing";
@@ -21,12 +22,12 @@ export default async function FaqPage() {
     ? { ...t.groups, payments: { ...payments, items: [...payments.items, ...t.managedItems] } }
     : t.groups;
   return (
-    <div className="flex min-h-screen flex-col bg-ground">
+    <div className="flex min-h-screen flex-col bg-white">
       <SeoJsonLd path="/faq" />
       <SiteHeader />
-      <main className="mx-auto flex w-full max-w-[760px] flex-col gap-10 px-4 sm:px-6 py-12 sm:py-16 [overflow-wrap:anywhere]">
+      <main className="mx-auto flex w-full max-w-[824px] flex-col gap-10 px-5 pt-8 pb-12 md:px-8 md:pt-[72px] md:pb-[88px] [overflow-wrap:anywhere]">
         <header className="flex flex-col gap-4">
-          <h1 data-testid="faq-title" className="font-display text-[38px] leading-tight font-semibold sm:text-[56px]">{l.faqHeading}</h1>
+          <h1 data-testid="faq-title" className={pageHeading}>{l.faqHeading}</h1>
           <p className="text-lg text-ink-soft">{t.lead}</p>
         </header>
         {Object.entries(groups).map(([id, group]) => (

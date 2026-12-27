@@ -2,6 +2,7 @@ import { Children, isValidElement, type ReactNode } from "react";
 import { getMessages } from "@/modules/i18n/server";
 import support from "@/messages/support";
 import messages from "@/messages/support-email";
+import { pageHeading } from "./chrome-classes";
 import { Icon } from "./icon";
 import { site } from "../_lib/site";
 import { SupportEmail } from "./support-email";
@@ -18,21 +19,21 @@ export async function LegalPage({ title, updated, children }: { title: string; u
   const contents = headings.length >= 4 ? (
     <ul className="space-y-1">
       {headings.map(heading => <li key={heading.props.id}>
-        <a data-testid="legal-contents-link" href={`#${heading.props.id}`} className="flex min-h-11 items-center text-[15px] leading-snug text-evergreen-deep underline underline-offset-4">{heading.props.children}</a>
+        <a data-testid="legal-contents-link" href={`#${heading.props.id}`} className="flex min-h-11 items-center text-[15px] leading-snug text-ink-soft no-underline hover:text-evergreen hover:underline">{heading.props.children}</a>
       </li>)}
     </ul>
   ) : null;
   return (
-    <div className="flex min-h-screen flex-col bg-ground">
+    <div className="flex min-h-screen flex-col bg-white">
       <SiteHeader legal />
-      <main className={`mx-auto w-full px-4 py-9 sm:px-6 sm:py-14 [overflow-wrap:anywhere] ${contents ? "max-w-[1080px]" : "max-w-[760px]"}`}>
-        <h1 className="font-display text-[38px] leading-tight font-semibold sm:text-[56px]">{title}</h1>
+      <main className={`mx-auto w-full px-5 pt-8 pb-12 md:px-8 md:pt-[72px] md:pb-[88px] [overflow-wrap:anywhere] ${contents ? "max-w-[1200px] lg:px-[60px]" : "max-w-[824px]"}`}>
+        <h1 className={pageHeading}>{title}</h1>
         <p className="mt-3 text-sm text-muted">Last updated {updated}</p>
         <div className={`mt-8 grid min-w-0 gap-8 ${contents ? "lg:grid-cols-[260px_minmax(0,1fr)]" : ""}`}>
           {contents && <>
-            <details data-testid="legal-contents-mobile" className="public-details rounded-control border border-line px-4 lg:hidden">
+            <details data-testid="legal-contents-mobile" className="public-details border-y border-line lg:hidden">
               <summary data-testid="legal-contents-summary" className="flex min-h-14 cursor-pointer items-center justify-between gap-3 font-medium">
-                <span>{t.contents} ({headings.length})</span><Icon name="chevron-down" className="details-chevron text-muted" />
+                <span className="flex-1">{t.contents}</span><span className="text-[15px] font-normal text-muted">{headings.length}</span><Icon name="chevron-down" className="details-chevron text-muted" />
               </summary>
               <nav data-testid="legal-contents" aria-label={t.contents} className="pb-4">{contents}</nav>
             </details>

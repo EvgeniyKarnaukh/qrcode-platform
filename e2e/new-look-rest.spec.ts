@@ -66,8 +66,8 @@ test("Report: mouse, keyboard, returned values and errors; genuine report stored
     await page.keyboard.press("Enter");
     await expect(page.getByTestId("report-done")).toBeVisible();
     await captureC27(page, "report-done");
-    await page.goto("/report");
-    await code.fill(slug);
+    await page.goto(`/report?code=${slug}`);
+    await expect(code).toHaveValue(slug);
     await submit.click();
     await expect(page.getByTestId("report-done")).toBeVisible();
     const stored = await db.from("abuse_reports").select("category,details,reporter_email").eq("code_id", codeId);
@@ -90,6 +90,10 @@ test.describe("No JavaScript", () => {
     const { db, slug, codeId, owner } = await fixture();
     try {
       await page.goto("/report");
+      await page.getByTestId("report-code").fill("bad link!");
+      await page.getByTestId("report-submit").click();
+      await expect(page.getByTestId("report-error")).toBeVisible();
+      await expect(page.getByTestId("report-code")).toHaveValue("bad link!");
       await page.getByTestId("report-code").fill(slug);
       await page.getByTestId("report-submit").click();
       await expect(page.getByTestId("report-done")).toBeVisible();

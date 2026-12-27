@@ -4,6 +4,7 @@ import { getHref, getMessages } from "@/modules/i18n/server";
 import messages from "@/messages/support";
 import chrome from "@/messages/site-chrome";
 import { SupportEmail } from "@/app/_components/support-email";
+import { pageHeading } from "@/app/_components/chrome-classes";
 import { Icon, type IconName } from "@/app/_components/icon";
 import { SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
 
@@ -19,21 +20,21 @@ export default async function SupportPage() {
     { href: to("/help"), icon: "book", title: c.footer.help },
   ];
   return (
-    <div className="flex min-h-screen flex-col bg-ground">
+    <div className="flex min-h-screen flex-col bg-white">
       <SeoJsonLd path="/support" />
       <SiteHeader />
-      <main className="mx-auto flex w-full max-w-[680px] flex-col gap-7 px-4 py-9 sm:px-6 sm:py-14 [overflow-wrap:anywhere]">
+      <main className="mx-auto flex w-full max-w-[744px] flex-col gap-7 px-5 pt-8 pb-12 md:px-8 md:pt-[72px] md:pb-[88px] [overflow-wrap:anywhere]">
         <header className="space-y-3">
-          <h1 className="font-display text-[38px] leading-tight font-semibold sm:text-[56px]">{t.title}</h1>
+          <h1 className={pageHeading}>{t.title}</h1>
           <p className="text-lg text-muted">{t.lead}</p>
         </header>
-        <section id="write" className="flex flex-col gap-3 rounded-[20px] bg-evergreen-soft p-5 sm:p-7">
+        <section id="write" className="flex flex-col gap-3 rounded-[20px] bg-evergreen-soft p-5 sm:p-7 max-sm:[&_button]:w-full">
           <h2 className="font-display text-[26px] font-semibold">{t.write.title}</h2>
           <p className="text-[17px] text-ink">{t.write.text}</p>
           <SupportEmail testId="write-email" label={t.write.button} subject={t.write.subject} primary />
         </section>
-        <Link data-testid="support-report" href={to("/report")} className="flex min-h-16 items-center gap-3 border-b border-line py-3 text-ink no-underline hover:text-evergreen">
-          <Icon name="flag" className="text-alert" />
+        <Link data-testid="support-report" href={to("/report")} className="flex min-h-[72px] items-center gap-3 rounded-2xl border border-line px-4 py-3 text-ink no-underline hover:text-evergreen">
+          <Icon name="flag" className="text-evergreen" />
           <span className="min-w-0 flex-1"><span className="block font-medium">{t.report.title}</span><span className="block text-[15px] text-muted">{t.report.text}</span></span>
           <Icon name="chevron-right" className="text-muted" />
         </Link>

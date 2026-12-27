@@ -5,6 +5,7 @@ import { format, formatNumber } from "@/modules/i18n";
 import { getHref, getLocale, getMessages } from "@/modules/i18n/server";
 import messages from "@/messages/api";
 import { buttonPrimary, SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
+import { pageHeading } from "@/app/_components/chrome-classes";
 import { Icon } from "@/app/_components/icon";
 import { CopySample } from "./copy-sample";
 import { ErrorTable } from "./error-table";
@@ -42,15 +43,15 @@ export default async function DevelopersPage() {
   ];
   const labels = { copy: dashboard.copy, copied: dashboard.copied };
   return (
-    <div className="flex min-h-screen flex-col bg-ground">
+    <div className="flex min-h-screen flex-col bg-white">
       <SeoJsonLd path="/developers" />
       <SiteHeader />
-      <main className="mx-auto w-full max-w-[1080px] px-4 py-9 sm:px-6 sm:py-14 [overflow-wrap:anywhere]">
+      <main className="mx-auto w-full max-w-[1200px] px-5 pt-8 pb-12 md:px-8 md:pt-[72px] md:pb-[88px] lg:px-[60px] [overflow-wrap:anywhere]">
         <header className="mb-9 max-w-[760px] space-y-4">
-          <h1 className="font-display text-[38px] leading-tight font-semibold sm:text-[56px]">{t.title}</h1>
+          <h1 className={pageHeading}>{t.title}</h1>
           <p className="text-lg text-muted">{t.lead}</p>
           <div className="flex flex-wrap items-center gap-4">
-            <Link href={to("/pricing#subs")} className={buttonPrimary}>{t.cta}</Link>
+            <Link href={to("/pricing#subs")} className={`${buttonPrimary} w-full sm:w-auto`}>{t.cta}</Link>
             <a href="/api/v1/openapi.json" className="flex min-h-11 items-center gap-2 text-evergreen underline underline-offset-4">{t.openapi}<Icon name="send" /></a>
           </div>
         </header>
