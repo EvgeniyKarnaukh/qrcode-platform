@@ -1,0 +1,429 @@
+{
+ "_note": "messages/<namespace>/<language>.ts. Keys that exist are replaced, the others are new. packs.packs.points becomes this list of three.",
+ "login": {
+  "en": {
+   "title": "Sign in",
+   "intro": "No password. We email you a link.",
+   "form": {
+    "help": "Use the email you paid with.",
+    "submit": "Email me a link",
+    "sentBody": "We sent a link to {email}.",
+    "sentNote": "Open it on this device. It works once, for one hour.",
+    "otherEmail": "Use another email"
+   }
+  },
+  "uk": {
+   "title": "Увійти",
+   "intro": "Без пароля. Ми надішлемо вам посилання.",
+   "form": {
+    "help": "Вкажіть email, з яким ви платили.",
+    "submit": "Надіслати посилання",
+    "sentBody": "Ми надіслали посилання на {email}.",
+    "sentNote": "Відкрийте його на цьому пристрої. Воно працює один раз, протягом години.",
+    "otherEmail": "Вказати інший email"
+   }
+  },
+  "de": {
+   "title": "Anmelden",
+   "intro": "Ohne Passwort. Wir senden Ihnen einen Link per E-Mail.",
+   "form": {
+    "help": "Verwenden Sie die E-Mail-Adresse, mit der Sie bezahlt haben.",
+    "submit": "Link per E-Mail senden",
+    "sentBody": "Wir haben einen Link an {email} gesendet.",
+    "sentNote": "Öffnen Sie ihn auf diesem Gerät. Er funktioniert einmal und eine Stunde lang.",
+    "otherEmail": "Andere E-Mail-Adresse verwenden"
+   }
+  },
+  "es": {
+   "title": "Iniciar sesión",
+   "intro": "Sin contraseña. Le enviamos un enlace por correo.",
+   "form": {
+    "help": "Use el correo con el que pagó.",
+    "submit": "Enviarme un enlace",
+    "sentBody": "Hemos enviado un enlace a {email}.",
+    "sentNote": "Ábralo en este dispositivo. Funciona una sola vez, durante una hora.",
+    "otherEmail": "Usar otro correo"
+   }
+  },
+  "fr": {
+   "title": "Connexion",
+   "intro": "Sans mot de passe. Nous vous envoyons un lien par e-mail.",
+   "form": {
+    "help": "Utilisez l’adresse e-mail avec laquelle vous avez payé.",
+    "submit": "Recevoir un lien",
+    "sentBody": "Nous avons envoyé un lien à {email}.",
+    "sentNote": "Ouvrez-le sur cet appareil. Il fonctionne une seule fois, pendant une heure.",
+    "otherEmail": "Utiliser une autre adresse"
+   }
+  },
+  "it": {
+   "title": "Accedi",
+   "intro": "Senza password. Ti inviamo un link per email.",
+   "form": {
+    "help": "Usa l’email con cui hai pagato.",
+    "submit": "Inviami un link",
+    "sentBody": "Abbiamo inviato un link a {email}.",
+    "sentNote": "Aprilo su questo dispositivo. Funziona una sola volta, per un’ora.",
+    "otherEmail": "Usa un’altra email"
+   }
+  },
+  "pt": {
+   "title": "Iniciar sessão",
+   "intro": "Sem palavra-passe. Enviamos-lhe um link por email.",
+   "form": {
+    "help": "Use o email com que pagou.",
+    "submit": "Enviar-me um link",
+    "sentBody": "Enviámos um link para {email}.",
+    "sentNote": "Abra-o neste dispositivo. Funciona uma única vez, durante uma hora.",
+    "otherEmail": "Usar outro email"
+   }
+  },
+  "nl": {
+   "title": "Inloggen",
+   "intro": "Zonder wachtwoord. We mailen je een link.",
+   "form": {
+    "help": "Gebruik het e-mailadres waarmee je hebt betaald.",
+    "submit": "Mail mij een link",
+    "sentBody": "We hebben een link gestuurd naar {email}.",
+    "sentNote": "Open hem op dit apparaat. Hij werkt één keer, een uur lang.",
+    "otherEmail": "Ander e-mailadres gebruiken"
+   }
+  },
+  "pl": {
+   "title": "Zaloguj się",
+   "intro": "Bez hasła. Wyślemy ci link e-mailem.",
+   "form": {
+    "help": "Użyj adresu e-mail podanego przy płatności.",
+    "submit": "Wyślij mi link",
+    "sentBody": "Link został wysłany na adres {email}.",
+    "sentNote": "Otwórz go na tym urządzeniu. Działa raz, przez godzinę.",
+    "otherEmail": "Użyj innego adresu e-mail"
+   }
+  },
+  "tr": {
+   "title": "Giriş yapın",
+   "intro": "Şifre yok. Size e-postayla bir bağlantı göndeririz.",
+   "form": {
+    "help": "Ödeme yaptığınız e-posta adresini kullanın.",
+    "submit": "Bana bağlantı gönder",
+    "sentBody": "{email} adresine bir bağlantı gönderdik.",
+    "sentNote": "Bu cihazda açın. Bir kez ve bir saat boyunca çalışır.",
+    "otherEmail": "Başka bir e-posta kullan"
+   }
+  }
+ },
+ "site": {
+  "en": {
+   "create": {
+    "lead": "No subscription. It never expires.",
+    "editTitle": "Change the link after printing",
+    "editText": "As often as you like",
+    "downloadTitle": "Download right after payment",
+    "downloadText": "PNG, SVG and PDF for print",
+    "worksTitle": "It never stops working",
+    "moreCodes": "Need more codes?",
+    "moreCodesText": "10 for {price10}, 50 for {price50}"
+   },
+   "formUi": {
+    "nameShort": "Name",
+    "optional": "Optional",
+    "oneTime": "One payment, VAT included."
+   }
+  },
+  "uk": {
+   "create": {
+    "lead": "Без підписки. Він діє безстроково.",
+    "editTitle": "Змінюйте посилання після друку",
+    "editText": "Скільки завгодно разів",
+    "downloadTitle": "Завантажуйте одразу після оплати",
+    "downloadText": "PNG, SVG і PDF для друку",
+    "worksTitle": "Він ніколи не перестане працювати",
+    "moreCodes": "Потрібно більше кодів?",
+    "moreCodesText": "10 за {price10}, 50 за {price50}"
+   },
+   "formUi": {
+    "nameShort": "Назва",
+    "optional": "Необов’язково",
+    "oneTime": "Одна оплата, ПДВ включено."
+   }
+  },
+  "de": {
+   "create": {
+    "lead": "Kein Abo. Er läuft nie ab.",
+    "editTitle": "Link nach dem Druck ändern",
+    "editText": "So oft Sie möchten",
+    "downloadTitle": "Direkt nach der Zahlung herunterladen",
+    "downloadText": "PNG, SVG und PDF für den Druck",
+    "worksTitle": "Er hört nie auf zu funktionieren",
+    "moreCodes": "Brauchen Sie mehr Codes?",
+    "moreCodesText": "10 für {price10}, 50 für {price50}"
+   },
+   "formUi": {
+    "nameShort": "Name",
+    "optional": "Optional",
+    "oneTime": "Eine Zahlung, inkl. MwSt."
+   }
+  },
+  "es": {
+   "create": {
+    "lead": "Sin suscripción. No caduca nunca.",
+    "editTitle": "Cambie el enlace después de imprimir",
+    "editText": "Tantas veces como quiera",
+    "downloadTitle": "Descárguelo justo después de pagar",
+    "downloadText": "PNG, SVG y PDF para imprimir",
+    "worksTitle": "Nunca deja de funcionar",
+    "moreCodes": "¿Necesita más códigos?",
+    "moreCodesText": "10 por {price10}, 50 por {price50}"
+   },
+   "formUi": {
+    "nameShort": "Nombre",
+    "optional": "Opcional",
+    "oneTime": "Un solo pago, IVA incluido."
+   }
+  },
+  "fr": {
+   "create": {
+    "lead": "Sans abonnement. Il n’expire jamais.",
+    "editTitle": "Changez le lien après l’impression",
+    "editText": "Aussi souvent que vous le souhaitez",
+    "downloadTitle": "Téléchargez dès le paiement",
+    "downloadText": "PNG, SVG et PDF pour l’impression",
+    "worksTitle": "Il ne cesse jamais de fonctionner",
+    "moreCodes": "Besoin de plus de codes ?",
+    "moreCodesText": "10 pour {price10}, 50 pour {price50}"
+   },
+   "formUi": {
+    "nameShort": "Nom",
+    "optional": "Facultatif",
+    "oneTime": "Un seul paiement, TVA incluse."
+   }
+  },
+  "it": {
+   "create": {
+    "lead": "Nessun abbonamento. Non scade mai.",
+    "editTitle": "Cambia il link dopo la stampa",
+    "editText": "Tutte le volte che vuoi",
+    "downloadTitle": "Scarica subito dopo il pagamento",
+    "downloadText": "PNG, SVG e PDF per la stampa",
+    "worksTitle": "Non smette mai di funzionare",
+    "moreCodes": "Ti servono più codici?",
+    "moreCodesText": "10 per {price10}, 50 per {price50}"
+   },
+   "formUi": {
+    "nameShort": "Nome",
+    "optional": "Facoltativo",
+    "oneTime": "Un solo pagamento, IVA inclusa."
+   }
+  },
+  "pt": {
+   "create": {
+    "lead": "Sem subscrição. Nunca expira.",
+    "editTitle": "Altere o link depois de imprimir",
+    "editText": "As vezes que quiser",
+    "downloadTitle": "Descarregue logo após o pagamento",
+    "downloadText": "PNG, SVG e PDF para impressão",
+    "worksTitle": "Nunca deixa de funcionar",
+    "moreCodes": "Precisa de mais códigos?",
+    "moreCodesText": "10 por {price10}, 50 por {price50}"
+   },
+   "formUi": {
+    "nameShort": "Nome",
+    "optional": "Opcional",
+    "oneTime": "Um só pagamento, IVA incluído."
+   }
+  },
+  "nl": {
+   "create": {
+    "lead": "Geen abonnement. Hij verloopt nooit.",
+    "editTitle": "Wijzig de link na het drukken",
+    "editText": "Zo vaak je wilt",
+    "downloadTitle": "Download direct na betaling",
+    "downloadText": "PNG, SVG en PDF voor drukwerk",
+    "worksTitle": "Hij stopt nooit met werken",
+    "moreCodes": "Meer codes nodig?",
+    "moreCodesText": "10 voor {price10}, 50 voor {price50}"
+   },
+   "formUi": {
+    "nameShort": "Naam",
+    "optional": "Optioneel",
+    "oneTime": "Eén betaling, inclusief btw."
+   }
+  },
+  "pl": {
+   "create": {
+    "lead": "Bez abonamentu. Nigdy nie wygasa.",
+    "editTitle": "Zmieniaj link po wydruku",
+    "editText": "Tak często, jak chcesz",
+    "downloadTitle": "Pobierz od razu po płatności",
+    "downloadText": "PNG, SVG i PDF do druku",
+    "worksTitle": "Nigdy nie przestaje działać",
+    "moreCodes": "Potrzebujesz więcej kodów?",
+    "moreCodesText": "10 za {price10}, 50 za {price50}"
+   },
+   "formUi": {
+    "nameShort": "Nazwa",
+    "optional": "Opcjonalnie",
+    "oneTime": "Jedna płatność, z VAT."
+   }
+  },
+  "tr": {
+   "create": {
+    "lead": "Abonelik yok. Süresi hiç dolmaz.",
+    "editTitle": "Baskıdan sonra bağlantıyı değiştirin",
+    "editText": "İstediğiniz sıklıkta",
+    "downloadTitle": "Ödemeden hemen sonra indirin",
+    "downloadText": "Baskı için PNG, SVG ve PDF",
+    "worksTitle": "Çalışmayı asla bırakmaz",
+    "moreCodes": "Daha çok kod mu gerekiyor?",
+    "moreCodesText": "{price10} karşılığında 10, {price50} karşılığında 50"
+   },
+   "formUi": {
+    "nameShort": "Ad",
+    "optional": "İsteğe bağlı",
+    "oneTime": "Tek ödeme, KDV dahil."
+   }
+  }
+ },
+ "packs": {
+  "en": {
+   "packs": {
+    "title": "Buy codes in a pack",
+    "lead": "Pay once. Make each code when you need it.",
+    "codeNote": "{perCode} each, save {percent}%",
+    "points": [
+     "Unused codes never expire",
+     "Change any link after printing",
+     "Make many at once from a list or a CSV file"
+    ],
+    "payFor": "Pay {price} for {count} codes",
+    "needOne": "I need one code, {price}"
+   }
+  },
+  "uk": {
+   "packs": {
+    "title": "Купіть пакет кодів",
+    "lead": "Заплатіть один раз. Створюйте коди, коли потрібно.",
+    "codeNote": "{perCode} за код, економія {percent}%",
+    "points": [
+     "Невикористані коди діють безстроково",
+     "Змінюйте будь-яке посилання після друку",
+     "Створюйте багато кодів одразу зі списку або файлу CSV"
+    ],
+    "payFor": "Сплатити {price} за {count} кодів",
+    "needOne": "Мені потрібен один код, {price}"
+   }
+  },
+  "de": {
+   "packs": {
+    "title": "Codes im Paket kaufen",
+    "lead": "Einmal zahlen. Jeden Code dann erstellen, wenn Sie ihn brauchen.",
+    "codeNote": "{perCode} pro Code, {percent} % sparen",
+    "points": [
+     "Ungenutzte Codes verfallen nie",
+     "Jeden Link nach dem Druck ändern",
+     "Viele auf einmal aus einer Liste oder CSV-Datei erstellen"
+    ],
+    "payFor": "{price} für {count} Codes bezahlen",
+    "needOne": "Ich brauche nur einen Code, {price}"
+   }
+  },
+  "es": {
+   "packs": {
+    "title": "Compre un paquete de códigos",
+    "lead": "Pague una vez. Cree cada código cuando lo necesite.",
+    "codeNote": "{perCode} por código, ahorre un {percent} %",
+    "points": [
+     "Los códigos sin usar no caducan nunca",
+     "Cambie cualquier enlace después de imprimir",
+     "Cree muchos a la vez desde una lista o un archivo CSV"
+    ],
+    "payFor": "Pagar {price} por {count} códigos",
+    "needOne": "Necesito un solo código, {price}"
+   }
+  },
+  "fr": {
+   "packs": {
+    "title": "Achetez un pack de codes",
+    "lead": "Payez une fois. Créez chaque code quand vous en avez besoin.",
+    "codeNote": "{perCode} par code, {percent} % d’économie",
+    "points": [
+     "Les codes non utilisés n’expirent jamais",
+     "Changez n’importe quel lien après l’impression",
+     "Créez-en beaucoup à la fois à partir d’une liste ou d’un fichier CSV"
+    ],
+    "payFor": "Payer {price} pour {count} codes",
+    "needOne": "Il me faut un seul code, {price}"
+   }
+  },
+  "it": {
+   "packs": {
+    "title": "Compra un pacchetto di codici",
+    "lead": "Paga una volta. Crea ogni codice quando ti serve.",
+    "codeNote": "{perCode} per codice, risparmi il {percent}%",
+    "points": [
+     "I codici non usati non scadono mai",
+     "Cambia qualsiasi link dopo la stampa",
+     "Creane tanti insieme da un elenco o da un file CSV"
+    ],
+    "payFor": "Paga {price} per {count} codici",
+    "needOne": "Mi serve un solo codice, {price}"
+   }
+  },
+  "pt": {
+   "packs": {
+    "title": "Compre um pacote de códigos",
+    "lead": "Pague uma vez. Crie cada código quando precisar.",
+    "codeNote": "{perCode} por código, poupe {percent}%",
+    "points": [
+     "Os códigos por usar nunca expiram",
+     "Altere qualquer link depois de imprimir",
+     "Crie muitos de uma vez a partir de uma lista ou de um ficheiro CSV"
+    ],
+    "payFor": "Pagar {price} por {count} códigos",
+    "needOne": "Preciso de um só código, {price}"
+   }
+  },
+  "nl": {
+   "packs": {
+    "title": "Koop een pakket codes",
+    "lead": "Betaal één keer. Maak elke code wanneer je hem nodig hebt.",
+    "codeNote": "{perCode} per code, bespaar {percent}%",
+    "points": [
+     "Ongebruikte codes verlopen nooit",
+     "Wijzig elke link na het drukken",
+     "Maak er veel tegelijk vanuit een lijst of CSV-bestand"
+    ],
+    "payFor": "Betaal {price} voor {count} codes",
+    "needOne": "Ik heb één code nodig, {price}"
+   }
+  },
+  "pl": {
+   "packs": {
+    "title": "Kup pakiet kodów",
+    "lead": "Zapłać raz. Twórz kody wtedy, gdy ich potrzebujesz.",
+    "codeNote": "{perCode} za kod, oszczędzasz {percent}%",
+    "points": [
+     "Niewykorzystane kody nigdy nie wygasają",
+     "Zmieniaj każdy link po wydruku",
+     "Twórz wiele naraz z listy lub pliku CSV"
+    ],
+    "payFor": "Zapłać {price} za {count} kodów",
+    "needOne": "Potrzebuję jednego kodu, {price}"
+   }
+  },
+  "tr": {
+   "packs": {
+    "title": "Paket halinde kod satın alın",
+    "lead": "Bir kez ödeyin. Her kodu ihtiyacınız olduğunda oluşturun.",
+    "codeNote": "Kod başına {perCode}, %{percent} tasarruf",
+    "points": [
+     "Kullanılmayan kodların süresi hiç dolmaz",
+     "Baskıdan sonra her bağlantıyı değiştirin",
+     "Bir listeden veya CSV dosyasından aynı anda birçok kod oluşturun"
+    ],
+    "payFor": "{count} kod için {price} öde",
+    "needOne": "Bana tek kod yeter, {price}"
+   }
+  }
+ }
+}

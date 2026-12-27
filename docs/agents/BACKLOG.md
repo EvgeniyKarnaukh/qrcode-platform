@@ -44,6 +44,9 @@ How to read it:
 | C-24 | New look of the public pages: header, menu, footer, cookies, generator, home (approved 27 Dec) | codex | ready | C-31 | 29 Dec | |
 | C-32 | New look: Prices (approved 27 Dec) | codex | queued | C-24 | 30 Dec | |
 | C-33 | New look: Help (approved 27 Dec) | codex | queued | C-32 | 31 Dec | |
+| C-34 | New look: sign in, create a code, packs (approved 27 Dec) | codex | queued | C-33 | after C-33 | |
+| C-35 | New look: the 17 pages for search engines (approved 27 Dec) | codex | queued | C-34 | after C-34 | |
+| C-36 | New look: support, report, questions, 10 rules, API, legal pages, not found (approved 27 Dec) | codex | queued | C-35 | after C-35 | |
 | C-25 | New look: Clients and Own domain | codex | done | C-23 | 27 Dec | #97 |
 | C-26 | New look: Brand kits and API | codex | done | C-25 | 28 Dec | #98 |
 | C-30 | New look: My codes, the page of one code and the account menu (mockup approved by the founder 26 Dec) | codex | done | C-26 | 28 Dec | #100 |
@@ -589,7 +592,13 @@ How to read it:
 - **Owner:** codex · **Status:** C-24 ready (27 Dec); C-32 and C-33 queued, one card at a time, in this order. **Approved by:** Yevhen, 27 Dec, after seeing the mockups. This replaces the older card "compact style on every public page".
 - **Specification:** `docs/agents/specs/C-24/README.md` first, then `home.md` (C-24), `pricing.md` (C-32), `help.md` (C-33) with their texts. Each has the sections "Files" and "Tests".
 - **Acceptance criteria:** the rules in the README and the tests of the card; Lighthouse mobile 0.95 or higher on the five pages in CI with no lower threshold; pictures of every state attached; Claude compares them with the mockup and may push small look fixes.
-- The other public pages (create, packs, login, support, FAQ, report, developers, the generator and use-case pages below the generator) have no mockup yet. They change only as `home.md`, section 6, says.
+- The other public pages change only as `home.md`, section 6, says. Their new look is C-34 to C-36.
+
+### C-34, C-35, C-36 · New look of all other public pages
+- **Owner:** codex · **Status:** queued, one card at a time, in this order, after C-33. **Approved by:** Yevhen, 27 Dec, after seeing the mockups of all pages.
+- **Specification:** `docs/agents/specs/C-34/README.md` first (it builds on `C-24/README.md`), then `buy.md` (C-34), `landing.md` (C-35), `rest.md` (C-36) with their texts. Each has the sections "Files" and "Tests".
+- **Acceptance criteria:** as for C-24, C-32 and C-33. C-34 carries the purchase: every old check of buying, credits and consent stays.
+- **Phrase in the terms** (`rest.md`, section 6): waits for the founder. Leave the terms as they are until this line says "approved".
 
 ### C-20 · Second reading of fr, it, pt, nl, pl, tr texts for meaning errors
 - **Owner:** codex · **Status:** done (#87) · **Due:** 29 Dec
