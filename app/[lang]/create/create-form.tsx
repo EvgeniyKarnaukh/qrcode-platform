@@ -14,7 +14,7 @@ import { CodeStylePanel } from "@/app/_components/style/code-style-panel";
 import { ScanCheckNote, StyledPicture, useScanCheck } from "@/app/_components/style/styled-code";
 import { Sheet } from "@/app/_components/account/sheet";
 import { Turtle } from "@/app/_components/turtle";
-import { createMatrix, DEFAULT_STYLE, isDefaultStyle, presetOf, styleEcc } from "@/modules/qr-render";
+import { createMatrix, DEFAULT_STYLE, isDefaultStyle, presetOf, renderStyledSvg, styleEcc } from "@/modules/qr-render";
 import type { CodeStyleMessages } from "@/messages/code-style";
 import type { GeneratorMessages } from "@/messages/generator";
 import { EMPTY_INPUT, getOutcome, KINDS, type GeneratorInput, type Kind } from "@/app/_components/generator/kinds";
@@ -91,6 +91,11 @@ function Fields({
   }, [kind, kindsOpen]);
   const ecc = styleEcc(style, "Q");
   const matrix = useMemo(() => createMatrix(sampleText, ecc), [sampleText, ecc]);
+  const plain = isDefaultStyle(style);
+  // Like the free generator's first shell, this is a fixed sample from our
+  // server, never visitor content. Inline it so it needs no image decode;
+  // user-controlled designs stay in image elements.
+  const plainSvg = useMemo(() => plain ? renderStyledSvg(matrix, DEFAULT_STYLE, { pixelWidth: 640 }) : "", [matrix, plain]);
   const scan = useScanCheck(matrix, style, sampleText);
   const preset = presetOf(style);
   const row = "flex min-h-[54px] w-full cursor-pointer items-center gap-3 px-4 py-2 text-left text-[17px] font-medium";
@@ -192,7 +197,11 @@ function Fields({
       </div>
       <div className="mx-auto flex w-full min-w-0 flex-col items-center gap-2 lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:self-center">
         <div className="w-full max-w-[260px] lg:max-w-[400px]">
-          <Turtle><StyledPicture matrix={matrix} style={style} label={styleMessages.previewLabel} /></Turtle>
+          <Turtle>
+            {plain ? <div role="img" aria-label={styleMessages.previewLabel}
+              dangerouslySetInnerHTML={{ __html: plainSvg }} className="[&>svg]:block [&>svg]:h-auto [&>svg]:w-full" />
+              : <StyledPicture matrix={matrix} style={style} label={styleMessages.previewLabel} />}
+          </Turtle>
         </div>
         {!noScript && <ScanCheckNote state={scan} t={styleMessages} />}
         <p className="text-center text-sm text-muted">{styleMessages.sampleNote}</p>
@@ -238,7 +247,7 @@ function Fields({
           {sheetOpen && <StyledPicture matrix={matrix} style={style} label={styleMessages.previewLabel} maxWidth={140} />}
           {sheetOpen && <ScanCheckNote state={scan} t={styleMessages} />}
         </div>
-        <CodeStylePanel compact pictures={sheetOpen} style={style} onChange={setStyle} t={styleMessages} />
+        {sheetOpen && <CodeStylePanel compact style={style} onChange={setStyle} t={styleMessages} />}
         <button type="button" className={accountQuiet} data-testid="create-design-close" onClick={() => setSheetOpen(false)}>{labels.close}</button>
       </Sheet>}
     </form>
