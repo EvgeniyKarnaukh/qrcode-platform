@@ -259,6 +259,10 @@ const fr = {
     title: "Administration des QR codes : factures",
     description: "Liste des factures réservée à l’administration.",
   },
+  "/admin/invoices/new": {
+    title: "QR code admin new invoice",
+    description: "Restricted administrative form for issuing a new bank transfer invoice.",
+  },
   "/admin/invoices/[id]": {
     title: "Administration des QR codes : détail d’une facture",
     description: "Détail d’une facture réservé à l’administration.",

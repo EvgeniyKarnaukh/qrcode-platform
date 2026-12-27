@@ -259,6 +259,10 @@ const tr = {
     title: "QR kod yönetimi: faturalar",
     description: "Faturaların yalnızca yöneticilere açık listesi.",
   },
+  "/admin/invoices/new": {
+    title: "QR code admin new invoice",
+    description: "Restricted administrative form for issuing a new bank transfer invoice.",
+  },
   "/admin/invoices/[id]": {
     title: "QR kod yönetimi: fatura ayrıntıları",
     description: "Tek bir faturanın yalnızca yöneticilere açık görünümü.",

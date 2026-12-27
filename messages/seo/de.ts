@@ -259,6 +259,10 @@ const de = {
     title: "QR-Code-Verwaltung: Rechnungen",
     description: "Geschützte Verwaltungsübersicht über Rechnungen für Banküberweisungen.",
   },
+  "/admin/invoices/new": {
+    title: "QR code admin new invoice",
+    description: "Restricted administrative form for issuing a new bank transfer invoice.",
+  },
   "/admin/invoices/[id]": {
     title: "QR-Code-Verwaltung: Rechnungsdetails",
     description: "Geschützte Verwaltungsansicht einer Rechnung.",

@@ -20,9 +20,8 @@ async function balance(email: string): Promise<number> {
 
 async function issueInvoice(page: Page, buyer: string) {
   await page.goto("/admin/invoices");
-  // The form is already open while there are no invoices.
   await expect(page.getByTestId("invoice-new")).toBeVisible();
-  if (!(await page.getByTestId("invoice-form").isVisible())) await page.getByTestId("invoice-new").click();
+  await page.getByTestId("invoice-new").click();
   for (const [name, value] of Object.entries({
     name: "Example County Council",
     email: buyer,
@@ -64,6 +63,7 @@ test("bank transfer invoice: issue, mark paid once, credits and receipt for the 
   const stale = await context.newPage();
   await stale.goto(`/admin/invoices/${id}`);
   for (const tab of [page, stale]) {
+    await tab.getByTestId("invoice-pay-open").click();
     const form = tab.getByTestId("invoice-pay-form");
     await form.locator('[name="bankReference"]').fill("SEPA 778");
     await form.locator('[name="confirm"]').check();
@@ -97,8 +97,10 @@ test("a canceled invoice cannot be paid", async ({ page, context }, info) => {
   await signInBuyer(context, admin);
   expect((await db().from("admin_members").insert({ user_id: await userId(admin) })).error).toBeNull();
   const id = await issueInvoice(page, uniqueEmail("invoice-never"));
+  await page.getByTestId("invoice-options").click();
+  await page.getByTestId("invoice-cancel-open").click();
   await page.getByTestId("invoice-cancel-form").locator('[name="note"]').fill("Wrong amount");
-  await page.getByTestId("invoice-cancel-form").getByRole("button").click();
+  await page.getByTestId("invoice-cancel-form").getByTestId("admin-action-confirm").click();
   await expect(page.getByTestId("invoice-notice")).toHaveAttribute("data-notice", "canceled");
   await expect(page.getByTestId("invoice-pay-form")).toHaveCount(0);
   // The issued VAT invoice is taken back by a credit note with its own number.
@@ -172,11 +174,12 @@ test("a refund removes unused credits and stops only the codes of that invoice",
   expect(await balance(admin)).toBe(1);
 
   await page.goto(`/admin/invoices/${orders[1]}`);
+  await page.getByTestId("invoice-options").click();
+  await page.getByTestId("invoice-refund-open").click();
   const refund = page.getByTestId("invoice-refund");
-  await refund.locator("summary").click();
   await refund.locator('[name="note"]').fill("Returned 23 Dec");
   await refund.locator('[name="confirm"]').check();
-  await refund.getByRole("button").click();
+  await refund.getByTestId("admin-action-confirm").click();
   await expect(page.getByTestId("invoice-notice")).toHaveAttribute("data-notice", "refunded");
   await expect(page.getByTestId("invoice-history")).toContainText("Returned 23 Dec");
   await expect(page.getByTestId("credit-note-document")).toContainText(/TEST-CN-\d{4}-\d{6}/);

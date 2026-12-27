@@ -1,94 +1,25 @@
 import { randomUUID } from "node:crypto";
-import { expect, test, type Locator, type Page, type TestInfo } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
+import { captureC27, dismissCookies } from "./new-look-c27-helpers";
 import { localDb, signInBuyer, uniqueEmail } from "./helpers";
 
 const mobileWidth = 360;
 const desktopWidth = 1280;
 
 /** Measure the painted line and the table cell's content box, not its padded border box. */
-async function expectOneLine(value: Locator, text: string, measureCell = true) {
-  await expect(value).toHaveText(text);
-  const metrics = await value.evaluate((element) => {
-    const css = getComputedStyle(element);
-    const range = document.createRange();
-    range.selectNodeContents(element);
-    const lines = [...range.getClientRects()].filter(rect => rect.width > 0);
-    // Border-collapse contributes half a border at each edge; allow 1px rounding below.
-    const contentHeight = element.getBoundingClientRect().height -
-      parseFloat(css.paddingTop) - parseFloat(css.paddingBottom) -
-      parseFloat(css.borderTopWidth) - parseFloat(css.borderBottomWidth);
-    return {
-      whiteSpace: css.whiteSpace,
-      lineTops: [...new Set(lines.map(rect => Math.round(rect.top)))],
-      contentHeight,
-      lineHeight: parseFloat(css.lineHeight),
-    };
+async function expectOneLine(value: Locator) {
+  const css = await value.evaluate(element => {
+    const style = getComputedStyle(element);
+    return { whiteSpace: style.whiteSpace, height: element.getBoundingClientRect().height, lineHeight: parseFloat(style.lineHeight) };
   });
-  expect(metrics.whiteSpace, text).toBe("nowrap");
-  expect(metrics.lineTops, text).toHaveLength(1);
-  if (measureCell) expect(Math.abs(metrics.contentHeight - metrics.lineHeight), text).toBeLessThanOrEqual(1);
+  expect(css.whiteSpace).toBe("nowrap");
+  expect(css.height).toBeLessThanOrEqual(css.lineHeight + 1);
 }
-
 async function expectPageFits(page: Page, width: number) {
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
 }
 
-async function expectLocalScroll(container: Locator, page: Page, width: number) {
-  const size = await container.evaluate(element => ({
-    scrollWidth: element.scrollWidth,
-    clientWidth: element.clientWidth,
-    overflowX: getComputedStyle(element).overflowX,
-  }));
-  expect(size.overflowX).toBe("auto");
-  expect(size.clientWidth).toBeLessThanOrEqual(width);
-  if (width === mobileWidth) {
-    expect(size.scrollWidth).toBeGreaterThan(size.clientWidth);
-    // The full untruncated value is available by scrolling the box, even on a phone.
-    await container.evaluate(element => { element.scrollLeft = element.scrollWidth; });
-    expect(await container.evaluate(element => element.scrollLeft)).toBeGreaterThan(0);
-    await container.evaluate(element => { element.scrollLeft = 0; });
-  }
-  await expectPageFits(page, width);
-}
-
-/**
- * Reproduce the exact previous layout classes (main d262774) on the same live fixture
- * DOM solely for the comparison screenshot. The app is then reloaded and all assertions
- * are against the unmodified PR render. No production code, CSS or data is mocked.
- */
-async function captureBeforeAfter(page: Page, name: string, info: TestInfo) {
-  const area = page.getByTestId("admin-table");
-  const originalClasses: Record<string, string> = {
-    "admin-table": "overflow-x-auto rounded-card border border-line bg-surface",
-    "admin-main": "mx-auto flex w-full max-w-[1280px] flex-col gap-6 px-4 py-8 print:max-w-none print:p-0",
-    "admin-nav-email": "ml-auto text-sm text-muted",
-    "admin-email": "break-all",
-    "admin-destination": "max-w-[28rem] break-all",
-    "admin-invoice-email": "block text-sm break-all text-muted",
-    "admin-link-cell": name === "codes" ? "font-mono" : "",
-    "admin-link": name === "invoices" ? "font-mono" : "",
-    "admin-order-status": "",
-    "admin-code-status": "",
-  };
-  const capture = async (version: "before" | "after") => {
-    await area.evaluate(element => element.scrollIntoView({ block: "start" }));
-    const file = info.outputPath(`admin-${name}-360-${version}.png`);
-    await page.screenshot({ path: file, animations: "disabled" });
-    await info.attach(`admin-${name}-360-${version}`, { path: file, contentType: "image/png" });
-  };
-  for (const [id, className] of Object.entries(originalClasses)) {
-    await page.getByTestId(id).evaluateAll((elements, value) => {
-      for (const element of elements) element.setAttribute("class", value);
-    }, className);
-  }
-  await capture("before");
-  await page.reload({ waitUntil: "load" });
-  await expect(area).toBeVisible();
-  await page.evaluate(() => document.fonts.ready.then(() => undefined));
-  await capture("after");
-}
-
-test("admin tables keep emails and links on one line, scroll locally and fit the viewport", async ({ page, context }, info) => {
+test("admin lists keep values on one line with full details one tap away", async ({ page, context }, info) => {
   test.slow();
   const width = info.project.name === "mobile" ? mobileWidth : desktopWidth;
   await page.setViewportSize({ width, height: 800 });
@@ -144,39 +75,31 @@ test("admin tables keep emails and links on one line, scroll locally and fit the
     const row = page.getByTestId(`admin-row-${item.row}`);
     await expect(row).toBeVisible();
     await page.evaluate(() => document.fonts.ready.then(() => undefined));
-    if (width === mobileWidth) await captureBeforeAfter(page, item.name, info);
-    const table = page.getByTestId("admin-table");
-    const emailValue = row.getByTestId(item.name === "invoices" ? "admin-invoice-email" : "admin-email");
-    await expectOneLine(emailValue, email, item.name !== "waitlist");
-    if (item.link) {
+    await dismissCookies(page);
+    await expect(page.getByTestId("admin-list")).toBeVisible();
+    for (const id of ["admin-first","admin-second","admin-right","admin-email","admin-destination","admin-code-status","admin-order-status"]) for (const value of await row.getByTestId(id).all()) await expectOneLine(value);
+    await expectPageFits(page, width);
+    if (["users", "orders", "waitlist"].includes(item.name)) {
+      await row.getByRole("button").click();
+      const sheet = page.getByTestId("admin-sheet");
+      await expect(sheet).toBeVisible();
+      await expect(sheet.getByTestId("admin-email")).toHaveText(email);
+      if (item.href) await expect(sheet.getByTestId("admin-link")).toHaveAttribute("href", item.href);
+      await expectPageFits(page, width);
+      await captureC27(page, `admin-${item.name}-sheet`);
+    } else {
       const link = row.getByTestId("admin-link");
-      // Inline anchors inherit nowrap from their cells; the cell measures the line height.
-      await expectOneLine(link, item.link, false);
-      await expect(link).toHaveAttribute("href", item.href!);
-      const cell = row.getByTestId("admin-link-cell");
-      const content = item.name === "orders" ? "permanent_single ×1" : item.link;
-      // The order product includes an inline anchor and quantity; its cell still has only one line.
-      await expect(cell).toHaveText(content);
-      const one = await cell.evaluate(element => {
-        const s = getComputedStyle(element);
-        return Math.abs(element.getBoundingClientRect().height -
-          parseFloat(s.paddingTop) - parseFloat(s.paddingBottom) -
-          parseFloat(s.borderTopWidth) - parseFloat(s.borderBottomWidth) - parseFloat(s.lineHeight));
-      });
-      expect(one).toBeLessThanOrEqual(1);
-    }
-    if (item.name === "codes") await expectOneLine(row.getByTestId("admin-destination"), destination);
-    await expectLocalScroll(table, page, width);
-    if (width === mobileWidth) {
-      await table.focus();
-      await expect(table).toBeFocused();
+      await expect(link).toHaveAttribute("href", item.href ?? `/admin/invoices/${invoiceId}`);
+      await link.click();
+      await expect(page.getByTestId(item.name === "invoices" ? "admin-invoice-email" : "admin-email")).toHaveText(email);
+      if (item.name === "codes") await expect(page.getByTestId("admin-destination")).toHaveText(destination);
+      await expectPageFits(page, width);
     }
   }
-
-  await page.goto("/admin/reports");
+  await page.goto(`/admin/reports?report=${reportId}`);
   const report = page.getByTestId(`admin-report-${reportId}`);
   await expect(report).toBeVisible();
-  await expectOneLine(report.getByTestId("admin-report-email"), email);
-  await expectOneLine(report.getByTestId("admin-report-destination"), destination);
-  await expectLocalScroll(report.getByTestId("admin-report-values"), page, width);
+  await expect(report.getByTestId("admin-report-email")).toHaveText(email);
+  await expect(report.getByTestId("admin-report-destination")).toHaveText(destination);
+  await expectPageFits(page, width);
 });

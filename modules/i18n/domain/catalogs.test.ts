@@ -50,7 +50,11 @@ for (const namespace of readdirSync(messages)) {
     for (const locale of LOCALES) {
       if (locale === DEFAULT_LOCALE) continue;
       const translation = (await import(new URL(`${namespace}/${locale}.ts`, messages).href)).default;
-      compare(base, translation, `${namespace}.${locale}`, locale);
+      // C-29: admin is deliberately English-only, including its plural rules.
+      // Test every loader with the same structural checks, plus exact English equality.
+      const englishOnly = namespace === "admin" || namespace === "admin-invoices";
+      compare(base, translation, `${namespace}.${locale}`, englishOnly ? DEFAULT_LOCALE : locale);
+      if (englishOnly) assert.deepEqual(translation, base, `${namespace}.${locale} must re-export English`);
     }
   });
 }

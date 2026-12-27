@@ -264,6 +264,10 @@ const en = {
     "title": "QR code admin invoices",
     "description": "Restricted administrative list of bank transfer invoices.",
   },
+  "/admin/invoices/new": {
+    title: "QR code admin new invoice",
+    description: "Restricted administrative form for issuing a new bank transfer invoice.",
+  },
   "/admin/invoices/[id]": {
     "title": "QR code admin invoice",
     "description": "Restricted administrative details of one invoice.",

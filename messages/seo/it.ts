@@ -259,6 +259,10 @@ const it = {
     title: "Fatture dei codici QR per amministratori",
     description: "Panoramica di amministrazione riservata delle fatture.",
   },
+  "/admin/invoices/new": {
+    title: "QR code admin new invoice",
+    description: "Restricted administrative form for issuing a new bank transfer invoice.",
+  },
   "/admin/invoices/[id]": {
     title: "Dettaglio fattura per amministratori",
     description: "Dettaglio di una fattura riservato all’amministrazione.",
