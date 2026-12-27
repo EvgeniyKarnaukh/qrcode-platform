@@ -1,4 +1,7 @@
 const pl = {
+  "menu": "Menu",
+  "fromPrice": "od {price}",
+  "rules10": "Nasze 10 zasad",
   close: "Zamknij",
   language: "Język",
   main: "Menu główne",
@@ -16,7 +19,7 @@ const pl = {
     refund: "Zasady zwrotów",
     privacy: "Prywatność",
     contact: "Kontakt",
-    tagline: "Opłacone kody działają dalej, nawet jeśli przestaniesz nam płacić.",
+
   },
 };
 export default pl;

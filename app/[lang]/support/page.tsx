@@ -2,27 +2,19 @@ import { seoMetadata, SeoJsonLd } from "@/app/_lib/seo";
 import Link from "next/link";
 import { getHref, getMessages } from "@/modules/i18n/server";
 import messages from "@/messages/support";
-import codexMessages from "@/messages/codex";
 import { SupportEmail } from "@/app/_components/support-email";
-import { navLinkClass, SiteFooter, SiteHeader, textLinkClass } from "@/app/_components/site-chrome";
+import { SiteFooter, SiteHeader, textLinkClass } from "@/app/_components/site-chrome";
 
 export function generateMetadata() {
   return seoMetadata("/support");
 }
 
 export default async function SupportPage() {
-  const [t, codex, to] = await Promise.all([getMessages(messages), getMessages(codexMessages), getHref()]);
+  const [t, to] = await Promise.all([getMessages(messages), getHref()]);
   return (
     <div className="flex min-h-screen flex-col bg-ground">
       <SeoJsonLd path="/support" />
-      <SiteHeader>
-        <Link href={to("/pricing")} className={navLinkClass}>
-          {codex.page.navPricing}
-        </Link>
-        <Link href={to("/dashboard")} className={navLinkClass}>
-          {codex.page.navMyCodes}
-        </Link>
-      </SiteHeader>
+      <SiteHeader />
 
       <main className="mx-auto flex w-full max-w-[900px] flex-col gap-10 px-4 sm:px-6 py-9 sm:py-14">
         <header className="flex flex-col gap-4">

@@ -1,6 +1,7 @@
 const fr = {
   title: "Vos choix de cookies",
-  description: "Nous utilisons les cookies nécessaires au fonctionnement du site. Avec votre accord, nous utilisons aussi des cookies publicitaires pour mesurer les résultats de nos annonces. Vous pouvez modifier vos choix à tout moment dans les paramètres des cookies.",
+  description: "Pouvons-nous utiliser des cookies pour savoir quelles annonces amènent des clients ? Vous pouvez changer d’avis à tout moment dans les paramètres des cookies.",
+  descriptionSettings: "paramètres des cookies",
   accept: "Tout accepter",
   reject: "Tout refuser",
   settings: "Paramètres",

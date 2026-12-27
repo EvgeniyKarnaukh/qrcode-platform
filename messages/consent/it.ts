@@ -1,6 +1,7 @@
 const it = {
   title: "Le tue scelte sui cookie",
-  description: "Usiamo i cookie necessari per far funzionare il sito. Con il tuo permesso usiamo anche cookie pubblicitari per misurare quali annunci portano clienti. Puoi cambiare idea in qualsiasi momento in Impostazioni cookie.",
+  description: "Possiamo usare i cookie per capire quali annunci portano clienti? Puoi cambiare idea in qualsiasi momento in Impostazioni cookie.",
+  descriptionSettings: "Impostazioni cookie",
   accept: "Accetta tutti",
   reject: "Rifiuta tutti",
   settings: "Impostazioni",

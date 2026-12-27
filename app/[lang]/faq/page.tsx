@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { seoMetadata, SeoJsonLd } from "@/app/_lib/seo";
-import { navLinkClass, SiteFooter, SiteHeader, textLinkClass } from "@/app/_components/site-chrome";
+import { SiteFooter, SiteHeader, textLinkClass } from "@/app/_components/site-chrome";
 import faqCatalog from "@/messages/faq";
 import { isManagedPayments } from "@/modules/billing/server";
 import { getHref, getMessages } from "@/modules/i18n/server";
@@ -19,10 +19,7 @@ export default async function FaqPage() {
   return (
     <div className="flex min-h-screen flex-col bg-ground">
       <SeoJsonLd path="/faq" />
-      <SiteHeader>
-        <Link href={to("/help")} className={navLinkClass}>{t.helpLink}</Link>
-        <Link href={to("/pricing")} className={navLinkClass}>{t.pricing}</Link>
-      </SiteHeader>
+      <SiteHeader />
       <main className="mx-auto flex w-full max-w-[860px] flex-col gap-10 px-4 sm:px-6 py-12 sm:py-16">
         <header className="flex flex-col gap-4">
           <h1 data-testid="faq-title" className="font-display text-4xl font-semibold sm:text-5xl">{t.title}</h1>

@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import landingCatalog, { type LandingContent, type LandingMessages, type LandingSlug } from "@/messages/landing";
 import generatorCatalog from "@/messages/generator";
+import siteMessages from "@/messages/site";
 import codeStyle from "@/messages/code-style";
 import { getHref, getLocale, getMessages } from "@/modules/i18n/server";
 import { href } from "@/modules/i18n";
@@ -10,7 +11,7 @@ import { seoMetadata, SeoJsonLd } from "@/app/_lib/seo";
 import { singlePrice } from "../../_lib/price";
 import { FreeGenerator, ShieldIcon } from "../free-generator";
 import { isKind } from "../generator/kinds";
-import { navLinkClass, SiteFooter, SiteHeader } from "../site-chrome";
+import { SiteFooter, SiteHeader } from "../site-chrome";
 import { landingPath, LANDING_SLUGS } from "./slugs";
 
 function page(landing: LandingMessages, slug: LandingSlug): LandingContent {
@@ -22,12 +23,21 @@ export function landingMetadata(slug: LandingSlug): Promise<Metadata> {
 }
 
 /** Links to every landing page, grouped. Used on landing pages and the home page. */
-export async function LandingDirectory({ current }: { current?: LandingSlug }) {
+export async function LandingDirectory({ current, compact = false }: { current?: LandingSlug; compact?: boolean } = {}) {
   const [landing, to] = await Promise.all([getMessages(landingCatalog), getHref()]);
   const groups: { heading: string; slugs: LandingSlug[] }[] = [
     { heading: landing.typesHeading, slugs: LANDING_SLUGS.filter((slug) => page(landing, slug).group === "type") },
     { heading: landing.usesHeading, slugs: LANDING_SLUGS.filter((slug) => page(landing, slug).group === "use") },
   ];
+  if (compact) return <div className="flex flex-col gap-3">
+    <p className="text-muted">{landing.directoryIntro}</p>
+    {groups.map(group => <div key={group.heading}>
+      <h3 className="sr-only">{group.heading}</h3>
+      <ul className="grid grid-cols-2 gap-x-4 lg:grid-cols-4">
+        {group.slugs.map(slug => <li key={slug}><Link href={to(landingPath(slug))} className="inline-flex min-h-11 items-center text-ink underline underline-offset-4 [overflow-wrap:anywhere]">{page(landing, slug).nav}</Link></li>)}
+      </ul>
+    </div>)}
+  </div>;
   return (
     <div className="flex flex-col gap-10">
       <p className="max-w-[640px] text-muted">{landing.directoryIntro}</p>
@@ -61,12 +71,13 @@ export async function LandingPage({
   /** A page with its own tool. The paid code offer is left out: it would not produce this kind of code. */
   generator?: ReactNode;
 }) {
-  const [landing, generator, styleMessages, locale, to] = await Promise.all([
+  const [landing, generator, styleMessages, locale, to, copy] = await Promise.all([
     getMessages(landingCatalog),
     getMessages(generatorCatalog),
     getMessages(codeStyle),
     getLocale(),
     getHref(),
+    getMessages(siteMessages),
   ]);
   const content = page(landing, slug);
   const price = singlePrice(locale);
@@ -76,20 +87,13 @@ export async function LandingPage({
   return (
     <div className="flex min-h-screen flex-col bg-ground">
       <SeoJsonLd path={`/${slug}`} />
-      <SiteHeader>
-        <Link href={href(locale, "/")} className={navLinkClass}>
-          {landing.breadcrumbHome}
-        </Link>
-        <Link href={href(locale, "/dashboard")} prefetch={false} className={navLinkClass}>
-          {landing.myCodes}
-        </Link>
-      </SiteHeader>
+      <SiteHeader />
 
       <main>
         <section className="bg-aqua-soft">
           <div className="mx-auto max-w-[1200px] px-4 sm:px-6 pt-9 sm:pt-14 pb-12 sm:pb-18">
             {ownGenerator ?? (
-              <FreeGenerator m={generator} styleMessages={styleMessages} createHref={to("/create")} price={price} initialKind={kind} heading={fill(content.h1)} intro={fill(content.intro)} />
+              <FreeGenerator m={generator} styleMessages={styleMessages} createHref={to("/create")} price={price} initialKind={kind} heading={fill(content.h1)} intro={fill(content.intro)} labels={copy.dashboardUi} />
             )}
           </div>
         </section>

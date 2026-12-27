@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { seoMetadata, SeoJsonLd } from "@/app/_lib/seo";
-import { buttonPrimary, navLinkClass, SiteFooter, SiteHeader, textLinkClass } from "@/app/_components/site-chrome";
+import { buttonPrimary, SiteFooter, SiteHeader, textLinkClass } from "@/app/_components/site-chrome";
 import helpCatalog, { HELP_SLUGS, isHelpSlug } from "@/messages/help";
 import { getHref, getMessages } from "@/modules/i18n/server";
 import { HELP_ACTIONS, HELP_GROUPS } from "../articles";
@@ -30,10 +30,7 @@ export default async function HelpArticlePage({ params }: Props) {
   return (
     <div className="flex min-h-screen flex-col bg-ground">
       <SeoJsonLd path={`/help/${slug}`} />
-      <SiteHeader>
-        <Link href={to("/help")} className={navLinkClass}>{t.title}</Link>
-        <Link href={to("/faq")} className={navLinkClass}>{t.faq}</Link>
-      </SiteHeader>
+      <SiteHeader />
       <main className="mx-auto flex w-full max-w-[780px] flex-col gap-8 px-4 sm:px-6 py-12 sm:py-16">
         <Link data-testid="help-back" href={to("/help")} className={`w-fit ${textLinkClass}`}>{t.allGuides}</Link>
         <article className="flex flex-col gap-6">

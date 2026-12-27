@@ -34,7 +34,7 @@ async function visit(page: Page, path: string, marker?: string) {
 }
 
 const publicPages: { path: string; marker?: string }[] = [
-  { path: "/", marker: "kind-website" },
+  { path: "/", marker: "kind-picker" },
   { path: "/create", marker: "create-kind-website" },
   { path: "/pricing", marker: "subscribe-business" },
   { path: "/packs", marker: "pack-checkout-pack_10" },
@@ -53,7 +53,7 @@ const publicPages: { path: string; marker?: string }[] = [
   { path: "/gs1-digital-link-generator", marker: "gs1-gtin" },
   { path: "/qr-code-for-restaurant-menu" },
   ...["de", "uk"].flatMap(lang => [
-    { path: `/${lang}`, marker: "kind-website" },
+    { path: `/${lang}`, marker: "kind-picker" },
     { path: `/${lang}/pricing`, marker: "subscribe-business" },
   ]),
 ];
@@ -67,6 +67,7 @@ for (const { path, marker } of publicPages) {
     await expect(page.getByTestId("cookie-banner")).toHaveCount(0);
     await audit(page, path);
     if (path === "/" || path === "/create") {
+      if (path === "/") await page.getByTestId("free-design").click();
       await page.getByTestId("style-logo").click();
       await page.getByTestId("style-more-settings").click();
       await audit(page, `${path} expanded style panel`);
@@ -171,10 +172,18 @@ async function tabTo(page: Page, target: Locator) {
   })).toBe(true);
 }
 
+async function keyboardMenu(page: Page) {
+  const toggle = page.getByTestId("public-menu-toggle");
+  if (await toggle.isVisible()) {
+    await tabTo(page, toggle);
+    await page.keyboard.press("Enter");
+  }
+}
+
 test("keyboard: cookie banner, language switcher, style panel and checkout controls", async ({ page }, info) => {
   test.slow();
   expect(process.env.STRIPE_API_BASE).toBe("http://localhost:12111");
-  await visit(page, "/", "kind-website");
+  await visit(page, "/", "kind-picker");
   await tabTo(page, page.getByTestId(`cookie-banner-settings-${info.project.name === "mobile" ? "mobile" : "desktop"}`));
   await page.keyboard.press("Enter");
   await expect(page.getByTestId("cookie-dialog")).toBeVisible();
@@ -182,16 +191,22 @@ test("keyboard: cookie banner, language switcher, style panel and checkout contr
   await tabTo(page, page.getByTestId("cookie-close-settings"));
   await page.keyboard.press("Enter");
   await expect(page.getByTestId("cookie-dialog")).toBeHidden();
+  await keyboardMenu(page);
   await tabTo(page, page.getByTestId("language-switcher")); // still reachable with banner present
+  if (await page.getByTestId("public-menu-toggle").isVisible()) await page.keyboard.press("Escape");
   await tabTo(page, page.getByTestId("cookie-reject"));
   await page.keyboard.press("Enter");
   await expect(page.getByTestId("cookie-banner")).toHaveCount(0);
+  await keyboardMenu(page);
   await tabTo(page, page.getByTestId("language-switcher"));
   await page.keyboard.press("ArrowDown");
   await expect(page).toHaveURL(/\/de$/);
+  await keyboardMenu(page);
   await tabTo(page, page.getByTestId("language-switcher"));
   await page.keyboard.press("Home");
   await expect(page).toHaveURL("http://localhost:3000/");
+  await tabTo(page, page.getByTestId("free-design"));
+  await page.keyboard.press("Enter");
   await tabTo(page, page.getByTestId("style-rounded"));
   await page.keyboard.press("Space");
   await expect(page.getByTestId("style-rounded")).toHaveAttribute("aria-pressed", "true");

@@ -1,4 +1,7 @@
 const es = {
+  "menu": "Menú",
+  "fromPrice": "desde {price}",
+  "rules10": "Nuestras 10 reglas",
   "close": "Cerrar",
   "language": "Idioma",
   "main": "Navegación principal",
@@ -16,7 +19,7 @@ const es = {
     "refund": "Política de reembolso",
     "privacy": "Privacidad",
     "contact": "Contacto",
-    "tagline": "Los códigos pagados siguen funcionando aunque deje de pagarnos."
+
   }
 };
 export default es;

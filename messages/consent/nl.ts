@@ -1,6 +1,7 @@
 const nl = {
   title: "Jouw cookiekeuzes",
-  description: "We gebruiken noodzakelijke cookies om de site te laten werken. Met jouw toestemming gebruiken we ook advertentiecookies om te meten welke advertenties klanten opleveren. Je kunt dit altijd wijzigen via Cookie-instellingen.",
+  description: "Mogen we cookies gebruiken om te zien welke advertenties klanten opleveren? Je kunt dit altijd wijzigen via Cookie-instellingen.",
+  descriptionSettings: "Cookie-instellingen",
   accept: "Alles accepteren",
   reject: "Alles weigeren",
   settings: "Instellingen",

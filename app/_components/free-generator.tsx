@@ -1,19 +1,23 @@
 "use client";
 
 import Link from "next/link";
-import { useDeferredValue, useMemo, useState } from "react";
+import { useDeferredValue, useMemo, useState, useRef, useLayoutEffect } from "react";
 import {
   createMatrix,
   DEFAULT_STYLE,
   fitsInCode,
+  presetOf,
   styleEcc,
 } from "@/modules/qr-render";
 import type { CodeStyleMessages } from "@/messages/code-style";
 import type { GeneratorMessages } from "@/messages/generator";
-import { DownloadBar } from "./generator/download-bar";
+import { DownloadBar, PrintBar } from "./generator/download-bar";
 import { EMPTY_INPUT, getOutcome, KINDS, type GeneratorInput, type Kind } from "./generator/kinds";
 import { TypeForm } from "./generator/type-forms";
 import { CodeStylePanel } from "./style/code-style-panel";
+import { Sheet } from "./account/sheet";
+import { Icon } from "./icon";
+import { accountQuiet } from "./chrome-classes";
 import { Turtle } from "./turtle";
 import { ScanCheckNote, StyledPicture, useScanCheck } from "./style/styled-code";
 
@@ -25,6 +29,7 @@ export function FreeGenerator({
   initialKind = "website",
   heading,
   intro,
+  labels,
   createHref = "/create",
   price,
 }: {
@@ -37,11 +42,23 @@ export function FreeGenerator({
   initialKind?: Kind;
   /** Page H1. Landing pages pass their own; the home page uses the default. */
   heading?: string;
-  intro?: string;
+  intro: string;
+  labels: { design: string; pdfPrint: string; close: string };
 }) {
   const [kind, setKind] = useState<Kind>(initialKind);
   const [input, setInput] = useState<GeneratorInput>(EMPTY_INPUT);
   const [style, setStyle] = useState(DEFAULT_STYLE);
+  const [kindsOpen, setKindsOpen] = useState(false);
+  const [sheet, setSheet] = useState<"design" | "print" | null>(null);
+  const fields = useRef<HTMLDivElement>(null);
+  const focusField = useRef(false);
+  useLayoutEffect(() => {
+    if (focusField.current) {
+      focusField.current = false;
+      fields.current?.querySelector<HTMLElement>("input, textarea, select")?.focus();
+    }
+  }, [kind, kindsOpen]);
+  const preset = presetOf(style);
 
   const outcome = getOutcome(kind, input);
   const text = "text" in outcome ? outcome.text : null;
@@ -58,85 +75,78 @@ export function FreeGenerator({
   const scan = useScanCheck(ready ? matrix : null, style, ready ? deferredText : null);
   const issue = "issue" in outcome ? outcome.issue : null;
 
+  const rowClass = "flex min-h-[54px] w-full cursor-pointer items-center gap-3 px-4 py-2 text-left text-[17px] font-medium";
   return (
-    <div className="grid grid-cols-1 items-start gap-10 lg:gap-12 lg:grid-cols-2">
-      <div className="flex flex-col gap-6 sm:gap-7">
-        <div className="flex flex-col gap-4">
-          <h1 className="font-display text-[34px] font-semibold leading-[1.05] break-words min-[360px]:text-[40px] tracking-[-0.02em] sm:text-[56px]">
+    <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-x-12 lg:gap-y-4">
+      <div className="flex min-w-0 flex-col gap-5 lg:col-start-1 lg:row-start-1">
+        <div className="flex flex-col gap-2">
+          <h1 className="font-display text-[38px] font-semibold leading-[1.05] tracking-[-0.02em] [overflow-wrap:anywhere] lg:text-[58px]">
             {heading ?? m.defaultHeading}
           </h1>
-          <p className="max-w-[520px] text-lg text-muted">{intro ?? m.defaultIntro}</p>
+          <p className="text-[17px] text-muted">{intro}</p>
         </div>
-
-        <form
-          className="flex flex-col gap-4 rounded-card border border-line bg-surface p-4 sm:gap-5 sm:p-6"
-          onSubmit={(event) => event.preventDefault()}
-          noValidate
-        >
-          <fieldset className="flex flex-col gap-2.5">
-            <legend className="mb-2.5 text-sm font-medium">{m.kindLegend}</legend>
-            <div className="flex flex-wrap gap-1.5 sm:gap-2">
+        <form className="flex min-w-0 flex-col gap-4 rounded-[20px] bg-white p-4" onSubmit={(event) => event.preventDefault()} noValidate>
+          <fieldset className="min-w-0">
+            <legend className="sr-only">{m.kindLegend}</legend>
+            <button type="button" data-testid="kind-picker" aria-label={`${m.kindLegend} ${m.kinds[kind]}`} aria-expanded={kindsOpen}
+              onClick={() => setKindsOpen(!kindsOpen)} className="inline-flex min-h-11 max-w-full cursor-pointer items-center gap-2 rounded-full bg-quiet px-4 py-2 font-semibold">
+              {m.kinds[kind]}<Icon name="chevron-down" className={kindsOpen ? "rotate-180" : ""} />
+            </button>
+            <div hidden={!kindsOpen} className={kindsOpen ? "mt-3 flex flex-wrap gap-1.5" : "hidden"}>
               {KINDS.map((id) => (
-                <button
-                  key={id}
-                  type="button"
-                  data-testid={`kind-${id}`}
-                  aria-pressed={kind === id}
-                  onClick={() => setKind(id)}
-                  className="min-h-11 cursor-pointer rounded-full border border-line-strong bg-surface px-3.5 text-[15px] font-medium text-ink sm:px-4 aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-white"
-                >
+                <button key={id} type="button" data-testid={`kind-${id}`} aria-pressed={kind === id}
+                  onClick={() => { focusField.current = true; setKind(id); setKindsOpen(false); }}
+                  className="min-h-11 cursor-pointer rounded-full bg-quiet px-3.5 text-[15px] font-medium text-ink aria-pressed:bg-ink aria-pressed:text-white">
                   {m.kinds[id]}
                 </button>
               ))}
             </div>
           </fieldset>
-
-          <TypeForm kind={kind} input={input} onChange={setInput} issue={issue} m={m} />
-          {tooLong ? (
-            <p role="alert" data-testid="too-long" className="text-sm text-alert">
-              {style.logo ? m.issues.tooLongLogo : m.issues.tooLong}
-            </p>
-          ) : null}
-
-          <div className="border-t border-line pt-4">
-            <CodeStylePanel style={style} onChange={setStyle} t={styleMessages} />
+          <div ref={fields} className="flex min-w-0 flex-col gap-4">
+            <TypeForm compact kind={kind} input={input} onChange={setInput} issue={issue} m={m} />
           </div>
+          {tooLong && <p role="alert" data-testid="too-long" className="text-sm text-alert">{style.logo ? m.issues.tooLongLogo : m.issues.tooLong}</p>}
         </form>
       </div>
 
-      <div className="mx-auto flex w-full max-w-[460px] flex-col items-center gap-4">
-        <Turtle className="max-w-[400px]" assembleKey={ready ? kind : null}>
-          <StyledPicture
-            matrix={shown}
-            style={style}
-            label={ready ? m.preview.yourCode : m.preview.exampleCode}
-            className={`rounded-lg transition-opacity ${ready ? "" : "opacity-25"}`}
-          />
+      <div className="mx-auto flex w-full min-w-0 flex-col items-center gap-3 lg:col-start-2 lg:row-start-1 lg:row-span-3">
+        <Turtle className="max-w-[300px] lg:max-w-[400px]" assembleKey={ready ? kind : null}>
+          <StyledPicture matrix={shown} style={style} label={ready ? m.preview.yourCode : m.preview.exampleCode}
+            className={`rounded-lg transition-opacity ${ready ? "" : "opacity-25"}`} />
         </Turtle>
-        {ready ? (
-          <ScanCheckNote state={scan} t={styleMessages} />
-        ) : (
-          <span aria-live="polite" className="text-center text-sm text-muted">
-            {m.preview.example}
-          </span>
-        )}
-        <DownloadBar matrix={ready ? matrix : null} style={style} filename={`qr-${kind}`} m={m.download} />
-        <div className="flex w-full flex-col gap-3 rounded-[14px] bg-surface p-4 sm:p-5">
-          <div className="flex items-start gap-3">
-            <ShieldIcon />
-            <div className="flex flex-col gap-0.5">
-              <strong className="font-semibold text-evergreen-deep">{m.upsell.title}</strong>
-              <span className="text-[15px] text-evergreen-ink">{m.upsell.text}</span>
-            </div>
-          </div>
-          <Link
-            href={createHref}
-            className="flex min-h-12 items-center justify-center rounded-control bg-evergreen px-4 py-2 text-center font-semibold text-white no-underline hover:bg-evergreen-deep"
-          >
-            {m.upsell.cta.replace("{price}", price)}
-          </Link>
-        </div>
+        {ready ? <div data-testid="free-scan-warning"><ScanCheckNote state={scan} t={styleMessages} /></div> : <span aria-live="polite" className="sr-only">{m.preview.example}</span>}
+        <DownloadBar compact matrix={ready ? matrix : null} style={style} filename={`qr-${kind}`} m={m.download} />
       </div>
+      <div className="divide-y divide-line rounded-[16px] bg-white lg:col-start-1 lg:row-start-2">
+        <button type="button" data-testid="free-design" aria-haspopup="dialog" className={rowClass} onClick={() => setSheet("design")}>
+          <Icon name="design" className="size-[21px] text-evergreen" /><span className="min-w-0 flex-1">{labels.design}</span>
+          {preset && <span className="text-right text-[15px] font-normal text-muted">{styleMessages.presets[preset]}</span>}
+          <Icon name="chevron-right" className="size-[18px] text-muted" />
+        </button>
+        <button type="button" data-testid="free-print" aria-haspopup="dialog" className={rowClass} onClick={() => setSheet("print")}>
+          <Icon name="print" className="size-[21px] text-evergreen" /><span className="min-w-0 flex-1">{labels.pdfPrint}</span>
+          <Icon name="chevron-right" className="size-[18px] text-muted" />
+        </button>
+      </div>
+      <Link href={createHref} className="flex items-center gap-3 rounded-[16px] bg-ink px-4 py-[18px] text-white no-underline lg:col-start-1 lg:row-start-3">
+        <span className="min-w-0 flex-1"><strong className="block text-[17px] font-semibold">{m.upsell.title}</strong>
+          <span className="block text-[15px]">{m.upsell.text.replace("{price}", price)}</span></span>
+        <Icon name="chevron-right" />
+      </Link>
+      <Sheet open={sheet === "design"} onClose={() => setSheet(null)} label={labels.design} testId="free-design-sheet">
+        <div className="sticky -top-7 z-10 flex flex-col items-center gap-2 bg-white pb-3">
+          <h2 className="self-start font-display text-[25px] font-semibold">{labels.design}</h2>
+          {sheet === "design" && <StyledPicture matrix={shown} style={style} label={styleMessages.previewLabel} maxWidth={140} />}
+          {sheet === "design" && ready && <ScanCheckNote state={scan} t={styleMessages} />}
+        </div>
+        <CodeStylePanel compact style={style} onChange={setStyle} t={styleMessages} />
+        <button type="button" className={accountQuiet} data-testid="free-design-close" onClick={() => setSheet(null)}>{labels.close}</button>
+      </Sheet>
+      <Sheet open={sheet === "print"} onClose={() => setSheet(null)} label={labels.pdfPrint} testId="free-print-sheet">
+        <h2 className="font-display text-[25px] font-semibold">{labels.pdfPrint}</h2>
+        <PrintBar matrix={ready ? matrix : null} style={style} filename={`qr-${kind}`} m={m.download} />
+        <button type="button" className={accountQuiet} data-testid="free-print-close" onClick={() => setSheet(null)}>{labels.close}</button>
+      </Sheet>
     </div>
   );
 }

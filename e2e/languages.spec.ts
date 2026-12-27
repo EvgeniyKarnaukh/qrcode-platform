@@ -1,15 +1,23 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
+
+async function openMenu(page: Page) {
+  const toggle = page.getByTestId("public-menu-toggle");
+  if ((page.viewportSize()?.width ?? 1280) < 768) await toggle.click();
+}
 
 test("language switch keeps the page, query and fragment, with unprefixed English", async ({ page }) => {
   await page.goto("/pricing?source=language-test#language-test");
   const switcher = page.getByTestId("language-switcher");
   await expect(switcher).toHaveCount(1);
+  await openMenu(page);
   await switcher.selectOption("fr");
   await expect(page).toHaveURL(/\/fr\/pricing\?source=language-test#language-test$/);
   expect(await page.evaluate(() => document.documentElement.lang)).toBe("fr");
   expect(await page.evaluate(() => document.head.innerHTML)).toContain('hreflang="x-default"');
+  await openMenu(page);
   await switcher.selectOption("de");
   await expect(page).toHaveURL(/\/de\/pricing\?source=language-test#language-test$/);
+  await openMenu(page);
   await switcher.selectOption("en");
   await expect(page).toHaveURL(/localhost:3000\/pricing\?source=language-test#language-test$/);
   expect(await page.evaluate(() => document.documentElement.lang)).toBe("en");
@@ -19,16 +27,20 @@ test("language switch preserves the home page and login parameters", async ({ pa
   await page.goto("/");
   const switcher = page.getByTestId("language-switcher");
   await expect(switcher).toHaveCount(1);
+  await openMenu(page);
   await switcher.selectOption("es");
   await expect(page).toHaveURL(/\/es$/);
+  await openMenu(page);
   await switcher.selectOption("en");
   await expect(page).toHaveURL(/localhost:3000\/$/);
 
   await page.goto("/login?next=%2Fdashboard&email=test%40example.com");
   await expect(switcher).toHaveCount(1);
+  await openMenu(page);
   await switcher.selectOption("de");
   await expect(page).toHaveURL(/\/de\/login\?next=%2Fdashboard&email=test%40example.com$/);
   // Anchored to the host: "/login" alone also matches "/de/login", before the switch.
+  await openMenu(page);
   await switcher.selectOption("en");
   await expect(page).toHaveURL(/localhost:3000\/login\?next=%2Fdashboard&email=test%40example.com$/);
 });
@@ -42,6 +54,7 @@ test("a language picked before the page is interactive still applies, and Back r
     await route.continue();
   });
   await page.goto("/de/pricing", { waitUntil: "commit" });
+  await openMenu(page);
   await page.getByTestId("language-switcher").selectOption("en");
   await expect(page).toHaveURL(/localhost:3000\/de\/pricing$/);
   release();

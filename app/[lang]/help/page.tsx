@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { seoMetadata, SeoJsonLd } from "@/app/_lib/seo";
-import { navLinkClass, SiteFooter, SiteHeader, textLinkClass } from "@/app/_components/site-chrome";
+import { SiteFooter, SiteHeader, textLinkClass } from "@/app/_components/site-chrome";
 import helpCatalog from "@/messages/help";
 import { getHref, getMessages } from "@/modules/i18n/server";
 import { HELP_GROUPS } from "./articles";
@@ -15,10 +15,7 @@ export default async function HelpPage() {
   return (
     <div className="flex min-h-screen flex-col bg-ground">
       <SeoJsonLd path="/help" />
-      <SiteHeader>
-        <Link href={to("/faq")} className={navLinkClass}>{t.faq}</Link>
-        <Link href={to("/support")} className={navLinkClass}>{t.support}</Link>
-      </SiteHeader>
+      <SiteHeader currentPath="/help" />
       <main className="mx-auto flex w-full max-w-[1000px] flex-col gap-10 px-4 sm:px-6 py-12 sm:py-16">
         <header className="flex flex-col gap-4">
           <h1 data-testid="help-title" className="font-display text-4xl font-semibold sm:text-5xl">{t.title}</h1>

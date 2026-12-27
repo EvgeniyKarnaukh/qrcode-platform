@@ -17,6 +17,7 @@ import {
   type ModuleShape,
   type QrStyle,
 } from "@/modules/qr-render";
+import { Icon } from "../icon";
 import type { CodeStyleMessages } from "@/messages/code-style";
 import { logoFromFile } from "../../_lib/logo-upload";
 
@@ -71,7 +72,9 @@ export function CodeStylePanel({
   style,
   onChange,
   t,
+  compact = false,
 }: {
+  compact?: boolean;
   style: QrStyle;
   onChange: (style: QrStyle) => void;
   t: CodeStyleMessages;
@@ -81,8 +84,8 @@ export function CodeStylePanel({
     <div className="flex flex-col gap-4">
       <StylePresets style={style} onChange={onChange} t={t} />
       {style.logo ? <StyleLogo style={style} onChange={onChange} t={t} uploadError={uploadError} setUploadError={setUploadError} /> : null}
-      <details className="border-t border-line pt-4">
-        <summary data-testid="style-more-settings" className="min-h-7 cursor-pointer font-medium">{t.moreSettings}</summary>
+      <details className={compact ? "public-details border-t border-line" : "border-t border-line pt-4"}>
+        <summary data-testid="style-more-settings" className={compact ? "flex min-h-[54px] cursor-pointer items-center justify-between gap-2 font-medium" : "min-h-7 cursor-pointer font-medium"}>{t.moreSettings}{compact && <Icon name="chevron-down" className="details-chevron text-muted" />}</summary>
         <div className="mt-4 flex flex-col gap-6">
           <StyleMore style={style} onChange={onChange} t={t} />
           <StyleFrame style={style} onChange={onChange} t={t} />

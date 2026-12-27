@@ -29,7 +29,9 @@ export function DownloadBar({
   style,
   filename,
   m,
+  compact = false,
 }: {
+  compact?: boolean;
   matrix: QrMatrix | null;
   style: QrStyle;
   filename: string;
@@ -39,25 +41,26 @@ export function DownloadBar({
 
   return (
     <div className="flex w-full flex-col gap-3">
-      <div className="flex w-full flex-wrap justify-center gap-3">
+      <div className={compact ? "grid w-full grid-cols-[minmax(0,1fr)_auto] gap-3" : "flex w-full flex-wrap justify-center gap-3"}>
         <button
           type="button"
           disabled={!ready}
           onClick={() => matrix && void downloadStyledPng(matrix, style, `${filename}.png`)}
-          className="min-h-13 flex-[1_1_180px] cursor-pointer rounded-control bg-ink px-4 py-2 font-semibold text-white disabled:cursor-not-allowed disabled:opacity-40"
+          data-testid={compact ? "free-download-png" : undefined}
+          className={compact ? "flex min-h-14 items-center justify-center gap-2 rounded-control bg-evergreen px-3 py-2 font-semibold text-white disabled:opacity-40" : "min-h-13 flex-[1_1_180px] cursor-pointer rounded-control bg-ink px-4 py-2 font-semibold text-white disabled:cursor-not-allowed disabled:opacity-40"}
         >
-          {m.png}
+          {compact && <Icon name="download" />}{m.png}
         </button>
         <button
           type="button"
           disabled={!ready}
           onClick={() => matrix && downloadStyledSvg(matrix, style, `${filename}.svg`)}
-          className={secondary}
+          className={compact ? `${secondary} min-h-14` : secondary}
         >
           {m.svg}
         </button>
       </div>
-      <PrintBar matrix={matrix} style={style} filename={filename} m={m} />
+      {!compact && <PrintBar matrix={matrix} style={style} filename={filename} m={m} />}
     </div>
   );
 }
@@ -112,6 +115,7 @@ export function PrintBar({
         <button
           type="button"
           disabled={!ready}
+          data-testid="print-qr"
           onClick={() => matrix && printStyledQr(matrix, style, layout, m.printTitle)}
           className={compact ? quietLinkClass : secondary}
         >

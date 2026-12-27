@@ -4,7 +4,7 @@
  */
 const en = {
   defaultHeading: "Free QR code generator. Codes that never stop working.",
-  defaultIntro: "Make a free code in your browser. Pay once to change the link later and see scans. No subscription.",
+
   kindLegend: "What should it open?",
   kinds: {
     website: "Website",
@@ -108,9 +108,8 @@ const en = {
     pdfPlainNote: "PDF keeps your colours only. For shapes, logo and frame use SVG or Print.",
   },
   upsell: {
-    title: "Printing this? Make it permanent.",
-    text: "Change the link after printing, see scans, and keep it working forever, even if you stop paying us.",
-    cta: "Make it permanent, {price} once",
+    title: "Printing it? Make it permanent",
+    text: "Change the link later and see scans. {price} once.",
   },
 };
 

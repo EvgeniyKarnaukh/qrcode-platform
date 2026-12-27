@@ -8,7 +8,7 @@ import { format, formatPrice, plural, type Locale } from "@/modules/i18n";
 import { getHref, getLocale, getMessages } from "@/modules/i18n/server";
 import messages, { type PacksMessages } from "@/messages/packs";
 import { ShieldIcon } from "@/app/_components/free-generator";
-import { navLinkClass, SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
+import { SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
 import { PackButton } from "./pack-button";
 
 const price = (locale: Locale, sku: keyof typeof SKUS) => formatPrice(locale, SKUS[sku].amount, SKUS[sku].currency.toUpperCase());
@@ -23,14 +23,7 @@ export default async function PacksPage({ searchParams }: PageProps<"/[lang]/pac
   return (
     <div className="flex min-h-screen flex-col bg-ground">
       <SeoJsonLd path="/packs" />
-      <SiteHeader>
-        <Link href={to("/create")} className={navLinkClass}>
-          {t.nav.oneCode}
-        </Link>
-        <Link href={to("/dashboard")} className={navLinkClass}>
-          {t.nav.myCodes}
-        </Link>
-      </SiteHeader>
+      <SiteHeader />
       <main className="mx-auto flex w-full max-w-[1100px] flex-col gap-10 px-4 sm:px-6 py-9 sm:py-14">
         <div className="flex max-w-[720px] flex-col gap-4">
           <h1 className="font-display text-[34px] leading-tight font-semibold sm:text-5xl">{t.packs.title}</h1>

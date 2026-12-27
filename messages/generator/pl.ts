@@ -1,6 +1,6 @@
 const pl = {
   defaultHeading: "Darmowy generator kodów QR. Kody, które nigdy nie przestają działać.",
-  defaultIntro: "Utwórz darmowy kod w przeglądarce. Zapłać raz, aby później zmieniać link i widzieć skany. Bez abonamentu.",
+
   kindLegend: "Co ma otwierać kod?",
   kinds: {
     website: "Strona",
@@ -104,9 +104,8 @@ const pl = {
     pdfPlainNote: "PDF zachowuje tylko kolory. Aby zachować kształty, logo i ramkę, użyj SVG lub opcji Drukuj.",
   },
   upsell: {
-    title: "Drukujesz ten kod? Wybierz stały.",
-    text: "Zmieniaj link po wydruku, sprawdzaj skany i korzystaj z kodu zawsze, nawet jeśli przestaniesz nam płacić.",
-    cta: "Zmień na stały, {price} jednorazowo",
+    title: "Drukujesz? Wybierz stały kod",
+    text: "Zmieniaj link później i sprawdzaj skany. {price} jednorazowo.",
   },
 };
 

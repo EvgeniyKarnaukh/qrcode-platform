@@ -1,24 +1,13 @@
-import Link from "next/link";
-import { getHref, getMessages } from "@/modules/i18n/server";
-import siteMessages from "@/messages/site";
 import type { ReactNode } from "react";
 import { site } from "../_lib/site";
 import { SupportEmail } from "./support-email";
-import { navLinkClass, SiteFooter, SiteHeader } from "./site-chrome";
+import { SiteFooter, SiteHeader } from "./site-chrome";
 
 /** Shared frame for Terms, Refund policy and Privacy: readable column, last-updated date. */
 export async function LegalPage({ title, updated, children }: { title: string; updated: string; children: ReactNode }) {
-  const [to, copy] = await Promise.all([getHref(), getMessages(siteMessages)]);
   return (
     <div className="flex min-h-screen flex-col bg-ground">
-      <SiteHeader legal>
-        <Link href={to("/")} className={navLinkClass}>
-          {copy.create.free}
-        </Link>
-        <Link href={to("/dashboard")} prefetch={false} className={navLinkClass}>
-          {copy.create.codes}
-        </Link>
-      </SiteHeader>
+      <SiteHeader legal />
       <main className="mx-auto w-full max-w-[760px] px-4 sm:px-6 py-9 sm:py-14">
         <h1 className="font-display text-[34px] leading-tight font-semibold sm:text-[42px]">{title}</h1>
         <p className="mt-3 text-sm text-muted">Last updated {updated}</p>

@@ -1,6 +1,6 @@
 const pt = {
   defaultHeading: "Gerador de códigos QR grátis. Códigos que nunca deixam de funcionar.",
-  defaultIntro: "Crie um código gratuito no navegador. Pague uma vez para alterar o link mais tarde e ver as leituras. Sem subscrição.",
+
   kindLegend: "O que deve abrir?",
   kinds: {
     website: "Site",
@@ -104,9 +104,8 @@ const pt = {
     pdfPlainNote: "O PDF mantém apenas as cores. Para formas, logótipo e moldura use SVG ou Imprimir.",
   },
   upsell: {
-    title: "Vai imprimir? Torne-o permanente.",
-    text: "Altere o link depois de imprimir, veja as leituras e use-o para sempre, mesmo que deixe de nos pagar.",
-    cta: "Torná-lo permanente, {price} uma única vez",
+    title: "Vai imprimir? Torne-o permanente",
+    text: "Altere o link mais tarde e veja as leituras. {price} uma única vez.",
   },
 };
 
