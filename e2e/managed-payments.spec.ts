@@ -1,3 +1,4 @@
+import { openSubscriptionSheet } from "./helpers";
 import { expect, test } from "@playwright/test";
 import { page$, scan, sendStripeEvent, signInBuyer, uniqueEmail } from "./helpers";
 import { captureC27, dismissCookies } from "./new-look-c27-helpers";
@@ -51,6 +52,7 @@ test("data deleted at Link: the plan ends, and the customer can subscribe again"
   const email = uniqueEmail(`erased-${info.project.name}`);
   const subscribe = async () => {
     await page.goto(page$("/pricing"));
+    await openSubscriptionSheet(page, "business");
     await page.getByTestId("subscription-consent-business").check();
     await page.getByTestId("subscribe-business").click();
     await expect(page.getByTestId("fake-email")).toBeVisible();

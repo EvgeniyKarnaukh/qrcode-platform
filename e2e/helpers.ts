@@ -210,3 +210,9 @@ export async function openSheet(trigger: Locator, sheet: Locator) {
     await expect(sheet).toBeVisible({ timeout: 500 });
   }).toPass({ timeout: 15_000 });
 }
+
+/** Open the new pricing sheet without coupling checkout tests to its layout. */
+export async function openSubscriptionSheet(page: Page, plan: "business" | "agency") {
+  await openSheet(page.getByTestId(`choose-${plan}`), page.getByTestId("plan-sheet"));
+  await expect(page.getByTestId(`subscription-consent-${plan}`)).toBeVisible();
+}

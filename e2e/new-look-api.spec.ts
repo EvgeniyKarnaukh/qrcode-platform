@@ -1,3 +1,4 @@
+import { openSubscriptionSheet } from "./helpers";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page, type TestInfo } from "@playwright/test";
 import { localDb, openSheet, signInBuyer, uniqueEmail } from "./helpers";
@@ -25,6 +26,7 @@ test("API keys and daily report, one-time secrets and questions", async ({ page,
   const ownerId = owner.data.user!.id;
   await page.goto("/pricing");
   await page.getByTestId("cookie-reject").click();
+  await openSubscriptionSheet(page, "agency");
   await page.getByTestId("subscription-consent-agency").check();
   await page.getByTestId("subscribe-agency").click();
   await page.getByTestId("fake-email").fill(email);
