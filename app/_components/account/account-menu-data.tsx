@@ -24,7 +24,6 @@ import { Icon } from "../icon";
 import { AccountMenu } from "./account-menu";
 import { AccountSwitcher } from "@/app/[lang]/dashboard/team/workspace-controls";
 import { SubscriptionCard } from "@/app/[lang]/dashboard/subscription-card";
-import { manageSubscription } from "@/app/[lang]/dashboard/billing-actions";
 
 const languageOptions = LOCALES.map(lang => ({ lang, label: LOCALE_NAMES[lang], href: href(lang, "/") }));
 export async function AccountMenuData({ root }: { root: boolean }) {
@@ -66,7 +65,7 @@ export async function AccountMenuData({ root }: { root: boolean }) {
     receipts={account.isOwner ? { href: to("/dashboard/receipts"), label: receipt.nav, testId: "dashboard-receipts-link", icon: "receipt" as const } : undefined}
     signOut={site.dashboardUi.signOut} signOutAction={`/auth/sign-out?lang=${locale}`}
     languageLabel={chrome.language} language={<LanguageSwitcher row locale={locale} label={chrome.language} options={languageOptions} />}
-    subscription={sub ? <SubscriptionCard sub={sub} name={pricing.subs[sub.plan].name} t={pricing.subscription} locale={locale} action={manageSubscription.bind(null, to("/dashboard"))} /> : undefined}
+    subscription={sub ? <SubscriptionCard sub={sub} name={pricing.subs[sub.plan].name} t={pricing.subscription} locale={locale} href={to("/dashboard/plan")} /> : undefined}
     switcher={accounts.length > 1 ? <AccountSwitcher key={account.accountId} accounts={accounts} current={account.accountId} href={to("/dashboard")} roles={workspace.roles} t={team} /> : undefined}
     labels={labels} download={download} root={root} />;
 }

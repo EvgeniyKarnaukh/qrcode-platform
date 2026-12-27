@@ -68,6 +68,8 @@ for (const flow of [
     await expect(card).toHaveAttribute("data-plan", flow.plan);
     await expect(card).toHaveAttribute("data-status", "active");
     await page.getByTestId("manage-subscription").click();
+    await expect(page.getByTestId("plan-page")).toHaveAttribute("data-plan", flow.plan);
+    await page.getByTestId("plan-change").click();
     await expect(page.getByTestId("fake-portal")).toBeVisible();
 
     // Existing subscribers go straight to the portal, not a second paid checkout.

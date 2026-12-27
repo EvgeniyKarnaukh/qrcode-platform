@@ -21,7 +21,7 @@ async function captureMenu(page: Page, name: string) {
       // labelled select and button. All menu rows have a decorative icon.
       const switcher = el.closest('[data-testid="account-menu-switcher"]');
       const icon = el.tagName === "SELECT" ? el.parentElement?.querySelector("svg") : el.querySelector("svg");
-      return el.getBoundingClientRect().height < 44 || (!switcher && !icon);
+      return Math.round(el.getBoundingClientRect().height) < 44 || (!switcher && !icon);
     }).map(el => el.getAttribute("data-testid") ?? el.tagName);
   }), `${name}: control size and icon`).toEqual([]);
   expect(await menu.evaluate(root => {

@@ -64,7 +64,7 @@ const de = {
     easyCancel: {
       title: "Kündigen mit zwei Klicks",
       text: "Keine Anrufe, keine Kette von Halteangeboten.",
-      now: "Im Kontomenü unter „Meine Codes“ öffnet „Verwalten“ neben Ihrem Tarif die Abrechnungsseite. Dort kündigen Sie mit zwei Klicks. Keine Anrufe, keine Halteangebote, und Ihre Codes funktionieren weiter.",
+      now: "Im Kontomenü unter „Meine Codes“ öffnet „Verwalten“ Ihren Tarif. Dort kündigen Sie mit zwei Klicks. Keine Anrufe, keine Halteangebote, und Ihre Codes funktionieren weiter.",
       next: "",
     },
     yourCodes: {

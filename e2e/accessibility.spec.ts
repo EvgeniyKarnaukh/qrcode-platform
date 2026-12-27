@@ -46,6 +46,7 @@ const publicPages: { path: string; marker?: string }[] = [
   { path: "/terms" },
   { path: "/privacy" },
   { path: "/refund-policy" },
+  { path: "/cancel", marker: "cancel-continue" },
   { path: "/support" },
   { path: "/developers", marker: "api-auth-title" },
   // The actual GS1 page slug is /gs1-digital-link-generator, not /gs1.

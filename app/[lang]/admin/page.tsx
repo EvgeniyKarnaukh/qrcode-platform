@@ -1,6 +1,7 @@
 import { seoMetadata } from "@/app/_lib/seo";
 import Link from "next/link";
 import { getOverview } from "@/modules/admin/server";
+import { countOpenCancellations } from "@/modules/billing/server";
 import { format, formatPrice, plural } from "@/modules/i18n";
 import { accountHeading, accountPrimary } from "@/app/_components/chrome-classes";
 import { LogoMark } from "@/app/_components/site-chrome";
@@ -10,7 +11,7 @@ export function generateMetadata() { return seoMetadata("/admin"); }
 
 export default function AdminOverviewPage() {
   return <AdminPage section="overview">{async ({ t }) => {
-    const o = await getOverview();
+    const [o, cancellations] = await Promise.all([getOverview(), countOpenCancellations()]);
     const p = t.panel;
     const amounts = Object.entries(o.ordersMonth.revenue).map(([currency, amount]) => formatPrice("en", amount, currency.toUpperCase()));
     const month = new Intl.DateTimeFormat("en", { month: "long", timeZone: "UTC" }).format(new Date());
@@ -23,6 +24,7 @@ export default function AdminOverviewPage() {
       [p.paused, o.codes.blocked, "/admin/codes?status=blocked", false],
       [p.disputed, o.codes.disputed, "/admin/codes?status=disputed", false],
       [p.archived, o.codes.archived, "/admin/codes?status=archived", false],
+      [p.cancellations, cancellations, "/admin/cancellations", false],
       [p.waitlist, o.waitlistCount, "/admin/waitlist", false],
     ] as const;
     return <>

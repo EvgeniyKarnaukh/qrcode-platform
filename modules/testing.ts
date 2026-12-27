@@ -132,6 +132,7 @@ class Query implements PromiseLike<Result> {
   neq = (key: string, value: unknown) => this.where((row) => row[key] !== value);
   is = (key: string, value: unknown) => this.where((row) => (row[key] ?? null) === value);
   in = (key: string, values: unknown[]) => this.where((row) => values.includes(row[key]));
+  lt = (key: string, value: string) => this.where((row) => String(row[key]) < value);
   lte = (key: string, value: string) => this.where((row) => String(row[key]) <= value);
   not = (key: string, _op: "is", value: unknown) => this.where((row) => (row[key] ?? null) !== value);
   private where(filter: (row: Row) => boolean) {

@@ -108,7 +108,7 @@ const it = {
   checkout: {
     subscribe: "Abbonati",
     opening: "Apertura del pagamento sicuro…",
-    consent: "Attivate subito il mio piano; se recedo entro 14 giorni, pago solo i giorni utilizzati.",
+    consent: "Attivate subito il mio piano; se recedo entro 14 giorni, pago solo quello che ho usato: giorni o codici, a seconda di quale vale di più.",
     accept: "Pagando accetti i {terms} e la {refund}.",
     terms: "Termini",
     refund: "politica di rimborso",

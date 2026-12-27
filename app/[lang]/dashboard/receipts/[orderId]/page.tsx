@@ -12,6 +12,7 @@ import { AccountHeader } from "@/app/_components/account/account-header";
 import { Icon } from "@/app/_components/icon";
 import { ReceiptScreen } from "../receipt-screen";
 import { LinkReceiptView } from "../link-receipt-view";
+import { PackCancellation } from "../pack-cancellation";
 import { ReceiptView } from "../receipt-view";
 
 export function generateMetadata() {
@@ -39,9 +40,13 @@ async function Receipt({ params }: { params: PageProps<"/[lang]/dashboard/receip
   if (!user) redirect(`${to("/login")}?next=${encodeURIComponent(to(`/dashboard/receipts/${orderId}`))}`);
   const found = await getReceiptForUser(orderId, user.id);
   if (!found) return <p className="text-muted">{t.notFound}</p>;
-  if ("link" in found) return <LinkReceiptView purchase={found.link} invoiceUrl={found.invoiceUrl} locale={locale} m={emailMessages.receipt} t={t} />;
+  if ("link" in found) return <>
+    <LinkReceiptView purchase={found.link} invoiceUrl={found.invoiceUrl} locale={locale} m={emailMessages.receipt} t={t} />
+    <PackCancellation orderId={orderId} userId={user.id} />
+  </>;
   return <>
     <ReceiptScreen receipt={found.receipt} locale={locale} m={emailMessages.receipt} t={t} />
+    <PackCancellation orderId={orderId} userId={user.id} />
     <div data-testid="receipt-print" className="hidden print:block"><ReceiptView receipt={found.receipt} locale={locale} m={emailMessages.receipt} t={t} /></div>
   </>;
 }

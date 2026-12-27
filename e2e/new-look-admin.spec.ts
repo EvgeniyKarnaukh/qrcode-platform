@@ -18,7 +18,7 @@ async function adminSession(page: Page) {
   return { db, email, id: admin.data };
 }
 
-const routes = ["/admin", "/admin/reports", "/admin/codes", "/admin/orders", "/admin/invoices", "/admin/invoices/new", "/admin/users", "/admin/waitlist", "/admin/codes/00000000-0000-0000-0000-000000000001", "/admin/invoices/00000000-0000-0000-0000-000000000001"];
+const routes = ["/admin", "/admin/reports", "/admin/codes", "/admin/orders", "/admin/invoices", "/admin/invoices/new", "/admin/cancellations", "/admin/users", "/admin/waitlist", "/admin/codes/00000000-0000-0000-0000-000000000001", "/admin/invoices/00000000-0000-0000-0000-000000000001"];
 
 test("every admin address is guarded before and after signing in without admin rights", async ({ page, context }) => {
   test.setTimeout(180_000);

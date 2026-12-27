@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState } from "react";
 import type { CustomerSubscription } from "@/modules/billing/server";
 import { format, formatDate, type Locale } from "@/modules/i18n";
@@ -9,33 +10,29 @@ import { accountQuiet } from "@/app/_components/chrome-classes";
 import { subscriptionDateKey, subscriptionStatusLabel } from "../pricing/plans";
 import type { PortalState } from "./billing-actions";
 
-export function SubscriptionCard({ sub, name, t, locale, action }: {
+export function SubscriptionCard({ sub, name, t, locale, href }: {
   sub: Pick<CustomerSubscription, "plan" | "period" | "status" | "currentPeriodEnd" | "cancelAtPeriodEnd">;
   name: string;
   t: PricingMessages["subscription"];
   locale: Locale;
-  action: (prev: PortalState, form: FormData) => Promise<PortalState>;
+  href: string;
 }) {
-  const [state, submit, pending] = useActionState<PortalState, FormData>(action, {});
   const dateKey = subscriptionDateKey(sub.status, sub.cancelAtPeriodEnd);
   const good = sub.status === "active" || sub.status === "trialing";
   const date = sub.currentPeriodEnd ? format(t.shortDates[dateKey], { date: formatDate(locale, sub.currentPeriodEnd) }) : t.periods[sub.period];
   return <section data-testid="subscription-card" data-plan={sub.plan} data-status={sub.status} className="min-w-0">
-    <form action={submit}>
-      <button type="submit" data-testid="manage-subscription" disabled={pending}
-        className="flex min-h-16 w-full cursor-pointer items-center gap-[14px] px-[14px] py-2 text-start leading-[1.35] hover:bg-ground active:bg-ground focus-visible:outline-offset-[-3px] disabled:opacity-50">
-        <Icon name="card" className="size-[21px]! text-evergreen" />
-        <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">
-          {/* The row is named by its own content, so that a screen reader hears what is on screen. */}
-          <span className="sr-only">{t.manage}</span>
-          <span className="block text-[17px] font-semibold text-ink">{pending ? t.opening : format(t.planName, { plan: name })}</span>
-          <span className={good ? "sr-only" : "block text-[15px] text-alert"}>{subscriptionStatusLabel(sub.status, t.statuses)}</span>
-          <span className="block text-[15px] text-muted">{date}</span>
-        </span>
-        <Icon name="chevron-right" className="size-[18px]! text-muted" />
-      </button>
-      {state.error && <p role="alert" className="px-[14px] pb-2 text-alert">{t.errors[state.error]}</p>}
-    </form>
+    <Link href={href} data-testid="manage-subscription"
+      className="flex min-h-16 w-full items-center gap-[14px] px-[14px] py-2 text-start leading-[1.35] text-ink no-underline hover:bg-ground active:bg-ground focus-visible:outline-offset-[-3px]">
+      <Icon name="card" className="size-[21px]! text-evergreen" />
+      <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">
+        {/* The row is named by its own content, so that a screen reader hears what is on screen. */}
+        <span className="sr-only">{t.manage}</span>
+        <span className="block text-[17px] font-semibold">{format(t.planName, { plan: name })}</span>
+        <span className={good ? "sr-only" : "block text-[15px] text-alert"}>{subscriptionStatusLabel(sub.status, t.statuses)}</span>
+        <span className="block text-[15px] text-muted">{date}</span>
+      </span>
+      <Icon name="chevron-right" className="size-[18px]! text-muted" />
+    </Link>
   </section>;
 }
 

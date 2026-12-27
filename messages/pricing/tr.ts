@@ -108,7 +108,7 @@ const tr = {
   checkout: {
     subscribe: "Abone ol",
     opening: "Güvenli ödeme açılıyor…",
-    consent: "Planımı şimdi başlatın. 14 gün içinde cayarsam yalnızca kullanılan günler için öderim.",
+    consent: "Planımı şimdi başlatın. 14 gün içinde cayarsam yalnızca kullandığım kadarını öderim: gün veya kod, hangisi fazlaysa.",
     accept: "Ödeme yaparak {terms} ve {refund} metinlerini kabul edersiniz.",
     terms: "Koşullar",
     refund: "iade politikası",

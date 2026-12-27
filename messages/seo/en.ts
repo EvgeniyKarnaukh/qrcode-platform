@@ -309,6 +309,12 @@ const en = {
   "/dashboard/clients/[id]": {"title": "Client report | Lifetime QR Code", "description": "View codes and scans in a client workspace."},
   "/dashboard/domains": {"title": "Your own domain | Lifetime QR Code", "description": "Connect your own domain to the QR codes in your account."},
   "/dashboard/brand-kits": {"title": "Brand kits | Lifetime QR Code", "description": "Manage saved QR code brand kits in your account."},
+  "/cancel": { title: "Cancel a contract | Lifetime QR Code", description: "Cancel a Business or Agency plan or a pack of QR codes online. You do not need to sign in, and your codes keep working." },
+  "/dashboard/plan": { title: "Your plan | Lifetime QR Code", description: "See, change or cancel the plan of your account." },
+  "/dashboard/plan/cancel": { title: "Cancel your plan | Lifetime QR Code", description: "Choose when your plan ends and confirm the cancellation." },
+  "/dashboard/receipts/[orderId]/cancel": { title: "Cancel a pack | Lifetime QR Code", description: "Cancel a pack of codes and get money back for unused codes." },
+  "/dashboard/cancelled/[id]": { title: "Contract cancelled | Lifetime QR Code", description: "Confirmation of a contract you cancelled." },
+  "/admin/cancellations": { title: "QR code admin cancellations", description: "Restricted administrative list of cancelled contracts and requests." },
 };
 
 export default en;

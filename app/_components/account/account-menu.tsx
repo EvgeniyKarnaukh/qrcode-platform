@@ -75,8 +75,12 @@ export function AccountMenu({ t, email, closeText, saveText, links, receipts, si
       if (!(e.target instanceof Node && node.contains(e.target)) && Math.abs(button.getBoundingClientRect().top - openedAt) > 4) dismiss();
     };
     node.querySelector<HTMLElement>("button, a, select")?.focus({ preventScroll: true });
+    // The panel covers a part of the page. What lies half under it can be neither tapped by mistake
+    // nor reached with the keyboard while the panel is open; a tap there only closes the panel.
+    const covered = Array.from(document.querySelectorAll<HTMLElement>("main:not([inert])"));
+    for (const main of covered) main.inert = true;
     document.addEventListener("pointerdown", outside); document.addEventListener("keydown", key); document.addEventListener("scroll", scroll, true);
-    return () => { document.removeEventListener("pointerdown", outside); document.removeEventListener("keydown", key); document.removeEventListener("scroll", scroll, true); restoreAccountFocus(button); };
+    return () => { document.removeEventListener("pointerdown", outside); document.removeEventListener("keydown", key); document.removeEventListener("scroll", scroll, true); for (const main of covered) main.inert = false; restoreAccountFocus(button); };
   }, [view, desktop]);
   // The form that had the focus is gone after Save or Close. Without a focus inside the sheet,
   // Escape no longer closes it, so the focus goes to the title of the list.
