@@ -598,7 +598,7 @@ How to read it:
 - **Owner:** codex · **Status:** queued, one card at a time, in this order, after C-33. **Approved by:** Yevhen, 27 Dec, after seeing the mockups of all pages.
 - **Specification:** `docs/agents/specs/C-34/README.md` first (it builds on `C-24/README.md`), then `buy.md` (C-34), `landing.md` (C-35), `rest.md` (C-36) with their texts. Each has the sections "Files" and "Tests".
 - **Acceptance criteria:** as for C-24, C-32 and C-33. C-34 carries the purchase: every old check of buying, credits and consent stays.
-- **Phrase in the terms** (`rest.md`, section 6): waits for the founder. Leave the terms as they are until this line says "approved".
+- **Phrase in the terms** (`rest.md`, section 6): approved by the founder, 27 Dec 2026 ("your plan" instead of "Manage"). Change it in C-36.
 
 ### C-20 · Second reading of fr, it, pt, nl, pl, tr texts for meaning errors
 - **Owner:** codex · **Status:** done (#87) · **Due:** 29 Dec
