@@ -1,6 +1,6 @@
 const tr = {
   defaultHeading: "Ücretsiz QR kod oluşturucu. Asla çalışmayı bırakmayan kodlar.",
-  defaultIntro: "Tarayıcınızda ücretsiz kod oluşturun. Bağlantıyı daha sonra değiştirmek ve taramaları görmek için bir kez ödeyin. Abonelik yoktur.",
+
   kindLegend: "Kod neyi açsın?",
   kinds: {
     website: "Web sitesi",
@@ -104,9 +104,8 @@ const tr = {
     pdfPlainNote: "PDF yalnızca renklerinizi korur. Şekiller, logo ve çerçeve için SVG veya Yazdır kullanın.",
   },
   upsell: {
-    title: "Bunu bastırıyor musunuz? Kalıcı yapın.",
-    text: "Baskıdan sonra bağlantıyı değiştirin, taramaları görün ve bize ödeme yapmayı bıraksanız bile sonsuza kadar kullanın.",
-    cta: "Kalıcı yap, tek seferlik {price}",
+    title: "Bastıracak mısınız? Kalıcı yapın",
+    text: "Bağlantıyı sonra değiştirin, taramaları görün. Tek seferlik {price}.",
   },
 };
 

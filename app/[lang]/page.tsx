@@ -1,175 +1,123 @@
 import { seoMetadata, SeoJsonLd } from "@/app/_lib/seo";
 import Link from "next/link";
 import generatorCatalog from "@/messages/generator";
-import { FreeGenerator, ShieldIcon } from "@/app/_components/free-generator";
+import { FreeGenerator } from "@/app/_components/free-generator";
 import { LandingDirectory } from "@/app/_components/landing/landing-page";
 import { singlePrice } from "@/app/_lib/price";
-import { navLinkClass, SiteFooter, SiteHeader, textLinkClass } from "@/app/_components/site-chrome";
-import { UseIcon } from "@/app/_components/use-icons";
-import { CODEX_RULES, RULE_STATUS_CLASS } from "@/app/_lib/codex";
+import { SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
+import { accountPrimary } from "@/app/_components/chrome-classes";
+import { Icon, type IconName } from "@/app/_components/icon";
 import { getHref, getLocale, getMessages } from "@/modules/i18n/server";
 import siteMessages from "@/messages/site";
-import { format } from "@/modules/i18n";
+import { format, formatPrice } from "@/modules/i18n";
 import codexMessages from "@/messages/codex";
 import codeStyle from "@/messages/code-style";
 import faqCatalog from "@/messages/faq";
+import chromeMessages from "@/messages/site-chrome";
 
 export function generateMetadata() {
   return seoMetadata("/");
 }
 
+const section = "mx-auto flex max-w-[880px] flex-col gap-5 px-5 py-[52px] md:px-8 lg:px-[60px] lg:py-[88px]";
+const heading = "font-display text-[32px] font-semibold leading-[1.08] tracking-[-.02em] lg:text-[40px]";
+const row = "flex min-h-[54px] items-center gap-3 border-b border-line py-2.5 text-[17px] font-medium";
+const chevronLink = "inline-flex min-h-11 w-fit items-center gap-2 font-semibold text-evergreen no-underline";
+
 export default async function Home() {
-  const [codex, generatorMessages, styleMessages, to, locale, copy, faqCopy] = await Promise.all([
-    getMessages(codexMessages),
-    getMessages(generatorCatalog),
-    getMessages(codeStyle),
-    getHref(),
-    getLocale(),
-    getMessages(siteMessages),
-    getMessages(faqCatalog),
+  const [codex, generatorMessages, styleMessages, to, locale, copy, faqCopy, chrome] = await Promise.all([
+    getMessages(codexMessages), getMessages(generatorCatalog), getMessages(codeStyle),
+    getHref(), getLocale(), getMessages(siteMessages), getMessages(faqCatalog), getMessages(chromeMessages),
   ]);
   const h = copy.home;
   const price = singlePrice(locale);
-  const uses = [
-    { icon: "menu" as const, title: h.restaurants, text: h.restaurantText },
-    { icon: "box" as const, title: h.packaging, text: h.packagingText },
-    { icon: "team" as const, title: h.agencies, text: h.agencyText },
-    { icon: "sign" as const, title: h.events, text: h.eventText },
+  const uses: { icon: IconName; title: string; text: string; path: string }[] = [
+    { icon: "restaurant", title: h.restaurants, text: h.restaurantText, path: "/qr-code-for-restaurant-menu" },
+    { icon: "box", title: h.packaging, text: h.packagingText, path: "/qr-code-for-packaging" },
+    { icon: "flag", title: h.events, text: h.eventText, path: "/qr-code-for-events" },
+    { icon: "briefcase", title: h.agencies, text: h.agencyText, path: "/pricing#subs" },
+  ];
+  const comparison: [string, boolean, boolean][] = [
+    [h.keepsWorking, true, true], [h.noSignup, true, false], [h.editLater, false, true], [h.seeScans, false, true],
   ];
   const faq = [{ q: h.freeQ, a: h.freeA }, { q: h.subQ, a: h.subA }, { q: h.moveQ, a: h.moveA }];
   return (
-    <div className="min-h-screen bg-ground">
+    <div className="min-h-screen bg-white">
       <SeoJsonLd path="/" />
-      <SiteHeader>
-        <Link href={to("/pricing")} className={navLinkClass}>{h.pricing}</Link>
-        <a href="#promise" className={navLinkClass}>{h.promise}</a>
-        <a href="#uses" className={navLinkClass}>{h.business}</a>
-        <a href="#faq" className={navLinkClass}>{h.questions}</a>
-        <Link href={to("/dashboard")} prefetch={false} className={navLinkClass}>{h.codes}</Link>
-      </SiteHeader>
-
+      <SiteHeader currentPath="/" />
       <main>
         <section className="bg-aqua-soft">
-          <div className="mx-auto max-w-[1200px] px-4 sm:px-6 pt-9 sm:pt-14 pb-12 sm:pb-18">
-            <FreeGenerator m={generatorMessages} styleMessages={styleMessages} createHref={to("/create")} price={price} />
+          <div className="mx-auto max-w-[1200px] px-5 py-8 md:px-8 lg:px-[60px] lg:py-14">
+            <FreeGenerator m={generatorMessages} styleMessages={styleMessages} createHref={to("/create")} price={price} intro={h.signup} labels={copy.dashboardUi} />
           </div>
         </section>
 
-        <section id="permanent" aria-labelledby="how" className="scroll-mt-4 border-t border-line bg-surface">
-          <div className="mx-auto flex max-w-[1200px] flex-col gap-8 px-4 sm:px-6 py-12 sm:py-18">
-            <h2 id="how" className="font-display text-[30px] font-semibold sm:text-4xl">{h.choice}</h2>
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-              <div className="flex flex-col gap-3 rounded-card border border-line p-5 sm:p-7">
-                <h3 className="text-xl font-semibold">{h.static}</h3>
-                <p className="text-muted">{h.staticText}</p>
-                <ul className="flex list-disc flex-col gap-1.5 pl-5">
-                  <li>{h.downloads}</li>
-                  <li>{h.signup}</li>
-                  <li>{h.noEdit}</li>
-                </ul>
-              </div>
-              <div className="flex flex-col gap-3 rounded-card border-2 border-evergreen p-5 sm:p-7">
-                <h3 className="text-xl font-semibold">{format(h.permanent, { price: price })}</h3>
-                <p className="text-muted">{h.dynamicText}</p>
-                <ul className="flex list-disc flex-col gap-1.5 pl-5">
-                  <li>{h.edit}</li>
-                  <li>{h.scans}</li>
-                  <li>{h.forever}</li>
-                </ul>
-                <Link
-                  href={to("/create")}
-                  className="mt-auto inline-flex min-h-12 w-fit items-center justify-center rounded-control bg-evergreen px-5 py-2 text-center font-semibold text-white no-underline hover:bg-evergreen-deep"
-                >
-                  {format(h.make, { price: price })}
-                </Link>
-              </div>
-            </div>
+        <section id="permanent" aria-labelledby="how" className={section}>
+          <h2 id="how" className={heading}>{h.compare}</h2>
+          <table className="w-full border-collapse sm:table-fixed text-[15px] sm:text-base">
+            <colgroup><col className="sm:w-[40%]" /><col className="sm:w-[30%]" /><col className="sm:w-[30%]" /></colgroup>
+            <thead>
+              <tr className="border-b border-line">
+                <td />
+                <th scope="col" className="pb-3 pl-1 text-center max-[359px]:text-[13px]">{h.freeShort}<span className="block font-normal text-muted">{formatPrice(locale, 0, "EUR")}</span></th>
+                <th scope="col" className="pb-3 pl-1 text-center max-[359px]:text-[13px]">{h.permanentShort}<span className="block font-normal text-muted">{format(h.priceOnce, { price })}</span></th>
+              </tr>
+            </thead>
+            <tbody>{comparison.map(([label, free, paid]) => (
+              <tr key={label} className="min-h-[54px] border-b border-line">
+                <th scope="row" className="py-3 pr-1 text-left font-medium max-[359px]:text-[14px]">{label}</th>
+                {[free, paid].map((yes, index) => <td key={index} className="py-3 text-center">
+                  <Icon name={yes ? "check" : "minus"} className={`mx-auto size-6 ${yes ? "text-evergreen" : "text-line-strong"}`} />
+                  <span className="sr-only">{yes ? h.yes : h.no}</span>
+                </td>)}
+              </tr>
+            ))}</tbody>
+          </table>
+          <Link href={to("/create")} className={`${accountPrimary} min-h-14 self-center max-sm:w-full`}>{copy.dashboardUi.make}</Link>
+        </section>
+
+        <section id="promise" aria-labelledby="promise-title" className="bg-evergreen-soft">
+          <div className={section}>
+            <Icon name="shield" className="size-10 text-evergreen" />
+            <h2 id="promise-title" className={`${heading} text-balance text-evergreen-ink lg:text-[48px]`}>{codex.promiseTitle}</h2>
+            <p className="text-[17px] text-evergreen-ink">{h.onlyStops}</p>
+            <Link href={to("/codex")} className={chevronLink}>{chrome.rules10}<Icon name="chevron-right" className="size-[18px]" /></Link>
           </div>
         </section>
 
-        <section id="promise" aria-labelledby="promise-title" className="scroll-mt-4 border-t border-line">
-          <div className="mx-auto flex max-w-[1200px] flex-col gap-10 px-4 sm:px-6 py-12 sm:py-18">
-            <div className="flex flex-col gap-4 rounded-card bg-evergreen-soft p-5 sm:flex-row sm:items-start sm:p-10">
-              <span className="flex-none text-evergreen-deep">
-                <ShieldIcon size={40} />
-              </span>
-              <div className="flex flex-col gap-3">
-                <h2 id="promise-title" className="font-display text-[30px] leading-tight font-semibold text-evergreen-deep sm:text-4xl">
-                  {codex.promiseTitle}
-                </h2>
-                <p className="max-w-[720px] text-lg text-evergreen-ink">{codex.promiseText}</p>
-              </div>
-            </div>
-
-            <div className="flex flex-col gap-2">
-              <h3 className="font-display text-2xl font-semibold">{codex.rulesTitle}</h3>
-              <p className="max-w-[720px] text-muted">{codex.rulesLead}</p>
-            </div>
-            <ol className="grid grid-cols-1 gap-4 md:grid-cols-2">
-              {CODEX_RULES.map((rule, index) => (
-                <li key={rule.id} className="flex gap-4 rounded-card border border-line bg-surface p-5 sm:p-6">
-                  <span aria-hidden="true" className="font-display text-2xl font-semibold text-muted">
-                    {index + 1}
-                  </span>
-                  <div className="flex flex-col gap-1.5">
-                    <strong className="font-semibold">{codex.rules[rule.id].title}</strong>
-                    <span className="text-muted">{codex.rules[rule.id].text}</span>
-                    <span
-                      className={`mt-1 self-start rounded-full px-2.5 py-0.5 text-sm font-medium ${RULE_STATUS_CLASS[rule.status]}`}
-                    >
-                      {codex.status[rule.status]}
-                    </span>
-                  </div>
-                </li>
-              ))}
-            </ol>
-            <div className="flex flex-wrap gap-x-8 gap-y-2">
-              <Link href={to("/codex")} className={`w-fit ${textLinkClass}`}>
-                {codex.readAll}
+        <section id="uses" aria-labelledby="who" className={`${section} max-w-[1200px]`}>
+          <h2 id="who" className={heading}>{h.print}</h2>
+          <div className="grid gap-x-10 md:grid-cols-2">
+            {uses.map(use => (
+              <Link key={use.path} href={to(use.path)} className={`${row} text-ink no-underline`}>
+                <Icon name={use.icon} className="size-[21px] text-evergreen" />
+                <span className="min-w-0 flex-1">{use.title}<span className="block text-[15px] font-normal text-muted">{use.text}</span></span>
+                <Icon name="chevron-right" className="size-[18px] text-muted" />
               </Link>
-              <Link href={to("/pricing")} className={`w-fit ${textLinkClass}`}>
-                {codex.seePrices}
-              </Link>
-            </div>
+            ))}
           </div>
+          <details className="public-details" data-testid="home-all-types">
+            <summary data-testid="home-all-types-toggle" className={`${chevronLink} cursor-pointer`}>{h.allTypes}<Icon name="chevron-down" className="details-chevron size-[18px]" /></summary>
+            <LandingDirectory compact />
+          </details>
         </section>
 
-        <section id="uses" aria-labelledby="who" className="scroll-mt-4 border-t border-line">
-          <div className="mx-auto flex max-w-[1200px] flex-col gap-8 px-4 sm:px-6 py-12 sm:py-18">
-            <h2 id="who" className="font-display text-[30px] font-semibold sm:text-4xl">{h.print}</h2>
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {uses.map((use) => (
-                <div key={use.title} className="flex flex-col gap-2 rounded-card border border-line bg-surface p-5 sm:p-6">
-                  <UseIcon name={use.icon} />
-                  <strong className="font-semibold">{use.title}</strong>
-                  <span className="text-muted">{use.text}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section aria-label="QR code types" className="border-t border-line">
-          <div className="mx-auto max-w-[1200px] px-4 sm:px-6 py-12 sm:py-18">
-            <LandingDirectory />
-          </div>
-        </section>
-
-        <section id="faq" aria-labelledby="faq-title" className="scroll-mt-4 border-t border-line bg-surface">
-          <div className="mx-auto flex max-w-[800px] flex-col gap-4 px-4 sm:px-6 py-12 sm:py-18">
-            <h2 id="faq-title" className="mb-2 font-display text-[30px] font-semibold sm:text-4xl">{h.questions}</h2>
-            {faq.map((item) => (
-              <details key={item.q} className="border-b border-line py-4">
-                <summary className="cursor-pointer text-[17px] font-semibold">{item.q}</summary>
-                <p className="mt-3 text-muted">{item.a}</p>
+        <section id="faq" aria-labelledby="faq-title" className={`${section} !pt-0`}>
+          <h2 id="faq-title" className={heading}>{h.questions}</h2>
+          <div>
+            {faq.map(item => (
+              <details key={item.q} className="public-details border-b border-line">
+                <summary className="flex min-h-[58px] cursor-pointer items-center justify-between gap-3 py-2.5 text-[17px] font-medium">
+                  {item.q}<Icon name="chevron-down" className="details-chevron size-[18px] text-muted" />
+                </summary>
+                <p className="pb-4 text-muted">{item.a}</p>
               </details>
             ))}
-            <Link data-testid="home-all-questions" href={to("/faq")} prefetch={false} className={`mt-2 w-fit ${textLinkClass}`}>{faqCopy.allQuestions}</Link>
           </div>
+          <Link data-testid="home-all-questions" href={to("/faq")} prefetch={false} className={chevronLink}>{faqCopy.allQuestions}<Icon name="chevron-right" className="size-[18px]" /></Link>
         </section>
       </main>
-
-      <SiteFooter tagline={h.footerTag} />
+      <SiteFooter />
     </div>
   );
 }

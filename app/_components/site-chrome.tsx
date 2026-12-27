@@ -1,6 +1,9 @@
 import Link from "next/link";
 import { CookieSettingsButton } from "./consent/settings-button";
 import type { ReactNode } from "react";
+import siteMessages from "@/messages/site";
+import { Icon, type IconName } from "./icon";
+import { singlePrice } from "../_lib/price";
 import chromeMessages from "@/messages/site-chrome";
 import codexMessages from "@/messages/codex";
 import cancelMessages from "@/messages/cancel";
@@ -14,9 +17,9 @@ import { LanguageSwitcher } from "./language-switcher";
 import { site } from "../_lib/site";
 import { textLinkClass } from "./chrome-classes";
 
-export function LogoMark() {
+export function LogoMark({ className = "size-8 sm:size-10" }: { className?: string } = {}) {
   return (
-    <svg viewBox="0 0 32 32" aria-hidden="true" className="size-8 flex-none sm:size-10">
+    <svg viewBox="0 0 32 32" aria-hidden="true" className={`flex-none ${className}`}>
       <g fill="#35C2B2">
         <ellipse cx="5" cy="13" rx="4.6" ry="2.9" transform="rotate(40 5 13)" />
         <ellipse cx="27" cy="13" rx="4.6" ry="2.9" transform="rotate(-40 27 13)" />
@@ -43,27 +46,56 @@ const languageOptions = LOCALES.map((lang) => ({
   href: href(lang, "/"),
 }));
 
-export async function SiteHeader({ children, legal = false }: { children?: ReactNode; legal?: boolean }) {
-  const [locale, t] = await Promise.all([getLocale(), getMessages(chromeMessages)]);
+export async function SiteHeader({ legal = false, currentPath }: { legal?: boolean; currentPath?: string } = {}) {
+  const [locale, t, copy] = await Promise.all([getLocale(), getMessages(chromeMessages), getMessages(siteMessages)]);
+  const row = (path: string, label: string, icon: IconName, testId: string, value?: string) => (
+    <a href={href(locale, path)} data-testid={testId} aria-current={currentPath === path ? "page" : undefined}
+      className="public-menu-row">
+      <Icon name={icon} className="public-menu-icon" />
+      <span className="public-menu-label">{label}</span>
+      {value && <span className="public-menu-value">{value}</span>}
+      <Icon name="chevron-right" className="public-menu-chevron" />
+    </a>
+  );
   return (
-    <header className="border-b border-line">
-      <nav
-        aria-label={t.main}
-        className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-x-2 gap-y-1 px-4 sm:px-6 py-3 sm:gap-y-3 sm:py-4"
-      >
-        <Link href={href(locale, "/")} prefetch={false} className="flex items-center gap-2.5 text-ink no-underline">
-          <LogoMark />
-          <span className="font-display text-lg font-semibold">{site.brandName}</span>
+    <header className="bg-white">
+      <div className="mx-auto flex h-[60px] max-w-[1200px] items-center justify-between gap-2 px-5 md:h-[72px] md:px-8 lg:px-[60px]">
+        <Link href={href(locale, "/")} prefetch={false} className="flex min-w-0 items-center gap-2.5 text-ink no-underline" aria-current={currentPath === "/" ? "page" : undefined}>
+          <LogoMark className="size-[34px]" />
+          <span className="font-display text-lg font-semibold leading-tight">{site.brandName}</span>
         </Link>
-        {children ? <div className="order-last -mx-2 flex basis-[calc(100%+1rem)] flex-wrap items-center lg:order-none lg:mx-0 lg:basis-auto xl:gap-2">{children}</div> : null}
-        <LanguageSwitcher locale={locale} label={t.language} options={languageOptions} />
-      </nav>
-      {legal && locale !== "en" ? <p className="mx-auto max-w-[1200px] px-4 sm:px-6 pb-3 text-sm text-muted">{t.legalNotice}</p> : null}
+        <button type="button" className="flex size-11 shrink-0 cursor-pointer items-center justify-center md:hidden" data-testid="public-menu-toggle"
+          popoverTarget="public-header-menu" aria-label={t.menu}><Icon name="menu" className="size-6" /></button>
+        <nav id="public-header-menu" popover="auto" aria-label={t.main} data-testid="public-menu" className="public-menu">
+          <div className="public-menu-title md:hidden">
+            <h2 className="font-display text-[25px] font-semibold">{t.menu}</h2>
+            <button type="button" aria-label={t.close} data-testid="public-menu-close" popoverTarget="public-header-menu" popoverTargetAction="hide"
+              className="flex size-11 items-center justify-center rounded-full bg-white"><Icon name="close" /></button>
+          </div>
+          <div className="public-menu-group md:contents">
+            {row("/dashboard", copy.home.codes, "user", "public-menu-codes", copy.doneUi.signIn)}
+          </div>
+          <div className="public-menu-group md:contents">
+            {row("/pricing", copy.home.pricing, "tag", "public-menu-pricing", format(t.fromPrice, { price: singlePrice(locale) }))}
+            {row("/help", t.footer.help, "help", "public-menu-help")}
+            {row("/codex", t.rules10, "shield", "public-menu-rules")}
+            <div className="public-language relative flex min-h-[54px] items-center gap-3 px-4 md:min-h-11 md:gap-1.5 md:px-0">
+              <Icon name="language" className="public-menu-icon md:hidden" />
+              <Icon name="globe" className="hidden text-muted md:block" />
+              <span className="font-medium md:sr-only">{t.language}</span>
+              <span aria-hidden="true" className="ml-auto text-[15px] text-muted md:ml-0 md:text-ink">{LOCALE_NAMES[locale]}</span>
+              <Icon name="chevron-down" className="size-[18px] text-muted" />
+              <LanguageSwitcher locale={locale} label={t.language} options={languageOptions} surface="public" />
+            </div>
+          </div>
+        </nav>
+      </div>
+      {legal && locale !== "en" ? <p className="mx-auto max-w-[1200px] px-5 pb-3 text-sm text-muted">{t.legalNotice}</p> : null}
     </header>
   );
 }
 
-const footerLink = `inline-block py-1.5 leading-6 first-letter:uppercase ${textLinkClass}`;
+const footerLink = `inline-flex min-h-11 items-center py-1 first-letter:uppercase sm:min-h-9 ${textLinkClass}`;
 
 /** On phones a wide group takes the whole row and its links flow side by side. */
 function FooterGroup({ title, wide = false, children }: { title: string; wide?: boolean; children: ReactNode }) {
@@ -75,7 +107,7 @@ function FooterGroup({ title, wide = false, children }: { title: string; wide?: 
   );
 }
 
-export async function SiteFooter({ tagline, languages = false }: { tagline?: string; languages?: boolean }) {
+export async function SiteFooter({ languages = false }: { languages?: boolean } = {}) {
   const [locale, t, report, consent, faq, api, codex, cancel] = await Promise.all([
     getLocale(),
     getMessages(chromeMessages),
@@ -95,15 +127,14 @@ export async function SiteFooter({ tagline, languages = false }: { tagline?: str
     </li>
   );
   return (
-    <footer className="mt-auto border-t border-line bg-surface text-[15px]">
-      <div className="mx-auto flex max-w-[1200px] flex-col gap-8 px-4 py-9 sm:px-6 sm:py-12">
+    <footer className="mt-auto bg-quiet text-[15px]">
+      <div className="mx-auto flex max-w-[1200px] flex-col gap-8 px-5 py-9 sm:px-8 sm:py-12 lg:px-[60px]">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1.1fr_2fr] lg:gap-12">
-          <div className="flex flex-col gap-3">
+          <div className="hidden flex-col gap-3 lg:flex">
             <span className="flex items-center gap-2.5 text-ink">
-              <LogoMark />
+              <LogoMark className="size-[34px]" />
               <span className="font-display text-lg font-semibold">{site.brandName}</span>
             </span>
-            <p className="max-w-[340px] text-muted">{tagline ?? t.footer.tagline}</p>
           </div>
           <nav aria-label={t.about} className="grid grid-cols-2 gap-x-4 gap-y-7 sm:grid-cols-3 sm:gap-x-6">
             <FooterGroup title={t.footer.product}>

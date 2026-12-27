@@ -1,4 +1,7 @@
 const en = {
+  "menu": "Menu",
+  "fromPrice": "from {price}",
+  "rules10": "Our 10 rules",
   "close": "Close",
   "language": "Language",
   "main": "Main",
@@ -16,7 +19,7 @@ const en = {
     "refund": "Refund policy",
     "privacy": "Privacy",
     "contact": "Contact",
-    "tagline": "Paid codes keep working even if you stop paying us."
+
   }
 };
 export default en;

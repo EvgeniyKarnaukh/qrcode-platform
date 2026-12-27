@@ -1,4 +1,7 @@
 const it = {
+  "menu": "Menu",
+  "fromPrice": "da {price}",
+  "rules10": "Le nostre 10 regole",
   close: "Chiudi",
   language: "Lingua",
   main: "Principale",
@@ -16,7 +19,7 @@ const it = {
     refund: "Politica di rimborso",
     privacy: "Privacy",
     contact: "Contatti",
-    tagline: "I codici pagati continuano a funzionare anche se smetti di pagarci.",
+
   },
 };
 export default it;

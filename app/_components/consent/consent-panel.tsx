@@ -54,13 +54,17 @@ export function ConsentPanel({ t }: { t: ConsentMessages }) {
     const root = document.documentElement;
     const panel = element;
     function updateClearance() {
-      root.style.setProperty("--cookie-banner-clearance", `${panel.offsetHeight + 8}px`);
+      root.style.setProperty("--cookie-banner-clearance", `${panel.offsetHeight + 20}px`);
     }
     function keepFocusVisible(event: FocusEvent) {
       const target = event.target;
       if (!(target instanceof HTMLElement) || panel.contains(target) || dialog.current?.open) return;
       requestAnimationFrame(() => {
-        if (document.activeElement === target && target.getBoundingClientRect().bottom > panel.getBoundingClientRect().top) {
+        if (document.activeElement !== target) return;
+        const control = target.getBoundingClientRect();
+        const card = panel.getBoundingClientRect();
+        // On wide screens the card covers only the left: scrolling for a control beside it would close its open menu.
+        if (control.bottom > card.top && control.left < card.right && control.right > card.left) {
           target.scrollIntoView({ block: "center", inline: "nearest" });
         }
       });
@@ -90,21 +94,20 @@ export function ConsentPanel({ t }: { t: ConsentMessages }) {
     dialog.current?.showModal();
   }
 
+  const linkStart = t.description.lastIndexOf(t.descriptionSettings);
   return <>
-    {ready && !choice && <section ref={banner} data-testid="cookie-banner" aria-labelledby="cookie-title" className="fixed inset-x-0 bottom-0 z-40 border-t border-line-strong bg-surface shadow-lg print:hidden">
-      <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-3 px-4 py-3 sm:gap-4 sm:px-6 sm:py-4">
-        <div className="max-w-[650px]">
-          <h2 id="cookie-title" className="font-display font-semibold text-ink sm:text-lg">{t.title}</h2>
-          <p className="text-[13px] leading-snug text-ink-soft sm:text-sm">
-            {t.description}{" "}
-            {/* On phones the third choice sits in the text, so the banner leaves the page readable. */}
-            <button type="button" data-testid="cookie-banner-settings-mobile" className="cursor-pointer font-medium text-ink underline underline-offset-4 sm:hidden" onClick={settings}>{t.settings}</button>
-          </p>
-        </div>
-        <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-wrap">
-          <button type="button" className={primary} onClick={() => save({ analytics: true, advertising: true })}>{t.accept}</button>
+    {ready && !choice && <section ref={banner} data-testid="cookie-banner" aria-labelledby="cookie-title" className="fixed inset-x-3 bottom-3 z-40 rounded-[20px] bg-white p-4 shadow-[0_8px_32px_rgb(11_42_59_/_0.24)] sm:right-auto sm:w-[min(560px,calc(100%-24px))] print:hidden">
+      <div className="flex flex-col gap-3">
+        <h2 id="cookie-title" className="sr-only">{t.title}</h2>
+        <p className="text-[15px] leading-snug text-ink">
+          {t.description.slice(0, linkStart)}
+          <button type="button" data-testid="cookie-banner-settings-mobile" className="cursor-pointer font-medium text-ink underline underline-offset-4 sm:hidden" onClick={settings}>{t.descriptionSettings}</button>
+          <button type="button" data-testid="cookie-banner-settings-desktop" className="hidden cursor-pointer font-medium text-ink underline underline-offset-4 sm:inline" onClick={settings}>{t.descriptionSettings}</button>
+          {t.description.slice(linkStart + t.descriptionSettings.length)}
+        </p>
+        <div className="grid grid-cols-2 gap-2 [&>button]:min-w-0 [&>button]:px-2 [&>button]:[overflow-wrap:anywhere]">
+          <button type="button" data-testid="cookie-accept" className={primary} onClick={() => save({ analytics: true, advertising: true })}>{t.accept}</button>
           <button type="button" data-testid="cookie-reject" className={primary} onClick={() => save(DENIED)}>{t.reject}</button>
-          <button type="button" data-testid="cookie-banner-settings-desktop" className={`${button} hidden sm:block`} onClick={settings}>{t.settings}</button>
         </div>
       </div>
     </section>}

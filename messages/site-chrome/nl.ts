@@ -1,4 +1,7 @@
 const nl = {
+  "menu": "Menu",
+  "fromPrice": "vanaf {price}",
+  "rules10": "Onze 10 regels",
   close: "Sluiten",
   language: "Taal",
   main: "Hoofdmenu",
@@ -16,7 +19,7 @@ const nl = {
     refund: "Terugbetalingsbeleid",
     privacy: "Privacy",
     contact: "Contact",
-    tagline: "Betaalde codes blijven werken, ook als je ons niet meer betaalt.",
+
   },
 };
 export default nl;

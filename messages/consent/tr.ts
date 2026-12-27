@@ -1,6 +1,7 @@
 const tr = {
   title: "Çerez tercihleriniz",
-  description: "Siteyi çalıştırmak için gerekli çerezleri kullanırız. İzninizle, hangi reklamların müşteri getirdiğini ölçmek için reklam çerezleri de kullanırız. Bunu Çerez ayarları bölümünden istediğiniz zaman değiştirebilirsiniz.",
+  description: "Hangi reklamların müşteri getirdiğini görmek için çerez kullanabilir miyiz? Bunu Çerez ayarları bölümünden istediğiniz zaman değiştirebilirsiniz.",
+  descriptionSettings: "Çerez ayarları",
   accept: "Tümünü kabul et",
   reject: "Tümünü reddet",
   settings: "Ayarlar",

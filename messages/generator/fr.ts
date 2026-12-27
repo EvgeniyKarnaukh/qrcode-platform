@@ -1,6 +1,6 @@
 const fr = {
   defaultHeading: "Générateur de QR codes gratuit. Des codes qui fonctionnent toujours.",
-  defaultIntro: "Créez un code gratuit dans votre navigateur. Payez une fois pour modifier le lien plus tard et voir les scans. Sans abonnement.",
+
   kindLegend: "Que doit ouvrir le code ?",
   kinds: {
     website: "Site web",
@@ -104,9 +104,8 @@ const fr = {
     pdfPlainNote: "Le PDF ne garde que vos couleurs. Pour les formes, le logo et le cadre, utilisez SVG ou Imprimer.",
   },
   upsell: {
-    title: "Vous allez l’imprimer ? Rendez-le permanent.",
-    text: "Changez le lien après l’impression, voyez les scans et gardez un code qui fonctionne pour toujours, même si vous cessez de nous payer.",
-    cta: "Le rendre permanent, {price} une seule fois",
+    title: "Vous l’imprimez ? Rendez-le permanent",
+    text: "Changez le lien plus tard et voyez les scans. {price} une seule fois.",
   },
 };
 

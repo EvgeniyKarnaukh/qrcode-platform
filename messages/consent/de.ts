@@ -1,6 +1,7 @@
 const de = {
   title: "Ihre Cookie-Einstellungen",
-  description: "Wir verwenden notwendige Cookies, um die Website zu betreiben. Mit Ihrer Zustimmung verwenden wir auch Werbe-Cookies, um die Wirksamkeit unserer Anzeigen zu messen. Sie können Ihre Auswahl jederzeit unter „Cookie-Einstellungen“ ändern.",
+  description: "Dürfen wir mit Cookies messen, welche Anzeigen Kunden bringen? Sie können das jederzeit in den Cookie-Einstellungen ändern.",
+  descriptionSettings: "Cookie-Einstellungen",
   accept: "Alle akzeptieren",
   reject: "Alle ablehnen",
   settings: "Einstellungen",

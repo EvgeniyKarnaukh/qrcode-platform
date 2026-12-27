@@ -1,4 +1,7 @@
 const tr = {
+  "menu": "Menü",
+  "fromPrice": "{price} ve üzeri",
+  "rules10": "10 kuralımız",
   close: "Kapat",
   language: "Dil",
   main: "Ana menü",
@@ -16,7 +19,7 @@ const tr = {
     refund: "İade politikası",
     privacy: "Gizlilik",
     contact: "İletişim",
-    tagline: "Ücreti ödenmiş kodlar, bize ödeme yapmayı bıraksanız bile çalışmaya devam eder.",
+
   },
 };
 export default tr;

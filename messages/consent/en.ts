@@ -1,6 +1,7 @@
 const en = {
   title: "Your cookie choices",
-  description: "We use necessary cookies to run the site. With your permission, we also use advertising cookies to measure which ads bring customers. You can change this at any time in Cookie settings.",
+  description: "May we use cookies to see which ads bring customers? You can change this any time in Cookie settings.",
+  descriptionSettings: "Cookie settings",
   accept: "Accept all",
   reject: "Reject all",
   settings: "Settings",

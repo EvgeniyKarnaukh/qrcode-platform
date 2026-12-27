@@ -10,9 +10,10 @@ const boxed = "h-12 w-28 shrink-0 rounded-control border border-line-strong bg-s
 /** Covers its whole menu row, which must be `relative` and draw the word, the icon and the chevron itself. */
 const wholeRow = "absolute inset-0 size-full appearance-none bg-transparent pr-11 pl-[45%] text-right text-[15px] text-muted [text-align-last:right]";
 
-export function LanguageSwitcher({ locale, label, options, row = false }: {
+export function LanguageSwitcher({ locale, label, options, row = false, surface }: {
   /** One row of a menu: a tap anywhere on the row opens the list. */
   row?: boolean;
+  surface?: "public";
   locale: string;
   label: string;
   options: readonly LanguageOption[];
@@ -51,7 +52,7 @@ export function LanguageSwitcher({ locale, label, options, row = false }: {
       data-testid="language-switcher"
       value={locale}
       onChange={(event) => changeLanguage(event.target.value)}
-      className={`cursor-pointer ${row ? wholeRow : boxed}`}
+      className={`cursor-pointer ${surface === "public" ? "absolute inset-0 size-full cursor-pointer opacity-0 focus-visible:opacity-0" : row ? wholeRow : boxed}`}
     >
       {options.map((option) => (
         <option key={option.lang} value={option.lang} lang={option.lang}>{option.label}</option>

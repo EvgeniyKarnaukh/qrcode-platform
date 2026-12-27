@@ -1,6 +1,7 @@
 const pl = {
   title: "Twój wybór plików cookie",
-  description: "Używamy niezbędnych plików cookie, aby strona działała. Za twoją zgodą używamy też reklamowych plików cookie, aby mierzyć, które reklamy przyprowadzają klientów. Możesz to zmienić w każdej chwili w Ustawieniach plików cookie.",
+  description: "Czy możemy używać plików cookie, aby sprawdzać, które reklamy przyprowadzają klientów? Możesz to zmienić w każdej chwili w Ustawieniach plików cookie.",
+  descriptionSettings: "Ustawieniach plików cookie",
   accept: "Akceptuj wszystkie",
   reject: "Odrzuć wszystkie",
   settings: "Ustawienia",

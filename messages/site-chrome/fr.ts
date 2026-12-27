@@ -1,4 +1,7 @@
 const fr = {
+  "menu": "Menu",
+  "fromPrice": "dès {price}",
+  "rules10": "Nos 10 règles",
   "close": "Fermer",
   "language": "Langue",
   "main": "Navigation principale",
@@ -16,7 +19,7 @@ const fr = {
     "refund": "Politique de remboursement",
     "privacy": "Confidentialité",
     "contact": "Contact",
-    "tagline": "Les codes payés continuent de fonctionner même si vous cessez de nous payer."
+
   }
 };
 export default fr;

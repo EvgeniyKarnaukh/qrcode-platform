@@ -17,6 +17,7 @@ import {
   type ModuleShape,
   type QrStyle,
 } from "@/modules/qr-render";
+import { Icon } from "../icon";
 import type { CodeStyleMessages } from "@/messages/code-style";
 import { logoFromFile } from "../../_lib/logo-upload";
 
@@ -71,7 +72,12 @@ export function CodeStylePanel({
   style,
   onChange,
   t,
+  compact = false,
+  pictures = true,
 }: {
+  compact?: boolean;
+  /** False while the panel waits in a closed sheet: its pictures would be a quarter of the page. */
+  pictures?: boolean;
   style: QrStyle;
   onChange: (style: QrStyle) => void;
   t: CodeStyleMessages;
@@ -79,10 +85,10 @@ export function CodeStylePanel({
   const [uploadError, setUploadError] = useState("");
   return (
     <div className="flex flex-col gap-4">
-      <StylePresets style={style} onChange={onChange} t={t} />
+      <StylePresets style={style} onChange={onChange} t={t} pictures={pictures} />
       {style.logo ? <StyleLogo style={style} onChange={onChange} t={t} uploadError={uploadError} setUploadError={setUploadError} /> : null}
-      <details className="border-t border-line pt-4">
-        <summary data-testid="style-more-settings" className="min-h-7 cursor-pointer font-medium">{t.moreSettings}</summary>
+      <details className={compact ? "public-details border-t border-line" : "border-t border-line pt-4"}>
+        <summary data-testid="style-more-settings" className={compact ? "flex min-h-[54px] cursor-pointer items-center justify-between gap-2 font-medium" : "min-h-7 cursor-pointer font-medium"}>{t.moreSettings}{compact && <Icon name="chevron-down" className="details-chevron text-muted" />}</summary>
         <div className="mt-4 flex flex-col gap-6">
           <StyleMore style={style} onChange={onChange} t={t} />
           <StyleFrame style={style} onChange={onChange} t={t} />
@@ -94,17 +100,17 @@ export function CodeStylePanel({
 
 type Controls = { style: QrStyle; onChange: (style: QrStyle) => void; t: CodeStyleMessages };
 
-export function StylePresets({ style, onChange, t, kit = false }: Controls & { kit?: boolean }) {
+export function StylePresets({ style, onChange, t, kit = false, pictures = true }: Controls & { kit?: boolean; pictures?: boolean }) {
   const preset = presetOf(style);
   const thumbs = useMemo(
     () =>
-      Object.fromEntries(
+      !pictures ? null : Object.fromEntries(
         STYLE_PRESETS.map((p) => [
           p,
           svgSrc(withoutMargin({ ...applyPreset(DEFAULT_STYLE, p), logo: p === "logo" ? { kind: "preset", id: "link" } : null })),
         ]),
       ),
-    [],
+    [pictures],
   );
 
   return (<fieldset>
@@ -121,7 +127,7 @@ export function StylePresets({ style, onChange, t, kit = false }: Controls & { k
                 className={kit ? "flex min-w-0 cursor-pointer flex-col items-center gap-1 rounded-[14px] border-2 border-line bg-surface px-0.5 pt-2 pb-1.5 text-center text-xs font-medium text-ink [overflow-wrap:anywhere] aria-pressed:border-ink sm:text-[13px]" : "flex cursor-pointer flex-col items-center gap-1 rounded-control border border-line-strong bg-surface px-0.5 pt-2 pb-1.5 text-center text-xs font-medium text-ink aria-pressed:border-2 aria-pressed:border-ink sm:text-[13px]"}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element -- generated SVG, nothing to optimise */}
-                <img src={thumbs[p]} alt="" width={56} height={56} className={kit ? "h-auto w-full max-w-14" : "size-14"} />
+                {thumbs && <img src={thumbs[p]} alt="" width={56} height={56} className={kit ? "h-auto w-full max-w-14" : "size-14"} />}
                 {t.presets[p]}
               </button>
             ))}

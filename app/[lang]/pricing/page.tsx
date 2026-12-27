@@ -5,7 +5,7 @@ import { formatPrice } from "@/modules/i18n";
 import { getHref, getLocale, getMessages } from "@/modules/i18n/server";
 import messages from "@/messages/pricing";
 import type { WaitlistPlan } from "@/modules/marketing";
-import { navLinkClass, SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
+import { SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
 import { ShieldIcon } from "@/app/_components/free-generator";
 import { CanceledNotice } from "@/app/_components/canceled-notice";
 import { PlanChooser } from "./plan-chooser";
@@ -38,17 +38,7 @@ export default async function PricingPage() {
   return (
     <div className="flex min-h-screen flex-col bg-ground">
       <SeoJsonLd path="/pricing" />
-      <SiteHeader>
-        <Link href={to("/pricing")} aria-current="page" className={`${navLinkClass} font-semibold underline underline-offset-6`}>
-          {t.nav.pricing}
-        </Link>
-        <Link href={to("/")} className={navLinkClass}>
-          {t.nav.freeGenerator}
-        </Link>
-        <Link href={to("/dashboard")} prefetch={false} className={navLinkClass}>
-          {t.nav.myCodes}
-        </Link>
-      </SiteHeader>
+      <SiteHeader currentPath="/pricing" />
 
       <main className="mx-auto flex w-full max-w-[1200px] flex-col gap-16 px-4 sm:px-6 pt-9 sm:pt-14 pb-24">
         <div className="flex flex-col items-center gap-4 text-center">

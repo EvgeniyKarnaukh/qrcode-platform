@@ -1,6 +1,6 @@
 const nl = {
   defaultHeading: "Gratis QR-codegenerator. Codes die nooit stoppen met werken.",
-  defaultIntro: "Maak gratis een code in je browser. Betaal één keer om de link later te wijzigen en scans te zien. Geen abonnement.",
+
   kindLegend: "Wat moet de code openen?",
   kinds: {
     website: "Website",
@@ -104,9 +104,8 @@ const nl = {
     pdfPlainNote: "PDF bewaart alleen je kleuren. Gebruik SVG of Afdrukken voor vormen, logo en kader.",
   },
   upsell: {
-    title: "Ga je dit drukken? Maak hem permanent.",
-    text: "Wijzig de link na het drukken, bekijk de scans en gebruik hem voor altijd, ook als je ons niet meer betaalt.",
-    cta: "Maak hem permanent, eenmalig {price}",
+    title: "Ga je hem drukken? Maak hem permanent",
+    text: "Wijzig de link later en bekijk de scans. Eenmalig {price}.",
   },
 };
 

@@ -16,8 +16,10 @@ export function Field({
   hint,
   error,
   children,
+  hideLabel = false,
 }: {
   label: string;
+  hideLabel?: boolean;
   hint?: string;
   error?: string;
   children: (props: FieldProps) => ReactNode;
@@ -27,7 +29,7 @@ export function Field({
   const note = error || hint;
   return (
     <div className="flex flex-col gap-2">
-      <label htmlFor={id} className={labelClass}>
+      <label htmlFor={id} className={hideLabel ? "sr-only" : labelClass}>
         {label}
       </label>
       {children({ id, "aria-invalid": Boolean(error), "aria-describedby": note ? noteId : undefined })}
@@ -49,6 +51,7 @@ export function issueText(issue: Issue | null, m: GeneratorMessages): string | u
 
 interface TextInputProps {
   label: string;
+  hideLabel?: boolean;
   hint?: string;
   error?: string;
   value: string;
@@ -60,9 +63,9 @@ interface TextInputProps {
   testId?: string;
 }
 
-function TextInput({ label, hint, error, value, onChange, placeholder, type = "text", autoComplete, multiline, testId }: TextInputProps) {
+function TextInput({ label, hint, error, value, onChange, placeholder, type = "text", autoComplete, multiline, testId, hideLabel }: TextInputProps) {
   return (
-    <Field label={label} hint={hint} error={error}>
+    <Field label={label} hint={hint} error={error} hideLabel={hideLabel}>
       {(props) =>
         multiline ? (
           <textarea
@@ -100,7 +103,9 @@ export function TypeForm({
   onChange,
   issue,
   m,
+  compact = false,
 }: {
+  compact?: boolean;
   kind: Kind;
   input: GeneratorInput;
   onChange: (next: GeneratorInput) => void;
@@ -116,7 +121,9 @@ export function TypeForm({
     case "website":
       return (
         <TextInput
+          testId={compact ? "free-link" : undefined}
           label={f.link.label}
+          hideLabel={compact}
           type="url"
           autoComplete="url"
           placeholder={f.link.placeholder}
@@ -132,6 +139,7 @@ export function TypeForm({
       return (
         <>
           <TextInput
+            testId={compact ? "free-wifi-ssid" : undefined}
             label={f.ssid.label}
             placeholder={f.ssid.placeholder}
             value={wifi.ssid}
@@ -154,6 +162,7 @@ export function TypeForm({
           </div>
           {wifi.security !== "nopass" ? (
             <TextInput
+              testId={compact ? "free-wifi-password" : undefined}
               label={f.wifiPassword.label}
               value={wifi.password}
               onChange={(password) => setWifi({ password })}
@@ -264,6 +273,7 @@ export function TypeForm({
       return (
         <TextInput
           label={f.text.label}
+          hideLabel={compact}
           hint={f.text.hint}
           placeholder={f.text.placeholder}
           multiline
@@ -304,6 +314,7 @@ export function TypeForm({
       return (
         <TextInput
           label={f.phone.label}
+          hideLabel={compact}
           hint={f.phone.hint}
           type="tel"
           autoComplete="tel"

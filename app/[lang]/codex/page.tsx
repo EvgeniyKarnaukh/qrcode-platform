@@ -3,7 +3,7 @@ import Link from "next/link";
 import { format, formatDate } from "@/modules/i18n";
 import { getHref, getLocale, getMessages } from "@/modules/i18n/server";
 import messages from "@/messages/codex";
-import { buttonPrimary, buttonSecondary, navLinkClass, SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
+import { buttonPrimary, buttonSecondary, SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
 import { ShieldIcon } from "@/app/_components/free-generator";
 import { CODEX_RULES, CODEX_UPDATED, RULE_STATUS_CLASS } from "@/app/_lib/codex";
 
@@ -20,17 +20,7 @@ export default async function CodexPage() {
   return (
     <div className="flex min-h-screen flex-col bg-ground">
       <SeoJsonLd path="/codex" />
-      <SiteHeader>
-        <Link href={to("/pricing")} className={navLinkClass}>
-          {t.navPricing}
-        </Link>
-        <Link href={to("/")} className={navLinkClass}>
-          {t.navGenerator}
-        </Link>
-        <Link href={to("/dashboard")} className={navLinkClass}>
-          {t.navMyCodes}
-        </Link>
-      </SiteHeader>
+      <SiteHeader currentPath="/codex" />
 
       <main className="mx-auto flex w-full max-w-[900px] flex-col gap-12 px-4 sm:px-6 py-9 sm:py-14">
         <header className="flex flex-col gap-4">

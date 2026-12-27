@@ -12,7 +12,7 @@ import siteMessages from "@/messages/site";
 import packsMessages from "@/messages/packs";
 import codeStyle, { type CodeStyleMessages } from "@/messages/code-style";
 import generatorMessages, { type GeneratorMessages } from "@/messages/generator";
-import { navLinkClass, SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
+import { SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
 import { ShieldIcon } from "@/app/_components/free-generator";
 import { CreateForm } from "./create-form";
 
@@ -25,22 +25,15 @@ const codePrice = (locale: Awaited<ReturnType<typeof getLocale>>) => formatLocal
 const SAMPLE_QR_TEXT = shortLinkQrText(shortLinkUrl("https://ltqr.net", "abcdefg"), true);
 
 export default async function CreatePage({ searchParams }: PageProps<"/[lang]/create">) {
-  const [styleMessages, generator, copy, to] = await Promise.all([
-    getMessages(codeStyle), getMessages(generatorMessages), getMessages(siteMessages), getHref(),
+  const [styleMessages, generator, copy] = await Promise.all([
+    getMessages(codeStyle), getMessages(generatorMessages), getMessages(siteMessages),
   ]);
   const c = copy.create;
   const locale = await getLocale();
   return (
     <div className="flex min-h-screen flex-col bg-ground">
       <SeoJsonLd path="/create" />
-      <SiteHeader>
-        <Link href={to("/")} className={navLinkClass}>
-          {c.free}
-        </Link>
-        <Link href={to("/dashboard")} prefetch={false} className={navLinkClass}>
-          {c.codes}
-        </Link>
-      </SiteHeader>
+      <SiteHeader />
       <main className="mx-auto grid w-full max-w-[1200px] grid-cols-1 gap-10 px-4 sm:px-6 py-9 sm:py-14 lg:grid-cols-[1fr_420px]">
         <section className="flex flex-col gap-6">
           <h1 className="font-display text-[34px] leading-tight font-semibold sm:text-5xl">
