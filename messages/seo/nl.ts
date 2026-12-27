@@ -259,6 +259,10 @@ const nl = {
     title: "QR-codes beheer: facturen",
     description: "Afgeschermd beheeroverzicht van facturen.",
   },
+  "/admin/invoices/new": {
+    title: "QR code admin new invoice",
+    description: "Restricted administrative form for issuing a new bank transfer invoice.",
+  },
   "/admin/invoices/[id]": {
     title: "QR-codes beheer: factuurdetails",
     description: "Afgeschermde beheerweergave van één factuur.",

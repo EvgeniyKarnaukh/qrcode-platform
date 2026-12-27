@@ -259,6 +259,10 @@ const uk = {
     title: "Адміністрування QR-кодів: рахунки",
     description: "Закритий адміністративний огляд рахунків.",
   },
+  "/admin/invoices/new": {
+    title: "QR code admin new invoice",
+    description: "Restricted administrative form for issuing a new bank transfer invoice.",
+  },
   "/admin/invoices/[id]": {
     title: "Адміністрування QR-кодів: деталі рахунку",
     description: "Закритий адміністративний перегляд одного рахунку.",

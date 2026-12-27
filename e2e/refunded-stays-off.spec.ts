@@ -19,9 +19,10 @@ test("ending an abuse pause does not turn on a code that is disputed or refunded
   expect((await db.from("admin_members").insert({ user_id: await userIdOf(admin) })).error).toBeNull();
   const press = async (button: string) => {
     await page.goto(`/admin/codes/${code!.id}`);
-    const form = page.locator("form").filter({ has: page.getByRole("button", { name: button, exact: true }) });
+    await page.getByTestId(button === "Pause code" ? "admin-code-pause" : "admin-code-restore").click();
+    const form = page.getByTestId("admin-code-sheet").locator("form");
     await form.locator('input[name="note"]').fill("e2e");
-    await form.getByRole("button").click();
+    await form.getByTestId("admin-action-confirm").click();
   };
 
   await press("Pause code");

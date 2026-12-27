@@ -3,107 +3,66 @@ import Link from "next/link";
 import { getCodeForModeration } from "@/modules/codes/server";
 import { format } from "@/modules/i18n";
 import { hoursUntilDue } from "@/modules/safety";
-import { listReports, type AbuseReport } from "@/modules/safety/server";
-import adminMessages from "@/messages/admin";
-import { decideReportAction } from "../actions";
-import { AdminPage, cardClass, dangerButton, fieldClass, formatWhen, Notice, smallButton } from "../_lib/frame";
+import { listReports, countOpenReports, type AbuseReport } from "@/modules/safety/server";
+import type { AdminMessages } from "@/messages/admin";
+import { accountHeading, quietLinkClass } from "@/app/_components/chrome-classes";
+import { LogoMark } from "@/app/_components/site-chrome";
+import { AdminPage, formatWhen, Notice } from "../_lib/frame";
+import { AdminList, Facts, Filters } from "../_lib/list";
+import { Decision, ReportHeading } from "./decision";
 
-export function generateMetadata() {
-  return seoMetadata("/admin/reports");
-}
-
+export function generateMetadata() { return seoMetadata("/admin/reports"); }
 const FILTERS = ["open", "actioned", "dismissed", "all"] as const;
 
 export default function AdminReportsPage({ searchParams }: PageProps<"/[lang]/admin/reports">) {
-  return (
-    <AdminPage section="reports">
-      {async ({ t }) => {
-        const sp = await searchParams;
-        const status = FILTERS.find((f) => f === sp.status) ?? "open";
-        const reports = await listReports({ status });
-        const r = t.reports;
-        const filterText = { open: r.filterOpen, actioned: r.filterActioned, dismissed: r.filterDismissed, all: r.filterAll };
-        return (
-          <>
-            <div className="flex flex-wrap items-baseline justify-between gap-3">
-              <h1 className="font-display text-3xl font-semibold">{r.title}</h1>
-              <p className="text-muted">{r.promise}</p>
-            </div>
-            <Notice value={sp.notice} t={t.notices} />
-            <div className="flex flex-wrap gap-2">
-              {FILTERS.map((f) => (
-                <Link
-                  key={f}
-                  href={`/admin/reports?status=${f}`}
-                  aria-current={f === status ? "page" : undefined}
-                  className={`${smallButton} aria-[current=page]:border-ink aria-[current=page]:bg-ground`}
-                >
-                  {filterText[f]}
-                </Link>
-              ))}
-            </div>
-            {reports.length === 0 ? <p className="text-muted">{r.empty}</p> : null}
-            {reports.map((report) => (
-              <ReportCard key={report.id} report={report} t={t} />
-            ))}
-          </>
-        );
-      }}
-    </AdminPage>
-  );
+  return <AdminPage section="reports">{async ({ t }) => {
+    const sp = await searchParams;
+    const status = FILTERS.find(f => f === sp.status) ?? "open";
+    const p = t.panel, r = t.reports;
+    const filterText = { open: r.filterOpen, actioned: r.filterActioned, dismissed: r.filterDismissed, all: r.filterAll };
+    const [open, counts] = await Promise.all([listReports({ status: "open", limit: 200 }), countOpenReports()]);
+    const requested = typeof sp.report === "string" ? sp.report : null;
+    let selected = requested ? open.find(x => x.id === requested) : !sp.status ? open[0] : undefined;
+    if (requested && !selected) {
+      // The safety module exposes bounded lists, not an id lookup. Search each filter so
+      // any item visible in a decided list can still be opened when the all-list is full.
+      const lists = await Promise.all([listReports({ status: "actioned", limit: 200 }), listReports({ status: "dismissed", limit: 200 })]);
+      selected = lists.flat().find(x => x.id === requested);
+    }
+    if (selected) return <ReportView key={selected.id} report={selected} t={t} count={counts.open} notice={sp.notice} />;
+    if (!sp.status && !requested) return <div className="flex min-h-[65dvh] flex-col items-center justify-center gap-4 text-center [&>svg]:size-28" data-testid="admin-reports-done">
+      <LogoMark /><ReportHeading title={p.allDone} focus={Boolean(sp.notice)} /><Notice value={sp.notice} t={t.notices} /><p className="text-muted">{p.everyAnswered}</p><Link className={quietLinkClass} href="/admin/reports?status=open">{p.allReports}</Link>
+    </div>;
+    const reports = status === "open" ? open : await listReports({ status, limit: 200 });
+    return <>
+      <h1 className={accountHeading}>{p.allReports}</h1><Notice value={requested ? "failed" : sp.notice} t={t.notices} /><p className="text-muted">{r.promise}</p>
+      <Filters label={t.codes.status} items={FILTERS.map(f => ({ label: filterText[f], href: `/admin/reports?status=${f}`, current: status === f }))} />
+      {counts.open > 0 && <Link className={quietLinkClass} href="/admin/reports">{p.oneByOne}</Link>}
+      {reports.length ? <AdminList close={p.close} rows={reports.map(report => ({ id: report.id, report: true, first: t.categories[report.category], second: `${report.slug} · ${formatWhen(report.createdAt)}`, right: filterText[report.status], href: `/admin/reports?report=${report.id}` }))} /> : <p className="text-muted">{r.empty}</p>}
+    </>;
+  }}</AdminPage>;
 }
 
-async function ReportCard({ report, t }: { report: AbuseReport; t: typeof adminMessages.en }) {
-  const r = t.reports;
+async function ReportView({ report, t, count, notice }: { report: AbuseReport; t: AdminMessages; count: number; notice: string | string[] | undefined }) {
+  const p = t.panel;
+  const code = report.codeId ? await getCodeForModeration(report.codeId) : null;
+  const open = report.status === "open";
   const hours = hoursUntilDue(report.dueAt);
-  const overdue = hours < 0;
-  const destination = report.codeId ? await getCodeForModeration(report.codeId) : null;
-  return (
-    <article data-testid={`admin-report-${report.id}`} className={`${cardClass} flex min-w-0 flex-col gap-3 ${report.status === "open" && overdue ? "border-2 border-alert" : ""}`}>
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="max-w-full overflow-x-auto whitespace-nowrap font-mono text-lg font-semibold">{report.slug}</h2>
-        <div className="flex flex-wrap items-center gap-2 text-sm">
-          <span className="rounded-full bg-alert-soft px-3 py-1 font-medium text-alert">{t.categories[report.category]}</span>
-          {report.status === "open" ? (
-            <span className={`rounded-full px-3 py-1 font-medium ${overdue ? "bg-alert text-white" : "bg-ground"}`}>
-              {format(overdue ? r.overdue : r.due, { hours: Math.abs(Math.round(hours)) })}
-            </span>
-          ) : (
-            <span className="text-muted">{format(r.handled, { when: formatWhen(report.handledAt) })}</span>
-          )}
-        </div>
-      </div>
-      <dl className="grid min-w-0 grid-cols-[max-content_1fr] gap-x-4 gap-y-1 overflow-x-auto text-[15px]" data-testid="admin-report-values" tabIndex={0} aria-label={report.slug}>
-        <dt className="text-muted">{t.code.opens}</dt>
-        <dd className="whitespace-nowrap" data-testid="admin-report-destination">{destination?.destination ?? "—"}</dd>
-        <dt className="text-muted">{t.codes.status}</dt>
-        <dd>{destination ? t.status[destination.status] : "—"}</dd>
-        <dt className="text-muted">{r.reporter}</dt>
-        <dd className="whitespace-nowrap" data-testid="admin-report-email">{report.reporterEmail ?? r.anonymous}</dd>
-        <dt className="text-muted">{r.received}</dt>
-        <dd>{formatWhen(report.createdAt)}</dd>
-      </dl>
-      {report.details ? <p className="rounded-control bg-ground px-4 py-3 whitespace-pre-wrap break-words">{report.details}</p> : null}
-      {report.resolutionNote ? <p className="break-words text-sm text-muted">{report.resolutionNote}</p> : null}
-      {report.status === "open" ? (
-        <form action={decideReportAction} className="flex flex-col gap-2 border-t border-line pt-3">
-          <input type="hidden" name="reportId" value={report.id} />
-          <input name="note" required maxLength={2000} placeholder={r.notePlaceholder} className={fieldClass} />
-          <div className="flex flex-wrap gap-2">
-            <button type="submit" name="decision" value="pause" className={dangerButton}>
-              {r.pause}
-            </button>
-            <button type="submit" name="decision" value="dismiss" className={smallButton}>
-              {r.dismiss}
-            </button>
-            {report.codeId ? (
-              <Link href={`/admin/codes/${report.codeId}`} className={smallButton}>
-                {r.openCode}
-              </Link>
-            ) : null}
-          </div>
-        </form>
-      ) : null}
-    </article>
-  );
+  return <article data-testid={`admin-report-${report.id}`} className="flex min-h-[calc(100dvh-160px)] min-w-0 flex-col gap-5 sm:min-h-0">
+    {open && <p className="-mb-3.5 text-muted">{count === 1 ? p.lastOne : format(p.position, { count })}</p>}
+    <ReportHeading title={p.reported[report.category]} focus={Boolean(notice)} />
+    <Notice value={notice} t={t.notices} />
+    <Facts facts={[
+      { label: p.codeOpens, value: code?.destination ?? "—", testId: "admin-report-destination" },
+      { label: p.code, value: report.codeId ? <Link href={`/admin/codes/${report.codeId}`}>{report.slug}</Link> : report.slug },
+      { label: p.codeStatus, value: code ? t.status[code.status] : "—" },
+      { label: p.reportedBy, value: report.reporterEmail ?? p.visitor, testId: "admin-report-email" },
+      { label: p.received, value: formatWhen(report.createdAt) },
+      { label: p.answerBy, value: <>{formatWhen(report.dueAt)} {open && hours < 0 && <span className="text-alert">{format(t.reports.overdue, { hours: Math.abs(Math.round(hours)) })}</span>}</> },
+      ...(!open ? [{ label: p.decision, value: `${report.status === "actioned" ? t.reports.filterActioned : t.reports.filterDismissed} · ${formatWhen(report.handledAt)}` }, { label: p.note, value: report.resolutionNote ?? "—" }] : []),
+    ]} />
+    {report.details && <div><p className="text-muted">{p.theyWrote}</p><p className="whitespace-pre-wrap [overflow-wrap:anywhere]">{report.details}</p></div>}
+    {open && <Decision id={report.id} t={p} />}
+    <Link className={quietLinkClass} href="/admin/reports?status=open">{p.allReports}</Link>
+  </article>;
 }

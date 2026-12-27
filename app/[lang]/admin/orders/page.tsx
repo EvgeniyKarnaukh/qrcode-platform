@@ -1,9 +1,10 @@
+import { accountHeading } from "@/app/_components/chrome-classes";
+import { AdminList, Search, Filters } from "../_lib/list";
 import { seoMetadata } from "@/app/_lib/seo";
-import Link from "next/link";
-import { INVOICE_SKU } from "@/modules/billing";
+import { INVOICE_SKU, SKUS } from "@/modules/billing";
 import { listOrdersForAdmin, type AdminOrder } from "@/modules/billing/server";
-import { format, formatPrice } from "@/modules/i18n";
-import { AdminPage, fieldClass, formatWhen, Pager, pageNumber, searchValue, smallButton, tableClass, tableScrollClass } from "../_lib/frame";
+import { plural, formatPrice } from "@/modules/i18n";
+import { AdminPage, formatWhen, Pager, pageNumber, searchValue } from "../_lib/frame";
 
 export function generateMetadata() {
   return seoMetadata("/admin/orders");
@@ -26,62 +27,18 @@ export default function AdminOrdersPage({ searchParams }: PageProps<"/[lang]/adm
           `/admin/orders?${new URLSearchParams({ ...(search && { q: search }), ...(status !== "all" && { status }), page: String(p) })}`;
         return (
           <>
-            <h1 className="font-display text-3xl font-semibold">{o.title}</h1>
-            <form className="flex flex-wrap gap-2" action="/admin/orders">
-              <input name="q" defaultValue={search} placeholder={o.searchPlaceholder} className={`${fieldClass} min-w-64 flex-1`} />
-              <select name="status" defaultValue={status} className={fieldClass}>
-                <option value="all">{o.allStatuses}</option>
-                {STATUSES.map((s) => (
-                  <option key={s} value={s}>
-                    {o.statuses[s]}
-                  </option>
-                ))}
-              </select>
-              <button type="submit" className={smallButton}>
-                {t.codes.search}
-              </button>
-            </form>
-            <p className="text-sm text-muted">{format(o.total, { count: total })}</p>
-            {orders.length === 0 ? (
-              <p className="text-muted">{o.empty}</p>
-            ) : (
-              <div className={tableScrollClass} role="region" aria-label={o.title} tabIndex={0} data-testid="admin-table">
-                <table className={tableClass}>
-                  <thead>
-                    <tr>
-                      <th>{o.when}</th>
-                      <th>{o.buyer}</th>
-                      <th>{o.product}</th>
-                      <th>{o.amount}</th>
-                      <th>{o.status}</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {orders.map((order) => (
-                      <tr key={order.id} data-testid={`admin-row-${order.id}`}>
-                        <td className="whitespace-nowrap">{formatWhen(order.createdAt)}</td>
-                        <td className="whitespace-nowrap" data-testid="admin-email">{order.email ?? "—"}</td>
-                        <td className="whitespace-nowrap" data-testid="admin-link-cell">
-                          {order.codeId ? (
-                            <Link href={`/admin/codes/${order.codeId}`} data-testid="admin-link">{order.sku}</Link>
-                          ) : order.sku === INVOICE_SKU ? (
-                            <Link href={`/admin/invoices/${order.id}`} data-testid="admin-link">{order.sku}</Link>
-                          ) : (
-                            order.sku
-                          )} ×{order.quantity}
-                        </td>
-                        <td className="whitespace-nowrap">
-                          {order.amountTotal != null ? formatPrice("en", order.amountTotal, (order.currency ?? "eur").toUpperCase()) : "—"}
-                        </td>
-                        <td className="whitespace-nowrap" data-testid="admin-order-status">
-                          {o.statuses[order.status]} <span className="text-sm text-muted">· {order.livemode ? o.live : o.test}</span>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            )}
+            <h1 className={accountHeading}>{o.title}</h1>
+            <Search path="/admin/orders" q={search} placeholder={o.searchPlaceholder} find={t.panel.find} hidden={status !== "all" ? { status } : {}} />
+            <Filters label={o.status} items={["all", ...STATUSES].map(s => ({ label: s === "all" ? t.panel.all : o.statuses[s as AdminOrder["status"]], current: s === status, href: "/admin/orders?" + new URLSearchParams({ ...(search && { q: search }), ...(s !== "all" && { status: s }) }) }))} />
+            <p className="text-[15px] text-muted">{plural("en", total, t.panel.ordersCount)}</p>
+            {orders.length ? <AdminList close={t.panel.close} rows={orders.map(order => {
+              const amount = order.amountTotal != null ? formatPrice("en", order.amountTotal, (order.currency ?? "eur").toUpperCase()) : "—";
+              return { id: order.id, first: order.codeId || Object.hasOwn(SKUS, order.sku) || order.sku === INVOICE_SKU ? plural("en", order.quantity, t.panel.codesCount) : order.sku,
+                second: [order.email ?? "—", formatWhen(order.createdAt), !order.livemode ? o.test : ""].filter(Boolean).join(" · "), right: order.status === "paid" ? amount : o.statuses[order.status],
+                rightTest: "admin-order-status", tone: order.status === "paid" ? "text-evergreen" : order.status === "refunded" || order.status === "disputed" ? "text-alert" : "text-muted",
+                facts: [{ label: o.buyer, value: order.email ?? "—", testId: "admin-email" }, { label: o.when, value: formatWhen(order.createdAt) }, { label: o.product, value: `${order.sku} ×${order.quantity}` }, { label: o.amount, value: amount }, { label: o.status, value: `${o.statuses[order.status]} · ${order.livemode ? o.live : o.test}`, testId: "admin-order-status" }],
+                action: order.codeId ? { href: `/admin/codes/${order.codeId}`, label: t.panel.openCode } : order.sku === INVOICE_SKU ? { href: `/admin/invoices/${order.id}`, label: t.panel.openInvoice } : undefined };
+            })} /> : <p className="text-muted">{o.empty}</p>}
             <Pager page={page} total={total} perPage={PER_PAGE} baseHref={qs} t={t.codes} />
           </>
         );

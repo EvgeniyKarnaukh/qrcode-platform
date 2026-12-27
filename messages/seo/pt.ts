@@ -264,6 +264,10 @@ const pt = {
     title: "Faturas na administração dos códigos QR",
     description: "Resumo de administração restrito das faturas.",
   },
+  "/admin/invoices/new": {
+    title: "QR code admin new invoice",
+    description: "Restricted administrative form for issuing a new bank transfer invoice.",
+  },
   "/admin/invoices/[id]": {
     title: "Detalhe da fatura na administração",
     description: "Detalhe de administração restrito de uma fatura.",

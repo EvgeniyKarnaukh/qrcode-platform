@@ -1,3 +1,6 @@
+import { accountHeading, accountField, accountQuiet, quietLinkClass } from "@/app/_components/chrome-classes";
+import { Facts } from "../../_lib/list";
+import { SheetTrigger } from "../../_lib/action-sheet";
 import { seoMetadata } from "@/app/_lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -9,7 +12,7 @@ import { threatLabel } from "@/modules/safety";
 import { latestPauses, listActionsForCode, listChecksForCode, listReports } from "@/modules/safety/server";
 import { requestOrigin } from "@/app/_lib/origin";
 import { checkLinkNowAction, pauseCodeAction, restoreCodeAction } from "../../actions";
-import { AdminPage, cardClass, dangerButton, fieldClass, formatWhen, Notice, smallButton } from "../../_lib/frame";
+import { AdminPage, formatWhen, Notice } from "../../_lib/frame";
 
 export function generateMetadata() {
   return seoMetadata("/admin/codes/[id]");
@@ -41,81 +44,29 @@ export default function AdminCodePage({ params, searchParams }: PageProps<"/[lan
 
         return (
           <>
-            <Link href="/admin/codes" className="text-sm">
-              ← {c.back}
-            </Link>
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <h1 className="font-mono text-3xl font-semibold">{code.slug}</h1>
-              <span className={`rounded-full px-3 py-1 font-medium ${working ? "bg-evergreen-soft text-evergreen-deep" : "bg-alert-soft text-alert"}`}>
-                {t.status[code.status]}
-              </span>
-            </div>
+            <Link href="/admin/codes" className={quietLinkClass + " -mb-3"}>← {t.nav.codes}</Link>
+            <h1 className={accountHeading}>{code.slug}</h1>
+            {code.name && <p className="-mt-3 text-muted [overflow-wrap:anywhere]">{code.name}</p>}
             <Notice value={sp.notice} t={t.notices} />
-            {code.status === "blocked" && pause ? (
-              <p className="rounded-control bg-alert-soft px-4 py-3 text-alert">
-                {format(c.pausedWhy, { reason: reasonText[pause.reason] })}
-                {pause.note ? ` · ${pause.note}` : ""}
-              </p>
-            ) : null}
-
-            <section className={`${cardClass} grid min-w-0 grid-cols-[max-content_1fr] gap-x-6 gap-y-2 overflow-x-auto`}>
-              <span className="text-muted">{c.shortLink}</span>
-              <span className="font-mono whitespace-nowrap">{shortLinkFor(origin, code)}</span>
-              <span className="text-muted">{c.opens}</span>
-              <span className="whitespace-nowrap">{code.destination}</span>
-              <span className="text-muted">{c.owner}</span>
-              <span className="whitespace-nowrap">
-                {code.ownerId ? <Link href={`/admin/codes?owner=${code.ownerId}`}>{emails.get(code.ownerId) ?? code.ownerId}</Link> : "—"}
-              </span>
-              <span className="text-muted">{c.paidAt}</span>
-              <span>{formatWhen(code.paidAt)}</span>
-              <span className="text-muted">{c.created}</span>
-              <span>{formatWhen(code.createdAt)}</span>
-            </section>
-
-            <div className="grid gap-4 md:grid-cols-2">
-              {working ? (
-                <form action={pauseCodeAction} className={`${cardClass} flex flex-col gap-3 border-alert`}>
-                  <h2 className="text-lg font-semibold">{c.pauseTitle}</h2>
-                  <p className="text-sm text-muted">{c.pauseHelp}</p>
-                  <input type="hidden" name="codeId" value={code.id} />
-                  <input name="note" required maxLength={2000} placeholder={c.pauseNote} className={fieldClass} />
-                  <button type="submit" className={`${dangerButton} self-start`}>
-                    {c.pause}
-                  </button>
-                </form>
-              ) : null}
-              {code.status === "blocked" ? (
-                <form action={restoreCodeAction} className={`${cardClass} flex flex-col gap-3`}>
-                  <h2 className="text-lg font-semibold">{c.restoreTitle}</h2>
-                  <input type="hidden" name="codeId" value={code.id} />
-                  <input name="note" required maxLength={2000} placeholder={c.restoreNote} className={fieldClass} />
-                  <button type="submit" className={`${smallButton} self-start`}>
-                    {c.restore}
-                  </button>
-                </form>
-              ) : null}
-              {code.destination ? (
-                <form action={checkLinkNowAction} className={`${cardClass} flex flex-col gap-3`}>
-                  <h2 className="text-lg font-semibold">{c.checks}</h2>
-                  <input type="hidden" name="codeId" value={code.id} />
-                  <button type="submit" className={`${smallButton} self-start`}>
-                    {c.checkNow}
-                  </button>
-                  {checks.length === 0 ? <p className="text-sm text-muted">{c.none}</p> : null}
-                  <ul className="flex flex-col gap-1 text-sm">
-                    {checks.map((k, i) => (
-                      <li key={i} className={k.verdict === "unsafe" ? "font-medium text-alert" : ""}>
-                        {formatWhen(k.checkedAt)} · {t.checkVerdict[k.verdict]}
-                        {k.threats.length ? ` · ${k.threats.map(threatLabel).join(", ")}` : ""} · {k.context}
-                      </li>
-                    ))}
-                  </ul>
-                </form>
-              ) : null}
+            <p data-testid="admin-code-status" className={working ? "font-semibold text-evergreen" : "font-semibold text-alert"}>{t.status[code.status]}</p>
+            {code.status === "blocked" && pause && <p className="text-alert [overflow-wrap:anywhere]">{format(c.pausedWhy, { reason: reasonText[pause.reason] })}{pause.note ? ` · ${pause.note}` : ""}</p>}
+            <Facts facts={[
+              { label: c.shortLink, value: shortLinkFor(origin, code) },
+              { label: c.opens, value: code.destination, testId: "admin-destination" },
+              { label: c.owner, value: code.ownerId ? <Link href={`/admin/codes?owner=${code.ownerId}`}>{emails.get(code.ownerId) ?? code.ownerId}</Link> : "—", testId: "admin-email" },
+              { label: c.paidAt, value: formatWhen(code.paidAt) },
+              { label: c.created, value: formatWhen(code.createdAt) },
+            ]} />
+            <div className="flex flex-wrap items-center gap-3">
+              {working && <SheetTrigger title={t.panel.pauseQuestion} label={t.panel.pauseCode} action={pauseCodeAction} testId="admin-code-pause" sheetId="admin-code-sheet" confirm={t.panel.pauseCode} close={t.panel.keep} danger>
+                <p className="text-muted">{c.pauseHelp}</p><input type="hidden" name="codeId" value={code.id} /><label className="flex flex-col gap-1">{t.panel.why}<input data-sheet-focus name="note" required maxLength={2000} className={accountField} /></label>
+              </SheetTrigger>}
+              {code.status === "blocked" && <SheetTrigger title={t.panel.restoreQuestion} label={t.panel.restore} action={restoreCodeAction} testId="admin-code-restore" sheetId="admin-code-sheet" confirm={t.panel.restore} close={t.panel.close}>
+                <input type="hidden" name="codeId" value={code.id} /><label className="flex flex-col gap-1">{t.panel.whatChecked}<input data-sheet-focus name="note" required maxLength={2000} className={accountField} /></label>
+              </SheetTrigger>}
+              {code.destination && <form action={checkLinkNowAction}><input type="hidden" name="codeId" value={code.id} /><button data-testid="admin-code-check" className={accountQuiet} type="submit">{t.panel.checkLink}</button></form>}
             </div>
-
-            <Section title={c.reports} empty={reports.length === 0} none={c.none}>
+            <Section title={c.reports} empty={reports.length === 0}>
               {reports.map((r) => (
                 <li key={r.id}>
                   {formatWhen(r.createdAt)} · {t.categories[r.category]} · {r.status}
@@ -123,7 +74,10 @@ export default function AdminCodePage({ params, searchParams }: PageProps<"/[lan
                 </li>
               ))}
             </Section>
-            <Section title={c.log} empty={actions.length === 0} none={c.none}>
+            <Section title={c.checks} empty={checks.length === 0}>
+              {checks.map((k, i) => <li key={i} className={k.verdict === "unsafe" ? "text-alert" : ""}>{formatWhen(k.checkedAt)} · {t.checkVerdict[k.verdict]}{k.threats.length ? ` · ${k.threats.map(threatLabel).join(", ")}` : ""} · {k.context}</li>)}
+            </Section>
+            <Section title={c.log} empty={actions.length === 0}>
               {actions.map((a) => (
                 <li key={a.id}>
                   {formatWhen(a.createdAt)} · {a.action} · {reasonText[a.reason]} ·{" "}
@@ -132,7 +86,7 @@ export default function AdminCodePage({ params, searchParams }: PageProps<"/[lan
                 </li>
               ))}
             </Section>
-            <Section title={c.orders} empty={codeOrders.length === 0} none={c.none}>
+            <Section title={c.orders} empty={codeOrders.length === 0}>
               {codeOrders.map((o) => (
                 <li key={o.id}>
                   {formatWhen(o.createdAt)} · {o.sku} ×{o.quantity} ·{" "}
@@ -148,11 +102,12 @@ export default function AdminCodePage({ params, searchParams }: PageProps<"/[lan
   );
 }
 
-function Section({ title, empty, none, children }: { title: string; empty: boolean; none: string; children: React.ReactNode }) {
+function Section({ title, empty, children }: { title: string; empty: boolean; children: React.ReactNode }) {
+  if (empty) return null;
   return (
-    <section className={`${cardClass} flex flex-col gap-2`}>
-      <h2 className="text-lg font-semibold">{title}</h2>
-      {empty ? <p className="text-sm text-muted">{none}</p> : <ul className="flex flex-col gap-1 text-[15px]">{children}</ul>}
+    <section className="flex flex-col gap-2">
+      <h2 className="text-xl font-semibold">{title}</h2>
+      <ul className="border-t border-line text-[15px] [&>li]:border-b [&>li]:border-line [&>li]:py-3.5 [&>li]:[overflow-wrap:anywhere]">{children}</ul>
     </section>
   );
 }

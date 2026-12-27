@@ -9,7 +9,7 @@ export function InvoiceNotice({ value, t }: { value: string | string[] | undefin
       role="status"
       data-testid="invoice-notice"
       data-notice={value}
-      className={`rounded-control px-4 py-3 font-medium print:hidden ${BAD.includes(value) ? "bg-alert-soft text-alert" : "bg-evergreen-soft text-evergreen-deep"}`}
+      className={`text-[15px] font-medium print:hidden ${BAD.includes(value) ? "text-alert" : "text-ink"}`}
     >
       {t[value as keyof typeof t]}
     </p>
