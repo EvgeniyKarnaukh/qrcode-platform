@@ -98,7 +98,7 @@ async function Codes({ searchParams }: { searchParams: Promise<Record<string, st
     return <li key={c.id} data-testid="code-card" data-code-id={c.id} data-slug={c.slug} data-status={c.status} className="border-t border-line">
       <Link data-testid="code-open" href={`${to(`/dashboard/codes/${c.id}`)}${query.size ? `?${query}` : ""}`} 
         className="flex min-w-0 items-center gap-3 py-3.5 no-underline">
-        <span aria-hidden="true" className="size-14 shrink-0 overflow-hidden rounded-lg sm:size-16"><StyledPicture matrix={createMatrix(qrText, styleEcc(style, "Q"))} style={style} label="" /></span>
+        <span aria-hidden="true" className="size-14 shrink-0 overflow-hidden rounded-lg sm:size-16" data-testid="code-thumb"><StyledPicture matrix={createMatrix(qrText, styleEcc(style, "Q"))} style={style} label="" className="max-h-full object-contain" /></span>
         <span className="flex min-w-0 flex-1 flex-col gap-0.5">
           <span className="text-[17px] font-semibold leading-snug [overflow-wrap:anywhere]">{c.name ?? c.slug}</span>
           <span className={`truncate text-[15px] ${stopped ? "text-alert" : "text-muted"}`}>{stopped ?? destination}</span>

@@ -118,7 +118,7 @@ export async function saveDesign(codeId: string, _prev: DesignState, form: FormD
 // C-09: brand kits. Each entry point re-resolves the selected account and role.
 
 export type KitActionState = { saved?: boolean; error?: KitError };
-export type ApplyKitState = KitActionState & { style?: QrStyle; revision?: number };
+export type ApplyKitState = KitActionState & { style?: QrStyle; revision?: number; kitId?: string };
 export type KitOptions = { t: BrandKitMessages; view?: KitView; error?: KitError; link: string; pricing: string };
 
 async function kitAccount() {
@@ -188,10 +188,13 @@ export async function deleteKit(id: string, prev: KitActionState, form: FormData
 }
 
 export async function applyKit(codeId: string, prev: ApplyKitState, form: FormData): Promise<ApplyKitState> {
+  // The choice goes back even with an error, so the list keeps showing it.
+  const picked = form.get("kitId");
+  prev = { ...prev, kitId: typeof picked === "string" ? picked : undefined };
   const account = await kitAccount();
   if (!account) return { ...prev, saved: false, error: "signedOut" };
   if (!/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(codeId)) return { ...prev, saved: false, error: "notFound" };
-  const result = await getBrandKit(account, form.get("kitId"));
+  const result = await getBrandKit(account, picked);
   if (!result.ok) return { ...prev, saved: false, error: result.error };
   // The actual write takes the existing style-only action, including its own role
   // and ownership checks, updateOwnedCode and syncEdge. No direct codes write.
@@ -199,5 +202,5 @@ export async function applyKit(codeId: string, prev: ApplyKitState, form: FormDa
   design.set("style", JSON.stringify(result.kit.style));
   const saved = await saveDesign(codeId, {}, design);
   if (!saved.saved) return { ...prev, saved: false, error: saved.error === "signed-out" ? "signedOut" : "failed" };
-  return { saved: true, style: result.kit.style, revision: (prev.revision ?? 0) + 1 };
+  return { saved: true, style: result.kit.style, revision: (prev.revision ?? 0) + 1, kitId: result.kit.id };
 }

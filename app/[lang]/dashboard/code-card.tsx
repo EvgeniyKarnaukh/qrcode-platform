@@ -110,7 +110,7 @@ export function CodeCard({
           onClick={() => setOpen(value => !value)}
           className={`flex min-h-[82px] w-full cursor-pointer items-center gap-3 rounded-card py-3 text-start sm:hidden ${open ? "px-4" : "px-3"}`}>
           {!open && <span aria-hidden="true" className="size-14 shrink-0 overflow-hidden rounded-lg border border-line">
-            <StyledPicture matrix={matrix} style={code.style} label="" />
+            <StyledPicture matrix={matrix} style={code.style} label="" className="max-h-full object-contain" />
           </span>}
           {summary}
           <Icon name="chevron-down" className={`text-muted ${open ? "rotate-180" : ""}`} />

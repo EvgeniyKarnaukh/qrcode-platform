@@ -3,7 +3,7 @@
 import { useActionState, useEffect, useState } from "react";
 import { splitLocale } from "@/modules/i18n";
 import type { QrStyle } from "@/modules/qr-render";
-import { KIT_NAME_MAX } from "@/modules/brand-kits";
+import { KIT_NAME_MAX, kitWithStyle } from "@/modules/brand-kits";
 import type { CodeStyleMessages } from "@/messages/code-style";
 import { accountPrimary, accountQuiet, accountField, buttonPrimary, buttonSecondary, inputClass, quietLinkClass } from "@/app/_components/chrome-classes";
 import { KitDesigner } from "./brand-kits/kit-designer";
@@ -44,6 +44,9 @@ export function DesignEditor({
   }, [state.saved, codeHref]);
 
   const view = options?.view;
+  // The list shows the kit just applied, else the one this code already wears, else the first.
+  // React resets the form after each apply, so the choice must be the select's default: the key renews it.
+  const chosenKit = applied.kitId ?? (view && kitWithStyle(view.kits, style)?.id);
   const kitText = options?.t ?? kitMessages;
   const busy = pending || creating || applying;
   const room = view && view.kits.length < view.limit;
@@ -56,7 +59,7 @@ export function DesignEditor({
           <h2 className="font-medium">{dashboard.useKit}</h2>
           <a data-testid="brand-kits-manage" href={options!.link} className="text-sm font-medium underline">{kitText.manage}</a>
           {view.kits.length ? <div className="flex flex-wrap gap-2">
-            <label className="min-w-0 flex-[1_1_180px]"><span className="sr-only">{kitText.select}</span><select data-testid="brand-kit-select" name="kitId" className={accountField} form="apply-code-kit" required>{view.kits.map(kit => <option key={kit.id} value={kit.id}>{kit.name}</option>)}</select></label>
+            <label className="min-w-0 flex-[1_1_180px]"><span className="sr-only">{kitText.select}</span><select key={chosenKit ?? ""} defaultValue={chosenKit} data-testid="brand-kit-select" name="kitId" className={accountField} form="apply-code-kit" required>{view.kits.map(kit => <option key={kit.id} value={kit.id}>{kit.name}</option>)}</select></label>
             <button type="submit" form="apply-code-kit" data-testid="brand-kit-apply" disabled={busy} className={accountQuiet}>{applying ? kitText.saving : kitText.apply}</button>
           </div> : <p className="text-muted">{kitText.empty}</p>}
           {(applied.error || applied.saved) && <p role="status" data-testid="brand-kit-applied" className={applied.error ? "text-alert" : "text-muted"}>{applied.error ? kitText.errors[applied.error] : kitText.applied}</p>}
@@ -88,7 +91,7 @@ export function DesignEditor({
         <a data-testid="brand-kits-manage" href={options.link} className="self-start font-medium underline">{kitText.manage}</a>
         {view.kits.length ? <form action={applyAction} className="flex flex-wrap items-end gap-2">
           <label className="flex min-w-0 flex-1 flex-col gap-1 text-sm font-medium">{kitText.select}
-            <select data-testid="brand-kit-select" name="kitId" className={inputClass} required>
+            <select key={chosenKit ?? ""} defaultValue={chosenKit} data-testid="brand-kit-select" name="kitId" className={inputClass} required>
               {view.kits.map(kit => <option key={kit.id} value={kit.id}>{kit.name}</option>)}
             </select>
           </label>
