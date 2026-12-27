@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { accountPrimary, accountQuiet, accountField, quietLinkClass } from "@/app/_components/chrome-classes";
+import { accountPrimary, accountQuiet, accountField } from "@/app/_components/chrome-classes";
 import { RowMenu } from "@/app/_components/account/row-menu";
 import type { AdminInvoiceMessages } from "@/messages/admin-invoices";
 import { format } from "@/modules/i18n";
@@ -19,7 +19,7 @@ export function InvoiceControls({ id, number, waiting, paid, printable, emailMis
     {emailMissing && <form action={sendReceiptAction} className="flex flex-wrap items-center gap-3"><input type="hidden" name="id" value={id} /><span>{t.emailMissing}</span><button type="submit" className={accountQuiet}>{t.sendEmail}</button></form>}
     <div className="flex flex-wrap items-center gap-3">
       {waiting && <button className={accountPrimary} type="button" data-testid="invoice-pay-open" onClick={() => open("pay")}>{t.markPaid}</button>}
-      {printable && <button type="button" className={waiting ? quietLinkClass : accountPrimary} data-testid="receipt-save" onClick={() => window.print()}>{t.print}</button>}
+      {printable && <button type="button" className={waiting ? accountQuiet : accountPrimary} data-testid="receipt-save" onClick={() => window.print()}>{t.print}</button>}
       {(waiting || paid) && <RowMenu open={menu} onOpen={() => setMenu(true)} onClose={() => setMenu(false)} label={format(t.options, { number })} name={number} subtitle={null} closeText={close} testId="invoice-options" actions={waiting ? [{ label: t.cancelTitle, testId: "invoice-cancel-open", danger: true, run: () => open("cancel") }] : [{ label: t.recordRefund, testId: "invoice-refund-open", danger: true, run: () => open("refund") }]} />}
     </div>
     {refundNote !== undefined && <form action={refundInvoiceAction} className="flex flex-wrap items-center gap-3"><input type="hidden" name="id" value={id} /><input type="hidden" name="note" value={refundNote} /><input type="hidden" name="confirm" value="yes" /><span className="text-muted">{t.refundAgain}</span><button className={accountQuiet} type="submit">{t.refundRetry}</button></form>}

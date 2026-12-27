@@ -18,8 +18,8 @@ const en = {
     active: "Works",
     archived: "Works, archived",
     blocked: "Paused",
-    refunded: "Stopped after a refund",
-    disputed: "Paused, payment disputed",
+    refunded: "Refunded",
+    disputed: "Disputed",
     pending_payment: "Not paid yet",
   },
   reports: {

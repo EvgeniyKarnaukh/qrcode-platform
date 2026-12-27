@@ -91,8 +91,9 @@ test("admin lists keep values on one line with full details one tap away", async
       const link = row.getByTestId("admin-link");
       await expect(link).toHaveAttribute("href", item.href ?? `/admin/invoices/${invoiceId}`);
       await link.click();
-      await expect(page.getByTestId(item.name === "invoices" ? "admin-invoice-email" : "admin-email")).toHaveText(email);
-      if (item.name === "codes") await expect(page.getByTestId("admin-destination")).toHaveText(destination);
+      // Next keeps the list it came from in the document, hidden.
+      await expect(page.getByTestId(item.name === "invoices" ? "admin-invoice-email" : "admin-email").filter({ visible: true })).toHaveText(email);
+      if (item.name === "codes") await expect(page.getByTestId("admin-destination").filter({ visible: true })).toHaveText(destination);
       await expectPageFits(page, width);
     }
   }

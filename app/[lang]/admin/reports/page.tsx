@@ -49,7 +49,7 @@ async function ReportView({ report, t, count, notice }: { report: AbuseReport; t
   const open = report.status === "open";
   const hours = hoursUntilDue(report.dueAt);
   return <article data-testid={`admin-report-${report.id}`} className="flex min-h-[calc(100dvh-160px)] min-w-0 flex-col gap-5 sm:min-h-0">
-    {open && <p className="text-muted">{count === 1 ? p.lastOne : format(p.position, { count })}</p>}
+    {open && <p className="-mb-3.5 text-muted">{count === 1 ? p.lastOne : format(p.position, { count })}</p>}
     <ReportHeading title={p.reported[report.category]} focus={Boolean(notice)} />
     <Notice value={notice} t={t.notices} />
     <Facts facts={[

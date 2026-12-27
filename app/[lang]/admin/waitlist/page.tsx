@@ -27,7 +27,7 @@ export default function AdminWaitlistPage({ searchParams }: PageProps<"/[lang]/a
             <h1 className={accountHeading}>{w.title}</h1>
             <Search path="/admin/waitlist" q={search} placeholder={t.users.searchPlaceholder} find={t.panel.find} />
             {missing ? <p className="text-muted">{w.missing}</p> : <div className="flex items-center justify-between gap-2"><p className="text-[15px] text-muted">{plural("en", total, t.panel.peopleCount)}</p>{total > 0 && <Link href="/admin/waitlist/export" prefetch={false} className={quietLinkClass}>{t.panel.downloadCsv}</Link>}</div>}
-            {rows.length ? <AdminList close={t.panel.close} rows={rows.map(r => ({ id: r.id, first: r.email, firstTest: "admin-email", second: `${r.plan} · ${formatWhen(r.createdAt)}`, facts: [{ label: w.email, value: r.email, testId: "admin-email" }, { label: w.plan, value: [r.plan, r.period].filter(Boolean).join(" · ") }, { label: w.company, value: r.company ?? "—" }, { label: w.joined, value: formatWhen(r.createdAt) }] }))} /> : !missing && <p className="text-muted">{w.empty}</p>}
+            {rows.length ? <AdminList close={t.panel.close} rows={rows.map(r => ({ id: r.id, first: r.email, firstTest: "admin-email", second: `${r.plan} · ${formatWhen(r.createdAt)}`, facts: [{ label: w.plan, value: [r.plan, r.period].filter(Boolean).join(" · ") }, { label: w.company, value: r.company ?? "—" }, { label: w.joined, value: formatWhen(r.createdAt) }] }))} /> : !missing && <p className="text-muted">{w.empty}</p>}
             <Pager page={page} total={total} perPage={PER_PAGE} baseHref={qs} t={t.codes} />
           </>
         );

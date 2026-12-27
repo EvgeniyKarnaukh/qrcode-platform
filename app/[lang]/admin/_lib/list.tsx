@@ -7,7 +7,7 @@ import { Icon } from "@/app/_components/icon";
 
 export type Fact = { label: string; value: ReactNode; testId?: string };
 export function Facts({ facts }: { facts: Fact[] }) {
-  return <dl className="border-t border-line">{facts.map((f, index) => <div key={index} className="grid min-w-0 grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] gap-3 border-b border-line py-3.5">
+  return <dl className="border-t border-line">{facts.map((f, index) => <div key={index} className="grid min-w-0 grid-cols-[fit-content(45%)_minmax(0,1fr)] gap-3 border-b border-line py-3.5">
     <dt className="text-muted [overflow-wrap:anywhere]">{f.label}</dt><dd data-testid={f.testId} className="text-right font-semibold [overflow-wrap:anywhere]">{f.value}</dd>
   </div>)}</dl>;
 }
@@ -33,7 +33,7 @@ export function AdminList({ rows, close }: { rows: ListItem[]; close: string }) 
       : <button type="button" className={rowClass + " cursor-pointer"} onClick={() => setSelected(row)}>{contents}</button>}</li>;
   })}</ul>
   {selected && <Sheet open onClose={() => setSelected(null)} label={String(selected.first)} testId="admin-sheet">
-    <h2 className={accountSheetHeading}>{selected.first}</h2>
+    <h2 data-testid={selected.firstTest} className={accountSheetHeading}>{selected.first}</h2>
     <Facts facts={selected.facts ?? []} />
     {selected.action && <Link data-testid="admin-link" className={accountPrimary} href={selected.action.href} onClick={() => setSelected(null)}>{selected.action.label}</Link>}
     <button type="button" className={accountQuiet} onClick={() => setSelected(null)}>{close}</button>

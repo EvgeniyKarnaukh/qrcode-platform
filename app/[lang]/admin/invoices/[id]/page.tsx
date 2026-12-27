@@ -39,7 +39,7 @@ export default function AdminInvoicePage({ params, searchParams }: PageProps<"/[
 
         return (
           <>
-            <Link href="/admin/invoices" className={quietLinkClass + " print:hidden"}>← {d.back}</Link>
+            <Link href="/admin/invoices" className={quietLinkClass + " -mb-3 print:hidden"}>← {d.back}</Link>
             <h1 className={accountHeading + " print:hidden"}>{invoice.number}</h1>
             <p className={`font-semibold print:hidden ${invoice.status === "paid" ? "text-evergreen" : invoice.status === "overdue" ? "text-alert" : "text-ink"}`} data-testid="invoice-status">{t.statuses[invoice.status]}</p>
             <InvoiceNotice value={sp.notice} t={t.notices} />
@@ -68,7 +68,7 @@ export default function AdminInvoicePage({ params, searchParams }: PageProps<"/[
                 ))}
               </nav>
             ) : null}
-            <div className="min-w-0 overflow-x-auto print:overflow-visible"><InvoiceDocument
+            <div className="min-w-0"><InvoiceDocument
               invoice={invoice}
               bank={bank}
               t={t.document}

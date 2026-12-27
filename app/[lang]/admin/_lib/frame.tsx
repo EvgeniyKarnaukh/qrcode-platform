@@ -62,7 +62,7 @@ async function Guarded({
         </div>
       </header>
       <main data-testid="admin-main" lang="en" className={`mx-auto flex w-full min-w-0 flex-col gap-5 px-5 py-5 sm:px-8 sm:pt-14 sm:pb-16 print:max-w-none print:p-0 ${section === "overview" ? "max-w-[964px]" : "max-w-[824px]"}`}>{body}</main>
-      <div className="mx-auto mt-auto w-full max-w-[824px] px-5 pb-8 text-[15px] text-muted [overflow-wrap:anywhere] print:hidden">
+      <div className={`mx-auto mt-auto w-full px-5 pb-8 text-[15px] text-muted [overflow-wrap:anywhere] sm:px-8 print:hidden ${section === "overview" ? "max-w-[964px]" : "max-w-[824px]"}`}>
         <span data-testid="admin-nav-email">{format(t.panel.signedInAs, { email: admin.email })}</span>{" · "}
         <Link href="/">{t.nav.site}</Link>
       </div>

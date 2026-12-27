@@ -15,7 +15,7 @@ export default function NewInvoicePage() {
     const now = new Date();
     const id = crypto.randomUUID();
     return <>
-      <Link href="/admin/invoices" className={quietLinkClass}>← {t.detail.back}</Link>
+      <Link href="/admin/invoices" className={quietLinkClass + " -mb-3"}>← {t.detail.back}</Link>
       <h1 className={accountHeading}>{t.newInvoice}</h1>
       <p className="max-w-[560px] text-muted">{t.form.help}</p>
       <InvoiceForm key={id} id={id} today={dublinDate(now)} dueOn={dublinDate(new Date(now.getTime() + 30 * 86_400_000))} t={t.form} groups={t.groups} />

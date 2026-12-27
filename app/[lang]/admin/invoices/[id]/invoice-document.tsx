@@ -70,7 +70,8 @@ export function InvoiceDocument({
         <Party label={t.seller} lines={sellerLines} />
         <Party label={t.buyer} lines={buyerLines} />
       </dl>
-      <div className="overflow-x-auto">
+      {/* On a phone the table scrolls inside its frame, so the keyboard must reach it. */}
+      <div className="overflow-x-auto" role="region" aria-label={t.item} tabIndex={0}>
         <table className="w-full border-collapse text-[15px] [&_td]:py-2 [&_td:not(:first-child)]:pl-4 [&_td:not(:first-child)]:text-right [&_td:not(:first-child)]:tabular-nums [&_th]:py-2 [&_th]:font-medium [&_th:not(:first-child)]:pl-4 [&_th:not(:first-child)]:text-right">
           <thead>
             <tr className="border-b border-line text-left text-sm text-muted">

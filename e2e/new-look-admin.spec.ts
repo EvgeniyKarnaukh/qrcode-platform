@@ -1,7 +1,13 @@
 import { randomUUID } from "node:crypto";
 import { expect, test, type Page } from "@playwright/test";
 import { buyCode, localDb, openSheet, scan, signInBuyer, uniqueEmail } from "./helpers";
-import { captureC27, dismissCookies } from "./new-look-c27-helpers";
+import { captureC27 as captureAny, dismissCookies } from "./new-look-c27-helpers";
+
+/** The page streams in: wait for it, or the picture and axe would see an empty screen. */
+async function captureC27(page: Page, name: string) {
+  await expect(page.getByTestId("admin-main").filter({ visible: true })).toBeVisible();
+  await captureAny(page, name);
+}
 
 async function adminSession(page: Page) {
   const db = localDb(), email = uniqueEmail("new-admin");

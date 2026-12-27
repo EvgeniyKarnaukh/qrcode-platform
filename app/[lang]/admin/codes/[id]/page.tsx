@@ -1,4 +1,4 @@
-import { accountHeading, accountField, quietLinkClass } from "@/app/_components/chrome-classes";
+import { accountHeading, accountField, accountQuiet, quietLinkClass } from "@/app/_components/chrome-classes";
 import { Facts } from "../../_lib/list";
 import { SheetTrigger } from "../../_lib/action-sheet";
 import { seoMetadata } from "@/app/_lib/seo";
@@ -44,9 +44,9 @@ export default function AdminCodePage({ params, searchParams }: PageProps<"/[lan
 
         return (
           <>
-            <Link href="/admin/codes" className={quietLinkClass}>← {t.nav.codes}</Link>
+            <Link href="/admin/codes" className={quietLinkClass + " -mb-3"}>← {t.nav.codes}</Link>
             <h1 className={accountHeading}>{code.slug}</h1>
-            {code.name && <p className="text-muted [overflow-wrap:anywhere]">{code.name}</p>}
+            {code.name && <p className="-mt-3 text-muted [overflow-wrap:anywhere]">{code.name}</p>}
             <Notice value={sp.notice} t={t.notices} />
             <p data-testid="admin-code-status" className={working ? "font-semibold text-evergreen" : "font-semibold text-alert"}>{t.status[code.status]}</p>
             {code.status === "blocked" && pause && <p className="text-alert [overflow-wrap:anywhere]">{format(c.pausedWhy, { reason: reasonText[pause.reason] })}{pause.note ? ` · ${pause.note}` : ""}</p>}
@@ -64,7 +64,7 @@ export default function AdminCodePage({ params, searchParams }: PageProps<"/[lan
               {code.status === "blocked" && <SheetTrigger title={t.panel.restoreQuestion} label={t.panel.restore} action={restoreCodeAction} testId="admin-code-restore" sheetId="admin-code-sheet" confirm={t.panel.restore} close={t.panel.close}>
                 <input type="hidden" name="codeId" value={code.id} /><label className="flex flex-col gap-1">{t.panel.whatChecked}<input data-sheet-focus name="note" required maxLength={2000} className={accountField} /></label>
               </SheetTrigger>}
-              {code.destination && <form action={checkLinkNowAction}><input type="hidden" name="codeId" value={code.id} /><button data-testid="admin-code-check" className={quietLinkClass} type="submit">{t.panel.checkLink}</button></form>}
+              {code.destination && <form action={checkLinkNowAction}><input type="hidden" name="codeId" value={code.id} /><button data-testid="admin-code-check" className={accountQuiet} type="submit">{t.panel.checkLink}</button></form>}
             </div>
             <Section title={c.reports} empty={reports.length === 0}>
               {reports.map((r) => (

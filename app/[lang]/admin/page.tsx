@@ -37,7 +37,7 @@ export default function AdminOverviewPage() {
         <div className="min-w-0">
           <p className="text-muted">{format(p.monthSales, { month })}</p>
           {(amounts.length ? amounts : ["€0"]).map(amount => <div key={amount} className={`font-display font-semibold leading-[1.05] text-evergreen [overflow-wrap:anywhere] ${amount.length > 10 ? "text-[36px]" : amount.length > 7 ? "text-[48px]" : "text-[72px] sm:text-[88px]"}`}>{amount}</div>)}
-          <div className="mt-3.5 border-t border-line">{rows.filter(([, count,, always]) => always || count).map(([label,count,href]) => <Link key={href} href={href} className="flex min-h-11 items-center justify-between gap-3 border-b border-line py-3.5 text-ink no-underline"><span className="text-muted">{label}</span><span className="font-semibold tabular-nums">{count}</span></Link>)}</div>
+          <div className="mt-3.5 border-t border-line">{rows.filter(([, count,, always]) => always || count).map(([label,count,href]) => <Link key={label} href={href} className="flex min-h-11 items-center justify-between gap-3 border-b border-line py-3.5 text-ink no-underline"><span className="text-muted">{label}</span><span className="font-semibold tabular-nums">{count.toLocaleString("en")}</span></Link>)}</div>
         </div>
       </div>
     </>;

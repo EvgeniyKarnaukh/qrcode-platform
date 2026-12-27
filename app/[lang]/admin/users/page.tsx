@@ -26,7 +26,7 @@ export default function AdminUsersPage({ searchParams }: PageProps<"/[lang]/admi
             <h1 className={accountHeading}>{u.title}</h1>
             <Search path="/admin/users" q={search} placeholder={u.searchPlaceholder} find={t.panel.find} />
             <p className="text-[15px] text-muted">{plural("en", total, t.panel.usersCount)}</p>
-            {users.length ? <AdminList close={t.panel.close} rows={users.map(user => ({ id: user.id, first: user.email, firstTest: "admin-email", second: plural("en", user.codeCount, t.panel.codesCount), facts: [{ label: u.email, value: user.email, testId: "admin-email" }, { label: u.joined, value: formatWhen(user.createdAt) }, { label: u.lastSignIn, value: user.lastSignInAt ? formatWhen(user.lastSignInAt) : t.panel.never }, { label: u.codes, value: user.codeCount }], action: { href: `/admin/codes?owner=${user.id}`, label: t.panel.seeCodes } }))} /> : <p className="text-muted">{u.empty}</p>}
+            {users.length ? <AdminList close={t.panel.close} rows={users.map(user => ({ id: user.id, first: user.email, firstTest: "admin-email", second: plural("en", user.codeCount, t.panel.codesCount), facts: [{ label: u.joined, value: formatWhen(user.createdAt) }, { label: u.lastSignIn, value: user.lastSignInAt ? formatWhen(user.lastSignInAt) : t.panel.never }, { label: u.codes, value: user.codeCount }], action: { href: `/admin/codes?owner=${user.id}`, label: t.panel.seeCodes } }))} /> : <p className="text-muted">{u.empty}</p>}
             <Pager page={page} total={total} perPage={PER_PAGE} baseHref={qs} t={t.codes} />
           </>
         );
