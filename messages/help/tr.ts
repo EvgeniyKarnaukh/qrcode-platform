@@ -1,4 +1,13 @@
 const copy = {
+  "ask": "Nasıl yardımcı olabiliriz?",
+  "search": "Yardımda ara",
+  "searchExample": "Ara, örneğin: basma",
+  "start": "Buradan başlayın",
+  "nothing": "Sonuç bulunamadı. Başka bir kelime deneyin veya bize yazın.",
+  "write": "Bize yazın",
+  "writeText": "Bir insan 2 iş günü içinde yanıtlar",
+  "next": "Sırada ne var?",
+  "results": "Bulunan makale sayısı: {count}",
   title: "Yardım merkezi",
   lead: "QR kodlarınızı oluşturmak, basmak ve yönetmek için pratik bilgiler.",
   gettingStarted: "Başlarken",
