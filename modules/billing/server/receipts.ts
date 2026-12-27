@@ -10,8 +10,9 @@ import { encodeMonochromePng, sendEmail } from "@/modules/notifications/server";
 import { createMatrix, matrixToSvg, QUIET_ZONE } from "@/modules/qr-render";
 import { isPackSku, SKUS } from "../domain/catalog.ts";
 import { INVOICE_SKU } from "../domain/invoice.ts";
-import type { OrderSeller } from "../domain/managed.ts";
+import { invoiceSeller, type OrderSeller } from "../domain/managed.ts";
 import { receiptFromOrder, SELLER, type Receipt, type ReceiptOrderRow } from "../domain/receipt.ts";
+import type { BillingPeriod, SubscriptionPlan } from "../domain/subscriptions.ts";
 import { isMissing, stripe } from "./stripe.ts";
 
 /** Hosted code types under the names of the generator's kinds. */
@@ -179,7 +180,18 @@ export interface LinkPurchase {
   status: Receipt["status"];
 }
 
-export type ReceiptSummary = { orderId: string; receipt: Receipt } | { orderId: string; link: LinkPurchase };
+/** One payment for a plan: the first one, a renewal or a change of plan. The invoice is made by Stripe. */
+export interface PlanPayment {
+  id: string;
+  plan: SubscriptionPlan;
+  period: BillingPeriod;
+  total: number;
+  currency: string;
+  paidAt: string;
+  status: Receipt["status"];
+}
+
+export type ReceiptSummary = { orderId: string } & ({ receipt: Receipt } | { link: LinkPurchase } | { plan: PlanPayment });
 
 function linkPurchase(row: OrderRow): LinkPurchase | null {
   if (row.seller !== "link" || !row.paid_at || row.amount_total === null) return null;
@@ -193,8 +205,50 @@ function linkPurchase(row: OrderRow): LinkPurchase | null {
   };
 }
 
-/** Receipts of one account, newest first, including purchases sold by Link. */
+interface PlanInvoiceRow {
+  id: string;
+  stripe_invoice_id: string;
+  plan: SubscriptionPlan;
+  period: BillingPeriod;
+  status: Receipt["status"];
+  amount_paid: number;
+  currency: string | null;
+  paid_at: string;
+}
+
+/** Plan invoices that took money. One of €0 (a full coupon, a credit after a change of plan) is not a purchase. */
+const planInvoices = (userId: string) =>
+  serviceSupabase()
+    .from("subscription_invoices")
+    .select("id, stripe_invoice_id, plan, period, status, amount_paid, currency, paid_at")
+    .eq("user_id", userId)
+    .gt("amount_paid", 0);
+
+const planPayment = (row: PlanInvoiceRow): PlanPayment => ({
+  id: row.id,
+  plan: row.plan,
+  period: row.period,
+  total: row.amount_paid,
+  currency: row.currency ?? "eur",
+  paidAt: row.paid_at,
+  status: row.status,
+});
+
+/** Receipts of one account, newest first: codes and packs, purchases sold by Link, and every plan payment. */
 export async function listReceiptsForUser(userId: string): Promise<ReceiptSummary[]> {
+  const [orders, plans] = await Promise.all([listOrderReceipts(userId), listPlanPayments(userId)]);
+  const paidAt = (entry: ReceiptSummary) =>
+    Date.parse("plan" in entry ? entry.plan.paidAt : "link" in entry ? entry.link.paidAt : entry.receipt.paidAt);
+  return [...orders, ...plans].sort((a, b) => paidAt(b) - paidAt(a));
+}
+
+async function listPlanPayments(userId: string): Promise<ReceiptSummary[]> {
+  const { data, error } = await planInvoices(userId).order("paid_at", { ascending: false }).returns<PlanInvoiceRow[]>();
+  if (error) throw new Error(`list plan payments failed: ${error.message}`);
+  return (data ?? []).map((row) => ({ orderId: row.id, plan: planPayment(row) }));
+}
+
+async function listOrderReceipts(userId: string): Promise<ReceiptSummary[]> {
   const { data, error } = await serviceSupabase()
     .from("orders")
     .select(ORDER_COLUMNS)
@@ -212,7 +266,11 @@ export async function listReceiptsForUser(userId: string): Promise<ReceiptSummar
   });
 }
 
-export type ReceiptForUser = { receipt: Receipt } | { link: LinkPurchase; invoiceUrl: string | null };
+export type ReceiptForUser =
+  | { receipt: Receipt }
+  | { link: LinkPurchase; invoiceUrl: string | null }
+  /** `seller` is null when Stripe did not give the invoice, so we do not know who sold it. */
+  | { plan: PlanPayment; invoiceUrl: string | null; seller: OrderSeller | null };
 
 /** One receipt, only for the account that paid for it. Issues our number if it is missing. */
 export async function getReceiptForUser(orderId: string, userId: string): Promise<ReceiptForUser | null> {
@@ -227,9 +285,10 @@ export async function getReceiptForUser(orderId: string, userId: string): Promis
       .abortSignal(new AbortController().signal)
       .maybeSingle<OrderRow>();
   let { data } = await load();
-  const link = data ? linkPurchase(data) : null;
-  if (link) return { link, invoiceUrl: await linkInvoiceUrl(data?.stripe_invoice_id ?? null) };
-  if (data?.paid_at && !data.receipt_number) {
+  if (!data) return getPlanReceipt(orderId, userId);
+  const link = linkPurchase(data);
+  if (link) return { link, invoiceUrl: (await stripeInvoice(data.stripe_invoice_id))?.hosted_invoice_url ?? null };
+  if (data.paid_at && !data.receipt_number) {
     await issueReceipt(data.id);
     ({ data } = await load());
   }
@@ -237,16 +296,24 @@ export async function getReceiptForUser(orderId: string, userId: string): Promis
   return receipt ? { receipt } : null;
 }
 
+async function getPlanReceipt(id: string, userId: string): Promise<ReceiptForUser | null> {
+  const { data, error } = await planInvoices(userId).eq("id", id).maybeSingle<PlanInvoiceRow>();
+  if (error) throw new Error(`load plan payment failed: ${error.message}`);
+  if (!data) return null;
+  const invoice = await stripeInvoice(data.stripe_invoice_id);
+  return { plan: planPayment(data), invoiceUrl: invoice?.hosted_invoice_url ?? null, seller: invoice && invoiceSeller(invoice) };
+}
+
 /**
- * Link's invoice page (view and PDF). Asked fresh each time, because these links expire. Null if
- * Stripe has erased it or does not answer; the buyer still has the email from Link.
+ * Stripe's invoice, with its page (view and PDF). Asked fresh each time, because these links expire.
+ * Null if Stripe has erased it or does not answer.
  */
-async function linkInvoiceUrl(invoiceId: string | null): Promise<string | null> {
+async function stripeInvoice(invoiceId: string | null) {
   if (!invoiceId) return null;
   try {
-    return (await stripe().invoices.retrieve(invoiceId)).hosted_invoice_url ?? null;
+    return await stripe().invoices.retrieve(invoiceId);
   } catch (error) {
-    if (!isMissing(error)) console.error("[billing] link invoice lookup failed", error);
+    if (!isMissing(error)) console.error("[billing] invoice lookup failed", error);
     return null;
   }
 }

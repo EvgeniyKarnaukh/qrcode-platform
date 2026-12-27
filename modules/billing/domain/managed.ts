@@ -16,6 +16,10 @@ export const isManagedValue = (value: string | undefined): boolean => value?.tri
 export const sellerOf = (session: { managed_payments?: { enabled: boolean } | null }): OrderSeller =>
   session.managed_payments?.enabled ? "link" : "axion";
 
+/** Who sold what an invoice charges. On Link's invoices the issuer is Stripe itself, not our account. */
+export const invoiceSeller = (invoice: { issuer?: { type: string } | null }): OrderSeller =>
+  invoice.issuer?.type === "stripe" ? "link" : "axion";
+
 /** Stripe Checkout has no Ukrainian; "auto" then follows the buyer's browser. */
 const CHECKOUT_LOCALE: Record<Locale, "auto" | "en" | "de" | "fr" | "es" | "it" | "pt" | "nl" | "pl" | "tr"> = {
   en: "en", de: "de", fr: "fr", es: "es", it: "it", pt: "pt", nl: "nl", pl: "pl", uk: "auto", tr: "tr",

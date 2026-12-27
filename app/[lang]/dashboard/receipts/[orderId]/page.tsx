@@ -3,6 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import emailCatalog from "@/messages/emails";
+import pricingCatalog from "@/messages/pricing";
 import receiptCatalog from "@/messages/receipts";
 import { getHref, getLocale, getMessages } from "@/modules/i18n/server";
 import { getCurrentUser } from "@/modules/auth/server";
@@ -12,6 +13,7 @@ import { AccountHeader } from "@/app/_components/account/account-header";
 import { Icon } from "@/app/_components/icon";
 import { ReceiptScreen } from "../receipt-screen";
 import { LinkReceiptView } from "../link-receipt-view";
+import { PlanReceiptView } from "../plan-receipt-view";
 import { PackCancellation } from "../pack-cancellation";
 import { ReceiptView } from "../receipt-view";
 
@@ -39,7 +41,8 @@ async function Receipt({ params }: { params: PageProps<"/[lang]/dashboard/receip
   const user = await getCurrentUser();
   if (!user) redirect(`${to("/login")}?next=${encodeURIComponent(to(`/dashboard/receipts/${orderId}`))}`);
   const found = await getReceiptForUser(orderId, user.id);
-  if (!found) return <p className="text-muted">{t.notFound}</p>;
+  if (!found) return <p data-testid="receipt-not-found" className="text-muted">{t.notFound}</p>;
+  if ("plan" in found) return <PlanReceiptView payment={found.plan} invoiceUrl={found.invoiceUrl} seller={found.seller} locale={locale} m={emailMessages.receipt} t={t} pricing={await getMessages(pricingCatalog)} />;
   if ("link" in found) return <>
     <LinkReceiptView purchase={found.link} invoiceUrl={found.invoiceUrl} locale={locale} m={emailMessages.receipt} t={t} />
     <PackCancellation orderId={orderId} userId={user.id} />

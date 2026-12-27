@@ -13,5 +13,7 @@ const tr = {
   testNotice: "Test amaçlı satın alma. Para çekilmedi.",
   companyLine: "İrlanda’da kayıtlı, şirket no. {cro}",
   linkMissing: "Link’in faturasını şu anda açamıyoruz. Faturayı, Link’in ödemeden sonra size gönderdiği e-postada bulabilirsiniz.",
+  openPlanInvoice: "Faturayı aç",
+  planInvoiceMissing: "Faturayı şu anda açamıyoruz. Lütfen daha sonra tekrar deneyin.",
 };
 export default tr;

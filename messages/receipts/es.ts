@@ -13,6 +13,8 @@ const es = {
   testNotice: "Compra de prueba. No se ha cobrado nada.",
   companyLine: "Registrada en Irlanda, n.º de empresa {cro}",
   linkMissing: "Ahora mismo no podemos abrir la factura de Link. La encontrará en el correo que Link le envió después del pago.",
+  openPlanInvoice: "Abrir la factura",
+  planInvoiceMissing: "Ahora mismo no podemos abrir la factura. Inténtelo de nuevo más tarde.",
 };
 
 export default es;

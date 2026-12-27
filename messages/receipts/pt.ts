@@ -13,6 +13,8 @@ const pt = {
   testNotice: "Compra de teste. Não foi cobrado nada.",
   companyLine: "Sociedade registada na Irlanda, n.º {cro}",
   linkMissing: "De momento não conseguimos abrir a fatura da Link. Pode encontrá-la no email que a Link lhe enviou depois do pagamento.",
+  openPlanInvoice: "Abrir a fatura",
+  planInvoiceMissing: "De momento não conseguimos abrir a fatura. Tente novamente mais tarde.",
 };
 
 export default pt;

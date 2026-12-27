@@ -13,6 +13,8 @@ const it = {
   testNotice: "Acquisto di prova. Non è stato addebitato nulla.",
   companyLine: "Società registrata in Irlanda, n. {cro}",
   linkMissing: "Al momento non riusciamo ad aprire la fattura di Link. La trovi nell’email che Link ti ha inviato dopo il pagamento.",
+  openPlanInvoice: "Apri la fattura",
+  planInvoiceMissing: "Al momento non riusciamo ad aprire la fattura. Riprova più tardi.",
 };
 
 export default it;
