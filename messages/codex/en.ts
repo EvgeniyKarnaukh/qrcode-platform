@@ -11,12 +11,12 @@ const en = {
   status: { live: "In place", partly: "Partly in place", "with-plans": "From day one of plans", building: "In progress" },
   /** The /codex page. */
   page: {
+    "planSteps": "Read the {count} steps",
     metaTitle: "The 10 rules of honest QR codes | Lifetime QR Code",
     metaDescription:
       "Ten public rules with a status for each: paid codes without renewal fees, no hidden trials, data export and human support.",
-    eyebrow: "Our code of conduct, version 1.0",
     title: "10 rules of honest QR codes",
-    lead: "We publish our own rules. Each rule shows whether it is already in place and what is still to come.",
+    lead: "Our public rules, and what is true today.",
     summary: "{live} of 10 rules are fully in place today.",
     updated: "Last updated {date}.",
     nowLabel: "In place now",
@@ -26,8 +26,6 @@ const en = {
       "A printed code may outlast a subscription. We publish checkable rules about what happens to it. When all 10 rules are in place, we will publish them as an open standard any company can sign.",
     checkTitle: "Hold us to it",
     checkText: "If you see us break a rule, write to us. A person reads every message.",
-    support: "Contact support",
-    export: "Export my data",
     navPricing: "Pricing",
     navGenerator: "Free generator",
     navMyCodes: "My codes",
@@ -67,7 +65,7 @@ const en = {
     easyCancel: {
       title: "Cancel in two clicks",
       text: "No phone calls, no chain of retention offers.",
-      now: "In the account menu in My codes, \"Manage\" next to your plan opens your plan, where you cancel in two clicks. No calls, no retention offers, and your codes keep working.",
+      now: "Open the account menu in My codes and choose your plan: there you cancel in two clicks. No calls, no retention offers, and your codes keep working.",
       next: "",
     },
     yourCodes: {

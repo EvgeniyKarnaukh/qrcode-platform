@@ -187,7 +187,7 @@ const copy = {
       summary: "Kodlarınızı kaybetmeden Business veya Agency planınızı değiştirin.",
       steps: [
         "Giriş yapın ve planınızı bulmak için Kodlarım’daki yuvarlak hesap menüsünü açın.",
-        "Planınızı açmak için yanındaki Yönetin’i seçin. Orada planı veya kartı değiştirin ya da iptal edip onaylayın.",
+        "Açmak için bu menüde planınızı seçin. Orada planı veya kartı değiştirin ya da iptal edip onaylayın.",
         "İptal ederseniz plan araçları ödenmiş dönemin sonuna kadar açık kalır. Mevcut kodlarınız ve kullanılmayan kredileriniz sizin kalır.",
       ],
     },

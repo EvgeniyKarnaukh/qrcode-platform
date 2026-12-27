@@ -9,12 +9,12 @@ const tr = {
   seePrices: "Fiyatları görün: bir kez ödeyin, €29’dan başlar",
   status: { live: "Uygulanıyor", partly: "Kısmen uygulanıyor", "with-plans": "Planların ilk gününden itibaren", building: "Hazırlanıyor" },
   page: {
+    "planSteps": "{count} adımı okuyun",
     metaTitle: "Dürüst QR kodlar için 10 kural | Lifetime QR Code",
     metaDescription:
       "Her biri durumuyla birlikte on açık kural: yenileme ücreti olmayan ödenmiş kodlar, gizli deneme yok, veri dışa aktarma ve insan desteği.",
-    eyebrow: "Davranış kurallarımız, sürüm 1.0",
     title: "Dürüst QR kodlar için 10 kural",
-    lead: "Kendi kurallarımızı yayımlıyoruz. Her kural uygulanıp uygulanmadığını ve nelerin henüz yapılacağını gösterir.",
+    lead: "Herkese açık kurallarımız ve bugün geçerli olanlar.",
     summary: "Bugün 10 kuraldan tam olarak uygulananlar: {live}.",
     updated: "Son güncelleme: {date}.",
     nowLabel: "Şu anda uygulanıyor",
@@ -24,8 +24,6 @@ const tr = {
       "Basılı kod abonelikten daha uzun süre kullanılabilir. Buna ilişkin doğrulanabilir kurallar yayımlıyoruz. 10 kuralın tamamı uygulandığında, onları her şirketin imzalayabileceği açık standart olarak yayımlayacağız.",
     checkTitle: "Bizi denetleyin",
     checkText: "Bir kuralı çiğnediğimizi görürseniz bize yazın. Her mesajı bir insan okur.",
-    support: "Desteğe ulaşın",
-    export: "Verilerimi dışa aktar",
     navPricing: "Fiyatlar",
     navGenerator: "Ücretsiz oluşturucu",
     navMyCodes: "Kodlarım",
@@ -64,7 +62,7 @@ const tr = {
     easyCancel: {
       title: "İki tıkla iptal",
       text: "Telefon görüşmesi yok, vazgeçirmek için art arda teklif yok.",
-      now: "Kodlarım bölümündeki hesap menüsünde “Yönetin” planınızı açar ve planı iki tıkla iptal edersiniz. Arama yok, vazgeçirme teklifi yok ve kodlarınız çalışmaya devam eder.",
+      now: "Kodlarım bölümünde hesap menüsünü açın ve planınızı seçin: planı orada iki tıkla iptal edersiniz. Arama yok, vazgeçirme teklifi yok ve kodlarınız çalışmaya devam eder.",
       next: "",
     },
     yourCodes: {

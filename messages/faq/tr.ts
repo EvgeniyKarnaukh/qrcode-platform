@@ -4,13 +4,7 @@ const copy = {
   faqLink: "Sık sorulan sorular",
   helpLink: "Yardım merkezi",
   allQuestions: "Tüm soruları okuyun",
-  moreHelp: "Hâlâ yardıma mı ihtiyacınız var?",
   guides: "Adım adım kılavuzlar",
-  promise: "Sözümüz",
-  refund: "İade politikası",
-  privacy: "Gizlilik politikası",
-  pricing: "Fiyatlar",
-  support: "Desteğe ulaşın",
   "managedItems": [
     {
       "q": "Ödememde neden Link yazıyor?",

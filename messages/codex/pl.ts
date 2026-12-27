@@ -9,12 +9,12 @@ const pl = {
   seePrices: "Zobacz cennik: płacisz raz, od 29 €",
   status: { live: "Wdrożona", partly: "Częściowo wdrożona", "with-plans": "Od pierwszego dnia planów", building: "W przygotowaniu" },
   page: {
+    "planSteps": "Przeczytaj kroki: {count}",
     metaTitle: "10 zasad uczciwych kodów QR | Lifetime QR Code",
     metaDescription:
       "Dziesięć publicznych zasad z ich statusem: opłacone kody bez opłat za odnowienie, brak ukrytych okresów próbnych, eksport danych i pomoc człowieka.",
-    eyebrow: "Nasz kodeks postępowania, wersja 1.0",
     title: "10 zasad uczciwych kodów QR",
-    lead: "Publikujemy własne zasady. Każda pokazuje, czy już została wdrożona i co jeszcze trzeba zrobić.",
+    lead: "Nasze publiczne zasady i to, co działa już dziś.",
     summary: "W pełni wdrożone dziś zasady: {live} z 10.",
     updated: "Ostatnia aktualizacja: {date}.",
     nowLabel: "Już wdrożona",
@@ -24,8 +24,6 @@ const pl = {
       "Wydrukowany kod może przetrwać abonament. Publikujemy sprawdzalne zasady dotyczące jego działania. Gdy wszystkie 10 zasad będzie wdrożonych, opublikujemy je jako otwarty standard, który może podpisać każda firma.",
     checkTitle: "Trzymaj nas za słowo",
     checkText: "Jeśli widzisz, że łamiemy zasadę, napisz do nas. Każdą wiadomość czyta człowiek.",
-    support: "Skontaktuj się z pomocą",
-    export: "Eksportuj moje dane",
     navPricing: "Cennik",
     navGenerator: "Darmowy generator",
     navMyCodes: "Moje kody",
@@ -64,7 +62,7 @@ const pl = {
     easyCancel: {
       title: "Rezygnacja w dwóch kliknięciach",
       text: "Bez telefonów i bez serii ofert na zatrzymanie.",
-      now: "W menu konta w sekcji Moje kody „Zarządzaj” otwiera twój plan, który anulujesz w dwóch kliknięciach. Bez telefonów, bez ofert na zatrzymanie, a kody działają dalej.",
+      now: "Otwórz menu konta w sekcji Moje kody i wybierz swój plan: tam anulujesz go w dwóch kliknięciach. Bez telefonów, bez ofert na zatrzymanie, a kody działają dalej.",
       next: "",
     },
     yourCodes: {

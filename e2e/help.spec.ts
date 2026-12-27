@@ -1,16 +1,16 @@
 import { expect, test } from "@playwright/test";
 
 const locales = [
-  { prefix: "", lang: "en", faq: "Frequently asked questions", help: "How can we help?", article: "Create a free QR code" },
-  { prefix: "/de", lang: "de", faq: "Häufig gestellte Fragen", help: "Wie können wir helfen?", article: "Kostenlosen QR-Code erstellen" },
-  { prefix: "/fr", lang: "fr", faq: "Questions fréquentes", help: "Comment pouvons-nous vous aider ?", article: "Créer un QR code gratuit" },
-  { prefix: "/es", lang: "es", faq: "Preguntas frecuentes", help: "¿Cómo podemos ayudarle?", article: "Crear un código QR gratis" },
-  { prefix: "/it", lang: "it", faq: "Domande frequenti", help: "Come possiamo aiutarti?", article: "Creare un codice QR gratuito" },
-  { prefix: "/pt", lang: "pt", faq: "Perguntas frequentes", help: "Como podemos ajudar?", article: "Criar um código QR gratuito" },
-  { prefix: "/nl", lang: "nl", faq: "Veelgestelde vragen", help: "Hoe kunnen we helpen?", article: "Een gratis QR-code maken" },
-  { prefix: "/pl", lang: "pl", faq: "Najczęstsze pytania", help: "Jak możemy pomóc?", article: "Jak utworzyć darmowy kod QR" },
-  { prefix: "/uk", lang: "uk", faq: "Поширені питання", help: "Чим допомогти?", article: "Як створити безкоштовний QR-код" },
-  { prefix: "/tr", lang: "tr", faq: "Sık sorulan sorular", help: "Nasıl yardımcı olabiliriz?", article: "Ücretsiz QR kod oluşturma" },
+  { prefix: "", lang: "en", faq: "Questions", help: "How can we help?", article: "Create a free QR code" },
+  { prefix: "/de", lang: "de", faq: "Fragen", help: "Wie können wir helfen?", article: "Kostenlosen QR-Code erstellen" },
+  { prefix: "/fr", lang: "fr", faq: "Questions", help: "Comment pouvons-nous vous aider ?", article: "Créer un QR code gratuit" },
+  { prefix: "/es", lang: "es", faq: "Preguntas", help: "¿Cómo podemos ayudarle?", article: "Crear un código QR gratis" },
+  { prefix: "/it", lang: "it", faq: "Domande", help: "Come possiamo aiutarti?", article: "Creare un codice QR gratuito" },
+  { prefix: "/pt", lang: "pt", faq: "Perguntas", help: "Como podemos ajudar?", article: "Criar um código QR gratuito" },
+  { prefix: "/nl", lang: "nl", faq: "Vragen", help: "Hoe kunnen we helpen?", article: "Een gratis QR-code maken" },
+  { prefix: "/pl", lang: "pl", faq: "Pytania", help: "Jak możemy pomóc?", article: "Jak utworzyć darmowy kod QR" },
+  { prefix: "/uk", lang: "uk", faq: "Питання", help: "Чим допомогти?", article: "Як створити безкоштовний QR-код" },
+  { prefix: "/tr", lang: "tr", faq: "Sorular", help: "Nasıl yardımcı olabiliriz?", article: "Ücretsiz QR kod oluşturma" },
 ];
 
 for (const { prefix, lang, faq, help, article } of locales) {

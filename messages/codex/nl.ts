@@ -9,12 +9,12 @@ const nl = {
   seePrices: "Bekijk de prijzen: eenmalig betalen, vanaf € 29",
   status: { live: "Ingevoerd", partly: "Gedeeltelijk ingevoerd", "with-plans": "Vanaf dag één van de abonnementen", building: "In de maak" },
   page: {
+    "planSteps": "Lees de {count} stappen",
     metaTitle: "De 10 regels voor eerlijke QR-codes | Lifetime QR Code",
     metaDescription:
       "Tien openbare regels met hun status: betaalde codes zonder verlengingskosten, geen verborgen proefperiodes, gegevensexport en menselijke ondersteuning.",
-    eyebrow: "Onze gedragscode, versie 1.0",
     title: "10 regels voor eerlijke QR-codes",
-    lead: "We publiceren onze eigen regels. Elke regel laat zien of deze al is ingevoerd en wat nog moet gebeuren.",
+    lead: "Onze openbare regels, en wat vandaag al klopt.",
     summary: "{live} van de 10 regels zijn vandaag volledig ingevoerd.",
     updated: "Laatst bijgewerkt op {date}.",
     nowLabel: "Al ingevoerd",
@@ -24,8 +24,6 @@ const nl = {
       "Een gedrukte code kan langer meegaan dan een abonnement. We publiceren controleerbare regels hierover. Zodra alle 10 regels zijn ingevoerd, publiceren we ze als open standaard die elk bedrijf kan ondertekenen.",
     checkTitle: "Houd ons eraan",
     checkText: "Zie je dat we een regel breken, schrijf ons dan. Een mens leest elk bericht.",
-    support: "Neem contact op",
-    export: "Mijn gegevens exporteren",
     navPricing: "Prijzen",
     navGenerator: "Gratis generator",
     navMyCodes: "Mijn codes",
@@ -64,7 +62,7 @@ const nl = {
     easyCancel: {
       title: "Opzeggen in twee klikken",
       text: "Geen telefoontjes, geen reeks aanbiedingen om je te houden.",
-      now: "In het accountmenu van Mijn codes opent \"Beheren\" je abonnement, dat je in twee klikken opzegt. Geen telefoontjes, geen aanbiedingen om je te houden, en je codes blijven werken.",
+      now: "Open het accountmenu in Mijn codes en kies je abonnement: daar zeg je het in twee klikken op. Geen telefoontjes, geen aanbiedingen om je te houden, en je codes blijven werken.",
       next: "",
     },
     yourCodes: {

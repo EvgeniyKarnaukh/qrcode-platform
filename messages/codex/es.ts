@@ -8,12 +8,12 @@ const es = {
   seePrices: "Ver precios: un solo pago, desde 29 €",
   status: { live: "En vigor", partly: "En vigor en parte", "with-plans": "Desde el primer día de los planes", building: "En preparación" },
   page: {
+    "planSteps": "Leer los {count} pasos",
     metaTitle: "Las 10 reglas de los códigos QR honestos | Lifetime QR Code",
     metaDescription:
       "Diez reglas públicas con su estado: códigos pagados sin cuotas de renovación, sin pruebas ocultas, exportación de datos y soporte humano.",
-    eyebrow: "Nuestro código de conducta, versión 1.0",
     title: "Las 10 reglas de los códigos QR honestos",
-    lead: "Publicamos nuestras propias reglas. Cada una indica si ya está en vigor y qué queda por hacer.",
+    lead: "Nuestras reglas públicas y lo que ya se cumple hoy.",
     summary: "Hoy se cumplen por completo {live} de 10 reglas.",
     updated: "Última actualización: {date}.",
     nowLabel: "Ya en vigor",
@@ -23,8 +23,6 @@ const es = {
       "Un código impreso puede durar más que una suscripción. Publicamos reglas verificables al respecto. Cuando se cumplan las 10 reglas, las publicaremos como un estándar abierto que cualquier empresa pueda firmar.",
     checkTitle: "Exíjanos que las cumplamos",
     checkText: "Si ve que incumplimos una regla, escríbanos. Una persona lee todos los mensajes.",
-    support: "Contactar con soporte",
-    export: "Exportar mis datos",
     navPricing: "Precios",
     navGenerator: "Generador gratis",
     navMyCodes: "Mis códigos",
@@ -63,7 +61,7 @@ const es = {
     easyCancel: {
       title: "Cancelar en dos clics",
       text: "Sin llamadas y sin una cadena de ofertas para retenerle.",
-      now: "En el menú de la cuenta de «Mis códigos», «Gestionar» abre su plan, que puede cancelar en dos clics. Sin llamadas ni ofertas de retención, y sus códigos siguen funcionando.",
+      now: "Abra el menú de la cuenta en «Mis códigos» y elija su plan: allí lo cancela en dos clics. Sin llamadas ni ofertas de retención, y sus códigos siguen funcionando.",
       next: "",
     },
     yourCodes: {
