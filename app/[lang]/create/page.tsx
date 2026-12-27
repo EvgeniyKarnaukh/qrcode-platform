@@ -56,7 +56,8 @@ export default async function CreatePage({ searchParams }: PageProps<"/[lang]/cr
             </Suspense>
           </div>
         </section>
-        <section className="mx-auto flex max-w-[1080px] flex-col gap-7 px-5 py-8 lg:py-12">
+        <section className="px-5 py-8 lg:py-12">
+          <div className="mx-auto flex max-w-[1080px] flex-col gap-7">
           <ul className="grid gap-5 lg:grid-cols-3">
             {points.map(point => (
               <li key={point.icon} className="flex items-start gap-3">
@@ -77,6 +78,7 @@ export default async function CreatePage({ searchParams }: PageProps<"/[lang]/cr
             </span>
             <Icon name="chevron-right" className="text-muted" />
           </Link>
+          </div>
         </section>
       </main>
       <SiteFooter />

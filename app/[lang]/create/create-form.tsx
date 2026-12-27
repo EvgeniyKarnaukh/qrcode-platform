@@ -103,9 +103,12 @@ function Fields({
   const [paid, action, pending] = useActionState<CreateState, FormData>(startCheckout, {});
   const [credit, creditAction, creditPending] = useActionState<CreditState, FormData>(createWithCredit, {});
   const creditError = credit.issue ? credits?.t.destination[credit.issue] : credit.error ? credits?.t.errors[credit.error] : undefined;
-  // Show whichever form action ran last with a problem.
+  // Show whichever form action ran last with a problem, but only next to the kind it was about.
+  const [cleared, setCleared] = useState<{ paid: CreateState; credit: CreditState } | null>(null);
+  const stale = cleared?.paid === paid && cleared.credit === credit;
   const state = creditError ? { error: creditError, destination: credit.destination, name: credit.name } : paid;
-  const contentIssue = contentIssueText(credit.contentIssue ?? paid.contentIssue, generator, copy.contentErrors);
+  const error = stale ? undefined : state.error;
+  const contentIssue = stale ? undefined : contentIssueText(credit.contentIssue ?? paid.contentIssue, generator, copy.contentErrors);
   const hasCredits = credits && credits.count > 0;
   const linkClass = "text-evergreen-deep underline underline-offset-4";
   const payment = (
@@ -167,7 +170,7 @@ function Fields({
               <div data-testid="create-kinds" hidden={!kindsOpen} className={kindsOpen ? "mt-3 flex flex-wrap gap-1.5" : "hidden"}>
                 {KINDS.map(id => (
                   <button key={id} type="button" data-testid={`create-kind-${id}`} aria-pressed={kind === id}
-                    onClick={() => { focusField.current = true; setKind(id); setKindsOpen(false); }}
+                    onClick={() => { focusField.current = true; if (id !== kind) setCleared({ paid, credit }); setKind(id); setKindsOpen(false); }}
                     className="min-h-11 cursor-pointer rounded-full bg-quiet px-3.5 text-[15px] font-medium text-ink aria-pressed:bg-ink aria-pressed:text-white">
                     {generator.kinds[id]}
                   </button>
@@ -179,16 +182,16 @@ function Fields({
             {kind !== "website" ? (
               <>
                 <TypeForm compact kind={kind} input={input} onChange={setInput} issue={outcome && "issue" in outcome ? outcome.issue : null} m={kind === "text" ? { ...generator, fields: { ...generator.fields, text: { ...generator.fields.text, hint: generator.paidTextHint } } } : generator} />
-                <span data-testid="paid-content-help" className={`text-sm ${contentIssue || state.error ? "text-alert" : "text-muted"}`} role="status">{contentIssue ?? state.error ?? copy.contentHelp}</span>
+                <span data-testid="paid-content-help" className={`text-sm ${contentIssue || error ? "text-alert" : "text-muted"}`} role="status">{contentIssue ?? error ?? copy.contentHelp}</span>
               </>
             ) : (
               <>
                 <label htmlFor="destination" className="sr-only">{copy.link}</label>
                 <input id="destination" name="destination" data-testid="create-destination" type="url" inputMode="url"
                   autoComplete="url" required pattern={noScript ? String.raw`[hH][tT][tT][pP][sS]:\/\/.+` : undefined} placeholder="https://yourcafe.com/menu" defaultValue={state.destination ?? draft?.destination}
-                  aria-invalid={Boolean(state.error)} aria-describedby="destination-help" className={inputClass} />
-                <span id="destination-help" className={`text-sm ${state.error ? "text-alert" : "text-muted"}`} role="status">
-                  {state.error ?? copy.linkHelp}
+                  aria-invalid={Boolean(error)} aria-describedby="destination-help" className={inputClass} />
+                <span id="destination-help" className={`text-sm ${error ? "text-alert" : "text-muted"}`} role="status">
+                  {error ?? copy.linkHelp}
                 </span>
               </>
             )}
@@ -203,7 +206,7 @@ function Fields({
               : <StyledPicture matrix={matrix} style={style} label={styleMessages.previewLabel} />}
           </Turtle>
         </div>
-        {!noScript && <ScanCheckNote state={scan} t={styleMessages} />}
+        {!noScript && !plain && <ScanCheckNote state={scan} t={styleMessages} />}
         <p className="text-center text-sm text-muted">{styleMessages.sampleNote}</p>
       </div>
       <div className="flex min-w-0 flex-col gap-3.5 lg:col-start-1 lg:row-start-2">

@@ -48,6 +48,8 @@ test("C-34 public states: errors, native pack choices, keyboard and sheets", asy
   await captureC27(page, "create-kinds");
   await page.getByTestId("create-kind-wifi").click();
   await expect(page.getByTestId("free-wifi-ssid")).toBeFocused();
+  // The message was about the website link, so it does not follow to another kind.
+  await expect(page.getByTestId("paid-content-help")).not.toHaveClass(/text-alert/);
   await page.getByTestId("create-name-row").click();
   await captureC27(page, "create-wifi-name");
   await page.getByTestId("create-design-row").click();
