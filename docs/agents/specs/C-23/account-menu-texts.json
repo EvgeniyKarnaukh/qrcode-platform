@@ -1,0 +1,105 @@
+{
+ "_note": "New keys of messages/pricing, object subscription, per language. Placeholders stay as they are.",
+ "pricing": {
+  "en": {
+   "subscription": {
+    "planName": "{plan} plan",
+    "shortDates": {
+     "renews": "Renews {date}",
+     "ends": "Ends {date}",
+     "periodEnd": "Billing period ends {date}"
+    }
+   }
+  },
+  "uk": {
+   "subscription": {
+    "planName": "Тариф {plan}",
+    "shortDates": {
+     "renews": "Наступне поновлення {date}",
+     "ends": "Завершується {date}",
+     "periodEnd": "Платіжний період закінчується {date}"
+    }
+   }
+  },
+  "de": {
+   "subscription": {
+    "planName": "Tarif {plan}",
+    "shortDates": {
+     "renews": "Verlängert sich am {date}",
+     "ends": "Endet am {date}",
+     "periodEnd": "Abrechnungszeitraum endet am {date}"
+    }
+   }
+  },
+  "fr": {
+   "subscription": {
+    "planName": "Offre {plan}",
+    "shortDates": {
+     "renews": "Renouvellement le {date}",
+     "ends": "Se termine le {date}",
+     "periodEnd": "Fin de la période de facturation le {date}"
+    }
+   }
+  },
+  "es": {
+   "subscription": {
+    "planName": "Plan {plan}",
+    "shortDates": {
+     "renews": "Se renueva el {date}",
+     "ends": "Termina el {date}",
+     "periodEnd": "El periodo de facturación termina el {date}"
+    }
+   }
+  },
+  "it": {
+   "subscription": {
+    "planName": "Piano {plan}",
+    "shortDates": {
+     "renews": "Si rinnova il {date}",
+     "ends": "Termina il {date}",
+     "periodEnd": "Il periodo di fatturazione termina il {date}"
+    }
+   }
+  },
+  "pt": {
+   "subscription": {
+    "planName": "Plano {plan}",
+    "shortDates": {
+     "renews": "Renova-se em {date}",
+     "ends": "Termina em {date}",
+     "periodEnd": "O período de faturação termina em {date}"
+    }
+   }
+  },
+  "nl": {
+   "subscription": {
+    "planName": "{plan}-abonnement",
+    "shortDates": {
+     "renews": "Wordt verlengd op {date}",
+     "ends": "Eindigt op {date}",
+     "periodEnd": "Factureringsperiode eindigt op {date}"
+    }
+   }
+  },
+  "pl": {
+   "subscription": {
+    "planName": "Plan {plan}",
+    "shortDates": {
+     "renews": "Odnowi się {date}",
+     "ends": "Kończy się {date}",
+     "periodEnd": "Okres rozliczeniowy kończy się {date}"
+    }
+   }
+  },
+  "tr": {
+   "subscription": {
+    "planName": "{plan} planı",
+    "shortDates": {
+     "renews": "{date} tarihinde yenilenir",
+     "ends": "{date} tarihinde sona erer",
+     "periodEnd": "Fatura dönemi {date} tarihinde sona erer"
+    }
+   }
+  }
+ }
+}
