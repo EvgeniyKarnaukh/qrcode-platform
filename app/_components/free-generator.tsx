@@ -79,8 +79,8 @@ export function FreeGenerator({
   return (
     <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-x-12 lg:gap-y-4">
       <div className="flex min-w-0 flex-col gap-5 lg:col-start-1 lg:row-start-1">
-        <div className="flex flex-col gap-2">
-          <h1 className="font-display text-[38px] font-semibold leading-[1.05] tracking-[-0.02em] [overflow-wrap:anywhere] lg:text-[58px]">
+        <div className="flex flex-col gap-3">
+          <h1 className="font-display text-[38px] font-semibold leading-[1.05] tracking-[-0.02em] text-balance [overflow-wrap:anywhere] lg:text-[58px]">
             {heading ?? m.defaultHeading}
           </h1>
           <p className="text-[17px] text-muted">{intro}</p>
@@ -110,10 +110,13 @@ export function FreeGenerator({
       </div>
 
       <div className="mx-auto flex w-full min-w-0 flex-col items-center gap-3 lg:col-start-2 lg:row-start-1 lg:row-span-3">
-        <Turtle className="max-w-[300px] lg:max-w-[400px]" assembleKey={ready ? kind : null}>
-          <StyledPicture matrix={shown} style={style} label={ready ? m.preview.yourCode : m.preview.exampleCode}
-            className={`rounded-lg transition-opacity ${ready ? "" : "opacity-25"}`} />
-        </Turtle>
+        {/* The tortoise is drawn in percent of its parent, so the parent carries the width. */}
+        <div className="w-full max-w-[300px] pt-2 lg:max-w-[400px] lg:pt-0">
+          <Turtle assembleKey={ready ? kind : null}>
+            <StyledPicture matrix={shown} style={style} label={ready ? m.preview.yourCode : m.preview.exampleCode}
+              className={`rounded-lg transition-opacity ${ready ? "" : "opacity-25"}`} />
+          </Turtle>
+        </div>
         {ready ? <div data-testid="free-scan-warning"><ScanCheckNote state={scan} t={styleMessages} /></div> : <span aria-live="polite" className="sr-only">{m.preview.example}</span>}
         <DownloadBar compact matrix={ready ? matrix : null} style={style} filename={`qr-${kind}`} m={m.download} />
       </div>

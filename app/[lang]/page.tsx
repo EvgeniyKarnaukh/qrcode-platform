@@ -19,7 +19,7 @@ export function generateMetadata() {
   return seoMetadata("/");
 }
 
-const section = "mx-auto flex max-w-[880px] flex-col gap-5 px-5 py-[52px] lg:px-[60px] lg:py-[88px]";
+const section = "mx-auto flex max-w-[880px] flex-col gap-5 px-5 py-[52px] md:px-8 lg:px-[60px] lg:py-[88px]";
 const heading = "font-display text-[32px] font-semibold leading-[1.08] tracking-[-.02em] lg:text-[40px]";
 const row = "flex min-h-[54px] items-center gap-3 border-b border-line py-2.5 text-[17px] font-medium";
 const chevronLink = "inline-flex min-h-11 w-fit items-center gap-2 font-semibold text-evergreen no-underline";
@@ -47,7 +47,7 @@ export default async function Home() {
       <SiteHeader currentPath="/" />
       <main>
         <section className="bg-aqua-soft">
-          <div className="mx-auto max-w-[1200px] px-5 py-8 lg:px-[60px] lg:py-14">
+          <div className="mx-auto max-w-[1200px] px-5 py-8 md:px-8 lg:px-[60px] lg:py-14">
             <FreeGenerator m={generatorMessages} styleMessages={styleMessages} createHref={to("/create")} price={price} intro={h.signup} labels={copy.dashboardUi} />
           </div>
         </section>
@@ -55,12 +55,12 @@ export default async function Home() {
         <section id="permanent" aria-labelledby="how" className={section}>
           <h2 id="how" className={heading}>{h.compare}</h2>
           <table className="w-full table-fixed border-collapse text-[15px] sm:text-base">
-            <colgroup><col className="w-[40%]" /><col className="w-[24%]" /><col className="w-[36%]" /></colgroup>
+            <colgroup><col className="w-[31%] sm:w-[40%]" /><col className="w-[37%] sm:w-[30%]" /><col className="w-[32%] sm:w-[30%]" /></colgroup>
             <thead>
               <tr className="border-b border-line">
                 <td />
-                <th scope="col" className="px-1 pb-3 text-center [overflow-wrap:anywhere]">{h.freeShort}<span className="block font-normal text-muted">{formatPrice(locale, 0, "EUR")}</span></th>
-                <th scope="col" className="px-1 pb-3 text-center [overflow-wrap:anywhere]">{h.permanentShort}<span className="block font-normal text-muted">{format(h.priceOnce, { price })}</span></th>
+                <th scope="col" className="pb-3 pl-1 text-center max-[359px]:text-[13px]">{h.freeShort}<span className="block font-normal text-muted">{formatPrice(locale, 0, "EUR")}</span></th>
+                <th scope="col" className="pb-3 pl-1 text-center max-[359px]:text-[13px]">{h.permanentShort}<span className="block font-normal text-muted">{format(h.priceOnce, { price })}</span></th>
               </tr>
             </thead>
             <tbody>{comparison.map(([label, free, paid]) => (
@@ -79,7 +79,7 @@ export default async function Home() {
         <section id="promise" aria-labelledby="promise-title" className="bg-evergreen-soft">
           <div className={section}>
             <Icon name="shield" className="size-10 text-evergreen" />
-            <h2 id="promise-title" className={`${heading} lg:text-[48px]`}>{codex.promiseTitle}</h2>
+            <h2 id="promise-title" className={`${heading} text-balance text-evergreen-ink lg:text-[48px]`}>{codex.promiseTitle}</h2>
             <p className="text-[17px] text-evergreen-ink">{h.onlyStops}</p>
             <Link href={to("/codex")} className={chevronLink}>{chrome.rules10}<Icon name="chevron-right" className="size-[18px]" /></Link>
           </div>
