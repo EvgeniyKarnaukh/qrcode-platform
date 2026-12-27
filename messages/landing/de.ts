@@ -1,16 +1,10 @@
 const de = {
   breadcrumbHome: "Startseite",
-  myCodes: "Meine Codes",
   stepsHeading: "So geht’s",
   faqHeading: "Fragen",
   typesHeading: "Alle kostenlosen QR-Code-Typen",
   usesHeading: "QR-Codes für Ihr Unternehmen",
   directoryIntro: "Jeder Typ ist kostenlos, ohne Anmeldung und ohne Wasserzeichen. Laden Sie PNG, SVG oder ein druckfertiges PDF herunter.",
-  permanent: {
-    title: "Drucken Sie auf etwas, das lange hält?",
-    text: "Ein kostenloser Code lässt sich nach dem Druck nie mehr ändern. Ein dauerhafter schon: Ändern Sie den Link jederzeit und sehen Sie die Scans. Er funktioniert auch dann weiter, wenn Sie uns nichts mehr bezahlen.",
-    cta: "Dauerhaften Code erstellen, einmalig {price}",
-  },
   pages: {
     "url-qr-code-generator": {
       kind: "website",

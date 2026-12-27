@@ -46,7 +46,7 @@ export function DownloadBar({
           type="button"
           disabled={!ready}
           onClick={() => matrix && void downloadStyledPng(matrix, style, `${filename}.png`)}
-          data-testid={compact ? "free-download-png" : undefined}
+          data-testid={compact ? "free-download-png" : "download-png"}
           className={compact ? "flex min-h-14 items-center justify-center gap-2 rounded-control bg-evergreen px-3 py-2 font-semibold text-white disabled:opacity-40" : "min-h-13 flex-[1_1_180px] cursor-pointer rounded-control bg-ink px-4 py-2 font-semibold text-white disabled:cursor-not-allowed disabled:opacity-40"}
         >
           {compact && <Icon name="download" />}{m.png}
