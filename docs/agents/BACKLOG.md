@@ -40,8 +40,8 @@ How to read it:
 | C-20 | Second reading of fr, it, pt, nl, pl, tr texts for meaning errors | codex | done (112 fixes) | — | 29 Dec | #87 |
 | C-22 | Compact "My codes" on phones, exactly as the approved mockup, plus the shared icons and quiet links (founder's request 24 Dec) | codex | done (round 2 by Claude) | — | 27 Dec | #89 |
 | C-23 | New look of the account, part 1: shared header, sheet, menu and the Team page | codex | done (look fixes by Claude) | — | 27 Dec | #95 |
-| C-31 | New look: the account menu (mockup approved by the founder 27 Dec) | codex | in-review | C-30 | 28 Dec | #111 |
-| C-24 | New look of the public pages: header, menu, footer, cookies, generator, home (approved 27 Dec) | codex | queued (Claude sets it to ready after C-31) | C-31 | 29 Dec | |
+| C-31 | New look: the account menu (mockup approved by the founder 27 Dec) | codex | done | C-30 | 28 Dec | #111 |
+| C-24 | New look of the public pages: header, menu, footer, cookies, generator, home (approved 27 Dec) | codex | ready | C-31 | 29 Dec | |
 | C-32 | New look: Prices (approved 27 Dec) | codex | queued | C-24 | 30 Dec | |
 | C-33 | New look: Help (approved 27 Dec) | codex | queued | C-32 | 31 Dec | |
 | C-25 | New look: Clients and Own domain | codex | done | C-23 | 27 Dec | #97 |
@@ -581,12 +581,12 @@ How to read it:
 - The printed receipt and invoice documents do not change.
 
 ### C-31 · New look: the account menu
-- **Owner:** codex · **Status:** ready · **Asked by:** Yevhen, 27 Dec: in the menu it is not clear what is text and what is a link.
+- **Owner:** codex · **Status:** done (#111, 27 Dec) · **Asked by:** Yevhen, 27 Dec: in the menu it is not clear what is text and what is a link.
 - **Specification:** `docs/agents/specs/C-23/account-menu.md`, `account-menu-texts.json`; its section "Files" says what may be touched. The icons and the `row` prop of the language switcher are already on `main`.
 - **Acceptance criteria:** the "Tests" section of the specification; every criterion of C-23 (roles, ten languages, axe, pictures at 360 and 1280 px, `pnpm check`, `pnpm build`).
 
 ### C-24, C-32, C-33 · New look of the public pages
-- **Owner:** codex · **Status:** queued, one card at a time, in this order. **Approved by:** Yevhen, 27 Dec, after seeing the mockups. This replaces the older card "compact style on every public page".
+- **Owner:** codex · **Status:** C-24 ready (27 Dec); C-32 and C-33 queued, one card at a time, in this order. **Approved by:** Yevhen, 27 Dec, after seeing the mockups. This replaces the older card "compact style on every public page".
 - **Specification:** `docs/agents/specs/C-24/README.md` first, then `home.md` (C-24), `pricing.md` (C-32), `help.md` (C-33) with their texts. Each has the sections "Files" and "Tests".
 - **Acceptance criteria:** the rules in the README and the tests of the card; Lighthouse mobile 0.95 or higher on the five pages in CI with no lower threshold; pictures of every state attached; Claude compares them with the mockup and may push small look fixes.
 - The other public pages (create, packs, login, support, FAQ, report, developers, the generator and use-case pages below the generator) have no mockup yet. They change only as `home.md`, section 6, says.
