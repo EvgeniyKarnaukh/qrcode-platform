@@ -99,7 +99,7 @@ for (const lang of ["en", "de", "uk"] as const) {
       const date = format(t.shortDates[dateKey], { date: formatDate(lang, periodEnd) });
       await expect(button).toContainText(expectedPlan);
       await expect(button).toContainText(date);
-      await expect(button).toHaveAccessibleName(`${t.manage} ${expectedPlan} ${date}`);
+      await expect(button).toHaveAccessibleName(`${t.manage} ${expectedPlan} ${t.statuses[state]} ${date}`);
       if (state === "past_due") {
         await expect(button).toContainText(t.statuses.past_due);
         await expect(page.getByTestId("subscription-past-due")).toBeVisible();

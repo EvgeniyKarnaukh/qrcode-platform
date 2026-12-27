@@ -119,8 +119,8 @@ Worker (`workers/scans`), Vercel for the site and crons.
   into `messages/<namespace>/en.ts` + `index.ts` with `defineMessages`, read with `getMessages()`;
   links with `getHref()`. No glued sentences. Client components get text from their server parent.
 - Look of the signed-in pages and admin: `docs/agents/specs/C-23/README.md` (approved by the founder,
-  26 Dec 2026). Look of the public pages: `docs/design/compact-style.md` (24 Dec 2026): one main button
-  per block, quiet links, shared icons, rows that open.
+  26 Dec 2026). Look of the public pages: `docs/agents/specs/C-24/README.md` (approved by the
+  founder, 27 Dec 2026); it replaces `docs/design/compact-style.md`.
 - e2e selectors use `data-testid` only.
 - Database changes only through **new** files in `supabase/migrations/` with a **unique** timestamp
   version (check existing names first). Each module touches only its own tables. Every new table
