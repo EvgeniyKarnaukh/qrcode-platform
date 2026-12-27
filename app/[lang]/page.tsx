@@ -55,7 +55,7 @@ export default async function Home() {
         <section id="permanent" aria-labelledby="how" className={section}>
           <h2 id="how" className={heading}>{h.compare}</h2>
           <table className="w-full table-fixed border-collapse text-[15px] sm:text-base">
-            <colgroup><col className="w-[31%] sm:w-[40%]" /><col className="w-[37%] sm:w-[30%]" /><col className="w-[32%] sm:w-[30%]" /></colgroup>
+            <colgroup><col className="w-[30%] sm:w-[40%]" /><col className="w-[40%] sm:w-[30%]" /><col className="w-[30%]" /></colgroup>
             <thead>
               <tr className="border-b border-line">
                 <td />

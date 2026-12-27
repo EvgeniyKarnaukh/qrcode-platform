@@ -60,7 +60,11 @@ export function ConsentPanel({ t }: { t: ConsentMessages }) {
       const target = event.target;
       if (!(target instanceof HTMLElement) || panel.contains(target) || dialog.current?.open) return;
       requestAnimationFrame(() => {
-        if (document.activeElement === target && target.getBoundingClientRect().bottom > panel.getBoundingClientRect().top) {
+        if (document.activeElement !== target) return;
+        const control = target.getBoundingClientRect();
+        const card = panel.getBoundingClientRect();
+        // On wide screens the card covers only the left: scrolling for a control beside it would close its open menu.
+        if (control.bottom > card.top && control.left < card.right && control.right > card.left) {
           target.scrollIntoView({ block: "center", inline: "nearest" });
         }
       });

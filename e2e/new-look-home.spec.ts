@@ -125,6 +125,7 @@ test("mobile menu works before scripts and ten locales fit 320px", async ({page}
     await page.goto(lang==="en" ? "/" : `/${lang}`);
     await expect(page.getByTestId("kind-picker")).toBeVisible();
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+    await page.evaluate(()=>document.fonts.ready);
     // No word of the comparison table is wider than its column.
     expect(await page.locator("#permanent th").evaluateAll(cells=>cells.filter(cell=>cell.scrollWidth > cell.clientWidth).map(cell=>cell.textContent))).toEqual([]);
     await page.getByTestId("public-menu-toggle").click();
