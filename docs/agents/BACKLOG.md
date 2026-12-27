@@ -40,7 +40,10 @@ How to read it:
 | C-20 | Second reading of fr, it, pt, nl, pl, tr texts for meaning errors | codex | done (112 fixes) | — | 29 Dec | #87 |
 | C-22 | Compact "My codes" on phones, exactly as the approved mockup, plus the shared icons and quiet links (founder's request 24 Dec) | codex | done (round 2 by Claude) | — | 27 Dec | #89 |
 | C-23 | New look of the account, part 1: shared header, sheet, menu and the Team page | codex | done (look fixes by Claude) | — | 27 Dec | #95 |
-| C-24 | The same compact style on every public page | codex | on hold (the founder has approved only the signed-in pages and admin) | — | — | |
+| C-31 | New look: the account menu (mockup approved by the founder 27 Dec) | codex | ready | C-30 | 28 Dec | |
+| C-24 | New look of the public pages: header, menu, footer, cookies, generator, home (approved 27 Dec) | codex | queued (Claude sets it to ready after C-31) | C-31 | 29 Dec | |
+| C-32 | New look: Prices (approved 27 Dec) | codex | queued | C-24 | 30 Dec | |
+| C-33 | New look: Help (approved 27 Dec) | codex | queued | C-32 | 31 Dec | |
 | C-25 | New look: Clients and Own domain | codex | done | C-23 | 27 Dec | #97 |
 | C-26 | New look: Brand kits and API | codex | done | C-25 | 28 Dec | #98 |
 | C-30 | New look: My codes, the page of one code and the account menu (mockup approved by the founder 26 Dec) | codex | done | C-26 | 28 Dec | #100 |
@@ -577,35 +580,16 @@ How to read it:
   `revalidatePath` lines named in `codes.md`, `app/_components/account/`, `workspace-controls.tsx`, `domain-forms.tsx`, `app/_lib/seo.ts` (one line), the catalogs of the texts it uses, and e2e).
 - The printed receipt and invoice documents do not change.
 
-### C-24 · The same compact style on every public page
-- **Owner:** codex · **Status:** on hold (the founder has approved only the signed-in pages and admin) · **Due:** open · **Asked by:** Yevhen, 24 Dec.
-- **Goal:** the public site uses the same buttons, quiet links, icons and rows, and sells at least as well as now.
-- **Rules:** `docs/design/compact-style.md`; components from C-22.
-- **Pages and what to do:**
-  1. `/`, the 16 generator and use-case pages, `/gs1-digital-link-generator`: in the generator "Download PNG" is the main
-     button, SVG, PDF and Print are quiet links with icons; "More settings" and print size are rows. The code
-     type picker, the form and the QR picture stay open.
-  2. `/create`, `/packs`, `/pricing`: one main button per plan or form. Prices, VAT, what is included, terms,
-     consent and refund texts stay visible. No change to the order of steps or to checkout.
-  3. `/login`, `/support`, `/report`, `/developers`: icons and quiet links; forms stay open.
-  4. `/faq`, `/help`, `/help/[slug]`: questions as rows with the shared chevron; article lists as quiet rows.
-     The full text stays in the HTML for search engines.
-  5. `/terms`, `/privacy`, `/refund-policy`, `/dpa`, `/codex`: only shared icons on stand-alone links. The words and the
-     layout of the text do not change.
-- **Stays as it is:** links inside sentences (underlined), the footer (the founder asked on 23 Dec for its links to
-  look like links), the cookie banner with its two equal buttons, the tortoise, headings and all sales texts.
-- **May touch:** the page and component files of these routes, `app/_components/`, `messages/**` (labels, and texts that
-  name them), `e2e/`, `docs/agents/reports/C-24.md`.
-- **Must not touch:** checkout and server actions, `modules/`, `workers/`, `supabase/`, structured data, URLs, titles and
-  descriptions for search engines, consent logic.
-- **Acceptance criteria:**
-  1. Points 1, 2, 3 and 5 of C-23, for these pages.
-  2. Lighthouse mobile stays at 0.95 or higher on the five pages in CI, with no lower threshold. No new
-     dependency; the page weight of `/` does not grow by more than 5 KB compressed (numbers in the report).
-  3. Conversion events, consent and all checkout e2e specs work unchanged.
-  4. Before and after screenshots of every page type at 360 and 1280 px; Claude shows them to the founder
-     before merging.
-- **Needs from Yevhen:** his look at the screenshots (Claude asks him).
+### C-31 · New look: the account menu
+- **Owner:** codex · **Status:** ready · **Asked by:** Yevhen, 27 Dec: in the menu it is not clear what is text and what is a link.
+- **Specification:** `docs/agents/specs/C-23/account-menu.md`, `account-menu-texts.json`; its section "Files" says what may be touched. The icons and the `row` prop of the language switcher are already on `main`.
+- **Acceptance criteria:** the "Tests" section of the specification; every criterion of C-23 (roles, ten languages, axe, pictures at 360 and 1280 px, `pnpm check`, `pnpm build`).
+
+### C-24, C-32, C-33 · New look of the public pages
+- **Owner:** codex · **Status:** queued, one card at a time, in this order. **Approved by:** Yevhen, 27 Dec, after seeing the mockups. This replaces the older card "compact style on every public page".
+- **Specification:** `docs/agents/specs/C-24/README.md` first, then `home.md` (C-24), `pricing.md` (C-32), `help.md` (C-33) with their texts. Each has the sections "Files" and "Tests".
+- **Acceptance criteria:** the rules in the README and the tests of the card; Lighthouse mobile 0.95 or higher on the five pages in CI with no lower threshold; pictures of every state attached; Claude compares them with the mockup and may push small look fixes.
+- The other public pages (create, packs, login, support, FAQ, report, developers, the generator and use-case pages below the generator) have no mockup yet. They change only as `home.md`, section 6, says.
 
 ### C-20 · Second reading of fr, it, pt, nl, pl, tr texts for meaning errors
 - **Owner:** codex · **Status:** done (#87) · **Due:** 29 Dec

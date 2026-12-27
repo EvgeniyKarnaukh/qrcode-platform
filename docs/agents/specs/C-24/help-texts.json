@@ -1,0 +1,105 @@
+{
+ "_note": "messages/help per language, all new keys. The key title keeps its words: other pages and the back link use it.",
+ "help": {
+  "en": {
+   "ask": "How can we help?",
+   "search": "Search help",
+   "searchExample": "Search, for example: print",
+   "start": "Start here",
+   "nothing": "Nothing found. Try another word or write to us.",
+   "write": "Write to us",
+   "writeText": "A person answers within 2 working days",
+   "next": "Read next"
+  },
+  "uk": {
+   "ask": "Чим допомогти?",
+   "search": "Пошук у довідці",
+   "searchExample": "Пошук, наприклад: друк",
+   "start": "Почніть звідси",
+   "nothing": "Нічого не знайдено. Спробуйте інше слово або напишіть нам.",
+   "write": "Напишіть нам",
+   "writeText": "Людина відповідає протягом 2 робочих днів",
+   "next": "Читайте далі"
+  },
+  "de": {
+   "ask": "Wie können wir helfen?",
+   "search": "Hilfe durchsuchen",
+   "searchExample": "Suchen, zum Beispiel: Druck",
+   "start": "Hier anfangen",
+   "nothing": "Nichts gefunden. Versuchen Sie ein anderes Wort oder schreiben Sie uns.",
+   "write": "Schreiben Sie uns",
+   "writeText": "Ein Mensch antwortet innerhalb von 2 Arbeitstagen",
+   "next": "Weiterlesen"
+  },
+  "fr": {
+   "ask": "Comment pouvons-nous vous aider ?",
+   "search": "Rechercher dans l’aide",
+   "searchExample": "Rechercher, par exemple : imprimer",
+   "start": "Pour commencer",
+   "nothing": "Aucun résultat. Essayez un autre mot ou écrivez-nous.",
+   "write": "Écrivez-nous",
+   "writeText": "Une personne répond sous 2 jours ouvrés",
+   "next": "À lire ensuite"
+  },
+  "es": {
+   "ask": "¿Cómo podemos ayudarle?",
+   "search": "Buscar en la ayuda",
+   "searchExample": "Buscar, por ejemplo: imprimir",
+   "start": "Empiece aquí",
+   "nothing": "No hay resultados. Pruebe con otra palabra o escríbanos.",
+   "write": "Escríbanos",
+   "writeText": "Una persona responde en un plazo de 2 días laborables",
+   "next": "Siga leyendo"
+  },
+  "it": {
+   "ask": "Come possiamo aiutarti?",
+   "search": "Cerca nell’aiuto",
+   "searchExample": "Cerca, per esempio: stampa",
+   "start": "Inizia da qui",
+   "nothing": "Nessun risultato. Prova un’altra parola o scrivici.",
+   "write": "Scrivici",
+   "writeText": "Una persona risponde entro 2 giorni lavorativi",
+   "next": "Leggi anche"
+  },
+  "pt": {
+   "ask": "Como podemos ajudar?",
+   "search": "Procurar na ajuda",
+   "searchExample": "Procurar, por exemplo: imprimir",
+   "start": "Comece aqui",
+   "nothing": "Nada encontrado. Tente outra palavra ou escreva-nos.",
+   "write": "Escreva-nos",
+   "writeText": "Uma pessoa responde no prazo de 2 dias úteis",
+   "next": "Leia a seguir"
+  },
+  "nl": {
+   "ask": "Hoe kunnen we helpen?",
+   "search": "Zoeken in de hulp",
+   "searchExample": "Zoeken, bijvoorbeeld: drukken",
+   "start": "Begin hier",
+   "nothing": "Niets gevonden. Probeer een ander woord of schrijf ons.",
+   "write": "Schrijf ons",
+   "writeText": "Een mens antwoordt binnen 2 werkdagen",
+   "next": "Lees verder"
+  },
+  "pl": {
+   "ask": "Jak możemy pomóc?",
+   "search": "Szukaj w pomocy",
+   "searchExample": "Szukaj, na przykład: druk",
+   "start": "Zacznij tutaj",
+   "nothing": "Nic nie znaleziono. Spróbuj innego słowa lub napisz do nas.",
+   "write": "Napisz do nas",
+   "writeText": "Człowiek odpowiada w ciągu 2 dni roboczych",
+   "next": "Czytaj dalej"
+  },
+  "tr": {
+   "ask": "Nasıl yardımcı olabiliriz?",
+   "search": "Yardımda ara",
+   "searchExample": "Ara, örneğin: basma",
+   "start": "Buradan başlayın",
+   "nothing": "Sonuç bulunamadı. Başka bir kelime deneyin veya bize yazın.",
+   "write": "Bize yazın",
+   "writeText": "Bir insan 2 iş günü içinde yanıtlar",
+   "next": "Sırada ne var?"
+  }
+ }
+}

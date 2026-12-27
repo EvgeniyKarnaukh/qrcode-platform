@@ -1,0 +1,313 @@
+{
+ "_note": "messages/pricing per language. subs.lead is replaced, all other keys are new. {price} is a formatted price, {plan} a plan name.",
+ "pricing": {
+  "en": {
+   "hero": {
+    "vat": "Prices include VAT."
+   },
+   "packs": {
+    "chooseCount": "How many codes",
+    "codeCount": {
+     "one": "{count} code",
+     "other": "{count} codes"
+    },
+    "buySinglePrice": "Buy one code, {price}",
+    "buyPackPrice": "Buy {count} codes, {price}"
+   },
+   "subs": {
+    "lead": "Stop any time. Your codes keep working and unused credits stay yours.",
+    "choose": "Choose {plan}",
+    "showMore": {
+     "one": "Show {count} more",
+     "other": "Show {count} more"
+    },
+    "showLess": "Show less",
+    "partner": {
+     "fromMonthly": "from {price} per month"
+    }
+   },
+   "checkout": {
+    "renewsYearly": "Renews every year until you stop it. We email you before each renewal.",
+    "renewsMonthly": "Renews every month until you stop it. We email you before each renewal."
+   }
+  },
+  "uk": {
+   "hero": {
+    "vat": "Ціни включають ПДВ."
+   },
+   "packs": {
+    "chooseCount": "Скільки кодів",
+    "codeCount": {
+     "one": "{count} код",
+     "few": "{count} коди",
+     "many": "{count} кодів",
+     "other": "{count} коду"
+    },
+    "buySinglePrice": "Купити один код, {price}",
+    "buyPackPrice": "Купити {count} кодів, {price}"
+   },
+   "subs": {
+    "lead": "Зупиніть будь-коли. Ваші коди працюватимуть далі, а невикористані кредити залишаться вашими.",
+    "choose": "Вибрати {plan}",
+    "showMore": {
+     "one": "Показати ще {count}",
+     "few": "Показати ще {count}",
+     "many": "Показати ще {count}",
+     "other": "Показати ще {count}"
+    },
+    "showLess": "Показати менше",
+    "partner": {
+     "fromMonthly": "від {price} на місяць"
+    }
+   },
+   "checkout": {
+    "renewsYearly": "Поновлюється щороку, доки ви не зупините. Перед кожним поновленням ми надсилаємо лист.",
+    "renewsMonthly": "Поновлюється щомісяця, доки ви не зупините. Перед кожним поновленням ми надсилаємо лист."
+   }
+  },
+  "de": {
+   "hero": {
+    "vat": "Preise inkl. MwSt."
+   },
+   "packs": {
+    "chooseCount": "Wie viele Codes",
+    "codeCount": {
+     "one": "{count} Code",
+     "other": "{count} Codes"
+    },
+    "buySinglePrice": "Einen Code kaufen, {price}",
+    "buyPackPrice": "{count} Codes kaufen, {price}"
+   },
+   "subs": {
+    "lead": "Jederzeit kündbar. Ihre Codes funktionieren weiter und ungenutztes Guthaben bleibt Ihnen erhalten.",
+    "choose": "{plan} wählen",
+    "showMore": {
+     "one": "{count} weitere zeigen",
+     "other": "{count} weitere zeigen"
+    },
+    "showLess": "Weniger zeigen",
+    "partner": {
+     "fromMonthly": "ab {price} pro Monat"
+    }
+   },
+   "checkout": {
+    "renewsYearly": "Verlängert sich jedes Jahr, bis Sie kündigen. Vor jeder Verlängerung schreiben wir Ihnen eine E-Mail.",
+    "renewsMonthly": "Verlängert sich jeden Monat, bis Sie kündigen. Vor jeder Verlängerung schreiben wir Ihnen eine E-Mail."
+   }
+  },
+  "fr": {
+   "hero": {
+    "vat": "Prix TVA incluse."
+   },
+   "packs": {
+    "chooseCount": "Combien de codes",
+    "codeCount": {
+     "one": "{count} code",
+     "other": "{count} codes"
+    },
+    "buySinglePrice": "Acheter un code, {price}",
+    "buyPackPrice": "Acheter {count} codes, {price}"
+   },
+   "subs": {
+    "lead": "Résiliez à tout moment. Vos codes continuent de fonctionner et vous gardez vos crédits non utilisés.",
+    "choose": "Choisir {plan}",
+    "showMore": {
+     "one": "Afficher {count} de plus",
+     "other": "Afficher {count} de plus"
+    },
+    "showLess": "Afficher moins",
+    "partner": {
+     "fromMonthly": "à partir de {price} par mois"
+    }
+   },
+   "checkout": {
+    "renewsYearly": "Se renouvelle chaque année jusqu’à ce que vous l’arrêtiez. Nous vous envoyons un e-mail avant chaque renouvellement.",
+    "renewsMonthly": "Se renouvelle chaque mois jusqu’à ce que vous l’arrêtiez. Nous vous envoyons un e-mail avant chaque renouvellement."
+   }
+  },
+  "es": {
+   "hero": {
+    "vat": "Precios con IVA incluido."
+   },
+   "packs": {
+    "chooseCount": "Cuántos códigos",
+    "codeCount": {
+     "one": "{count} código",
+     "other": "{count} códigos"
+    },
+    "buySinglePrice": "Comprar un código, {price}",
+    "buyPackPrice": "Comprar {count} códigos, {price}"
+   },
+   "subs": {
+    "lead": "Cancele cuando quiera. Sus códigos siguen funcionando y conserva los créditos sin usar.",
+    "choose": "Elegir {plan}",
+    "showMore": {
+     "one": "Mostrar {count} más",
+     "other": "Mostrar {count} más"
+    },
+    "showLess": "Mostrar menos",
+    "partner": {
+     "fromMonthly": "desde {price} al mes"
+    }
+   },
+   "checkout": {
+    "renewsYearly": "Se renueva cada año hasta que lo cancele. Le escribimos antes de cada renovación.",
+    "renewsMonthly": "Se renueva cada mes hasta que lo cancele. Le escribimos antes de cada renovación."
+   }
+  },
+  "it": {
+   "hero": {
+    "vat": "I prezzi includono l’IVA."
+   },
+   "packs": {
+    "chooseCount": "Quanti codici",
+    "codeCount": {
+     "one": "{count} codice",
+     "other": "{count} codici"
+    },
+    "buySinglePrice": "Compra un codice, {price}",
+    "buyPackPrice": "Compra {count} codici, {price}"
+   },
+   "subs": {
+    "lead": "Disdici quando vuoi. I tuoi codici continuano a funzionare e i crediti non usati restano tuoi.",
+    "choose": "Scegli {plan}",
+    "showMore": {
+     "one": "Mostra altri {count}",
+     "other": "Mostra altri {count}"
+    },
+    "showLess": "Mostra meno",
+    "partner": {
+     "fromMonthly": "da {price} al mese"
+    }
+   },
+   "checkout": {
+    "renewsYearly": "Si rinnova ogni anno finché non lo disdici. Ti scriviamo prima di ogni rinnovo.",
+    "renewsMonthly": "Si rinnova ogni mese finché non lo disdici. Ti scriviamo prima di ogni rinnovo."
+   }
+  },
+  "pt": {
+   "hero": {
+    "vat": "Os preços incluem IVA."
+   },
+   "packs": {
+    "chooseCount": "Quantos códigos",
+    "codeCount": {
+     "one": "{count} código",
+     "other": "{count} códigos"
+    },
+    "buySinglePrice": "Comprar um código, {price}",
+    "buyPackPrice": "Comprar {count} códigos, {price}"
+   },
+   "subs": {
+    "lead": "Cancele quando quiser. Os seus códigos continuam a funcionar e os créditos não usados continuam a ser seus.",
+    "choose": "Escolher {plan}",
+    "showMore": {
+     "one": "Mostrar mais {count}",
+     "other": "Mostrar mais {count}"
+    },
+    "showLess": "Mostrar menos",
+    "partner": {
+     "fromMonthly": "desde {price} por mês"
+    }
+   },
+   "checkout": {
+    "renewsYearly": "Renova-se todos os anos até o cancelar. Enviamos um email antes de cada renovação.",
+    "renewsMonthly": "Renova-se todos os meses até o cancelar. Enviamos um email antes de cada renovação."
+   }
+  },
+  "nl": {
+   "hero": {
+    "vat": "Prijzen zijn inclusief btw."
+   },
+   "packs": {
+    "chooseCount": "Hoeveel codes",
+    "codeCount": {
+     "one": "{count} code",
+     "other": "{count} codes"
+    },
+    "buySinglePrice": "Eén code kopen, {price}",
+    "buyPackPrice": "{count} codes kopen, {price}"
+   },
+   "subs": {
+    "lead": "Stop wanneer je wilt. Je codes blijven werken en ongebruikte credits blijven van jou.",
+    "choose": "Kies {plan}",
+    "showMore": {
+     "one": "Toon nog {count}",
+     "other": "Toon nog {count}"
+    },
+    "showLess": "Toon minder",
+    "partner": {
+     "fromMonthly": "vanaf {price} per maand"
+    }
+   },
+   "checkout": {
+    "renewsYearly": "Wordt elk jaar verlengd tot je opzegt. Voor elke verlenging sturen we je een e-mail.",
+    "renewsMonthly": "Wordt elke maand verlengd tot je opzegt. Voor elke verlenging sturen we je een e-mail."
+   }
+  },
+  "pl": {
+   "hero": {
+    "vat": "Ceny zawierają VAT."
+   },
+   "packs": {
+    "chooseCount": "Ile kodów",
+    "codeCount": {
+     "one": "{count} kod",
+     "few": "{count} kody",
+     "many": "{count} kodów",
+     "other": "{count} kodu"
+    },
+    "buySinglePrice": "Kup jeden kod, {price}",
+    "buyPackPrice": "Kup {count} kodów, {price}"
+   },
+   "subs": {
+    "lead": "Zrezygnuj w każdej chwili. Twoje kody działają dalej, a niewykorzystane kredyty pozostają twoje.",
+    "choose": "Wybierz {plan}",
+    "showMore": {
+     "one": "Pokaż jeszcze {count}",
+     "few": "Pokaż jeszcze {count}",
+     "many": "Pokaż jeszcze {count}",
+     "other": "Pokaż jeszcze {count}"
+    },
+    "showLess": "Pokaż mniej",
+    "partner": {
+     "fromMonthly": "od {price} miesięcznie"
+    }
+   },
+   "checkout": {
+    "renewsYearly": "Odnawia się co roku, dopóki nie zrezygnujesz. Przed każdym odnowieniem wysyłamy e-mail.",
+    "renewsMonthly": "Odnawia się co miesiąc, dopóki nie zrezygnujesz. Przed każdym odnowieniem wysyłamy e-mail."
+   }
+  },
+  "tr": {
+   "hero": {
+    "vat": "Fiyatlara KDV dahildir."
+   },
+   "packs": {
+    "chooseCount": "Kaç kod",
+    "codeCount": {
+     "one": "{count} kod",
+     "other": "{count} kod"
+    },
+    "buySinglePrice": "Bir kod satın al, {price}",
+    "buyPackPrice": "{count} kod satın al, {price}"
+   },
+   "subs": {
+    "lead": "İstediğiniz zaman iptal edin. Kodlarınız çalışmaya devam eder, kullanılmayan krediler sizin kalır.",
+    "choose": "{plan} planını seç",
+    "showMore": {
+     "one": "{count} tane daha göster",
+     "other": "{count} tane daha göster"
+    },
+    "showLess": "Daha az göster",
+    "partner": {
+     "fromMonthly": "aylık {price} ve üzeri"
+    }
+   },
+   "checkout": {
+    "renewsYearly": "Siz durdurana kadar her yıl yenilenir. Her yenilemeden önce size e-posta göndeririz.",
+    "renewsMonthly": "Siz durdurana kadar her ay yenilenir. Her yenilemeden önce size e-posta göndeririz."
+   }
+  }
+ }
+}

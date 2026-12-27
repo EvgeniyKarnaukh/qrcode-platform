@@ -1,0 +1,311 @@
+{
+ "_note": "Per namespace and language. Keys that exist already are replaced (generator.upsell.title, generator.upsell.text, consent.description), the others are new. {price} is the price of one code, formatted for the language.",
+ "site-chrome": {
+  "en": {
+   "menu": "Menu",
+   "fromPrice": "from {price}",
+   "rules10": "Our 10 rules"
+  },
+  "uk": {
+   "menu": "Меню",
+   "fromPrice": "від {price}",
+   "rules10": "Наші 10 правил"
+  },
+  "de": {
+   "menu": "Menü",
+   "fromPrice": "ab {price}",
+   "rules10": "Unsere 10 Regeln"
+  },
+  "fr": {
+   "menu": "Menu",
+   "fromPrice": "dès {price}",
+   "rules10": "Nos 10 règles"
+  },
+  "es": {
+   "menu": "Menú",
+   "fromPrice": "desde {price}",
+   "rules10": "Nuestras 10 reglas"
+  },
+  "it": {
+   "menu": "Menu",
+   "fromPrice": "da {price}",
+   "rules10": "Le nostre 10 regole"
+  },
+  "pt": {
+   "menu": "Menu",
+   "fromPrice": "desde {price}",
+   "rules10": "As nossas 10 regras"
+  },
+  "nl": {
+   "menu": "Menu",
+   "fromPrice": "vanaf {price}",
+   "rules10": "Onze 10 regels"
+  },
+  "pl": {
+   "menu": "Menu",
+   "fromPrice": "od {price}",
+   "rules10": "Nasze 10 zasad"
+  },
+  "tr": {
+   "menu": "Menü",
+   "fromPrice": "{price} ve üzeri",
+   "rules10": "10 kuralımız"
+  }
+ },
+ "site": {
+  "en": {
+   "home": {
+    "compare": "Free or permanent?",
+    "freeShort": "Free",
+    "permanentShort": "Permanent",
+    "priceOnce": "{price} once",
+    "keepsWorking": "Keeps working after printing",
+    "noSignup": "No sign-up",
+    "editLater": "Change the link later",
+    "seeScans": "See scans",
+    "yes": "Yes",
+    "no": "No",
+    "onlyStops": "Only abuse, a full refund or a payment dispute can stop a paid code.",
+    "allTypes": "All QR code types"
+   }
+  },
+  "uk": {
+   "home": {
+    "compare": "Безкоштовний чи постійний?",
+    "freeShort": "Безкоштовний",
+    "permanentShort": "Постійний",
+    "priceOnce": "{price} один раз",
+    "keepsWorking": "Працює після друку",
+    "noSignup": "Без реєстрації",
+    "editLater": "Зміна посилання потім",
+    "seeScans": "Перегляд сканувань",
+    "yes": "Так",
+    "no": "Ні",
+    "onlyStops": "Оплачений код можуть зупинити лише зловживання, повне повернення коштів або платіжний спір.",
+    "allTypes": "Усі типи QR-кодів"
+   }
+  },
+  "de": {
+   "home": {
+    "compare": "Kostenlos oder dauerhaft?",
+    "freeShort": "Kostenlos",
+    "permanentShort": "Dauerhaft",
+    "priceOnce": "einmalig {price}",
+    "keepsWorking": "Funktioniert nach dem Druck weiter",
+    "noSignup": "Keine Anmeldung",
+    "editLater": "Link später ändern",
+    "seeScans": "Scans sehen",
+    "yes": "Ja",
+    "no": "Nein",
+    "onlyStops": "Nur Missbrauch, eine vollständige Rückerstattung oder ein Zahlungsstreit können einen bezahlten Code stoppen.",
+    "allTypes": "Alle QR-Code-Arten"
+   }
+  },
+  "fr": {
+   "home": {
+    "compare": "Gratuit ou permanent ?",
+    "freeShort": "Gratuit",
+    "permanentShort": "Permanent",
+    "priceOnce": "{price} une fois",
+    "keepsWorking": "Fonctionne toujours après l’impression",
+    "noSignup": "Sans inscription",
+    "editLater": "Changer le lien plus tard",
+    "seeScans": "Voir les scans",
+    "yes": "Oui",
+    "no": "Non",
+    "onlyStops": "Seuls un abus, un remboursement intégral ou une contestation du paiement peuvent arrêter un code payé.",
+    "allTypes": "Tous les types de QR codes"
+   }
+  },
+  "es": {
+   "home": {
+    "compare": "¿Gratis o permanente?",
+    "freeShort": "Gratis",
+    "permanentShort": "Permanente",
+    "priceOnce": "{price} una vez",
+    "keepsWorking": "Sigue funcionando después de imprimir",
+    "noSignup": "Sin registro",
+    "editLater": "Cambiar el enlace más tarde",
+    "seeScans": "Ver los escaneos",
+    "yes": "Sí",
+    "no": "No",
+    "onlyStops": "Solo el abuso, un reembolso total o una disputa de pago pueden detener un código pagado.",
+    "allTypes": "Todos los tipos de códigos QR"
+   }
+  },
+  "it": {
+   "home": {
+    "compare": "Gratuito o permanente?",
+    "freeShort": "Gratuito",
+    "permanentShort": "Permanente",
+    "priceOnce": "{price} una volta",
+    "keepsWorking": "Continua a funzionare dopo la stampa",
+    "noSignup": "Senza registrazione",
+    "editLater": "Cambiare il link in seguito",
+    "seeScans": "Vedere le scansioni",
+    "yes": "Sì",
+    "no": "No",
+    "onlyStops": "Solo un abuso, un rimborso integrale o una contestazione del pagamento possono fermare un codice pagato.",
+    "allTypes": "Tutti i tipi di codici QR"
+   }
+  },
+  "pt": {
+   "home": {
+    "compare": "Gratuito ou permanente?",
+    "freeShort": "Gratuito",
+    "permanentShort": "Permanente",
+    "priceOnce": "{price} uma vez",
+    "keepsWorking": "Continua a funcionar depois de impresso",
+    "noSignup": "Sem registo",
+    "editLater": "Mudar o link mais tarde",
+    "seeScans": "Ver as leituras",
+    "yes": "Sim",
+    "no": "Não",
+    "onlyStops": "Só o abuso, um reembolso total ou uma contestação do pagamento podem interromper um código pago.",
+    "allTypes": "Todos os tipos de códigos QR"
+   }
+  },
+  "nl": {
+   "home": {
+    "compare": "Gratis of permanent?",
+    "freeShort": "Gratis",
+    "permanentShort": "Permanent",
+    "priceOnce": "eenmalig {price}",
+    "keepsWorking": "Blijft werken na het drukken",
+    "noSignup": "Zonder registratie",
+    "editLater": "De link later wijzigen",
+    "seeScans": "Scans bekijken",
+    "yes": "Ja",
+    "no": "Nee",
+    "onlyStops": "Alleen misbruik, volledige terugbetaling of een betwiste betaling kan een betaalde code stoppen.",
+    "allTypes": "Alle soorten QR-codes"
+   }
+  },
+  "pl": {
+   "home": {
+    "compare": "Darmowy czy stały?",
+    "freeShort": "Darmowy",
+    "permanentShort": "Stały",
+    "priceOnce": "{price} raz",
+    "keepsWorking": "Działa po wydrukowaniu",
+    "noSignup": "Bez rejestracji",
+    "editLater": "Zmiana linku później",
+    "seeScans": "Podgląd skanów",
+    "yes": "Tak",
+    "no": "Nie",
+    "onlyStops": "Opłacony kod mogą zatrzymać tylko nadużycie, pełny zwrot pieniędzy lub spór dotyczący płatności.",
+    "allTypes": "Wszystkie rodzaje kodów QR"
+   }
+  },
+  "tr": {
+   "home": {
+    "compare": "Ücretsiz mi, kalıcı mı?",
+    "freeShort": "Ücretsiz",
+    "permanentShort": "Kalıcı",
+    "priceOnce": "tek sefer {price}",
+    "keepsWorking": "Baskıdan sonra çalışmaya devam eder",
+    "noSignup": "Üyelik yok",
+    "editLater": "Bağlantıyı sonra değiştirme",
+    "seeScans": "Taramaları görme",
+    "yes": "Evet",
+    "no": "Hayır",
+    "onlyStops": "Ödenmiş bir kodu yalnızca kötüye kullanım, tam para iadesi veya ödeme itirazı durdurabilir.",
+    "allTypes": "Tüm QR kod türleri"
+   }
+  }
+ },
+ "generator": {
+  "en": {
+   "upsell": {
+    "title": "Printing it? Make it permanent",
+    "text": "Change the link later and see scans. {price} once."
+   }
+  },
+  "uk": {
+   "upsell": {
+    "title": "Друкуєте? Зробіть код постійним",
+    "text": "Змінюйте посилання потім і дивіться сканування. {price} один раз."
+   }
+  },
+  "de": {
+   "upsell": {
+    "title": "Wird er gedruckt? Machen Sie ihn dauerhaft",
+    "text": "Link später ändern und Scans sehen. Einmalig {price}."
+   }
+  },
+  "fr": {
+   "upsell": {
+    "title": "Vous l’imprimez ? Rendez-le permanent",
+    "text": "Changez le lien plus tard et voyez les scans. {price} une seule fois."
+   }
+  },
+  "es": {
+   "upsell": {
+    "title": "¿Va a imprimirlo? Hágalo permanente",
+    "text": "Cambie el enlace más tarde y vea los escaneos. {price} una sola vez."
+   }
+  },
+  "it": {
+   "upsell": {
+    "title": "Lo stampi? Rendilo permanente",
+    "text": "Cambia il link in seguito e guarda le scansioni. {price} una volta sola."
+   }
+  },
+  "pt": {
+   "upsell": {
+    "title": "Vai imprimir? Torne-o permanente",
+    "text": "Altere o link mais tarde e veja as leituras. {price} uma única vez."
+   }
+  },
+  "nl": {
+   "upsell": {
+    "title": "Ga je hem drukken? Maak hem permanent",
+    "text": "Wijzig de link later en bekijk de scans. Eenmalig {price}."
+   }
+  },
+  "pl": {
+   "upsell": {
+    "title": "Drukujesz? Wybierz stały kod",
+    "text": "Zmieniaj link później i sprawdzaj skany. {price} jednorazowo."
+   }
+  },
+  "tr": {
+   "upsell": {
+    "title": "Bastıracak mısınız? Kalıcı yapın",
+    "text": "Bağlantıyı sonra değiştirin, taramaları görün. Tek seferlik {price}."
+   }
+  }
+ },
+ "consent": {
+  "en": {
+   "description": "May we use cookies to see which ads bring customers? You can change this any time in Cookie settings."
+  },
+  "uk": {
+   "description": "Чи можна використовувати файли cookie, щоб бачити, яка реклама приводить клієнтів? Вибір можна змінити будь-коли в Налаштуваннях cookie."
+  },
+  "de": {
+   "description": "Dürfen wir mit Cookies messen, welche Anzeigen Kunden bringen? Sie können das jederzeit in den Cookie-Einstellungen ändern."
+  },
+  "fr": {
+   "description": "Pouvons-nous utiliser des cookies pour savoir quelles annonces amènent des clients ? Vous pouvez changer d’avis à tout moment dans les paramètres des cookies."
+  },
+  "es": {
+   "description": "¿Podemos usar cookies para saber qué anuncios traen clientes? Puede cambiarlo en cualquier momento en los ajustes de cookies."
+  },
+  "it": {
+   "description": "Possiamo usare i cookie per capire quali annunci portano clienti? Puoi cambiare idea in qualsiasi momento in Impostazioni cookie."
+  },
+  "pt": {
+   "description": "Podemos usar cookies para saber que anúncios trazem clientes? Pode mudar de ideias em qualquer altura em Definições de cookies."
+  },
+  "nl": {
+   "description": "Mogen we cookies gebruiken om te zien welke advertenties klanten opleveren? Je kunt dit altijd wijzigen via Cookie-instellingen."
+  },
+  "pl": {
+   "description": "Czy możemy używać plików cookie, aby sprawdzać, które reklamy przyprowadzają klientów? Możesz to zmienić w każdej chwili w Ustawieniach plików cookie."
+  },
+  "tr": {
+   "description": "Hangi reklamların müşteri getirdiğini görmek için çerez kullanabilir miyiz? Bunu Çerez ayarları bölümünden istediğiniz zaman değiştirebilirsiniz."
+  }
+ }
+}
