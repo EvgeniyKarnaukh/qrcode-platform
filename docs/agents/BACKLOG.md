@@ -40,7 +40,7 @@ How to read it:
 | C-20 | Second reading of fr, it, pt, nl, pl, tr texts for meaning errors | codex | done (112 fixes) | — | 29 Dec | #87 |
 | C-22 | Compact "My codes" on phones, exactly as the approved mockup, plus the shared icons and quiet links (founder's request 24 Dec) | codex | done (round 2 by Claude) | — | 27 Dec | #89 |
 | C-23 | New look of the account, part 1: shared header, sheet, menu and the Team page | codex | done (look fixes by Claude) | — | 27 Dec | #95 |
-| C-31 | New look: the account menu (mockup approved by the founder 27 Dec) | codex | ready | C-30 | 28 Dec | |
+| C-31 | New look: the account menu (mockup approved by the founder 27 Dec) | codex | in-review | C-30 | 28 Dec | #111 |
 | C-24 | New look of the public pages: header, menu, footer, cookies, generator, home (approved 27 Dec) | codex | queued (Claude sets it to ready after C-31) | C-31 | 29 Dec | |
 | C-32 | New look: Prices (approved 27 Dec) | codex | queued | C-24 | 30 Dec | |
 | C-33 | New look: Help (approved 27 Dec) | codex | queued | C-32 | 31 Dec | |
