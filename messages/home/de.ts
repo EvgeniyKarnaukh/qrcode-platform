@@ -11,8 +11,8 @@ const de = {
   weather: "Die Schildkröte bleibt bei Sonne, Regen und Schnee ruhig",
   menus: {
     summer: { name: "Sommer", heading: "Sommerkarte", first: "Limonade", second: "Kalte Suppe", third: "Beerentorte" },
-    winter: { name: "Winter", heading: "Winterkarte", first: "Heiße Schokolade", second: "Kürbissuppe", third: "Apfelkuchen" },
-    brunch: { name: "Sonntagsbrunch", heading: "Sonntagsbrunch", first: "Eier auf Toast", second: "Pfannkuchen", third: "Milchkaffee" },
+    winter: { name: "Winter", heading: "Winterkarte", first: "Heißer Kakao", second: "Kürbissuppe", third: "Apfelkuchen" },
+    brunch: { name: "Brunch", heading: "Brunch", first: "Eier auf Toast", second: "Pfannkuchen", third: "Milchkaffee" },
   },
 };
 export default de;

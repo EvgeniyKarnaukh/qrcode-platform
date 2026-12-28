@@ -127,10 +127,10 @@ export function PrintOnce({ t }: { t: HomeMessages }) {
               <g key={id} className="art-menu" data-on={now === index}>
                 <path d="M411 61a22 22 0 0 1 22-22h128a22 22 0 0 1 22 22v101H411z" fill={ground} />
                 {picture}
-                <text x="427" y="193" data-fit className="font-display font-semibold" fontSize={heading.length > 9 ? 17 : 21} fill={INK}>{heading}</text>
+                <text x="427" y="193" data-fit className="font-display font-semibold" fontSize={heading.length > 13 ? 15 : heading.length > 9 ? 17 : 21} fill={INK}>{heading}</text>
                 {[first, second, third].map((dish, line) => (
                   <g key={dish}>
-                    <text x="427" y={230 + line * 42} data-fit fontWeight="500" fontSize="16" fill={INK}>{dish}</text>
+                    <text x="427" y={230 + line * 42} data-fit fontWeight="500" fontSize={dish.length > 13 ? 14 : 16} fill={INK}>{dish}</text>
                     <path d={`M427 ${242 + line * 42}h140`} stroke="var(--color-line)" strokeWidth="2" />
                   </g>
                 ))}

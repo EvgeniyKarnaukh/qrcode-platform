@@ -12,7 +12,7 @@ const nl = {
   menus: {
     summer: { name: "Zomer", heading: "Zomermenu", first: "Limonade", second: "Koude soep", third: "Bessentaart" },
     winter: { name: "Winter", heading: "Wintermenu", first: "Warme chocolade", second: "Pompoensoep", third: "Appeltaart" },
-    brunch: { name: "Zondagsbrunch", heading: "Zondagsbrunch", first: "Ei op toast", second: "Pannenkoeken", third: "Koffie met melk" },
+    brunch: { name: "Brunch", heading: "Brunch", first: "Ei op toast", second: "Pannenkoeken", third: "Koffie met melk" },
   },
 };
 export default nl;
