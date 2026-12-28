@@ -4,6 +4,8 @@ const nextConfig: NextConfig = {
   /* config options here */
   experimental: {
     agentFeedback: true,
+    // Off: with it, a build that starts from an earlier cache kept the old globals.css (live on 28 Dec 2026).
+    turbopackFileSystemCacheForBuild: false,
   },
   cacheComponents: true,
   // Baseline security headers on every response (L-11). No full CSP here: hosted code pages set

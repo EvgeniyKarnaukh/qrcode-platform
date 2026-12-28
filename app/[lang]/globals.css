@@ -165,12 +165,12 @@ body {
 .public-details > summary::-webkit-details-marker { display:none; }
 .public-details[open] > summary .details-chevron { transform:rotate(180deg); }
 
-/* Drawings of the home page and the hills of short account pages (app/_components/home, account/hills.tsx).
+/* Drawings of the home page and the landscape of short account pages (app/_components/home, account/landscape.tsx).
    At rest every drawing is complete. Each motion ends within five seconds and is absent with reduced motion;
    only the menus of "Print once" keep changing, and they have a pause button. Codes never move. */
-.hills { container-type: size; }
+.landscape { container-type: size; }
 @container (height < 130px) {
-  .hills-scene { display: none; }
+  .landscape-scene { display: none; }
 }
 .art-menu { opacity: 0; }
 .art-menu[data-on="true"] { opacity: 1; }
@@ -206,7 +206,7 @@ body {
   [data-seen] .art-card-left { animation: art-card-left .8s .3s cubic-bezier(.2, 1.2, .4, 1) backwards; }
   [data-seen] .art-card-right { animation: art-card-right .8s .3s cubic-bezier(.2, 1.2, .4, 1) backwards; }
 
-  .hills-scene { animation: hills-in .5s .3s backwards; }
+  .landscape-scene { animation: landscape-in .5s .3s backwards; }
   .hills-sun { animation: hills-sun 3s .4s cubic-bezier(.2, .8, .3, 1) backwards; }
   .hills-tree { animation: hills-tree 2.2s var(--delay, 0s) ease-in-out 2; }
 }
@@ -250,7 +250,7 @@ body {
 }
 @keyframes art-card-left { from { transform: rotate(9deg) translateX(34px); } }
 @keyframes art-card-right { from { transform: rotate(-9deg) translateX(-34px); } }
-@keyframes hills-in { from { opacity: 0; } }
+@keyframes landscape-in { from { opacity: 0; } }
 @keyframes hills-sun { from { transform: translateY(80px); } }
 @keyframes hills-tree {
   30% { transform: skewX(-4deg); }

@@ -17,7 +17,7 @@ import chromeCopy from "@/messages/site-chrome";
 import { accountHeading, accountPrimary } from "@/app/_components/chrome-classes";
 import { SiteFooter, LogoMark } from "@/app/_components/site-chrome";
 import { AccountHeader } from "@/app/_components/account/account-header";
-import { Hills } from "@/app/_components/account/hills";
+import { Landscape } from "@/app/_components/account/landscape";
 import { Icon } from "@/app/_components/icon";
 import { BulkForm, BatchFiles } from "./bulk-form";
 
@@ -31,7 +31,7 @@ export default async function BulkPage({ searchParams }: PageProps<"/[lang]/dash
     <Suspense fallback={<><AccountHeader loading /><div className={mainClass}><h1 className={accountHeading}>{t.title}</h1><p className="text-muted">{t.loading}</p></div></>}>
       <Content searchParams={searchParams} />
     </Suspense>
-    <Hills />
+    <Landscape />
   </div><SiteFooter languages /></div>;
 }
 

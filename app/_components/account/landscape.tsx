@@ -36,11 +36,11 @@ function Trees({ at, on, light, dark }: { at: number[][]; on: Ridge; light: stri
   ));
 }
 
-export function Hills({ className = "" }: { className?: string }) {
+export function Landscape({ className = "" }: { className?: string }) {
   return (
-    <div aria-hidden="true" data-testid="hills" className={`hills pointer-events-none relative min-h-0 flex-[1_0_0px] overflow-hidden print:hidden ${className}`}>
+    <div aria-hidden="true" data-testid="landscape" className={`landscape pointer-events-none relative min-h-0 flex-[1_0_0px] overflow-hidden print:hidden ${className}`}>
       <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} preserveAspectRatio="xMidYMax slice"
-        className="hills-scene absolute bottom-0 left-1/2 block h-[clamp(130px,21vh,210px)] w-[max(100%,1500px)] -translate-x-1/2">
+        className="landscape-scene absolute bottom-0 left-1/2 block h-[clamp(130px,21vh,210px)] w-[max(100%,1500px)] -translate-x-1/2">
         <circle className="hills-sun" cx="1010" cy="92" r="34" fill="#ffc876" />
         <path d={ridge(FAR)} fill="#e3f4f0" />
         <Trees at={FAR_TREES} on={MIDDLE} light="#b4e3db" dark="#9fd9cf" />

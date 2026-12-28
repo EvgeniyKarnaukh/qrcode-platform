@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { SiteFooter, LogoMark } from "@/app/_components/site-chrome";
 import { AccountHeader } from "@/app/_components/account/account-header";
-import { Hills } from "@/app/_components/account/hills";
+import { Landscape } from "@/app/_components/account/landscape";
 import { accountHeading } from "@/app/_components/chrome-classes";
 import { Icon } from "@/app/_components/icon";
 import { seoMetadata } from "@/app/_lib/seo";
@@ -25,7 +25,7 @@ export default async function DomainsPage({ searchParams }: PageProps<"/[lang]/d
       <Suspense fallback={<><AccountHeader active="domains" loading /><div className="mx-auto w-full max-w-[824px] px-5 pt-5 sm:px-8 sm:pt-14"><h1 className={accountHeading}>{t.heading}</h1><p className="text-muted">{t.loading}</p></div></>}>
         <Domains searchParams={searchParams} />
       </Suspense>
-      <Hills />
+      <Landscape />
     </div>
     <SiteFooter languages />
   </div>;

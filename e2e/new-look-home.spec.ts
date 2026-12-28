@@ -170,7 +170,7 @@ test("drawn menus fit the phone in ten languages", async ({page}) => {
 test("hills fill a short page and give way to a long one", async ({page}) => {
   await page.setViewportSize({width:393,height:850});
   await page.goto("/login");
-  const scene=page.getByTestId("hills").locator("svg");
+  const scene=page.getByTestId("landscape").locator("svg");
   await expect(scene).toBeVisible();
   await page.setViewportSize({width:393,height:560});
   await expect(scene).toBeHidden();

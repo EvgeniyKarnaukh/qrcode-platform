@@ -10,7 +10,7 @@ import { getCurrentUser } from "@/modules/auth/server";
 import { getReceiptForUser } from "@/modules/billing/server";
 import { SiteFooter } from "@/app/_components/site-chrome";
 import { AccountHeader } from "@/app/_components/account/account-header";
-import { Hills } from "@/app/_components/account/hills";
+import { Landscape } from "@/app/_components/account/landscape";
 import { Icon } from "@/app/_components/icon";
 import { ReceiptScreen } from "../receipt-screen";
 import { LinkReceiptView } from "../link-receipt-view";
@@ -31,7 +31,7 @@ export default async function ReceiptPage({ params }: PageProps<"/[lang]/dashboa
       <Link href={back.href} className="mb-4 hidden min-h-11 items-center gap-1 font-medium text-muted no-underline sm:inline-flex print:hidden"><Icon name="chevron-left" />{back.text}</Link>
       <Suspense fallback={<p className="text-muted">{t.loading}</p>}><Receipt params={params} /></Suspense>
     </main>
-    <Hills />
+    <Landscape />
   </div><div className="print:hidden"><SiteFooter languages /></div></div>;
 }
 

@@ -13,7 +13,7 @@ import messages from "@/messages/api";
 import chromeCopy from "@/messages/site-chrome";
 import { SiteFooter } from "@/app/_components/site-chrome";
 import { AccountHeader } from "@/app/_components/account/account-header";
-import { Hills } from "@/app/_components/account/hills";
+import { Landscape } from "@/app/_components/account/landscape";
 import { accountHeading } from "@/app/_components/chrome-classes";
 import { ApiBoard } from "./api-forms";
 
@@ -27,7 +27,7 @@ export default async function ApiPage() {
       <main className="mx-auto w-full max-w-[824px] px-5 pt-5 pb-8 sm:px-8 sm:pt-14 sm:pb-16">
         <Suspense fallback={<><Heading /><p className="mt-2 text-muted">{t.loading}</p></>}><Content /></Suspense>
       </main>
-      <Hills />
+      <Landscape />
     </div>
     <SiteFooter languages />
   </div>;

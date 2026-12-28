@@ -20,7 +20,7 @@ import { SiteFooter, LogoMark } from "@/app/_components/site-chrome";
 import { requestOrigin } from "@/app/_lib/origin";
 import { Icon } from "@/app/_components/icon";
 import { AccountHeader } from "@/app/_components/account/account-header";
-import { Hills } from "@/app/_components/account/hills";
+import { Landscape } from "@/app/_components/account/landscape";
 import { accountHeading } from "@/app/_components/chrome-classes";
 import { StyledPicture } from "@/app/_components/style/styled-code";
 import { creditBalance, currentSubscriptionFor } from "@/modules/billing/server";
@@ -46,7 +46,7 @@ export default async function DashboardPage({ searchParams }: PageProps<"/[lang]
           <Codes searchParams={searchParams} />
         </Suspense>
       </main>
-      <Hills />
+      <Landscape />
     </div>
     <SiteFooter languages />
   </div>;

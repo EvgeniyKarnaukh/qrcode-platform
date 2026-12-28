@@ -14,7 +14,7 @@ import { requestOrigin } from "@/app/_lib/origin";
 import { inputFromHosted } from "@/app/_lib/hosted-input";
 import { seoMetadata } from "@/app/_lib/seo";
 import { AccountHeader } from "@/app/_components/account/account-header";
-import { Hills } from "@/app/_components/account/hills";
+import { Landscape } from "@/app/_components/account/landscape";
 import { SiteFooter } from "@/app/_components/site-chrome";
 import { accountHeading } from "@/app/_components/chrome-classes";
 import siteCopy from "@/messages/site";
@@ -38,7 +38,7 @@ export default async function CodePage({ params, searchParams }: PageProps<"/[la
       <Suspense fallback={<><AccountHeader active="codes" loading /><div className="mx-auto w-full max-w-[900px] px-5 pt-5 sm:px-8 sm:pt-10"><p className="text-muted">{t.loading}</p></div></>}>
         <Detail params={params} searchParams={searchParams} />
       </Suspense>
-      <Hills />
+      <Landscape />
     </div>
     <SiteFooter languages />
   </div>;
