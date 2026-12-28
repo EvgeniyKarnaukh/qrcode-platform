@@ -31,6 +31,13 @@ terracotta `#a8431f` `#fdebe2` · green `#24693f` `#e4f2e0` · violet `#5b3f86` 
 Drawings: the nine files in `art/`: `cafe`, `garden`, `salon`, `shop`, `workshop`, `wellness`, `event`, `office`, `plain`. Put them into the module as strings, unchanged. Each has the colour that suits it, used when the owner picks a drawing before a colour: cafe terracotta, garden green, salon violet,
 shop teal, workshop slate, wellness green, event blue, office blue, plain teal.
 
+**The founder will probably replace some or all drawings later** (28 Dec), so exchanging one must be a change of one file:
+- One file per drawing in `modules/pages/domain/art/`, plus one list with id, suggested colour and `offered: true|false`. Renderer, preview and editor read only this list; nothing else knows a drawing's content or how many there are.
+- A page saves **only the id**, never the SVG. A new picture under the same id therefore shows on every page that uses it at the next scan, without a migration.
+- An id is never deleted or used for another subject. A drawing we no longer want gets `offered: false`: it leaves the picker, and pages that have it keep it.
+- Every file: `viewBox="0 0 362 190"`, its own fixed colours, no `id` or `class` (two drawings can stand on one screen), no scripts, no links, no outside files, at most 12 KB. A unit test checks this for every entry of the list, so a wrong new file is caught at once.
+- Tests never compare a drawing's content; they use the id (`data-art="garden"` on the cover).
+
 ## 2. `/qr/[slug]`
 - New branch for `contentType === "page"` **before** `hostedContentFor`, which knows nothing of pages. Loads the page and what the owner's plan allows side by side, each with the 1.5 s limit that `showsOurName` has.
 - Slug, status, blocked, own domain (ADR 0015), scan counting, `Cache-Control: no-store`, `noindex`: exactly as for other hosted pages.
