@@ -133,7 +133,7 @@ export default async function PrivacyPage() {
       <h2 data-testid="legal-heading" id="cookies">Cookies</h2>
       <p>
         We use only the cookies below. Necessary cookies need no consent because the site cannot work without them.
-        You can change your analytics and advertising choice at any time with Cookie settings in the footer. We do
+        You can change your analytics and advertising choice at any time with Cookie settings in the footer. We
         use analytics cookies only when you agree. We measure page views, sign-ups, free downloads and purchases
         (including the amount and product, not your name or email). We save the first and latest promotion source
         with your order only if you agreed to analytics. Your answer to “How did you find us?” is voluntary and

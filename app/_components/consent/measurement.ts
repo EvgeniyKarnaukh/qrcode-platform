@@ -57,8 +57,7 @@ export function pageChanged() {
   const choice = readChoice();
   if (!choice) return;
   if (choice.analytics) captureSource();
-  if (isPrivatePath(location.pathname) && !runtime && !loading) return;
-  if (!hasDestination(choice) && !runtime && !loading) return;
+  if (!runtime && !loading && (isPrivatePath(location.pathname) || !hasDestination(choice))) return;
   withGoogle(module => module.pageChanged());
 }
 export function signupCompleted() {
@@ -74,7 +73,7 @@ export function measure(event: Parameters<typeof Google.measure>[0], data: Recor
 export function clearAnalyticsCookies() {
   for (const entry of document.cookie.split("; ")) {
     const name = entry.split("=")[0];
-    if (name === SOURCE_COOKIE || name === "_ga" || name.startsWith("_ga_")) {
+    if (name === SOURCE_COOKIE || /^_ga(?:_|$)/.test(name)) {
       for (const domain of ["", "; Domain=" + location.hostname, "; Domain=lifetimeqrcode.com"]) {
         document.cookie = name + "=; Path=/; Max-Age=0; SameSite=Lax; Secure" + domain;
       }

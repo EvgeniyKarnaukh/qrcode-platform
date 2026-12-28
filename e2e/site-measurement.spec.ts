@@ -24,13 +24,14 @@ async function settings(page: Page) {
   const mobile = page.getByTestId("cookie-banner-settings-mobile");
   if (await desktop.isVisible()) await desktop.click();
   else if (await mobile.isVisible()) await mobile.click();
-  else await page.getByTestId("cookie-settings").click();
+  else await page.getByTestId("cookie-settings").filter({ visible: true }).click();
   await expect(page.getByTestId("cookie-dialog")).toBeVisible();
 }
 async function nav(page: Page, name: string) {
-  const toggle = page.getByTestId("public-menu-toggle");
+  // Cache Components keep the previous route's DOM hidden in an Activity.
+  const toggle = page.getByTestId("public-menu-toggle").filter({ visible: true });
   if (await toggle.isVisible()) await toggle.click();
-  await page.getByTestId("public-menu-" + name).click();
+  await page.getByTestId("public-menu-" + name).filter({ visible: true }).click();
 }
 test("consent v2, explicit destinations, three page views, private paths and revocation", async ({ page, context }, info) => {
   const requests = await fakeGoogle(page);
