@@ -1,0 +1,543 @@
+{
+ "_note": "New namespace messages/connections. Service names (HubSpot, Zapier, Make, Calendly...) are never translated. book.* also goes to the page editor sheet.",
+ "en": {
+  "title": "Connections",
+  "intro": "Requests and bookings go to the tools you already use.",
+  "calendar": "Calendar",
+  "crm": "CRM",
+  "on": "On",
+  "paused": "Paused",
+  "broken": "Needs a look",
+  "inPlans": "Connections are part of Business and Agency.",
+  "seePrices": "See prices",
+  "book": {
+   "other": "Another booking page",
+   "otherHint": "Paste a link: Calendly, Booksy and others",
+   "label": "Book a time",
+   "link": "Booking link",
+   "where": "Set it on each page: open the page and turn on the Book button."
+  },
+  "hook": {
+   "title": "Any other CRM",
+   "hint": "Through Zapier or Make",
+   "address": "Webhook address",
+   "make1": "In Make, create a scenario and add \"Webhooks\", \"Custom webhook\".",
+   "zapier1": "In Zapier, create a Zap that starts with \"Webhooks by Zapier\", \"Catch Hook\".",
+   "step2": "Copy the address you get there and paste it above.",
+   "step3": "Send a test request, then choose your CRM as the next step.",
+   "cost": "Zapier asks for a paid plan for this. Make has a free one."
+  },
+  "test": {
+   "button": "Send a test request",
+   "ok": "It arrived.",
+   "failed": "It did not arrive. Please check the address."
+  },
+  "secret": {
+   "title": "Signing secret",
+   "text": "For developers: it proves that a request comes from us.",
+   "show": "Show"
+  },
+  "error": {
+   "address": "Please paste a full address that starts with https://",
+   "blocked": "We cannot use this address."
+  },
+  "last": "Last request: {time}",
+  "save": "Save",
+  "disconnect": {
+   "button": "Disconnect",
+   "title": "Disconnect {service}?",
+   "text": "New requests will no longer go there. They still arrive here and by email."
+  },
+  "mail": {
+   "subject": "{service} does not accept your requests",
+   "text": "No request is lost: you find them all in your account. Please open Connections and check this one.",
+   "button": "Open Connections"
+  }
+ },
+ "de": {
+  "title": "Verbindungen",
+  "intro": "Anfragen und Buchungen gehen an die Programme, die Sie schon nutzen.",
+  "calendar": "Kalender",
+  "crm": "CRM",
+  "on": "Ein",
+  "paused": "Pausiert",
+  "broken": "Bitte prüfen",
+  "inPlans": "Verbindungen gehören zu Business und Agency.",
+  "seePrices": "Preise ansehen",
+  "book": {
+   "other": "Andere Buchungsseite",
+   "otherHint": "Link einfügen: Calendly, Booksy und andere",
+   "label": "Termin buchen",
+   "link": "Buchungslink",
+   "where": "Auf jeder Seite einstellbar: Seite öffnen und Buchungsbutton einschalten."
+  },
+  "hook": {
+   "title": "Anderes CRM",
+   "hint": "Über Zapier oder Make",
+   "address": "Webhook-Adresse",
+   "make1": "Erstellen Sie in Make ein Szenario und fügen Sie „Webhooks“, „Custom webhook“ hinzu.",
+   "zapier1": "Erstellen Sie in Zapier einen Zap, der mit „Webhooks by Zapier“, „Catch Hook“ beginnt.",
+   "step2": "Kopieren Sie die Adresse, die Sie dort erhalten, und fügen Sie sie oben ein.",
+   "step3": "Senden Sie eine Testanfrage und wählen Sie dann Ihr CRM als nächsten Schritt.",
+   "cost": "Zapier verlangt dafür einen kostenpflichtigen Tarif. Make bietet einen kostenlosen."
+  },
+  "test": {
+   "button": "Testanfrage senden",
+   "ok": "Angekommen.",
+   "failed": "Nicht angekommen. Bitte prüfen Sie die Adresse."
+  },
+  "secret": {
+   "title": "Signaturschlüssel",
+   "text": "Für Entwickler: Damit lässt sich prüfen, dass eine Anfrage von uns stammt.",
+   "show": "Anzeigen"
+  },
+  "error": {
+   "address": "Bitte fügen Sie eine vollständige Adresse ein, die mit https:// beginnt.",
+   "blocked": "Diese Adresse können wir nicht verwenden."
+  },
+  "last": "Letzte Anfrage: {time}",
+  "save": "Speichern",
+  "disconnect": {
+   "button": "Trennen",
+   "title": "{service} trennen?",
+   "text": "Neue Anfragen gehen nicht mehr dorthin. Hier und per E-Mail kommen sie weiterhin an."
+  },
+  "mail": {
+   "subject": "{service} nimmt Ihre Anfragen nicht an",
+   "text": "Keine Anfrage ist verloren: Alle finden Sie in Ihrem Konto. Bitte öffnen Sie Verbindungen und prüfen Sie diese.",
+   "button": "Verbindungen öffnen"
+  }
+ },
+ "fr": {
+  "title": "Connexions",
+  "intro": "Les demandes et réservations arrivent dans les outils que vous utilisez déjà.",
+  "calendar": "Calendrier",
+  "crm": "CRM",
+  "on": "Activé",
+  "paused": "En pause",
+  "broken": "À vérifier",
+  "inPlans": "Les connexions font partie de Business et Agency.",
+  "seePrices": "Voir les prix",
+  "book": {
+   "other": "Une autre page de réservation",
+   "otherHint": "Collez un lien : Calendly, Booksy et autres",
+   "label": "Réserver",
+   "link": "Lien de réservation",
+   "where": "À régler sur chaque page : ouvrez la page et activez le bouton de réservation."
+  },
+  "hook": {
+   "title": "Un autre CRM",
+   "hint": "Via Zapier ou Make",
+   "address": "Adresse du webhook",
+   "make1": "Dans Make, créez un scénario et ajoutez « Webhooks », « Custom webhook ».",
+   "zapier1": "Dans Zapier, créez un Zap qui commence par « Webhooks by Zapier », « Catch Hook ».",
+   "step2": "Copiez l’adresse obtenue et collez-la ci-dessus.",
+   "step3": "Envoyez une demande de test, puis choisissez votre CRM comme étape suivante.",
+   "cost": "Zapier demande une offre payante pour cela. Make en propose une gratuite."
+  },
+  "test": {
+   "button": "Envoyer une demande de test",
+   "ok": "Bien reçue.",
+   "failed": "Elle n’est pas arrivée. Vérifiez l’adresse."
+  },
+  "secret": {
+   "title": "Clé de signature",
+   "text": "Pour les développeurs : elle prouve que la demande vient de nous.",
+   "show": "Afficher"
+  },
+  "error": {
+   "address": "Collez une adresse complète commençant par https://",
+   "blocked": "Nous ne pouvons pas utiliser cette adresse."
+  },
+  "last": "Dernière demande : {time}",
+  "save": "Enregistrer",
+  "disconnect": {
+   "button": "Déconnecter",
+   "title": "Déconnecter {service} ?",
+   "text": "Les nouvelles demandes n’y seront plus envoyées. Elles arrivent toujours ici et par e-mail."
+  },
+  "mail": {
+   "subject": "{service} n’accepte pas vos demandes",
+   "text": "Aucune demande n’est perdue : elles sont toutes dans votre compte. Ouvrez Connexions et vérifiez celle-ci.",
+   "button": "Ouvrir Connexions"
+  }
+ },
+ "es": {
+  "title": "Conexiones",
+  "intro": "Las solicitudes y reservas llegan a las herramientas que ya usa.",
+  "calendar": "Calendario",
+  "crm": "CRM",
+  "on": "Activado",
+  "paused": "En pausa",
+  "broken": "Requiere atención",
+  "inPlans": "Las conexiones forman parte de Business y Agency.",
+  "seePrices": "Ver precios",
+  "book": {
+   "other": "Otra página de reservas",
+   "otherHint": "Pegue un enlace: Calendly, Booksy y otros",
+   "label": "Reservar hora",
+   "link": "Enlace de reserva",
+   "where": "Se configura en cada página: abra la página y active el botón de reserva."
+  },
+  "hook": {
+   "title": "Cualquier otro CRM",
+   "hint": "A través de Zapier o Make",
+   "address": "Dirección del webhook",
+   "make1": "En Make, cree un escenario y añada «Webhooks», «Custom webhook».",
+   "zapier1": "En Zapier, cree un Zap que empiece por «Webhooks by Zapier», «Catch Hook».",
+   "step2": "Copie la dirección que aparece allí y péguela arriba.",
+   "step3": "Envíe una solicitud de prueba y elija su CRM como siguiente paso.",
+   "cost": "Zapier requiere un plan de pago para esto. Make tiene uno gratuito."
+  },
+  "test": {
+   "button": "Enviar solicitud de prueba",
+   "ok": "Ha llegado.",
+   "failed": "No ha llegado. Revise la dirección."
+  },
+  "secret": {
+   "title": "Clave de firma",
+   "text": "Para desarrolladores: demuestra que la solicitud viene de nosotros.",
+   "show": "Mostrar"
+  },
+  "error": {
+   "address": "Pegue una dirección completa que empiece por https://",
+   "blocked": "No podemos usar esta dirección."
+  },
+  "last": "Última solicitud: {time}",
+  "save": "Guardar",
+  "disconnect": {
+   "button": "Desconectar",
+   "title": "¿Desconectar {service}?",
+   "text": "Las nuevas solicitudes ya no llegarán allí. Seguirán llegando aquí y por correo."
+  },
+  "mail": {
+   "subject": "{service} no acepta sus solicitudes",
+   "text": "No se ha perdido ninguna solicitud: están todas en su cuenta. Abra Conexiones y revise esta.",
+   "button": "Abrir Conexiones"
+  }
+ },
+ "it": {
+  "title": "Connessioni",
+  "intro": "Richieste e prenotazioni arrivano negli strumenti che usi già.",
+  "calendar": "Calendario",
+  "crm": "CRM",
+  "on": "Attivo",
+  "paused": "In pausa",
+  "broken": "Da controllare",
+  "inPlans": "Le connessioni fanno parte di Business e Agency.",
+  "seePrices": "Vedi i prezzi",
+  "book": {
+   "other": "Un’altra pagina di prenotazione",
+   "otherHint": "Incolla un link: Calendly, Booksy e altri",
+   "label": "Prenota",
+   "link": "Link di prenotazione",
+   "where": "Si imposta in ogni pagina: apri la pagina e attiva il pulsante di prenotazione."
+  },
+  "hook": {
+   "title": "Un altro CRM",
+   "hint": "Tramite Zapier o Make",
+   "address": "Indirizzo del webhook",
+   "make1": "In Make crea uno scenario e aggiungi \"Webhooks\", \"Custom webhook\".",
+   "zapier1": "In Zapier crea uno Zap che inizia con \"Webhooks by Zapier\", \"Catch Hook\".",
+   "step2": "Copia l’indirizzo che ottieni e incollalo qui sopra.",
+   "step3": "Invia una richiesta di prova, poi scegli il tuo CRM come passo successivo.",
+   "cost": "Zapier richiede un piano a pagamento per questo. Make ne ha uno gratuito."
+  },
+  "test": {
+   "button": "Invia una richiesta di prova",
+   "ok": "È arrivata.",
+   "failed": "Non è arrivata. Controlla l’indirizzo."
+  },
+  "secret": {
+   "title": "Chiave di firma",
+   "text": "Per sviluppatori: dimostra che la richiesta arriva da noi.",
+   "show": "Mostra"
+  },
+  "error": {
+   "address": "Incolla un indirizzo completo che inizi con https://",
+   "blocked": "Non possiamo usare questo indirizzo."
+  },
+  "last": "Ultima richiesta: {time}",
+  "save": "Salva",
+  "disconnect": {
+   "button": "Scollega",
+   "title": "Scollegare {service}?",
+   "text": "Le nuove richieste non arriveranno più lì. Continueranno ad arrivare qui e via email."
+  },
+  "mail": {
+   "subject": "{service} non accetta le tue richieste",
+   "text": "Nessuna richiesta è andata persa: le trovi tutte nel tuo account. Apri Connessioni e controlla questa.",
+   "button": "Apri Connessioni"
+  }
+ },
+ "pt": {
+  "title": "Ligações",
+  "intro": "Os pedidos e as marcações chegam às ferramentas que já usa.",
+  "calendar": "Calendário",
+  "crm": "CRM",
+  "on": "Ligado",
+  "paused": "Em pausa",
+  "broken": "A verificar",
+  "inPlans": "As ligações fazem parte de Business e Agency.",
+  "seePrices": "Ver preços",
+  "book": {
+   "other": "Outra página de marcações",
+   "otherHint": "Cole um link: Calendly, Booksy e outros",
+   "label": "Marcar hora",
+   "link": "Link de marcação",
+   "where": "Define-se em cada página: abra a página e ative o botão de marcação."
+  },
+  "hook": {
+   "title": "Outro CRM",
+   "hint": "Através do Zapier ou Make",
+   "address": "Endereço do webhook",
+   "make1": "No Make, crie um cenário e adicione \"Webhooks\", \"Custom webhook\".",
+   "zapier1": "No Zapier, crie um Zap que comece com \"Webhooks by Zapier\", \"Catch Hook\".",
+   "step2": "Copie o endereço que lá aparece e cole-o acima.",
+   "step3": "Envie um pedido de teste e escolha o seu CRM como passo seguinte.",
+   "cost": "O Zapier exige um plano pago para isto. O Make tem um gratuito."
+  },
+  "test": {
+   "button": "Enviar pedido de teste",
+   "ok": "Chegou.",
+   "failed": "Não chegou. Verifique o endereço."
+  },
+  "secret": {
+   "title": "Chave de assinatura",
+   "text": "Para programadores: prova que o pedido vem de nós.",
+   "show": "Mostrar"
+  },
+  "error": {
+   "address": "Cole um endereço completo que comece por https://",
+   "blocked": "Não podemos usar este endereço."
+  },
+  "last": "Último pedido: {time}",
+  "save": "Guardar",
+  "disconnect": {
+   "button": "Desligar",
+   "title": "Desligar {service}?",
+   "text": "Os novos pedidos deixam de ir para lá. Continuam a chegar aqui e por e-mail."
+  },
+  "mail": {
+   "subject": "{service} não aceita os seus pedidos",
+   "text": "Nenhum pedido se perdeu: estão todos na sua conta. Abra Ligações e verifique esta.",
+   "button": "Abrir Ligações"
+  }
+ },
+ "nl": {
+  "title": "Koppelingen",
+  "intro": "Aanvragen en boekingen gaan naar de programma’s die je al gebruikt.",
+  "calendar": "Agenda",
+  "crm": "CRM",
+  "on": "Aan",
+  "paused": "Gepauzeerd",
+  "broken": "Even nakijken",
+  "inPlans": "Koppelingen horen bij Business en Agency.",
+  "seePrices": "Prijzen bekijken",
+  "book": {
+   "other": "Een andere boekingspagina",
+   "otherHint": "Plak een link: Calendly, Booksy en andere",
+   "label": "Afspraak maken",
+   "link": "Boekingslink",
+   "where": "Stel dit per pagina in: open de pagina en zet de boekingsknop aan."
+  },
+  "hook": {
+   "title": "Een ander CRM",
+   "hint": "Via Zapier of Make",
+   "address": "Webhookadres",
+   "make1": "Maak in Make een scenario en voeg ‘Webhooks’, ‘Custom webhook’ toe.",
+   "zapier1": "Maak in Zapier een Zap die begint met ‘Webhooks by Zapier’, ‘Catch Hook’.",
+   "step2": "Kopieer het adres dat je daar krijgt en plak het hierboven.",
+   "step3": "Stuur een testaanvraag en kies daarna je CRM als volgende stap.",
+   "cost": "Zapier vraagt hiervoor een betaald abonnement. Make heeft een gratis abonnement."
+  },
+  "test": {
+   "button": "Testaanvraag sturen",
+   "ok": "Aangekomen.",
+   "failed": "Niet aangekomen. Controleer het adres."
+  },
+  "secret": {
+   "title": "Ondertekeningssleutel",
+   "text": "Voor ontwikkelaars: hiermee zie je dat een aanvraag van ons komt.",
+   "show": "Tonen"
+  },
+  "error": {
+   "address": "Plak een volledig adres dat begint met https://",
+   "blocked": "We kunnen dit adres niet gebruiken."
+  },
+  "last": "Laatste aanvraag: {time}",
+  "save": "Opslaan",
+  "disconnect": {
+   "button": "Ontkoppelen",
+   "title": "{service} ontkoppelen?",
+   "text": "Nieuwe aanvragen gaan daar niet meer heen. Ze komen nog wel hier en per e-mail binnen."
+  },
+  "mail": {
+   "subject": "{service} neemt je aanvragen niet aan",
+   "text": "Er is geen aanvraag verloren: je vindt ze allemaal in je account. Open Koppelingen en controleer deze.",
+   "button": "Koppelingen openen"
+  }
+ },
+ "pl": {
+  "title": "Połączenia",
+  "intro": "Zgłoszenia i rezerwacje trafiają do narzędzi, których już używasz.",
+  "calendar": "Kalendarz",
+  "crm": "CRM",
+  "on": "Włączone",
+  "paused": "Wstrzymane",
+  "broken": "Wymaga uwagi",
+  "inPlans": "Połączenia są w planach Business i Agency.",
+  "seePrices": "Zobacz ceny",
+  "book": {
+   "other": "Inna strona rezerwacji",
+   "otherHint": "Wklej link: Calendly, Booksy i inne",
+   "label": "Umów termin",
+   "link": "Link do rezerwacji",
+   "where": "Ustawisz to na każdej stronie: otwórz ją i włącz przycisk rezerwacji."
+  },
+  "hook": {
+   "title": "Inny CRM",
+   "hint": "Przez Zapier lub Make",
+   "address": "Adres webhooka",
+   "make1": "W Make utwórz scenariusz i dodaj „Webhooks”, „Custom webhook”.",
+   "zapier1": "W Zapier utwórz Zap, który zaczyna się od „Webhooks by Zapier”, „Catch Hook”.",
+   "step2": "Skopiuj otrzymany adres i wklej go powyżej.",
+   "step3": "Wyślij zgłoszenie testowe, a potem wybierz swój CRM jako następny krok.",
+   "cost": "Zapier wymaga do tego płatnego planu. Make ma darmowy."
+  },
+  "test": {
+   "button": "Wyślij zgłoszenie testowe",
+   "ok": "Dotarło.",
+   "failed": "Nie dotarło. Sprawdź adres."
+  },
+  "secret": {
+   "title": "Klucz podpisu",
+   "text": "Dla programistów: potwierdza, że zgłoszenie pochodzi od nas.",
+   "show": "Pokaż"
+  },
+  "error": {
+   "address": "Wklej pełny adres, który zaczyna się od https://",
+   "blocked": "Nie możemy użyć tego adresu."
+  },
+  "last": "Ostatnie zgłoszenie: {time}",
+  "save": "Zapisz",
+  "disconnect": {
+   "button": "Odłącz",
+   "title": "Odłączyć {service}?",
+   "text": "Nowe zgłoszenia nie będą tam trafiać. Nadal przychodzą tutaj i e-mailem."
+  },
+  "mail": {
+   "subject": "{service} nie przyjmuje zgłoszeń",
+   "text": "Żadne zgłoszenie nie przepadło: wszystkie są na Twoim koncie. Otwórz Połączenia i sprawdź to połączenie.",
+   "button": "Otwórz Połączenia"
+  }
+ },
+ "uk": {
+  "title": "Підключення",
+  "intro": "Запити й записи надходять у програми, якими ви вже користуєтеся.",
+  "calendar": "Календар",
+  "crm": "CRM",
+  "on": "Увімкнено",
+  "paused": "Призупинено",
+  "broken": "Потребує уваги",
+  "inPlans": "Підключення входять у Business і Agency.",
+  "seePrices": "Переглянути ціни",
+  "book": {
+   "other": "Інша сторінка запису",
+   "otherHint": "Вставте посилання: Calendly, Booksy та інші",
+   "label": "Записатися",
+   "link": "Посилання для запису",
+   "where": "Налаштовується на кожній сторінці: відкрийте її та ввімкніть кнопку запису."
+  },
+  "hook": {
+   "title": "Інша CRM",
+   "hint": "Через Zapier або Make",
+   "address": "Адреса вебхука",
+   "make1": "У Make створіть сценарій і додайте «Webhooks», «Custom webhook».",
+   "zapier1": "У Zapier створіть Zap, який починається з «Webhooks by Zapier», «Catch Hook».",
+   "step2": "Скопіюйте отриману там адресу і вставте її вище.",
+   "step3": "Надішліть тестовий запит, а потім виберіть свою CRM наступним кроком.",
+   "cost": "Для цього Zapier потребує платного тарифу. У Make є безкоштовний."
+  },
+  "test": {
+   "button": "Надіслати тестовий запит",
+   "ok": "Надійшло.",
+   "failed": "Не надійшло. Перевірте адресу."
+  },
+  "secret": {
+   "title": "Ключ підпису",
+   "text": "Для розробників: підтверджує, що запит надійшов від нас.",
+   "show": "Показати"
+  },
+  "error": {
+   "address": "Вставте повну адресу, яка починається з https://",
+   "blocked": "Ми не можемо використати цю адресу."
+  },
+  "last": "Останній запит: {time}",
+  "save": "Зберегти",
+  "disconnect": {
+   "button": "Відключити",
+   "title": "Відключити {service}?",
+   "text": "Нові запити більше туди не надходитимуть. Вони, як і раніше, приходять сюди й на пошту."
+  },
+  "mail": {
+   "subject": "{service} не приймає ваші запити",
+   "text": "Жоден запит не втрачено: усі вони є у вашому кабінеті. Відкрийте «Підключення» і перевірте це.",
+   "button": "Відкрити підключення"
+  }
+ },
+ "tr": {
+  "title": "Bağlantılar",
+  "intro": "Talepler ve randevular zaten kullandığınız araçlara gider.",
+  "calendar": "Takvim",
+  "crm": "CRM",
+  "on": "Açık",
+  "paused": "Duraklatıldı",
+  "broken": "Kontrol edin",
+  "inPlans": "Bağlantılar Business ve Agency planlarına dahildir.",
+  "seePrices": "Fiyatları gör",
+  "book": {
+   "other": "Başka bir randevu sayfası",
+   "otherHint": "Bağlantı yapıştırın: Calendly, Booksy ve diğerleri",
+   "label": "Randevu al",
+   "link": "Randevu bağlantısı",
+   "where": "Her sayfada ayarlanır: sayfayı açın ve randevu düğmesini etkinleştirin."
+  },
+  "hook": {
+   "title": "Başka bir CRM",
+   "hint": "Zapier veya Make üzerinden",
+   "address": "Webhook adresi",
+   "make1": "Make içinde bir senaryo oluşturun ve \"Webhooks\", \"Custom webhook\" ekleyin.",
+   "zapier1": "Zapier içinde \"Webhooks by Zapier\", \"Catch Hook\" ile başlayan bir Zap oluşturun.",
+   "step2": "Orada verilen adresi kopyalayıp yukarıya yapıştırın.",
+   "step3": "Bir test talebi gönderin, ardından sonraki adım olarak CRM’inizi seçin.",
+   "cost": "Zapier bunun için ücretli plan ister. Make’in ücretsiz planı vardır."
+  },
+  "test": {
+   "button": "Test talebi gönder",
+   "ok": "Ulaştı.",
+   "failed": "Ulaşmadı. Lütfen adresi kontrol edin."
+  },
+  "secret": {
+   "title": "İmza anahtarı",
+   "text": "Geliştiriciler için: talebin bizden geldiğini kanıtlar.",
+   "show": "Göster"
+  },
+  "error": {
+   "address": "Lütfen https:// ile başlayan tam bir adres yapıştırın.",
+   "blocked": "Bu adresi kullanamıyoruz."
+  },
+  "last": "Son talep: {time}",
+  "save": "Kaydet",
+  "disconnect": {
+   "button": "Bağlantıyı kes",
+   "title": "{service} bağlantısı kesilsin mi?",
+   "text": "Yeni talepler artık oraya gitmez. Buraya ve e-postayla gelmeye devam eder."
+  },
+  "mail": {
+   "subject": "{service} taleplerinizi kabul etmiyor",
+   "text": "Hiçbir talep kaybolmadı: hepsi hesabınızda. Lütfen Bağlantılar bölümünü açıp bunu kontrol edin.",
+   "button": "Bağlantıları aç"
+  }
+ }
+}

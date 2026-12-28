@@ -1,0 +1,173 @@
+{
+ "_note": "consent.*: replace or add in messages/consent. found.*: new namespace messages/found, used on the three done pages.",
+ "en": {
+  "consent": {
+   "description": "May we use cookies to see how people find and use this site and which ads bring customers? You can change this any time in Cookie settings.",
+   "analyticsDescription": "Shows us how people find and use this site."
+  },
+  "found": {
+   "question": "How did you find us?",
+   "search": "Google or another search",
+   "ad": "An ad",
+   "ai": "ChatGPT or another AI",
+   "social": "Social media",
+   "friend": "Someone told me",
+   "print": "A flyer or a printed code",
+   "other": "Something else",
+   "thanks": "Thank you, this helps us."
+  }
+ },
+ "de": {
+  "consent": {
+   "description": "Dürfen wir mit Cookies messen, wie Besucher diese Website finden und nutzen und welche Anzeigen Kunden bringen? Sie können das jederzeit in den Cookie-Einstellungen ändern.",
+   "analyticsDescription": "Zeigt uns, wie Besucher diese Website finden und nutzen."
+  },
+  "found": {
+   "question": "Wie haben Sie uns gefunden?",
+   "search": "Google oder andere Suche",
+   "ad": "Eine Anzeige",
+   "ai": "ChatGPT oder andere KI",
+   "social": "Soziale Medien",
+   "friend": "Durch eine Empfehlung",
+   "print": "Flyer oder gedruckter Code",
+   "other": "Anders",
+   "thanks": "Danke, das hilft uns."
+  }
+ },
+ "fr": {
+  "consent": {
+   "description": "Pouvons-nous utiliser des cookies pour savoir comment on trouve et utilise ce site et quelles annonces amènent des clients ? Vous pouvez changer d’avis à tout moment dans les paramètres des cookies.",
+   "analyticsDescription": "Nous montre comment on trouve et utilise ce site."
+  },
+  "found": {
+   "question": "Comment nous avez-vous trouvés ?",
+   "search": "Google ou une autre recherche",
+   "ad": "Une annonce",
+   "ai": "ChatGPT ou une autre IA",
+   "social": "Les réseaux sociaux",
+   "friend": "On me l’a conseillé",
+   "print": "Un prospectus ou un code imprimé",
+   "other": "Autrement",
+   "thanks": "Merci, cela nous aide."
+  }
+ },
+ "es": {
+  "consent": {
+   "description": "¿Podemos usar cookies para saber cómo se encuentra y se usa este sitio y qué anuncios traen clientes? Puede cambiarlo en cualquier momento en los ajustes de cookies.",
+   "analyticsDescription": "Nos muestra cómo se encuentra y se usa este sitio."
+  },
+  "found": {
+   "question": "¿Cómo nos encontró?",
+   "search": "Google u otro buscador",
+   "ad": "Un anuncio",
+   "ai": "ChatGPT u otra IA",
+   "social": "Redes sociales",
+   "friend": "Me lo recomendaron",
+   "print": "Un folleto o un código impreso",
+   "other": "De otra forma",
+   "thanks": "Gracias, esto nos ayuda."
+  }
+ },
+ "it": {
+  "consent": {
+   "description": "Possiamo usare i cookie per capire come le persone trovano e usano questo sito e quali annunci portano clienti? Puoi cambiare idea in qualsiasi momento in Impostazioni cookie.",
+   "analyticsDescription": "Ci mostra come le persone trovano e usano questo sito."
+  },
+  "found": {
+   "question": "Come ci hai trovato?",
+   "search": "Google o un’altra ricerca",
+   "ad": "Un annuncio",
+   "ai": "ChatGPT o un’altra IA",
+   "social": "Social network",
+   "friend": "Me ne ha parlato qualcuno",
+   "print": "Un volantino o un codice stampato",
+   "other": "In un altro modo",
+   "thanks": "Grazie, ci è utile."
+  }
+ },
+ "pt": {
+  "consent": {
+   "description": "Podemos usar cookies para saber como as pessoas encontram e usam este site e que anúncios trazem clientes? Pode mudar de ideias em qualquer altura em Definições de cookies.",
+   "analyticsDescription": "Mostra-nos como as pessoas encontram e usam este site."
+  },
+  "found": {
+   "question": "Como nos encontrou?",
+   "search": "Google ou outra pesquisa",
+   "ad": "Um anúncio",
+   "ai": "ChatGPT ou outra IA",
+   "social": "Redes sociais",
+   "friend": "Alguém me falou",
+   "print": "Um folheto ou um código impresso",
+   "other": "De outra forma",
+   "thanks": "Obrigado, isto ajuda-nos."
+  }
+ },
+ "nl": {
+  "consent": {
+   "description": "Mogen we cookies gebruiken om te zien hoe mensen deze site vinden en gebruiken en welke advertenties klanten opleveren? Je kunt dit altijd wijzigen via Cookie-instellingen.",
+   "analyticsDescription": "Laat ons zien hoe mensen deze site vinden en gebruiken."
+  },
+  "found": {
+   "question": "Hoe heb je ons gevonden?",
+   "search": "Google of een andere zoekmachine",
+   "ad": "Een advertentie",
+   "ai": "ChatGPT of een andere AI",
+   "social": "Sociale media",
+   "friend": "Iemand vertelde het me",
+   "print": "Een flyer of een gedrukte code",
+   "other": "Anders",
+   "thanks": "Bedankt, dit helpt ons."
+  }
+ },
+ "pl": {
+  "consent": {
+   "description": "Czy możemy używać plików cookie, aby sprawdzać, jak ludzie trafiają na tę stronę i jak z niej korzystają oraz które reklamy przyprowadzają klientów? Możesz to zmienić w każdej chwili w Ustawieniach plików cookie.",
+   "analyticsDescription": "Pokazuje nam, jak ludzie trafiają na tę stronę i jak z niej korzystają."
+  },
+  "found": {
+   "question": "Skąd o nas wiesz?",
+   "search": "Google lub inna wyszukiwarka",
+   "ad": "Reklama",
+   "ai": "ChatGPT lub inna AI",
+   "social": "Media społecznościowe",
+   "friend": "Z polecenia",
+   "print": "Ulotka lub wydrukowany kod",
+   "other": "Inaczej",
+   "thanks": "Dziękujemy, to nam pomaga."
+  }
+ },
+ "uk": {
+  "consent": {
+   "description": "Чи можна використовувати файли cookie, щоб бачити, як люди знаходять цей сайт і користуються ним та яка реклама приводить клієнтів? Вибір можна змінити будь-коли в Налаштуваннях cookie.",
+   "analyticsDescription": "Показує нам, як люди знаходять цей сайт і користуються ним."
+  },
+  "found": {
+   "question": "Як ви про нас дізналися?",
+   "search": "Google або інший пошук",
+   "ad": "Реклама",
+   "ai": "ChatGPT або інший ШІ",
+   "social": "Соціальні мережі",
+   "friend": "Хтось порадив",
+   "print": "Листівка або надрукований код",
+   "other": "Інакше",
+   "thanks": "Дякуємо, це нам допомагає."
+  }
+ },
+ "tr": {
+  "consent": {
+   "description": "İnsanların bu siteyi nasıl bulup kullandığını ve hangi reklamların müşteri getirdiğini görmek için çerez kullanabilir miyiz? Bunu Çerez ayarları bölümünden istediğiniz zaman değiştirebilirsiniz.",
+   "analyticsDescription": "İnsanların bu siteyi nasıl bulup kullandığını bize gösterir."
+  },
+  "found": {
+   "question": "Bizi nasıl buldunuz?",
+   "search": "Google veya başka bir arama",
+   "ad": "Bir reklam",
+   "ai": "ChatGPT veya başka bir yapay zekâ",
+   "social": "Sosyal medya",
+   "friend": "Birisi söyledi",
+   "print": "Bir el ilanı veya basılı kod",
+   "other": "Başka bir yolla",
+   "thanks": "Teşekkürler, bu bize yardımcı oluyor."
+  }
+ }
+}

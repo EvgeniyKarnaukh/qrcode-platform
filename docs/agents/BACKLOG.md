@@ -1,7 +1,7 @@
 # Backlog
 
 Written by **Claude** (management). **Codex reads it and never edits it.** Rules: `AGENTS.md`
-section 3. Last updated: 2026-12-24.
+section 3. Last updated: 2026-12-28.
 
 How to read it:
 - Owner `codex` = Codex does it; owner `claude` = Claude does it (payments, database security,
@@ -47,6 +47,14 @@ How to read it:
 | C-34 | New look: sign in, create a code, packs (approved 27 Dec) | codex | done | C-33 | after C-33 | #118 |
 | C-35 | New look: the 17 pages for search engines (approved 27 Dec) | codex | done | C-34 | after C-34 | #119 |
 | C-36 | New look: support, report, questions, 10 rules, API, legal pages, not found (approved 27 Dec) | codex | done | C-35 | after C-35 | #120 |
+| C-37 | Knowing where visitors and buyers come from: Google Analytics after consent, source of each purchase, `/admin/sources` (founder's order 28 Dec) | codex | ready | — | 29 Dec | |
+| C-38 | A page behind the code, part 1: its data and the page a scan opens (mockups approved 28 Dec) | codex | ready | — | 29 Dec | |
+| C-39 | A page behind the code, part 2: making and editing it, own photo and logo | codex | queued | C-38, then the production Worker deploy | after C-38 | |
+| C-40 | Contact form, email to the owner, Requests | codex | queued | C-39 | after C-39 | |
+| C-41 | Connections: booking link, Zapier, Make | codex | queued | C-40 | after C-40 | |
+| C-42 | Direct HubSpot, Pipedrive, Zoho CRM, Salesforce | codex | queued | C-41, texts by Claude, developer accounts | after C-41 | |
+| C-43 | Booking in the owner's Google or Outlook calendar | codex | queued | C-41, texts by Claude, Google and Microsoft apps | after C-41 | |
+| C-44 | Prices, help, legal texts and three search pages for all this | codex | queued | C-41, texts by Claude | after C-41 | |
 | C-25 | New look: Clients and Own domain | codex | done | C-23 | 27 Dec | #97 |
 | C-26 | New look: Brand kits and API | codex | done | C-25 | 28 Dec | #98 |
 | C-30 | New look: My codes, the page of one code and the account menu (mockup approved by the founder 26 Dec) | codex | done | C-26 | 28 Dec | #100 |
@@ -601,6 +609,19 @@ How to read it:
 - **Specification:** `docs/agents/specs/C-34/README.md` first (it builds on `C-24/README.md`), then `buy.md` (C-34), `landing.md` (C-35), `rest.md` (C-36) with their texts. Each has the sections "Files" and "Tests".
 - **Acceptance criteria:** as for C-24, C-32 and C-33. C-34 carries the purchase: every old check of buying, credits and consent stays.
 - **Phrase in the terms** (`rest.md`, section 6): approved by the founder, 27 Dec 2026 ("your plan" instead of "Manage"). Change it in C-36.
+
+### C-37 to C-44 · A page behind the code, requests, booking, and where buyers come from
+- **Owner:** codex · **Status:** C-37 ready; C-38 ready; C-39 to C-44 queued. **Asked by:** Yevhen, 28 Dec 2026, who approved the mockups the same day. He wants it as fast as good work allows.
+- **Goal:** a scan can open a page we make for the owner, with a contact form, booking and CRM in Business and Agency; and Yevhen sees which promotion brings orders.
+- **Read:** `docs/agents/specs/C-37/README.md` first, every time, then the file of the card: C-37 `analytics.md`, C-38 `page.md`, C-39 `editor.md`, C-40 `form.md`, C-41 `connections.md`, C-42 `crm.md`, C-43 `booking.md`, C-44 `launch-texts.md`. Pictures in `screens/`, drawings in `art/`, words in ten languages in `texts/`.
+- **One card, one session, one PR.** C-37 and C-38 share no files, so two sessions may do them at the same time. All others go one after another.
+- **May touch / must not touch:** the section "Files" of the card. ADR 0003 and its tests stay as they are; prices, amounts and payment steps do not change.
+- **Acceptance criteria:** the section "Tests" of the card; the rules in section 4 of the README; `pnpm check`, `pnpm build`, full e2e and Lighthouse mobile 0.95 or higher; pictures of every state at 360 and 1280 px in the e2e report. Claude compares them with the mockup, applies the migration to staging before the merge and may push small fixes.
+- **Needs from Yevhen** (the card is built and merged without it, the feature stays invisible until then):
+  - C-37: `NEXT_PUBLIC_GA_MEASUREMENT_ID=G-5QTELFDW1D` in Vercel, Production only, after the merge; in Google Analytics switch off "Page changes based on browser history events" under Enhanced measurement.
+  - C-38: after the merge run the GitHub action "Deploy redirect and scan workers" for production. C-39 is merged only after that.
+  - C-41: `CONNECTIONS_KEY` in Vercel. C-44: his yes to the legal texts, then `PAGE_FORMS=on`.
+  - C-42 and C-43: developer accounts at the chosen CRMs, a Google Cloud and a Microsoft Entra app; Claude gives the steps when the card is near.
 
 ### C-20 · Second reading of fr, it, pt, nl, pl, tr texts for meaning errors
 - **Owner:** codex · **Status:** done (#87) · **Due:** 29 Dec

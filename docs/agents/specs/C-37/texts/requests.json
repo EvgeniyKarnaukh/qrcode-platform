@@ -1,0 +1,611 @@
+{
+ "_note": "New namespace messages/requests: account, email, confirmation email. {name} is the visitor unless stated otherwise; in email.confirm* {page} is the page.",
+ "en": {
+  "title": "Requests",
+  "newCount": {
+   "one": "{count} new",
+   "other": "{count} new"
+  },
+  "filter": {
+   "all": "All",
+   "new": "New",
+   "done": "Done"
+  },
+  "new": "New",
+  "yesterday": "Yesterday",
+  "today": "Today, {time}",
+  "empty": "No requests yet. Turn on the contact form on one of your pages.",
+  "emptyFilter": "Nothing here.",
+  "planEnded": "Your plan has ended, so the form is hidden and no new requests arrive. Everything here stays available to you.",
+  "fromCode": "From the code {code}",
+  "reply": "Reply by email",
+  "call": "Call",
+  "markDone": "Mark as done",
+  "markOpen": "Mark as not done",
+  "delete": {
+   "button": "Delete",
+   "title": "Delete this request?",
+   "text": "It is gone for good. A copy already sent to your email or CRM stays there.",
+   "keep": "Keep it"
+  },
+  "download": "Download as a table",
+  "column": {
+   "time": "Received",
+   "page": "Page",
+   "code": "Code",
+   "name": "Name",
+   "contact": "Phone or email",
+   "message": "Message",
+   "date": "Preferred date",
+   "status": "Status"
+  },
+  "spam": "Looks like spam. We did not email it to you.",
+  "sent": "Sent",
+  "waiting": "Waiting, we will try again",
+  "failed": "Not sent",
+  "sendAgain": "Send again",
+  "email": {
+   "subject": "New request from {name}",
+   "open": "Open the request",
+   "replyHint": "Reply to this email and {name} will get your answer.",
+   "moreSubject": {
+    "one": "{count} more request is waiting",
+    "other": "{count} more requests are waiting"
+   },
+   "moreText": "Many requests came in at once, so we stopped sending one email for each. You find them all in your account.",
+   "confirmSubject": "Receive requests from {page}?",
+   "confirmText": "The owner of this page wants to send its contact requests to this address. If you agree, press the button. If not, do nothing.",
+   "confirmButton": "Yes, send them here",
+   "confirmed": "Thank you. Requests from {page} now come to this address.",
+   "confirmOld": "This link no longer works. Ask the page owner to send a new one."
+  }
+ },
+ "de": {
+  "title": "Anfragen",
+  "newCount": {
+   "one": "{count} neue",
+   "other": "{count} neue"
+  },
+  "filter": {
+   "all": "Alle",
+   "new": "Neu",
+   "done": "Erledigt"
+  },
+  "new": "Neu",
+  "yesterday": "Gestern",
+  "today": "Heute, {time}",
+  "empty": "Noch keine Anfragen. Schalten Sie das Kontaktformular auf einer Ihrer Seiten ein.",
+  "emptyFilter": "Hier ist nichts.",
+  "planEnded": "Ihr Tarif ist beendet, deshalb ist das Formular ausgeblendet und es kommen keine neuen Anfragen. Alles hier bleibt für Sie verfügbar.",
+  "fromCode": "Vom Code {code}",
+  "reply": "Per E-Mail antworten",
+  "call": "Anrufen",
+  "markDone": "Als erledigt markieren",
+  "markOpen": "Als offen markieren",
+  "delete": {
+   "button": "Löschen",
+   "title": "Diese Anfrage löschen?",
+   "text": "Sie ist dann endgültig weg. Eine Kopie in Ihrem Postfach oder CRM bleibt dort.",
+   "keep": "Behalten"
+  },
+  "download": "Als Tabelle herunterladen",
+  "column": {
+   "time": "Eingegangen",
+   "page": "Seite",
+   "code": "Code",
+   "name": "Name",
+   "contact": "Telefon oder E-Mail",
+   "message": "Nachricht",
+   "date": "Wunschtermin",
+   "status": "Status"
+  },
+  "spam": "Sieht nach Spam aus. Wir haben sie Ihnen nicht per E-Mail geschickt.",
+  "sent": "Gesendet",
+  "waiting": "Wartet, wir versuchen es erneut",
+  "failed": "Nicht gesendet",
+  "sendAgain": "Erneut senden",
+  "email": {
+   "subject": "Neue Anfrage von {name}",
+   "open": "Anfrage öffnen",
+   "replyHint": "Antworten Sie auf diese E-Mail, und {name} erhält Ihre Antwort.",
+   "moreSubject": {
+    "one": "{count} weitere Anfrage wartet",
+    "other": "{count} weitere Anfragen warten"
+   },
+   "moreText": "Es kamen viele Anfragen auf einmal, deshalb senden wir nicht für jede eine E-Mail. Alle finden Sie in Ihrem Konto.",
+   "confirmSubject": "Anfragen von {page} erhalten?",
+   "confirmText": "Der Inhaber dieser Seite möchte Kontaktanfragen an diese Adresse senden. Wenn Sie einverstanden sind, klicken Sie auf den Button. Wenn nicht, müssen Sie nichts tun.",
+   "confirmButton": "Ja, hierher senden",
+   "confirmed": "Danke. Anfragen von {page} kommen nun an diese Adresse.",
+   "confirmOld": "Dieser Link funktioniert nicht mehr. Bitten Sie den Inhaber der Seite um einen neuen."
+  }
+ },
+ "fr": {
+  "title": "Demandes",
+  "newCount": {
+   "one": "{count} nouvelle",
+   "other": "{count} nouvelles"
+  },
+  "filter": {
+   "all": "Toutes",
+   "new": "Nouvelles",
+   "done": "Traitées"
+  },
+  "new": "Nouvelle",
+  "yesterday": "Hier",
+  "today": "Aujourd’hui, {time}",
+  "empty": "Aucune demande pour l’instant. Activez le formulaire de contact sur l’une de vos pages.",
+  "emptyFilter": "Rien ici.",
+  "planEnded": "Votre offre est terminée : le formulaire est masqué et aucune nouvelle demande n’arrive. Tout ce qui est ici reste à votre disposition.",
+  "fromCode": "Depuis le code {code}",
+  "reply": "Répondre par e-mail",
+  "call": "Appeler",
+  "markDone": "Marquer comme traitée",
+  "markOpen": "Marquer comme à traiter",
+  "delete": {
+   "button": "Supprimer",
+   "title": "Supprimer cette demande ?",
+   "text": "Elle sera définitivement supprimée. Une copie déjà envoyée à votre messagerie ou à votre CRM y reste.",
+   "keep": "Garder"
+  },
+  "download": "Télécharger en tableau",
+  "column": {
+   "time": "Reçue le",
+   "page": "Page",
+   "code": "Code",
+   "name": "Nom",
+   "contact": "Téléphone ou e-mail",
+   "message": "Message",
+   "date": "Date souhaitée",
+   "status": "Statut"
+  },
+  "spam": "Cela ressemble à du spam. Nous ne vous l’avons pas envoyée par e-mail.",
+  "sent": "Envoyée",
+  "waiting": "En attente, nous allons réessayer",
+  "failed": "Non envoyée",
+  "sendAgain": "Renvoyer",
+  "email": {
+   "subject": "Nouvelle demande de {name}",
+   "open": "Ouvrir la demande",
+   "replyHint": "Répondez à cet e-mail et {name} recevra votre réponse.",
+   "moreSubject": {
+    "one": "{count} autre demande vous attend",
+    "other": "{count} autres demandes vous attendent"
+   },
+   "moreText": "De nombreuses demandes sont arrivées en même temps, nous n’envoyons donc pas un e-mail pour chacune. Vous les trouvez toutes dans votre compte.",
+   "confirmSubject": "Recevoir les demandes de {page} ?",
+   "confirmText": "Le propriétaire de cette page souhaite envoyer ses demandes de contact à cette adresse. Si vous êtes d’accord, appuyez sur le bouton. Sinon, ne faites rien.",
+   "confirmButton": "Oui, les envoyer ici",
+   "confirmed": "Merci. Les demandes de {page} arrivent désormais à cette adresse.",
+   "confirmOld": "Ce lien ne fonctionne plus. Demandez-en un nouveau au propriétaire de la page."
+  }
+ },
+ "es": {
+  "title": "Solicitudes",
+  "newCount": {
+   "one": "{count} nueva",
+   "other": "{count} nuevas"
+  },
+  "filter": {
+   "all": "Todas",
+   "new": "Nuevas",
+   "done": "Resueltas"
+  },
+  "new": "Nueva",
+  "yesterday": "Ayer",
+  "today": "Hoy, {time}",
+  "empty": "Aún no hay solicitudes. Active el formulario de contacto en una de sus páginas.",
+  "emptyFilter": "No hay nada aquí.",
+  "planEnded": "Su plan ha terminado: el formulario está oculto y no llegan solicitudes nuevas. Todo lo que hay aquí sigue a su disposición.",
+  "fromCode": "Desde el código {code}",
+  "reply": "Responder por correo",
+  "call": "Llamar",
+  "markDone": "Marcar como resuelta",
+  "markOpen": "Marcar como pendiente",
+  "delete": {
+   "button": "Borrar",
+   "title": "¿Borrar esta solicitud?",
+   "text": "Se borra para siempre. La copia ya enviada a su correo o CRM se queda allí.",
+   "keep": "Conservar"
+  },
+  "download": "Descargar como tabla",
+  "column": {
+   "time": "Recibida",
+   "page": "Página",
+   "code": "Código",
+   "name": "Nombre",
+   "contact": "Teléfono o correo",
+   "message": "Mensaje",
+   "date": "Fecha preferida",
+   "status": "Estado"
+  },
+  "spam": "Parece spam. No se la hemos enviado por correo.",
+  "sent": "Enviada",
+  "waiting": "En espera, lo intentaremos de nuevo",
+  "failed": "No enviada",
+  "sendAgain": "Enviar de nuevo",
+  "email": {
+   "subject": "Nueva solicitud de {name}",
+   "open": "Abrir la solicitud",
+   "replyHint": "Responda a este correo y {name} recibirá su respuesta.",
+   "moreSubject": {
+    "one": "{count} solicitud más le espera",
+    "other": "{count} solicitudes más le esperan"
+   },
+   "moreText": "Han llegado muchas solicitudes a la vez, por eso no enviamos un correo por cada una. Las encontrará todas en su cuenta.",
+   "confirmSubject": "¿Recibir las solicitudes de {page}?",
+   "confirmText": "El propietario de esta página quiere enviar sus solicitudes de contacto a esta dirección. Si está de acuerdo, pulse el botón. Si no, no haga nada.",
+   "confirmButton": "Sí, enviarlas aquí",
+   "confirmed": "Gracias. Las solicitudes de {page} llegan ahora a esta dirección.",
+   "confirmOld": "Este enlace ya no funciona. Pida uno nuevo al propietario de la página."
+  }
+ },
+ "it": {
+  "title": "Richieste",
+  "newCount": {
+   "one": "{count} nuova",
+   "other": "{count} nuove"
+  },
+  "filter": {
+   "all": "Tutte",
+   "new": "Nuove",
+   "done": "Gestite"
+  },
+  "new": "Nuova",
+  "yesterday": "Ieri",
+  "today": "Oggi, {time}",
+  "empty": "Ancora nessuna richiesta. Attiva il modulo di contatto su una delle tue pagine.",
+  "emptyFilter": "Qui non c’è nulla.",
+  "planEnded": "Il tuo piano è terminato: il modulo è nascosto e non arrivano nuove richieste. Tutto ciò che è qui resta disponibile.",
+  "fromCode": "Dal codice {code}",
+  "reply": "Rispondi via email",
+  "call": "Chiama",
+  "markDone": "Segna come gestita",
+  "markOpen": "Segna come da gestire",
+  "delete": {
+   "button": "Elimina",
+   "title": "Eliminare questa richiesta?",
+   "text": "Viene eliminata per sempre. Una copia già inviata alla tua email o al CRM resta lì.",
+   "keep": "Tieni"
+  },
+  "download": "Scarica come tabella",
+  "column": {
+   "time": "Ricevuta",
+   "page": "Pagina",
+   "code": "Codice",
+   "name": "Nome",
+   "contact": "Telefono o email",
+   "message": "Messaggio",
+   "date": "Data preferita",
+   "status": "Stato"
+  },
+  "spam": "Sembra spam. Non te l’abbiamo inviata via email.",
+  "sent": "Inviata",
+  "waiting": "In attesa, riproveremo",
+  "failed": "Non inviata",
+  "sendAgain": "Invia di nuovo",
+  "email": {
+   "subject": "Nuova richiesta da {name}",
+   "open": "Apri la richiesta",
+   "replyHint": "Rispondi a questa email e {name} riceverà la tua risposta.",
+   "moreSubject": {
+    "one": "{count} altra richiesta ti aspetta",
+    "other": "{count} altre richieste ti aspettano"
+   },
+   "moreText": "Sono arrivate molte richieste insieme, quindi non inviamo un’email per ognuna. Le trovi tutte nel tuo account.",
+   "confirmSubject": "Ricevere le richieste di {page}?",
+   "confirmText": "Il proprietario di questa pagina vuole inviare le richieste di contatto a questo indirizzo. Se sei d’accordo, premi il pulsante. Altrimenti non fare nulla.",
+   "confirmButton": "Sì, inviale qui",
+   "confirmed": "Grazie. Le richieste di {page} ora arrivano a questo indirizzo.",
+   "confirmOld": "Questo link non funziona più. Chiedine uno nuovo al proprietario della pagina."
+  }
+ },
+ "pt": {
+  "title": "Pedidos",
+  "newCount": {
+   "one": "{count} novo",
+   "other": "{count} novos"
+  },
+  "filter": {
+   "all": "Todos",
+   "new": "Novos",
+   "done": "Tratados"
+  },
+  "new": "Novo",
+  "yesterday": "Ontem",
+  "today": "Hoje, {time}",
+  "empty": "Ainda não há pedidos. Ative o formulário de contacto numa das suas páginas.",
+  "emptyFilter": "Não há nada aqui.",
+  "planEnded": "O seu plano terminou: o formulário está oculto e não chegam novos pedidos. Tudo o que está aqui continua disponível.",
+  "fromCode": "Do código {code}",
+  "reply": "Responder por e-mail",
+  "call": "Ligar",
+  "markDone": "Marcar como tratado",
+  "markOpen": "Marcar como por tratar",
+  "delete": {
+   "button": "Eliminar",
+   "title": "Eliminar este pedido?",
+   "text": "É eliminado para sempre. Uma cópia já enviada para o seu e-mail ou CRM permanece lá.",
+   "keep": "Manter"
+  },
+  "download": "Transferir como tabela",
+  "column": {
+   "time": "Recebido",
+   "page": "Página",
+   "code": "Código",
+   "name": "Nome",
+   "contact": "Telefone ou e-mail",
+   "message": "Mensagem",
+   "date": "Data preferida",
+   "status": "Estado"
+  },
+  "spam": "Parece spam. Não a enviámos por e-mail.",
+  "sent": "Enviado",
+  "waiting": "À espera, vamos tentar novamente",
+  "failed": "Não enviado",
+  "sendAgain": "Enviar novamente",
+  "email": {
+   "subject": "Novo pedido de {name}",
+   "open": "Abrir o pedido",
+   "replyHint": "Responda a este e-mail e {name} recebe a sua resposta.",
+   "moreSubject": {
+    "one": "Mais {count} pedido à espera",
+    "other": "Mais {count} pedidos à espera"
+   },
+   "moreText": "Chegaram muitos pedidos ao mesmo tempo, por isso não enviamos um e-mail por cada um. Encontra-os todos na sua conta.",
+   "confirmSubject": "Receber os pedidos de {page}?",
+   "confirmText": "O proprietário desta página quer enviar os pedidos de contacto para este endereço. Se concorda, prima o botão. Se não, não faça nada.",
+   "confirmButton": "Sim, enviar para aqui",
+   "confirmed": "Obrigado. Os pedidos de {page} chegam agora a este endereço.",
+   "confirmOld": "Este link já não funciona. Peça um novo ao proprietário da página."
+  }
+ },
+ "nl": {
+  "title": "Aanvragen",
+  "newCount": {
+   "one": "{count} nieuw",
+   "other": "{count} nieuw"
+  },
+  "filter": {
+   "all": "Alle",
+   "new": "Nieuw",
+   "done": "Afgehandeld"
+  },
+  "new": "Nieuw",
+  "yesterday": "Gisteren",
+  "today": "Vandaag, {time}",
+  "empty": "Nog geen aanvragen. Zet het contactformulier aan op een van je pagina’s.",
+  "emptyFilter": "Hier staat niets.",
+  "planEnded": "Je abonnement is afgelopen, dus het formulier is verborgen en er komen geen nieuwe aanvragen. Alles hier blijft beschikbaar.",
+  "fromCode": "Van de code {code}",
+  "reply": "Antwoorden per e-mail",
+  "call": "Bellen",
+  "markDone": "Als afgehandeld markeren",
+  "markOpen": "Als open markeren",
+  "delete": {
+   "button": "Verwijderen",
+   "title": "Deze aanvraag verwijderen?",
+   "text": "De aanvraag is dan definitief weg. Een kopie in je e-mail of CRM blijft daar staan.",
+   "keep": "Behouden"
+  },
+  "download": "Downloaden als tabel",
+  "column": {
+   "time": "Ontvangen",
+   "page": "Pagina",
+   "code": "Code",
+   "name": "Naam",
+   "contact": "Telefoon of e-mail",
+   "message": "Bericht",
+   "date": "Gewenste datum",
+   "status": "Status"
+  },
+  "spam": "Dit lijkt op spam. We hebben het je niet gemaild.",
+  "sent": "Verstuurd",
+  "waiting": "Wacht, we proberen het opnieuw",
+  "failed": "Niet verstuurd",
+  "sendAgain": "Opnieuw versturen",
+  "email": {
+   "subject": "Nieuwe aanvraag van {name}",
+   "open": "Aanvraag openen",
+   "replyHint": "Beantwoord deze e-mail en {name} krijgt je antwoord.",
+   "moreSubject": {
+    "one": "Er wacht nog {count} aanvraag",
+    "other": "Er wachten nog {count} aanvragen"
+   },
+   "moreText": "Er kwamen veel aanvragen tegelijk binnen, dus we sturen niet voor elke een e-mail. Je vindt ze allemaal in je account.",
+   "confirmSubject": "Aanvragen van {page} ontvangen?",
+   "confirmText": "De eigenaar van deze pagina wil contactaanvragen naar dit adres sturen. Ga je akkoord, klik dan op de knop. Zo niet, doe dan niets.",
+   "confirmButton": "Ja, stuur ze hierheen",
+   "confirmed": "Bedankt. Aanvragen van {page} komen nu op dit adres binnen.",
+   "confirmOld": "Deze link werkt niet meer. Vraag de eigenaar van de pagina om een nieuwe."
+  }
+ },
+ "pl": {
+  "title": "Zgłoszenia",
+  "newCount": {
+   "one": "{count} nowe",
+   "few": "{count} nowe",
+   "many": "{count} nowych",
+   "other": "{count} nowego"
+  },
+  "filter": {
+   "all": "Wszystkie",
+   "new": "Nowe",
+   "done": "Załatwione"
+  },
+  "new": "Nowe",
+  "yesterday": "Wczoraj",
+  "today": "Dziś, {time}",
+  "empty": "Nie ma jeszcze zgłoszeń. Włącz formularz kontaktowy na jednej ze stron.",
+  "emptyFilter": "Nic tu nie ma.",
+  "planEnded": "Plan się zakończył, więc formularz jest ukryty i nowe zgłoszenia nie przychodzą. Wszystko tutaj pozostaje dostępne.",
+  "fromCode": "Z kodu {code}",
+  "reply": "Odpowiedz e-mailem",
+  "call": "Zadzwoń",
+  "markDone": "Oznacz jako załatwione",
+  "markOpen": "Oznacz jako niezałatwione",
+  "delete": {
+   "button": "Usuń",
+   "title": "Usunąć to zgłoszenie?",
+   "text": "Zniknie na zawsze. Kopia wysłana na e-mail lub do CRM tam zostanie.",
+   "keep": "Zostaw"
+  },
+  "download": "Pobierz jako tabelę",
+  "column": {
+   "time": "Otrzymano",
+   "page": "Strona",
+   "code": "Kod",
+   "name": "Imię i nazwisko",
+   "contact": "Telefon lub e-mail",
+   "message": "Wiadomość",
+   "date": "Preferowana data",
+   "status": "Status"
+  },
+  "spam": "Wygląda na spam. Nie wysyłamy tego e-mailem.",
+  "sent": "Wysłano",
+  "waiting": "Oczekuje, spróbujemy ponownie",
+  "failed": "Nie wysłano",
+  "sendAgain": "Wyślij ponownie",
+  "email": {
+   "subject": "Nowe zgłoszenie: {name}",
+   "open": "Otwórz zgłoszenie",
+   "replyHint": "Odpowiedz na ten e-mail, a odpowiedź otrzyma {name}.",
+   "moreSubject": {
+    "one": "Czeka jeszcze {count} zgłoszenie",
+    "few": "Czekają jeszcze {count} zgłoszenia",
+    "many": "Czeka jeszcze {count} zgłoszeń",
+    "other": "Czeka jeszcze {count} zgłoszenia"
+   },
+   "moreText": "Przyszło wiele zgłoszeń naraz, więc nie wysyłamy e-maila o każdym. Wszystkie są na Twoim koncie.",
+   "confirmSubject": "Otrzymywać zgłoszenia ze strony {page}?",
+   "confirmText": "Właściciel tej strony chce wysyłać zgłoszenia na ten adres. Jeśli się zgadzasz, naciśnij przycisk. Jeśli nie, zignoruj tę wiadomość.",
+   "confirmButton": "Tak, wysyłaj tutaj",
+   "confirmed": "Dziękujemy. Zgłoszenia ze strony {page} będą teraz przychodzić na ten adres.",
+   "confirmOld": "Ten link już nie działa. Poproś właściciela strony o nowy."
+  }
+ },
+ "uk": {
+  "title": "Запити",
+  "newCount": {
+   "one": "{count} новий",
+   "few": "{count} нові",
+   "many": "{count} нових",
+   "other": "{count} нового"
+  },
+  "filter": {
+   "all": "Усі",
+   "new": "Нові",
+   "done": "Опрацьовані"
+  },
+  "new": "Новий",
+  "yesterday": "Учора",
+  "today": "Сьогодні, {time}",
+  "empty": "Запитів ще немає. Увімкніть форму зв’язку на одній зі своїх сторінок.",
+  "emptyFilter": "Тут порожньо.",
+  "planEnded": "Ваш тариф закінчився, тому форму приховано й нові запити не надходять. Усе, що тут є, залишається доступним.",
+  "fromCode": "З коду {code}",
+  "reply": "Відповісти поштою",
+  "call": "Подзвонити",
+  "markDone": "Позначити як опрацьований",
+  "markOpen": "Позначити як неопрацьований",
+  "delete": {
+   "button": "Видалити",
+   "title": "Видалити цей запит?",
+   "text": "Його буде видалено назавжди. Копія, уже надіслана на пошту або в CRM, залишиться там.",
+   "keep": "Залишити"
+  },
+  "download": "Завантажити таблицею",
+  "column": {
+   "time": "Отримано",
+   "page": "Сторінка",
+   "code": "Код",
+   "name": "Ім’я",
+   "contact": "Телефон або пошта",
+   "message": "Повідомлення",
+   "date": "Бажана дата",
+   "status": "Стан"
+  },
+  "spam": "Схоже на спам. Ми не надсилали це на вашу пошту.",
+  "sent": "Надіслано",
+  "waiting": "Очікує, ми спробуємо ще раз",
+  "failed": "Не надіслано",
+  "sendAgain": "Надіслати ще раз",
+  "email": {
+   "subject": "Новий запит: {name}",
+   "open": "Відкрити запит",
+   "replyHint": "Дайте відповідь на цей лист, і її отримає {name}.",
+   "moreSubject": {
+    "one": "Чекає ще {count} запит",
+    "few": "Чекають ще {count} запити",
+    "many": "Чекає ще {count} запитів",
+    "other": "Чекає ще {count} запиту"
+   },
+   "moreText": "Надійшло багато запитів одразу, тому ми не надсилаємо лист про кожен. Усі вони є у вашому кабінеті.",
+   "confirmSubject": "Отримувати запити зі сторінки {page}?",
+   "confirmText": "Власник цієї сторінки хоче надсилати запити на цю адресу. Якщо ви згодні, натисніть кнопку. Якщо ні, нічого не робіть.",
+   "confirmButton": "Так, надсилати сюди",
+   "confirmed": "Дякуємо. Запити зі сторінки {page} тепер надходитимуть на цю адресу.",
+   "confirmOld": "Це посилання більше не працює. Попросіть у власника сторінки нове."
+  }
+ },
+ "tr": {
+  "title": "Talepler",
+  "newCount": {
+   "one": "{count} yeni",
+   "other": "{count} yeni"
+  },
+  "filter": {
+   "all": "Tümü",
+   "new": "Yeni",
+   "done": "Tamamlanan"
+  },
+  "new": "Yeni",
+  "yesterday": "Dün",
+  "today": "Bugün, {time}",
+  "empty": "Henüz talep yok. Sayfalarınızdan birinde iletişim formunu açın.",
+  "emptyFilter": "Burada bir şey yok.",
+  "planEnded": "Planınız sona erdi; form gizlendi ve yeni talep gelmiyor. Buradaki her şeye erişmeye devam edebilirsiniz.",
+  "fromCode": "Şu koddan: {code}",
+  "reply": "E-posta ile yanıtla",
+  "call": "Ara",
+  "markDone": "Tamamlandı olarak işaretle",
+  "markOpen": "Tamamlanmadı olarak işaretle",
+  "delete": {
+   "button": "Sil",
+   "title": "Bu talep silinsin mi?",
+   "text": "Kalıcı olarak silinir. E-postanıza veya CRM’inize gönderilen kopya orada kalır.",
+   "keep": "Sakla"
+  },
+  "download": "Tablo olarak indir",
+  "column": {
+   "time": "Alındığı zaman",
+   "page": "Sayfa",
+   "code": "Kod",
+   "name": "Ad",
+   "contact": "Telefon veya e-posta",
+   "message": "Mesaj",
+   "date": "Tercih edilen tarih",
+   "status": "Durum"
+  },
+  "spam": "İstenmeyen mesaja benziyor. Size e-posta ile göndermedik.",
+  "sent": "Gönderildi",
+  "waiting": "Bekliyor, tekrar deneyeceğiz",
+  "failed": "Gönderilemedi",
+  "sendAgain": "Tekrar gönder",
+  "email": {
+   "subject": "Yeni talep: {name}",
+   "open": "Talebi aç",
+   "replyHint": "Bu e-postayı yanıtlayın; yanıtınızı {name} alır.",
+   "moreSubject": {
+    "one": "{count} talep daha bekliyor",
+    "other": "{count} talep daha bekliyor"
+   },
+   "moreText": "Aynı anda çok sayıda talep geldi, bu yüzden her biri için e-posta göndermiyoruz. Hepsini hesabınızda bulabilirsiniz.",
+   "confirmSubject": "{page} sayfasından gelen talepleri almak ister misiniz?",
+   "confirmText": "Bu sayfanın sahibi iletişim taleplerini bu adrese göndermek istiyor. Kabul ediyorsanız düğmeye basın. Etmiyorsanız bir şey yapmanız gerekmez.",
+   "confirmButton": "Evet, buraya gönderin",
+   "confirmed": "Teşekkürler. {page} sayfasının talepleri artık bu adrese gelecek.",
+   "confirmOld": "Bu bağlantı artık çalışmıyor. Sayfa sahibinden yenisini isteyin."
+  }
+ }
+}
