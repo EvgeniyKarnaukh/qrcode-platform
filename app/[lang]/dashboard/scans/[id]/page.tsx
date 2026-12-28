@@ -12,6 +12,7 @@ import { getHref, getLocale, getMessages } from "@/modules/i18n/server";
 import messages, { type AnalyticsMessages } from "@/messages/analytics";
 import { SiteFooter } from "@/app/_components/site-chrome";
 import { AccountHeader } from "@/app/_components/account/account-header";
+import { Hills } from "@/app/_components/account/hills";
 import { Icon } from "@/app/_components/icon";
 import { ScansControls } from "./scans-controls";
 import chromeCopy from "@/messages/site-chrome";
@@ -24,10 +25,11 @@ export function generateMetadata() {
 const mainClass = "mx-auto w-full max-w-[824px] px-5 pt-5 pb-8 sm:px-8 sm:pt-14 sm:pb-16";
 export default async function ScansPage({ params, searchParams }: PageProps<"/[lang]/dashboard/scans/[id]">) {
   const t = await getMessages(messages);
-  return <div className="flex flex-col bg-white"><div className="min-h-dvh">
+  return <div className="flex flex-col bg-white"><div className="flex min-h-dvh flex-col">
     <Suspense fallback={<><AccountHeader active="codes" loading /><div className={mainClass}><p>{t.loading}</p></div></>}>
       <Stats params={params} searchParams={searchParams} t={t} />
     </Suspense>
+    <Hills />
   </div><SiteFooter languages /></div>;
 }
 

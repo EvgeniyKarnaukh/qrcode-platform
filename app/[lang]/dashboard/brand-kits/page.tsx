@@ -10,6 +10,7 @@ import messages from "@/messages/brand-kits";
 import styleMessages from "@/messages/code-style";
 import { SiteFooter } from "@/app/_components/site-chrome";
 import { AccountHeader } from "@/app/_components/account/account-header";
+import { Hills } from "@/app/_components/account/hills";
 import { accountHeading } from "@/app/_components/chrome-classes";
 import { seoMetadata } from "@/app/_lib/seo";
 import { KitsBoard } from "./kit-forms";
@@ -19,10 +20,11 @@ export function generateMetadata() { return seoMetadata("/dashboard/brand-kits")
 export default async function BrandKitsPage({ searchParams }: { searchParams: Promise<{ new?: string }> }) {
   const t = await getMessages(messages);
   return <div className="flex flex-col bg-white">
-    <div className="min-h-dvh">
-      <Suspense fallback={<><AccountHeader active="kits" loading /><div className="mx-auto max-w-[824px] px-5 pt-5 sm:px-8 sm:pt-14"><h1 className={accountHeading}>{t.heading}</h1><p>{t.loading}</p></div></>}>
+    <div className="flex min-h-dvh flex-col">
+      <Suspense fallback={<><AccountHeader active="kits" loading /><div className="mx-auto w-full max-w-[824px] px-5 pt-5 sm:px-8 sm:pt-14"><h1 className={accountHeading}>{t.heading}</h1><p>{t.loading}</p></div></>}>
         <Kits searchParams={searchParams} />
       </Suspense>
+      <Hills />
     </div>
     <SiteFooter languages />
   </div>;

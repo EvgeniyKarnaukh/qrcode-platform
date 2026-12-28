@@ -20,6 +20,7 @@ import { SiteFooter, LogoMark } from "@/app/_components/site-chrome";
 import { requestOrigin } from "@/app/_lib/origin";
 import { Icon } from "@/app/_components/icon";
 import { AccountHeader } from "@/app/_components/account/account-header";
+import { Hills } from "@/app/_components/account/hills";
 import { accountHeading } from "@/app/_components/chrome-classes";
 import { StyledPicture } from "@/app/_components/style/styled-code";
 import { creditBalance, currentSubscriptionFor } from "@/modules/billing/server";
@@ -38,13 +39,14 @@ export function generateMetadata() { return seoMetadata("/dashboard"); }
 export default async function DashboardPage({ searchParams }: PageProps<"/[lang]/dashboard">) {
   const { dashboardUi: copy } = await getMessages(siteMessages);
   return <div className="flex flex-col bg-white">
-    <div className="min-h-dvh">
+    <div className="flex min-h-dvh flex-col">
       <AccountHeader active="codes" root />
       <main className="mx-auto w-full max-w-[900px] px-5 pt-5 pb-12 sm:px-8 sm:pt-14 sm:pb-16">
         <Suspense fallback={<><h1 className={accountHeading}>{copy.title}</h1><p className="mt-4 text-muted">{copy.loading}</p></>}>
           <Codes searchParams={searchParams} />
         </Suspense>
       </main>
+      <Hills />
     </div>
     <SiteFooter languages />
   </div>;

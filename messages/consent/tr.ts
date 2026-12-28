@@ -10,7 +10,6 @@ const tr = {
   necessary: "Gerekli",
   necessaryDescription: "Giriş ve çerez tercihleriniz için her zaman açıktır.",
   analytics: "Analitik",
-  analyticsDescription: "Henüz kullanılmıyor. Site analitiği eklersek yalnızca bu anahtar açıkken çalışır.",
   advertising: "Reklam",
   advertisingDescription: "Reklamlarımızın sonuçlarını ölçmeye yardımcı olur.",
   save: "Tercihleri kaydet",

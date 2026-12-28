@@ -10,7 +10,6 @@ const fr = {
   necessary: "Nécessaires",
   necessaryDescription: "Toujours actifs pour la connexion et vos choix de cookies.",
   analytics: "Analyse",
-  analyticsDescription: "Pas encore utilisés. Si nous ajoutons des outils d’analyse, ils ne fonctionneront que si cette option est activée.",
   advertising: "Publicité",
   advertisingDescription: "Aide à mesurer les résultats de nos annonces.",
   save: "Enregistrer mes choix",

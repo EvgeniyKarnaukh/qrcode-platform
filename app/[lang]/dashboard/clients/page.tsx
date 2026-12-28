@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { seoMetadata } from "@/app/_lib/seo";
 import { SiteFooter } from "@/app/_components/site-chrome";
 import { AccountHeader } from "@/app/_components/account/account-header";
+import { Hills } from "@/app/_components/account/hills";
 import { accountHeading } from "@/app/_components/chrome-classes";
 import { getCurrentUser } from "@/modules/auth/server";
 import { getAccountContext, listClients, hasPermission } from "@/modules/workspaces/server";
@@ -18,11 +19,12 @@ export function generateMetadata() { return seoMetadata("/dashboard/clients"); }
 export default async function ClientsPage() {
   const t = await getMessages(teamCopy);
   return <div className="flex flex-col bg-white">
-    <div className="min-h-dvh">
+    <div className="flex min-h-dvh flex-col">
       <AccountHeader active="clients" />
       <main className="mx-auto w-full max-w-[824px] px-5 pt-5 pb-8 sm:px-8 sm:pt-14 sm:pb-16">
         <Suspense fallback={<><h1 className={accountHeading}>{t.clients}</h1><p className="text-muted">{t.loading}</p></>}><ClientsContent /></Suspense>
       </main>
+      <Hills />
     </div>
     <SiteFooter languages />
   </div>;

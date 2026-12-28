@@ -10,7 +10,6 @@ const nl = {
   necessary: "Noodzakelijk",
   necessaryDescription: "Altijd aan, voor het inloggen en je cookiekeuzes.",
   analytics: "Statistieken",
-  analyticsDescription: "Nog niet in gebruik. Als we sitestatistieken toevoegen, werken die alleen als deze schakelaar aan staat.",
   advertising: "Advertenties",
   advertisingDescription: "Helpt om de resultaten van onze advertenties te meten.",
   save: "Keuzes opslaan",

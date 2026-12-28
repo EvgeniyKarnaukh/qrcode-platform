@@ -10,7 +10,6 @@ const pl = {
   necessary: "Niezbędne",
   necessaryDescription: "Zawsze włączone: do logowania i zapamiętania wyboru plików cookie.",
   analytics: "Analityczne",
-  analyticsDescription: "Jeszcze nieużywane. Jeśli dodamy analitykę strony, będzie działać tylko przy włączonym przełączniku.",
   advertising: "Reklamowe",
   advertisingDescription: "Pomagają mierzyć wyniki naszych reklam.",
   save: "Zapisz wybór",

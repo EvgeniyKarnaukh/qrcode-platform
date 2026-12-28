@@ -10,7 +10,6 @@ const en = {
   necessary: "Necessary",
   necessaryDescription: "Always on for sign-in and your cookie choices.",
   analytics: "Analytics",
-  analyticsDescription: "Not used yet. If we add site analytics, it runs only with this switch on.",
   advertising: "Advertising",
   advertisingDescription: "Helps measure the results of our ads.",
   save: "Save choices",

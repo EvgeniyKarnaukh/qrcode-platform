@@ -164,3 +164,95 @@ body {
 .public-details > summary { list-style:none; }
 .public-details > summary::-webkit-details-marker { display:none; }
 .public-details[open] > summary .details-chevron { transform:rotate(180deg); }
+
+/* Drawings of the home page and the hills of short account pages (app/_components/home, account/hills.tsx).
+   At rest every drawing is complete. Each motion ends within five seconds and is absent with reduced motion;
+   only the menus of "Print once" keep changing, and they have a pause button. Codes never move. */
+.hills { container-type: size; }
+@container (height < 130px) {
+  .hills-scene { display: none; }
+}
+.art-menu { opacity: 0; }
+.art-menu[data-on="true"] { opacity: 1; }
+.art-eyes, .art-flag, .art-box, .art-sun, .hills-tree { transform-box: fill-box; transform-origin: center; }
+.art-flag { transform-origin: 50% 0; }
+.art-box, .hills-tree { transform-origin: 50% 100%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-waves svg { animation: art-wave 4.8s ease-in-out; }
+  .hero-waves svg + svg { animation-direction: reverse; }
+  .turtle-look { transform: translate(var(--look, 0, 0)); transition: transform .25s; }
+  .turtle-lively .turtle-paddle-left { animation: art-paddle-left 1.2s ease-in-out 4; }
+  .turtle-lively .turtle-paddle-right { animation: art-paddle-right 1.2s ease-in-out 4; }
+
+  .art-menu { transform: translateY(16px); transition: opacity .35s, transform .45s cubic-bezier(.2, .8, .2, 1); }
+  .art-menu[data-on="true"] { transform: none; }
+  .art-beam { animation: art-beam 1.1s ease-in-out both; }
+  .art-use svg { transition: transform .25s; }
+  .art-use:hover svg { transform: translateY(-5px); }
+
+  [data-seen] .art-rise { animation: art-rise 1s .2s cubic-bezier(.2, 1.3, .4, 1) backwards; }
+  [data-seen] .art-eyes { animation: turtle-blink 2.3s 2; }
+  [data-seen].promise-sky { animation: art-sky 4.6s; }
+  [data-seen] .art-sun { animation: art-sun 4.6s ease-in-out; }
+  [data-seen] .art-rain { animation: art-show 1.7s .5s; }
+  [data-seen] .art-snow { animation: art-show 1.9s 2.2s; }
+  [data-seen] .art-snowcap { animation: art-show 1.7s 2.6s; }
+  [data-seen] .art-fall { animation: art-fall 1s linear 4; }
+  [data-seen] .art-steam path { animation: art-steam 2.2s ease-in-out 2; }
+  [data-seen] .art-steam path + path { animation-delay: .4s; }
+  [data-seen] .art-flag { animation: art-flag 1.1s ease-in-out 4; }
+  [data-seen] .art-box { animation: art-box .9s .2s ease-out; }
+  [data-seen] .art-card-left { animation: art-card-left .8s .3s cubic-bezier(.2, 1.2, .4, 1) backwards; }
+  [data-seen] .art-card-right { animation: art-card-right .8s .3s cubic-bezier(.2, 1.2, .4, 1) backwards; }
+
+  .hills-scene { animation: hills-in .5s .3s backwards; }
+  .hills-sun { animation: hills-sun 3s .4s cubic-bezier(.2, .8, .3, 1) backwards; }
+  .hills-tree { animation: hills-tree 2.2s var(--delay, 0s) ease-in-out 2; }
+}
+
+@keyframes art-wave { 50% { transform: translateX(3%); } }
+@keyframes art-paddle-left { 50% { transform: rotate(-12deg); } }
+@keyframes art-paddle-right { 50% { transform: rotate(12deg); } }
+@keyframes art-beam {
+  0% { opacity: 0; }
+  15%, 80% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(102px); }
+}
+@keyframes art-rise { from { transform: translateY(90px); } }
+@keyframes art-sky {
+  0%, 100% { background-color: #a9e0ea; }
+  15%, 40% { background-color: #a3bcc0; }
+  55%, 82% { background-color: #c9dbe6; }
+}
+@keyframes art-sun {
+  0%, 100% { transform: none; opacity: 1; }
+  15%, 80% { transform: translateY(-60px); opacity: 0; }
+}
+@keyframes art-show {
+  0%, 100% { opacity: 0; }
+  15%, 85% { opacity: 1; }
+}
+@keyframes art-fall {
+  from { transform: translate(12px, -40px); }
+  to { transform: translate(-8px, 70px); }
+}
+@keyframes art-steam {
+  0% { opacity: 0; transform: translateY(8px); }
+  40% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-12px); }
+}
+@keyframes art-flag { 50% { transform: skewX(9deg); } }
+@keyframes art-box {
+  0% { transform: translateY(-26px); }
+  45% { transform: scale(1.04, .94); }
+  70% { transform: translateY(-4px); }
+}
+@keyframes art-card-left { from { transform: rotate(9deg) translateX(34px); } }
+@keyframes art-card-right { from { transform: rotate(-9deg) translateX(-34px); } }
+@keyframes hills-in { from { opacity: 0; } }
+@keyframes hills-sun { from { transform: translateY(80px); } }
+@keyframes hills-tree {
+  30% { transform: skewX(-4deg); }
+  70% { transform: skewX(3deg); }
+}
