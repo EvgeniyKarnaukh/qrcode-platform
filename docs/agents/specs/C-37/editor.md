@@ -6,7 +6,7 @@ Screens: `screens/2-owner-fills-page.png`. Mockup: `kind`, `edit`, `pc1`. Texts:
 The approved first screen asks "What should the code open?" with three rows: `kind.website`, `kind.page`, `kind.other`.
 - `/create` starts with these rows above the present form instead of the kind picker. "My website" is chosen from the start and its field is open, so buying a link code takes **not one tap more** than today. "Wi-Fi, contact, PDF and more" opens the present kinds; there is no PDF kind, so the words are
   `kind.other` from the texts, not those of the mockup. `?kind=page` opens the page kind (for links from help and search pages).
-- "A page we make for you" asks only what is needed before paying: **name** (required), **text**, and the **drawing** (nine pictures in a row that scrolls sideways, radio buttons). Under them the live preview in the phone frame of the mockup. The sentence `afterPaying` says that everything else is filled in afterwards.
+- "A page we make for you" asks only what is needed before paying: **name** (required), **text**, and the **drawing** (the offered pictures in a row that scrolls sideways, radio buttons). Under them the live preview in the phone frame of the mockup. The sentence `afterPaying` says that everything else is filled in afterwards.
 - A code with this kind is bought by card or credit exactly like any other (`startCheckout`, `createWithCredit`; new branch in `dynamicContentFromForm`, `contentType: "page"`). The page row is saved together with the pending code. If saving the page fails, there is no checkout. The draft in `sessionStorage` keeps the three fields.
 - On `/create/done` a page code gets one more button, `fillIn`, which leads to the editor (through sign-in, `next`). The email after the purchase names the kind and the page's name, and links there too.
 - The bulk form and the API still make link codes only.
@@ -25,7 +25,7 @@ Rights as for editing a code; otherwise `notFound()`. A stopped code: not editab
   *Main button*, *map* and *extra text* are not rows in the mockup, but its café page has them, so the owner needs a place for them.
 - **Contact form** and **Book button** appear with C-40 and C-41. Until then neither row nor hint is shown.
 - With `page_form` missing in the plan (from C-40): both rows stand there without a switch, with `inPlans` and a chevron to `/pricing`. One line, no locks, no pop-ups.
-- **Picture and colour:** the nine drawings (three in a row) and "Your own photo"; eight colours as circles of 44 px with their names (`aria-label`, `aria-pressed`); logo: letter or file. Every tap shows in the preview at once.
+- **Picture and colour:** the drawings with `offered: true` from the list in `modules/pages` (three in a row, any number; the chosen one is shown too if it is no longer offered) and "Your own photo"; eight colours as circles of 44 px with their names (`aria-label`, `aria-pressed`); logo: letter or file. Every tap shows in the preview at once.
 - **Hours:** seven rows with a switch, from, to; `hours.addBreak` for a second span; `hours.copyToAll`. Time zone from the browser, shown as text, can be changed.
 - **Saving:** one server action for the whole page. It checks rights, `validatePage`, every link with `screenDestination(url, "edit", codeId)`, then saves and `revalidatePath`s like `saveCode`. Errors open the sheet of the field. Two people editing: the later save must not wipe out the earlier one unseen; send `updated_at` along and answer `error.changedElsewhere`.
 - Leaving with unsaved changes: `beforeunload` and the question `leave.title`.
