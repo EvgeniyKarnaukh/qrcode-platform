@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { localDb, uniqueEmail } from "./helpers";
 
-test("page scans keep working in every state and language without tracking", async ({ page, request }, info) => {
+test("page scans keep working in every state and language without tracking", async ({ browser, page, request }, info) => {
   test.slow();
   const db = localDb();
   const user = await db.auth.admin.createUser({ email: uniqueEmail("page-"+info.project.name), email_confirm: true });
@@ -46,12 +46,34 @@ test("page scans keep working in every state and language without tracking", asy
     const axe=await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21aa","wcag22aa"]).analyze();
     expect(axe.violations).toEqual([]);
   }
-  for(const [lang,word] of [["en","Report this page"],["de","Diese Seite melden"],["uk","Поскаржитися на сторінку"]]) {
-    await page.setExtraHTTPHeaders({"Accept-Language":lang});
-    await page.setViewportSize({width:320,height:800});
-    await page.goto("/qr/"+codes[0].slug);
-    await expect(page.getByTestId("hosted-page")).toContainText(word);
-    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  const scanPath = "/qr/" + codes[0].slug;
+  for (const [lang, locale, header, word] of [
+    ["en", "en-US", "en-US,en;q=0.9", "Report this page"],
+    ["de", "de-DE", "de-DE,de;q=0.9,en;q=0.8", "Diese Seite melden"],
+    ["uk", "uk-UA", "uk-UA,uk;q=0.9,en;q=0.8", "Поскаржитися на сторінку"],
+  ] as const) {
+    // Independently verify the production route with a real Accept-Language header.
+    const result = await request.get(scanPath, { headers: { "Accept-Language": header } });
+    expect(result.status()).toBe(200);
+    expect(result.headers()["cache-control"]).toBe("no-store");
+    const html = await result.text();
+    expect(html).toContain(`<html lang="${lang}">`);
+    expect(html).toContain(word);
+
+    // Chromium's locale emulation overrides page.setExtraHTTPHeaders for Accept-Language.
+    // A fresh context with the phone's locale inherits the desktop/mobile project settings.
+    const context = await browser.newContext({ locale, viewport: { width: 320, height: 800 } });
+    try {
+      const localized = await context.newPage();
+      const response = await localized.goto(scanPath);
+      expect(response?.status()).toBe(200);
+      expect((await response?.request().headerValue("accept-language"))?.toLowerCase()).toMatch(new RegExp(`^${lang}(?:[-,;]|$)`));
+      await expect(localized.getByTestId("hosted-page")).toContainText(word);
+      expect(await localized.evaluate(() => document.documentElement.lang)).toBe(lang);
+      expect(await localized.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    } finally {
+      await context.close();
+    }
   }
   const code=codes[0];
   const host="go."+stamp+".example.com";
