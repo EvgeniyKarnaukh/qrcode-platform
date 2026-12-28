@@ -26,6 +26,8 @@ jobs:
       CUSTOM_DOMAINS_TARGET: customers.ltqr.net
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
@@ -53,10 +55,26 @@ jobs:
       - name: Install Playwright browser
         run: pnpm exec playwright install --with-deps chromium
 
+      # Small visual changes run the tests of the pages they touch; everything else, and every
+      # push to main, runs the full suite (scripts/e2e-scope.mjs, founder's decision of 28 Dec 2026).
+      # The label "full-e2e" on a pull request forces the full suite.
+      - name: Choose the tests
+        id: scope
+        run: |
+          scope=$(node scripts/e2e-scope.mjs "$BASE_SHA" "$HEAD_SHA" $LABELS)
+          echo "specs=$scope" >> "$GITHUB_OUTPUT"
+          if [ "$scope" = "full" ]; then echo "Full suite."; else echo "Short run: $scope"; fi
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          LABELS: ${{ join(github.event.pull_request.labels.*.name, ' ') }}
+
       - name: End-to-end tests
-        run: pnpm exec playwright test --trace off
+        run: |
+          if [ "$SPECS" = "full" ]; then pnpm exec playwright test --trace off; else pnpm exec playwright test --trace off $SPECS; fi
         env:
           E2E_SKIP_BUILD: "1"
+          SPECS: ${{ steps.scope.outputs.specs }}
 
       - name: Lighthouse
         run: pnpm dlx @lhci/cli@0.16.1 autorun

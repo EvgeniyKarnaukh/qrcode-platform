@@ -631,6 +631,9 @@ How to read it:
   transferred code). Codex: do not touch these files while L-17 is in progress.
 - **L-12 production switch** — env, Supabase, Stripe live, regression, go/no-go report. **On hold** since
   23 Dec: the founder starts it with an explicit command; no paid services or live payments before that.
+  - Before go/no-go: one full e2e run of the whole site on the release commit (Actions → "E2E and
+    Lighthouse" on `main`, or a PR with the label `full-e2e`), all green, Lighthouse included. Pull
+    requests with only visual changes run a short set since 28 Dec, so this run is the final check.
   - R2 step (with the switch to the production database): in Vercel Production set `R2_BUCKET` from
     `lifetimeqr-files-staging` to `lifetimeqr-files`, add `R2_ENDPOINT` = the bucket's EU S3 endpoint
     (`https://<account id>.eu.r2.cloudflarestorage.com`, shown in the bucket settings), redeploy. Apply
