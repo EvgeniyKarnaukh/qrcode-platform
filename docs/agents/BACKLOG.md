@@ -80,7 +80,7 @@ How to read it:
 | L-16 | Card payments through Stripe Managed Payments (switch STRIPE_MANAGED_PAYMENTS off by default; live mode needs founder's yes) | claude | done (test-mode purchases verified 23 Dec; live mode is L-12, founder's yes) | founder: separate live Stripe account | 30 Dec | #66, #74 |
 | L-19 | Receipts also list every payment for a plan: first, renewal, change of plan (founder's request 27 Dec) | claude | done | — | 27 Dec | #113 |
 | L-18 | Online "cancel contract" function (Irish Consumer Rights Act 2022, s. 115A) for every right to cancel; condition of L-12 | claude | done | — | before live payments | |
-| L-19 | Review invitations through Trustpilot, once per customer, a week after a live card purchase (ADR 0017, #129) | claude | done | — | before live payments | |
+| L-19 | Review invitations through Trustpilot, once per customer, a week after a live card purchase (ADR 0017, #129) | claude | done | — | — | |
 
 ---
 
@@ -676,4 +676,4 @@ How to read it:
 
 ### L-19 · Review invitations through Trustpilot
 - **Owner:** claude · **Status:** done (#129, 28 Dec) · **Asked by:** Yevhen, 28 Dec.
-- **Left:** one real invitation must be seen to arrive (Trustpilot documentation of the message format could not be opened). Do it before L-12.
+- **Checked:** a real trial invitation reached the inbox on 28 Dec, confirmed by Yevhen.
