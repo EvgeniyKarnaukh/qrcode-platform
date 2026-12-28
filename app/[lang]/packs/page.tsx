@@ -9,6 +9,8 @@ import { getHref, getLocale, getMessages } from "@/modules/i18n/server";
 import messages, { type PacksMessages } from "@/messages/packs";
 import siteMessages from "@/messages/site";
 import pricingMessages from "@/messages/pricing";
+import reviewMessages from "@/messages/reviews";
+import { reviewsEnabled } from "@/modules/reviews/server";
 import { SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
 import { Icon } from "@/app/_components/icon";
 import { PackButton } from "./pack-button";
@@ -20,7 +22,7 @@ export function generateMetadata() {
 }
 
 export default async function PacksPage({ searchParams }: PageProps<"/[lang]/packs">) {
-  const [t, locale, to, copy, pricing] = await Promise.all([getMessages(messages), getLocale(), getHref(), getMessages(siteMessages), getMessages(pricingMessages)]);
+  const [t, locale, to, copy, pricing, review] = await Promise.all([getMessages(messages), getLocale(), getHref(), getMessages(siteMessages), getMessages(pricingMessages), getMessages(reviewMessages)]);
   const choices = PACK_SKUS.map(sku => ({
     sku, title: plural(locale, SKUS[sku].codes, pricing.packs.codeCount),
     price: price(locale, sku),
@@ -44,7 +46,7 @@ export default async function PacksPage({ searchParams }: PageProps<"/[lang]/pac
         </header>
         <PackButton choices={choices} locale={locale}
           t={{ opening: t.packs.opening, errors: t.packs.errors, consent: t.packs.consent, accept: t.packs.accept, terms: t.packs.terms, refund: t.packs.refund, buy: t.packs.buy }}
-          groupLabel={pricing.packs.chooseCount} oneTime={copy.formUi.oneTime}
+          groupLabel={pricing.packs.chooseCount} oneTime={copy.formUi.oneTime} reviewLabel={reviewsEnabled() ? review.decline : null}
           links={{ terms: to("/terms"), refund: to("/refund-policy") }} />
         <ul className="flex flex-col gap-3">
           {t.packs.points.map(point => (

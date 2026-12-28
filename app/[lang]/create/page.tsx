@@ -12,6 +12,8 @@ import siteMessages from "@/messages/site";
 import packsMessages from "@/messages/packs";
 import codeStyle from "@/messages/code-style";
 import generatorMessages from "@/messages/generator";
+import reviewMessages from "@/messages/reviews";
+import { reviewsEnabled } from "@/modules/reviews/server";
 import { SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
 import { Icon } from "@/app/_components/icon";
 import { CreateForm, type CreateFormProps } from "./create-form";
@@ -24,8 +26,8 @@ export function generateMetadata() {
 const SAMPLE_QR_TEXT = shortLinkQrText(shortLinkUrl("https://ltqr.net", "abcdefg"), true);
 
 export default async function CreatePage({ searchParams }: PageProps<"/[lang]/create">) {
-  const [styleMessages, generator, copy, locale, to] = await Promise.all([
-    getMessages(codeStyle), getMessages(generatorMessages), getMessages(siteMessages), getLocale(), getHref(),
+  const [styleMessages, generator, copy, locale, to, review] = await Promise.all([
+    getMessages(codeStyle), getMessages(generatorMessages), getMessages(siteMessages), getLocale(), getHref(), getMessages(reviewMessages),
   ]);
   const c = copy.create;
   const price = formatPrice(locale, SKUS.permanent_single.amount, "EUR");
@@ -38,7 +40,7 @@ export default async function CreatePage({ searchParams }: PageProps<"/[lang]/cr
       <Suspense><CanceledNotice searchParams={searchParams} /></Suspense>
     </header>
   );
-  const form = { price, styleMessages, sampleText: SAMPLE_QR_TEXT, copy: copy.formUi, locale, generator, labels: copy.dashboardUi, heading };
+  const form = { price, styleMessages, sampleText: SAMPLE_QR_TEXT, copy: copy.formUi, locale, generator, labels: copy.dashboardUi, heading, reviewLabel: reviewsEnabled() ? review.decline : null };
   const points = [
     { icon: "edit", title: c.editTitle, text: c.editText },
     { icon: "download", title: c.downloadTitle, text: c.downloadText },

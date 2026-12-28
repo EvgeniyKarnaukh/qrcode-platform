@@ -6,6 +6,7 @@ import { packSavingPercent, pricePerCode, type BillingPeriod, type SubscriptionP
 import type { WaitlistPlan } from "@/modules/marketing";
 import { accountPrimary, accountQuiet, accountSheetHeading, inputClass } from "@/app/_components/chrome-classes";
 import { Sheet } from "@/app/_components/account/sheet";
+import { ReviewChoice } from "@/app/_components/review-choice";
 import { Icon } from "@/app/_components/icon";
 import { format, formatParts, formatPrice, plural, type Locale } from "@/modules/i18n";
 import type { PricingMessages } from "@/messages/pricing";
@@ -25,7 +26,7 @@ function CheckRow({ text, coming = false }: { text: string; coming?: boolean }) 
   </li>;
 }
 
-export function PlanChooser({ locale, singlePrice, packLinks, hrefs, t, vat, close, features, checkoutAction }: {
+export function PlanChooser({ locale, singlePrice, packLinks, hrefs, t, vat, close, features, checkoutAction, reviewLabel }: {
   hrefs: Hrefs;
   features: Record<SubscriptionPlan, PlanFeature[]>;
   checkoutAction: CheckoutAction;
@@ -35,6 +36,8 @@ export function PlanChooser({ locale, singlePrice, packLinks, hrefs, t, vat, clo
   t: PlanChooserMessages;
   vat: string;
   close: string;
+  /** Null while reviews are switched off (ADR 0017). */
+  reviewLabel: string | null;
 }) {
   const [count, setCount] = useState<number>(1);
   const [period, setPeriod] = useState<BillingPeriod>(DEFAULT_PERIOD);
@@ -132,7 +135,7 @@ export function PlanChooser({ locale, singlePrice, packLinks, hrefs, t, vat, clo
     </section>
     {/* Both sheets are in the initial HTML; closing never hides or removes the
         text from search engines. Remount the subscription form on each opening. */}
-    <SubscriptionForm key={session} open={active === "plan"} onClose={() => setActive(null)} opener={planOpener} plan={plan} period={period} action={checkoutAction} t={t} locale={locale} vat={vat} close={close} hrefs={hrefs} />
+    <SubscriptionForm key={session} open={active === "plan"} onClose={() => setActive(null)} opener={planOpener} plan={plan} period={period} action={checkoutAction} t={t} locale={locale} vat={vat} close={close} hrefs={hrefs} reviewLabel={reviewLabel} />
     <WaitlistForm open={active === "partner"} onClose={closePartner} opener={partnerOpener} t={t} close={close} hrefs={hrefs} />
   </>;
 }
@@ -148,9 +151,9 @@ function PlanPrice({ sub, period, locale, t, testId }: { sub: typeof SUBSCRIPTIO
   </div>;
 }
 
-function SubscriptionForm({ open, onClose, opener, plan, period, action, t, locale, vat, close, hrefs }: {
+function SubscriptionForm({ open, onClose, opener, plan, period, action, t, locale, vat, close, hrefs, reviewLabel }: {
   open: boolean; onClose: () => void; opener: RefObject<HTMLElement | null>;
-  plan: SubscriptionPlan; period: BillingPeriod; action: CheckoutAction; t: PlanChooserMessages; locale: Locale; vat: string; close: string; hrefs: Hrefs;
+  plan: SubscriptionPlan; period: BillingPeriod; action: CheckoutAction; t: PlanChooserMessages; locale: Locale; vat: string; close: string; hrefs: Hrefs; reviewLabel: string | null;
 }) {
   const [state, submit, pending] = useActionState<SubscriptionState, FormData>(action, {});
   const sub = SUBSCRIPTIONS.find(item => item.plan === plan)!;
@@ -171,6 +174,7 @@ function SubscriptionForm({ open, onClose, opener, plan, period, action, t, loca
         <input type="checkbox" name="consent" required data-testid={`subscription-consent-${plan}`} aria-invalid={state.error === "consent"} aria-describedby={state.error ? `subscription-error-${plan}` : undefined} className="mt-0.5 size-6 shrink-0 accent-evergreen" />
         <span>{text.consent}</span>
       </label>
+      <ReviewChoice label={reviewLabel} />
       {state.error && <p role="alert" id={`subscription-error-${plan}`} data-testid={`subscription-error-${plan}`} className="text-sm text-alert">{text.errors[state.error]}</p>}
       <button type="submit" data-testid={`subscribe-${plan}`} disabled={pending} className={buyClass}>{pending ? text.opening : text.subscribe}</button>
       <p className="text-sm text-muted">{formatParts(text.accept, {

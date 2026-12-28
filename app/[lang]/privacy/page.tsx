@@ -70,6 +70,12 @@ export default async function PrivacyPage() {
           from running twice; the addresses of webhooks you add and their signing secrets. Legal basis: contract.
         </li>
         <li>
+          <strong>Review request</strong>: about a week after your first purchase we may give Trustpilot your name,
+          email address and a purchase reference, so that it emails you once and asks for a review. You can say no
+          with a tick before you pay, or write to us at any time. Everyone who does not say no is asked, happy or not.
+          Legal basis: our legitimate interest in honest reviews.
+        </li>
+        <li>
           <strong>Technical logs</strong> kept by our hosting providers for a short time to run and protect the
           service. Legal basis: legitimate interest.
         </li>
@@ -91,6 +97,10 @@ export default async function PrivacyPage() {
           Stripe to delete that data; your account with us and your codes stay.
         </li>
         <li>Resend: sending emails, from the EU (Ireland).</li>
+        <li>
+          Trustpilot (Denmark): sending the review request. It never gets anything you put into your codes. If you write a review, Trustpilot handles it under its own
+          privacy policy.
+        </li>
         <li>Google: checking the links in codes against lists of harmful sites (only the link is sent).</li>
       </ul>
       <p>
@@ -105,6 +115,9 @@ export default async function PrivacyPage() {
         <li>Account and codes: while your account exists.</li>
         <li>Purchase and cancellation records: 6 years after the end of the tax year, as Irish tax law requires.</li>
         <li>Scan records: while the code exists in your account.</li>
+        <li>
+          The fact that we asked you for a review: a scrambled form of your email address, so that we never ask twice.
+        </li>
         <li>Logos you upload: while a design uses them, then up to 31 days.</li>
         <li>
           Team members, invitations, code transfer offers, clients, API keys, API request counts and webhooks: while

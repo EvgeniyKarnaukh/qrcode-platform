@@ -5,6 +5,8 @@ import { getHref, getLocale, getMessages } from "@/modules/i18n/server";
 import messages from "@/messages/pricing";
 import chromeMessages from "@/messages/site-chrome";
 import type { WaitlistPlan } from "@/modules/marketing";
+import reviewMessages from "@/messages/reviews";
+import { reviewsEnabled } from "@/modules/reviews/server";
 import { SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
 import { Icon } from "@/app/_components/icon";
 import { CanceledNotice } from "@/app/_components/canceled-notice";
@@ -34,7 +36,7 @@ function packLinks(to: (path: string) => string): Partial<Record<WaitlistPlan, s
 }
 
 export default async function PricingPage() {
-  const [t, chrome, to, locale] = await Promise.all([getMessages(messages), getMessages(chromeMessages), getHref(), getLocale()]);
+  const [t, chrome, to, locale, review] = await Promise.all([getMessages(messages), getMessages(chromeMessages), getHref(), getLocale(), getMessages(reviewMessages)]);
   return (
     <div className="flex min-h-screen flex-col bg-white">
       <SeoJsonLd path="/pricing" />
@@ -59,6 +61,7 @@ export default async function PricingPage() {
           t={{ packs: t.packs, subs: t.subs, waitlist: t.waitlist, checkout: t.checkout }}
           vat={t.hero.vat}
           close={chrome.close}
+          reviewLabel={reviewsEnabled() ? review.decline : null}
           features={{ business: planFeatures("business", locale, t.subs, live), agency: planFeatures("agency", locale, t.subs, live) }}
           checkoutAction={subscribeAction.bind(null, { successPath: to("/pricing/done"), cancelPath: to("/pricing?canceled=1") })}
         />

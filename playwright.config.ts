@@ -46,6 +46,7 @@ export default defineConfig({
       env: {
         NODE_OPTIONS: [process.env.NODE_OPTIONS, "--import=./e2e/fake-resend.mjs"].filter(Boolean).join(" "),
         RESEND_API_KEY: "re_e2e_fake",
+        TRUSTPILOT_AFS_EMAIL: "trustpilot-afs@example.com",
         SITE_URL: `http://localhost:${PORT}`,
         // Own domains (ADR 0015) and the token check, against e2e/fake-domains.mjs.
         CUSTOM_DOMAINS_TARGET: "customers.ltqr.net",

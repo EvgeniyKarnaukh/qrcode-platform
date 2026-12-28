@@ -168,6 +168,8 @@ test("C-34 keyboard pack checkout and sign-in reset", async ({ page, request }) 
   await expect(page.getByTestId("pack-consent-pack_50")).toBeFocused();
   await page.keyboard.press("Space");
   await page.keyboard.press("Tab");
+  await expect(page.getByTestId("no-review")).toBeFocused();
+  await page.keyboard.press("Tab");
   await expect(page.getByTestId("pack-checkout-pack_50")).toBeFocused();
   await page.keyboard.press("Enter");
   const session = await currentSession(page, request);

@@ -6,6 +6,7 @@ import { isPackSku } from "@/modules/billing";
 import { DEFAULT_LOCALE, isLocale } from "@/modules/i18n";
 import { startPackCheckout } from "@/modules/billing/server";
 import { requestOrigin } from "@/app/_lib/origin";
+import { reviewAskFromForm } from "@/modules/reviews";
 import { site } from "@/app/_lib/site";
 
 /** Errors are codes; the button shows the text in the visitor's language (messages/packs). */
@@ -28,6 +29,7 @@ export async function buyPack(_prev: PackState, form: FormData): Promise<PackSta
       locale: isLocale(lang) ? lang : DEFAULT_LOCALE,
       user: await getCurrentUser(),
       consent: { termsVersion: site.termsVersion, acceptedAt: new Date().toISOString() },
+      reviewAsk: reviewAskFromForm(form),
     });
   } catch (error) {
     console.error("[packs] checkout failed", error);

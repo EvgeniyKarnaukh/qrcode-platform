@@ -38,6 +38,8 @@ export async function startPermanentCodeCheckout(input: {
    * Rights Directive art. 16(m)). Stored on the session as proof.
    */
   consent: { termsVersion: string; acceptedAt: string };
+  /** Answer to the review question (ADR 0017). Null or missing: it was not shown. */
+  reviewAsk?: boolean | null;
 }): Promise<string> {
   // A printed code can never change its address, so real sales must use the short domain.
   if (isLiveMode() && !isShortLinkBaseConfigured()) {
@@ -85,6 +87,7 @@ export async function startPermanentCodeCheckout(input: {
     locale,
     code_id: code.id,
     user_id: input.user?.id ?? null,
+    review_ask: input.reviewAsk ?? null,
     sku: "permanent_single",
     quantity: 1,
     status: "open",
@@ -108,6 +111,8 @@ export async function startPackCheckout(input: {
   user: { id: string; email: string } | null;
   /** Same proof as for a single code: Terms version and consent to immediate delivery. */
   consent: { termsVersion: string; acceptedAt: string };
+  /** Answer to the review question (ADR 0017). Null or missing: it was not shown. */
+  reviewAsk?: boolean | null;
 }): Promise<string> {
   if (isLiveMode() && !isShortLinkBaseConfigured()) {
     throw new Error("SHORT_LINK_BASE must be set before taking live payments");
@@ -117,7 +122,7 @@ export async function startPackCheckout(input: {
 
   const { data: order, error } = await serviceSupabase()
     .from("orders")
-    .insert({ locale, user_id: input.user?.id ?? null, sku: input.sku, quantity: SKUS[input.sku].codes, status: "open" })
+    .insert({ locale, user_id: input.user?.id ?? null, sku: input.sku, quantity: SKUS[input.sku].codes, status: "open", review_ask: input.reviewAsk ?? null })
     .select("id")
     .single<{ id: string }>();
   if (error || !order) throw new Error(`create order failed: ${error?.message}`);

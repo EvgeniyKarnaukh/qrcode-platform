@@ -11,6 +11,7 @@ import safetyMessages from "@/messages/safety";
 import packsMessages from "@/messages/packs";
 import { styleFromForm } from "@/app/_lib/style-form";
 import { requestOrigin } from "@/app/_lib/origin";
+import { reviewAskFromForm } from "@/modules/reviews";
 import { site } from "@/app/_lib/site";
 import { dynamicContentFromForm, type DynamicContent } from "@/app/_lib/dynamic-content";
 
@@ -59,6 +60,7 @@ export async function startCheckout(_prev: CreateState, form: FormData): Promise
       locale,
       user: await getCurrentUser(),
       consent: { termsVersion: site.termsVersion, acceptedAt: new Date().toISOString() },
+      reviewAsk: reviewAskFromForm(form),
     });
   } catch (error) {
     console.error("[create] checkout failed", error);
@@ -84,6 +86,7 @@ async function startContentCheckout(content: Exclude<DynamicContent, { kind: "we
       locale: formLocale(form),
       user: await getCurrentUser(),
       consent: { termsVersion: site.termsVersion, acceptedAt: new Date().toISOString() },
+      reviewAsk: reviewAskFromForm(form),
     });
   } catch (error) {
     console.error("[create] checkout failed", error);
