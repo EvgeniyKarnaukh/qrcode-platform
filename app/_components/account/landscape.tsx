@@ -1,9 +1,8 @@
-import type { CSSProperties } from "react";
-
 /**
- * A low meadow along the bottom of short account pages. A butterfly flies from one flower to another and stays there.
+ * A low meadow along the bottom of short account pages. The sun rises once behind the hills and a butterfly
+ * sits on a flower, moving its wings a little. Nothing else moves, so the page above keeps the attention.
  * The strip takes only the space that is left on the screen: on a long page nothing is left, so nothing is drawn
- * (container query in globals.css). It is also left out where the butterfly would not have room to fly.
+ * (container query in globals.css). It is also left out where the sun would not fit.
  * Put it last inside a flex column that is at least as high as the screen.
  */
 
@@ -36,54 +35,45 @@ const TUFTS = [
 
 /** Smooth ground with a tuft here and there; full rows of blades looked like a fence. */
 function Grass({ on, shift, fill }: { on: Ridge; shift: number; fill: string }) {
-  return [0, 1].map((part) => (
-    <g key={part} className="meadow-sway" fill={fill} stroke={fill} strokeWidth="3" strokeLinejoin="round" style={{ "--delay": `${part * 0.3}s` } as CSSProperties}>
-      {Array.from({ length: 16 }, (_, i) => i).filter((i) => i % 2 === part).map((i) => {
+  return (
+    <g fill={fill} stroke={fill} strokeWidth="3" strokeLinejoin="round">
+      {Array.from({ length: 16 }, (_, i) => {
         const x = shift + i * 122 + Math.round(34 * Math.sin(i * 2.4 + shift));
         return <use key={i} href={`#meadow-tuft-${i % 3 ? 0 : 1}`} transform={`translate(${x} ${top(on, x).toFixed(1)}) scale(${(0.85 + (i % 4) * 0.13).toFixed(2)})`} />;
       })}
     </g>
-  ));
+  );
 }
 
 const CORAL = "var(--color-coral)";
-/** The butterfly starts on START and lands on END. Both stay in view on the narrowest phone, and neither sways. */
-const START = 862;
-const END = 1085;
+/** The flower of the butterfly; it and the sun stay in view on the narrowest phone. */
+const PERCH = 1085;
 const FLOWERS: [x: number, height: number, petals: string][] = [
-  [70, 58, CORAL], [215, 48, "#ff9e85"], [340, 66, CORAL], [520, 52, "#fff"], [610, 62, CORAL], [800, 46, CORAL], [START, 58, "#fff"],
-  [980, 50, "#ff9e85"], [END, 64, "#fff"], [1240, 54, CORAL], [1400, 47, CORAL], [1490, 63, "#ff9e85"], [1650, 55, CORAL], [1800, 60, "#fff"],
+  [70, 58, CORAL], [215, 48, "#ff9e85"], [340, 66, CORAL], [520, 52, "#fff"], [610, 62, CORAL], [800, 46, CORAL], [862, 58, "#fff"],
+  [980, 50, "#ff9e85"], [PERCH, 64, "#fff"], [1240, 54, CORAL], [1400, 47, CORAL], [1490, 63, "#ff9e85"], [1650, 55, CORAL], [1800, 60, "#fff"],
 ];
 const ground = (x: number) => top(FRONT, x) - 6;
-const head = (x: number) => ground(x) - FLOWERS.find((flower) => flower[0] === x)![1];
 
-function Flower({ x, height, petals, index }: { x: number; height: number; petals: string; index: number }) {
-  const still = x === START || x === END;
+function Flower({ x, height, petals }: { x: number; height: number; petals: string }) {
   return (
     <g transform={`translate(${x} ${ground(x).toFixed(1)})`}>
-      <g className={still ? undefined : "meadow-sway"} style={{ "--delay": `${(index % 5) * 0.15}s` } as CSSProperties}>
-        <path d={`M-1 18Q4 ${-height / 2} 0 ${-height}`} fill="none" stroke="#2a9c8d" strokeWidth="3" />
-        <path d={`M1 ${-height * 0.35}q12-12 17-5-6 9-17 5z`} fill="#2a9c8d" />
-        <g transform={`translate(0 ${-height})`} fill={petals}>
-          {[0, 72, 144, 216, 288].map((turn) => <ellipse key={turn} cy="-7" rx="4.6" ry="7" transform={`rotate(${turn})`} />)}
-          <circle r="4.6" fill="#ffc64d" />
-        </g>
+      <path d={`M-1 18Q4 ${-height / 2} 0 ${-height}`} fill="none" stroke="#2a9c8d" strokeWidth="3" />
+      <path d={`M1 ${-height * 0.35}q12-12 17-5-6 9-17 5z`} fill="#2a9c8d" />
+      <g transform={`translate(0 ${-height})`} fill={petals}>
+        {[0, 72, 144, 216, 288].map((turn) => <ellipse key={turn} cy="-7" rx="4.6" ry="7" transform={`rotate(${turn})`} />)}
+        <circle r="4.6" fill="#ffc64d" />
       </g>
     </g>
   );
 }
 
 function Butterfly() {
-  const from = { "--from-x": `${START - END}px`, "--from-y": `${(head(START) - head(END)).toFixed(1)}px` } as CSSProperties;
+  const height = FLOWERS.find(([x]) => x === PERCH)![1];
   return (
-    <g transform={`translate(${END} ${(head(END) - 9).toFixed(1)})`} style={from}>
-      <g className="meadow-fly-across">
-        <g className="meadow-fly-up" data-testid="butterfly">
-          <path className="meadow-wing-left" d="M0 0C-16-20-28-8-18 3-26 14-8 18 0 4z" fill="#ff9e85" />
-          <path className="meadow-wing-right" d="M0 0C16-20 28-8 18 3 26 14 8 18 0 4z" fill={CORAL} />
-          <path d="M0-5v15" stroke="var(--color-ink)" strokeWidth="3" strokeLinecap="round" />
-        </g>
-      </g>
+    <g data-testid="butterfly" transform={`translate(${PERCH} ${(ground(PERCH) - height - 9).toFixed(1)})`}>
+      <path className="meadow-wing" d="M0 0C-16-20-28-8-18 3-26 14-8 18 0 4z" fill="#ff9e85" />
+      <path className="meadow-wing" d="M0 0C16-20 28-8 18 3 26 14 8 18 0 4z" fill={CORAL} />
+      <path d="M0-5v15" stroke="var(--color-ink)" strokeWidth="3" strokeLinecap="round" />
     </g>
   );
 }
@@ -94,11 +84,12 @@ export function Landscape({ className = "" }: { className?: string }) {
       <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} preserveAspectRatio="xMidYMax slice"
         className="landscape-scene absolute bottom-0 left-1/2 block h-[clamp(130px,21vh,210px)] w-[max(100%,1500px)] -translate-x-1/2 overflow-visible">
         <defs>{TUFTS.map((path, index) => <path key={path} id={`meadow-tuft-${index}`} d={path} />)}</defs>
+        <circle className="meadow-sun" data-testid="sun" cx="930" cy="106" r="32" fill="#ffd08a" />
         <path d={ridge(FAR)} fill="#eaf7f4" />
         <path d={ridge(MIDDLE)} fill="#d3eee9" />
         <Grass on={NEAR} shift={50} fill="#a5ded5" />
         <path d={ridge(NEAR)} fill="#a5ded5" />
-        {FLOWERS.map(([x, height, petals], index) => <Flower key={x} x={x} height={height} petals={petals} index={index} />)}
+        {FLOWERS.map(([x, height, petals]) => <Flower key={x} x={x} height={height} petals={petals} />)}
         <Grass on={FRONT} shift={12} fill="#6fcabd" />
         <path d={ridge(FRONT)} fill="#6fcabd" />
         <Butterfly />
