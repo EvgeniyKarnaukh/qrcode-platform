@@ -10,7 +10,6 @@ const de = {
   necessary: "Notwendig",
   necessaryDescription: "Immer aktiv für die Anmeldung und Ihre Cookie-Auswahl.",
   analytics: "Analyse",
-  analyticsDescription: "Derzeit nicht verwendet. Falls wir später eine Website-Analyse einsetzen, läuft sie nur, wenn dieser Schalter an ist.",
   advertising: "Werbung",
   advertisingDescription: "Hilft uns, die Ergebnisse unserer Anzeigen zu messen.",
   save: "Auswahl speichern",

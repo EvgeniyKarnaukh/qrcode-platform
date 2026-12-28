@@ -10,7 +10,6 @@ const pt = {
   necessary: "Necessários",
   necessaryDescription: "Sempre ativos, para iniciar sessão e guardar as suas escolhas de cookies.",
   analytics: "Estatísticas",
-  analyticsDescription: "Ainda não usados. Se adicionarmos estatísticas do site, só funcionam com esta opção ligada.",
   advertising: "Publicidade",
   advertisingDescription: "Ajudam a medir os resultados dos nossos anúncios.",
   save: "Guardar escolhas",

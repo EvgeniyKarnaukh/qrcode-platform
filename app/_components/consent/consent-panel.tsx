@@ -129,7 +129,7 @@ export function ConsentPanel({ t }: { t: ConsentMessages }) {
         <label className="flex items-start gap-3"><input type="checkbox" checked disabled className="mt-1 size-5" />
           <span><strong>{t.necessary}</strong><span className="block text-sm text-muted">{t.necessaryDescription}</span></span></label>
         <label className="flex items-start gap-3"><input type="checkbox" checked={draft.analytics} onChange={(e) => setDraft({ ...draft, analytics: e.target.checked })} className="mt-1 size-5" />
-          <span><strong>{t.analytics}</strong><span className="block text-sm text-muted">{t.analyticsDescription}</span></span></label>
+          <span><strong>{t.analytics}</strong></span></label>
         <label className="flex items-start gap-3"><input type="checkbox" checked={draft.advertising} onChange={(e) => setDraft({ ...draft, advertising: e.target.checked })} className="mt-1 size-5" />
           <span><strong>{t.advertising}</strong><span className="block text-sm text-muted">{t.advertisingDescription}</span></span></label>
       </div>

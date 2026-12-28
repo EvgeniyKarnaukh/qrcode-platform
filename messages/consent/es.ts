@@ -10,7 +10,6 @@ const es = {
   necessary: "Necesarias",
   necessaryDescription: "Siempre activas para iniciar sesión y guardar sus preferencias.",
   analytics: "Analítica",
-  analyticsDescription: "Aún no se utiliza. Si añadimos herramientas de análisis, solo funcionarán si activa esta opción.",
   advertising: "Publicidad",
   advertisingDescription: "Ayuda a medir los resultados de nuestros anuncios.",
   save: "Guardar preferencias",
