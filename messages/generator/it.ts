@@ -105,7 +105,6 @@ const it = {
   },
   upsell: {
     title: "Lo stampi? Rendilo permanente",
-    text: "Cambia il link in seguito e guarda le scansioni. {price} una volta sola.",
   },
 };
 

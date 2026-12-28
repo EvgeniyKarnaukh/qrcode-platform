@@ -147,7 +147,7 @@ test("print once: the menus change by themselves, stop on request and stand stil
   await expect(page.getByTestId("print-once-brunch")).toHaveAttribute("aria-pressed","true");
   await page.waitForTimeout(3_500);
   await expect(address).toHaveText(/brunch$/);
-  await expect(page.getByTestId("home-make")).toHaveAttribute("href","/create");
+  await expect(page.getByTestId("offer-make")).toHaveAttribute("href","/create");
 
   await page.emulateMedia({reducedMotion:"reduce"});
   await page.reload();

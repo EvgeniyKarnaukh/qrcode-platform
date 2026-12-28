@@ -105,7 +105,6 @@ const nl = {
   },
   upsell: {
     title: "Ga je hem drukken? Maak hem permanent",
-    text: "Wijzig de link later en bekijk de scans. Eenmalig {price}.",
   },
 };
 
