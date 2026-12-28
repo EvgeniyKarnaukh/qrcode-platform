@@ -14,6 +14,8 @@ async function capture(page: Page, name: string) {
   const cookies = page.getByTestId("cookie-reject");
   if (await cookies.isVisible().catch(() => false)) await cookies.click();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `${name} fits the screen`).toBe(true);
+  // Next streams the <title> after the page body, so axe could run before it arrives. A page without a title still fails here.
+  await expect(page).toHaveTitle(/\S/);
   expect((await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze()).violations, name).toEqual([]);
   await test.info().attach(name, { body: await page.screenshot(), contentType: "image/png" });
 }

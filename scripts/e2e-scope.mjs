@@ -85,7 +85,7 @@ const AREAS = [
   [/^messages\/(dashboard|dashboard-team|workspaces|brand-kits|bulk-report|domains|receipts|analytics|data-export)\//, ["new-look-codes", "new-look-clients", "new-look-team", "new-look-kits"]],
 ];
 
-/** More files than this, not counting translations, is a large update: full suite. */
+/** More files than this, not counting translations and docs (specs, pictures, plans), is a large update: full suite. */
 export const LARGE = 25;
 
 /**
@@ -95,7 +95,7 @@ export const LARGE = 25;
  */
 export function e2eScope(files, { labels = [], event = "pull_request" } = {}) {
   if (event !== "pull_request" || labels.includes("full-e2e") || files.length === 0) return "full";
-  if (files.filter((file) => !file.startsWith("messages/")).length > LARGE) return "full";
+  if (files.filter((file) => !/^(messages|docs)\//.test(file)).length > LARGE) return "full";
   const specs = new Set(BASELINE);
   for (const file of files) {
     if (FULL.some((rule) => rule.test(file))) return "full";

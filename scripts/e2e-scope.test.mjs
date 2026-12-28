@@ -41,6 +41,11 @@ test("translations do not count toward a large update", () => {
   assert.notEqual(e2eScope(files), "full");
 });
 
+test("a plan with many docs files gets only the baseline", () => {
+  const files = ["docs/agents/BACKLOG.md", ...Array.from({ length: 40 }, (_, i) => `docs/agents/specs/C-99/f${i}.svg`)];
+  assert.deepEqual(e2eScope(files), [...BASELINE].sort());
+});
+
 test("every test file the rule names exists", () => {
   const source = readFileSync(new URL("./e2e-scope.mjs", import.meta.url), "utf8");
   const names = new Set([...source.matchAll(/"([\w-]+)"/g)].map((m) => m[1]).filter((n) => /^(new-look|turtle|gs1|help|support|dashboard|agency|plan)/.test(n)));

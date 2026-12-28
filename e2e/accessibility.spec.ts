@@ -15,6 +15,8 @@ const tags = ["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"];
 
 async function audit(page: Page, state: string) {
   await page.evaluate(() => document.fonts.ready.then(() => undefined));
+  // Next streams the <title> after the page body, so axe could run before it arrives. A page without a title still fails here.
+  await expect(page).toHaveTitle(/\S/);
   const results = await new AxeBuilder({ page }).withTags(tags).analyze();
   const failures = results.violations.map(({ id, impact, description, nodes }) => ({
     id, impact, description,
