@@ -10,7 +10,7 @@ import { getEntitlements } from "@/modules/entitlements/server";
 import { localeFromAcceptLanguage } from "@/modules/i18n";
 import { LINK_HOST_HEADER, opensOnHost, resolveRedirect, scanPage } from "@/modules/redirect";
 import { publishLinkHost } from "@/modules/redirect/server";
-import { renderPage } from "@/modules/pages";
+import { parsePage, renderPage } from "@/modules/pages";
 import { getPage } from "@/modules/pages/server";
 import pageMessages from "@/messages/page";
 import hostedMessages from "@/messages/hosted";
@@ -69,7 +69,8 @@ export async function GET(request: Request, { params }: RouteContext<"/qr/[slug]
       if (decision.record.contentType === "page" && code) {
         try {
           const [content, messages, branded] = await Promise.all([
-            withPageDeadline(getPage(code.id, code.name ?? code.slug)),
+            // A slow or failed read never turns the code off (ADR 0003, README rule 1): show the name on the plain drawing.
+            withPageDeadline(getPage(code.id, code.name ?? code.slug)).catch(() => parsePage(null, code.name ?? code.slug)),
             pageMessages.load(lang),
             showsOurName(code.ownerId),
           ]);
