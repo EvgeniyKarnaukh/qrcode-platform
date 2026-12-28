@@ -57,7 +57,7 @@ create function public.marketing_sources(p_since timestamptz, p_touch text)
 returns table (source text, medium text, campaign text, livemode boolean, orders bigint, euros bigint, average numeric, stopped bigint)
 language sql stable set search_path = '' as $$
   with purchases as (
-    select o.source, o.livemode, o.status, o.amount_total as amount, o.currency, o.paid_at from public.orders o
+    select o.source, o.livemode, o.status::text as status, o.amount_total as amount, o.currency, o.paid_at from public.orders o
     where o.status in ('paid','refunded','disputed')
     union all
     select s.source, i.livemode, i.status, i.amount_paid, i.currency, i.paid_at
@@ -86,7 +86,7 @@ create function public.marketing_found(p_since timestamptz)
 returns table (answer text, livemode boolean, orders bigint, euros bigint)
 language sql stable set search_path = '' as $$
   with purchases as (
-    select o.found_by, o.livemode, o.status, o.amount_total as amount, o.currency, o.paid_at from public.orders o
+    select o.found_by, o.livemode, o.status::text as status, o.amount_total as amount, o.currency, o.paid_at from public.orders o
     where o.status in ('paid','refunded','disputed')
     union all
     select s.found_by, i.livemode, i.status, i.amount_paid, i.currency, i.paid_at
