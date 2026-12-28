@@ -169,7 +169,7 @@ body {
    At rest every drawing is complete. Each motion ends within five seconds and is absent with reduced motion;
    only the menus of "Print once" keep changing, and they have a pause button. Codes never move. */
 .landscape { container-type: size; }
-/* The scene is 1920 units wide, so both limits leave at least 168 units of height: the sun and the butterfly never meet the edge. */
+/* The scene is 1920 units wide, so both limits leave at least 168 units of height: the butterfly never meets the edge. */
 @container (height < 132px) or (aspect-ratio > 11.4) {
   .landscape-scene { display: none; }
 }
@@ -208,8 +208,9 @@ body {
   [data-seen] .art-card-right { animation: art-card-right .8s .3s cubic-bezier(.2, 1.2, .4, 1) backwards; }
 
   .landscape-scene { animation: landscape-in .5s .3s backwards; }
-  .meadow-sun { animation: meadow-sun 4.2s .3s cubic-bezier(.25, .6, .35, 1) backwards; }
-  .meadow-wing { animation: meadow-wing 1.4s .7s ease-in-out 3; }
+  .meadow-fly-across { animation: meadow-across 4.2s .6s cubic-bezier(.45, 0, .4, 1) backwards; }
+  .meadow-fly-up { animation: meadow-up 4.2s .6s linear backwards; }
+  .meadow-wing { animation: meadow-wing .6s .6s ease-in-out 7; }
 }
 
 @keyframes art-wave { 50% { transform: translateX(3%); } }
@@ -252,6 +253,10 @@ body {
 @keyframes art-card-left { from { transform: rotate(9deg) translateX(34px); } }
 @keyframes art-card-right { from { transform: rotate(-9deg) translateX(-34px); } }
 @keyframes landscape-in { from { opacity: 0; } }
-@keyframes meadow-sun { from { transform: translateY(62px); } }
+@keyframes meadow-across { from { transform: translateX(var(--from-x)); } }
+@keyframes meadow-up {
+  0% { transform: translateY(var(--from-y)); animation-timing-function: cubic-bezier(.4, 0, .5, 1); }
+  50% { transform: translateY(-26px); animation-timing-function: cubic-bezier(.5, 0, .4, 1); }
+}
 /* The body is the axis: both wings start at x = 0 of their own group. */
-@keyframes meadow-wing { 50% { transform: scaleX(.72); } }
+@keyframes meadow-wing { 50% { transform: scaleX(.35); } }
