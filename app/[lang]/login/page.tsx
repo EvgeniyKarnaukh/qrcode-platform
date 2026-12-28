@@ -2,7 +2,7 @@ import { seoMetadata } from "@/app/_lib/seo";
 import { getLocale, getMessages } from "@/modules/i18n/server";
 import messages from "@/messages/login";
 import { LogoMark, SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
-import { Hills } from "@/app/_components/account/hills";
+import { Landscape } from "@/app/_components/account/landscape";
 import { LoginForm } from "./login-form";
 
 export function generateMetadata() {
@@ -19,7 +19,7 @@ export default async function LoginPage() {
           <LoginForm t={t.form} title={t.title} intro={t.intro} linkExpired={t.linkExpired} locale={locale}
             mark={<LogoMark className="size-[88px]" />} />
         </main>
-        <Hills />
+        <Landscape />
       </div>
       <SiteFooter />
     </div>

@@ -13,7 +13,7 @@ import { formatMoney, formatReceiptDate } from "@/modules/notifications";
 import { SiteFooter } from "@/app/_components/site-chrome";
 
 import { AccountHeader } from "@/app/_components/account/account-header";
-import { Hills } from "@/app/_components/account/hills";
+import { Landscape } from "@/app/_components/account/landscape";
 import { accountHeading } from "@/app/_components/chrome-classes";
 import { Icon } from "@/app/_components/icon";
 
@@ -29,7 +29,7 @@ export default async function ReceiptsPage() {
       <h1 className={accountHeading}>{t.listTitle}</h1>
       <Suspense fallback={<p className="mt-5 text-muted">{t.loading}</p>}><List /></Suspense>
     </main>
-    <Hills />
+    <Landscape />
   </div><SiteFooter languages /></div>;
 }
 

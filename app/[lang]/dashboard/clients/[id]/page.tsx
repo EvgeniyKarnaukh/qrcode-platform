@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import { seoMetadata } from "@/app/_lib/seo";
 import { SiteFooter } from "@/app/_components/site-chrome";
 import { AccountHeader } from "@/app/_components/account/account-header";
-import { Hills } from "@/app/_components/account/hills";
+import { Landscape } from "@/app/_components/account/landscape";
 import { accountHeading, accountQuiet } from "@/app/_components/chrome-classes";
 import { Icon } from "@/app/_components/icon";
 import { getCurrentUser } from "@/modules/auth/server";
@@ -28,7 +28,7 @@ export default async function ClientPage({ params }: PageProps<"/[lang]/dashboar
         <Link href={to("/dashboard/clients")} className="mb-4 hidden min-h-11 items-center gap-1 text-muted no-underline sm:inline-flex print:hidden"><Icon name="chevron-left" />{t.clients}</Link>
         <Suspense fallback={<p className="text-muted">{t.loading}</p>}><ClientContent params={params} /></Suspense>
       </main>
-      <Hills />
+      <Landscape />
     </div>
     <div className="print:hidden"><SiteFooter languages /></div>
   </div>;

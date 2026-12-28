@@ -165,18 +165,19 @@ body {
 .public-details > summary::-webkit-details-marker { display:none; }
 .public-details[open] > summary .details-chevron { transform:rotate(180deg); }
 
-/* Drawings of the home page and the hills of short account pages (app/_components/home, account/hills.tsx).
+/* Drawings of the home page and the landscape of short account pages (app/_components/home, account/landscape.tsx).
    At rest every drawing is complete. Each motion ends within five seconds and is absent with reduced motion;
    only the menus of "Print once" keep changing, and they have a pause button. Codes never move. */
-.hills { container-type: size; }
-@container (height < 130px) {
-  .hills-scene { display: none; }
+.landscape { container-type: size; }
+/* The scene is 1920 units wide, so both limits leave at least 168 units of height: the butterfly never meets the edge. */
+@container (height < 132px) or (aspect-ratio > 11.4) {
+  .landscape-scene { display: none; }
 }
 .art-menu { opacity: 0; }
 .art-menu[data-on="true"] { opacity: 1; }
-.art-eyes, .art-flag, .art-box, .art-sun, .hills-tree { transform-box: fill-box; transform-origin: center; }
+.art-eyes, .art-flag, .art-box, .art-sun, .meadow-sway, .meadow-fly-up { transform-box: fill-box; transform-origin: center; }
 .art-flag { transform-origin: 50% 0; }
-.art-box, .hills-tree { transform-origin: 50% 100%; }
+.art-box, .meadow-sway { transform-origin: 50% 100%; }
 
 @media (prefers-reduced-motion: no-preference) {
   .hero-waves svg { animation: art-wave 4.8s ease-in-out; }
@@ -206,9 +207,11 @@ body {
   [data-seen] .art-card-left { animation: art-card-left .8s .3s cubic-bezier(.2, 1.2, .4, 1) backwards; }
   [data-seen] .art-card-right { animation: art-card-right .8s .3s cubic-bezier(.2, 1.2, .4, 1) backwards; }
 
-  .hills-scene { animation: hills-in .5s .3s backwards; }
-  .hills-sun { animation: hills-sun 3s .4s cubic-bezier(.2, .8, .3, 1) backwards; }
-  .hills-tree { animation: hills-tree 2.2s var(--delay, 0s) ease-in-out 2; }
+  .landscape-scene { animation: landscape-in .5s .3s backwards; }
+  .meadow-sway { animation: meadow-sway 2.1s var(--delay, 0s) ease-in-out 2; }
+  .meadow-fly-across { animation: meadow-across 4s .7s cubic-bezier(.45, .05, .4, 1) backwards; }
+  .meadow-fly-up { animation: meadow-up 4s .7s ease-in-out backwards; }
+  .meadow-wing-left, .meadow-wing-right { animation: meadow-flap .25s .7s ease-in-out 16; }
 }
 
 @keyframes art-wave { 50% { transform: translateX(3%); } }
@@ -250,9 +253,18 @@ body {
 }
 @keyframes art-card-left { from { transform: rotate(9deg) translateX(34px); } }
 @keyframes art-card-right { from { transform: rotate(-9deg) translateX(-34px); } }
-@keyframes hills-in { from { opacity: 0; } }
-@keyframes hills-sun { from { transform: translateY(80px); } }
-@keyframes hills-tree {
+@keyframes landscape-in { from { opacity: 0; } }
+@keyframes meadow-sway {
   30% { transform: skewX(-4deg); }
   70% { transform: skewX(3deg); }
 }
+@keyframes meadow-across { from { transform: translateX(var(--from-x)); } }
+@keyframes meadow-up {
+  0% { transform: translateY(var(--from-y)); }
+  22% { transform: translateY(-36px) rotate(12deg); }
+  42% { transform: translateY(-12px) rotate(-6deg); }
+  64% { transform: translateY(-37px) rotate(10deg); }
+  84% { transform: translateY(-14px) rotate(-5deg); }
+}
+/* The body is the axis: both wings start at x = 0 of their own group. */
+@keyframes meadow-flap { 50% { transform: scaleX(.35); } }

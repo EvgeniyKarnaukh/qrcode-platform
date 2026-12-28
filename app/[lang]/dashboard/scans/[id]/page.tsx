@@ -12,7 +12,7 @@ import { getHref, getLocale, getMessages } from "@/modules/i18n/server";
 import messages, { type AnalyticsMessages } from "@/messages/analytics";
 import { SiteFooter } from "@/app/_components/site-chrome";
 import { AccountHeader } from "@/app/_components/account/account-header";
-import { Hills } from "@/app/_components/account/hills";
+import { Landscape } from "@/app/_components/account/landscape";
 import { Icon } from "@/app/_components/icon";
 import { ScansControls } from "./scans-controls";
 import chromeCopy from "@/messages/site-chrome";
@@ -29,7 +29,7 @@ export default async function ScansPage({ params, searchParams }: PageProps<"/[l
     <Suspense fallback={<><AccountHeader active="codes" loading /><div className={mainClass}><p>{t.loading}</p></div></>}>
       <Stats params={params} searchParams={searchParams} t={t} />
     </Suspense>
-    <Hills />
+    <Landscape />
   </div><SiteFooter languages /></div>;
 }
 

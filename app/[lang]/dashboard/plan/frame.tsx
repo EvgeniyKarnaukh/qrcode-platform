@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Suspense, type ReactNode } from "react";
 import { AccountHeader } from "@/app/_components/account/account-header";
-import { Hills } from "@/app/_components/account/hills";
+import { Landscape } from "@/app/_components/account/landscape";
 import { SiteFooter } from "@/app/_components/site-chrome";
 import { Icon } from "@/app/_components/icon";
 
@@ -13,6 +13,6 @@ export function PlanFrame({ back, loading, children }: { back: { text: string; h
       <Link href={back.href} className="mb-4 hidden min-h-11 items-center gap-1 self-start font-medium text-muted no-underline sm:inline-flex"><Icon name="chevron-left" />{back.text}</Link>
       <Suspense fallback={<p className="text-muted">{loading}</p>}>{children}</Suspense>
     </main>
-    <Hills className="max-sm:hidden" />
+    <Landscape className="max-sm:hidden" />
   </div><SiteFooter languages /></div>;
 }

@@ -167,11 +167,23 @@ test("drawn menus fit the phone in ten languages", async ({page}) => {
   }
 });
 
-test("hills fill a short page and give way to a long one", async ({page}) => {
+test("the meadow fills a short page and gives way to a long one", async ({page}) => {
   await page.setViewportSize({width:393,height:850});
   await page.goto("/login");
-  const scene=page.getByTestId("hills").locator("svg");
+  const scene=page.getByTestId("landscape").locator("svg");
   await expect(scene).toBeVisible();
+  // At every moment of its flight the butterfly is inside the strip.
+  const cut=await page.evaluate(()=>{
+    const flight=document.getAnimations().filter(a=>(a as CSSAnimation).animationName?.startsWith("meadow-"));
+    const strip=document.querySelector("[data-testid=landscape]")!.getBoundingClientRect(), moments:number[]=[];
+    for(let time=0;time<=4_800;time+=100){
+      flight.forEach(a=>{a.pause();a.currentTime=time;});
+      const box=document.querySelector("[data-testid=butterfly]")!.getBoundingClientRect();
+      if(box.top<strip.top||box.left<strip.left||box.right>strip.right||box.bottom>strip.bottom) moments.push(time);
+    }
+    return moments;
+  });
+  expect(cut).toEqual([]);
   await page.setViewportSize({width:393,height:560});
   await expect(scene).toBeHidden();
 });

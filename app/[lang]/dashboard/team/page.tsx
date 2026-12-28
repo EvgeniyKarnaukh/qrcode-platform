@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import { seoMetadata } from "@/app/_lib/seo";
 import { SiteFooter } from "@/app/_components/site-chrome";
 import { AccountHeader } from "@/app/_components/account/account-header";
-import { Hills } from "@/app/_components/account/hills";
+import { Landscape } from "@/app/_components/account/landscape";
 import { accountHeading } from "@/app/_components/chrome-classes";
 import { getCurrentUser } from "@/modules/auth/server";
 import { getAccountContext, getTeam, hasPermission } from "@/modules/workspaces/server";
@@ -27,7 +27,7 @@ export default async function TeamPage() {
           <TeamContent />
         </Suspense>
       </main>
-      <Hills />
+      <Landscape />
     </div>
     <SiteFooter languages />
   </div>;
