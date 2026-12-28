@@ -63,6 +63,7 @@ const en = {
       "stats": "Advanced scan statistics",
       "fullExport": "Full scan data export",
       "clientReports": "Client-ready scan reports",
+      "noBranding": "No Lifetime QR Code name on the pages your codes open",
       "customDomain": "Your own domain on your codes",
       "comingSoon": "{feature} — Coming soon",
       "coming2027": "{feature} — Coming in 2027"

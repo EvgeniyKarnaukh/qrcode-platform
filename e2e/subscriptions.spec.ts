@@ -110,6 +110,7 @@ test("plan presentation uses entitlement limits and honest availability", () => 
     expect(liveFeatures.filter(row => row.coming)).toEqual([]);
     if (plan === "agency") {
       expect(features).toContainEqual({ key: "api", text: `${new Intl.NumberFormat("en").format(limits.apiRequestsPerDay)} API requests per day` });
+      expect(features).toContainEqual({ key: "noBranding", text: en.subs.features.noBranding });
       expect(features).toContainEqual({ key: "clients", text: `Up to ${limits.clientWorkspaces} client workspaces` });
     }
   }

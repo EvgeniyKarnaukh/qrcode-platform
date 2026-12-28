@@ -6,6 +6,7 @@ import { href, type Locale } from "@/modules/i18n";
 /**
  * The page a paid non-link code opens (ADR 0012): one screen, no scripts except the
  * copy button, works on any phone. In the language the phone asks for (Accept-Language).
+ * `branded` false leaves our name out (Agency plan); the "Report this code" link always stays.
  */
 const esc = (value: string) =>
   value.replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]!);
@@ -59,7 +60,7 @@ function body(content: Exclude<HostedContent, { type: "whatsapp" | "location" }>
   }
 }
 
-export function hostedPage(content: Exclude<HostedContent, { type: "whatsapp" | "location" }>, slug: string, name: string | null, lang: Locale, t: HostedMessages): Response {
+export function hostedPage(content: Exclude<HostedContent, { type: "whatsapp" | "location" }>, slug: string, name: string | null, lang: Locale, t: HostedMessages, branded = true): Response {
   const { title, html } = body(content, slug, name, t);
   const script = `document.addEventListener("click",function(e){var b=e.target.closest("[data-copy]");if(!b)return;navigator.clipboard&&navigator.clipboard.writeText(b.getAttribute("data-copy")).then(function(){b.textContent=${JSON.stringify(t.copied)}})})`;
   const doc = `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>${esc(title)}</title><style>
@@ -70,7 +71,7 @@ h1{font-size:1.75rem;margin:0 0 1rem}.lead{font-size:1.1rem;margin:-.5rem 0 1rem
 .copy{padding:.5rem .85rem;border-radius:10px;border:1px solid #64817d;background:#fff;font:inherit;font-size:.9rem;cursor:pointer}.muted{color:#435c69;font-size:.95rem;margin-top:1rem}
 a:focus-visible,button:focus-visible{outline:3px solid #0b6b66;outline-offset:2px}
 footer{margin-top:2.5rem;font-size:.8rem;color:#435c69}footer a{color:inherit}
-</style></head><body><main data-testid="hosted-${content.type === "vcard" ? "contact" : content.type}"><h1>${esc(title)}</h1>${html}</main><footer>${esc(t.footer)} <a href="https://lifetimeqrcode.com${href(lang, "/report")}?code=${encodeURIComponent(slug)}" rel="nofollow">${esc(t.report)}</a></footer><script>${script}</script></body></html>`;
+</style></head><body><main data-testid="hosted-${content.type === "vcard" ? "contact" : content.type}"><h1>${esc(title)}</h1>${html}</main><footer>${branded ? `${esc(t.footer)} ` : ""}<a href="https://lifetimeqrcode.com${href(lang, "/report")}?code=${encodeURIComponent(slug)}" rel="nofollow">${esc(t.report)}</a></footer><script>${script}</script></body></html>`;
   return new Response(doc, {
     status: 200,
     headers: {

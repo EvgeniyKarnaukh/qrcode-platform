@@ -62,6 +62,7 @@ const nl = {
       stats: "Uitgebreide scanstatistieken",
       fullExport: "Volledige export van scangegevens",
       clientReports: "Scanrapporten die klaar zijn voor klanten",
+      noBranding: "Geen vermelding van Lifetime QR Code op de pagina's die je codes openen",
       customDomain: "Je eigen domein op je codes",
       comingSoon: "{feature} — binnenkort",
       coming2027: "{feature} — komt in 2027",

@@ -5,6 +5,8 @@ import { recordScans } from "@/modules/analytics/server";
 import { hostedContentFor } from "@/modules/codes";
 import { getCodeBySlug, syncEdge, toRedirectRecord } from "@/modules/codes/server";
 import { resolveLinkHost } from "@/modules/domains/server";
+import { can } from "@/modules/entitlements";
+import { getEntitlements } from "@/modules/entitlements/server";
 import { localeFromAcceptLanguage } from "@/modules/i18n";
 import { LINK_HOST_HEADER, opensOnHost, resolveRedirect, scanPage } from "@/modules/redirect";
 import { publishLinkHost } from "@/modules/redirect/server";
@@ -69,10 +71,32 @@ export async function GET(request: Request, { params }: RouteContext<"/qr/[slug]
       if (content.type === "vcard" && new URL(request.url).searchParams.get("download") === "vcf") {
         return vcardFile(content.vcard, code?.name ?? null);
       }
-      return hostedPage(content, slug, code?.name ?? null, lang, await hostedMessages.load(lang));
+      const [messages, branded] = await Promise.all([hostedMessages.load(lang), showsOurName(code?.ownerId ?? null)]);
+      return hostedPage(content, slug, code?.name ?? null, lang, messages, branded);
     }
     case "not-found":
       return scanPage(404, lang, t.notFound);
+  }
+}
+
+/**
+ * Our name at the foot of a hosted page: hidden while the owner's plan includes white label.
+ * Only the name depends on the plan, never the page (ADR 0003): a slow or failed read must
+ * not hold up a scan, and then the name is left out, so an agency's client never sees it.
+ */
+async function showsOurName(ownerId: string | null): Promise<boolean> {
+  if (!ownerId) return true;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    return await Promise.race([
+      getEntitlements(ownerId).then((entitlements) => !can(entitlements, "white_label")),
+      new Promise<boolean>((resolve) => { timer = setTimeout(() => resolve(false), 1500); }),
+    ]);
+  } catch (error) {
+    console.error("[qr] plan of the code's owner unavailable, page shown without our name", error);
+    return false;
+  } finally {
+    clearTimeout(timer);
   }
 }
 

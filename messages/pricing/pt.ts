@@ -62,6 +62,7 @@ const pt = {
       stats: "Estatísticas de leituras avançadas",
       fullExport: "Exportação completa dos dados de leituras",
       clientReports: "Relatórios de leituras prontos para clientes",
+      noBranding: "Sem o nome Lifetime QR Code nas páginas que os seus códigos abrem",
       customDomain: "O seu próprio domínio nos seus códigos",
       comingSoon: "{feature} — em breve",
       coming2027: "{feature} — em 2027",
