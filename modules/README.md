@@ -36,4 +36,5 @@ Rules (enforced by ESLint where possible):
 | consent | 1 | Cookie choices and Google consent state |
 | i18n | 1 | languages, URL prefixes, message catalogs, formatting (ADR 0005) |
 | files | 1 | uploaded logos in Cloudflare R2 with a copy in the database (ADR 0013) |
+| pages | 1 | public content, private settings and scanned pages (ADR 0018) |
 | gs1 | 6 | GS1 Digital Link addresses: GTIN check, batch, serial, expiry; tested against the validator published by GS1 |

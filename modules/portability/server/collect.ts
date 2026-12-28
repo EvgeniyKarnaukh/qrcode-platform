@@ -1,4 +1,5 @@
 import "server-only";
+import pageMessages from "@/messages/page";
 import { listOrdersForUser } from "@/modules/billing/server";
 import { searchDashboardCodes, shortLinkFor } from "@/modules/codes/server";
 import { scanHistory } from "@/modules/analytics/server";
@@ -19,9 +20,9 @@ export async function collectAccountExport(
     codes: codes.reverse().map((c) => ({
       slug: c.slug,
       shortLink: shortLinkFor(siteOrigin, c),
-      name: c.name,
+      name: c.contentType === "page" ? c.name ?? c.slug : c.name,
       contentType: c.contentType,
-      destination: c.destination,
+      destination: c.contentType === "page" ? pageMessages.en.kind : c.destination,
       status: c.status,
       createdAt: c.createdAt,
       updatedAt: c.updatedAt,
@@ -48,8 +49,8 @@ export async function collectWorkspaceExport(account: AccountContext, siteOrigin
     email: emails.get(account.accountId) ?? "",
     now, orders,
     codes: codes.reverse().map(c => ({
-      slug: c.slug, shortLink: shortLinkFor(siteOrigin, c), name: c.name,
-      contentType: c.contentType, destination: c.destination, status: c.status,
+      slug: c.slug, shortLink: shortLinkFor(siteOrigin, c), name: c.contentType === "page" ? c.name ?? c.slug : c.name,
+      contentType: c.contentType, destination: c.contentType === "page" ? pageMessages.en.kind : c.destination, status: c.status,
       createdAt: c.createdAt, updatedAt: c.updatedAt, paidAt: c.paidAt,
       folder: c.folderName, tags: c.tagNames,
     })),

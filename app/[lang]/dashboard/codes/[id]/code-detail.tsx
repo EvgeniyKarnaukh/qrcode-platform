@@ -32,11 +32,11 @@ type View = "menu" | "edit" | "print" | "labels" | "client" | "domain" | "transf
 const row = "flex min-h-[56px] min-w-0 items-center justify-between gap-3 border-t border-line py-3.5 text-[17px] no-underline";
 const quiet = "inline-flex min-h-11 shrink-0 cursor-pointer items-center justify-center gap-1 font-medium text-evergreen-deep disabled:opacity-50";
 export function CodeDetail({ code, t, copy, generator, team, domains, design, labels, assigned, client, hosts, currentHost,
-  transfer, transferable, editable, pictureAlt, designHref }: {
+  transfer, transferable, editable, pageCode = false, pictureAlt, designHref }: {
   code: CardCode; t: DashboardMessages; copy: Copy; generator: GeneratorMessages; team: DashboardTeamMessages; domains: DomainsMessages;
   design: CodeStyleMessages; labels: CodeLabel[]; assigned: CodeLabels; client: { current: string | null; name?: string; options: { id: string; name: string; archived: boolean }[]; included: boolean };
   hosts: string[]; currentHost: string | null; transfer?: { id: string; text: string }; transferable: boolean; editable: boolean;
-  pictureAlt: string; designHref: string;
+  pictureAlt: string; designHref: string; pageCode?: boolean;
 }) {
   const [view, setView] = useState<View | null>(null);
   const [error, setError] = useState("");
@@ -131,7 +131,7 @@ export function CodeDetail({ code, t, copy, generator, team, domains, design, la
         {error && !view && <p role="alert" className="text-alert">{error}</p>}
         <div className={row}>
           <div className="min-w-0"><p className="text-[15px] text-muted">{copy.opens}</p><p className="[overflow-wrap:anywhere]">{destination}</p></div>
-          {editable && button(t.edit, "edit-code", "edit")}
+          {editable && !pageCode && button(t.edit, "edit-code", "edit")}
         </div>
         <div className={row}>
           <div className="min-w-0"><p className="text-[15px] text-muted">{copy.short}</p><p className="select-text [overflow-wrap:anywhere]">{copyState === "failed" ? code.link : <><span aria-hidden="true">{code.link.replace(/^https?:\/\//, "")}</span><span className="sr-only select-none">{code.link}</span></>}</p></div>

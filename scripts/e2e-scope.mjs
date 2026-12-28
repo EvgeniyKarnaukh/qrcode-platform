@@ -77,6 +77,7 @@ const AREAS = [
   [/^app\/\[lang\]\/dashboard\/receipts\//, ["new-look-receipts", "plan-receipts"]],
   [/^app\/\[lang\]\/dashboard\/domains\//, ["new-look-domain"]],
   [/^app\/\[lang\]\/dashboard\/api\//, ["new-look-api"]],
+  [/^messages\/page\//, ["hosted-page"]],
   [/^messages\/home\//, ["new-look-home"]],
   [/^messages\/(generator|code-style|landing|gs1|seo)\//, ["new-look-landing", "new-look-home"]],
   [/^messages\/(site|site-chrome)\//, ["new-look-menu", "new-look-home"]],

@@ -1,3 +1,4 @@
+import pageMessages from "@/messages/page";
 import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
 import { getCurrentUser } from "@/modules/auth/server";
@@ -89,7 +90,7 @@ async function Detail({ params, searchParams }: Pick<PageProps<"/[lang]/dashboar
         <h1 className={`${accountHeading} mb-6`}>{t.designTitle}</h1>
         <DesignEditor codeId={id} qrText={parts.qrText} style={styles} t={design} dashboard={t} codeHref={codeHref} kitMessages={kitMessages} />
       </>} detail={<CodeDetail key={id}
-        code={{ id, slug: code.slug, name: code.name, destination: code.destination, status: code.status, ...parts,
+        code={{ id, slug: code.slug, name: code.name, destination: code.contentType === "page" ? (await getMessages(pageMessages)).kind : code.destination, status: code.status, ...parts,
           style: styles, createdAt: code.createdAt, content: hosted ? inputFromHosted(hosted) : undefined,
           scans: { label: code.analyticsEnabled ? plural(locale, stats?.stats.total ?? 0, analytics.compactScanPeriod) : analytics.cardCountingOff,
             href: to(`/dashboard/scans/${id}`), summary: "", linkText: analytics.cardStats } }}
@@ -98,7 +99,7 @@ async function Detail({ params, searchParams }: Pick<PageProps<"/[lang]/dashboar
         hosts={hosts} currentHost={code.linkHost}
         transfer={transfer ? { id: transfer.id, text: format(team.pendingTransfer, { email: transfer.toEmail, date: formatDate(locale, transfer.expiresAt) }) } : undefined}
         transferable={working && hasPermission(account, "codes.transfer") && !transfer}
-        editable={editable} copy={copy} t={t} team={team} domains={domains} generator={generator} design={design}
+        editable={editable} pageCode={code.contentType === "page"} copy={copy} t={t} team={team} domains={domains} generator={generator} design={design}
         pictureAlt={format(copy.codeAlt, { link: parts.link })} designHref={designHref} />} />
     </main>
   </>;
