@@ -72,6 +72,7 @@ How to read it:
 | L-16 | Card payments through Stripe Managed Payments (switch STRIPE_MANAGED_PAYMENTS off by default; live mode needs founder's yes) | claude | done (test-mode purchases verified 23 Dec; live mode is L-12, founder's yes) | founder: separate live Stripe account | 30 Dec | #66, #74 |
 | L-19 | Receipts also list every payment for a plan: first, renewal, change of plan (founder's request 27 Dec) | claude | done | — | 27 Dec | #113 |
 | L-18 | Online "cancel contract" function (Irish Consumer Rights Act 2022, s. 115A) for every right to cancel; condition of L-12 | claude | done | — | before live payments | |
+| L-19 | Review invitations through Trustpilot, once per customer, a week after a live card purchase (ADR 0017, #129) | claude | done | — | before live payments | |
 
 ---
 
@@ -651,3 +652,7 @@ How to read it:
 - **Why:** s. 115A, in force since 30 June 2026, requires an online cancellation function wherever a consumer has a right to cancel a distance contract. Our Terms offer only email for the 14-day withdrawal from plans and from unused pack credits. Source: https://revisedacts.lawreform.ie/eli/2022/act/37/section/115A/revised/en/html (read the exact wording before building).
 - **Scope:** a clearly labelled function, reachable without an account where the law asks for it, covering plan withdrawal within 14 days (pay only for the days used) and refund of unused pack credits; an on-screen and email confirmation with date and time; admin view of requests. Reuse existing refund and credit logic (settlement, refunds stop only that order's codes; ADR 0003 untouched).
 - **Done when:** e2e for both paths, Terms and refund policy point to the function in 10 languages, and the founder has approved the legal wording.
+
+### L-19 · Review invitations through Trustpilot
+- **Owner:** claude · **Status:** done (#129, 28 Dec) · **Asked by:** Yevhen, 28 Dec.
+- **Left:** one real invitation must be seen to arrive (Trustpilot documentation of the message format could not be opened). Do it before L-12.
