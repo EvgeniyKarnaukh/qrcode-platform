@@ -25,22 +25,23 @@ function ridge(shape: Ridge) {
   return `${path}V${HEIGHT}z`;
 }
 
-/** Three tufts of grass, repeated along the ridges: [offset, height, lean] of every blade. */
-const TUFT = 42;
+/** Two soft tufts of a few wide blades: [height, lean] of every blade, fanning out from one spot. */
 const TUFTS = [
-  [[2, 30, 6], [9, 41, -5], [15, 26, 9], [23, 45, 3], [30, 33, -8], [37, 38, 10]],
-  [[1, 24, -7], [8, 36, 8], [17, 44, -2], [22, 28, 11], [31, 40, 5], [38, 25, -6]],
-  [[3, 42, 4], [11, 27, -9], [16, 35, 7], [25, 24, 2], [29, 43, -4], [36, 31, 12]],
-].map((blades) => blades.map(([x, h, lean]) => `M${x - 3} 8Q${x + lean * 0.25} ${-h * 0.6} ${x + lean} ${-h}Q${x + 3 + lean * 0.2} ${-h * 0.5} ${x + 3} 8z`).join(""));
+  [[9, -17], [17, -9], [21, 1], [16, 11], [8, 18]],
+  [[8, -13], [15, -5], [13, 6], [7, 14]],
+].map((blades) => blades.map(([h, lean]) => {
+  const foot = lean * 0.45;
+  return `M${foot - 5} 8Q${foot - 4} ${-h * 0.5} ${lean} ${-h}Q${foot + 6} ${-h * 0.4} ${foot + 5} 8z`;
+}).join(""));
 
-/** One row of grass, in three interleaved parts that sway one after another. */
-function Grass({ on, size, fill }: { on: Ridge; size: number; fill: string }) {
-  const count = Math.ceil(WIDTH / TUFT);
-  return [0, 1, 2].map((part) => (
-    <g key={part} className="meadow-sway" fill={fill} style={{ "--delay": `${part * 0.2}s` } as CSSProperties}>
-      {Array.from({ length: count }, (_, i) => i).filter((i) => i % 3 === part).map((i) => (
-        <use key={i} href={`#meadow-tuft-${(i * 2 + Math.floor(i / 3)) % 3}`} transform={`translate(${i * TUFT} ${top(on, i * TUFT + TUFT / 2).toFixed(1)}) scale(1 ${size})`} />
-      ))}
+/** Smooth ground with a tuft here and there; full rows of blades looked like a fence. */
+function Grass({ on, shift, fill }: { on: Ridge; shift: number; fill: string }) {
+  return [0, 1].map((part) => (
+    <g key={part} className="meadow-sway" fill={fill} stroke={fill} strokeWidth="3" strokeLinejoin="round" style={{ "--delay": `${part * 0.3}s` } as CSSProperties}>
+      {Array.from({ length: 16 }, (_, i) => i).filter((i) => i % 2 === part).map((i) => {
+        const x = shift + i * 122 + Math.round(34 * Math.sin(i * 2.4 + shift));
+        return <use key={i} href={`#meadow-tuft-${i % 3 ? 0 : 1}`} transform={`translate(${x} ${top(on, x).toFixed(1)}) scale(${(0.85 + (i % 4) * 0.13).toFixed(2)})`} />;
+      })}
     </g>
   ));
 }
@@ -50,8 +51,8 @@ const CORAL = "var(--color-coral)";
 const START = 862;
 const END = 1085;
 const FLOWERS: [x: number, height: number, petals: string][] = [
-  [70, 58, CORAL], [215, 48, "#fff"], [340, 66, "#ff9e85"], [520, 52, "#fff"], [610, 62, CORAL], [800, 46, CORAL], [START, 58, "#fff"],
-  [980, 50, "#ff9e85"], [END, 64, "#fff"], [1240, 54, CORAL], [1400, 47, CORAL], [1490, 63, "#fff"], [1650, 55, "#ff9e85"], [1800, 60, "#fff"],
+  [70, 58, CORAL], [215, 48, "#ff9e85"], [340, 66, CORAL], [520, 52, "#fff"], [610, 62, CORAL], [800, 46, CORAL], [START, 58, "#fff"],
+  [980, 50, "#ff9e85"], [END, 64, "#fff"], [1240, 54, CORAL], [1400, 47, CORAL], [1490, 63, "#ff9e85"], [1650, 55, CORAL], [1800, 60, "#fff"],
 ];
 const ground = (x: number) => top(FRONT, x) - 6;
 const head = (x: number) => ground(x) - FLOWERS.find((flower) => flower[0] === x)![1];
@@ -61,7 +62,7 @@ function Flower({ x, height, petals, index }: { x: number; height: number; petal
   return (
     <g transform={`translate(${x} ${ground(x).toFixed(1)})`}>
       <g className={still ? undefined : "meadow-sway"} style={{ "--delay": `${(index % 5) * 0.15}s` } as CSSProperties}>
-        <path d={`M0 0Q3 ${-height / 2} 0 ${-height}`} fill="none" stroke="#2a9c8d" strokeWidth="3" />
+        <path d={`M-1 18Q4 ${-height / 2} 0 ${-height}`} fill="none" stroke="#2a9c8d" strokeWidth="3" />
         <path d={`M1 ${-height * 0.35}q12-12 17-5-6 9-17 5z`} fill="#2a9c8d" />
         <g transform={`translate(0 ${-height})`} fill={petals}>
           {[0, 72, 144, 216, 288].map((turn) => <ellipse key={turn} cy="-7" rx="4.6" ry="7" transform={`rotate(${turn})`} />)}
@@ -95,10 +96,10 @@ export function Landscape({ className = "" }: { className?: string }) {
         <defs>{TUFTS.map((path, index) => <path key={path} id={`meadow-tuft-${index}`} d={path} />)}</defs>
         <path d={ridge(FAR)} fill="#eaf7f4" />
         <path d={ridge(MIDDLE)} fill="#d3eee9" />
-        <Grass on={NEAR} size={1} fill="#a5ded5" />
+        <Grass on={NEAR} shift={50} fill="#a5ded5" />
         <path d={ridge(NEAR)} fill="#a5ded5" />
         {FLOWERS.map(([x, height, petals], index) => <Flower key={x} x={x} height={height} petals={petals} index={index} />)}
-        <Grass on={FRONT} size={0.75} fill="#6fcabd" />
+        <Grass on={FRONT} shift={12} fill="#6fcabd" />
         <path d={ridge(FRONT)} fill="#6fcabd" />
         <Butterfly />
       </svg>
