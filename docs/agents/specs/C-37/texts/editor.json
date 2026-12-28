@@ -1,0 +1,1291 @@
+{
+ "_note": "New namespace messages/page-editor. {url} is the short link, {name} the name of the page, {drawing} and {color} come from the lists here. inPlans needs no translation of the plan names.",
+ "en": {
+  "kind": {
+   "question": "What should the code open?",
+   "website": "My website",
+   "websiteHint": "Any link you already have",
+   "page": "A page we make for you",
+   "pageHint": "No website needed. Included with every permanent code.",
+   "other": "Wi-Fi, contact, event and more"
+  },
+  "afterPaying": "You add buttons, opening hours and your own photo after paying.",
+  "fillIn": "Fill in your page",
+  "switch": {
+   "toPage": "Open a page we make for you instead",
+   "title": "Open a page instead of your link?",
+   "text": "The printed code stays the same. We keep your link, so you can go back at any time.",
+   "confirm": "Make the page",
+   "toLink": "Open a link instead"
+  },
+  "same": "Your printed code stays the same.",
+  "title": "Your page",
+  "liveAt": "Live at {url}",
+  "view": "View",
+  "save": "Save changes",
+  "saved": "Saved. The page already shows it.",
+  "done": "Done",
+  "row": {
+   "look": "Picture and colour",
+   "lookSummary": "{drawing}, {color}",
+   "text": "Name and text",
+   "button": "Main button",
+   "contact": "Call, email and map",
+   "form": "Contact form",
+   "book": "Book button",
+   "hours": "Opening hours",
+   "note": "Extra text",
+   "buttons": {
+    "one": "{count} button",
+    "other": "{count} buttons"
+   },
+   "fields": {
+    "one": "{count} field",
+    "other": "{count} fields"
+   },
+   "off": "Off",
+   "empty": "Not filled in yet"
+  },
+  "inPlans": "Contact form and Book button are part of Business and Agency.",
+  "field": {
+   "name": "Name",
+   "text": "Short text",
+   "textHint": "What you do and where. One or two sentences.",
+   "label": "Words on the button",
+   "labelExample": "See the menu",
+   "link": "Link",
+   "phone": "Phone number",
+   "email": "Email address",
+   "address": "Address for the map",
+   "note": "Shown at the bottom of the page"
+  },
+  "look": {
+   "pick": "Pick a picture",
+   "own": "Your own photo",
+   "ownHint": "JPG, PNG or WebP, up to 12 MB",
+   "color": "Colour",
+   "logo": "Logo",
+   "logoLetter": "First letter of the name",
+   "logoFile": "Upload a logo",
+   "remove": "Remove"
+  },
+  "drawing": {
+   "cafe": "Café",
+   "garden": "Garden",
+   "salon": "Hair and beauty",
+   "shop": "Shop",
+   "workshop": "Workshop and repairs",
+   "wellness": "Sport and wellness",
+   "event": "Event",
+   "office": "Office and services",
+   "plain": "Plain"
+  },
+  "color": {
+   "terracotta": "Terracotta",
+   "green": "Green",
+   "violet": "Violet",
+   "teal": "Teal",
+   "blue": "Blue",
+   "rose": "Rose",
+   "ochre": "Ochre",
+   "slate": "Slate"
+  },
+  "hours": {
+   "from": "From",
+   "to": "To",
+   "addBreak": "Add a second time",
+   "copyToAll": "Copy to all days",
+   "zone": "Time zone: {zone}",
+   "change": "Change"
+  },
+  "preview": "Preview of the page {name}",
+  "leave": {
+   "title": "Leave without saving?",
+   "stay": "Keep editing",
+   "go": "Leave"
+  },
+  "error": {
+   "nameMissing": "Add the name of the page.",
+   "labelMissing": "Add the words on the button.",
+   "tooLong": "Please use at most {max} characters.",
+   "phone": "This phone number does not look right.",
+   "email": "This email address does not look right.",
+   "hours": "Check the times: two times on one day must not overlap.",
+   "photoType": "This file is not a picture we can read. Please choose a JPG, PNG or WebP.",
+   "photoSize": "This file is too big. The limit is 12 MB.",
+   "photoLimit": "That is many pictures for one day. Please try again tomorrow.",
+   "changedElsewhere": "Someone else has just changed this page. Load it again to see the new version. Your changes are not saved yet.",
+   "failed": "It was not saved. Please try again."
+  },
+  "form": {
+   "name": "Name",
+   "contact": "Phone or email",
+   "message": "Message",
+   "date": "Preferred date",
+   "always": "Always asked",
+   "sendTo": "Send requests to",
+   "confirm": "We sent a link to {email}. Until it is opened, requests go to your own address.",
+   "crm": "Also send to a CRM"
+  }
+ },
+ "de": {
+  "kind": {
+   "question": "Was soll der Code öffnen?",
+   "website": "Meine Website",
+   "websiteHint": "Jeder Link, den Sie schon haben",
+   "page": "Eine Seite, die wir für Sie erstellen",
+   "pageHint": "Keine Website nötig. Bei jedem dauerhaften Code dabei.",
+   "other": "WLAN, Kontakt, Termin und mehr"
+  },
+  "afterPaying": "Buttons, Öffnungszeiten und Ihr eigenes Foto ergänzen Sie nach der Zahlung.",
+  "fillIn": "Seite ausfüllen",
+  "switch": {
+   "toPage": "Stattdessen eine von uns erstellte Seite öffnen",
+   "title": "Seite statt Ihres Links öffnen?",
+   "text": "Der gedruckte Code bleibt gleich. Ihr Link bleibt gespeichert, Sie können jederzeit zurück.",
+   "confirm": "Seite erstellen",
+   "toLink": "Stattdessen einen Link öffnen"
+  },
+  "same": "Ihr gedruckter Code bleibt gleich.",
+  "title": "Ihre Seite",
+  "liveAt": "Online unter {url}",
+  "view": "Ansehen",
+  "save": "Änderungen speichern",
+  "saved": "Gespeichert. Die Seite zeigt es bereits.",
+  "done": "Fertig",
+  "row": {
+   "look": "Bild und Farbe",
+   "lookSummary": "{drawing}, {color}",
+   "text": "Name und Text",
+   "button": "Hauptbutton",
+   "contact": "Anruf, E-Mail und Karte",
+   "form": "Kontaktformular",
+   "book": "Buchungsbutton",
+   "hours": "Öffnungszeiten",
+   "note": "Zusätzlicher Text",
+   "buttons": {
+    "one": "{count} Button",
+    "other": "{count} Buttons"
+   },
+   "fields": {
+    "one": "{count} Feld",
+    "other": "{count} Felder"
+   },
+   "off": "Aus",
+   "empty": "Noch nicht ausgefüllt"
+  },
+  "inPlans": "Kontaktformular und Buchungsbutton gehören zu Business und Agency.",
+  "field": {
+   "name": "Name",
+   "text": "Kurzer Text",
+   "textHint": "Was Sie machen und wo. Ein oder zwei Sätze.",
+   "label": "Text auf dem Button",
+   "labelExample": "Speisekarte ansehen",
+   "link": "Link",
+   "phone": "Telefonnummer",
+   "email": "E-Mail-Adresse",
+   "address": "Adresse für die Karte",
+   "note": "Steht unten auf der Seite"
+  },
+  "look": {
+   "pick": "Bild auswählen",
+   "own": "Eigenes Foto",
+   "ownHint": "JPG, PNG oder WebP, bis 12 MB",
+   "color": "Farbe",
+   "logo": "Logo",
+   "logoLetter": "Erster Buchstabe des Namens",
+   "logoFile": "Logo hochladen",
+   "remove": "Entfernen"
+  },
+  "drawing": {
+   "cafe": "Café",
+   "garden": "Garten",
+   "salon": "Haare und Kosmetik",
+   "shop": "Laden",
+   "workshop": "Werkstatt und Reparatur",
+   "wellness": "Sport und Wohlbefinden",
+   "event": "Veranstaltung",
+   "office": "Büro und Dienstleistung",
+   "plain": "Schlicht"
+  },
+  "color": {
+   "terracotta": "Terrakotta",
+   "green": "Grün",
+   "violet": "Violett",
+   "teal": "Petrol",
+   "blue": "Blau",
+   "rose": "Rosé",
+   "ochre": "Ocker",
+   "slate": "Schiefer"
+  },
+  "hours": {
+   "from": "Von",
+   "to": "Bis",
+   "addBreak": "Zweite Zeit hinzufügen",
+   "copyToAll": "Auf alle Tage übertragen",
+   "zone": "Zeitzone: {zone}",
+   "change": "Ändern"
+  },
+  "preview": "Vorschau der Seite {name}",
+  "leave": {
+   "title": "Ohne Speichern verlassen?",
+   "stay": "Weiter bearbeiten",
+   "go": "Verlassen"
+  },
+  "error": {
+   "nameMissing": "Geben Sie der Seite einen Namen.",
+   "labelMissing": "Geben Sie den Text für den Button ein.",
+   "tooLong": "Bitte höchstens {max} Zeichen.",
+   "phone": "Diese Telefonnummer stimmt wohl nicht.",
+   "email": "Diese E-Mail-Adresse stimmt wohl nicht.",
+   "hours": "Prüfen Sie die Zeiten: Zwei Zeiten am selben Tag dürfen sich nicht überschneiden.",
+   "photoType": "Dieses Bild können wir nicht lesen. Bitte wählen Sie JPG, PNG oder WebP.",
+   "photoSize": "Diese Datei ist zu groß. Höchstens 12 MB.",
+   "photoLimit": "Das sind viele Bilder für einen Tag. Bitte versuchen Sie es morgen wieder.",
+   "changedElsewhere": "Jemand anderes hat diese Seite gerade geändert. Laden Sie sie neu, um den neuen Stand zu sehen. Ihre Änderungen sind noch nicht gespeichert.",
+   "failed": "Das wurde nicht gespeichert. Bitte versuchen Sie es erneut."
+  },
+  "form": {
+   "name": "Name",
+   "contact": "Telefon oder E-Mail",
+   "message": "Nachricht",
+   "date": "Wunschtermin",
+   "always": "Wird immer gefragt",
+   "sendTo": "Anfragen senden an",
+   "confirm": "Wir haben einen Link an {email} gesendet. Bis er geöffnet wird, gehen Anfragen an Ihre eigene Adresse.",
+   "crm": "Auch an ein CRM senden"
+  }
+ },
+ "fr": {
+  "kind": {
+   "question": "Que doit ouvrir le code ?",
+   "website": "Mon site web",
+   "websiteHint": "Un lien que vous avez déjà",
+   "page": "Une page que nous créons pour vous",
+   "pageHint": "Aucun site nécessaire. Comprise avec chaque code permanent.",
+   "other": "Wi-Fi, contact, événement et plus"
+  },
+  "afterPaying": "Vous ajouterez les boutons, les horaires et votre photo après le paiement.",
+  "fillIn": "Compléter votre page",
+  "switch": {
+   "toPage": "Ouvrir plutôt une page que nous créons",
+   "title": "Ouvrir une page au lieu de votre lien ?",
+   "text": "Le code imprimé ne change pas. Nous gardons votre lien, vous pouvez y revenir à tout moment.",
+   "confirm": "Créer la page",
+   "toLink": "Ouvrir plutôt un lien"
+  },
+  "same": "Votre code imprimé ne change pas.",
+  "title": "Votre page",
+  "liveAt": "En ligne sur {url}",
+  "view": "Voir",
+  "save": "Enregistrer",
+  "saved": "Enregistré. La page est déjà à jour.",
+  "done": "Terminé",
+  "row": {
+   "look": "Image et couleur",
+   "lookSummary": "{drawing}, {color}",
+   "text": "Nom et texte",
+   "button": "Bouton principal",
+   "contact": "Appel, e-mail et plan",
+   "form": "Formulaire de contact",
+   "book": "Bouton de réservation",
+   "hours": "Horaires d’ouverture",
+   "note": "Texte supplémentaire",
+   "buttons": {
+    "one": "{count} bouton",
+    "other": "{count} boutons"
+   },
+   "fields": {
+    "one": "{count} champ",
+    "other": "{count} champs"
+   },
+   "off": "Désactivé",
+   "empty": "Pas encore rempli"
+  },
+  "inPlans": "Le formulaire de contact et le bouton de réservation font partie de Business et Agency.",
+  "field": {
+   "name": "Nom",
+   "text": "Texte court",
+   "textHint": "Ce que vous faites et où. Une ou deux phrases.",
+   "label": "Texte du bouton",
+   "labelExample": "Voir la carte",
+   "link": "Lien",
+   "phone": "Numéro de téléphone",
+   "email": "Adresse e-mail",
+   "address": "Adresse pour le plan",
+   "note": "Affiché en bas de la page"
+  },
+  "look": {
+   "pick": "Choisir une image",
+   "own": "Votre propre photo",
+   "ownHint": "JPG, PNG ou WebP, 12 Mo maximum",
+   "color": "Couleur",
+   "logo": "Logo",
+   "logoLetter": "Première lettre du nom",
+   "logoFile": "Importer un logo",
+   "remove": "Retirer"
+  },
+  "drawing": {
+   "cafe": "Café",
+   "garden": "Jardin",
+   "salon": "Coiffure et beauté",
+   "shop": "Boutique",
+   "workshop": "Atelier et réparations",
+   "wellness": "Sport et bien-être",
+   "event": "Événement",
+   "office": "Bureau et services",
+   "plain": "Simple"
+  },
+  "color": {
+   "terracotta": "Terre cuite",
+   "green": "Vert",
+   "violet": "Violet",
+   "teal": "Bleu canard",
+   "blue": "Bleu",
+   "rose": "Rose",
+   "ochre": "Ocre",
+   "slate": "Ardoise"
+  },
+  "hours": {
+   "from": "De",
+   "to": "À",
+   "addBreak": "Ajouter une deuxième plage",
+   "copyToAll": "Copier à tous les jours",
+   "zone": "Fuseau horaire : {zone}",
+   "change": "Modifier"
+  },
+  "preview": "Aperçu de la page {name}",
+  "leave": {
+   "title": "Quitter sans enregistrer ?",
+   "stay": "Continuer",
+   "go": "Quitter"
+  },
+  "error": {
+   "nameMissing": "Indiquez le nom de la page.",
+   "labelMissing": "Indiquez le texte du bouton.",
+   "tooLong": "{max} caractères au maximum.",
+   "phone": "Ce numéro de téléphone semble incorrect.",
+   "email": "Cette adresse e-mail semble incorrecte.",
+   "hours": "Vérifiez les horaires : deux plages d’un même jour ne doivent pas se chevaucher.",
+   "photoType": "Nous ne pouvons pas lire ce fichier. Choisissez une image JPG, PNG ou WebP.",
+   "photoSize": "Ce fichier est trop lourd. Maximum 12 Mo.",
+   "photoLimit": "Cela fait beaucoup d’images pour une journée. Réessayez demain.",
+   "changedElsewhere": "Quelqu’un d’autre vient de modifier cette page. Rechargez-la pour voir la nouvelle version. Vos modifications ne sont pas encore enregistrées.",
+   "failed": "L’enregistrement a échoué. Veuillez réessayer."
+  },
+  "form": {
+   "name": "Nom",
+   "contact": "Téléphone ou e-mail",
+   "message": "Message",
+   "date": "Date souhaitée",
+   "always": "Toujours demandé",
+   "sendTo": "Envoyer les demandes à",
+   "confirm": "Nous avons envoyé un lien à {email}. Tant qu’il n’est pas ouvert, les demandes arrivent à votre propre adresse.",
+   "crm": "Envoyer aussi à un CRM"
+  }
+ },
+ "es": {
+  "kind": {
+   "question": "¿Qué debe abrir el código?",
+   "website": "Mi sitio web",
+   "websiteHint": "Cualquier enlace que ya tenga",
+   "page": "Una página que creamos para usted",
+   "pageHint": "No necesita sitio web. Incluida con cada código permanente.",
+   "other": "Wifi, contacto, evento y más"
+  },
+  "afterPaying": "Los botones, el horario y su propia foto se añaden después de pagar.",
+  "fillIn": "Completar su página",
+  "switch": {
+   "toPage": "Abrir en su lugar una página que creamos",
+   "title": "¿Abrir una página en lugar de su enlace?",
+   "text": "El código impreso no cambia. Guardamos su enlace y puede volver a él cuando quiera.",
+   "confirm": "Crear la página",
+   "toLink": "Abrir un enlace en su lugar"
+  },
+  "same": "Su código impreso no cambia.",
+  "title": "Su página",
+  "liveAt": "Publicada en {url}",
+  "view": "Ver",
+  "save": "Guardar cambios",
+  "saved": "Guardado. La página ya lo muestra.",
+  "done": "Listo",
+  "row": {
+   "look": "Imagen y color",
+   "lookSummary": "{drawing}, {color}",
+   "text": "Nombre y texto",
+   "button": "Botón principal",
+   "contact": "Llamada, correo y mapa",
+   "form": "Formulario de contacto",
+   "book": "Botón de reserva",
+   "hours": "Horario de apertura",
+   "note": "Texto adicional",
+   "buttons": {
+    "one": "{count} botón",
+    "other": "{count} botones"
+   },
+   "fields": {
+    "one": "{count} campo",
+    "other": "{count} campos"
+   },
+   "off": "Desactivado",
+   "empty": "Sin completar"
+  },
+  "inPlans": "El formulario de contacto y el botón de reserva forman parte de Business y Agency.",
+  "field": {
+   "name": "Nombre",
+   "text": "Texto breve",
+   "textHint": "Qué hace y dónde. Una o dos frases.",
+   "label": "Texto del botón",
+   "labelExample": "Ver la carta",
+   "link": "Enlace",
+   "phone": "Número de teléfono",
+   "email": "Correo electrónico",
+   "address": "Dirección para el mapa",
+   "note": "Aparece al final de la página"
+  },
+  "look": {
+   "pick": "Elegir una imagen",
+   "own": "Su propia foto",
+   "ownHint": "JPG, PNG o WebP, hasta 12 MB",
+   "color": "Color",
+   "logo": "Logotipo",
+   "logoLetter": "Primera letra del nombre",
+   "logoFile": "Subir un logotipo",
+   "remove": "Quitar"
+  },
+  "drawing": {
+   "cafe": "Cafetería",
+   "garden": "Jardín",
+   "salon": "Peluquería y belleza",
+   "shop": "Tienda",
+   "workshop": "Taller y reparaciones",
+   "wellness": "Deporte y bienestar",
+   "event": "Evento",
+   "office": "Oficina y servicios",
+   "plain": "Sencillo"
+  },
+  "color": {
+   "terracotta": "Terracota",
+   "green": "Verde",
+   "violet": "Violeta",
+   "teal": "Verde azulado",
+   "blue": "Azul",
+   "rose": "Rosa",
+   "ochre": "Ocre",
+   "slate": "Pizarra"
+  },
+  "hours": {
+   "from": "De",
+   "to": "A",
+   "addBreak": "Añadir otro horario",
+   "copyToAll": "Copiar a todos los días",
+   "zone": "Zona horaria: {zone}",
+   "change": "Cambiar"
+  },
+  "preview": "Vista previa de la página {name}",
+  "leave": {
+   "title": "¿Salir sin guardar?",
+   "stay": "Seguir editando",
+   "go": "Salir"
+  },
+  "error": {
+   "nameMissing": "Indique el nombre de la página.",
+   "labelMissing": "Indique el texto del botón.",
+   "tooLong": "Use como máximo {max} caracteres.",
+   "phone": "Este número de teléfono no parece correcto.",
+   "email": "Este correo electrónico no parece correcto.",
+   "hours": "Revise las horas: dos horarios del mismo día no pueden solaparse.",
+   "photoType": "No podemos leer este archivo. Elija una imagen JPG, PNG o WebP.",
+   "photoSize": "Este archivo es demasiado grande. El máximo es 12 MB.",
+   "photoLimit": "Son muchas imágenes para un día. Inténtelo de nuevo mañana.",
+   "changedElsewhere": "Otra persona acaba de cambiar esta página. Vuelva a cargarla para ver la nueva versión. Sus cambios aún no están guardados.",
+   "failed": "No se ha guardado. Inténtelo de nuevo."
+  },
+  "form": {
+   "name": "Nombre",
+   "contact": "Teléfono o correo",
+   "message": "Mensaje",
+   "date": "Fecha preferida",
+   "always": "Se pide siempre",
+   "sendTo": "Enviar solicitudes a",
+   "confirm": "Hemos enviado un enlace a {email}. Hasta que se abra, las solicitudes llegan a su propia dirección.",
+   "crm": "Enviar también a un CRM"
+  }
+ },
+ "it": {
+  "kind": {
+   "question": "Che cosa deve aprire il codice?",
+   "website": "Il mio sito web",
+   "websiteHint": "Un link che hai già",
+   "page": "Una pagina che creiamo per te",
+   "pageHint": "Non serve un sito. Inclusa in ogni codice permanente.",
+   "other": "Wi-Fi, contatto, evento e altro"
+  },
+  "afterPaying": "Pulsanti, orari e la tua foto si aggiungono dopo il pagamento.",
+  "fillIn": "Completa la tua pagina",
+  "switch": {
+   "toPage": "Apri invece una pagina creata da noi",
+   "title": "Aprire una pagina al posto del link?",
+   "text": "Il codice stampato resta uguale. Conserviamo il tuo link, puoi tornare indietro quando vuoi.",
+   "confirm": "Crea la pagina",
+   "toLink": "Apri invece un link"
+  },
+  "same": "Il codice stampato resta uguale.",
+  "title": "La tua pagina",
+  "liveAt": "Online su {url}",
+  "view": "Vedi",
+  "save": "Salva modifiche",
+  "saved": "Salvato. La pagina lo mostra già.",
+  "done": "Fatto",
+  "row": {
+   "look": "Immagine e colore",
+   "lookSummary": "{drawing}, {color}",
+   "text": "Nome e testo",
+   "button": "Pulsante principale",
+   "contact": "Chiamata, email e mappa",
+   "form": "Modulo di contatto",
+   "book": "Pulsante di prenotazione",
+   "hours": "Orari di apertura",
+   "note": "Testo aggiuntivo",
+   "buttons": {
+    "one": "{count} pulsante",
+    "other": "{count} pulsanti"
+   },
+   "fields": {
+    "one": "{count} campo",
+    "other": "{count} campi"
+   },
+   "off": "Disattivato",
+   "empty": "Ancora da compilare"
+  },
+  "inPlans": "Il modulo di contatto e il pulsante di prenotazione fanno parte di Business e Agency.",
+  "field": {
+   "name": "Nome",
+   "text": "Testo breve",
+   "textHint": "Che cosa fai e dove. Una o due frasi.",
+   "label": "Testo del pulsante",
+   "labelExample": "Vedi il menu",
+   "link": "Link",
+   "phone": "Numero di telefono",
+   "email": "Indirizzo email",
+   "address": "Indirizzo per la mappa",
+   "note": "Appare in fondo alla pagina"
+  },
+  "look": {
+   "pick": "Scegli un’immagine",
+   "own": "La tua foto",
+   "ownHint": "JPG, PNG o WebP, fino a 12 MB",
+   "color": "Colore",
+   "logo": "Logo",
+   "logoLetter": "Prima lettera del nome",
+   "logoFile": "Carica un logo",
+   "remove": "Rimuovi"
+  },
+  "drawing": {
+   "cafe": "Caffè",
+   "garden": "Giardino",
+   "salon": "Capelli e bellezza",
+   "shop": "Negozio",
+   "workshop": "Officina e riparazioni",
+   "wellness": "Sport e benessere",
+   "event": "Evento",
+   "office": "Ufficio e servizi",
+   "plain": "Semplice"
+  },
+  "color": {
+   "terracotta": "Terracotta",
+   "green": "Verde",
+   "violet": "Viola",
+   "teal": "Ottanio",
+   "blue": "Blu",
+   "rose": "Rosa",
+   "ochre": "Ocra",
+   "slate": "Ardesia"
+  },
+  "hours": {
+   "from": "Dalle",
+   "to": "Alle",
+   "addBreak": "Aggiungi un secondo orario",
+   "copyToAll": "Copia in tutti i giorni",
+   "zone": "Fuso orario: {zone}",
+   "change": "Cambia"
+  },
+  "preview": "Anteprima della pagina {name}",
+  "leave": {
+   "title": "Uscire senza salvare?",
+   "stay": "Continua a modificare",
+   "go": "Esci"
+  },
+  "error": {
+   "nameMissing": "Inserisci il nome della pagina.",
+   "labelMissing": "Inserisci il testo del pulsante.",
+   "tooLong": "Usa al massimo {max} caratteri.",
+   "phone": "Questo numero di telefono non sembra corretto.",
+   "email": "Questo indirizzo email non sembra corretto.",
+   "hours": "Controlla gli orari: due orari dello stesso giorno non devono sovrapporsi.",
+   "photoType": "Non riusciamo a leggere questo file. Scegli un’immagine JPG, PNG o WebP.",
+   "photoSize": "Questo file è troppo grande. Il limite è 12 MB.",
+   "photoLimit": "Sono molte immagini per un giorno. Riprova domani.",
+   "changedElsewhere": "Qualcun altro ha appena modificato questa pagina. Ricaricala per vedere la nuova versione. Le tue modifiche non sono ancora salvate.",
+   "failed": "Non è stato salvato. Riprova."
+  },
+  "form": {
+   "name": "Nome",
+   "contact": "Telefono o email",
+   "message": "Messaggio",
+   "date": "Data preferita",
+   "always": "Sempre richiesto",
+   "sendTo": "Invia le richieste a",
+   "confirm": "Abbiamo inviato un link a {email}. Finché non viene aperto, le richieste arrivano al tuo indirizzo.",
+   "crm": "Invia anche a un CRM"
+  }
+ },
+ "pt": {
+  "kind": {
+   "question": "O que deve abrir o código?",
+   "website": "O meu site",
+   "websiteHint": "Qualquer link que já tenha",
+   "page": "Uma página que criamos para si",
+   "pageHint": "Não precisa de site. Incluída em cada código permanente.",
+   "other": "Wi-Fi, contacto, evento e mais"
+  },
+  "afterPaying": "Os botões, o horário e a sua foto adicionam-se depois do pagamento.",
+  "fillIn": "Preencher a página",
+  "switch": {
+   "toPage": "Abrir antes uma página que criamos",
+   "title": "Abrir uma página em vez do seu link?",
+   "text": "O código impresso fica igual. Guardamos o seu link e pode voltar atrás em qualquer altura.",
+   "confirm": "Criar a página",
+   "toLink": "Abrir antes um link"
+  },
+  "same": "O seu código impresso fica igual.",
+  "title": "A sua página",
+  "liveAt": "Online em {url}",
+  "view": "Ver",
+  "save": "Guardar alterações",
+  "saved": "Guardado. A página já o mostra.",
+  "done": "Concluído",
+  "row": {
+   "look": "Imagem e cor",
+   "lookSummary": "{drawing}, {color}",
+   "text": "Nome e texto",
+   "button": "Botão principal",
+   "contact": "Chamada, e-mail e mapa",
+   "form": "Formulário de contacto",
+   "book": "Botão de marcação",
+   "hours": "Horário de abertura",
+   "note": "Texto adicional",
+   "buttons": {
+    "one": "{count} botão",
+    "other": "{count} botões"
+   },
+   "fields": {
+    "one": "{count} campo",
+    "other": "{count} campos"
+   },
+   "off": "Desligado",
+   "empty": "Ainda por preencher"
+  },
+  "inPlans": "O formulário de contacto e o botão de marcação fazem parte de Business e Agency.",
+  "field": {
+   "name": "Nome",
+   "text": "Texto curto",
+   "textHint": "O que faz e onde. Uma ou duas frases.",
+   "label": "Texto do botão",
+   "labelExample": "Ver a ementa",
+   "link": "Link",
+   "phone": "Número de telefone",
+   "email": "Endereço de e-mail",
+   "address": "Morada para o mapa",
+   "note": "Aparece no fundo da página"
+  },
+  "look": {
+   "pick": "Escolher uma imagem",
+   "own": "A sua própria foto",
+   "ownHint": "JPG, PNG ou WebP, até 12 MB",
+   "color": "Cor",
+   "logo": "Logótipo",
+   "logoLetter": "Primeira letra do nome",
+   "logoFile": "Carregar um logótipo",
+   "remove": "Remover"
+  },
+  "drawing": {
+   "cafe": "Café",
+   "garden": "Jardim",
+   "salon": "Cabelo e beleza",
+   "shop": "Loja",
+   "workshop": "Oficina e reparações",
+   "wellness": "Desporto e bem-estar",
+   "event": "Evento",
+   "office": "Escritório e serviços",
+   "plain": "Simples"
+  },
+  "color": {
+   "terracotta": "Terracota",
+   "green": "Verde",
+   "violet": "Violeta",
+   "teal": "Verde-azulado",
+   "blue": "Azul",
+   "rose": "Rosa",
+   "ochre": "Ocre",
+   "slate": "Ardósia"
+  },
+  "hours": {
+   "from": "Das",
+   "to": "Às",
+   "addBreak": "Adicionar um segundo horário",
+   "copyToAll": "Copiar para todos os dias",
+   "zone": "Fuso horário: {zone}",
+   "change": "Alterar"
+  },
+  "preview": "Pré-visualização da página {name}",
+  "leave": {
+   "title": "Sair sem guardar?",
+   "stay": "Continuar a editar",
+   "go": "Sair"
+  },
+  "error": {
+   "nameMissing": "Indique o nome da página.",
+   "labelMissing": "Indique o texto do botão.",
+   "tooLong": "Use no máximo {max} caracteres.",
+   "phone": "Este número de telefone não parece correto.",
+   "email": "Este endereço de e-mail não parece correto.",
+   "hours": "Verifique as horas: dois horários do mesmo dia não podem sobrepor-se.",
+   "photoType": "Não conseguimos ler este ficheiro. Escolha uma imagem JPG, PNG ou WebP.",
+   "photoSize": "Este ficheiro é demasiado grande. O limite é 12 MB.",
+   "photoLimit": "São muitas imagens para um dia. Tente novamente amanhã.",
+   "changedElsewhere": "Outra pessoa acabou de alterar esta página. Volte a carregá-la para ver a nova versão. As suas alterações ainda não estão guardadas.",
+   "failed": "Não foi guardado. Tente novamente."
+  },
+  "form": {
+   "name": "Nome",
+   "contact": "Telefone ou e-mail",
+   "message": "Mensagem",
+   "date": "Data preferida",
+   "always": "Sempre pedido",
+   "sendTo": "Enviar pedidos para",
+   "confirm": "Enviámos um link para {email}. Até ser aberto, os pedidos vão para o seu próprio endereço.",
+   "crm": "Enviar também para um CRM"
+  }
+ },
+ "nl": {
+  "kind": {
+   "question": "Wat moet de code openen?",
+   "website": "Mijn website",
+   "websiteHint": "Elke link die je al hebt",
+   "page": "Een pagina die we voor je maken",
+   "pageHint": "Geen website nodig. Inbegrepen bij elke permanente code.",
+   "other": "Wifi, contact, evenement en meer"
+  },
+  "afterPaying": "Knoppen, openingstijden en je eigen foto voeg je na het betalen toe.",
+  "fillIn": "Vul je pagina in",
+  "switch": {
+   "toPage": "Open in plaats daarvan een pagina die wij maken",
+   "title": "Een pagina openen in plaats van je link?",
+   "text": "De gedrukte code blijft hetzelfde. We bewaren je link, dus je kunt altijd terug.",
+   "confirm": "Pagina maken",
+   "toLink": "Open in plaats daarvan een link"
+  },
+  "same": "Je gedrukte code blijft hetzelfde.",
+  "title": "Je pagina",
+  "liveAt": "Online op {url}",
+  "view": "Bekijken",
+  "save": "Wijzigingen opslaan",
+  "saved": "Opgeslagen. De pagina toont het al.",
+  "done": "Klaar",
+  "row": {
+   "look": "Afbeelding en kleur",
+   "lookSummary": "{drawing}, {color}",
+   "text": "Naam en tekst",
+   "button": "Hoofdknop",
+   "contact": "Bellen, e-mail en kaart",
+   "form": "Contactformulier",
+   "book": "Boekingsknop",
+   "hours": "Openingstijden",
+   "note": "Extra tekst",
+   "buttons": {
+    "one": "{count} knop",
+    "other": "{count} knoppen"
+   },
+   "fields": {
+    "one": "{count} veld",
+    "other": "{count} velden"
+   },
+   "off": "Uit",
+   "empty": "Nog niet ingevuld"
+  },
+  "inPlans": "Contactformulier en boekingsknop horen bij Business en Agency.",
+  "field": {
+   "name": "Naam",
+   "text": "Korte tekst",
+   "textHint": "Wat je doet en waar. Een of twee zinnen.",
+   "label": "Tekst op de knop",
+   "labelExample": "Bekijk de menukaart",
+   "link": "Link",
+   "phone": "Telefoonnummer",
+   "email": "E-mailadres",
+   "address": "Adres voor de kaart",
+   "note": "Staat onderaan de pagina"
+  },
+  "look": {
+   "pick": "Kies een afbeelding",
+   "own": "Je eigen foto",
+   "ownHint": "JPG, PNG of WebP, tot 12 MB",
+   "color": "Kleur",
+   "logo": "Logo",
+   "logoLetter": "Eerste letter van de naam",
+   "logoFile": "Logo uploaden",
+   "remove": "Verwijderen"
+  },
+  "drawing": {
+   "cafe": "Café",
+   "garden": "Tuin",
+   "salon": "Haar en beauty",
+   "shop": "Winkel",
+   "workshop": "Werkplaats en reparatie",
+   "wellness": "Sport en welzijn",
+   "event": "Evenement",
+   "office": "Kantoor en diensten",
+   "plain": "Eenvoudig"
+  },
+  "color": {
+   "terracotta": "Terracotta",
+   "green": "Groen",
+   "violet": "Violet",
+   "teal": "Petrolblauw",
+   "blue": "Blauw",
+   "rose": "Roze",
+   "ochre": "Oker",
+   "slate": "Leigrijs"
+  },
+  "hours": {
+   "from": "Van",
+   "to": "Tot",
+   "addBreak": "Tweede tijd toevoegen",
+   "copyToAll": "Kopiëren naar alle dagen",
+   "zone": "Tijdzone: {zone}",
+   "change": "Wijzigen"
+  },
+  "preview": "Voorbeeld van de pagina {name}",
+  "leave": {
+   "title": "Weggaan zonder op te slaan?",
+   "stay": "Verder bewerken",
+   "go": "Weggaan"
+  },
+  "error": {
+   "nameMissing": "Vul de naam van de pagina in.",
+   "labelMissing": "Vul de tekst op de knop in.",
+   "tooLong": "Gebruik hoogstens {max} tekens.",
+   "phone": "Dit telefoonnummer lijkt niet te kloppen.",
+   "email": "Dit e-mailadres lijkt niet te kloppen.",
+   "hours": "Controleer de tijden: twee tijden op één dag mogen niet overlappen.",
+   "photoType": "We kunnen dit bestand niet lezen. Kies een JPG, PNG of WebP.",
+   "photoSize": "Dit bestand is te groot. De limiet is 12 MB.",
+   "photoLimit": "Dat zijn veel afbeeldingen op één dag. Probeer het morgen opnieuw.",
+   "changedElsewhere": "Iemand anders heeft deze pagina net gewijzigd. Laad de pagina opnieuw om de nieuwe versie te zien. Jouw wijzigingen zijn nog niet opgeslagen.",
+   "failed": "Het is niet opgeslagen. Probeer het opnieuw."
+  },
+  "form": {
+   "name": "Naam",
+   "contact": "Telefoon of e-mail",
+   "message": "Bericht",
+   "date": "Gewenste datum",
+   "always": "Wordt altijd gevraagd",
+   "sendTo": "Aanvragen sturen naar",
+   "confirm": "We hebben een link gestuurd naar {email}. Tot die is geopend, gaan aanvragen naar je eigen adres.",
+   "crm": "Ook naar een CRM sturen"
+  }
+ },
+ "pl": {
+  "kind": {
+   "question": "Co ma otwierać kod?",
+   "website": "Moja strona internetowa",
+   "websiteHint": "Dowolny link, który już masz",
+   "page": "Strona, którą zrobimy dla Ciebie",
+   "pageHint": "Bez własnej witryny. W cenie każdego stałego kodu.",
+   "other": "Wi-Fi, kontakt, wydarzenie i inne"
+  },
+  "afterPaying": "Przyciski, godziny otwarcia i własne zdjęcie dodasz po zapłacie.",
+  "fillIn": "Uzupełnij stronę",
+  "switch": {
+   "toPage": "Otwieraj stronę, którą zrobimy",
+   "title": "Otwierać stronę zamiast linku?",
+   "text": "Wydrukowany kod się nie zmieni. Zachowamy link, więc możesz do niego wrócić w każdej chwili.",
+   "confirm": "Utwórz stronę",
+   "toLink": "Otwieraj link zamiast strony"
+  },
+  "same": "Wydrukowany kod się nie zmieni.",
+  "title": "Twoja strona",
+  "liveAt": "Działa pod adresem {url}",
+  "view": "Podgląd",
+  "save": "Zapisz zmiany",
+  "saved": "Zapisano. Strona już to pokazuje.",
+  "done": "Gotowe",
+  "row": {
+   "look": "Obraz i kolor",
+   "lookSummary": "{drawing}, {color}",
+   "text": "Nazwa i tekst",
+   "button": "Główny przycisk",
+   "contact": "Telefon, e-mail i mapa",
+   "form": "Formularz kontaktowy",
+   "book": "Przycisk rezerwacji",
+   "hours": "Godziny otwarcia",
+   "note": "Dodatkowy tekst",
+   "buttons": {
+    "one": "{count} przycisk",
+    "few": "{count} przyciski",
+    "many": "{count} przycisków",
+    "other": "{count} przycisku"
+   },
+   "fields": {
+    "one": "{count} pole",
+    "few": "{count} pola",
+    "many": "{count} pól",
+    "other": "{count} pola"
+   },
+   "off": "Wyłączone",
+   "empty": "Jeszcze nieuzupełnione"
+  },
+  "inPlans": "Formularz kontaktowy i przycisk rezerwacji są w planach Business i Agency.",
+  "field": {
+   "name": "Nazwa",
+   "text": "Krótki tekst",
+   "textHint": "Czym się zajmujesz i gdzie. Jedno lub dwa zdania.",
+   "label": "Tekst na przycisku",
+   "labelExample": "Zobacz menu",
+   "link": "Link",
+   "phone": "Numer telefonu",
+   "email": "Adres e-mail",
+   "address": "Adres do mapy",
+   "note": "Widoczny na dole strony"
+  },
+  "look": {
+   "pick": "Wybierz obraz",
+   "own": "Własne zdjęcie",
+   "ownHint": "JPG, PNG lub WebP, do 12 MB",
+   "color": "Kolor",
+   "logo": "Logo",
+   "logoLetter": "Pierwsza litera nazwy",
+   "logoFile": "Prześlij logo",
+   "remove": "Usuń"
+  },
+  "drawing": {
+   "cafe": "Kawiarnia",
+   "garden": "Ogród",
+   "salon": "Fryzjer i uroda",
+   "shop": "Sklep",
+   "workshop": "Warsztat i naprawy",
+   "wellness": "Sport i zdrowie",
+   "event": "Wydarzenie",
+   "office": "Biuro i usługi",
+   "plain": "Proste"
+  },
+  "color": {
+   "terracotta": "Terakota",
+   "green": "Zielony",
+   "violet": "Fioletowy",
+   "teal": "Morski",
+   "blue": "Niebieski",
+   "rose": "Różany",
+   "ochre": "Ochra",
+   "slate": "Grafitowy"
+  },
+  "hours": {
+   "from": "Od",
+   "to": "Do",
+   "addBreak": "Dodaj drugi przedział",
+   "copyToAll": "Skopiuj na wszystkie dni",
+   "zone": "Strefa czasowa: {zone}",
+   "change": "Zmień"
+  },
+  "preview": "Podgląd strony {name}",
+  "leave": {
+   "title": "Wyjść bez zapisywania?",
+   "stay": "Edytuj dalej",
+   "go": "Wyjdź"
+  },
+  "error": {
+   "nameMissing": "Podaj nazwę strony.",
+   "labelMissing": "Podaj tekst na przycisku.",
+   "tooLong": "Najwyżej {max} znaków.",
+   "phone": "Ten numer telefonu wygląda na błędny.",
+   "email": "Ten adres e-mail wygląda na błędny.",
+   "hours": "Sprawdź godziny: dwa przedziały jednego dnia nie mogą się pokrywać.",
+   "photoType": "Nie możemy odczytać tego pliku. Wybierz JPG, PNG lub WebP.",
+   "photoSize": "Plik jest za duży. Limit to 12 MB.",
+   "photoLimit": "To dużo obrazów jak na jeden dzień. Spróbuj ponownie jutro.",
+   "changedElsewhere": "Ktoś inny właśnie zmienił tę stronę. Wczytaj ją ponownie, aby zobaczyć nową wersję. Twoje zmiany nie są jeszcze zapisane.",
+   "failed": "Nie zapisano. Spróbuj ponownie."
+  },
+  "form": {
+   "name": "Imię i nazwisko",
+   "contact": "Telefon lub e-mail",
+   "message": "Wiadomość",
+   "date": "Preferowana data",
+   "always": "Zawsze w formularzu",
+   "sendTo": "Wysyłaj zgłoszenia na",
+   "confirm": "Link został wysłany na {email}. Do czasu jego otwarcia zgłoszenia trafiają na Twój adres.",
+   "crm": "Wysyłaj też do CRM"
+  }
+ },
+ "uk": {
+  "kind": {
+   "question": "Що має відкривати код?",
+   "website": "Мій сайт",
+   "websiteHint": "Будь-яке посилання, яке у вас є",
+   "page": "Сторінка, яку зробимо ми",
+   "pageHint": "Сайт не потрібен. Входить у кожен постійний код.",
+   "other": "Wi-Fi, контакт, подія та інше"
+  },
+  "afterPaying": "Кнопки, години роботи та своє фото ви додасте після оплати.",
+  "fillIn": "Заповнити сторінку",
+  "switch": {
+   "toPage": "Відкривати сторінку, яку зробимо ми",
+   "title": "Відкривати сторінку замість посилання?",
+   "text": "Надрукований код не зміниться. Ми збережемо посилання, і ви зможете повернутися до нього будь-коли.",
+   "confirm": "Створити сторінку",
+   "toLink": "Відкривати посилання замість сторінки"
+  },
+  "same": "Надрукований код не зміниться.",
+  "title": "Ваша сторінка",
+  "liveAt": "Працює за адресою {url}",
+  "view": "Переглянути",
+  "save": "Зберегти зміни",
+  "saved": "Збережено. Сторінка вже це показує.",
+  "done": "Готово",
+  "row": {
+   "look": "Зображення та колір",
+   "lookSummary": "{drawing}, {color}",
+   "text": "Назва й текст",
+   "button": "Головна кнопка",
+   "contact": "Телефон, пошта й карта",
+   "form": "Форма зв’язку",
+   "book": "Кнопка запису",
+   "hours": "Години роботи",
+   "note": "Додатковий текст",
+   "buttons": {
+    "one": "{count} кнопка",
+    "few": "{count} кнопки",
+    "many": "{count} кнопок",
+    "other": "{count} кнопки"
+   },
+   "fields": {
+    "one": "{count} поле",
+    "few": "{count} поля",
+    "many": "{count} полів",
+    "other": "{count} поля"
+   },
+   "off": "Вимкнено",
+   "empty": "Ще не заповнено"
+  },
+  "inPlans": "Форма зв’язку та кнопка запису входять у Business і Agency.",
+  "field": {
+   "name": "Назва",
+   "text": "Короткий текст",
+   "textHint": "Чим ви займаєтеся і де. Одне або два речення.",
+   "label": "Напис на кнопці",
+   "labelExample": "Переглянути меню",
+   "link": "Посилання",
+   "phone": "Номер телефону",
+   "email": "Адреса пошти",
+   "address": "Адреса для карти",
+   "note": "Показується внизу сторінки"
+  },
+  "look": {
+   "pick": "Виберіть зображення",
+   "own": "Своє фото",
+   "ownHint": "JPG, PNG або WebP, до 12 МБ",
+   "color": "Колір",
+   "logo": "Логотип",
+   "logoLetter": "Перша літера назви",
+   "logoFile": "Завантажити логотип",
+   "remove": "Прибрати"
+  },
+  "drawing": {
+   "cafe": "Кав’ярня",
+   "garden": "Сад",
+   "salon": "Краса й волосся",
+   "shop": "Крамниця",
+   "workshop": "Майстерня й ремонт",
+   "wellness": "Спорт і здоров’я",
+   "event": "Подія",
+   "office": "Офіс і послуги",
+   "plain": "Просте"
+  },
+  "color": {
+   "terracotta": "Теракотовий",
+   "green": "Зелений",
+   "violet": "Фіолетовий",
+   "teal": "Бірюзовий",
+   "blue": "Синій",
+   "rose": "Рожевий",
+   "ochre": "Вохристий",
+   "slate": "Графітовий"
+  },
+  "hours": {
+   "from": "Від",
+   "to": "До",
+   "addBreak": "Додати другий проміжок",
+   "copyToAll": "Скопіювати на всі дні",
+   "zone": "Часовий пояс: {zone}",
+   "change": "Змінити"
+  },
+  "preview": "Попередній перегляд сторінки {name}",
+  "leave": {
+   "title": "Вийти без збереження?",
+   "stay": "Продовжити редагування",
+   "go": "Вийти"
+  },
+  "error": {
+   "nameMissing": "Вкажіть назву сторінки.",
+   "labelMissing": "Вкажіть напис на кнопці.",
+   "tooLong": "Щонайбільше {max} символів.",
+   "phone": "Схоже, номер телефону неправильний.",
+   "email": "Схоже, адреса пошти неправильна.",
+   "hours": "Перевірте години: два проміжки одного дня не мають перетинатися.",
+   "photoType": "Не вдається прочитати цей файл. Виберіть JPG, PNG або WebP.",
+   "photoSize": "Файл завеликий. Найбільше 12 МБ.",
+   "photoLimit": "Забагато зображень за один день. Спробуйте завтра.",
+   "changedElsewhere": "Хтось щойно змінив цю сторінку. Завантажте її ще раз, щоб побачити нову версію. Ваші зміни ще не збережено.",
+   "failed": "Не вдалося зберегти. Спробуйте ще раз."
+  },
+  "form": {
+   "name": "Ім’я",
+   "contact": "Телефон або пошта",
+   "message": "Повідомлення",
+   "date": "Бажана дата",
+   "always": "Питаємо завжди",
+   "sendTo": "Надсилати запити на",
+   "confirm": "Ми надіслали посилання на {email}. Доки його не відкрито, запити надходять на вашу адресу.",
+   "crm": "Надсилати також у CRM"
+  }
+ },
+ "tr": {
+  "kind": {
+   "question": "Kod neyi açsın?",
+   "website": "Web sitem",
+   "websiteHint": "Elinizdeki herhangi bir bağlantı",
+   "page": "Sizin için hazırladığımız bir sayfa",
+   "pageHint": "Web sitesi gerekmez. Her kalıcı koda dahildir.",
+   "other": "Wi-Fi, kişi, etkinlik ve fazlası"
+  },
+  "afterPaying": "Düğmeleri, çalışma saatlerini ve kendi fotoğrafınızı ödemeden sonra eklersiniz.",
+  "fillIn": "Sayfanızı doldurun",
+  "switch": {
+   "toPage": "Bunun yerine hazırladığımız bir sayfayı aç",
+   "title": "Bağlantınız yerine bir sayfa mı açılsın?",
+   "text": "Basılı kod aynı kalır. Bağlantınızı saklarız, istediğiniz zaman geri dönebilirsiniz.",
+   "confirm": "Sayfayı oluştur",
+   "toLink": "Bunun yerine bağlantı aç"
+  },
+  "same": "Basılı kodunuz aynı kalır.",
+  "title": "Sayfanız",
+  "liveAt": "Yayında: {url}",
+  "view": "Görüntüle",
+  "save": "Değişiklikleri kaydet",
+  "saved": "Kaydedildi. Sayfada zaten görünüyor.",
+  "done": "Tamam",
+  "row": {
+   "look": "Resim ve renk",
+   "lookSummary": "{drawing}, {color}",
+   "text": "Ad ve metin",
+   "button": "Ana düğme",
+   "contact": "Arama, e-posta ve harita",
+   "form": "İletişim formu",
+   "book": "Randevu düğmesi",
+   "hours": "Çalışma saatleri",
+   "note": "Ek metin",
+   "buttons": {
+    "one": "{count} düğme",
+    "other": "{count} düğme"
+   },
+   "fields": {
+    "one": "{count} alan",
+    "other": "{count} alan"
+   },
+   "off": "Kapalı",
+   "empty": "Henüz doldurulmadı"
+  },
+  "inPlans": "İletişim formu ve randevu düğmesi Business ve Agency planlarına dahildir.",
+  "field": {
+   "name": "Ad",
+   "text": "Kısa metin",
+   "textHint": "Ne yaptığınız ve nerede olduğunuz. Bir iki cümle.",
+   "label": "Düğmedeki yazı",
+   "labelExample": "Menüyü gör",
+   "link": "Bağlantı",
+   "phone": "Telefon numarası",
+   "email": "E-posta adresi",
+   "address": "Harita için adres",
+   "note": "Sayfanın altında görünür"
+  },
+  "look": {
+   "pick": "Bir resim seçin",
+   "own": "Kendi fotoğrafınız",
+   "ownHint": "JPG, PNG veya WebP, en fazla 12 MB",
+   "color": "Renk",
+   "logo": "Logo",
+   "logoLetter": "Adın ilk harfi",
+   "logoFile": "Logo yükle",
+   "remove": "Kaldır"
+  },
+  "drawing": {
+   "cafe": "Kafe",
+   "garden": "Bahçe",
+   "salon": "Saç ve güzellik",
+   "shop": "Mağaza",
+   "workshop": "Atölye ve tamir",
+   "wellness": "Spor ve sağlık",
+   "event": "Etkinlik",
+   "office": "Ofis ve hizmetler",
+   "plain": "Sade"
+  },
+  "color": {
+   "terracotta": "Kiremit",
+   "green": "Yeşil",
+   "violet": "Mor",
+   "teal": "Petrol mavisi",
+   "blue": "Mavi",
+   "rose": "Gül rengi",
+   "ochre": "Hardal",
+   "slate": "Arduvaz grisi"
+  },
+  "hours": {
+   "from": "Başlangıç",
+   "to": "Bitiş",
+   "addBreak": "İkinci bir saat ekle",
+   "copyToAll": "Tüm günlere kopyala",
+   "zone": "Saat dilimi: {zone}",
+   "change": "Değiştir"
+  },
+  "preview": "Sayfa önizlemesi: {name}",
+  "leave": {
+   "title": "Kaydetmeden çıkılsın mı?",
+   "stay": "Düzenlemeye devam et",
+   "go": "Çık"
+  },
+  "error": {
+   "nameMissing": "Sayfanın adını yazın.",
+   "labelMissing": "Düğmedeki yazıyı girin.",
+   "tooLong": "En fazla {max} karakter kullanın.",
+   "phone": "Bu telefon numarası doğru görünmüyor.",
+   "email": "Bu e-posta adresi doğru görünmüyor.",
+   "hours": "Saatleri kontrol edin: aynı gündeki iki saat aralığı çakışmamalı.",
+   "photoType": "Bu dosyayı okuyamıyoruz. Lütfen JPG, PNG veya WebP seçin.",
+   "photoSize": "Bu dosya çok büyük. Sınır 12 MB.",
+   "photoLimit": "Bir gün için çok fazla resim. Lütfen yarın tekrar deneyin.",
+   "changedElsewhere": "Bu sayfayı az önce başka biri değiştirdi. Yeni sürümü görmek için sayfayı yeniden yükleyin. Değişiklikleriniz henüz kaydedilmedi.",
+   "failed": "Kaydedilemedi. Lütfen tekrar deneyin."
+  },
+  "form": {
+   "name": "Ad",
+   "contact": "Telefon veya e-posta",
+   "message": "Mesaj",
+   "date": "Tercih edilen tarih",
+   "always": "Her zaman sorulur",
+   "sendTo": "Taleplerin gönderileceği adres",
+   "confirm": "{email} adresine bir bağlantı gönderdik. Açılana kadar talepler kendi adresinize gelir.",
+   "crm": "CRM’e de gönder"
+  }
+ }
+}
