@@ -4,6 +4,12 @@
 sign in by email link → change the link → archive → refund. CI runs it on every PR (`.github/workflows/e2e.yml`)
 against a local Supabase (`supabase start`, applies `supabase/migrations`) and `fake-stripe.mjs`, then Lighthouse.
 
+Which tests a pull request runs is decided by `scripts/e2e-scope.mjs` (founder's decision, 28 Dec 2026): a
+change that only touches the look of pages runs the tests of those pages plus a baseline (accessibility, links,
+languages, long text, footer, consent). Payment, sign-in, redirects, data, dependencies, test tooling, a path the
+script does not know, more than 25 changed files, the label `full-e2e`, and every push to `main` run everything.
+When a new spec covers a page, add it to the script's `AREAS` so short runs include it.
+
 Run locally (needs Docker):
 
 ```sh

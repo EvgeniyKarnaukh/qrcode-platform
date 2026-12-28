@@ -134,7 +134,10 @@ Worker (`workers/scans`), Vercel for the site and crons.
   code, no `package-lock.json`. New env vars go in the report under "Needs from Yevhen".
 - `pnpm check` (typecheck incl. both workers, lint, unit tests) and `pnpm build` must pass. CI also
   runs e2e and Lighthouse mobile ≥ 0.95 on 5 pages. **Never lower a threshold, skip, or delete a
-  test to get green.**
+  test to get green.** A pull request that only changes the look of pages (drawings, texts, spacing)
+  runs a short e2e set: the tests of those pages plus a baseline; anything touching payment, sign-in,
+  redirects, data, dependencies or test tooling, any large update, and every push to `main` run the
+  full suite (`scripts/e2e-scope.mjs`, founder's decision 28 Dec 2026). The label `full-e2e` forces it.
 - Claims on the site must be provable: no "No. 1", no invented numbers or reviews.
 
 ## 5. Definition of done (Claude checks every point)
