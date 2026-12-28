@@ -1,5 +1,6 @@
 import "server-only";
 import { createHash } from "node:crypto";
+import { getPage } from "@/modules/pages/server";
 import { hostedContentFor } from "@/modules/codes";
 import { getCodeBySlug, type Code } from "@/modules/codes/server";
 import { optionalEnv, serviceSupabase } from "@/modules/core/server";
@@ -85,7 +86,7 @@ export async function submitReport(input: ReportInput & { ip: string | null }): 
   // details: check just a contact's website, never send the rest anywhere.
   const hosted = code.contentType === "url" ? null : hostedContentFor(code.contentType, code.destination);
   const checkUrl =
-    code.contentType === "url" ? code.destination : hosted?.type === "vcard" && hosted.website ? hosted.website : null;
+    code.contentType === "page" ? (await getPage(code.id).catch(() => null))?.button?.url ?? null : code.contentType === "url" ? code.destination : hosted?.type === "vcard" && hosted.website ? hosted.website : null;
   if (checkUrl && (code.status === "active" || code.status === "archived")) {
     const verdict = await checkDestination(checkUrl, "report", code.id);
     checkText = verdict.verdict === "unsafe" ? `UNSAFE (${verdict.threats.join(", ")})` : verdict.verdict;

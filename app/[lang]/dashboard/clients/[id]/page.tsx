@@ -38,7 +38,7 @@ async function ClientContent({ params }: { params: PageProps<"/[lang]/dashboard/
   const [{ id }, user, locale, t, to, chrome, w] = await Promise.all([params, getCurrentUser(), getLocale(), getMessages(copy), getHref(), getMessages(chromeCopy), getMessages(workspaceCopy)]);
   if (!user) redirect(`${to("/login")}?next=${encodeURIComponent(to(`/dashboard/clients/${id}`))}`);
   const account = await getAccountContext(user.id, user.email);
-  const result = await readClientReport(account, id);
+  const result = await readClientReport(account, id, locale);
   if (result.state === "forbidden" || result.state === "missing") notFound();
   if (result.state === "plan") return <><h1 className={accountHeading}>{t.clients}</h1><p data-testid="clients-plan-note">{t.clientNote} <Link href={to("/pricing")} className="underline">{t.plans}</Link></p></>;
   const { client, rows, included } = result;

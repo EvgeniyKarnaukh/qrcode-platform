@@ -31,6 +31,7 @@ export {
   getCodeForModeration,
   listCodesForAdmin,
   listWorkingLinkCodes,
+  listWorkingPageIds,
   pauseCodeForAbuse,
   restorePausedCode,
 } from "./server/moderation.ts";

@@ -1,5 +1,6 @@
 "use server";
 
+import { getPage } from "@/modules/pages/server";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { getCodeForModeration } from "@/modules/codes/server";
@@ -59,7 +60,8 @@ export async function checkLinkNowAction(form: FormData) {
   const codeId = String(form.get("codeId") ?? "");
   if (!UUID.test(codeId)) back("/admin/codes", "failed");
   const code = await getCodeForModeration(codeId);
-  if (!code?.destination) back(`/admin/codes/${codeId}`, "failed");
-  await checkDestination(code.destination, "recheck", code.id);
+  const destination = code?.contentType === "page" ? (await getPage(code.id)).button?.url : code?.destination;
+  if (!code || !destination) back(`/admin/codes/${codeId}`, "failed");
+  await checkDestination(destination, "recheck", code.id);
   back(`/admin/codes/${codeId}`, "checked");
 }

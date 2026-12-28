@@ -1,0 +1,35 @@
+# ADR 0018: A page behind a permanent code
+
+Status: accepted · 2026-12-28 (founder's approved C-37–44 plan)
+
+## Context
+Customers may not have a website. They need a small, fast page, edited without changing
+the printed short link. The page itself is included with every permanent code. Requests,
+booking and connections will be Business and Agency tools.
+
+## Decision
+- Add `page` to the redirect record's existing content types. The resolution rules (ADR
+  0003) are unchanged; an active or archived page opens as content. The old destination is
+  retained but unused, so a later editor can switch the code back to the link.
+- The public JSON document in `code_pages` belongs to the code, not to the account that
+  made it. Private `page_settings` belongs to the originating account; future form and
+  booking readers must verify it is still the owner. Deleting the account leaves the
+  page and code intact, but removes private settings and clears the author reference.
+- RLS is enabled, with no grants to the browser or anonymous roles. Only the server
+  reads public content for an already-resolved code. The later editor must check
+  permissions and screen every saved HTTPS button URL; code changes go through codes
+  and edge sync as in ADR 0006.
+- One pure renderer uses approved artwork, escaped text, localized interface words and
+  server-side opening hours. No cookie, script, advertising or third-party assets.
+  Missing rows use the code name and default art. A database outage is 503 (retry),
+  never a false 404/410. An entitlement timeout does not stop the page.
+- Link checks include working pages' main button, not any retained code destination.
+  The original abuse block rules remain unchanged.
+- The editor, uploads, forms and booking are deliberately not exposed in C-38. A plan
+  ending will never turn off the public page, only its optional tools.
+
+## Consequences
+Deploy the new redirect Worker after merging C-38 and before merging C-39. Old Workers
+fall back to the app for the new record, so a page still opens but the scan is not counted.
+Apply the migration to staging before merging; after page codes exist, a rollback must
+preserve the schema and the page route (ADR 0003).

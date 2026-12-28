@@ -12,7 +12,7 @@ function compare(base: unknown, translated: unknown, path: string, locale: Local
     assert.equal(typeof translated, "string", path);
     const placeholders = (s: string) => (s.match(/\{\w+\}/g) ?? []).sort();
     assert.deepEqual(placeholders(translated as string), placeholders(base), path);
-    if (path.endsWith(".kind") || path.endsWith(".group")) assert.equal(translated, base, path);
+    if ((path.endsWith(".kind") && !path.startsWith("page.")) || path.endsWith(".group")) assert.equal(translated, base, path);
     return;
   }
   if (base === null || typeof base !== "object") {

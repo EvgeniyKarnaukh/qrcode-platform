@@ -1,4 +1,5 @@
 import "server-only";
+import pageMessages from "@/messages/page";
 import { inflateSync } from "node:zlib";
 import { listCodesForOwner, listCodesInBatch, shortLinkPartsFor, type Code } from "@/modules/codes/server";
 import { createMatrix, DEFAULT_COLORS, matrixToSvg, QUIET_ZONE, type QrMatrix } from "@/modules/qr-render";
@@ -39,16 +40,17 @@ export async function codesZip(
   batchId: string | null,
   siteOrigin: string,
   report: ReportWriter | null,
+  pageKind = pageMessages.en.kind,
 ): Promise<Generator<Uint8Array, void> | null> {
   const codes = batchId ? await listCodesInBatch(ownerId, batchId) : (await listCodesForOwner(ownerId)).reverse();
   if (codes.length === 0) return null;
-  return zipParts(zipEntries(codes, siteOrigin, report));
+  return zipParts(zipEntries(codes, siteOrigin, report, pageKind));
 }
 
 /** The PDF report alone, for one bulk create. */
-export async function batchReport(ownerId: string, batchId: string, siteOrigin: string, report: ReportWriter): Promise<Uint8Array | null> {
+export async function batchReport(ownerId: string, batchId: string, siteOrigin: string, report: ReportWriter, pageKind = pageMessages.en.kind): Promise<Uint8Array | null> {
   const codes = await listCodesInBatch(ownerId, batchId);
-  return codes.length === 0 ? null : reportPdf(codes.map((code, i) => exportItem(code, i, siteOrigin)), report);
+  return codes.length === 0 ? null : reportPdf(codes.map((code, i) => exportItem(code, i, siteOrigin)), report, pageKind);
 }
 
 function exportItem(code: Code, index: number, siteOrigin: string): ExportItem {
@@ -57,7 +59,7 @@ function exportItem(code: Code, index: number, siteOrigin: string): ExportItem {
   return { code, position: index + 1, link, matrix: createMatrix(qrText, "Q") };
 }
 
-function* zipEntries(codes: Code[], siteOrigin: string, report: ReportWriter | null): Generator<ZipEntry, void> {
+function* zipEntries(codes: Code[], siteOrigin: string, report: ReportWriter | null, pageKind: string): Generator<ZipEntry, void> {
   const encoder = new TextEncoder();
   const items: ExportItem[] = [];
   const rows = [];
@@ -68,16 +70,16 @@ function* zipEntries(codes: Code[], siteOrigin: string, report: ReportWriter | n
     const png = `png/${name}.png`;
     yield { name: svg, data: encoder.encode(matrixToSvg(item.matrix, DEFAULT_COLORS)) };
     yield { name: png, data: codePng(item.matrix.modules, QUIET_ZONE, DEFAULT_COLORS.foreground, DEFAULT_COLORS.background) };
-    rows.push({ position: item.position, name: code.name, shortLink: item.link, destination: code.destination, svg, png });
+    rows.push({ position: item.position, name: code.contentType === "page" ? code.name ?? code.slug : code.name, shortLink: item.link, destination: code.contentType === "page" ? pageKind : code.destination, svg, png });
     if (report) items.push(item);
   }
   yield { name: "codes.csv", data: encoder.encode(exportCsv(rows)) };
-  if (report) yield { name: "report.pdf", data: reportPdf(items, report) };
+  if (report) yield { name: "report.pdf", data: reportPdf(items, report, pageKind) };
 }
 
 const isWorking = (code: Code) => code.status === "active" || code.status === "archived";
 
-function reportPdf(items: ExportItem[], report: ReportWriter): Uint8Array {
+function reportPdf(items: ExportItem[], report: ReportWriter, pageKind: string): Uint8Array {
   const texts = report({
     total: items.length,
     working: items.filter((item) => isWorking(item.code)).length,
@@ -87,9 +89,9 @@ function reportPdf(items: ExportItem[], report: ReportWriter): Uint8Array {
   const rows = items.map(
     ({ code, position, link, matrix }): ReportCode => ({
       position,
-      name: code.name,
+      name: code.contentType === "page" ? code.name ?? code.slug : code.name,
       shortLink: link,
-      destination: code.contentType === "url" ? code.destination : null,
+      destination: code.contentType === "page" ? pageKind : code.contentType === "url" ? code.destination : null,
       working: isWorking(code),
       modules: matrix.modules,
     }),

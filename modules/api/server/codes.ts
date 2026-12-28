@@ -42,9 +42,9 @@ export function serializeCode(code: Code) {
     id: code.id,
     object: "code",
     short_link: shortLinkFor(siteOrigin(), code),
-    name: code.name,
+    name: code.contentType === "page" ? code.name ?? code.slug : code.name,
     type: code.contentType,
-    destination: code.destination,
+    destination: code.contentType === "page" ? null : code.destination,
     status: STATUS[code.status] ?? code.status,
     working: code.status === "active" || code.status === "archived",
     client_id: code.clientId,
@@ -186,7 +186,7 @@ export async function updateCode(caller: ApiCaller, id: string, request: Request
   let latest: Code | null;
   if (change.destination !== undefined || change.name !== undefined) {
     if (existing.contentType !== "url" && change.destination !== undefined) return apiError("invalid_request", caller);
-    let destination = existing.destination ?? "";
+    let destination = existing.destination;
     if (change.destination !== undefined) {
       const issue = getDestinationIssue(change.destination);
       if (issue) return apiError("invalid_request", caller, { problems: [{ field: "destination", issue }] });

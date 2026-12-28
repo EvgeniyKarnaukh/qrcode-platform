@@ -10,6 +10,9 @@ import { getEntitlements } from "@/modules/entitlements/server";
 import { localeFromAcceptLanguage } from "@/modules/i18n";
 import { LINK_HOST_HEADER, opensOnHost, resolveRedirect, scanPage } from "@/modules/redirect";
 import { publishLinkHost } from "@/modules/redirect/server";
+import { parsePage, renderPage } from "@/modules/pages";
+import { getPage } from "@/modules/pages/server";
+import pageMessages from "@/messages/page";
 import hostedMessages from "@/messages/hosted";
 import scanPages from "@/messages/scan-pages/all";
 import { hostedPage, vcardFile } from "./hosted";
@@ -63,6 +66,24 @@ export async function GET(request: Request, { params }: RouteContext<"/qr/[slug]
     case "content": {
       // Paid non-link codes (ADR 0012). The Worker already counted this scan before passing
       // it here, so this route never counts content scans (no double counts).
+      if (decision.record.contentType === "page" && code) {
+        try {
+          const [content, messages, branded] = await Promise.all([
+            // A slow or failed read never turns the code off (ADR 0003, README rule 1): show the name on the plain drawing.
+            withPageDeadline(getPage(code.id, code.name ?? code.slug)).catch(() => parsePage(null, code.name ?? code.slug)),
+            pageMessages.load(lang),
+            showsOurName(code.ownerId),
+          ]);
+          const origin = "https://lifetimeqrcode.com";
+          const { html } = renderPage({ content, messages, lang, slug, now: new Date(), origin, branded, form: null, booking: null });
+          return new Response(html, { headers: {
+            "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex",
+            "Content-Security-Policy": `default-src 'none'; style-src 'unsafe-inline'; script-src 'none'; img-src ${origin}; connect-src ${origin}; form-action ${origin}; base-uri 'none'; frame-ancestors 'none'`,
+          } });
+        } catch {
+          return scanPage(503, lang, t.tryAgain, { "Retry-After": "5" });
+        }
+      }
       const content = hostedContentFor(decision.record.contentType, decision.record.destination);
       if (!content) return scanPage(410, lang, t.notSetUp);
       if (content.type === "whatsapp" || content.type === "location") {
@@ -110,4 +131,13 @@ async function countScan(request: Request, codeId: string, analytics: boolean) {
     now: new Date(),
   });
   if (event) await recordScans([{ id: `app-${randomUUID()}`, ...event }]);
+}
+
+async function withPageDeadline<T>(promise: Promise<T>): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    return await Promise.race([promise, new Promise<never>((_, reject) => {
+      timer = setTimeout(() => reject(new Error("Page read timed out")), 1500);
+    })]);
+  } finally { clearTimeout(timer); }
 }

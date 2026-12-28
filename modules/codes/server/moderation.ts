@@ -95,6 +95,16 @@ export async function listWorkingLinkCodes(afterId: string | null, limit: number
   return (data ?? []).map(fromRow);
 }
 
+/** Working page IDs for the pages module; the retained destination is deliberately not selected. */
+export async function listWorkingPageIds(afterId: string | null, limit: number): Promise<string[]> {
+  let q = serviceSupabase().from("codes").select("id")
+    .in("status", ["active", "archived"]).eq("content_type", "page").order("id").limit(limit);
+  if (afterId) q = q.gt("id", afterId);
+  const { data, error } = await q.returns<{ id: string }[]>();
+  if (error) throw new Error("Page codes unavailable");
+  return (data ?? []).map(row => row.id);
+}
+
 /** Counts by status for the admin overview. */
 export async function countCodesByStatus(): Promise<Record<Code["status"], number>> {
   const statuses: Code["status"][] = ["active", "archived", "blocked", "refunded", "disputed", "pending_payment"];

@@ -1,3 +1,4 @@
+import pageMessages from "@/messages/page";
 import { seoMetadata } from "@/app/_lib/seo";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -76,7 +77,7 @@ async function Result({ searchParams }: { searchParams: PageProps<"/[lang]/creat
     title={c.ready}
     lead={<p>{code.contentType === "url" ? formatParts(c.opens, {
       destination: <span key="destination" className="font-medium text-ink">{code.destination?.replace(/^https:\/\//i, "")}</span>,
-    }) : t.opensContent}</p>}
+    }) : code.contentType === "page" ? (await getMessages(pageMessages)).kind : t.opensContent}</p>}
     note={<>
       {!signedInAsBuyer && <p>{formatParts(c.findUnder, { email: <strong key="email" className="text-ink">{email}</strong> })}</p>}
       <p className="mt-2">{t.short}</p>
