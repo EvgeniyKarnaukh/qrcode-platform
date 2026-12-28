@@ -5,6 +5,8 @@ import { localDb, uniqueEmail } from "./helpers";
 export async function captureC27(page: Page, name: string) {
   await page.evaluate(() => document.fonts.ready.then(() => undefined));
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  // Next streams the <title> after the page body, so axe could run before it arrives. A page without a title still fails here.
+  await expect(page).toHaveTitle(/\S/);
   expect((await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa","wcag22aa"]).analyze()).violations,name).toEqual([]);
   await test.info().attach(name,{body:await page.screenshot({fullPage:true,animations:"disabled"}),contentType:"image/png"});
 }
