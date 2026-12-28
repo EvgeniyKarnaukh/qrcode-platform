@@ -63,7 +63,6 @@ const de = {
       fullExport: "Vollständiger Export der Scan-Daten",
       clientReports: "Fertige Scan-Berichte für Ihre Kunden",
       customDomain: "Ihre eigene Domain auf Ihren Codes",
-      whiteLabel: "White-Label-Domain",
       comingSoon: "{feature} — demnächst",
       coming2027: "{feature} — kommt 2027",
     },

@@ -63,7 +63,6 @@ const pt = {
       fullExport: "Exportação completa dos dados de leituras",
       clientReports: "Relatórios de leituras prontos para clientes",
       customDomain: "O seu próprio domínio nos seus códigos",
-      whiteLabel: "Domínio de marca branca",
       comingSoon: "{feature} — em breve",
       coming2027: "{feature} — em 2027",
     },

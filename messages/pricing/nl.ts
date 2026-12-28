@@ -63,7 +63,6 @@ const nl = {
       fullExport: "Volledige export van scangegevens",
       clientReports: "Scanrapporten die klaar zijn voor klanten",
       customDomain: "Je eigen domein op je codes",
-      whiteLabel: "White-labeldomein",
       comingSoon: "{feature} — binnenkort",
       coming2027: "{feature} — komt in 2027",
     },

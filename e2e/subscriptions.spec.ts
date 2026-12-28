@@ -106,10 +106,11 @@ test("plan presentation uses entitlement limits and honest availability", () => 
     expect(features).toContainEqual({ key: "stats", text: en.subs.features.stats });
     expect(features).toContainEqual({ key: "fullExport", text: en.subs.features.fullExport });
     expect(features).toContainEqual({ key: "customDomain", text: "Your own domain on your codes — Coming in 2027", coming: true });
+    // The page lists only what a buyer gets today.
+    expect(liveFeatures.filter(row => row.coming)).toEqual([]);
     if (plan === "agency") {
       expect(features).toContainEqual({ key: "api", text: `${new Intl.NumberFormat("en").format(limits.apiRequestsPerDay)} API requests per day` });
       expect(features).toContainEqual({ key: "clients", text: `Up to ${limits.clientWorkspaces} client workspaces` });
-      expect(features).toContainEqual({ key: "whiteLabel", text: "White-label domain — Coming in 2027", coming: true });
     }
   }
   expect(subscriptionDateKey("active", false)).toBe("renews");

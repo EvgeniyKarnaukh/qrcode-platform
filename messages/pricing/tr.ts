@@ -63,7 +63,6 @@ const tr = {
       fullExport: "Tarama verilerinin tam dışa aktarımı",
       clientReports: "Müşteriye hazır tarama raporları",
       customDomain: "Kodlarınızda kendi alan adınız",
-      whiteLabel: "White-label alan adı",
       comingSoon: "{feature} — yakında",
       coming2027: "{feature} — 2027’de geliyor",
     },

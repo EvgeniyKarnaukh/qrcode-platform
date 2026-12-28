@@ -32,7 +32,7 @@ export function planFeatures(plan: SubscriptionPlan, locale: Locale, t: PricingM
   const rows: PlanFeature[] = [];
   if (limits.includedCodesPerMonth > 0) rows.push({ key: "included", text: plural(locale, limits.includedCodesPerMonth, f.included) });
   rows.push({ key: "bulk", text: f.bulk });
-  const in2027 = (key: "customDomain" | "whiteLabel") => rows.push({ key, text: format(f.coming2027, { feature: f[key] }), coming: true });
+  const in2027 = (key: "customDomain") => rows.push({ key, text: format(f.coming2027, { feature: f[key] }), coming: true });
   if (features.includes("api") && limits.apiRequestsPerDay > 0) {
     rows.push({ key: "api", text: format(f.api, { count: formatNumber(locale, limits.apiRequestsPerDay) }) });
   }
@@ -46,7 +46,6 @@ export function planFeatures(plan: SubscriptionPlan, locale: Locale, t: PricingM
     if (live.customDomain) rows.push({ key: "customDomain", text: f.customDomain });
     else in2027("customDomain");
   }
-  if (features.includes("white_label")) in2027("whiteLabel");
   return rows;
 }
 
