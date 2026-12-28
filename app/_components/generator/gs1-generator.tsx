@@ -138,7 +138,7 @@ export function Gs1Generator({
       </div>
 
       <div className="mx-auto flex w-full max-w-[460px] min-w-0 flex-col items-center gap-4">
-        <Turtle className="max-w-[400px]" assembleKey={ready ? "gs1" : null}>
+        <Turtle className="max-w-[400px]" framed={Boolean(style.frame)} assembleKey={ready ? "gs1" : null}>
           <StyledPicture
             matrix={matrix ?? EXAMPLE}
             style={style}

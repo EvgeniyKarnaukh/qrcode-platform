@@ -115,7 +115,7 @@ export function FreeGenerator({
       <div className="mx-auto flex w-full min-w-0 flex-col items-center gap-3 lg:col-start-2 lg:row-start-1 lg:row-span-3">
         {/* The tortoise is drawn in percent of its parent, so the parent carries the width. */}
         <div className="w-full max-w-[300px] pt-2 lg:max-w-[400px] lg:pt-0">
-          <Turtle assembleKey={ready ? kind : null}>
+          <Turtle assembleKey={ready ? kind : null} framed={Boolean(style.frame)}>
             {/* Inline only this constant: whatever holds a visitor's text or logo stays an <img>, where nothing can run. */}
             {!ready && style === DEFAULT_STYLE
               ? <div role="img" aria-label={m.preview.exampleCode} dangerouslySetInnerHTML={{ __html: EXAMPLE_SVG }}

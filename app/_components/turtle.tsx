@@ -9,7 +9,8 @@ import type { ReactNode } from "react";
 
 type Mood = "calm" | "happy";
 
-/* No padding inside the shell: every picture brings its own quiet zone (4 modules). */
+/* No padding inside the shell: every picture brings its own quiet zone (4 modules). Only a code with
+   a text frame needs room, because its coloured corners would be cut by the round shell. */
 
 /** 8 × 8 squares cover the code and leave one by one: the shell assembles. */
 const TILES = Array.from({ length: 64 }, (_, index) => index);
@@ -28,6 +29,7 @@ export function Turtle({
   children,
   mood = "calm",
   assembleKey,
+  framed = false,
   className = "",
 }: {
   /** The code on the shell. */
@@ -35,6 +37,8 @@ export function Turtle({
   mood?: Mood;
   /** Set when a code has just been made; a new value plays the assembly again. */
   assembleKey?: string | number | null;
+  /** The code has a text frame: keep it whole, clear of the round corners. */
+  framed?: boolean;
   className?: string;
 }) {
   const happy = mood === "happy";
@@ -49,7 +53,7 @@ export function Turtle({
         <svg viewBox="0 0 32 34" aria-hidden="true" className="absolute top-[98.5%] left-1/2 w-[12%] -translate-x-1/2">
           <path d="M4 0h24L16 28z" fill="var(--color-aqua)" stroke="var(--color-aqua)" strokeWidth="6" strokeLinejoin="round" />
         </svg>
-        <div className="relative overflow-hidden rounded-[32px] border-[6px] border-ink bg-white sm:rounded-[36px] sm:border-[7px]">
+        <div data-testid="turtle-shell" className={`relative overflow-hidden rounded-[32px] border-[6px] border-ink bg-white sm:rounded-[36px] sm:border-[7px] ${framed ? "p-3" : ""}`}>
           {children}
           {assembleKey !== undefined && assembleKey !== null ? (
             <div key={assembleKey} aria-hidden="true" className="turtle-tiles pointer-events-none absolute inset-0 grid grid-cols-8">
