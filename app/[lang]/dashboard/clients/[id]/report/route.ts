@@ -11,7 +11,7 @@ export async function GET(_request: Request, ctx: RouteContext<"/[lang]/dashboar
   const locale = isLocale(lang) ? lang : DEFAULT_LOCALE;
   const [user, t, w] = await Promise.all([getCurrentUser(), copy.load(locale), workspaceCopy.load(locale)]);
   if (!user) return new Response(w.errors.signedOut, { status: 401 });
-  const result = await readClientReport(await getAccountContext(user.id, user.email), id);
+  const result = await readClientReport(await getAccountContext(user.id, user.email), id, locale);
   if (result.state === "missing") return new Response(w.errors.notFound, { status: 404 });
   if (result.state !== "ok" || !result.included) return new Response(t.reportUnavailable, { status: 403 });
   return new Response(clientReportCsv(result.rows), { headers: {

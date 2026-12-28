@@ -1,4 +1,5 @@
 import "server-only";
+import pageMessages from "@/messages/page";
 import { getUserEmails } from "@/modules/auth/server";
 import { serviceSupabase } from "@/modules/core/server";
 import { applyFunding, stoppedFunding } from "@/modules/billing/server";
@@ -68,7 +69,7 @@ export async function pauseCode(input: {
       fill("adminPausedSubject", { slug: paused.code.slug }),
       fill("adminPausedBody", {
         slug: paused.code.slug,
-        destination: paused.code.destination ?? "",
+        destination: paused.code.contentType === "page" ? pageMessages.en.kind : paused.code.destination ?? "",
         threats: (input.threats ?? []).join(", "),
         owner: owner ?? "unknown",
         adminUrl: `${siteOrigin()}/admin/codes/${paused.code.id}`,

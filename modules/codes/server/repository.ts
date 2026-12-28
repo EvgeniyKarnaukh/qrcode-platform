@@ -342,7 +342,7 @@ type OwnerChange =
   | { style: object | null }
   | { analytics_enabled: boolean }
   /** Link, name and archive state at once (public API PATCH, ADR 0011). */
-  | { destination: string; name: string | null; status: "active" | "archived" }
+  | { destination: string | null; name: string | null; status: "active" | "archived" }
   /** Agency client label (ADR 0010); the caller checks the client belongs to the account. */
   | { client_id: string | null }
   /** Address in the picture (ADR 0015); the caller checks the domain belongs to the account. */

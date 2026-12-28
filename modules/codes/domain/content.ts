@@ -170,7 +170,7 @@ function parseHosted(contentType: ContentType, destination: string | null): Host
   }
 }
 
-/** Content types a paid dynamic code can have besides a plain link. */
+/** Destination-backed hosted types (ADR 0012). A page uses its own content store (ADR 0018). */
 export const HOSTED_TYPES = ["text", "wifi", "vcard", "email", "phone", "sms", "whatsapp", "location"] as const;
 export type HostedType = (typeof HOSTED_TYPES)[number];
 export const isHostedType = (value: unknown): value is HostedType =>

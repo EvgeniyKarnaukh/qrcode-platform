@@ -1,3 +1,4 @@
+import pageMessages from "@/messages/page";
 import { seoMetadata } from "@/app/_lib/seo";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -71,6 +72,7 @@ async function Codes({ searchParams }: { searchParams: Promise<Record<string, st
     listAccountsForUser(user.id, user.email), listClients(account, { includeArchived: true }), listOpenTransfers(account),
     creditBalance(account.accountId), getMessages(packsMessages),
   ]);
+  const pageKind = (await getMessages(pageMessages)).kind;
   const clients = clientResult.ok ? clientResult.clients : [];
   const clientsIncluded = clientResult.ok && clientResult.included;
   const codes = clientFilter ? allCodes.filter(c => c.clientId === clientFilter) : allCodes;
@@ -94,7 +96,7 @@ async function Codes({ searchParams }: { searchParams: Promise<Record<string, st
     const { qrText } = shortLinkPartsFor(origin, c);
     const hosted = c.contentType === "url" ? null : hostedContentFor(c.contentType, c.destination);
     const content = hosted ? inputFromHosted(hosted) : null;
-    const destination = content ? `${generator.kinds[content.kind]}: ${content.summary}` : c.destination?.replace(/^https:\/\//, "");
+    const destination = c.contentType === "page" ? pageKind : content ? `${generator.kinds[content.kind]}: ${content.summary}` : c.destination?.replace(/^https:\/\//, "");
     const stopped = c.status === "blocked" ? copy.blocked : c.status === "refunded" ? copy.refunded : c.status === "disputed" ? copy.disputed : null;
     const transfer = transfers.find(x => x.codeId === c.id);
     return <li key={c.id} data-testid="code-card" data-code-id={c.id} data-slug={c.slug} data-status={c.status} className="border-t border-line">

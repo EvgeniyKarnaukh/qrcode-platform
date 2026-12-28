@@ -30,6 +30,7 @@ export const CONTENT_TYPES = [
   "sms",
   "whatsapp",
   "location",
+  "page",
 ] as const;
 export type ContentType = (typeof CONTENT_TYPES)[number];
 

@@ -19,6 +19,9 @@ export const FEATURES = [
   "api", // public API v1
   "custom_domain", // codes on the customer's own domain
   "white_label", // no Lifetime QR Code branding on hosted pages and reports
+  "page_form",
+  "page_booking",
+  "connections",
   "priority_support", // replies from a person, first in line
 ] as const;
 export type Feature = (typeof FEATURES)[number];
@@ -67,7 +70,7 @@ export const DEFAULT_PLANS: Record<PlanId, PlanDefinition> = {
   },
   business: {
     id: "business",
-    features: ["brand_kit", "advanced_stats", "full_export", "team", "custom_domain", "priority_support"],
+    features: ["brand_kit", "advanced_stats", "full_export", "team", "custom_domain", "priority_support", "page_form", "page_booking", "connections"],
     limits: { includedCodesPerMonth: 2, teamSeats: 3, clientWorkspaces: 0, apiRequestsPerDay: 0, brandKits: 3, customDomains: 1 },
   },
   agency: {

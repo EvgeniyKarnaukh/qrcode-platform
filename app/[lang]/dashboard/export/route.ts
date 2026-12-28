@@ -2,6 +2,7 @@ import { getCurrentUser } from "@/modules/auth/server";
 import { getAccountContext, hasPermission } from "@/modules/workspaces/server";
 import { DEFAULT_LOCALE, isLocale } from "@/modules/i18n";
 import workspaceCopy from "@/messages/workspaces";
+import pageCopy from "@/messages/page";
 import reportCopy from "@/messages/bulk-report";
 import { batchReport, codesZip } from "@/modules/bulk/server";
 import { requestOrigin } from "@/app/_lib/origin";
@@ -27,19 +28,19 @@ export async function GET(request: Request, ctx: RouteContext<"/[lang]/dashboard
   if (batch !== null && !UUID.test(batch)) return new Response("Unknown batch", { status: 404 });
 
   const origin = await requestOrigin();
-  const { report } = await reportCopy.load(locale);
+  const [{ report }, { kind: pageKind }] = await Promise.all([reportCopy.load(locale), pageCopy.load(locale)]);
   const writer = reportWriter(report, locale, {
     project: reportName(query.get("project")),
     customer: reportName(query.get("customer")),
   });
 
   if (batch && query.get("file") === "report") {
-    const pdf = await batchReport(account.accountId, batch, origin, writer);
+    const pdf = await batchReport(account.accountId, batch, origin, writer, pageKind);
     if (!pdf) return new Response("No codes to download", { status: 404 });
     return download(oneChunk(pdf), "application/pdf", `qr-codes-report-${batch.slice(0, 8)}.pdf`);
   }
 
-  const zip = await codesZip(account.accountId, batch, origin, batch ? writer : null);
+  const zip = await codesZip(account.accountId, batch, origin, batch ? writer : null, pageKind);
   if (!zip) return new Response("No codes to download", { status: 404 });
   return download(zip, "application/zip", batch ? `qr-codes-${batch.slice(0, 8)}.zip` : "qr-codes-all.zip");
 }
