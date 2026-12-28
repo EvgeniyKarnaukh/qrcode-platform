@@ -1,5 +1,6 @@
 "use client";
 
+import { measure } from "../consent/measurement";
 import { Icon } from "../icon";
 import { quietLinkClass } from "../chrome-classes";
 import { useState } from "react";
@@ -23,6 +24,10 @@ const LAYOUT_IDS = Object.keys(PRINT_LAYOUTS) as PrintLayoutId[];
 const secondary =
   "min-h-12 flex-[1_1_90px] cursor-pointer rounded-control border border-line-strong bg-surface px-4 font-medium text-ink hover:border-ink disabled:cursor-not-allowed disabled:opacity-40";
 
+function downloaded(filename: string, format: string) {
+  const kind = /^(?:qr-)(website|wifi|contact|whatsapp|text|email|phone|sms|location)$/.exec(filename)?.[1] ?? (filename.startsWith("gs1-") ? "gs1" : null);
+  if (kind) measure("file_download", { kind, format });
+}
 /** PNG, SVG, vector PDF and print at real size. Disabled until the code is ready. */
 export function DownloadBar({
   matrix,
@@ -45,7 +50,7 @@ export function DownloadBar({
         <button
           type="button"
           disabled={!ready}
-          onClick={() => matrix && void downloadStyledPng(matrix, style, `${filename}.png`)}
+          onClick={() => { if (matrix) { void downloadStyledPng(matrix, style, `${filename}.png`); downloaded(filename, "png"); } }}
           data-testid={compact ? "free-download-png" : "download-png"}
           className={compact ? "flex min-h-14 items-center justify-center gap-2 rounded-control bg-evergreen px-3 py-2 font-semibold text-white disabled:opacity-40" : "min-h-13 flex-[1_1_180px] cursor-pointer rounded-control bg-ink px-4 py-2 font-semibold text-white disabled:cursor-not-allowed disabled:opacity-40"}
         >
@@ -54,7 +59,7 @@ export function DownloadBar({
         <button
           type="button"
           disabled={!ready}
-          onClick={() => matrix && downloadStyledSvg(matrix, style, `${filename}.svg`)}
+          onClick={() => { if (matrix) { downloadStyledSvg(matrix, style, `${filename}.svg`); downloaded(filename, "svg"); } }}
           className={compact ? `${secondary} min-h-14` : secondary}
         >
           {m.svg}
@@ -107,7 +112,7 @@ export function PrintBar({
           type="button"
           disabled={!ready}
           data-testid="download-pdf"
-          onClick={() => matrix && downloadPdf(matrix, { foreground: style.foreground, background: style.background }, layout, `${filename}-${layoutId}.pdf`)}
+          onClick={() => { if (matrix) { downloadPdf(matrix, { foreground: style.foreground, background: style.background }, layout, `${filename}-${layoutId}.pdf`); downloaded(filename, "pdf"); } }}
           className={compact ? quietLinkClass : secondary}
         >
           {compact && <Icon name="download" />}{m.pdf}

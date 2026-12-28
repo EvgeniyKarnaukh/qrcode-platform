@@ -267,6 +267,10 @@ const de = {
     title: "QR-Code-Verwaltung: Rechnungsdetails",
     description: "Geschützte Verwaltungsansicht einer Rechnung.",
   },
+  "/admin/sources": {
+    title: "QR-Code-Verwaltung: Quellen",
+    description: "Geschützter Verwaltungsbericht zu Kauf- und Werbequellen.",
+  },
   "/admin/orders": {
     title: "QR-Code-Verwaltung: Bestellungen",
     description: "Geschützte Verwaltungsübersicht über Bestellungen.",

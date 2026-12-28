@@ -48,6 +48,9 @@ export default defineConfig({
         RESEND_API_KEY: "re_e2e_fake",
         TRUSTPILOT_AFS_EMAIL: "trustpilot-afs@example.com",
         SITE_URL: `http://localhost:${PORT}`,
+        NEXT_PUBLIC_GA_MEASUREMENT_ID: "G-E2ETEST",
+        NEXT_PUBLIC_GOOGLE_ADS_ID: "AW-123456789",
+        NEXT_PUBLIC_GOOGLE_ADS_PURCHASE_LABEL: "E2E",
         // Own domains (ADR 0015) and the token check, against e2e/fake-domains.mjs.
         CUSTOM_DOMAINS_TARGET: "customers.ltqr.net",
         CUSTOM_DOMAINS_TEST_BASE: "http://localhost:12113",

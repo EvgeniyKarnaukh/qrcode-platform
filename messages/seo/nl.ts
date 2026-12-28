@@ -267,6 +267,10 @@ const nl = {
     title: "QR-codes beheer: factuurdetails",
     description: "Afgeschermde beheerweergave van één factuur.",
   },
+  "/admin/sources": {
+    title: "QR-codebeheer: bronnen",
+    description: "Beveiligd beheerdersrapport over aankoop- en promotiebronnen.",
+  },
   "/admin/orders": {
     title: "QR-codes beheer: bestellingen",
     description: "Afgeschermd beheeroverzicht van bestellingen.",

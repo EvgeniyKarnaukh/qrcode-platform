@@ -1,6 +1,7 @@
 import "server-only";
-import { connection } from "next/server";
+import { after, connection } from "next/server";
 import { ensureAccountForEmail } from "@/modules/auth/server";
+import type { Attribution } from "@/modules/marketing";
 import { serviceSupabase } from "@/modules/core/server";
 import {
   activatePaidCode,
@@ -40,6 +41,7 @@ export async function startPermanentCodeCheckout(input: {
   consent: { termsVersion: string; acceptedAt: string };
   /** Answer to the review question (ADR 0017). Null or missing: it was not shown. */
   reviewAsk?: boolean | null;
+  source?: Attribution | null;
 }): Promise<string> {
   // A printed code can never change its address, so real sales must use the short domain.
   if (isLiveMode() && !isShortLinkBaseConfigured()) {
@@ -95,6 +97,7 @@ export async function startPermanentCodeCheckout(input: {
     livemode: session.livemode,
   });
   if (error) throw new Error(`create order failed: ${error.message}`);
+  if (input.source) saveOrderSource(session.id, input.source);
   if (!session.url) throw new Error("Stripe returned no checkout url");
   return session.url;
 }
@@ -113,6 +116,7 @@ export async function startPackCheckout(input: {
   consent: { termsVersion: string; acceptedAt: string };
   /** Answer to the review question (ADR 0017). Null or missing: it was not shown. */
   reviewAsk?: boolean | null;
+  source?: Attribution | null;
 }): Promise<string> {
   if (isLiveMode() && !isShortLinkBaseConfigured()) {
     throw new Error("SHORT_LINK_BASE must be set before taking live payments");
@@ -159,8 +163,20 @@ export async function startPackCheckout(input: {
     .update({ stripe_checkout_session_id: session.id, livemode: session.livemode })
     .eq("id", order.id);
   if (update.error) throw new Error(`save checkout session failed: ${update.error.message}`);
+  if (input.source) saveOrderSource(session.id, input.source);
   if (!session.url) throw new Error("Stripe returned no checkout url");
   return session.url;
+}
+
+/** Attribution is deliberately outside the payment transaction and cannot block it. */
+function saveOrderSource(sessionId: string, source: Attribution) {
+  try {
+    after(async () => {
+      try {
+        await serviceSupabase().from("orders").update({ source }).eq("stripe_checkout_session_id", sessionId).is("source", null);
+      } catch { /* Optional data; never log source or payment identifiers. */ }
+    });
+  } catch { /* The response must still reach checkout. */ }
 }
 
 async function priceFor(sku: keyof typeof SKUS) {

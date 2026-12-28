@@ -1,5 +1,7 @@
 "use server";
 
+import { checkoutSource } from "@/modules/marketing/server";
+
 import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/modules/auth/server";
 import { startPermanentCodeCheckout } from "@/modules/billing/server";
@@ -61,6 +63,7 @@ export async function startCheckout(_prev: CreateState, form: FormData): Promise
       user: await getCurrentUser(),
       consent: { termsVersion: site.termsVersion, acceptedAt: new Date().toISOString() },
       reviewAsk: reviewAskFromForm(form),
+      source: await checkoutSource(),
     });
   } catch (error) {
     console.error("[create] checkout failed", error);
@@ -87,6 +90,7 @@ async function startContentCheckout(content: Exclude<DynamicContent, { kind: "we
       user: await getCurrentUser(),
       consent: { termsVersion: site.termsVersion, acceptedAt: new Date().toISOString() },
       reviewAsk: reviewAskFromForm(form),
+      source: await checkoutSource(),
     });
   } catch (error) {
     console.error("[create] checkout failed", error);

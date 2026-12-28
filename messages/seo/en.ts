@@ -272,6 +272,10 @@ const en = {
     "title": "QR code admin invoice",
     "description": "Restricted administrative details of one invoice.",
   },
+  "/admin/sources": {
+    title: "QR code admin sources",
+    description: "Restricted administrative report of purchase and promotion sources.",
+  },
   "/admin/orders": {
     "title": "QR code admin orders",
     "description": "Restricted administrative overview of orders."

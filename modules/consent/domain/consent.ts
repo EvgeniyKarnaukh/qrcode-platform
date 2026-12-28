@@ -1,5 +1,5 @@
 export const CONSENT_COOKIE = "ltqr_consent";
-export const CONSENT_MAX_AGE = 60 * 60 * 24 * 365;
+export const CONSENT_MAX_AGE = 60 * 60 * 24 * 180;
 export type Consent = { analytics: boolean; advertising: boolean };
 export const DENIED: Consent = { analytics: false, advertising: false };
 
@@ -7,7 +7,7 @@ export function parseConsent(value: string | undefined): Consent | null {
   if (!value) return null;
   try {
     const data: unknown = JSON.parse(decodeURIComponent(value));
-    if (!data || typeof data !== "object" || !("version" in data) || data.version !== 1 ||
+    if (!data || typeof data !== "object" || !("version" in data) || data.version !== 2 ||
       !("analytics" in data) || typeof data.analytics !== "boolean" ||
       !("advertising" in data) || typeof data.advertising !== "boolean") return null;
     return { analytics: data.analytics, advertising: data.advertising };
@@ -17,7 +17,7 @@ export function parseConsent(value: string | undefined): Consent | null {
 }
 
 export function serializeConsent(consent: Consent): string {
-  return encodeURIComponent(JSON.stringify({ version: 1, ...consent }));
+  return encodeURIComponent(JSON.stringify({ version: 2, ...consent }));
 }
 
 export function googleConsent(consent: Consent) {

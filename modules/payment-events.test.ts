@@ -58,7 +58,7 @@ stubImports({
   "@/modules/core/server": { serviceSupabase: () => db, alertOps: async () => {}, optionalEnv: () => undefined, requireEnv: () => "" },
   "@/modules/files/server": { storeDesign: async (style: unknown) => style },
   "@/modules/auth/server": { ensureAccountForEmail: async () => "buyer" },
-  "next/server": { connection: async () => {} },
+  "next/server": { connection: async () => {}, after: (callback: () => Promise<void>) => { void callback(); } },
   "@/modules/redirect/server": {
     isEdgeConfigured: () => false,
     listEdgeRecords: async () => new Map(),

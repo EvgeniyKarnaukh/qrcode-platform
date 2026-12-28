@@ -1,3 +1,6 @@
+import { conversionValue } from "@/modules/consent";
+import { PurchaseConversion } from "@/app/_components/consent/conversion";
+import { FoundSection } from "@/app/_components/consent/found-section";
 import { seoMetadata } from "@/app/_lib/seo";
 import { HappyTurtle } from "@/app/_components/turtle";
 import Link from "next/link";
@@ -49,6 +52,7 @@ async function Result({ searchParams, t, locale, to }: {
       <Link href={to("/pricing")} className={sessionId ? momentTextButton : momentPrimary}>{t.done.back}</Link>
     </MomentContent>;
   }
+  const value = sub.checkoutPaid ? conversionValue(sub.checkoutPaid) : null;
   const summary = t.subscription;
   const dateKey = subscriptionDateKey(sub.status, sub.cancelAtPeriodEnd);
   const user = await getCurrentUser();
@@ -58,6 +62,8 @@ async function Result({ searchParams, t, locale, to }: {
     lead={<><p data-testid="subscription-renewal-date">{sub.currentPeriodEnd ? format(summary.dateLines[dateKey], { period, date: formatDate(locale, sub.currentPeriodEnd) }) : period}</p>
       {sub.status !== "active" && <p>{subscriptionStatusLabel(sub.status, summary.statuses)}</p>}</>}
     note={!user && <p>{t.done.signInNote}</p>}>
+    {sessionId && value !== null && sub.checkoutItem && <PurchaseConversion sessionId={sessionId} value={value} item={sub.checkoutItem} />}
     <Link href={to("/dashboard")} data-testid="subscription-my-codes" className={momentPrimary}>{t.planDone.openAccount}</Link>
+    {sessionId && <Suspense fallback={null}><FoundSection sessionId={sessionId} /></Suspense>}
   </MomentContent>;
 }

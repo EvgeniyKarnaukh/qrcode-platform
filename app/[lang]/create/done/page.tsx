@@ -1,3 +1,4 @@
+import { FoundSection } from "@/app/_components/consent/found-section";
 import { seoMetadata } from "@/app/_lib/seo";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -83,8 +84,9 @@ async function Result({ searchParams }: { searchParams: PageProps<"/[lang]/creat
       <p className="font-mono text-ink" data-testid="short-link">{link}</p>
     </>}>
     <ClearDraft />
-    {value !== null && <PurchaseConversion sessionId={sessionId} value={value} />}
+    {value !== null && <PurchaseConversion sessionId={sessionId} value={value} item="permanent_single" />}
     <DoneDownload text={qrText} filename={`qr-${code.slug}`} style={style} m={generator.download} copy={c} close={copy.dashboardUi.close} />
     <Link href={signedInAsBuyer ? to("/dashboard") : `${to("/login")}?email=${encodeURIComponent(email)}`} className={momentTextButton} data-testid="open-dashboard">{c.openCodes}</Link>
+    {sessionId && <Suspense fallback={null}><FoundSection sessionId={sessionId} /></Suspense>}
   </MomentContent>;
 }

@@ -1,5 +1,7 @@
 import "server-only";
-import { connection } from "next/server";
+import { after, connection } from "next/server";
+import type { Attribution } from "@/modules/marketing";
+import type { PaidAmount } from "./checkout.ts";
 import type Stripe from "stripe";
 import { ensureAccountForEmail } from "@/modules/auth/server";
 import { optionalEnv, serviceSupabase } from "@/modules/core/server";
@@ -8,6 +10,8 @@ import {
   billedPlanChange,
   codesForInvoice,
   isOpenSubscriptionStatus,
+  isSubscriptionPlan,
+  isBillingPeriod,
   planFromLookupKey,
   SUBSCRIPTION_PRICES,
   type BillingPeriod,
@@ -38,6 +42,8 @@ export interface CustomerSubscription {
   currentPeriodEnd: string | null;
   cancelAtPeriodEnd: boolean;
   currency: string | null;
+  checkoutPaid?: PaidAmount;
+  checkoutItem?: string;
 }
 
 interface SubscriptionRow {
@@ -107,6 +113,7 @@ export async function startSubscriptionCheckout(input: {
   consent: { termsVersion: string; acceptedAt: string };
   /** Answer to the review question (ADR 0017). Null or missing: it was not shown. */
   reviewAsk?: boolean | null;
+  source?: Attribution | null;
   /**
    * Where Stripe sends the customer back: paths on siteOrigin without a language prefix,
    * like "/pricing/done". The prefix of `locale` is added here (server actions cannot read it).
@@ -168,6 +175,7 @@ export async function startSubscriptionCheckout(input: {
     }session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: at(input.cancelPath ?? "/pricing?canceled=1"),
   });
+  if (input.source) recordSource(session.id, null, input.source);
   if (!session.url) throw new Error("Stripe returned no checkout url");
   return { kind: "checkout", url: session.url };
 }
@@ -219,7 +227,23 @@ export async function fulfillSubscriptionCheckout(sessionId: string): Promise<Cu
   const subscriptionId = typeof session.subscription === "string" ? session.subscription : session.subscription?.id;
   if (!subscriptionId) return null;
   const email = session.customer_details?.email ?? session.customer_email ?? null;
-  return syncSubscription(subscriptionId, { email });
+  const sub = await syncSubscription(subscriptionId, { email });
+  if (!sub || session.payment_status === "unpaid") return sub;
+  // This association is kept even without analytics consent, to allow a voluntary answer.
+  recordSource(session.id, subscriptionId, null);
+  const plan = session.metadata?.plan, period = session.metadata?.period;
+  return { ...sub, checkoutPaid: { total: session.amount_total ?? null, currency: session.currency ?? null },
+    checkoutItem: isSubscriptionPlan(plan) && isBillingPeriod(period) ? plan + "_" + period : undefined };
+}
+
+function recordSource(sessionId: string, subscriptionId: string | null, source: Attribution | null) {
+  try {
+    after(async () => {
+      try {
+        await serviceSupabase().rpc("billing_subscription_source", { p_session: sessionId, p_subscription: subscriptionId, p_source: source });
+      } catch { /* Optional attribution never interrupts billing. */ }
+    });
+  } catch { /* The response must still reach checkout. */ }
 }
 
 /**
