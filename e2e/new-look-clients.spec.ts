@@ -8,6 +8,8 @@ async function capture(page: Page, info: TestInfo, name: string) {
   await expect.poll(() => page.evaluate(() => document.querySelectorAll('[hidden][id^="S:"]').length)).toBe(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   await page.evaluate(() => document.fonts.ready.then(() => undefined));
+  // Next streams the <title> after the page body, so axe could run before it arrives. A page without a title still fails here.
+  await expect(page).toHaveTitle(/\S/);
   await info.attach(name, { body: await page.screenshot({ fullPage: true, animations: "disabled" }), contentType: "image/png" });
   const result = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
   expect(result.violations.map(({ id, nodes }) => ({ id, targets: nodes.map(n => n.target) })), name).toEqual([]);
