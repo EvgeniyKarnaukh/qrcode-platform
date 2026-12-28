@@ -11,7 +11,7 @@ const root = fileURLToPath(new URL("../../../", import.meta.url));
 registerHooks({ resolve(specifier, context, next) {
   return next(specifier === "@/modules/qr-render" ? pathToFileURL(join(root, "modules/qr-render/index.ts")).href : specifier, context);
 } });
-const { normalizeKitName, parseKitStyle, hasKitRoom } = await import("./kit.ts");
+const { normalizeKitName, parseKitStyle, hasKitRoom, kitWithStyle } = await import("./kit.ts");
 
 test("brand kit names and entitlement limit boundaries", () => {
   assert.equal(normalizeKitName("  Cafe   menu  "), "Cafe menu");
@@ -36,4 +36,12 @@ test("brand kit stores only parsed QR style and honors the existing logo limit",
   assert.equal(parseKitStyle("[]"), null);
   assert.equal(parseKitStyle("x".repeat(300001)), null);
   assert.equal(parseKitStyle("")?.modules, "square");
+});
+test("the kit a code wears is found by its design, whatever the order of the stored fields", () => {
+  const kit = (id: string, raw: object) => ({ id, name: id, style: parseKitStyle(JSON.stringify(raw))!, createdAt: "", updatedAt: "" });
+  const plain = kit("plain", {});
+  const framed = kit("framed", { foreground: "#1F4FA3", modules: "dots", frame: { text: "MENU" } });
+  assert.equal(kitWithStyle([plain, framed], parseKitStyle(JSON.stringify({ frame: { text: "MENU" }, modules: "dots", foreground: "#1F4FA3" }))!)?.id, "framed");
+  assert.equal(kitWithStyle([framed, plain], parseKitStyle("")!)?.id, "plain");
+  assert.equal(kitWithStyle([plain, framed], parseKitStyle(JSON.stringify({ foreground: "#A01F52" }))!), undefined);
 });

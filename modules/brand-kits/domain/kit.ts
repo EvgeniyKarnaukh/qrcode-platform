@@ -23,4 +23,10 @@ export function parseKitStyle(input: unknown): QrStyle | null {
   }
 }
 
+/** The kit a code already wears: the first one whose design is the same as the code's. */
+export function kitWithStyle(kits: readonly BrandKit[], style: QrStyle): BrandKit | undefined {
+  const wanted = JSON.stringify(parseQrStyle(style));
+  return kits.find((kit) => JSON.stringify(parseQrStyle(kit.style)) === wanted);
+}
+
 export const hasKitRoom = (used: number, limit: number) => used < limit;

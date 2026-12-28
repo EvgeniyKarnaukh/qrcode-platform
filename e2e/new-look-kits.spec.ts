@@ -147,3 +147,55 @@ test("Brand kits without a plan", async ({ page, context }, info) => {
   await expect(page.getByTestId("brand-kit-new")).toHaveCount(0);
   await capture(page, info, "kits-no-plan");
 });
+
+test("The kit list shows the kit the code wears, and the small picture is whole", async ({ page, context }, info) => {
+  test.slow();
+  await page.setViewportSize({ width: info.project.name === "mobile" ? 360 : 1280, height: 800 });
+  const db = localDb();
+  const email = uniqueEmail(`kit-choice-${info.project.name}`);
+  const owner = await db.auth.admin.createUser({ email, email_confirm: true });
+  expect(owner.error).toBeNull();
+  const ownerId = owner.data.user!.id;
+  await page.goto("/pricing");
+  await page.getByTestId("cookie-reject").click();
+  await openSubscriptionSheet(page, "business");
+  await page.getByTestId("subscription-consent-business").check();
+  await page.getByTestId("subscribe-business").click();
+  await page.getByTestId("fake-email").fill(email);
+  await page.getByTestId("fake-pay").click();
+  await expect(page.getByTestId("subscription-ready")).toHaveAttribute("data-plan", "business");
+  await signInBuyer(context, email);
+  const look = (foreground: string, text: string) => ({ v: 1, modules: "dots", corners: "circle", foreground, background: "#FFFFFF", logo: null, frame: { text } });
+  for (const [name, style] of [["Test 1", look("#1F4FA3", "SCAN ME")], ["Test 2", look("#A01F52", "MENU")]] as const)
+    expect((await db.rpc("create_brand_kit", { p_account: ownerId, p_name: name, p_style: style, p_limit: 3 })).error).toBeNull();
+  const code = await db.from("codes").insert({
+    owner_id: ownerId, slug: `choice-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`, name: "Menu",
+    destination: "https://example.com/menu", status: "active", paid_at: new Date().toISOString(), style: null,
+  }).select("id").single();
+  expect(code.error).toBeNull();
+
+  const design = `/dashboard/codes/${code.data!.id}?design=1`;
+  const chosen = page.getByTestId("brand-kit-select").locator("option:checked");
+  await page.goto(design);
+  // Nothing applied yet: the first kit.
+  await expect(chosen).toHaveText("Test 1");
+  await page.getByTestId("brand-kit-select").selectOption({ label: "Test 2" });
+  await page.getByTestId("brand-kit-apply").click();
+  await expect(page.getByTestId("brand-kit-applied")).toContainText("Brand kit applied");
+  await expect(chosen).toHaveText("Test 2");
+  await info.attach("kit-choice", { body: await page.screenshot({ fullPage: true }), contentType: "image/png" });
+  // Still true after coming back later.
+  await page.goto(design);
+  await expect(chosen).toHaveText("Test 2");
+
+  await page.goto("/dashboard");
+  const thumb = page.getByTestId("code-thumb");
+  await expect(thumb).toBeVisible();
+  // A frame makes the picture taller than wide; the square must hold all of it.
+  const fit = await thumb.evaluate(box => {
+    const img = box.querySelector("img")!;
+    return { taller: img.naturalHeight > img.naturalWidth, inside: img.getBoundingClientRect().bottom <= box.getBoundingClientRect().bottom + 0.5, fit: getComputedStyle(img).objectFit };
+  });
+  expect(fit).toEqual({ taller: true, inside: true, fit: "contain" });
+  await info.attach("list-thumb", { body: await page.screenshot(), contentType: "image/png" });
+});
