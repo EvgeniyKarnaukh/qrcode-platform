@@ -172,8 +172,22 @@ test("the pond fills a short page and gives way to a long one", async ({page}) =
   await page.goto("/login");
   const scene=page.getByTestId("landscape").locator("svg");
   await expect(scene).toBeVisible();
-  // It never moves, so that nothing draws the eye away from the page.
-  expect(await page.evaluate(()=>document.getAnimations().filter(a=>(a.effect as KeyframeEffect).target?.closest("[data-testid=landscape]")).length)).toBe(0);
+  // One light breath of wind: it ends within five seconds, and nothing is cut at the top of the strip meanwhile.
+  const wind=await page.evaluate(()=>{
+    const strip=document.querySelector("[data-testid=landscape]")!;
+    const motions=document.getAnimations().filter(a=>strip.contains((a.effect as KeyframeEffect).target));
+    motions.forEach(a=>a.pause());
+    const cut:number[]=[];
+    for (let time=0; time<=5000; time+=250) {
+      motions.forEach(a=>{a.currentTime=time;});
+      const top=Math.min(...[...strip.querySelectorAll(".pond-reed,.pond-lily")].map(e=>e.getBoundingClientRect().top));
+      if (top<strip.getBoundingClientRect().top) cut.push(time);
+    }
+    return {names:[...new Set(motions.map(a=>(a as CSSAnimation).animationName))].sort(),end:Math.max(...motions.map(a=>Number(a.effect!.getComputedTiming().endTime))),cut};
+  });
+  expect(wind.names).toEqual(["pond-open","pond-sway"]);
+  expect(wind.end).toBeLessThanOrEqual(5000);
+  expect(wind.cut).toEqual([]);
   await page.setViewportSize({width:393,height:560});
   await expect(scene).toBeHidden();
 });
