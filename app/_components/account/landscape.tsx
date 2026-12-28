@@ -1,8 +1,10 @@
+import type { CSSProperties } from "react";
+
 /**
- * A low meadow along the bottom of short account pages. The sun rises once behind the hills and a butterfly
- * sits on a flower, moving its wings a little. Nothing else moves, so the page above keeps the attention.
+ * A low meadow along the bottom of short account pages. A butterfly makes one slow flight
+ * to the next flower and stays there. Nothing else moves, so the page above keeps the attention.
  * The strip takes only the space that is left on the screen: on a long page nothing is left, so nothing is drawn
- * (container query in globals.css). It is also left out where the sun would not fit.
+ * (container query in globals.css). It is also left out where the butterfly would not have room to fly.
  * Put it last inside a flex column that is at least as high as the screen.
  */
 
@@ -46,13 +48,15 @@ function Grass({ on, shift, fill }: { on: Ridge; shift: number; fill: string }) 
 }
 
 const CORAL = "var(--color-coral)";
-/** The flower of the butterfly; it and the sun stay in view on the narrowest phone. */
-const PERCH = 1085;
+/** The butterfly starts on START and lands on END; both stay in view on the narrowest phone. */
+const START = 980;
+const END = 1085;
 const FLOWERS: [x: number, height: number, petals: string][] = [
   [70, 58, CORAL], [215, 48, "#ff9e85"], [340, 66, CORAL], [520, 52, "#fff"], [610, 62, CORAL], [800, 46, CORAL], [862, 58, "#fff"],
-  [980, 50, "#ff9e85"], [PERCH, 64, "#fff"], [1240, 54, CORAL], [1400, 47, CORAL], [1490, 63, "#ff9e85"], [1650, 55, CORAL], [1800, 60, "#fff"],
+  [START, 50, "#ff9e85"], [END, 64, "#fff"], [1240, 54, CORAL], [1400, 47, CORAL], [1490, 63, "#ff9e85"], [1650, 55, CORAL], [1800, 60, "#fff"],
 ];
 const ground = (x: number) => top(FRONT, x) - 6;
+const head = (x: number) => ground(x) - FLOWERS.find((flower) => flower[0] === x)![1];
 
 function Flower({ x, height, petals }: { x: number; height: number; petals: string }) {
   return (
@@ -68,12 +72,16 @@ function Flower({ x, height, petals }: { x: number; height: number; petals: stri
 }
 
 function Butterfly() {
-  const height = FLOWERS.find(([x]) => x === PERCH)![1];
+  const from = { "--from-x": `${START - END}px`, "--from-y": `${(head(START) - head(END)).toFixed(1)}px` } as CSSProperties;
   return (
-    <g data-testid="butterfly" transform={`translate(${PERCH} ${(ground(PERCH) - height - 9).toFixed(1)})`}>
-      <path className="meadow-wing" d="M0 0C-16-20-28-8-18 3-26 14-8 18 0 4z" fill="#ff9e85" />
-      <path className="meadow-wing" d="M0 0C16-20 28-8 18 3 26 14 8 18 0 4z" fill={CORAL} />
-      <path d="M0-5v15" stroke="var(--color-ink)" strokeWidth="3" strokeLinecap="round" />
+    <g transform={`translate(${END} ${(head(END) - 9).toFixed(1)})`} style={from}>
+      <g className="meadow-fly-across">
+        <g className="meadow-fly-up" data-testid="butterfly">
+          <path className="meadow-wing" d="M0 0C-16-20-28-8-18 3-26 14-8 18 0 4z" fill="#ff9e85" />
+          <path className="meadow-wing" d="M0 0C16-20 28-8 18 3 26 14 8 18 0 4z" fill={CORAL} />
+          <path d="M0-5v15" stroke="var(--color-ink)" strokeWidth="3" strokeLinecap="round" />
+        </g>
+      </g>
     </g>
   );
 }
@@ -84,7 +92,6 @@ export function Landscape({ className = "" }: { className?: string }) {
       <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} preserveAspectRatio="xMidYMax slice"
         className="landscape-scene absolute bottom-0 left-1/2 block h-[clamp(130px,21vh,210px)] w-[max(100%,1500px)] -translate-x-1/2 overflow-visible">
         <defs>{TUFTS.map((path, index) => <path key={path} id={`meadow-tuft-${index}`} d={path} />)}</defs>
-        <circle className="meadow-sun" data-testid="sun" cx="930" cy="106" r="32" fill="#ffd08a" />
         <path d={ridge(FAR)} fill="#eaf7f4" />
         <path d={ridge(MIDDLE)} fill="#d3eee9" />
         <Grass on={NEAR} shift={50} fill="#a5ded5" />

@@ -172,17 +172,15 @@ test("the meadow fills a short page and gives way to a long one", async ({page})
   await page.goto("/login");
   const scene=page.getByTestId("landscape").locator("svg");
   await expect(scene).toBeVisible();
-  // The sun and the butterfly are inside the strip at every moment, and all is still within five seconds.
+  // At every moment of its flight the butterfly is inside the strip, and all is still within five seconds.
   const cut=await page.evaluate(()=>{
     const motion=document.getAnimations().filter(a=>(a as CSSAnimation).animationName?.startsWith("meadow-"));
     const strip=document.querySelector("[data-testid=landscape]")!.getBoundingClientRect(), moments:number[]=[];
-    if(motion.length!==3||motion.some(a=>Number(a.effect!.getComputedTiming().endTime)>5_000)) moments.push(-1);
+    if(motion.length!==4||motion.some(a=>Number(a.effect!.getComputedTiming().endTime)>5_000)) moments.push(-1);
     for(let time=0;time<=4_900;time+=100){
       motion.forEach(a=>{a.pause();a.currentTime=time;});
-      for(const name of ["sun","butterfly"]){
-        const box=document.querySelector(`[data-testid=${name}]`)!.getBoundingClientRect();
-        if(box.top<strip.top||box.left<strip.left||box.right>strip.right||box.bottom>strip.bottom) moments.push(time);
-      }
+      const box=document.querySelector("[data-testid=butterfly]")!.getBoundingClientRect();
+      if(box.top<strip.top||box.left<strip.left||box.right>strip.right||box.bottom>strip.bottom) moments.push(time);
     }
     return moments;
   });
