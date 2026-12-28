@@ -105,7 +105,6 @@ const de = {
   },
   upsell: {
     title: "Wird er gedruckt? Machen Sie ihn dauerhaft",
-    text: "Link später ändern und Scans sehen. Einmalig {price}.",
   },
 };
 

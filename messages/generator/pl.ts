@@ -105,7 +105,6 @@ const pl = {
   },
   upsell: {
     title: "Drukujesz? Wybierz stały kod",
-    text: "Zmieniaj link później i sprawdzaj skany. {price} jednorazowo.",
   },
 };
 

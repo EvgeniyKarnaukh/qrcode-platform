@@ -9,11 +9,12 @@ import { SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
 import { accountPrimary } from "@/app/_components/chrome-classes";
 import { Icon } from "@/app/_components/icon";
 import { AgencyArt, EventArt, HeroWaves, HomeArtDefs, PackagingArt, PeekingTortoise, RestaurantArt, WeatherArt } from "@/app/_components/home/art";
+import { PermanentOffer } from "@/app/_components/home/offer";
 import { PlayOnView } from "@/app/_components/home/play-on-view";
 import { PrintOnce } from "@/app/_components/home/print-once";
 import { getHref, getLocale, getMessages } from "@/modules/i18n/server";
 import siteMessages from "@/messages/site";
-import { format, formatParts, formatPrice } from "@/modules/i18n";
+import { format, formatPrice } from "@/modules/i18n";
 import homeMessages from "@/messages/home";
 import codexMessages from "@/messages/codex";
 import codeStyle from "@/messages/code-style";
@@ -55,20 +56,11 @@ export default async function Home() {
         <section className="relative isolate overflow-hidden bg-aqua-soft">
           <HeroWaves />
           <div className="mx-auto max-w-[1200px] px-5 pt-8 pb-24 md:px-8 lg:px-[60px] lg:pt-14 lg:pb-[150px]">
-            <FreeGenerator home m={generatorMessages} styleMessages={styleMessages} createHref={to("/create")} price={price} intro={h.signup} labels={copy.dashboardUi} />
+            <FreeGenerator home m={generatorMessages} styleMessages={styleMessages} intro={h.signup} labels={copy.dashboardUi} />
           </div>
         </section>
 
-        <section aria-labelledby="sale" className="relative -mt-0.5 bg-[#eef9f6]">
-          <div className="mx-auto flex max-w-[1200px] flex-col gap-3 px-5 pt-7 pb-14 md:px-8 lg:items-center lg:px-[60px] lg:pt-11 lg:pb-[92px] lg:text-center">
-            <h2 id="sale" className={`${heading} text-balance lg:text-[44px]`}>{generatorMessages.upsell.title}</h2>
-            <p className="text-[19px] text-muted">{art.sale}</p>
-            <div className="mt-3 flex flex-wrap items-center gap-x-7 gap-y-5">
-              <p className="text-lg font-medium text-muted">{formatParts(h.priceOnce, { price: <span key="price" className="font-display text-[44px] font-semibold leading-none tracking-[-.03em] text-ink">{price}</span> })}</p>
-              <Link href={to("/create")} data-testid="home-make" className={`${accountPrimary} min-h-14 max-sm:w-full`}>{copy.dashboardUi.make}</Link>
-            </div>
-          </div>
-        </section>
+        <PermanentOffer />
 
         <PrintOnce t={art} />
 

@@ -123,6 +123,7 @@ for (const slug of LANDING_SLUGS) {
     await page.goto(`/${slug}`);
     await dismissCookies(page);
     const gs1 = content.kind === "gs1";
+    await expect(page.getByTestId("offer-make")).toHaveCount(gs1 ? 0 : 1);
     if (gs1) await expect(page.getByTestId("gs1-gtin")).toBeVisible();
     else {
       await expect(page.getByTestId("kind-picker")).toHaveAccessibleName(`${generator.en.kindLegend} ${generator.en.kinds[content.kind as keyof typeof generator.en.kinds]}`);

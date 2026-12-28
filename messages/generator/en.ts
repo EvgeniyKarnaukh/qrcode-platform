@@ -109,7 +109,6 @@ const en = {
   },
   upsell: {
     title: "Printing it? Make it permanent",
-    text: "Change the link later and see scans. {price} once.",
   },
 };
 

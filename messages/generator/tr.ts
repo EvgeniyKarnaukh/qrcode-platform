@@ -105,7 +105,6 @@ const tr = {
   },
   upsell: {
     title: "Bastıracak mısınız? Kalıcı yapın",
-    text: "Bağlantıyı sonra değiştirin, taramaları görün. Tek seferlik {price}.",
   },
 };
 

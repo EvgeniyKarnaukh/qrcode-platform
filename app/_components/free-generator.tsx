@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useDeferredValue, useMemo, useState, useRef, useLayoutEffect, type FormEvent } from "react";
 import {
   createMatrix,
@@ -33,15 +32,9 @@ export function FreeGenerator({
   heading,
   intro,
   labels,
-  createHref = "/create",
   home = false,
-  price,
 }: {
-  /** Price of one permanent code, formatted for the page language. */
-  price: string;
-  /** /create in the page language. */
-  createHref?: string;
-  /** The home page: the tortoise moves its paws and watches the typing, the code itself never moves, and the offer has its own block below. */
+  /** The home page: the tortoise moves its paws and watches the typing, the code itself never moves. */
   home?: boolean;
   m: GeneratorMessages;
   styleMessages: CodeStyleMessages;
@@ -151,11 +144,6 @@ export function FreeGenerator({
           <Icon name="chevron-right" className="size-[18px] text-muted" />
         </button>
       </div>
-      {!home && <Link href={createHref} prefetch={false} className="flex items-center gap-3 rounded-[16px] bg-ink px-4 py-[18px] text-white no-underline lg:col-start-1 lg:row-start-3">
-        <span className="min-w-0 flex-1"><strong className="block text-[17px] font-semibold">{m.upsell.title}</strong>
-          <span className="block text-[15px]">{m.upsell.text.replace("{price}", price)}</span></span>
-        <Icon name="chevron-right" />
-      </Link>}
       <Sheet open={sheet === "design"} onClose={() => setSheet(null)} label={labels.design} testId="free-design-sheet">
         <div className="sticky -top-7 z-10 flex flex-col items-center gap-2 bg-white pb-3">
           <h2 className="self-start font-display text-[25px] font-semibold">{labels.design}</h2>

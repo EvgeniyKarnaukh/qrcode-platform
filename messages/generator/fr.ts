@@ -105,7 +105,6 @@ const fr = {
   },
   upsell: {
     title: "Vous l’imprimez ? Rendez-le permanent",
-    text: "Changez le lien plus tard et voyez les scans. {price} une seule fois.",
   },
 };
 
