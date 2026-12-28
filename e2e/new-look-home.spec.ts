@@ -167,24 +167,13 @@ test("drawn menus fit the phone in ten languages", async ({page}) => {
   }
 });
 
-test("the meadow fills a short page and gives way to a long one", async ({page}) => {
+test("the pond fills a short page and gives way to a long one", async ({page}) => {
   await page.setViewportSize({width:393,height:850});
   await page.goto("/login");
   const scene=page.getByTestId("landscape").locator("svg");
   await expect(scene).toBeVisible();
-  // At every moment of its flight the butterfly is inside the strip, and all is still within five seconds.
-  const cut=await page.evaluate(()=>{
-    const motion=document.getAnimations().filter(a=>(a as CSSAnimation).animationName?.startsWith("meadow-"));
-    const strip=document.querySelector("[data-testid=landscape]")!.getBoundingClientRect(), moments:number[]=[];
-    if(motion.length!==4||motion.some(a=>Number(a.effect!.getComputedTiming().endTime)>5_000)) moments.push(-1);
-    for(let time=0;time<=4_900;time+=100){
-      motion.forEach(a=>{a.pause();a.currentTime=time;});
-      const box=document.querySelector("[data-testid=butterfly]")!.getBoundingClientRect();
-      if(box.top<strip.top||box.left<strip.left||box.right>strip.right||box.bottom>strip.bottom) moments.push(time);
-    }
-    return moments;
-  });
-  expect(cut).toEqual([]);
+  // It never moves, so that nothing draws the eye away from the page.
+  expect(await page.evaluate(()=>document.getAnimations().filter(a=>(a.effect as KeyframeEffect).target?.closest("[data-testid=landscape]")).length)).toBe(0);
   await page.setViewportSize({width:393,height:560});
   await expect(scene).toBeHidden();
 });
