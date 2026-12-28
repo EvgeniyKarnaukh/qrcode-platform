@@ -14,7 +14,7 @@ import { accountPrimary, accountQuiet, accountSheetHeading } from "@/app/_compon
 type Design = { text: string; style: QrStyle };
 export function DonePicture({ text, style, alt }: Design & { alt: string }) {
   const matrix = useMemo(() => createMatrix(text, styleEcc(style, "Q")), [text, style]);
-  return <div className="w-[250px] max-w-full sm:w-[290px]"><Turtle mood="happy">
+  return <div className="w-[250px] max-w-full sm:w-[290px]"><Turtle mood="happy" framed={Boolean(style.frame)}>
     <div data-testid="done-code-image"><StyledPicture matrix={matrix} style={style} label={alt} /></div>
   </Turtle></div>;
 }

@@ -201,7 +201,7 @@ function Fields({
       <div className="mx-auto flex w-full min-w-0 flex-col items-center gap-2 lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:self-center">
         {/* The head reaches above the drawing: the same room as on the home page. */}
         <div className="w-full max-w-[260px] pt-2 lg:max-w-[400px] lg:pt-0">
-          <Turtle>
+          <Turtle framed={Boolean(style.frame)}>
             {plain ? <div role="img" aria-label={styleMessages.previewLabel}
               dangerouslySetInnerHTML={{ __html: plainSvg }} className="[&>svg]:block [&>svg]:h-auto [&>svg]:w-full" />
               : <StyledPicture matrix={matrix} style={style} label={styleMessages.previewLabel} />}
