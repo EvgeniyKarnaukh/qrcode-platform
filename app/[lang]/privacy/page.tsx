@@ -12,7 +12,7 @@ export default async function PrivacyPage() {
   const to = await getHref();
   const { legal } = site;
   return (
-    <LegalPage title="Privacy policy" updated={formatLegalDate(site.termsVersion)}>
+    <LegalPage title="Privacy policy" updated={formatLegalDate(site.privacyVersion)}>
       <SeoJsonLd path="/privacy" />
       <p>
         {legal.name} (company number {legal.croNumber}, {legal.registeredOffice}) is the controller of the personal
