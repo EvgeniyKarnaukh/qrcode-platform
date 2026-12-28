@@ -72,7 +72,6 @@ const es = {
       fullExport: "Exportación completa de los datos de escaneos",
       clientReports: "Informes de escaneos listos para sus clientes",
       customDomain: "Su propio dominio en sus códigos",
-      whiteLabel: "Dominio de marca blanca",
       comingSoon: "{feature} — próximamente",
       coming2027: "{feature} — previsto para 2027",
     },

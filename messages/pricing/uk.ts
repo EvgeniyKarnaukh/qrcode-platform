@@ -65,7 +65,6 @@ const uk = {
       fullExport: "Повний експорт даних про сканування",
       clientReports: "Звіти про сканування, готові для клієнтів",
       customDomain: "Власний домен у ваших кодах",
-      whiteLabel: "Домен white-label",
       comingSoon: "{feature} — незабаром",
       coming2027: "{feature} — у 2027 році",
     },

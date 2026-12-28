@@ -64,7 +64,6 @@ const en = {
       "fullExport": "Full scan data export",
       "clientReports": "Client-ready scan reports",
       "customDomain": "Your own domain on your codes",
-      "whiteLabel": "White-label domain",
       "comingSoon": "{feature} — Coming soon",
       "coming2027": "{feature} — Coming in 2027"
     },

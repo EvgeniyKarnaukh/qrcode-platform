@@ -65,7 +65,6 @@ const pl = {
       fullExport: "Pełny eksport danych o skanach",
       clientReports: "Raporty skanów gotowe dla klienta",
       customDomain: "Własna domena w kodach",
-      whiteLabel: "Domena white-label",
       comingSoon: "{feature} — wkrótce",
       coming2027: "{feature} — w 2027",
     },
