@@ -133,3 +133,45 @@ test("mobile menu works before scripts and ten locales fit 320px", async ({page}
     await page.keyboard.press("Escape");
   }
 });
+
+test("print once: the menus change by themselves, stop on request and stand still with reduced motion", async ({page}) => {
+  await page.emulateMedia({reducedMotion:"no-preference"});
+  await page.goto("/");
+  const block=page.getByTestId("print-once"), play=page.getByTestId("print-once-play"), address=page.getByTestId("print-once-address");
+  await block.scrollIntoViewIfNeeded();
+  await expect(play).toHaveAttribute("data-playing","true");
+  await expect(address).toHaveText(/winter$/);
+  await play.click();
+  await expect(play).toHaveAttribute("data-playing","false");
+  await page.getByTestId("print-once-brunch").click();
+  await expect(page.getByTestId("print-once-brunch")).toHaveAttribute("aria-pressed","true");
+  await page.waitForTimeout(3_500);
+  await expect(address).toHaveText(/brunch$/);
+  await expect(page.getByTestId("home-make")).toHaveAttribute("href","/create");
+
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await page.reload();
+  await block.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(3_500);
+  await expect(play).toHaveAttribute("data-playing","false");
+  await expect(address).toHaveText(/summer$/);
+  expect(await page.evaluate(()=>document.getAnimations().filter(a=>a.playState==="running").length)).toBe(0);
+});
+
+test("drawn menus fit the phone in ten languages", async ({page}) => {
+  test.setTimeout(90_000);
+  for (const lang of ["en","de","fr","es","it","pt","nl","pl","uk","tr"]) {
+    await page.goto(lang==="en" ? "/" : `/${lang}`);
+    await page.evaluate(()=>document.fonts.ready);
+    expect(await page.locator("[data-fit]").evaluateAll(texts=>texts.filter(t=>(t as SVGTextElement).getComputedTextLength()>146).map(t=>t.textContent)),lang).toEqual([]);
+  }
+});
+
+test("hills fill a short page and give way to a long one", async ({page}) => {
+  await page.setViewportSize({width:393,height:850});
+  await page.goto("/login");
+  const scene=page.getByTestId("hills").locator("svg");
+  await expect(scene).toBeVisible();
+  await page.setViewportSize({width:393,height:560});
+  await expect(scene).toBeHidden();
+});

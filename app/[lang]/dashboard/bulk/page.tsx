@@ -17,6 +17,7 @@ import chromeCopy from "@/messages/site-chrome";
 import { accountHeading, accountPrimary } from "@/app/_components/chrome-classes";
 import { SiteFooter, LogoMark } from "@/app/_components/site-chrome";
 import { AccountHeader } from "@/app/_components/account/account-header";
+import { Hills } from "@/app/_components/account/hills";
 import { Icon } from "@/app/_components/icon";
 import { BulkForm, BatchFiles } from "./bulk-form";
 
@@ -26,10 +27,11 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export default async function BulkPage({ searchParams }: PageProps<"/[lang]/dashboard/bulk">) {
   const { bulk: t } = await getMessages(messages);
-  return <div className="flex flex-col bg-white"><div className="min-h-dvh">
+  return <div className="flex flex-col bg-white"><div className="flex min-h-dvh flex-col">
     <Suspense fallback={<><AccountHeader loading /><div className={mainClass}><h1 className={accountHeading}>{t.title}</h1><p className="text-muted">{t.loading}</p></div></>}>
       <Content searchParams={searchParams} />
     </Suspense>
+    <Hills />
   </div><SiteFooter languages /></div>;
 }
 

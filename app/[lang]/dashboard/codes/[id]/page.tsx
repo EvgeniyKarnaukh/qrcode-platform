@@ -14,6 +14,7 @@ import { requestOrigin } from "@/app/_lib/origin";
 import { inputFromHosted } from "@/app/_lib/hosted-input";
 import { seoMetadata } from "@/app/_lib/seo";
 import { AccountHeader } from "@/app/_components/account/account-header";
+import { Hills } from "@/app/_components/account/hills";
 import { SiteFooter } from "@/app/_components/site-chrome";
 import { accountHeading } from "@/app/_components/chrome-classes";
 import siteCopy from "@/messages/site";
@@ -33,10 +34,11 @@ export function generateMetadata() { return seoMetadata("/dashboard/codes/[id]")
 export default async function CodePage({ params, searchParams }: PageProps<"/[lang]/dashboard/codes/[id]">) {
   const { dashboardUi: t } = await getMessages(siteCopy);
   return <div className="flex flex-col bg-white">
-    <div className="min-h-dvh">
-      <Suspense fallback={<><AccountHeader active="codes" loading /><div className="mx-auto max-w-[900px] px-5 pt-5 sm:px-8 sm:pt-10"><p className="text-muted">{t.loading}</p></div></>}>
+    <div className="flex min-h-dvh flex-col">
+      <Suspense fallback={<><AccountHeader active="codes" loading /><div className="mx-auto w-full max-w-[900px] px-5 pt-5 sm:px-8 sm:pt-10"><p className="text-muted">{t.loading}</p></div></>}>
         <Detail params={params} searchParams={searchParams} />
       </Suspense>
+      <Hills />
     </div>
     <SiteFooter languages />
   </div>;

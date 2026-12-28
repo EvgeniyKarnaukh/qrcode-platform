@@ -46,8 +46,8 @@ export function Turtle({
     <div className={`turtle relative mx-auto w-full px-[7%] pt-[17%] pb-[8%] sm:px-[9%] ${className}`} data-testid="turtle" data-mood={mood}>
       <div className={`relative ${happy ? "turtle-hop" : ""}`}>
         <Head happy={happy} />
-        <Flipper className="left-[-10%] top-[2%] rotate-[38deg]" />
-        <Flipper className="right-[-10%] top-[2%] rotate-[-38deg]" />
+        <Flipper className="turtle-paddle-left left-[-10%] top-[2%] rotate-[38deg]" />
+        <Flipper className="turtle-paddle-right right-[-10%] top-[2%] rotate-[-38deg]" />
         <Flipper className="bottom-[3%] left-[-9%] rotate-[-42deg]" />
         <Flipper className="right-[-9%] bottom-[3%] rotate-[42deg]" />
         <svg viewBox="0 0 32 34" aria-hidden="true" className="absolute top-[98.5%] left-1/2 w-[12%] -translate-x-1/2">
@@ -84,7 +84,7 @@ function Head({ happy }: { happy: boolean }) {
       {happy ? (
         <path d="M13 26q9-14 18 0M53 26q9-14 18 0M33 36q9 12 18 0" fill="none" stroke="var(--color-ink)" strokeWidth="5" strokeLinecap="round" />
       ) : (
-        <>
+        <g className="turtle-look">
           <g className="turtle-eyes" fill="var(--color-ink)">
             <ellipse cx="22" cy="25" rx="9.5" ry="10.5" />
             <ellipse cx="62" cy="25" rx="9.5" ry="10.5" />
@@ -92,7 +92,7 @@ function Head({ happy }: { happy: boolean }) {
             <circle cx="65" cy="21" r="3.5" fill="#fff" />
           </g>
           <path d="M34 39q8 8 16 0" fill="none" stroke="var(--color-ink)" strokeWidth="4.5" strokeLinecap="round" />
-        </>
+        </g>
       )}
     </svg>
   );

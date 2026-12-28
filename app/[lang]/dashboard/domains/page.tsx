@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { SiteFooter, LogoMark } from "@/app/_components/site-chrome";
 import { AccountHeader } from "@/app/_components/account/account-header";
+import { Hills } from "@/app/_components/account/hills";
 import { accountHeading } from "@/app/_components/chrome-classes";
 import { Icon } from "@/app/_components/icon";
 import { seoMetadata } from "@/app/_lib/seo";
@@ -20,10 +21,11 @@ export function generateMetadata() { return seoMetadata("/dashboard/domains"); }
 export default async function DomainsPage({ searchParams }: PageProps<"/[lang]/dashboard/domains">) {
   const t = await getMessages(messages);
   return <div className="flex flex-col bg-white">
-    <div className="min-h-dvh">
+    <div className="flex min-h-dvh flex-col">
       <Suspense fallback={<><AccountHeader active="domains" loading /><div className="mx-auto w-full max-w-[824px] px-5 pt-5 sm:px-8 sm:pt-14"><h1 className={accountHeading}>{t.heading}</h1><p className="text-muted">{t.loading}</p></div></>}>
         <Domains searchParams={searchParams} />
       </Suspense>
+      <Hills />
     </div>
     <SiteFooter languages />
   </div>;

@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { seoMetadata } from "@/app/_lib/seo";
 import { SiteFooter } from "@/app/_components/site-chrome";
 import { AccountHeader } from "@/app/_components/account/account-header";
+import { Hills } from "@/app/_components/account/hills";
 import { accountHeading, accountQuiet } from "@/app/_components/chrome-classes";
 import { Icon } from "@/app/_components/icon";
 import { getCurrentUser } from "@/modules/auth/server";
@@ -21,12 +22,13 @@ export function generateMetadata() { return seoMetadata("/dashboard/clients/[id]
 export default async function ClientPage({ params }: PageProps<"/[lang]/dashboard/clients/[id]">) {
   const [t, to] = await Promise.all([getMessages(copy), getHref()]);
   return <div className="flex flex-col bg-white">
-    <div className="min-h-dvh print:min-h-0">
+    <div className="flex min-h-dvh flex-col print:min-h-0">
       <div className="print:hidden"><AccountHeader active="clients" parent="clients" /></div>
       <main className="mx-auto w-full max-w-[824px] px-5 pt-5 pb-8 sm:px-8 sm:pt-14 sm:pb-16 print:max-w-none print:p-0">
         <Link href={to("/dashboard/clients")} className="mb-4 hidden min-h-11 items-center gap-1 text-muted no-underline sm:inline-flex print:hidden"><Icon name="chevron-left" />{t.clients}</Link>
         <Suspense fallback={<p className="text-muted">{t.loading}</p>}><ClientContent params={params} /></Suspense>
       </main>
+      <Hills />
     </div>
     <div className="print:hidden"><SiteFooter languages /></div>
   </div>;

@@ -13,6 +13,7 @@ import messages from "@/messages/api";
 import chromeCopy from "@/messages/site-chrome";
 import { SiteFooter } from "@/app/_components/site-chrome";
 import { AccountHeader } from "@/app/_components/account/account-header";
+import { Hills } from "@/app/_components/account/hills";
 import { accountHeading } from "@/app/_components/chrome-classes";
 import { ApiBoard } from "./api-forms";
 
@@ -21,11 +22,12 @@ export function generateMetadata() { return seoMetadata("/dashboard/api"); }
 export default async function ApiPage() {
   const { dashboard: t } = await getMessages(messages);
   return <div className="flex flex-col bg-white">
-    <div className="min-h-dvh">
+    <div className="flex min-h-dvh flex-col">
       <AccountHeader active="api" />
       <main className="mx-auto w-full max-w-[824px] px-5 pt-5 pb-8 sm:px-8 sm:pt-14 sm:pb-16">
         <Suspense fallback={<><Heading /><p className="mt-2 text-muted">{t.loading}</p></>}><Content /></Suspense>
       </main>
+      <Hills />
     </div>
     <SiteFooter languages />
   </div>;

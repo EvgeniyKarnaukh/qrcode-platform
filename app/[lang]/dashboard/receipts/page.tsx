@@ -13,6 +13,7 @@ import { formatMoney, formatReceiptDate } from "@/modules/notifications";
 import { SiteFooter } from "@/app/_components/site-chrome";
 
 import { AccountHeader } from "@/app/_components/account/account-header";
+import { Hills } from "@/app/_components/account/hills";
 import { accountHeading } from "@/app/_components/chrome-classes";
 import { Icon } from "@/app/_components/icon";
 
@@ -22,12 +23,13 @@ export function generateMetadata() {
 
 export default async function ReceiptsPage() {
   const t = await getMessages(receiptCatalog);
-  return <div className="flex flex-col bg-white"><div className="min-h-dvh">
+  return <div className="flex flex-col bg-white"><div className="flex min-h-dvh flex-col">
     <AccountHeader />
     <main className="mx-auto w-full max-w-[824px] px-5 pt-5 pb-8 sm:px-8 sm:pt-14 sm:pb-16">
       <h1 className={accountHeading}>{t.listTitle}</h1>
       <Suspense fallback={<p className="mt-5 text-muted">{t.loading}</p>}><List /></Suspense>
     </main>
+    <Hills />
   </div><SiteFooter languages /></div>;
 }
 

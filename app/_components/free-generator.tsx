@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useDeferredValue, useMemo, useState, useRef, useLayoutEffect } from "react";
+import { useDeferredValue, useMemo, useState, useRef, useLayoutEffect, type FormEvent } from "react";
 import {
   createMatrix,
   DEFAULT_STYLE,
@@ -34,12 +34,15 @@ export function FreeGenerator({
   intro,
   labels,
   createHref = "/create",
+  home = false,
   price,
 }: {
   /** Price of one permanent code, formatted for the page language. */
   price: string;
   /** /create in the page language. */
   createHref?: string;
+  /** The home page: the tortoise moves its paws and watches the typing, the code itself never moves, and the offer has its own block below. */
+  home?: boolean;
   m: GeneratorMessages;
   styleMessages: CodeStyleMessages;
   initialKind?: Kind;
@@ -55,6 +58,16 @@ export function FreeGenerator({
   const [sheet, setSheet] = useState<"design" | "print" | null>(null);
   const fields = useRef<HTMLDivElement>(null);
   const focusField = useRef(false);
+  const turtle = useRef<HTMLDivElement>(null);
+  const lookAway = useRef<ReturnType<typeof setTimeout>>(undefined);
+  /** The eyes follow the text while it grows and look ahead again after a pause. */
+  const watch = (event: FormEvent<HTMLFormElement>) => {
+    const box = turtle.current;
+    if (!home || !box || !(event.target instanceof HTMLInputElement)) return;
+    box.style.setProperty("--look", `${Math.min(event.target.value.length, 28) * 0.35 - 7}px, -3px`);
+    clearTimeout(lookAway.current);
+    lookAway.current = setTimeout(() => box.style.removeProperty("--look"), 1_500);
+  };
   useLayoutEffect(() => {
     if (focusField.current) {
       focusField.current = false;
@@ -88,7 +101,7 @@ export function FreeGenerator({
           </h1>
           <p className="text-[17px] text-muted">{intro}</p>
         </div>
-        <form className="flex min-w-0 flex-col gap-4 rounded-[20px] bg-white p-4" onSubmit={(event) => event.preventDefault()} noValidate>
+        <form className="flex min-w-0 flex-col gap-4 rounded-[20px] bg-white p-4" onInput={watch} onSubmit={(event) => event.preventDefault()} noValidate>
           <fieldset className="min-w-0">
             <legend className="sr-only">{m.kindLegend}</legend>
             <button type="button" data-testid="kind-picker" aria-label={`${m.kindLegend} ${m.kinds[kind]}`} aria-expanded={kindsOpen}
@@ -114,8 +127,8 @@ export function FreeGenerator({
 
       <div className="mx-auto flex w-full min-w-0 flex-col items-center gap-3 lg:col-start-2 lg:row-start-1 lg:row-span-3">
         {/* The tortoise is drawn in percent of its parent, so the parent carries the width. */}
-        <div className="w-full max-w-[300px] pt-2 lg:max-w-[400px] lg:pt-0">
-          <Turtle assembleKey={ready ? kind : null} framed={Boolean(style.frame)}>
+        <div ref={turtle} className={`${home ? "turtle-lively" : ""} w-full max-w-[300px] pt-2 lg:max-w-[400px] lg:pt-0`}>
+          <Turtle assembleKey={ready && !home ? kind : null} framed={Boolean(style.frame)}>
             {/* Inline only this constant: whatever holds a visitor's text or logo stays an <img>, where nothing can run. */}
             {!ready && style === DEFAULT_STYLE
               ? <div role="img" aria-label={m.preview.exampleCode} dangerouslySetInnerHTML={{ __html: EXAMPLE_SVG }}
@@ -138,11 +151,11 @@ export function FreeGenerator({
           <Icon name="chevron-right" className="size-[18px] text-muted" />
         </button>
       </div>
-      <Link href={createHref} prefetch={false} className="flex items-center gap-3 rounded-[16px] bg-ink px-4 py-[18px] text-white no-underline lg:col-start-1 lg:row-start-3">
+      {!home && <Link href={createHref} prefetch={false} className="flex items-center gap-3 rounded-[16px] bg-ink px-4 py-[18px] text-white no-underline lg:col-start-1 lg:row-start-3">
         <span className="min-w-0 flex-1"><strong className="block text-[17px] font-semibold">{m.upsell.title}</strong>
           <span className="block text-[15px]">{m.upsell.text.replace("{price}", price)}</span></span>
         <Icon name="chevron-right" />
-      </Link>
+      </Link>}
       <Sheet open={sheet === "design"} onClose={() => setSheet(null)} label={labels.design} testId="free-design-sheet">
         <div className="sticky -top-7 z-10 flex flex-col items-center gap-2 bg-white pb-3">
           <h2 className="self-start font-display text-[25px] font-semibold">{labels.design}</h2>
