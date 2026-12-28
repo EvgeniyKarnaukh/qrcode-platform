@@ -62,6 +62,7 @@ const tr = {
       stats: "Gelişmiş tarama istatistikleri",
       fullExport: "Tarama verilerinin tam dışa aktarımı",
       clientReports: "Müşteriye hazır tarama raporları",
+      noBranding: "Kodlarınızın açtığı sayfalarda Lifetime QR Code adı görünmez",
       customDomain: "Kodlarınızda kendi alan adınız",
       comingSoon: "{feature} — yakında",
       coming2027: "{feature} — 2027’de geliyor",

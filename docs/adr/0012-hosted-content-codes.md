@@ -27,6 +27,10 @@ as permanent, editable codes, and competitors sell them. A printed code must kee
 - Purchase emails and the done page name the kind instead of showing raw content (a Wi-Fi password
   never appears in an email).
 
+- 2026-12-28: while the owner's plan includes `white_label` (Agency), the line with our name at the
+  foot of the page is left out. The "Report this code" link always stays. When the plan ends the line
+  comes back; the page itself never depends on the plan (ADR 0003).
+
 ## Consequences
 - The hosted page is English for now (the scanner's language is unknown); localising it by
   `Accept-Language` is a later step.

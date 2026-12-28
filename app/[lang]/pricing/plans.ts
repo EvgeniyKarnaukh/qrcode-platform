@@ -46,6 +46,7 @@ export function planFeatures(plan: SubscriptionPlan, locale: Locale, t: PricingM
     if (live.customDomain) rows.push({ key: "customDomain", text: f.customDomain });
     else in2027("customDomain");
   }
+  if (features.includes("white_label")) rows.push({ key: "noBranding", text: f.noBranding });
   return rows;
 }
 

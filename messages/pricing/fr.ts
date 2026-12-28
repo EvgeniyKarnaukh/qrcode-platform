@@ -62,6 +62,7 @@ const fr = {
       stats: "Statistiques de scans avancées",
       fullExport: "Export complet des données de scans",
       clientReports: "Rapports de scans prêts pour vos clients",
+      noBranding: "Aucune mention de Lifetime QR Code sur les pages ouvertes par vos codes",
       customDomain: "Votre propre domaine sur vos codes",
       comingSoon: "{feature} — bientôt disponible",
       coming2027: "{feature} — prévu en 2027",

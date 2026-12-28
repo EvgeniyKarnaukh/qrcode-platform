@@ -64,6 +64,7 @@ const uk = {
       stats: "Розширена статистика сканувань",
       fullExport: "Повний експорт даних про сканування",
       clientReports: "Звіти про сканування, готові для клієнтів",
+      noBranding: "Без назви Lifetime QR Code на сторінках, які відкривають ваші коди",
       customDomain: "Власний домен у ваших кодах",
       comingSoon: "{feature} — незабаром",
       coming2027: "{feature} — у 2027 році",
