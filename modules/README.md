@@ -24,6 +24,7 @@ Rules (enforced by ESLint where possible):
 | safety | 1 | Google link checks, abuse reports (24 h), pause/restore log, daily recheck (ADR 0007) |
 | admin | 1 | /admin overview and read-only lists; changes codes only through safety |
 | analytics | 1 | scan counts by day/country/device (ADR 0008), stats page, weekly digest |
+| reviews | 1 | review invitations through Trustpilot, once per customer, a week after paying (ADR 0017), behind `TRUSTPILOT_AFS_EMAIL` |
 | notifications | 1 | branded email blocks, Resend sender, PNG for emails, Supabase sign-in templates |
 | ui | 1 | planned |
 | migration | 2 | planned |

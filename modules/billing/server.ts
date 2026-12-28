@@ -7,6 +7,7 @@ export { applyFunding, stoppedFunding } from "./server/funding.ts";
 export { handleStripeEvent, verifyStripeEvent } from "./server/webhook.ts";
 export type { CustomerOrder } from "./server/orders.ts";
 export { listOrdersForUser } from "./server/orders.ts";
+export { reviewCandidates, type ReviewCandidate } from "./server/review-candidates.ts";
 export type { AdminOrder } from "./server/admin.ts";
 export { listOrdersForAdmin, paidOrderTotals } from "./server/admin.ts";
 export { isManagedPayments } from "./server/stripe.ts";

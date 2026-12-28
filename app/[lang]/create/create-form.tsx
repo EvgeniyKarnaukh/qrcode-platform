@@ -13,6 +13,7 @@ import { accountPrimary, accountQuiet, inputClass } from "@/app/_components/chro
 import { CodeStylePanel } from "@/app/_components/style/code-style-panel";
 import { ScanCheckNote, StyledPicture, useScanCheck } from "@/app/_components/style/styled-code";
 import { Sheet } from "@/app/_components/account/sheet";
+import { ReviewChoice } from "@/app/_components/review-choice";
 import { Turtle } from "@/app/_components/turtle";
 import { createMatrix, DEFAULT_STYLE, isDefaultStyle, presetOf, renderStyledSvg, styleEcc } from "@/modules/qr-render";
 import type { CodeStyleMessages } from "@/messages/code-style";
@@ -50,6 +51,8 @@ export interface CreateFormProps {
   styleMessages: CodeStyleMessages;
   sampleText: string;
   credits?: CreditOption;
+  /** "Do not ask me for a review", or null while reviews are switched off (ADR 0017). */
+  reviewLabel: string | null;
   /** Kinds and fields of the free generator, reused for paid non-link codes (ADR 0012). */
   generator: GeneratorMessages;
 }
@@ -73,6 +76,7 @@ function Fields({
   styleMessages,
   sampleText,
   credits,
+  reviewLabel,
   generator,
   draft,
 }: CreateFormProps & { draft: CreateDraft | null }) {
@@ -133,6 +137,7 @@ function Fields({
           </span>
         )}
       </div>
+      <ReviewChoice label={reviewLabel} />
       <button
         type="submit"
         data-testid="create-checkout"

@@ -6,15 +6,18 @@ import { formatParts, type Locale } from "@/modules/i18n";
 import { isPackSku, type PackSku } from "@/modules/billing";
 import type { PacksMessages } from "@/messages/packs";
 import { buyPack, type PackState } from "./actions";
+import { ReviewChoice } from "@/app/_components/review-choice";
 import { accountPrimary } from "@/app/_components/chrome-classes";
 
 type Choice = { sku: PackSku; title: string; price: string; note: string; label: string };
 const noSubscription = () => () => {};
 
-export function PackButton({ choices, groupLabel, oneTime, t, links, locale }: {
+export function PackButton({ choices, groupLabel, oneTime, reviewLabel, t, links, locale }: {
   choices: Choice[];
   groupLabel: string;
   oneTime: string;
+  /** Null while reviews are switched off (ADR 0017). */
+  reviewLabel: string | null;
   t: Pick<PacksMessages["packs"], "opening" | "errors" | "consent" | "accept" | "terms" | "refund" | "buy">;
   links: { terms: string; refund: string };
   locale: Locale;
@@ -64,6 +67,7 @@ export function PackButton({ choices, groupLabel, oneTime, t, links, locale }: {
           className="mt-0.5 size-6 shrink-0 accent-evergreen" />
         <span className="min-w-0">{t.consent}</span>
       </label>
+      <ReviewChoice label={reviewLabel} />
       <button type="submit" data-testid={`pack-checkout-${sku}`} disabled={pending} className={`${accountPrimary} min-h-14 w-full [overflow-wrap:anywhere]`}>
         {pending ? t.opening : interactive ? choice.label : t.buy}
       </button>

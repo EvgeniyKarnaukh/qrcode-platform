@@ -24,6 +24,8 @@ jobs:
       NEXT_TELEMETRY_DISABLED: "1"
       # Read while building too (/pricing is prerendered), so the build and the server must agree.
       CUSTOM_DOMAINS_TARGET: customers.ltqr.net
+      # The payment pages are prerendered too: with it they show the review question (ADR 0017).
+      TRUSTPILOT_AFS_EMAIL: trustpilot-afs@example.com
     steps:
       - uses: actions/checkout@v4
         with:

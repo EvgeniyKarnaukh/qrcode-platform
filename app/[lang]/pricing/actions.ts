@@ -7,6 +7,7 @@ import { isBillingPeriod, isSubscriptionPlan } from "@/modules/billing";
 import { startSubscriptionCheckout } from "@/modules/billing/server";
 import { href, LOCALES } from "@/modules/i18n";
 import { requestOrigin } from "@/app/_lib/origin";
+import { reviewAskFromForm } from "@/modules/reviews";
 import { site } from "@/app/_lib/site";
 import { joinWaitlist } from "@/modules/marketing/server";
 
@@ -64,6 +65,7 @@ export async function subscribeAction(paths: SubscriptionPaths, _prev: Subscript
       siteOrigin: await requestOrigin(),
       user: await getCurrentUser(),
       consent: { termsVersion: site.termsVersion, acceptedAt: new Date().toISOString() },
+      reviewAsk: reviewAskFromForm(form),
       // The payment page, the way back and the renewal reminder are all in the page's language.
       locale,
       successPath: SUCCESS_PATH,

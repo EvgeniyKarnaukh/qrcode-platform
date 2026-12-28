@@ -24,6 +24,14 @@ pauses schedules after 60 days without commits; `/api/health` also fails when th
 is over 26 h old (a real problem, not an outage of codes).
 A Stripe webhook failure alerts once per event (attempts in its first 15 minutes), not per retry.
 
+## Review invitations (Trustpilot, ADR 0017)
+
+- On: `TRUSTPILOT_AFS_EMAIL` in Vercel, then redeploy. Off: remove it and redeploy. The address is private: never commit it.
+- `TRUSTPILOT_MONTHLY_LIMIT` (default 50, the free plan). Raise it only together with the Trustpilot plan.
+- Someone writes "do not ask me": in Supabase run
+  `update public.orders set review_ask = false where lower(email) = lower('<email>');` and the same for
+  `public.subscriptions` by `user_id`.
+
 ## Severity
 
 - **S1 – codes do not open** (ltqr.net down, wrong redirects, mass 410). Act now, any hour.

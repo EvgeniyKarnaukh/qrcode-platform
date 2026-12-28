@@ -105,6 +105,8 @@ export async function startSubscriptionCheckout(input: {
   guestEmail?: string | null;
   /** Terms version and the moment the customer accepted them, stored on the session as proof. */
   consent: { termsVersion: string; acceptedAt: string };
+  /** Answer to the review question (ADR 0017). Null or missing: it was not shown. */
+  reviewAsk?: boolean | null;
   /**
    * Where Stripe sends the customer back: paths on siteOrigin without a language prefix,
    * like "/pricing/done". The prefix of `locale` is added here (server actions cannot read it).
@@ -140,6 +142,7 @@ export async function startSubscriptionCheckout(input: {
     terms_accepted_at: input.consent.acceptedAt,
     // The Terms checkbox also asks to start the plan at once (consumer withdrawal, Terms §5).
     immediate_start_consent_at: input.consent.acceptedAt,
+    review_ask: input.reviewAsk == null ? "" : input.reviewAsk ? "yes" : "no",
   };
   // A returning customer keeps one Stripe customer, so the portal shows all their invoices.
   const knownCustomer = await existingCustomer(rows[0]?.stripe_customer_id);
@@ -279,6 +282,7 @@ export async function syncSubscription(
         ended_at: toIso(sub.ended_at),
         currency: sub.currency,
         livemode: sub.livemode,
+        review_ask: { yes: true, no: false }[sub.metadata?.review_ask ?? ""] ?? null,
       },
       { onConflict: "stripe_subscription_id" },
     )
