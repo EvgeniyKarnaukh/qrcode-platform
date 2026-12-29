@@ -1,6 +1,6 @@
 # C-42 · Direct CRMs
 
-Screens: `4-…`, phones 1 and 4. Mockup: `conn`, `zap`. Texts: Claude adds `texts/crm.json` before the card becomes `ready`. Builds on the queue of C-41. Each service has its own switch: no keys in the environment, no row in the account. Order: HubSpot, Pipedrive, Zoho CRM, Salesforce. **Read the present documentation of each before writing it** and link the pages in the report;
+Screens: `4-…`, phones 1 and 4. Mockup: `conn`, `zap`. Texts: `texts/crm.json` (`direct.*`, `reason.*`, `salesforce.*`, added to the namespace `connections`). Builds on the queue of C-41. Each service has its own switch: no keys in the environment, no row in the account. Order: HubSpot, Pipedrive, Zoho CRM, Salesforce. **Read the present documentation of each before writing it** and link the pages in the report;
 if you cannot open them, build only what the notes below cover, and say so. Never guess an endpoint.
 
 ## Common

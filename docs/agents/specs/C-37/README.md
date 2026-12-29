@@ -74,7 +74,7 @@ are off until the new owner sets them up, and nobody has to remember to clear an
 2. Owner's text is untrusted. It is escaped in one place in the renderer; no HTML, no Markdown. Lines break where the owner broke them.
 3. Look of the signed-in pages: `docs/agents/specs/C-23/README.md`, sections 1 to 4. Use its parts: `AccountHeader`, `Sheet`, `RowMenu`, `Icon`, `accountPrimary`, `accountQuiet`, `accountDanger`, `accountField`. The switch
    from the mockup is a new shared part (`role="switch"`, 52 × 30 px, tap area 44 px).
-4. Texts: `texts/<name>.json` (there for C-37 to C-41; Claude adds the others before their card is `ready`) holds all ten languages. Copy the strings exactly into `messages/<namespace>/`. A word that is missing there: use an existing catalog key if one fits; otherwise add it in all
+4. Texts: `texts/<name>.json` holds all ten languages. Copy the strings exactly into `messages/<namespace>/`. A word that is missing there: use an existing catalog key if one fits; otherwise add it in all
    ten languages by `docs/i18n/glossary.md` and list it in the report.
 5. Every new table: RLS on, no policy for `anon` or `authenticated` unless the card names one, `revoke all` from both, only the server (service role) reads and writes, account checked in the
    server function. Every migration is a new file with a unique version and a rollback note. **Claude applies it to staging before the merge.**
