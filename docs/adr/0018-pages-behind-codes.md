@@ -43,3 +43,15 @@ transaction; a stale version cannot overwrite a newer page. Browser-converted,
 content-addressed JPEG/WebP images use the existing R2 bucket, with database storage
 only where R2 is not configured. Cleanup claims and rechecks an unreferenced
 image before deleting it, including references in retained pages.
+
+## C-40: contact requests
+
+Forms are opt-in, gated by `PAGE_FORMS=on` and the page_form entitlement; neither
+the flag nor a plan change affects a printed code. Public submissions use an
+absolute application-origin POST, with an optional hash-authorized first-party
+script. A database transaction checks the current owner and form settings, deduplicates
+signed stamps, and enforces rolling rate limits. Private delivery settings, requests,
+and confirmation records never enter the redirect record. Requests remain with the
+receiving account after a transfer; they expire after 24 months. Email uses a durable
+retry queue and an explicit confirmation for addresses outside the account. The
+production flag stays off until C-44.

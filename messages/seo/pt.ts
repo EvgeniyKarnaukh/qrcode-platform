@@ -1,4 +1,16 @@
 const pt = {
+  "/dashboard/requests": {
+    "title": "Pedidos",
+    "description": "Ainda não há pedidos. Ative o formulário de contacto numa das suas páginas."
+  },
+  "/dashboard/requests/[id]": {
+    "title": "Pedidos · Telefone ou e-mail",
+    "description": "É eliminado para sempre. Uma cópia já enviada para o seu e-mail ou CRM permanece lá."
+  },
+  "/form-privacy/[slug]": {
+    "title": "Privacidade deste formulário",
+    "description": "Os dados são usados para responder ao seu pedido."
+  },
   "/faq": {
     title: "Perguntas frequentes | Lifetime QR Code",
     description: "Respostas diretas sobre códigos QR gratuitos e permanentes, preços, privacidade e o que acontece depois de imprimir.",

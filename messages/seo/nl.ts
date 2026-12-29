@@ -1,4 +1,16 @@
 const nl = {
+  "/dashboard/requests": {
+    "title": "Aanvragen",
+    "description": "Nog geen aanvragen. Zet het contactformulier aan op een van je pagina’s."
+  },
+  "/dashboard/requests/[id]": {
+    "title": "Aanvragen · Telefoon of e-mail",
+    "description": "De aanvraag is dan definitief weg. Een kopie in je e-mail of CRM blijft daar staan."
+  },
+  "/form-privacy/[slug]": {
+    "title": "Privacy van dit formulier",
+    "description": "De gegevens worden gebruikt om je aanvraag te beantwoorden."
+  },
   "/faq": {
     title: "Veelgestelde vragen | Lifetime QR Code",
     description: "Duidelijke antwoorden over gratis en permanente QR-codes, prijzen, privacy en wat er na het drukken gebeurt.",

@@ -1,4 +1,16 @@
 const tr = {
+  "/dashboard/requests": {
+    "title": "Talepler",
+    "description": "Henüz talep yok. Sayfalarınızdan birinde iletişim formunu açın."
+  },
+  "/dashboard/requests/[id]": {
+    "title": "Talepler · Telefon veya e-posta",
+    "description": "Kalıcı olarak silinir. E-postanıza veya CRM’inize gönderilen kopya orada kalır."
+  },
+  "/form-privacy/[slug]": {
+    "title": "Bu formun gizliliği",
+    "description": "Bilgiler talebinizi yanıtlamak için kullanılır."
+  },
   "/faq": {
     title: "Sık sorulan sorular | Lifetime QR Code",
     description: "Ücretsiz ve kalıcı QR kodlar, fiyatlar, gizlilik ve baskıdan sonra olanlar hakkında net yanıtlar.",

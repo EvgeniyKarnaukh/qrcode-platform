@@ -45,5 +45,6 @@ export function pageOrigin(){
   if(process.env.VERCEL_ENV!=="production"&&local){
     try{const u=new URL(local);if(["localhost","127.0.0.1"].includes(u.hostname))return u.origin;}catch{}
   }
+  if(process.env.VERCEL_ENV==="preview"&&/^[a-z0-9.-]+\.vercel\.app$/i.test(process.env.VERCEL_URL??""))return "https://"+process.env.VERCEL_URL;
   return "https://lifetimeqrcode.com";
 }

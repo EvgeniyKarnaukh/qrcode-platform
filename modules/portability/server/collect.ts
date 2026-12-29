@@ -1,4 +1,5 @@
 import "server-only";
+import {exportRequests} from "@/modules/pages/server";
 import pageMessages from "@/messages/page";
 import { listOrdersForUser } from "@/modules/billing/server";
 import { searchDashboardCodes, shortLinkFor } from "@/modules/codes/server";
@@ -38,7 +39,9 @@ export async function collectAccountExport(
 export async function collectWorkspaceExport(account: AccountContext, siteOrigin: string, now: Date, includeScans: boolean): Promise<AccountExport & { scans?: ExportScan[] }> {
   if (!hasPermission(account, "codes.read")) throw new Error("export not allowed");
   // Keep the original free/personal export exactly as before.
-  if (!includeScans && account.isOwner) return collectAccountExport({ id: account.accountId, email: account.email }, siteOrigin, now);
+  const requests=hasPermission(account,"requests.manage")?await exportRequests(account):[];
+  const withRequests=<T extends AccountExport>(data:T)=>requests.length?{...data,requests}:data;
+  if (!includeScans && account.isOwner) return withRequests(await collectAccountExport({ id: account.accountId, email: account.email }, siteOrigin, now));
   const [codes, orders, emails] = await Promise.all([
     searchDashboardCodes(account.accountId, { q: "", folder: "", tag: "", status: "all" }),
     hasPermission(account, "billing.manage") ? listOrdersForUser(account.accountId) : [],
@@ -55,7 +58,7 @@ export async function collectWorkspaceExport(account: AccountContext, siteOrigin
       folder: c.folderName, tags: c.tagNames,
     })),
   });
-  if (!includeScans) return data;
+  if (!includeScans) return withRequests(data);
   // Aggregate country/device/OS rows to one count per code per UTC day.
   const aggregate = new Map<string, ExportScan>();
   for (const row of await scanHistory([...links.keys()])) {
@@ -67,5 +70,5 @@ export async function collectWorkspaceExport(account: AccountContext, siteOrigin
     else aggregate.set(key, { ...link, day: row.day, scans: row.scans });
   }
   const scans = [...aggregate.values()].sort((a, b) => a.code.localeCompare(b.code) || a.day.localeCompare(b.day));
-  return withScanHistory(data, scans);
+  return withRequests(withScanHistory(data, scans));
 }
