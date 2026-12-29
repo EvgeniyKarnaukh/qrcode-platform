@@ -1,6 +1,7 @@
 "use client";
 import {useEffect,useState,useTransition,type ReactNode} from "react";
 import {ART,COLORS,DAYS,type PageContent,type Hours,type Span,type Day,type PageIssues} from "@/modules/pages";
+import {pageImageDimensions,pageImageLimit,stripCanvasImageMetadata,inspectPageImage} from "@/modules/files";
 import {format,formatParts,plural,type Locale} from "@/modules/i18n";
 import type {PageEditorMessages} from "@/messages/page-editor";
 import type {PageMessages} from "@/messages/page";
@@ -28,7 +29,7 @@ async function convertPicture(file:File,kind:"cover"|"logo"){
   const url=URL.createObjectURL(file);
   try{
     const img=new Image();img.src=url;await img.decode();
-    const [w,h]=kind==="cover"?[1200,630]:[256,256];
+    const [w,h]=pageImageDimensions(kind);
     const canvas=document.createElement("canvas");canvas.width=w;canvas.height=h;
     const ctx=canvas.getContext("2d");if(!ctx)throw new Error("photoType");
     const scale=Math.max(w/img.naturalWidth,h/img.naturalHeight);
@@ -38,7 +39,11 @@ async function convertPicture(file:File,kind:"cover"|"logo"){
     for(let q=.9;q>=.09;q-=.1){
       let blob=await new Promise<Blob|null>(resolve=>canvas.toBlob(resolve,"image/webp",q));
       if(blob?.type!=="image/webp")blob=await new Promise<Blob|null>(resolve=>canvas.toBlob(resolve,"image/jpeg",q));
-      if(blob&&blob.size<=(kind==="cover"?200_000:60_000))return blob;
+      if(!blob)continue;
+      const clean=stripCanvasImageMetadata(new Uint8Array(await blob.arrayBuffer()));
+      if(clean.length>pageImageLimit(kind))continue;
+      const type=inspectPageImage(clean,kind);
+      if(type)return new Blob([clean],{type});
     }
     throw new Error("photoSize");
   }finally{URL.revokeObjectURL(url);}

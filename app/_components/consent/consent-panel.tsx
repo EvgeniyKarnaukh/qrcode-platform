@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { CONSENT_COOKIE, CONSENT_MAX_AGE, DENIED, serializeConsent, type Consent } from "@/modules/consent";
 import type { ConsentMessages } from "@/messages/consent";
-import { applyGoogleChoice, measure, readChoice } from "./measurement";
+import { usePathname, useSearchParams } from "next/navigation";
+import { applyGoogleChoice, clearAnalyticsCookies, pageChanged, readChoice, rememberLanding, signupCompleted } from "./measurement";
 
 const button = "min-h-12 cursor-pointer rounded-control border border-line-strong bg-surface px-4 font-medium text-ink hover:border-ink focus-visible:outline-2";
 const primary = "min-h-12 cursor-pointer rounded-control bg-evergreen px-4 font-semibold text-white hover:bg-evergreen-deep focus-visible:outline-2";
@@ -11,6 +12,13 @@ const primary = "min-h-12 cursor-pointer rounded-control bg-evergreen px-4 font-
 function writeChoice(next: Consent) {
   delete document.documentElement.dataset.cookieAnswer;
   document.cookie = `${CONSENT_COOKIE}=${serializeConsent(next)}; Path=/; Max-Age=${CONSENT_MAX_AGE}; SameSite=Lax${location.protocol === "https:" ? "; Secure" : ""}`;
+}
+
+function PageMeasurement() {
+  const pathname = usePathname();
+  const search = useSearchParams();
+  useLayoutEffect(() => { pageChanged(); }, [pathname, search]);
+  return null;
 }
 
 export function ConsentPanel({ t }: { t: ConsentMessages }) {
@@ -21,6 +29,7 @@ export function ConsentPanel({ t }: { t: ConsentMessages }) {
   const banner = useRef<HTMLElement>(null);
 
   useEffect(() => {
+    rememberLanding();
     // An answer tapped before this component was ready counts too.
     const early = document.documentElement.dataset.cookieAnswer;
     let saved = readChoice();
@@ -30,30 +39,20 @@ export function ConsentPanel({ t }: { t: ConsentMessages }) {
     }
     queueMicrotask(() => { setChoice(saved); setReady(true); });
     applyGoogleChoice(saved ?? DENIED);
+    pageChanged();
     const openSettings = () => {
       setDraft(readChoice() ?? DENIED);
       dialog.current?.showModal();
     };
     document.addEventListener("ltqr-cookie-settings", openSettings);
-    const submit = (event: Event) => {
-      const form = event.target;
-      if (!(form instanceof HTMLFormElement) || !form.querySelector('[name="consent"]:checked')) return;
-      const path = location.pathname.replace(/^\/[a-z]{2}(?=\/)/, "");
-      if ((path === "/create" && form.querySelector('[name="destination"]')) ||
-          (path === "/packs" && form.querySelector('[name="sku"]'))) {
-        measure("begin_checkout", { currency: "EUR" });
-      }
-    };
-    document.addEventListener("submit", submit, true);
     const url = new URL(location.href);
     if (url.searchParams.get("__signup") === "1") {
-      measure("sign_up", { method: "email" });
+      signupCompleted();
       url.searchParams.delete("__signup");
       history.replaceState(history.state, "", url);
     }
     return () => {
       document.removeEventListener("ltqr-cookie-settings", openSettings);
-      document.removeEventListener("submit", submit, true);
     };
   }, []);
 
@@ -93,12 +92,15 @@ export function ConsentPanel({ t }: { t: ConsentMessages }) {
 
   function save(next: Consent) {
     writeChoice(next);
-    const revoke = choice?.advertising && !next.advertising;
+    const revokeAnalytics = choice?.analytics && !next.analytics;
+    const revoke = revokeAnalytics || (choice?.advertising && !next.advertising);
     setChoice(next);
     applyGoogleChoice(next);
     dialog.current?.close();
     // A loaded third-party script cannot be unloaded reliably.
+    if (!next.analytics) clearAnalyticsCookies();
     if (revoke) location.reload();
+    else pageChanged();
   }
   function settings() {
     setDraft(choice ?? DENIED);
@@ -107,6 +109,7 @@ export function ConsentPanel({ t }: { t: ConsentMessages }) {
 
   const linkStart = t.description.lastIndexOf(t.descriptionSettings);
   return <>
+    <Suspense fallback={null}><PageMeasurement /></Suspense>
     {/* In the HTML from the start, but shown only when cookieQuestionScript finds no answer yet. */}
     {!choice && <section ref={banner} data-testid="cookie-banner" aria-labelledby="cookie-title" className={`${ready ? "" : "hidden in-data-[cookies=ask]:block"} fixed inset-x-3 bottom-3 z-40 rounded-[20px] bg-white p-4 shadow-[0_8px_32px_rgb(11_42_59_/_0.24)] sm:right-auto sm:w-[min(560px,calc(100%-24px))] print:hidden`}>
       <div className="flex flex-col gap-3">
@@ -128,9 +131,9 @@ export function ConsentPanel({ t }: { t: ConsentMessages }) {
       <div className="my-5 flex flex-col gap-4">
         <label className="flex items-start gap-3"><input type="checkbox" checked disabled className="mt-1 size-5" />
           <span><strong>{t.necessary}</strong><span className="block text-sm text-muted">{t.necessaryDescription}</span></span></label>
-        <label className="flex items-start gap-3"><input type="checkbox" checked={draft.analytics} onChange={(e) => setDraft({ ...draft, analytics: e.target.checked })} className="mt-1 size-5" />
-          <span><strong>{t.analytics}</strong></span></label>
-        <label className="flex items-start gap-3"><input type="checkbox" checked={draft.advertising} onChange={(e) => setDraft({ ...draft, advertising: e.target.checked })} className="mt-1 size-5" />
+        <label className="flex items-start gap-3"><input type="checkbox" data-testid="cookie-analytics" checked={draft.analytics} onChange={(e) => setDraft({ ...draft, analytics: e.target.checked })} className="mt-1 size-5" />
+          <span><strong>{t.analytics}</strong><span className="block text-sm text-muted">{t.analyticsDescription}</span></span></label>
+        <label className="flex items-start gap-3"><input type="checkbox" data-testid="cookie-advertising" checked={draft.advertising} onChange={(e) => setDraft({ ...draft, advertising: e.target.checked })} className="mt-1 size-5" />
           <span><strong>{t.advertising}</strong><span className="block text-sm text-muted">{t.advertisingDescription}</span></span></label>
       </div>
       <div className="flex flex-wrap gap-2">

@@ -23,5 +23,6 @@ export function openingHours(hours:Hours, now:Date, lang:Locale, t:PageMessages)
   }
   const groups:{start:number;end:number;spans:Span[]}[]=[];
   DAYS.forEach((d,i)=>{const spans=hours.days[d];const last=groups.at(-1);if(last && JSON.stringify(last.spans)===JSON.stringify(spans))last.end=i;else groups.push({start:i,end:i,spans});});
-  return {status, rows:groups.map(g=>({day:g.start===g.end?dayLabel(g.start,lang):new Intl.DateTimeFormat(intlLocale(lang),{weekday:"short",timeZone:"UTC"}).formatRange(new Date(Date.UTC(2026,0,5+g.start)),new Date(Date.UTC(2026,0,5+g.end))),time:g.spans.length?g.spans.map(s=>format(t.span,{from:timeLabel(s.from,lang),to:timeLabel(s.to,lang)})).join(" · "):t.closed}))};
+  // ICU date-range punctuation differs between Node and Chromium. Use one explicit separator.
+  return {status, rows:groups.map(g=>({day:g.start===g.end?dayLabel(g.start,lang):dayLabel(g.start,lang)+" – "+dayLabel(g.end,lang),time:g.spans.length?g.spans.map(s=>format(t.span,{from:timeLabel(s.from,lang),to:timeLabel(s.to,lang)})).join(" · "):t.closed}))};
 }

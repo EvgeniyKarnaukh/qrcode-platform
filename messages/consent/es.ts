@@ -1,6 +1,6 @@
 const es = {
   title: "Sus preferencias de cookies",
-  description: "¿Podemos usar cookies para saber qué anuncios traen clientes? Puede cambiarlo en cualquier momento en los ajustes de cookies.",
+  description: "¿Podemos usar cookies para saber cómo se encuentra y se usa este sitio y qué anuncios traen clientes? Puede cambiarlo en cualquier momento en los ajustes de cookies.",
   descriptionSettings: "ajustes de cookies",
   accept: "Aceptar todas",
   reject: "Rechazar todas",
@@ -10,6 +10,7 @@ const es = {
   necessary: "Necesarias",
   necessaryDescription: "Siempre activas para iniciar sesión y guardar sus preferencias.",
   analytics: "Analítica",
+  analyticsDescription: "Nos muestra cómo se encuentra y se usa este sitio.",
   advertising: "Publicidad",
   advertisingDescription: "Ayuda a medir los resultados de nuestros anuncios.",
   save: "Guardar preferencias",

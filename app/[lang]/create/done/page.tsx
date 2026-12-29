@@ -1,5 +1,6 @@
 import pageEditor from "@/messages/page-editor";
 import {getPage} from "@/modules/pages/server";
+import { FoundSection } from "@/app/_components/consent/found-section";
 import pageMessages from "@/messages/page";
 import { seoMetadata } from "@/app/_lib/seo";
 import Link from "next/link";
@@ -86,9 +87,10 @@ async function Result({ searchParams }: { searchParams: PageProps<"/[lang]/creat
       <p className="font-mono text-ink" data-testid="short-link">{link}</p>
     </>}>
     <ClearDraft />
-    {value !== null && <PurchaseConversion sessionId={sessionId} value={value} />}
+    {value !== null && <PurchaseConversion sessionId={sessionId} value={value} item="permanent_single" />}
     <DoneDownload text={qrText} filename={`qr-${code.slug}`} style={style} m={generator.download} copy={c} close={copy.dashboardUi.close} />
     {code.contentType==="page"&&<Link data-testid="fill-in-page" href={signedInAsBuyer?to(`/dashboard/codes/${code.id}/page`):`${to("/login")}?email=${encodeURIComponent(email)}&next=${encodeURIComponent(to(`/dashboard/codes/${code.id}/page`))}`} className={momentPrimary}>{(await getMessages(pageEditor)).fillIn}</Link>}
     <Link href={signedInAsBuyer ? to("/dashboard") : `${to("/login")}?email=${encodeURIComponent(email)}`} className={momentTextButton} data-testid="open-dashboard">{c.openCodes}</Link>
+    {sessionId && <Suspense fallback={null}><FoundSection sessionId={sessionId} /></Suspense>}
   </MomentContent>;
 }

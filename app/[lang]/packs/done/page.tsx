@@ -1,3 +1,4 @@
+import { FoundSection } from "@/app/_components/consent/found-section";
 import { seoMetadata } from "@/app/_lib/seo";
 import Link from "next/link";
 import { after } from "next/server";
@@ -70,10 +71,11 @@ async function Result({
     testId="pack-ready" data={{ "data-credits": result.credits }}
     lead={<><p>{copy.text}</p>{balance !== null && balance > result.credits && <p>{plural(locale, balance, t.balance)}</p>}</>}
     note={!signedInAsBuyer && <p>{formatParts(t.otherEmail, { email: <strong key="email" className="text-ink">{result.email}</strong> })}</p>}>
-    {value !== null && <PurchaseConversion sessionId={sessionId} value={value} />}
+    {value !== null && <PurchaseConversion sessionId={sessionId} value={value} item={result.credits === 10 ? "pack_10" : "pack_50"} />}
     {signedInAsBuyer ? <>
       <Link href={to("/dashboard/bulk")} className={momentPrimary} data-testid="pack-make">{t.makeCodes}</Link>
       <Link href={to("/create")} className={momentTextButton} data-testid="pack-one">{copy.oneByOne}</Link>
     </> : <Link data-testid="pack-make" href={`${to("/login")}?email=${encodeURIComponent(result.email)}&next=${encodeURIComponent(to("/dashboard/bulk"))}`} className={momentPrimary}>{t.signInAndMake}</Link>}
+    {sessionId && <Suspense fallback={null}><FoundSection sessionId={sessionId} /></Suspense>}
   </MomentContent>;
 }

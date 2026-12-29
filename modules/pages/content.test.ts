@@ -57,6 +57,13 @@ test("opening status: before, within, between, after, overnight, closed and fore
   assert.equal(status("2026-12-28T09:00Z",{timeZone:"UTC",days:emptyDays()}),"Closed");
   assert.match(status("2026-12-28T07:00Z",{...schedule,timeZone:"Europe/Paris"}),/Open today until 12:00/);
 });
+test("weekday ranges use the same explicit separator in server and browser", () => {
+  const hours:Hours={timeZone:"UTC",days:{...emptyDays(),mon:[{from:"08:00",to:"17:00"}]}};
+  assert.deepEqual(openingHours(hours,new Date("2026-12-29T12:00Z"),"en",en).rows,[
+    {day:"Mon",time:"08:00 to 17:00"},
+    {day:"Tue – Sun",time:"Closed"},
+  ]);
+});
 test("opening hours follow local clocks through spring DST", () => {
   const hours:Hours = {timeZone:"Europe/Dublin",days:{...emptyDays(),sun:[{from:"00:30",to:"03:00"}]}};
   assert.match(status("2026-03-29T00:45Z",hours),/Open today until 03:00/);

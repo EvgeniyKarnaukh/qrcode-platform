@@ -271,6 +271,10 @@ const it = {
     title: "Dettaglio fattura per amministratori",
     description: "Dettaglio di una fattura riservato all’amministrazione.",
   },
+  "/admin/sources": {
+    title: "Amministrazione QR: fonti",
+    description: "Rapporto amministrativo riservato sulle fonti di acquisto e promozione.",
+  },
   "/admin/orders": {
     title: "Ordini di codici QR per amministratori",
     description: "Panoramica di amministrazione riservata degli ordini.",

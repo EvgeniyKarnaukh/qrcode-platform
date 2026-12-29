@@ -1,6 +1,6 @@
+import "server-only";
 import { getPage } from "@/modules/pages/server";
 import editorMessages from "@/messages/page-editor";
-import "server-only";
 import emailMessages from "@/messages/emails";
 import generatorMessages from "@/messages/generator";
 import { rememberPurchaseLanguage } from "@/modules/auth/server";

@@ -100,9 +100,16 @@ test("buy page by card, keep canceled draft and print the same slug through both
   await capture(page,info,"saved");
   const content=(await db.from("code_pages").select("content").eq("code_id",code.id).single()).data!.content;
   expect(content.name).toBe("Updated café");
+  const now=new Date();
+  await page.clock.setFixedTime(now);
+  await page.reload();
   if(page.viewportSize()!.width<860)await page.getByTestId("page-view").click();
-  const previewHtml=await page.getByTestId("page-preview").filter({visible:true}).getAttribute("srcdoc");
-  expect(previewHtml).toBe(renderPage({content:parsePage(content),messages,lang:"en",slug,now:new Date(),origin:"http://localhost:3000",branded:true}).html);
+  const preview=page.getByTestId("page-preview").filter({visible:true});
+  const expected=renderPage({content:parsePage(content),messages,lang:"en",slug,now,origin:"http://localhost:3000",branded:true}).html;
+  await expect(preview).toHaveAttribute("srcdoc",expected);
+  const publicPage=await request.get("/qr/"+slug,{headers:{"Accept-Language":"en"}});
+  expect(publicPage.ok()).toBe(true);
+  expect(await publicPage.text()).toBe(expected);
   if(page.viewportSize()!.width<860)await page.getByTestId("page-sheet-preview").getByTestId("page-sheet-done").click();
   await page.goto(detail);
   await page.getByTestId("code-menu").click();
@@ -155,7 +162,11 @@ test("buy a page with credit; upload scrubbed images, handle R2 outage and prese
   }),"base64");
   // APP1 EXIF, little-endian TIFF GPS IFD pointer to empty GPS IFD.
   const exif=Buffer.from("ffe1002845786966000049492a0008000000010025880400010000001a00000000000000000000000000","hex");
+  const uploaded=page.waitForResponse(r=>r.url().includes("/api/pages/files?kind=cover")&&r.request().method()==="POST");
   await upload.setInputFiles({name:"gps.jpg",mimeType:"image/jpeg",buffer:Buffer.concat([raw.subarray(0,2),exif,raw.subarray(2)])});
+  const result=await uploaded;
+  expect(result.ok()).toBe(true);
+  expect(await result.json()).toMatchObject({id:expect.stringMatching(/^[a-f0-9]{64}$/)});
   await expect.poll(async()=> (await db.from("page_images").select("id").eq("account_id",owner)).data?.length).toBe(1);
   await expect(page.getByTestId("page-sheet-done")).toBeEnabled();
   const file=(await db.from("page_images").select("id,bytes,r2_bucket").eq("account_id",owner).single()).data!;
@@ -163,7 +174,13 @@ test("buy a page with credit; upload scrubbed images, handle R2 outage and prese
   const served=await request.get("/api/pages/files/"+file.id);
   expect(served.status()).toBe(200);
   expect(served.headers()["cache-control"]).toContain("immutable");
-  expect((await served.body()).includes(Buffer.from("Exif"))).toBe(false);
+  const servedBytes=await served.body();
+  expect(servedBytes.includes(Buffer.from("Exif"))).toBe(false);
+  expect(servedBytes.includes(Buffer.from("ICCP"))).toBe(false);
+  const crossOrigin=await page.request.post("/api/pages/files?kind=cover",{
+    headers:{origin:"https://other.example"},data:servedBytes,
+  });
+  expect(crossOrigin.status()).toBe(403);
   await page.getByTestId("page-logo").setInputFiles({name:"logo.jpg",mimeType:"image/jpeg",buffer:raw});
   await expect.poll(async()=> (await db.from("page_images").select("id").eq("account_id",owner)).data?.length).toBe(2);
   await expect(page.getByTestId("page-sheet-done")).toBeEnabled();

@@ -1,5 +1,7 @@
 "use server";
 
+import { checkoutSource } from "@/modules/marketing/server";
+
 import { parseWaitlistSignup, type WaitlistIssue, type WaitlistPlan } from "@/modules/marketing";
 import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/modules/auth/server";
@@ -66,6 +68,7 @@ export async function subscribeAction(paths: SubscriptionPaths, _prev: Subscript
       user: await getCurrentUser(),
       consent: { termsVersion: site.termsVersion, acceptedAt: new Date().toISOString() },
       reviewAsk: reviewAskFromForm(form),
+      source: await checkoutSource(),
       // The payment page, the way back and the renewal reminder are all in the page's language.
       locale,
       successPath: SUCCESS_PATH,

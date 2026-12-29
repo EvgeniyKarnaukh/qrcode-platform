@@ -271,6 +271,10 @@ const tr = {
     title: "QR kod yönetimi: fatura ayrıntıları",
     description: "Tek bir faturanın yalnızca yöneticilere açık görünümü.",
   },
+  "/admin/sources": {
+    title: "QR yönetimi: kaynaklar",
+    description: "Satın alma ve tanıtım kaynaklarının kısıtlı yönetim raporu.",
+  },
   "/admin/orders": {
     title: "QR kod yönetimi: siparişler",
     description: "Siparişlerin kısıtlı yönetim özeti.",

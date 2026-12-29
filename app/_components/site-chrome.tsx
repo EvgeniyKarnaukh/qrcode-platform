@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PublicMenu } from "./public-menu";
 import { CookieSettingsButton } from "./consent/settings-button";
 import type { ReactNode } from "react";
 import siteMessages from "@/messages/site";
@@ -49,13 +50,13 @@ const languageOptions = LOCALES.map((lang) => ({
 export async function SiteHeader({ legal = false, currentPath }: { legal?: boolean; currentPath?: string } = {}) {
   const [locale, t, copy] = await Promise.all([getLocale(), getMessages(chromeMessages), getMessages(siteMessages)]);
   const row = (path: string, label: string, icon: IconName, testId: string, value?: string) => (
-    <a href={href(locale, path)} data-testid={testId} aria-current={currentPath === path ? "page" : undefined}
+    <Link href={href(locale, path)} prefetch={false} data-testid={testId} aria-current={currentPath === path ? "page" : undefined}
       className="public-menu-row">
       <Icon name={icon} className="public-menu-icon" />
       <span className="public-menu-label">{label}</span>
       {value && <span className="public-menu-value">{value}</span>}
       <Icon name="chevron-right" className="public-menu-chevron" />
-    </a>
+    </Link>
   );
   return (
     <header className="bg-white">
@@ -64,14 +65,7 @@ export async function SiteHeader({ legal = false, currentPath }: { legal?: boole
           <LogoMark className="size-[34px]" />
           <span className="font-display text-lg font-semibold leading-tight">{site.brandName}</span>
         </Link>
-        <button type="button" className="flex size-11 shrink-0 cursor-pointer items-center justify-center md:hidden" data-testid="public-menu-toggle"
-          popoverTarget="public-header-menu" aria-label={t.menu}><Icon name="menu" className="size-6" /></button>
-        <nav id="public-header-menu" popover="auto" aria-label={t.main} data-testid="public-menu" className="public-menu">
-          <div className="public-menu-title md:hidden">
-            <h2 className="font-display text-[25px] font-semibold">{t.menu}</h2>
-            <button type="button" aria-label={t.close} data-testid="public-menu-close" popoverTarget="public-header-menu" popoverTargetAction="hide"
-              className="flex size-11 items-center justify-center rounded-full bg-white"><Icon name="close" /></button>
-          </div>
+        <PublicMenu menu={t.menu} main={t.main} close={t.close} openIcon={<Icon name="menu" className="size-6" />} closeIcon={<Icon name="close" className="size-6" />}>
           <div className="public-menu-group md:contents">
             {row("/dashboard", copy.home.codes, "user", "public-menu-codes", copy.doneUi.signIn)}
           </div>
@@ -88,7 +82,7 @@ export async function SiteHeader({ legal = false, currentPath }: { legal?: boole
               <LanguageSwitcher locale={locale} label={t.language} options={languageOptions} surface="public" />
             </div>
           </div>
-        </nav>
+        </PublicMenu>
       </div>
       {legal && locale !== "en" ? <p className="mx-auto max-w-[1200px] px-5 pb-3 text-sm text-muted">{t.legalNotice}</p> : null}
     </header>

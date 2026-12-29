@@ -1,5 +1,7 @@
 "use server";
 
+import { checkoutSource } from "@/modules/marketing/server";
+
 import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/modules/auth/server";
 import { isPackSku } from "@/modules/billing";
@@ -30,6 +32,7 @@ export async function buyPack(_prev: PackState, form: FormData): Promise<PackSta
       user: await getCurrentUser(),
       consent: { termsVersion: site.termsVersion, acceptedAt: new Date().toISOString() },
       reviewAsk: reviewAskFromForm(form),
+      source: await checkoutSource(),
     });
   } catch (error) {
     console.error("[packs] checkout failed", error);
