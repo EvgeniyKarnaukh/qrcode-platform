@@ -100,3 +100,19 @@ test("page tools belong only to the appropriate plans and roles", () => {
   assert.equal(roleCan("editor","connections.manage"),false);
   assert.equal(roleCan("admin","connections.manage"),true);
 });
+
+test("main button is hidden without losing its URL, and overlapping hours are rejected",()=>{
+  const content=parsePage({name:"Shop",button:{label:"Visit",url:"https://example.com"},show:{button:false}});
+  const html=renderPage({content,messages:en,lang:"en",slug:"test",origin:"https://lifetimeqrcode.com",now:new Date(0),branded:true}).html;
+  assert.ok(!html.includes("https://example.com"));
+  assert.equal(content.button?.url,"https://example.com");
+  assert.equal(validatePage({...content,hours:{timeZone:"UTC",days:{...emptyDays(),sun:[{from:"22:00",to:"03:00"}],mon:[{from:"02:00",to:"04:00"}]}}}).hours,"invalid");
+});
+test("cover and logo use the immutable image endpoint with drawing fallback",()=>{
+  const id="a".repeat(64);
+  const c=parsePage({name:"Shop",color:"green",cover:{kind:"photo",file:id},logo:{kind:"file",file:id}});
+  const html=renderPage({content:c,messages:en,lang:"en",slug:"test",origin:"https://lifetimeqrcode.com",now:new Date(0),branded:true}).html;
+  assert.match(html,/data-art="garden"/);
+  assert.match(html,/width="1200" height="630" fetchpriority="high"/);
+  assert.ok(html.includes("/api/pages/files/"+id));
+});

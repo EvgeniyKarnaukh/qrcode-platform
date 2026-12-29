@@ -235,6 +235,10 @@ const tr = {
     title: "Satın alma makbuzu | Lifetime QR Code",
     description: "Hesabınızdaki seçili bir satın almanın makbuzunu görüntüleyin.",
   },
+  "/dashboard/codes/[id]/page": {
+    title: "Sayfanızı düzenleyin",
+    description: "Kalıcı QR kodunuzun açtığı sayfanın adını, görselini, düğmelerini ve çalışma saatlerini düzenleyin.",
+  },
   "/dashboard/codes/[id]": {
     title: "Kalıcı QR kodu ayrıntıları",
     description: "Seçili kalıcı QR kodunu görüntüleyin, indirin ve yönetin.",

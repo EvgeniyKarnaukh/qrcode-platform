@@ -2,6 +2,7 @@ import "server-only";
 import { alertOps, serviceSupabase } from "@/modules/core/server";
 import { logoKey } from "../domain/logo.ts";
 import { copyToR2 } from "./logos.ts";
+import { deleteUnusedPageImages } from "./page-images.ts";
 import { r2Bucket, r2Delete } from "./r2.ts";
 
 const KEEP_UNUSED_DAYS = 30;
@@ -25,6 +26,7 @@ export async function runFilesJob(now = new Date()): Promise<FilesJobResult> {
   try {
     if (result.bucket) result.copied = await copyMissing(result.bucket);
     result.deleted = await deleteUnused(new Date(now.getTime() - KEEP_UNUSED_DAYS * 86_400_000).toISOString(), result.bucket);
+    result.deleted += await deleteUnusedPageImages(new Date(now.getTime() - KEEP_UNUSED_DAYS * 86_400_000).toISOString());
   } catch (error) {
     result.ok = false;
     result.error = error instanceof Error ? error.message : String(error);

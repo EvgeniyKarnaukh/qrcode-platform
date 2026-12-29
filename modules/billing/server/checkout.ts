@@ -1,4 +1,6 @@
 import "server-only";
+import type { PageContent } from "@/modules/pages";
+import { insertPendingPage } from "@/modules/pages/server";
 import { connection } from "next/server";
 import { ensureAccountForEmail } from "@/modules/auth/server";
 import { serviceSupabase } from "@/modules/core/server";
@@ -29,6 +31,7 @@ export async function startPermanentCodeCheckout(input: {
   style?: object | null;
   /** Non-link codes (vCard, Wi-Fi…) open a hosted page; content already validated (ADR 0012). */
   contentType?: ContentType;
+  page?: PageContent;
   siteOrigin: string;
   /** Page language: Stripe sends the buyer back to the same language, receipts use it too. */
   locale?: Locale;
@@ -55,6 +58,7 @@ export async function startPermanentCodeCheckout(input: {
     style: input.style ?? null,
     contentType: input.contentType,
   });
+  if(input.page) await insertPendingPage(code.id,input.page);
   const metadata = {
     app: APP_TAG,
     code_id: code.id,

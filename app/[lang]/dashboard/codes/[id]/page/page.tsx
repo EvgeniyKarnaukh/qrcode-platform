@@ -1,0 +1,34 @@
+import {seoMetadata} from "@/app/_lib/seo";
+import {pageOrigin} from "@/modules/pages/server";
+import {getEntitlements} from "@/modules/entitlements/server";
+import {can} from "@/modules/entitlements";
+import {Suspense} from "react";
+import {notFound,redirect} from "next/navigation";
+import {getCurrentUser} from "@/modules/auth/server";
+import {getAccountContext,hasPermission} from "@/modules/workspaces/server";
+import {getOrganizedCode,shortLinkPartsFor} from "@/modules/codes/server";
+import {isLabelId} from "@/modules/codes";
+import {getEditablePage} from "@/modules/pages/server";
+import {getHref,getLocale,getMessages} from "@/modules/i18n/server";
+import editorMessages from "@/messages/page-editor";
+import pageMessages from "@/messages/page";
+import siteMessages from "@/messages/site";
+import safetyMessages from "@/messages/safety";
+import {requestOrigin} from "@/app/_lib/origin";
+import {AccountHeader} from "@/app/_components/account/account-header";
+import {PageEditor} from "./editor";
+export function generateMetadata(){return seoMetadata("/dashboard/codes/[id]/page");}
+export default function EditorPage({params}:PageProps<"/[lang]/dashboard/codes/[id]/page">){
+  return <Suspense fallback={<AccountHeader active="codes" loading/>}><Editor params={params}/></Suspense>;
+}
+async function Editor({params}:{params:Promise<{lang:string;id:string}>}){
+  const [{id},user,to,locale,t,m,s,safety,origin]=await Promise.all([params,getCurrentUser(),getHref(),getLocale(),getMessages(editorMessages),getMessages(pageMessages),getMessages(siteMessages),getMessages(safetyMessages),requestOrigin()]);
+  if(!user)redirect(`${to("/login")}?next=${encodeURIComponent(to(`/dashboard/codes/${id}/page`))}`);
+  if(!isLabelId(id))notFound();
+  const account=await getAccountContext(user.id,user.email);
+  if(!hasPermission(account,"codes.edit"))notFound();
+  const code=await getOrganizedCode(account.accountId,id);
+  if(!code||code.contentType!=="page"||!["active","archived"].includes(code.status))notFound();
+  const [data,entitlements]=await Promise.all([getEditablePage(id,code.name??code.slug),getEntitlements(account.accountId)]);
+  return <><AccountHeader active="codes"/><PageEditor id={id} slug={code.slug} initial={data} locale={locale} origin={pageOrigin()} branded={!can(entitlements,"white_label")} link={shortLinkPartsFor(origin,code).link} t={t} m={m} unsafe={safety.unsafeLink} back={to(`/dashboard/codes/${id}`)} backText={s.dashboardUi.title}/></>;
+}

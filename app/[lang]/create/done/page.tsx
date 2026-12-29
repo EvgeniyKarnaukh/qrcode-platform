@@ -1,3 +1,5 @@
+import pageEditor from "@/messages/page-editor";
+import {getPage} from "@/modules/pages/server";
 import pageMessages from "@/messages/page";
 import { seoMetadata } from "@/app/_lib/seo";
 import Link from "next/link";
@@ -77,7 +79,7 @@ async function Result({ searchParams }: { searchParams: PageProps<"/[lang]/creat
     title={c.ready}
     lead={<p>{code.contentType === "url" ? formatParts(c.opens, {
       destination: <span key="destination" className="font-medium text-ink">{code.destination?.replace(/^https:\/\//i, "")}</span>,
-    }) : code.contentType === "page" ? (await getMessages(pageMessages)).kind : t.opensContent}</p>}
+    }) : code.contentType === "page" ? <>{(await getMessages(pageMessages)).kind}: {(await getPage(code.id,code.name??"")).name}</> : t.opensContent}</p>}
     note={<>
       {!signedInAsBuyer && <p>{formatParts(c.findUnder, { email: <strong key="email" className="text-ink">{email}</strong> })}</p>}
       <p className="mt-2">{t.short}</p>
@@ -86,6 +88,7 @@ async function Result({ searchParams }: { searchParams: PageProps<"/[lang]/creat
     <ClearDraft />
     {value !== null && <PurchaseConversion sessionId={sessionId} value={value} />}
     <DoneDownload text={qrText} filename={`qr-${code.slug}`} style={style} m={generator.download} copy={c} close={copy.dashboardUi.close} />
+    {code.contentType==="page"&&<Link data-testid="fill-in-page" href={signedInAsBuyer?to(`/dashboard/codes/${code.id}/page`):`${to("/login")}?email=${encodeURIComponent(email)}&next=${encodeURIComponent(to(`/dashboard/codes/${code.id}/page`))}`} className={momentPrimary}>{(await getMessages(pageEditor)).fillIn}</Link>}
     <Link href={signedInAsBuyer ? to("/dashboard") : `${to("/login")}?email=${encodeURIComponent(email)}`} className={momentTextButton} data-testid="open-dashboard">{c.openCodes}</Link>
   </MomentContent>;
 }

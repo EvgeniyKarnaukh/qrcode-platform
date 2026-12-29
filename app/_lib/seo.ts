@@ -29,6 +29,7 @@ const PRIVATE_CANONICAL: Partial<Record<SeoPath, string>> = {
   "/dashboard/cancelled/[id]": "/dashboard/plan",
   "/dashboard/scans/[id]": "/dashboard",
   "/dashboard/codes/[id]": "/dashboard",
+  "/dashboard/codes/[id]/page": "/dashboard",
   "/dashboard/clients/[id]": "/dashboard/clients",
   "/admin/codes/[id]": "/admin/codes",
   "/admin/invoices/[id]": "/admin/invoices",

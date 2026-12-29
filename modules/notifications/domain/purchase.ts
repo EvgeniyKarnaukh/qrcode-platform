@@ -74,6 +74,7 @@ interface Common {
 
 export interface CodePurchaseEmail extends Common {
   kind: "code";
+  actionLabel?:string;
   code: { name: string | null; link: string; destination: string };
   /** `cid:` reference of the attached PNG shown in the email. */
   imageSrc: string;
@@ -227,7 +228,7 @@ export function renderPurchaseEmail(input: PurchaseEmail): RenderedEmail {
       ),
       paragraph(c.editNote),
       paragraph(c.filesNote, { muted: true }),
-      button(c.cta, input.actionUrl),
+      button(input.actionLabel??c.cta, input.actionUrl),
       paragraph(fill(c.signInNote, { email }), { small: true, muted: true }),
       raw('<div style="height:8px"></div>'),
       receiptCard(input),
@@ -256,7 +257,7 @@ export function renderPurchaseEmail(input: PurchaseEmail): RenderedEmail {
           .join("\n"),
         c.editNote,
         c.filesNote,
-        `${c.cta}: ${input.actionUrl}`,
+        `${input.actionLabel??c.cta}: ${input.actionUrl}`,
         receiptText(input),
         input.withConsentNote ? c.consentNote : null,
         emailFooterText(footerInput(input)),

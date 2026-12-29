@@ -11,7 +11,7 @@ import { localeFromAcceptLanguage } from "@/modules/i18n";
 import { LINK_HOST_HEADER, opensOnHost, resolveRedirect, scanPage } from "@/modules/redirect";
 import { publishLinkHost } from "@/modules/redirect/server";
 import { parsePage, renderPage } from "@/modules/pages";
-import { getPage } from "@/modules/pages/server";
+import { getPage, pageOrigin } from "@/modules/pages/server";
 import pageMessages from "@/messages/page";
 import hostedMessages from "@/messages/hosted";
 import scanPages from "@/messages/scan-pages/all";
@@ -74,7 +74,7 @@ export async function GET(request: Request, { params }: RouteContext<"/qr/[slug]
             pageMessages.load(lang),
             showsOurName(code.ownerId),
           ]);
-          const origin = "https://lifetimeqrcode.com";
+          const origin = pageOrigin();
           const { html } = renderPage({ content, messages, lang, slug, now: new Date(), origin, branded, form: null, booking: null });
           return new Response(html, { headers: {
             "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex",

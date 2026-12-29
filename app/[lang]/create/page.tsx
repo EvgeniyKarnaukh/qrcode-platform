@@ -1,3 +1,6 @@
+import pageEditor from "@/messages/page-editor";
+import pageMessages from "@/messages/page";
+import {site} from "@/app/_lib/site";
 import { seoMetadata, SeoJsonLd } from "@/app/_lib/seo";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -26,8 +29,8 @@ export function generateMetadata() {
 const SAMPLE_QR_TEXT = shortLinkQrText(shortLinkUrl("https://ltqr.net", "abcdefg"), true);
 
 export default async function CreatePage({ searchParams }: PageProps<"/[lang]/create">) {
-  const [styleMessages, generator, copy, locale, to, review] = await Promise.all([
-    getMessages(codeStyle), getMessages(generatorMessages), getMessages(siteMessages), getLocale(), getHref(), getMessages(reviewMessages),
+  const [styleMessages, generator, copy, locale, to, review,editor,pageCopy] = await Promise.all([
+    getMessages(codeStyle), getMessages(generatorMessages), getMessages(siteMessages), getLocale(), getHref(), getMessages(reviewMessages), getMessages(pageEditor),getMessages(pageMessages),
   ]);
   const c = copy.create;
   const price = formatPrice(locale, SKUS.permanent_single.amount, "EUR");
@@ -40,7 +43,7 @@ export default async function CreatePage({ searchParams }: PageProps<"/[lang]/cr
       <Suspense><CanceledNotice searchParams={searchParams} /></Suspense>
     </header>
   );
-  const form = { price, styleMessages, sampleText: SAMPLE_QR_TEXT, copy: copy.formUi, locale, generator, labels: copy.dashboardUi, heading, reviewLabel: reviewsEnabled() ? review.decline : null };
+  const form = { editor,pageCopy,origin:site.url,price, styleMessages, sampleText: SAMPLE_QR_TEXT, copy: copy.formUi, locale, generator, labels: copy.dashboardUi, heading, reviewLabel: reviewsEnabled() ? review.decline : null };
   const points = [
     { icon: "edit", title: c.editTitle, text: c.editText },
     { icon: "download", title: c.downloadTitle, text: c.downloadText },
@@ -54,7 +57,7 @@ export default async function CreatePage({ searchParams }: PageProps<"/[lang]/cr
         <section className="bg-aqua-soft px-5 pt-8 pb-7 lg:pt-16 lg:pb-[76px]">
           <div className="mx-auto max-w-[1080px]">
             <Suspense fallback={<CreateFormFallback {...form} />}>
-              <FormWithCredits {...form} />
+              <FormWithCredits {...form} searchParams={searchParams} />
             </Suspense>
           </div>
         </section>
@@ -115,12 +118,13 @@ async function CanceledNotice({ searchParams }: { searchParams: PageProps<"/[lan
 }
 
 /** Signed in with pack credits: the same form also offers "use 1 credit". */
-async function FormWithCredits(form: CreateFormProps) {
+async function FormWithCredits({searchParams,...form}: CreateFormProps & {searchParams:PageProps<"/[lang]/create">["searchParams"]}) {
+  const initialKind=(await searchParams).kind==="page"?"page":"website";
   const user = await getCurrentUser();
   const count = user ? await creditBalance(user.id) : 0;
-  if (count === 0) return <CreateForm {...form} />;
+  if (count === 0) return <CreateForm {...form} initialKind={initialKind} />;
   const t = await getMessages(packsMessages);
-  return <CreateForm {...form} credits={{
+  return <CreateForm {...form} initialKind={initialKind} credits={{
     count, locale: form.locale,
     t: { useCredit: t.credits.useCredit, making: t.credits.making, errors: t.credits.errors, destination: t.bulk.form.destination },
   }} />;

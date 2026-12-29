@@ -1,4 +1,6 @@
 import "server-only";
+import type { PageContent } from "@/modules/pages";
+import { insertPendingPage } from "@/modules/pages/server";
 import {
   applyFunding,
   codeIdsPaidWithCredits,
@@ -43,7 +45,7 @@ export async function createCodesFromList(userId: string, text: string): Promise
 /** Same as createCodesFromList for rows that are already checked. */
 export async function createCodesFromCredits(
   userId: string,
-  items: { destination: string; name: string | null; style?: object | null; contentType?: ContentType }[],
+  items: { destination: string; name: string | null; style?: object | null; contentType?: ContentType; page?: PageContent }[],
 ): Promise<BulkCreateResult> {
   const balance = await creditBalance(userId);
   if (balance < items.length) return { ok: false, reason: "not-enough-credits", balance, needed: items.length };
@@ -52,6 +54,7 @@ export async function createCodesFromCredits(
   // 3. Turn the codes on. If step 3 fails, finishCodesPaidWithCredits repairs it later.
   const batchId = crypto.randomUUID();
   const codes = await createPendingCodes(items, batchId);
+  for (const [i,item] of items.entries()) if (item.page) await insertPendingPage(codes[i].id,item.page);
   const ids = codes.map((c) => c.id);
   const paid = await spendCreditsForCodes(userId, ids);
   if (!paid) {
