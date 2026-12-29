@@ -54,7 +54,7 @@ How to read it:
 | C-41 | Connections: booking link, Zapier, Make | codex | queued | C-40 | after C-40 | |
 | C-42 | Direct HubSpot, Pipedrive, Zoho CRM, Salesforce | codex | queued | C-41, developer accounts | after C-41 | |
 | C-43 | Booking in the owner's Google or Outlook calendar | codex | queued | C-41, Google and Microsoft apps | after C-41 | |
-| C-44 | Prices, help, legal texts and three search pages for all this | codex | queued | C-41, founder's yes to `legal.md` | after C-41 | |
+| C-44 | Prices, help, legal texts and three search pages for all this | codex | queued | C-41 (founder approved `legal.md` 29 Dec) | after C-41 | |
 | C-25 | New look: Clients and Own domain | codex | done | C-23 | 27 Dec | #97 |
 | C-26 | New look: Brand kits and API | codex | done | C-25 | 28 Dec | #98 |
 | C-30 | New look: My codes, the page of one code and the account menu (mockup approved by the founder 26 Dec) | codex | done | C-26 | 28 Dec | #100 |
