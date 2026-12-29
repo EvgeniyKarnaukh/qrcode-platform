@@ -52,6 +52,5 @@ jobs:
           MONITOR_WORKER_URL: ${{ steps.worker.outputs.url }}
           PREVIOUS_CONCLUSION: ${{ steps.previous.outputs.conclusion }}
           MONITOR_CANARY_SLUG: ${{ vars.MONITOR_CANARY_SLUG }}
-          MONITOR_CANARY_LOCATION: ${{ vars.MONITOR_CANARY_LOCATION }}
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           OPS_ALERT_EMAIL: ${{ secrets.OPS_ALERT_EMAIL }}

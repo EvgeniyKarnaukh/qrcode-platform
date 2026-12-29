@@ -10,7 +10,6 @@ export interface Env {
   SITE_URL: string;
   SHORT_URL: string;
   CANARY_SLUG?: string;
-  CANARY_LOCATION?: string;
   RESEND_API_KEY?: string;
   OPS_ALERT_EMAIL?: string;
   ALERT_FROM?: string;
@@ -56,14 +55,12 @@ async function healthJson(url: string): Promise<string | null> {
   return res.status === 200 && body?.ok ? null : `HTTP ${res.status} ${JSON.stringify(body)}`;
 }
 
-/** The redirect Worker sends `new URL(destination).toString()`, so compare normalised forms. */
-export function sameUrl(a: string | null, b: string): boolean {
-  if (a === null) return false;
-  try {
-    return new URL(a).toString() === new URL(b).toString();
-  } catch {
-    return a === b;
-  }
+/**
+ * A code works when it redirects to a web address or shows its hosted page. Its owner may change
+ * the link at any time, so the address itself is never compared (same rule in scripts/monitor.mjs).
+ */
+export function codeOpens(status: number, location: string | null): boolean {
+  return status === 200 || (status === 302 && /^https?:\/\//i.test(location ?? ""));
 }
 
 export function buildChecks(env: Env): Check[] {
@@ -82,16 +79,15 @@ export function buildChecks(env: Env): Check[] {
     { name: "Redirect Worker health (ltqr.net)", run: () => healthJson(`${short}/__health`) },
   ];
   const slug = env.CANARY_SLUG;
-  const location = env.CANARY_LOCATION;
-  if (slug && location) {
+  if (slug) {
     // The slug stays out of the name: names are shown on the public /status.
     checks.push({
-      name: "Canary code redirects",
+      name: "Canary code opens",
       run: async () => {
         const res = await get(`${short}/${slug}`);
         await res.body?.cancel();
         const to = res.headers.get("location");
-        return res.status === 302 && sameUrl(to, location) ? null : `HTTP ${res.status}, Location ${to}`;
+        return codeOpens(res.status, to) ? null : `HTTP ${res.status}, Location ${to}`;
       },
     });
   }

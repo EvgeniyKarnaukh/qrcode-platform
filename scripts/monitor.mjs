@@ -6,13 +6,12 @@
  *
  * Each check retries 3 times, 20 s apart, so one slow answer never wakes anyone.
  * Env: SITE_URL (default https://lifetimeqrcode.com), SHORT_URL (default https://ltqr.net),
- * MONITOR_CANARY_SLUG + MONITOR_CANARY_LOCATION (optional: a real code that must redirect there),
+ * MONITOR_CANARY_SLUG (optional: a real code that must open; where it leads does not matter),
  * MONITOR_WORKER_URL (optional: the Cloudflare monitor Worker, checked for a recent run).
  */
 const SITE = (process.env.SITE_URL || "https://lifetimeqrcode.com").replace(/\/+$/, "");
 const SHORT = (process.env.SHORT_URL || "https://ltqr.net").replace(/\/+$/, "");
 const SLUG = process.env.MONITOR_CANARY_SLUG || "";
-const LOCATION = process.env.MONITOR_CANARY_LOCATION || "";
 const ATTEMPTS = Number(process.env.MONITOR_ATTEMPTS || 3);
 const PAUSE_MS = Number(process.env.MONITOR_PAUSE_MS || 20_000);
 
@@ -59,24 +58,23 @@ if (MONITOR_WORKER_URL) {
   });
 }
 
-if (SLUG && LOCATION) {
+if (SLUG) {
   checks.push({
-    name: `Canary code ${SHORT}/${SLUG} redirects`,
+    name: `Canary code ${SHORT}/${SLUG} opens`,
     run: async () => {
       const res = await get(`${SHORT}/${SLUG}`);
       const location = res.headers.get("location");
-      return res.status === 302 && sameUrl(location, LOCATION) ? null : `HTTP ${res.status}, Location ${location}`;
+      return codeOpens(res.status, location) ? null : `HTTP ${res.status}, Location ${location}`;
     },
   });
 }
 
-/** The Worker sends `new URL(destination).toString()`, so compare normalised forms. */
-function sameUrl(a, b) {
-  try {
-    return new URL(a).toString() === new URL(b).toString();
-  } catch {
-    return a === b;
-  }
+/**
+ * A code works when it redirects to a web address or shows its hosted page. Its owner may change
+ * the link at any time, so the address itself is never compared (same rule in workers/monitor).
+ */
+function codeOpens(status, location) {
+  return status === 200 || (status === 302 && /^https?:\/\//i.test(location ?? ""));
 }
 
 function get(url) {
