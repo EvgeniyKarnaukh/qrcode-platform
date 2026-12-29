@@ -1,0 +1,353 @@
+{
+ "_note": "Add to messages/connections. {service} is a name such as HubSpot and is never translated or declined.",
+ "en": {
+  "direct": {
+   "connect": "Connect {service}",
+   "continue": "Continue with {service}",
+   "notNow": "Not now",
+   "willAsk": "{service} will ask you to sign in and allow this.",
+   "ask1": "Every request becomes a contact or a lead",
+   "ask1Hint": "With the message as a note",
+   "ask2": "We never delete or overwrite anything",
+   "ask2Hint": "We look for an existing contact by email first",
+   "ask3": "You can disconnect any time",
+   "ask3Hint": "Contacts already made stay in {service}",
+   "connected": "Connected",
+   "auto": "Every new request goes to {service} by itself.",
+   "toName": "Contact name",
+   "toNote": "Note",
+   "pageName": "Page name",
+   "toSource": "Source",
+   "testMade": "We added a test contact named \"{name}\". You can delete it in {service}.",
+   "handedOver": "Handed over"
+  },
+  "reason": {
+   "denied": "Access was not allowed. Nothing has changed.",
+   "expired": "This took too long. Please connect again.",
+   "signInAgain": "{service} no longer accepts our access. Please connect again.",
+   "noAnswer": "{service} did not answer. We will try again.",
+   "rejected": "{service} did not accept this request. Please check the required fields there."
+  },
+  "salesforce": {
+   "id": "Salesforce organization ID",
+   "step1": "In Salesforce, open Setup, Company Information, and copy the Organization ID.",
+   "step2": "Turn on Web-to-Lead and leave its reCAPTCHA check off.",
+   "note": "Salesforce takes up to 500 leads a day this way and does not confirm each one."
+  }
+ },
+ "de": {
+  "direct": {
+   "connect": "{service} verbinden",
+   "continue": "Weiter mit {service}",
+   "notNow": "Nicht jetzt",
+   "willAsk": "{service} bittet Sie, sich anzumelden und dies zu erlauben.",
+   "ask1": "Jede Anfrage wird ein Kontakt oder Lead",
+   "ask1Hint": "Mit der Nachricht als Notiz",
+   "ask2": "Wir löschen und überschreiben nichts",
+   "ask2Hint": "Wir suchen zuerst per E-Mail nach einem vorhandenen Kontakt",
+   "ask3": "Sie können jederzeit trennen",
+   "ask3Hint": "Bereits angelegte Kontakte bleiben in {service}",
+   "connected": "Verbunden",
+   "auto": "Jede neue Anfrage geht automatisch an {service}.",
+   "toName": "Name des Kontakts",
+   "toNote": "Notiz",
+   "pageName": "Name der Seite",
+   "toSource": "Quelle",
+   "testMade": "Wir haben einen Testkontakt „{name}“ angelegt. Sie können ihn in {service} löschen.",
+   "handedOver": "Übergeben"
+  },
+  "reason": {
+   "denied": "Der Zugriff wurde nicht erlaubt. Es hat sich nichts geändert.",
+   "expired": "Das hat zu lange gedauert. Bitte verbinden Sie erneut.",
+   "signInAgain": "{service} akzeptiert unseren Zugriff nicht mehr. Bitte verbinden Sie erneut.",
+   "noAnswer": "{service} hat nicht geantwortet. Wir versuchen es erneut.",
+   "rejected": "{service} hat diese Anfrage nicht angenommen. Bitte prüfen Sie dort die Pflichtfelder."
+  },
+  "salesforce": {
+   "id": "Salesforce-Organisations-ID",
+   "step1": "Öffnen Sie in Salesforce Setup, Company Information, und kopieren Sie die Organization ID.",
+   "step2": "Schalten Sie Web-to-Lead ein und lassen Sie die reCAPTCHA-Prüfung aus.",
+   "note": "Salesforce nimmt so bis zu 500 Leads pro Tag an und bestätigt sie nicht einzeln."
+  }
+ },
+ "fr": {
+  "direct": {
+   "connect": "Connecter {service}",
+   "continue": "Continuer avec {service}",
+   "notNow": "Pas maintenant",
+   "willAsk": "{service} vous demandera de vous connecter et d’autoriser l’accès.",
+   "ask1": "Chaque demande devient un contact ou un prospect",
+   "ask1Hint": "Avec le message en note",
+   "ask2": "Nous ne supprimons et n’écrasons rien",
+   "ask2Hint": "Nous cherchons d’abord un contact existant par e-mail",
+   "ask3": "Vous pouvez déconnecter à tout moment",
+   "ask3Hint": "Les contacts déjà créés restent dans {service}",
+   "connected": "Connecté",
+   "auto": "Chaque nouvelle demande part automatiquement vers {service}.",
+   "toName": "Nom du contact",
+   "toNote": "Note",
+   "pageName": "Nom de la page",
+   "toSource": "Source",
+   "testMade": "Nous avons ajouté un contact de test « {name} ». Vous pouvez le supprimer dans {service}.",
+   "handedOver": "Transmise"
+  },
+  "reason": {
+   "denied": "L’accès n’a pas été autorisé. Rien n’a changé.",
+   "expired": "Cela a pris trop de temps. Reconnectez-vous.",
+   "signInAgain": "{service} n’accepte plus notre accès. Reconnectez-vous.",
+   "noAnswer": "{service} n’a pas répondu. Nous allons réessayer.",
+   "rejected": "{service} n’a pas accepté cette demande. Vérifiez-y les champs obligatoires."
+  },
+  "salesforce": {
+   "id": "ID d’organisation Salesforce",
+   "step1": "Dans Salesforce, ouvrez Setup, Company Information, et copiez l’Organization ID.",
+   "step2": "Activez Web-to-Lead et laissez la vérification reCAPTCHA désactivée.",
+   "note": "Salesforce accepte ainsi jusqu’à 500 prospects par jour et ne confirme pas chacun."
+  }
+ },
+ "es": {
+  "direct": {
+   "connect": "Conectar {service}",
+   "continue": "Continuar con {service}",
+   "notNow": "Ahora no",
+   "willAsk": "{service} le pedirá que inicie sesión y lo permita.",
+   "ask1": "Cada solicitud se convierte en un contacto o cliente potencial",
+   "ask1Hint": "Con el mensaje como nota",
+   "ask2": "Nunca borramos ni sobrescribimos nada",
+   "ask2Hint": "Primero buscamos un contacto existente por correo",
+   "ask3": "Puede desconectar cuando quiera",
+   "ask3Hint": "Los contactos ya creados se quedan en {service}",
+   "connected": "Conectado",
+   "auto": "Cada solicitud nueva llega sola a {service}.",
+   "toName": "Nombre del contacto",
+   "toNote": "Nota",
+   "pageName": "Nombre de la página",
+   "toSource": "Origen",
+   "testMade": "Hemos añadido un contacto de prueba «{name}». Puede borrarlo en {service}.",
+   "handedOver": "Entregada"
+  },
+  "reason": {
+   "denied": "No se permitió el acceso. No ha cambiado nada.",
+   "expired": "Ha tardado demasiado. Conéctese de nuevo.",
+   "signInAgain": "{service} ya no acepta nuestro acceso. Conecte de nuevo.",
+   "noAnswer": "{service} no respondió. Lo intentaremos de nuevo.",
+   "rejected": "{service} no aceptó esta solicitud. Revise allí los campos obligatorios."
+  },
+  "salesforce": {
+   "id": "ID de organización de Salesforce",
+   "step1": "En Salesforce, abra Setup, Company Information, y copie el Organization ID.",
+   "step2": "Active Web-to-Lead y deje desactivada la verificación reCAPTCHA.",
+   "note": "Salesforce acepta así hasta 500 clientes potenciales al día y no confirma cada uno."
+  }
+ },
+ "it": {
+  "direct": {
+   "connect": "Collega {service}",
+   "continue": "Continua con {service}",
+   "notNow": "Non ora",
+   "willAsk": "{service} ti chiederà di accedere e di autorizzare.",
+   "ask1": "Ogni richiesta diventa un contatto o un lead",
+   "ask1Hint": "Con il messaggio come nota",
+   "ask2": "Non eliminiamo né sovrascriviamo nulla",
+   "ask2Hint": "Prima cerchiamo un contatto esistente via email",
+   "ask3": "Puoi scollegare quando vuoi",
+   "ask3Hint": "I contatti già creati restano in {service}",
+   "connected": "Collegato",
+   "auto": "Ogni nuova richiesta arriva da sola in {service}.",
+   "toName": "Nome del contatto",
+   "toNote": "Nota",
+   "pageName": "Nome della pagina",
+   "toSource": "Origine",
+   "testMade": "Abbiamo aggiunto un contatto di prova \"{name}\". Puoi eliminarlo in {service}.",
+   "handedOver": "Consegnata"
+  },
+  "reason": {
+   "denied": "L’accesso non è stato autorizzato. Non è cambiato nulla.",
+   "expired": "È passato troppo tempo. Collega di nuovo.",
+   "signInAgain": "{service} non accetta più il nostro accesso. Collega di nuovo.",
+   "noAnswer": "{service} non ha risposto. Riproveremo.",
+   "rejected": "{service} non ha accettato questa richiesta. Controlla lì i campi obbligatori."
+  },
+  "salesforce": {
+   "id": "ID organizzazione Salesforce",
+   "step1": "In Salesforce apri Setup, Company Information, e copia l’Organization ID.",
+   "step2": "Attiva Web-to-Lead e lascia disattivato il controllo reCAPTCHA.",
+   "note": "In questo modo Salesforce accetta fino a 500 lead al giorno e non li conferma uno per uno."
+  }
+ },
+ "pt": {
+  "direct": {
+   "connect": "Ligar {service}",
+   "continue": "Continuar com {service}",
+   "notNow": "Agora não",
+   "willAsk": "{service} vai pedir-lhe que inicie sessão e autorize.",
+   "ask1": "Cada pedido torna-se um contacto ou potencial cliente",
+   "ask1Hint": "Com a mensagem como nota",
+   "ask2": "Nunca eliminamos nem substituímos nada",
+   "ask2Hint": "Primeiro procuramos um contacto existente pelo e-mail",
+   "ask3": "Pode desligar em qualquer altura",
+   "ask3Hint": "Os contactos já criados ficam em {service}",
+   "connected": "Ligado",
+   "auto": "Cada novo pedido segue automaticamente para {service}.",
+   "toName": "Nome do contacto",
+   "toNote": "Nota",
+   "pageName": "Nome da página",
+   "toSource": "Origem",
+   "testMade": "Adicionámos um contacto de teste \"{name}\". Pode eliminá-lo em {service}.",
+   "handedOver": "Entregue"
+  },
+  "reason": {
+   "denied": "O acesso não foi autorizado. Nada mudou.",
+   "expired": "Demorou demasiado. Ligue novamente.",
+   "signInAgain": "{service} já não aceita o nosso acesso. Ligue novamente.",
+   "noAnswer": "{service} não respondeu. Vamos tentar novamente.",
+   "rejected": "{service} não aceitou este pedido. Verifique lá os campos obrigatórios."
+  },
+  "salesforce": {
+   "id": "ID da organização Salesforce",
+   "step1": "No Salesforce, abra Setup, Company Information, e copie o Organization ID.",
+   "step2": "Ative o Web-to-Lead e deixe a verificação reCAPTCHA desligada.",
+   "note": "Desta forma o Salesforce aceita até 500 potenciais clientes por dia e não confirma cada um."
+  }
+ },
+ "nl": {
+  "direct": {
+   "connect": "{service} koppelen",
+   "continue": "Doorgaan met {service}",
+   "notNow": "Niet nu",
+   "willAsk": "{service} vraagt je in te loggen en dit toe te staan.",
+   "ask1": "Elke aanvraag wordt een contact of lead",
+   "ask1Hint": "Met het bericht als notitie",
+   "ask2": "We verwijderen of overschrijven niets",
+   "ask2Hint": "We zoeken eerst op e-mail naar een bestaand contact",
+   "ask3": "Je kunt altijd ontkoppelen",
+   "ask3Hint": "Contacten die al zijn gemaakt, blijven in {service}",
+   "connected": "Gekoppeld",
+   "auto": "Elke nieuwe aanvraag gaat vanzelf naar {service}.",
+   "toName": "Naam van het contact",
+   "toNote": "Notitie",
+   "pageName": "Naam van de pagina",
+   "toSource": "Bron",
+   "testMade": "We hebben een testcontact ‘{name}’ toegevoegd. Je kunt het in {service} verwijderen.",
+   "handedOver": "Doorgegeven"
+  },
+  "reason": {
+   "denied": "De toegang is niet toegestaan. Er is niets veranderd.",
+   "expired": "Dit duurde te lang. Koppel opnieuw.",
+   "signInAgain": "{service} accepteert onze toegang niet meer. Koppel opnieuw.",
+   "noAnswer": "{service} gaf geen antwoord. We proberen het opnieuw.",
+   "rejected": "{service} heeft deze aanvraag niet geaccepteerd. Controleer daar de verplichte velden."
+  },
+  "salesforce": {
+   "id": "Salesforce-organisatie-ID",
+   "step1": "Open in Salesforce Setup, Company Information, en kopieer de Organization ID.",
+   "step2": "Zet Web-to-Lead aan en laat de reCAPTCHA-controle uit.",
+   "note": "Salesforce neemt zo tot 500 leads per dag aan en bevestigt ze niet afzonderlijk."
+  }
+ },
+ "pl": {
+  "direct": {
+   "connect": "Połącz z {service}",
+   "continue": "Dalej z {service}",
+   "notNow": "Nie teraz",
+   "willAsk": "{service} poprosi o zalogowanie i zgodę.",
+   "ask1": "Każde zgłoszenie staje się kontaktem lub leadem",
+   "ask1Hint": "Z wiadomością jako notatką",
+   "ask2": "Niczego nie usuwamy ani nie nadpisujemy",
+   "ask2Hint": "Najpierw szukamy istniejącego kontaktu po adresie e-mail",
+   "ask3": "Możesz odłączyć w każdej chwili",
+   "ask3Hint": "Utworzone kontakty zostają w {service}",
+   "connected": "Połączono",
+   "auto": "Każde nowe zgłoszenie trafia automatycznie do {service}.",
+   "toName": "Nazwa kontaktu",
+   "toNote": "Notatka",
+   "pageName": "Nazwa strony",
+   "toSource": "Źródło",
+   "testMade": "Dodaliśmy kontakt testowy „{name}”. Możesz go usunąć w {service}.",
+   "handedOver": "Przekazano"
+  },
+  "reason": {
+   "denied": "Nie udzielono dostępu. Nic się nie zmieniło.",
+   "expired": "Trwało to zbyt długo. Połącz ponownie.",
+   "signInAgain": "{service} nie przyjmuje już naszego dostępu. Połącz ponownie.",
+   "noAnswer": "{service} nie odpowiada. Spróbujemy ponownie.",
+   "rejected": "{service} nie przyjmuje tego zgłoszenia. Sprawdź tam pola wymagane."
+  },
+  "salesforce": {
+   "id": "Identyfikator organizacji Salesforce",
+   "step1": "W Salesforce otwórz Setup, Company Information i skopiuj Organization ID.",
+   "step2": "Włącz Web-to-Lead i pozostaw weryfikację reCAPTCHA wyłączoną.",
+   "note": "W ten sposób Salesforce przyjmuje do 500 leadów dziennie i nie potwierdza każdego z nich."
+  }
+ },
+ "uk": {
+  "direct": {
+   "connect": "Підключити {service}",
+   "continue": "Продовжити з {service}",
+   "notNow": "Не зараз",
+   "willAsk": "{service} попросить вас увійти й надати дозвіл.",
+   "ask1": "Кожен запит стає контактом або лідом",
+   "ask1Hint": "Із повідомленням як нотаткою",
+   "ask2": "Ми нічого не видаляємо й не перезаписуємо",
+   "ask2Hint": "Спершу шукаємо наявний контакт за адресою пошти",
+   "ask3": "Відключити можна будь-коли",
+   "ask3Hint": "Уже створені контакти залишаться в {service}",
+   "connected": "Підключено",
+   "auto": "Кожен новий запит автоматично надходить у {service}.",
+   "toName": "Ім’я контакту",
+   "toNote": "Нотатка",
+   "pageName": "Назва сторінки",
+   "toSource": "Джерело",
+   "testMade": "Ми додали тестовий контакт «{name}». Його можна видалити в {service}.",
+   "handedOver": "Передано"
+  },
+  "reason": {
+   "denied": "Доступ не надано. Нічого не змінилося.",
+   "expired": "Минуло забагато часу. Підключіть ще раз.",
+   "signInAgain": "{service} більше не приймає наш доступ. Підключіть ще раз.",
+   "noAnswer": "{service} не відповідає. Ми спробуємо ще раз.",
+   "rejected": "{service} не приймає цей запит. Перевірте там обов’язкові поля."
+  },
+  "salesforce": {
+   "id": "Ідентифікатор організації Salesforce",
+   "step1": "У Salesforce відкрийте Setup, Company Information і скопіюйте Organization ID.",
+   "step2": "Увімкніть Web-to-Lead і залиште перевірку reCAPTCHA вимкненою.",
+   "note": "Так Salesforce приймає до 500 лідів на день і не підтверджує кожен окремо."
+  }
+ },
+ "tr": {
+  "direct": {
+   "connect": "{service} bağla",
+   "continue": "{service} ile devam et",
+   "notNow": "Şimdi değil",
+   "willAsk": "{service} giriş yapmanızı ve izin vermenizi isteyecek.",
+   "ask1": "Her talep bir kişi veya potansiyel müşteri olur",
+   "ask1Hint": "Mesaj not olarak eklenir",
+   "ask2": "Hiçbir şeyi silmez veya üzerine yazmayız",
+   "ask2Hint": "Önce e-postaya göre mevcut kişiyi ararız",
+   "ask3": "İstediğiniz zaman bağlantıyı kesebilirsiniz",
+   "ask3Hint": "Oluşturulmuş kişiler {service} içinde kalır",
+   "connected": "Bağlandı",
+   "auto": "Her yeni talep kendiliğinden {service} hesabına gider.",
+   "toName": "Kişi adı",
+   "toNote": "Not",
+   "pageName": "Sayfa adı",
+   "toSource": "Kaynak",
+   "testMade": "\"{name}\" adlı bir test kişisi ekledik. {service} içinden silebilirsiniz.",
+   "handedOver": "İletildi"
+  },
+  "reason": {
+   "denied": "Erişime izin verilmedi. Hiçbir şey değişmedi.",
+   "expired": "Bu çok uzun sürdü. Lütfen yeniden bağlanın.",
+   "signInAgain": "{service} erişimimizi artık kabul etmiyor. Lütfen yeniden bağlanın.",
+   "noAnswer": "{service} yanıt vermedi. Tekrar deneyeceğiz.",
+   "rejected": "{service} bu talebi kabul etmedi. Oradaki zorunlu alanları kontrol edin."
+  },
+  "salesforce": {
+   "id": "Salesforce kuruluş kimliği",
+   "step1": "Salesforce içinde Setup, Company Information bölümünü açıp Organization ID değerini kopyalayın.",
+   "step2": "Web-to-Lead özelliğini açın ve reCAPTCHA denetimini kapalı bırakın.",
+   "note": "Salesforce bu yolla günde 500 adede kadar potansiyel müşteri kabul eder ve her birini ayrıca onaylamaz."
+  }
+ }
+}

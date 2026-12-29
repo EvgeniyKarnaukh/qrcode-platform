@@ -1,0 +1,1743 @@
+{
+ "_note": "pricing.* goes to messages/pricing (subs.features by entitlement key; pricing.page into packs.included). help.<slug> to messages/help articles. landing.<slug> to messages/landing pages; group \"use\". {price} is the price of one permanent code.",
+ "en": {
+  "pricing": {
+   "page": "A page for your code, no website needed",
+   "page_form": "Contact form on your pages, with a list of requests",
+   "page_booking": "Book button for your booking page",
+   "connections": "Requests sent to your CRM through Zapier or Make"
+  },
+  "help": {
+   "make-page": {
+    "title": "Make a page for your code",
+    "summary": "Show your business after a scan, without a website of your own.",
+    "steps": [
+     "When you make a permanent code, choose A page we make for you. Add the name, a short text and a picture, then pay or use a credit.",
+     "Open the code in My codes and choose Edit. Turn on the parts you need, such as the main button, contact details and opening hours.",
+     "Save and scan the code. You can change the page at any time, and the printed code stays the same."
+    ]
+   },
+   "page-photo": {
+    "title": "Use your own photo on a page",
+    "summary": "Replace the drawing with a picture of your place or work.",
+    "steps": [
+     "Open the page in the editor and choose Picture and colour, then Your own photo.",
+     "Pick a JPG, PNG or WebP of up to 12 MB. We cut it to the middle, so keep the subject in the centre.",
+     "Use only photos you may publish. The place and time saved in the file by your phone are removed before we store it."
+    ]
+   },
+   "receive-requests": {
+    "title": "Receive requests from a page",
+    "summary": "Turn on the contact form. For Business and Agency.",
+    "steps": [
+     "In the page editor turn on Contact form and choose what to ask. Name and phone or email are always asked.",
+     "Check the address under Send requests to. If it is a new address, the person there must first confirm it.",
+     "Send yourself a test from your phone. Every request arrives by email and stays in Requests, where you can answer, mark it as done or delete it."
+    ]
+   },
+   "connect-crm": {
+    "title": "Send requests to your CRM",
+    "summary": "Use Zapier or Make to pass each request on. For Business and Agency.",
+    "steps": [
+     "Create a webhook in Make or Zapier and copy its address. Zapier asks for a paid plan for this, Make has a free one.",
+     "In your account open Connections, Any other CRM, paste the address and save.",
+     "Send a test request, then choose your CRM as the next step in Make or Zapier."
+    ]
+   },
+   "booking-link": {
+    "title": "Add a Book button to a page",
+    "summary": "Open Calendly, Booksy or another booking page. For Business and Agency.",
+    "steps": [
+     "Copy the public link of your booking page from the service you use.",
+     "In the page editor turn on Book button, paste the link and choose the words on the button.",
+     "Save, scan the code and tap the button. Bookings are made and kept in your booking service, not with us."
+    ]
+   },
+   "page-after-plan": {
+    "title": "What happens to a page when a plan ends",
+    "summary": "The page stays. Only the form and booking are hidden.",
+    "steps": [
+     "The printed code keeps opening your page, with name, text, contact buttons and opening hours. You can still edit them.",
+     "Contact form and Book button disappear from the page, and new requests stop. Nothing you typed in is lost.",
+     "Earlier requests stay in your account. You can read, download and delete them. Take the plan again and everything is back."
+    ]
+   }
+  },
+  "landing": {
+   "qr-code-landing-page": {
+    "nav": "Page for a QR code",
+    "title": "QR code landing page without a website",
+    "description": "Make a QR code that opens your own page: picture, name, call and map buttons, opening hours. No website needed. {price} once, and you can edit it any time.",
+    "h1": "A QR code with its own page",
+    "intro": "No website? Scan the code and people see who you are, whether you are open and how to reach you.",
+    "steps": [
+     "Choose a picture and a colour, or upload your own photo.",
+     "Add your name, a short text, contact buttons and opening hours.",
+     "Download the code, print it, and change the page whenever you like."
+    ],
+    "sections": [
+     {
+      "heading": "Made for the phone in someone’s hand",
+      "paragraphs": [
+       "The page shows at once whether you are open today. One tap calls you or opens the map. It has no ads, no cookies and nothing to install."
+      ]
+     },
+     {
+      "heading": "One payment, and the page stays",
+      "paragraphs": [
+       "The page comes with every permanent code for {price}. There is no monthly fee for it. Edit it as often as you like. The printed code stays the same."
+      ]
+     }
+    ],
+    "faq": [
+     {
+      "q": "Do I need a website?",
+      "a": "No. We host the page. If you get a website later, you can switch the same code to it."
+     },
+     {
+      "q": "Can people send me a message from the page?",
+      "a": "Call and email buttons are part of every page. A contact form comes with the Business and Agency plans."
+     }
+    ]
+   },
+   "qr-code-contact-form": {
+    "nav": "Contact form",
+    "title": "QR code that opens a contact form",
+    "description": "Put a QR code on your van, sign or flyer and receive requests by email. Name, contact and message in one short form. Part of the Business and Agency plans.",
+    "h1": "A contact form behind your QR code",
+    "intro": "People scan, write what they need, and you get it by email while they still remember you.",
+    "steps": [
+     "Make a permanent code and choose A page we make for you.",
+     "With Business or Agency, turn on the contact form and choose what to ask.",
+     "Print the code and answer requests from your email or your account."
+    ],
+    "sections": [
+     {
+      "heading": "Short on purpose",
+      "paragraphs": [
+       "Name, phone or email, a message and, if you want, a preferred date. Every request is also kept in your account, so none gets lost in a full mailbox."
+      ]
+     },
+     {
+      "heading": "Into your CRM, if you use one",
+      "paragraphs": [
+       "Zapier or Make can pass each request on to the CRM you already use. You connect it yourself in your account."
+      ]
+     }
+    ],
+    "faq": [
+     {
+      "q": "What happens if I end the plan?",
+      "a": "The code still opens your page. Only the form is hidden. Requests you already have stay in your account."
+     },
+     {
+      "q": "Who can see the requests?",
+      "a": "You and the people in your team who may edit. They belong to you, we only pass them on and store them. We delete them after 24 months at the latest."
+     }
+    ]
+   },
+   "qr-code-for-appointments": {
+    "nav": "Appointments",
+    "title": "QR code for appointments and bookings",
+    "description": "A QR code for your door, card or mirror that leads to your booking page: Calendly, Booksy, Fresha and others. Change the link later without printing again.",
+    "h1": "QR codes for appointments",
+    "intro": "Your customers scan and book a time, also when you are closed or have your hands full.",
+    "steps": [
+     "Copy the link of your booking page.",
+     "Make a permanent code that opens it, or a page with a Book button in Business or Agency.",
+     "Print it for the door, the counter and your cards, and test it with your phone."
+    ],
+    "sections": [
+     {
+      "heading": "Change your booking service, keep the sign",
+      "paragraphs": [
+       "A permanent code can point to a new address at any time. Move from one booking service to another, and every printed code follows."
+      ]
+     },
+     {
+      "heading": "Where it works well",
+      "paragraphs": [
+       "On the door for people who come when you are closed, on the mirror or counter for the next visit, and on the card you hand out."
+      ]
+     }
+    ],
+    "faq": [
+     {
+      "q": "Which booking services work?",
+      "a": "Any that gives you a public https link, for example Calendly, Booksy, Fresha or a Google booking page."
+     },
+     {
+      "q": "I have no booking service. What can I do?",
+      "a": "Use a page with a call button, or the contact form with a preferred date in Business and Agency. You then confirm the time yourself."
+     }
+    ]
+   }
+  }
+ },
+ "de": {
+  "pricing": {
+   "page": "Eine Seite für Ihren Code, ganz ohne Website",
+   "page_form": "Kontaktformular auf Ihren Seiten, mit Liste der Anfragen",
+   "page_booking": "Buchungsbutton für Ihre Buchungsseite",
+   "connections": "Anfragen per Zapier oder Make in Ihr CRM"
+  },
+  "help": {
+   "make-page": {
+    "title": "Eine Seite für Ihren Code erstellen",
+    "summary": "Zeigen Sie Ihr Unternehmen nach dem Scan, ohne eigene Website.",
+    "steps": [
+     "Wählen Sie beim Erstellen eines dauerhaften Codes „Eine Seite, die wir für Sie erstellen“. Geben Sie Name, kurzen Text und Bild an und zahlen Sie oder nutzen Sie ein Guthaben.",
+     "Öffnen Sie den Code in Meine Codes und wählen Sie Ändern. Schalten Sie ein, was Sie brauchen, etwa Hauptbutton, Kontaktdaten und Öffnungszeiten.",
+     "Speichern Sie und scannen Sie den Code. Sie können die Seite jederzeit ändern, der gedruckte Code bleibt gleich."
+    ]
+   },
+   "page-photo": {
+    "title": "Eigenes Foto auf der Seite verwenden",
+    "summary": "Ersetzen Sie die Zeichnung durch ein Bild Ihres Betriebs.",
+    "steps": [
+     "Öffnen Sie die Seite im Editor und wählen Sie Bild und Farbe, dann Eigenes Foto.",
+     "Wählen Sie JPG, PNG oder WebP bis 12 MB. Wir schneiden auf die Mitte zu, also sollte das Motiv in der Mitte sein.",
+     "Verwenden Sie nur Fotos, die Sie veröffentlichen dürfen. Ort und Zeit, die Ihr Telefon in der Datei speichert, werden vor dem Speichern entfernt."
+    ]
+   },
+   "receive-requests": {
+    "title": "Anfragen über eine Seite erhalten",
+    "summary": "Schalten Sie das Kontaktformular ein. Für Business und Agency.",
+    "steps": [
+     "Schalten Sie im Editor das Kontaktformular ein und wählen Sie die Fragen. Name und Telefon oder E-Mail werden immer gefragt.",
+     "Prüfen Sie die Adresse unter Anfragen senden an. Eine neue Adresse muss dort zuerst bestätigt werden.",
+     "Senden Sie sich vom Telefon einen Test. Jede Anfrage kommt per E-Mail und bleibt unter Anfragen, wo Sie antworten, sie als erledigt markieren oder löschen können."
+    ]
+   },
+   "connect-crm": {
+    "title": "Anfragen an Ihr CRM senden",
+    "summary": "Leiten Sie jede Anfrage mit Zapier oder Make weiter. Für Business und Agency.",
+    "steps": [
+     "Erstellen Sie in Make oder Zapier einen Webhook und kopieren Sie seine Adresse. Zapier verlangt dafür einen kostenpflichtigen Tarif, Make bietet einen kostenlosen.",
+     "Öffnen Sie in Ihrem Konto Verbindungen, Anderes CRM, fügen Sie die Adresse ein und speichern Sie.",
+     "Senden Sie eine Testanfrage und wählen Sie in Make oder Zapier Ihr CRM als nächsten Schritt."
+    ]
+   },
+   "booking-link": {
+    "title": "Einen Buchungsbutton hinzufügen",
+    "summary": "Öffnet Calendly, Booksy oder eine andere Buchungsseite. Für Business und Agency.",
+    "steps": [
+     "Kopieren Sie den öffentlichen Link Ihrer Buchungsseite aus Ihrem Dienst.",
+     "Schalten Sie im Editor den Buchungsbutton ein, fügen Sie den Link ein und wählen Sie den Text.",
+     "Speichern Sie, scannen Sie den Code und tippen Sie auf den Button. Buchungen entstehen und bleiben in Ihrem Buchungsdienst, nicht bei uns."
+    ]
+   },
+   "page-after-plan": {
+    "title": "Was mit einer Seite geschieht, wenn ein Tarif endet",
+    "summary": "Die Seite bleibt. Nur Formular und Buchung werden ausgeblendet.",
+    "steps": [
+     "Der gedruckte Code öffnet weiter Ihre Seite mit Name, Text, Kontaktbuttons und Öffnungszeiten. Sie können alles weiter bearbeiten.",
+     "Kontaktformular und Buchungsbutton verschwinden, neue Anfragen kommen nicht mehr. Ihre Eingaben gehen nicht verloren.",
+     "Frühere Anfragen bleiben in Ihrem Konto. Sie können sie lesen, herunterladen und löschen. Mit einem neuen Tarif ist alles wieder da."
+    ]
+   }
+  },
+  "landing": {
+   "qr-code-landing-page": {
+    "nav": "Seite für einen QR-Code",
+    "title": "QR-Code mit eigener Landingpage, ohne Website",
+    "description": "QR-Code, der Ihre eigene Seite öffnet: Bild, Name, Anruf, Karte und Öffnungszeiten. Keine Website nötig. Einmalig {price}, jederzeit änderbar.",
+    "h1": "Ein QR-Code mit eigener Seite",
+    "intro": "Keine Website? Nach dem Scan sehen Menschen, wer Sie sind, ob Sie geöffnet haben und wie man Sie erreicht.",
+    "steps": [
+     "Wählen Sie Bild und Farbe oder laden Sie ein eigenes Foto hoch.",
+     "Ergänzen Sie Name, kurzen Text, Kontaktbuttons und Öffnungszeiten.",
+     "Laden Sie den Code herunter, drucken Sie ihn und ändern Sie die Seite, wann Sie möchten."
+    ],
+    "sections": [
+     {
+      "heading": "Gemacht für das Telefon in der Hand",
+      "paragraphs": [
+       "Die Seite zeigt sofort, ob Sie heute geöffnet haben. Ein Tipp ruft Sie an oder öffnet die Karte. Keine Werbung, keine Cookies, nichts zu installieren."
+      ]
+     },
+     {
+      "heading": "Eine Zahlung, und die Seite bleibt",
+      "paragraphs": [
+       "Die Seite gehört zu jedem dauerhaften Code für {price}. Dafür fällt keine Monatsgebühr an. Ändern Sie sie, so oft Sie möchten. Der gedruckte Code bleibt gleich."
+      ]
+     }
+    ],
+    "faq": [
+     {
+      "q": "Brauche ich eine Website?",
+      "a": "Nein. Wir hosten die Seite. Wenn Sie später eine Website haben, stellen Sie denselben Code darauf um."
+     },
+     {
+      "q": "Können mir Besucher über die Seite schreiben?",
+      "a": "Buttons für Anruf und E-Mail gehören zu jeder Seite. Ein Kontaktformular gibt es mit den Tarifen Business und Agency."
+     }
+    ]
+   },
+   "qr-code-contact-form": {
+    "nav": "Kontaktformular",
+    "title": "QR-Code, der ein Kontaktformular öffnet",
+    "description": "QR-Code auf Wagen, Schild oder Flyer, und Anfragen kommen per E-Mail. Name, Kontakt und Nachricht in einem kurzen Formular. In Business und Agency.",
+    "h1": "Ein Kontaktformular hinter Ihrem QR-Code",
+    "intro": "Menschen scannen, schreiben, was sie brauchen, und Sie erhalten es sofort per E-Mail.",
+    "steps": [
+     "Erstellen Sie einen dauerhaften Code und wählen Sie „Eine Seite, die wir für Sie erstellen“.",
+     "Schalten Sie mit Business oder Agency das Kontaktformular ein und wählen Sie die Fragen.",
+     "Drucken Sie den Code und beantworten Sie Anfragen per E-Mail oder im Konto."
+    ],
+    "sections": [
+     {
+      "heading": "Bewusst kurz",
+      "paragraphs": [
+       "Name, Telefon oder E-Mail, Nachricht und auf Wunsch ein Wunschtermin. Jede Anfrage bleibt auch in Ihrem Konto, damit im vollen Postfach keine verloren geht."
+      ]
+     },
+     {
+      "heading": "Auf Wunsch in Ihr CRM",
+      "paragraphs": [
+       "Zapier oder Make geben jede Anfrage an Ihr CRM weiter. Die Verbindung richten Sie selbst in Ihrem Konto ein."
+      ]
+     }
+    ],
+    "faq": [
+     {
+      "q": "Was passiert, wenn ich den Tarif kündige?",
+      "a": "Der Code öffnet weiter Ihre Seite. Nur das Formular wird ausgeblendet. Vorhandene Anfragen bleiben in Ihrem Konto."
+     },
+     {
+      "q": "Wer kann die Anfragen sehen?",
+      "a": "Sie und Teammitglieder mit Bearbeitungsrecht. Die Anfragen gehören Ihnen, wir übermitteln und speichern sie nur. Nach spätestens 24 Monaten löschen wir sie."
+     }
+    ]
+   },
+   "qr-code-for-appointments": {
+    "nav": "Termine",
+    "title": "QR-Code für Termine und Buchungen",
+    "description": "QR-Code für Tür, Karte oder Spiegel, der zu Ihrer Buchungsseite führt: Calendly, Booksy, Fresha und andere. Link später ändern, ohne neu zu drucken.",
+    "h1": "QR-Codes für Termine",
+    "intro": "Ihre Kunden scannen und buchen einen Termin, auch wenn Sie geschlossen haben oder gerade arbeiten.",
+    "steps": [
+     "Kopieren Sie den Link Ihrer Buchungsseite.",
+     "Erstellen Sie einen dauerhaften Code, der sie öffnet, oder mit Business oder Agency eine Seite mit Buchungsbutton.",
+     "Drucken Sie ihn für Tür, Theke und Karten und testen Sie ihn mit dem Telefon."
+    ],
+    "sections": [
+     {
+      "heading": "Buchungsdienst wechseln, Schild behalten",
+      "paragraphs": [
+       "Ein dauerhafter Code kann jederzeit auf eine neue Adresse zeigen. Wechseln Sie den Buchungsdienst, und jeder gedruckte Code zieht mit."
+      ]
+     },
+     {
+      "heading": "Wo er gut funktioniert",
+      "paragraphs": [
+       "An der Tür für alle, die vor verschlossener Tür stehen, am Spiegel oder an der Theke für den nächsten Besuch und auf Ihrer Karte."
+      ]
+     }
+    ],
+    "faq": [
+     {
+      "q": "Welche Buchungsdienste funktionieren?",
+      "a": "Alle, die Ihnen einen öffentlichen https-Link geben, zum Beispiel Calendly, Booksy, Fresha oder eine Google-Buchungsseite."
+     },
+     {
+      "q": "Ich habe keinen Buchungsdienst. Was kann ich tun?",
+      "a": "Nutzen Sie eine Seite mit Anruf-Button oder in Business und Agency das Kontaktformular mit Wunschtermin. Den Termin bestätigen Sie dann selbst."
+     }
+    ]
+   }
+  }
+ },
+ "fr": {
+  "pricing": {
+   "page": "Une page pour votre code, sans site web",
+   "page_form": "Formulaire de contact sur vos pages, avec la liste des demandes",
+   "page_booking": "Bouton vers votre page de réservation",
+   "connections": "Demandes envoyées à votre CRM via Zapier ou Make"
+  },
+  "help": {
+   "make-page": {
+    "title": "Créer une page pour votre code",
+    "summary": "Présentez votre activité après un scan, sans site web.",
+    "steps": [
+     "En créant un code permanent, choisissez « Une page que nous créons pour vous ». Ajoutez le nom, un texte court et une image, puis payez ou utilisez un crédit.",
+     "Ouvrez le code dans Mes codes et choisissez Modifier. Activez ce dont vous avez besoin : bouton principal, coordonnées, horaires.",
+     "Enregistrez et scannez le code. Vous pouvez modifier la page à tout moment, le code imprimé ne change pas."
+    ]
+   },
+   "page-photo": {
+    "title": "Utiliser votre photo sur une page",
+    "summary": "Remplacez le dessin par une photo de votre lieu ou de votre travail.",
+    "steps": [
+     "Ouvrez la page dans l’éditeur, choisissez Image et couleur, puis Votre propre photo.",
+     "Choisissez un fichier JPG, PNG ou WebP de 12 Mo maximum. Nous recadrons au centre : placez le sujet au milieu.",
+     "N’utilisez que des photos que vous avez le droit de publier. Le lieu et l’heure enregistrés par votre téléphone sont supprimés avant le stockage."
+    ]
+   },
+   "receive-requests": {
+    "title": "Recevoir des demandes depuis une page",
+    "summary": "Activez le formulaire de contact. Pour Business et Agency.",
+    "steps": [
+     "Dans l’éditeur, activez Formulaire de contact et choisissez les questions. Le nom et un téléphone ou e-mail sont toujours demandés.",
+     "Vérifiez l’adresse sous Envoyer les demandes à. Une nouvelle adresse doit d’abord être confirmée par son destinataire.",
+     "Faites un essai depuis votre téléphone. Chaque demande arrive par e-mail et reste dans Demandes, où vous pouvez répondre, la marquer comme traitée ou la supprimer."
+    ]
+   },
+   "connect-crm": {
+    "title": "Envoyer les demandes à votre CRM",
+    "summary": "Transmettez chaque demande avec Zapier ou Make. Pour Business et Agency.",
+    "steps": [
+     "Créez un webhook dans Make ou Zapier et copiez son adresse. Zapier demande une offre payante, Make en propose une gratuite.",
+     "Dans votre compte, ouvrez Connexions, Un autre CRM, collez l’adresse et enregistrez.",
+     "Envoyez une demande de test, puis choisissez votre CRM comme étape suivante dans Make ou Zapier."
+    ]
+   },
+   "booking-link": {
+    "title": "Ajouter un bouton de réservation",
+    "summary": "Ouvre Calendly, Booksy ou une autre page de réservation. Pour Business et Agency.",
+    "steps": [
+     "Copiez le lien public de votre page de réservation dans le service que vous utilisez.",
+     "Dans l’éditeur, activez Bouton de réservation, collez le lien et choisissez le texte.",
+     "Enregistrez, scannez le code et touchez le bouton. Les réservations se font et restent dans votre service, pas chez nous."
+    ]
+   },
+   "page-after-plan": {
+    "title": "Que devient une page quand une offre se termine",
+    "summary": "La page reste. Seuls le formulaire et la réservation sont masqués.",
+    "steps": [
+     "Le code imprimé ouvre toujours votre page, avec nom, texte, boutons de contact et horaires. Vous pouvez encore les modifier.",
+     "Le formulaire et le bouton de réservation disparaissent, et les nouvelles demandes s’arrêtent. Vos réglages ne sont pas perdus.",
+     "Les demandes passées restent dans votre compte : vous pouvez les lire, les télécharger et les supprimer. Reprenez l’offre et tout revient."
+    ]
+   }
+  },
+  "landing": {
+   "qr-code-landing-page": {
+    "nav": "Page pour QR code",
+    "title": "QR code avec page dédiée, sans site web",
+    "description": "Un QR code qui ouvre votre propre page : image, nom, appel, plan et horaires. Aucun site nécessaire. {price} une seule fois, modifiable à tout moment.",
+    "h1": "Un QR code avec sa propre page",
+    "intro": "Pas de site web ? Un scan montre qui vous êtes, si vous êtes ouvert et comment vous joindre.",
+    "steps": [
+     "Choisissez une image et une couleur, ou importez votre photo.",
+     "Ajoutez votre nom, un texte court, les boutons de contact et les horaires.",
+     "Téléchargez le code, imprimez-le et modifiez la page quand vous voulez."
+    ],
+    "sections": [
+     {
+      "heading": "Pensée pour le téléphone en main",
+      "paragraphs": [
+       "La page montre tout de suite si vous êtes ouvert aujourd’hui. Un geste suffit pour appeler ou ouvrir le plan. Sans publicité, sans cookies, rien à installer."
+      ]
+     },
+     {
+      "heading": "Un seul paiement, et la page reste",
+      "paragraphs": [
+       "La page est comprise avec chaque code permanent à {price}. Aucun abonnement mensuel pour elle. Modifiez-la autant que vous voulez, le code imprimé ne change pas."
+      ]
+     }
+    ],
+    "faq": [
+     {
+      "q": "Ai-je besoin d’un site web ?",
+      "a": "Non. Nous hébergeons la page. Si vous avez un site plus tard, vous pourrez y diriger le même code."
+     },
+     {
+      "q": "Peut-on m’écrire depuis la page ?",
+      "a": "Les boutons d’appel et d’e-mail sont compris sur chaque page. Le formulaire de contact fait partie des offres Business et Agency."
+     }
+    ]
+   },
+   "qr-code-contact-form": {
+    "nav": "Formulaire de contact",
+    "title": "QR code vers un formulaire de contact",
+    "description": "Un QR code sur votre camionnette, panneau ou prospectus, et les demandes arrivent par e-mail. Un formulaire court. Avec les offres Business et Agency.",
+    "h1": "Un formulaire de contact derrière votre QR code",
+    "intro": "On scanne, on écrit ce dont on a besoin, et vous le recevez aussitôt par e-mail.",
+    "steps": [
+     "Créez un code permanent et choisissez « Une page que nous créons pour vous ».",
+     "Avec Business ou Agency, activez le formulaire et choisissez les questions.",
+     "Imprimez le code et répondez depuis votre messagerie ou votre compte."
+    ],
+    "sections": [
+     {
+      "heading": "Court, exprès",
+      "paragraphs": [
+       "Nom, téléphone ou e-mail, message et, si vous voulez, date souhaitée. Chaque demande reste aussi dans votre compte : aucune ne se perd dans une boîte pleine."
+      ]
+     },
+     {
+      "heading": "Dans votre CRM, si vous en avez un",
+      "paragraphs": [
+       "Zapier ou Make peuvent transmettre chaque demande à votre CRM. Vous faites la connexion vous-même dans votre compte."
+      ]
+     }
+    ],
+    "faq": [
+     {
+      "q": "Que se passe-t-il si je résilie l’offre ?",
+      "a": "Le code ouvre toujours votre page. Seul le formulaire est masqué. Les demandes déjà reçues restent dans votre compte."
+     },
+     {
+      "q": "Qui peut voir les demandes ?",
+      "a": "Vous et les membres de votre équipe autorisés à modifier. Elles vous appartiennent, nous les transmettons et les conservons seulement. Nous les supprimons après 24 mois au plus tard."
+     }
+    ]
+   },
+   "qr-code-for-appointments": {
+    "nav": "Rendez-vous",
+    "title": "QR code pour rendez-vous et réservations",
+    "description": "Un QR code pour la porte, la carte ou le miroir, vers votre page de réservation : Calendly, Booksy, Fresha et autres. Lien modifiable sans réimprimer.",
+    "h1": "QR codes pour les rendez-vous",
+    "intro": "Vos clients scannent et réservent, même quand vous êtes fermé ou occupé.",
+    "steps": [
+     "Copiez le lien de votre page de réservation.",
+     "Créez un code permanent qui l’ouvre ou, avec Business ou Agency, une page avec un bouton de réservation.",
+     "Imprimez-le pour la porte, le comptoir et vos cartes, puis testez-le avec votre téléphone."
+    ],
+    "sections": [
+     {
+      "heading": "Changez de service, gardez le panneau",
+      "paragraphs": [
+       "Un code permanent peut mener à une nouvelle adresse à tout moment. Changez de service de réservation, et chaque code imprimé suit."
+      ]
+     },
+     {
+      "heading": "Où le placer",
+      "paragraphs": [
+       "Sur la porte pour ceux qui passent quand c’est fermé, sur le miroir ou le comptoir pour la prochaine visite, et sur votre carte."
+      ]
+     }
+    ],
+    "faq": [
+     {
+      "q": "Quels services de réservation conviennent ?",
+      "a": "Tous ceux qui fournissent un lien https public, par exemple Calendly, Booksy, Fresha ou une page de réservation Google."
+     },
+     {
+      "q": "Je n’ai pas de service de réservation. Que faire ?",
+      "a": "Utilisez une page avec un bouton d’appel ou, avec Business et Agency, le formulaire avec date souhaitée. Vous confirmez ensuite l’heure vous-même."
+     }
+    ]
+   }
+  }
+ },
+ "es": {
+  "pricing": {
+   "page": "Una página para su código, sin necesidad de sitio web",
+   "page_form": "Formulario de contacto en sus páginas, con lista de solicitudes",
+   "page_booking": "Botón para su página de reservas",
+   "connections": "Solicitudes enviadas a su CRM con Zapier o Make"
+  },
+  "help": {
+   "make-page": {
+    "title": "Crear una página para su código",
+    "summary": "Muestre su negocio tras el escaneo, sin tener sitio web.",
+    "steps": [
+     "Al crear un código permanente, elija «Una página que creamos para usted». Añada el nombre, un texto breve y una imagen, y pague o use un crédito.",
+     "Abra el código en Mis códigos y elija Editar. Active lo que necesite, como el botón principal, el contacto y el horario.",
+     "Guarde y escanee el código. Puede cambiar la página cuando quiera; el código impreso no cambia."
+    ]
+   },
+   "page-photo": {
+    "title": "Usar su propia foto en una página",
+    "summary": "Cambie el dibujo por una foto de su local o su trabajo.",
+    "steps": [
+     "Abra la página en el editor y elija Imagen y color, después Su propia foto.",
+     "Elija un JPG, PNG o WebP de hasta 12 MB. Recortamos hacia el centro, así que deje el motivo en el medio.",
+     "Use solo fotos que pueda publicar. El lugar y la hora que su teléfono guarda en el archivo se eliminan antes de almacenarlo."
+    ]
+   },
+   "receive-requests": {
+    "title": "Recibir solicitudes desde una página",
+    "summary": "Active el formulario de contacto. Para Business y Agency.",
+    "steps": [
+     "En el editor, active Formulario de contacto y elija qué preguntar. El nombre y el teléfono o correo se piden siempre.",
+     "Revise la dirección en Enviar solicitudes a. Si es nueva, primero debe confirmarla su destinatario.",
+     "Envíese una prueba desde el teléfono. Cada solicitud llega por correo y queda en Solicitudes, donde puede responder, marcarla como resuelta o borrarla."
+    ]
+   },
+   "connect-crm": {
+    "title": "Enviar solicitudes a su CRM",
+    "summary": "Pase cada solicitud con Zapier o Make. Para Business y Agency.",
+    "steps": [
+     "Cree un webhook en Make o Zapier y copie su dirección. Zapier requiere un plan de pago; Make tiene uno gratuito.",
+     "En su cuenta abra Conexiones, Cualquier otro CRM, pegue la dirección y guarde.",
+     "Envíe una solicitud de prueba y elija su CRM como siguiente paso en Make o Zapier."
+    ]
+   },
+   "booking-link": {
+    "title": "Añadir un botón de reserva",
+    "summary": "Abre Calendly, Booksy u otra página de reservas. Para Business y Agency.",
+    "steps": [
+     "Copie el enlace público de su página de reservas en el servicio que usa.",
+     "En el editor, active Botón de reserva, pegue el enlace y elija el texto.",
+     "Guarde, escanee el código y pulse el botón. Las reservas se hacen y se guardan en su servicio, no con nosotros."
+    ]
+   },
+   "page-after-plan": {
+    "title": "Qué pasa con una página cuando termina un plan",
+    "summary": "La página se queda. Solo se ocultan el formulario y la reserva.",
+    "steps": [
+     "El código impreso sigue abriendo su página, con nombre, texto, botones de contacto y horario. Puede seguir editándolos.",
+     "El formulario y el botón de reserva desaparecen y no llegan más solicitudes. No se pierde nada de lo que escribió.",
+     "Las solicitudes anteriores siguen en su cuenta. Puede leerlas, descargarlas y borrarlas. Si vuelve a contratar el plan, todo regresa."
+    ]
+   }
+  },
+  "landing": {
+   "qr-code-landing-page": {
+    "nav": "Página para código QR",
+    "title": "Código QR con página propia, sin sitio web",
+    "description": "Un código QR que abre su propia página: imagen, nombre, llamada, mapa y horario. Sin sitio web. {price} una sola vez y editable cuando quiera.",
+    "h1": "Un código QR con su propia página",
+    "intro": "¿Sin sitio web? Con un escaneo se ve quién es usted, si está abierto y cómo contactarle.",
+    "steps": [
+     "Elija una imagen y un color, o suba su propia foto.",
+     "Añada su nombre, un texto breve, los botones de contacto y el horario.",
+     "Descargue el código, imprímalo y cambie la página cuando quiera."
+    ],
+    "sections": [
+     {
+      "heading": "Hecha para el teléfono en la mano",
+      "paragraphs": [
+       "La página muestra al instante si hoy está abierto. Con un toque se llama o se abre el mapa. Sin anuncios, sin cookies y sin instalar nada."
+      ]
+     },
+     {
+      "heading": "Un solo pago y la página se queda",
+      "paragraphs": [
+       "La página está incluida en cada código permanente de {price}. No tiene cuota mensual. Edítela cuantas veces quiera. El código impreso no cambia."
+      ]
+     }
+    ],
+    "faq": [
+     {
+      "q": "¿Necesito un sitio web?",
+      "a": "No. Nosotros alojamos la página. Si más adelante tiene un sitio web, puede dirigir el mismo código a él."
+     },
+     {
+      "q": "¿Me pueden escribir desde la página?",
+      "a": "Los botones de llamada y correo están en todas las páginas. El formulario de contacto se incluye en los planes Business y Agency."
+     }
+    ]
+   },
+   "qr-code-contact-form": {
+    "nav": "Formulario de contacto",
+    "title": "Código QR que abre un formulario de contacto",
+    "description": "Ponga un código QR en su furgoneta, cartel o folleto y reciba solicitudes por correo. Un formulario breve. Incluido en los planes Business y Agency.",
+    "h1": "Un formulario de contacto tras su código QR",
+    "intro": "La gente escanea, escribe lo que necesita y usted lo recibe enseguida por correo.",
+    "steps": [
+     "Cree un código permanente y elija «Una página que creamos para usted».",
+     "Con Business o Agency, active el formulario y elija qué preguntar.",
+     "Imprima el código y responda desde su correo o su cuenta."
+    ],
+    "sections": [
+     {
+      "heading": "Breve a propósito",
+      "paragraphs": [
+       "Nombre, teléfono o correo, mensaje y, si quiere, fecha preferida. Cada solicitud queda también en su cuenta, para que ninguna se pierda en un buzón lleno."
+      ]
+     },
+     {
+      "heading": "A su CRM, si usa uno",
+      "paragraphs": [
+       "Zapier o Make pueden pasar cada solicitud a su CRM. Lo conecta usted en su cuenta."
+      ]
+     }
+    ],
+    "faq": [
+     {
+      "q": "¿Qué pasa si cancelo el plan?",
+      "a": "El código sigue abriendo su página. Solo se oculta el formulario. Las solicitudes recibidas siguen en su cuenta."
+     },
+     {
+      "q": "¿Quién puede ver las solicitudes?",
+      "a": "Usted y las personas de su equipo que pueden editar. Son suyas; nosotros solo las transmitimos y guardamos. Las borramos como máximo a los 24 meses."
+     }
+    ]
+   },
+   "qr-code-for-appointments": {
+    "nav": "Citas",
+    "title": "Código QR para citas y reservas",
+    "description": "Un código QR para la puerta, la tarjeta o el espejo que lleva a su página de reservas: Calendly, Booksy, Fresha y otras. Cambie el enlace sin reimprimir.",
+    "h1": "Códigos QR para citas",
+    "intro": "Sus clientes escanean y reservan, también cuando está cerrado u ocupado.",
+    "steps": [
+     "Copie el enlace de su página de reservas.",
+     "Cree un código permanente que la abra o, con Business o Agency, una página con botón de reserva.",
+     "Imprímalo para la puerta, el mostrador y sus tarjetas, y pruébelo con el teléfono."
+    ],
+    "sections": [
+     {
+      "heading": "Cambie de servicio y conserve el cartel",
+      "paragraphs": [
+       "Un código permanente puede llevar a otra dirección cuando quiera. Cambie de servicio de reservas y todos los códigos impresos le siguen."
+      ]
+     },
+     {
+      "heading": "Dónde funciona bien",
+      "paragraphs": [
+       "En la puerta para quien llega cuando está cerrado, en el espejo o el mostrador para la próxima visita y en su tarjeta."
+      ]
+     }
+    ],
+    "faq": [
+     {
+      "q": "¿Qué servicios de reserva funcionan?",
+      "a": "Cualquiera que le dé un enlace https público, por ejemplo Calendly, Booksy, Fresha o una página de reservas de Google."
+     },
+     {
+      "q": "No tengo servicio de reservas. ¿Qué puedo hacer?",
+      "a": "Use una página con botón de llamada o, en Business y Agency, el formulario con fecha preferida. Después usted confirma la hora."
+     }
+    ]
+   }
+  }
+ },
+ "it": {
+  "pricing": {
+   "page": "Una pagina per il tuo codice, senza bisogno di un sito",
+   "page_form": "Modulo di contatto sulle tue pagine, con elenco delle richieste",
+   "page_booking": "Pulsante per la tua pagina di prenotazione",
+   "connections": "Richieste inviate al tuo CRM tramite Zapier o Make"
+  },
+  "help": {
+   "make-page": {
+    "title": "Creare una pagina per il tuo codice",
+    "summary": "Mostra la tua attività dopo la scansione, senza un sito.",
+    "steps": [
+     "Quando crei un codice permanente, scegli \"Una pagina che creiamo per te\". Aggiungi nome, testo breve e immagine, poi paga o usa un credito.",
+     "Apri il codice in I miei codici e scegli Modifica. Attiva ciò che ti serve, come pulsante principale, contatti e orari.",
+     "Salva e scansiona il codice. Puoi cambiare la pagina quando vuoi, il codice stampato resta uguale."
+    ]
+   },
+   "page-photo": {
+    "title": "Usare la tua foto su una pagina",
+    "summary": "Sostituisci il disegno con una foto del tuo locale o lavoro.",
+    "steps": [
+     "Apri la pagina nell’editor e scegli Immagine e colore, poi La tua foto.",
+     "Scegli un JPG, PNG o WebP fino a 12 MB. Ritagliamo al centro, quindi tieni il soggetto in mezzo.",
+     "Usa solo foto che puoi pubblicare. Luogo e ora salvati dal telefono nel file vengono rimossi prima dell’archiviazione."
+    ]
+   },
+   "receive-requests": {
+    "title": "Ricevere richieste da una pagina",
+    "summary": "Attiva il modulo di contatto. Per Business e Agency.",
+    "steps": [
+     "Nell’editor attiva Modulo di contatto e scegli che cosa chiedere. Nome e telefono o email sono sempre richiesti.",
+     "Controlla l’indirizzo in Invia le richieste a. Un indirizzo nuovo va prima confermato da chi lo riceve.",
+     "Fai una prova dal telefono. Ogni richiesta arriva via email e resta in Richieste, dove puoi rispondere, segnarla come gestita o eliminarla."
+    ]
+   },
+   "connect-crm": {
+    "title": "Inviare le richieste al tuo CRM",
+    "summary": "Inoltra ogni richiesta con Zapier o Make. Per Business e Agency.",
+    "steps": [
+     "Crea un webhook in Make o Zapier e copia l’indirizzo. Zapier richiede un piano a pagamento, Make ne ha uno gratuito.",
+     "Nel tuo account apri Connessioni, Un altro CRM, incolla l’indirizzo e salva.",
+     "Invia una richiesta di prova, poi scegli il tuo CRM come passo successivo in Make o Zapier."
+    ]
+   },
+   "booking-link": {
+    "title": "Aggiungere un pulsante di prenotazione",
+    "summary": "Apre Calendly, Booksy o un’altra pagina di prenotazione. Per Business e Agency.",
+    "steps": [
+     "Copia il link pubblico della tua pagina di prenotazione dal servizio che usi.",
+     "Nell’editor attiva Pulsante di prenotazione, incolla il link e scegli il testo.",
+     "Salva, scansiona il codice e tocca il pulsante. Le prenotazioni si fanno e restano nel tuo servizio, non da noi."
+    ]
+   },
+   "page-after-plan": {
+    "title": "Che cosa succede a una pagina quando finisce un piano",
+    "summary": "La pagina resta. Si nascondono solo il modulo e la prenotazione.",
+    "steps": [
+     "Il codice stampato continua ad aprire la pagina, con nome, testo, pulsanti di contatto e orari. Puoi ancora modificarli.",
+     "Il modulo e il pulsante di prenotazione spariscono e non arrivano nuove richieste. Ciò che hai inserito non va perso.",
+     "Le richieste passate restano nel tuo account. Puoi leggerle, scaricarle ed eliminarle. Riattiva il piano e torna tutto."
+    ]
+   }
+  },
+  "landing": {
+   "qr-code-landing-page": {
+    "nav": "Pagina per codice QR",
+    "title": "Codice QR con pagina propria, senza sito",
+    "description": "Un codice QR che apre la tua pagina: immagine, nome, chiamata, mappa e orari. Nessun sito necessario. {price} una volta sola, modificabile sempre.",
+    "h1": "Un codice QR con la sua pagina",
+    "intro": "Niente sito? Con una scansione si vede chi sei, se sei aperto e come contattarti.",
+    "steps": [
+     "Scegli immagine e colore, oppure carica una tua foto.",
+     "Aggiungi nome, testo breve, pulsanti di contatto e orari.",
+     "Scarica il codice, stampalo e cambia la pagina quando vuoi."
+    ],
+    "sections": [
+     {
+      "heading": "Fatta per il telefono in mano",
+      "paragraphs": [
+       "La pagina mostra subito se oggi sei aperto. Un tocco per chiamare o aprire la mappa. Niente pubblicità, niente cookie, nulla da installare."
+      ]
+     },
+     {
+      "heading": "Un solo pagamento e la pagina resta",
+      "paragraphs": [
+       "La pagina è inclusa in ogni codice permanente da {price}. Nessun canone mensile. Modificala quanto vuoi: il codice stampato resta uguale."
+      ]
+     }
+    ],
+    "faq": [
+     {
+      "q": "Mi serve un sito web?",
+      "a": "No. La pagina la ospitiamo noi. Se in futuro avrai un sito, potrai collegare lo stesso codice."
+     },
+     {
+      "q": "Le persone possono scrivermi dalla pagina?",
+      "a": "I pulsanti per chiamare e scrivere sono in ogni pagina. Il modulo di contatto è nei piani Business e Agency."
+     }
+    ]
+   },
+   "qr-code-contact-form": {
+    "nav": "Modulo di contatto",
+    "title": "Codice QR che apre un modulo di contatto",
+    "description": "Metti un codice QR su furgone, insegna o volantino e ricevi richieste via email. Un modulo breve. Incluso nei piani Business e Agency.",
+    "h1": "Un modulo di contatto dietro il tuo codice QR",
+    "intro": "Le persone scansionano, scrivono che cosa serve e tu lo ricevi subito via email.",
+    "steps": [
+     "Crea un codice permanente e scegli \"Una pagina che creiamo per te\".",
+     "Con Business o Agency attiva il modulo e scegli che cosa chiedere.",
+     "Stampa il codice e rispondi dalla tua email o dal tuo account."
+    ],
+    "sections": [
+     {
+      "heading": "Breve di proposito",
+      "paragraphs": [
+       "Nome, telefono o email, messaggio e, se vuoi, data preferita. Ogni richiesta resta anche nel tuo account, così nessuna si perde in una casella piena."
+      ]
+     },
+     {
+      "heading": "Nel tuo CRM, se ne usi uno",
+      "paragraphs": [
+       "Zapier o Make possono inoltrare ogni richiesta al CRM che usi già. Lo colleghi tu dal tuo account."
+      ]
+     }
+    ],
+    "faq": [
+     {
+      "q": "Che cosa succede se disdico il piano?",
+      "a": "Il codice apre ancora la tua pagina. Si nasconde solo il modulo. Le richieste ricevute restano nel tuo account."
+     },
+     {
+      "q": "Chi può vedere le richieste?",
+      "a": "Tu e le persone del tuo team che possono modificare. Sono tue: noi le trasmettiamo e le conserviamo soltanto. Le eliminiamo al più tardi dopo 24 mesi."
+     }
+    ]
+   },
+   "qr-code-for-appointments": {
+    "nav": "Appuntamenti",
+    "title": "Codice QR per appuntamenti e prenotazioni",
+    "description": "Un codice QR per porta, biglietto o specchio che porta alla tua pagina di prenotazione: Calendly, Booksy, Fresha e altre. Cambi il link senza ristampare.",
+    "h1": "Codici QR per appuntamenti",
+    "intro": "I tuoi clienti scansionano e prenotano, anche quando sei chiuso o impegnato.",
+    "steps": [
+     "Copia il link della tua pagina di prenotazione.",
+     "Crea un codice permanente che la apre o, con Business o Agency, una pagina con il pulsante di prenotazione.",
+     "Stampalo per porta, bancone e biglietti e provalo con il telefono."
+    ],
+    "sections": [
+     {
+      "heading": "Cambia servizio, tieni il cartello",
+      "paragraphs": [
+       "Un codice permanente può puntare a un nuovo indirizzo in qualsiasi momento. Cambi servizio di prenotazione e ogni codice stampato ti segue."
+      ]
+     },
+     {
+      "heading": "Dove funziona bene",
+      "paragraphs": [
+       "Sulla porta per chi passa quando è chiuso, sullo specchio o sul bancone per la prossima visita e sul tuo biglietto."
+      ]
+     }
+    ],
+    "faq": [
+     {
+      "q": "Quali servizi di prenotazione funzionano?",
+      "a": "Tutti quelli che danno un link https pubblico, ad esempio Calendly, Booksy, Fresha o una pagina di prenotazione Google."
+     },
+     {
+      "q": "Non ho un servizio di prenotazione. Che cosa posso fare?",
+      "a": "Usa una pagina con il pulsante di chiamata o, in Business e Agency, il modulo con data preferita. Poi confermi tu l’orario."
+     }
+    ]
+   }
+  }
+ },
+ "pt": {
+  "pricing": {
+   "page": "Uma página para o seu código, sem precisar de site",
+   "page_form": "Formulário de contacto nas suas páginas, com lista de pedidos",
+   "page_booking": "Botão para a sua página de marcações",
+   "connections": "Pedidos enviados para o seu CRM com Zapier ou Make"
+  },
+  "help": {
+   "make-page": {
+    "title": "Criar uma página para o seu código",
+    "summary": "Mostre o seu negócio após a leitura, sem ter um site.",
+    "steps": [
+     "Ao criar um código permanente, escolha \"Uma página que criamos para si\". Adicione o nome, um texto curto e uma imagem e pague ou use um crédito.",
+     "Abra o código em Os meus códigos e escolha Editar. Ative o que precisa, como o botão principal, os contactos e o horário.",
+     "Guarde e leia o código. Pode alterar a página em qualquer altura; o código impresso fica igual."
+    ]
+   },
+   "page-photo": {
+    "title": "Usar a sua foto numa página",
+    "summary": "Troque o desenho por uma foto do seu espaço ou trabalho.",
+    "steps": [
+     "Abra a página no editor e escolha Imagem e cor, depois A sua própria foto.",
+     "Escolha um JPG, PNG ou WebP até 12 MB. Cortamos ao centro, por isso mantenha o motivo no meio.",
+     "Use apenas fotos que possa publicar. O local e a hora que o telemóvel guarda no ficheiro são removidos antes de o guardarmos."
+    ]
+   },
+   "receive-requests": {
+    "title": "Receber pedidos de uma página",
+    "summary": "Ative o formulário de contacto. Para Business e Agency.",
+    "steps": [
+     "No editor, ative o Formulário de contacto e escolha o que perguntar. Nome e telefone ou e-mail são sempre pedidos.",
+     "Verifique o endereço em Enviar pedidos para. Um endereço novo tem primeiro de ser confirmado pelo destinatário.",
+     "Faça um teste no telemóvel. Cada pedido chega por e-mail e fica em Pedidos, onde pode responder, marcar como tratado ou eliminar."
+    ]
+   },
+   "connect-crm": {
+    "title": "Enviar pedidos para o seu CRM",
+    "summary": "Encaminhe cada pedido com o Zapier ou o Make. Para Business e Agency.",
+    "steps": [
+     "Crie um webhook no Make ou no Zapier e copie o endereço. O Zapier exige um plano pago; o Make tem um gratuito.",
+     "Na sua conta abra Ligações, Outro CRM, cole o endereço e guarde.",
+     "Envie um pedido de teste e escolha o seu CRM como passo seguinte no Make ou no Zapier."
+    ]
+   },
+   "booking-link": {
+    "title": "Adicionar um botão de marcação",
+    "summary": "Abre o Calendly, o Booksy ou outra página de marcações. Para Business e Agency.",
+    "steps": [
+     "Copie o link público da sua página de marcações no serviço que usa.",
+     "No editor, ative o Botão de marcação, cole o link e escolha o texto.",
+     "Guarde, leia o código e toque no botão. As marcações são feitas e ficam no seu serviço, não connosco."
+    ]
+   },
+   "page-after-plan": {
+    "title": "O que acontece a uma página quando um plano termina",
+    "summary": "A página fica. Só o formulário e a marcação ficam ocultos.",
+    "steps": [
+     "O código impresso continua a abrir a página, com nome, texto, botões de contacto e horário. Pode continuar a editá-los.",
+     "O formulário e o botão de marcação desaparecem e deixam de chegar pedidos. Nada do que escreveu se perde.",
+     "Os pedidos anteriores ficam na sua conta. Pode lê-los, transferi-los e eliminá-los. Volte a ter o plano e tudo regressa."
+    ]
+   }
+  },
+  "landing": {
+   "qr-code-landing-page": {
+    "nav": "Página para código QR",
+    "title": "Código QR com página própria, sem site",
+    "description": "Um código QR que abre a sua própria página: imagem, nome, chamada, mapa e horário. Sem site. {price} uma só vez e editável sempre que quiser.",
+    "h1": "Um código QR com a sua própria página",
+    "intro": "Sem site? Com uma leitura vê-se quem é, se está aberto e como o contactar.",
+    "steps": [
+     "Escolha uma imagem e uma cor, ou carregue a sua foto.",
+     "Adicione o nome, um texto curto, os botões de contacto e o horário.",
+     "Transfira o código, imprima-o e altere a página quando quiser."
+    ],
+    "sections": [
+     {
+      "heading": "Feita para o telemóvel na mão",
+      "paragraphs": [
+       "A página mostra logo se está aberto hoje. Um toque liga ou abre o mapa. Sem anúncios, sem cookies e sem nada para instalar."
+      ]
+     },
+     {
+      "heading": "Um só pagamento e a página fica",
+      "paragraphs": [
+       "A página está incluída em cada código permanente de {price}. Não tem mensalidade. Edite-a quantas vezes quiser. O código impresso fica igual."
+      ]
+     }
+    ],
+    "faq": [
+     {
+      "q": "Preciso de um site?",
+      "a": "Não. Nós alojamos a página. Se mais tarde tiver um site, pode apontar o mesmo código para lá."
+     },
+     {
+      "q": "Podem enviar-me uma mensagem pela página?",
+      "a": "Os botões de chamada e e-mail existem em todas as páginas. O formulário de contacto vem com os planos Business e Agency."
+     }
+    ]
+   },
+   "qr-code-contact-form": {
+    "nav": "Formulário de contacto",
+    "title": "Código QR que abre um formulário de contacto",
+    "description": "Ponha um código QR na carrinha, placa ou folheto e receba pedidos por e-mail. Um formulário curto. Incluído nos planos Business e Agency.",
+    "h1": "Um formulário de contacto no seu código QR",
+    "intro": "As pessoas leem o código, escrevem o que precisam e recebe logo por e-mail.",
+    "steps": [
+     "Crie um código permanente e escolha \"Uma página que criamos para si\".",
+     "Com Business ou Agency, ative o formulário e escolha o que perguntar.",
+     "Imprima o código e responda a partir do e-mail ou da conta."
+    ],
+    "sections": [
+     {
+      "heading": "Curto de propósito",
+      "paragraphs": [
+       "Nome, telefone ou e-mail, mensagem e, se quiser, data preferida. Cada pedido fica também na sua conta, para nenhum se perder numa caixa cheia."
+      ]
+     },
+     {
+      "heading": "Para o seu CRM, se usar um",
+      "paragraphs": [
+       "O Zapier ou o Make podem passar cada pedido para o CRM que já usa. Faz a ligação na sua conta."
+      ]
+     }
+    ],
+    "faq": [
+     {
+      "q": "O que acontece se cancelar o plano?",
+      "a": "O código continua a abrir a página. Só o formulário fica oculto. Os pedidos já recebidos ficam na sua conta."
+     },
+     {
+      "q": "Quem pode ver os pedidos?",
+      "a": "O titular da conta e as pessoas da equipa que podem editar. São seus; nós apenas os transmitimos e guardamos. Eliminamo-los no máximo após 24 meses."
+     }
+    ]
+   },
+   "qr-code-for-appointments": {
+    "nav": "Marcações",
+    "title": "Código QR para marcações e reservas",
+    "description": "Um código QR para a porta, o cartão ou o espelho que leva à sua página de marcações: Calendly, Booksy, Fresha e outras. Altere o link sem reimprimir.",
+    "h1": "Códigos QR para marcações",
+    "intro": "Os seus clientes leem o código e marcam, mesmo quando está fechado ou ocupado.",
+    "steps": [
+     "Copie o link da sua página de marcações.",
+     "Crie um código permanente que a abra ou, com Business ou Agency, uma página com botão de marcação.",
+     "Imprima-o para a porta, o balcão e os cartões e teste-o com o telemóvel."
+    ],
+    "sections": [
+     {
+      "heading": "Mude de serviço e mantenha a placa",
+      "paragraphs": [
+       "Um código permanente pode apontar para outro endereço em qualquer altura. Mude de serviço de marcações e todos os códigos impressos acompanham."
+      ]
+     },
+     {
+      "heading": "Onde funciona bem",
+      "paragraphs": [
+       "Na porta para quem passa quando está fechado, no espelho ou no balcão para a próxima visita e no seu cartão."
+      ]
+     }
+    ],
+    "faq": [
+     {
+      "q": "Que serviços de marcação funcionam?",
+      "a": "Qualquer um que dê um link https público, por exemplo Calendly, Booksy, Fresha ou uma página de marcações do Google."
+     },
+     {
+      "q": "Não tenho serviço de marcações. O que posso fazer?",
+      "a": "Use uma página com botão de chamada ou, em Business e Agency, o formulário com data preferida. Depois confirma a hora diretamente."
+     }
+    ]
+   }
+  }
+ },
+ "nl": {
+  "pricing": {
+   "page": "Een pagina voor je code, geen website nodig",
+   "page_form": "Contactformulier op je pagina’s, met een lijst van aanvragen",
+   "page_booking": "Boekingsknop naar je boekingspagina",
+   "connections": "Aanvragen naar je CRM via Zapier of Make"
+  },
+  "help": {
+   "make-page": {
+    "title": "Een pagina maken voor je code",
+    "summary": "Laat je bedrijf zien na een scan, zonder eigen website.",
+    "steps": [
+     "Kies bij het maken van een permanente code ‘Een pagina die we voor je maken’. Voeg naam, korte tekst en afbeelding toe en betaal of gebruik een credit.",
+     "Open de code in Mijn codes en kies Wijzigen. Zet aan wat je nodig hebt, zoals hoofdknop, contactgegevens en openingstijden.",
+     "Sla op en scan de code. Je kunt de pagina altijd wijzigen, de gedrukte code blijft hetzelfde."
+    ]
+   },
+   "page-photo": {
+    "title": "Je eigen foto op een pagina",
+    "summary": "Vervang de tekening door een foto van je zaak of werk.",
+    "steps": [
+     "Open de pagina in de editor en kies Afbeelding en kleur, daarna Je eigen foto.",
+     "Kies een JPG, PNG of WebP tot 12 MB. We snijden bij naar het midden, dus houd het onderwerp in het midden.",
+     "Gebruik alleen foto’s die je mag publiceren. De plaats en tijd die je telefoon in het bestand zet, verwijderen we vóór het opslaan."
+    ]
+   },
+   "receive-requests": {
+    "title": "Aanvragen ontvangen via een pagina",
+    "summary": "Zet het contactformulier aan. Voor Business en Agency.",
+    "steps": [
+     "Zet in de editor het contactformulier aan en kies wat je vraagt. Naam en telefoon of e-mail worden altijd gevraagd.",
+     "Controleer het adres bij Aanvragen sturen naar. Een nieuw adres moet eerst door de ontvanger worden bevestigd.",
+     "Stuur jezelf een test vanaf je telefoon. Elke aanvraag komt per e-mail en blijft bij Aanvragen, waar je kunt antwoorden, afhandelen of verwijderen."
+    ]
+   },
+   "connect-crm": {
+    "title": "Aanvragen naar je CRM sturen",
+    "summary": "Geef elke aanvraag door met Zapier of Make. Voor Business en Agency.",
+    "steps": [
+     "Maak een webhook in Make of Zapier en kopieer het adres. Zapier vraagt hiervoor een betaald abonnement, Make heeft een gratis abonnement.",
+     "Open in je account Koppelingen, Een ander CRM, plak het adres en sla op.",
+     "Stuur een testaanvraag en kies je CRM als volgende stap in Make of Zapier."
+    ]
+   },
+   "booking-link": {
+    "title": "Een boekingsknop toevoegen",
+    "summary": "Opent Calendly, Booksy of een andere boekingspagina. Voor Business en Agency.",
+    "steps": [
+     "Kopieer de openbare link van je boekingspagina uit de dienst die je gebruikt.",
+     "Zet in de editor de boekingsknop aan, plak de link en kies de tekst.",
+     "Sla op, scan de code en tik op de knop. Boekingen worden gemaakt en bewaard in je boekingsdienst, niet bij ons."
+    ]
+   },
+   "page-after-plan": {
+    "title": "Wat er met een pagina gebeurt als een abonnement stopt",
+    "summary": "De pagina blijft. Alleen het formulier en boeken worden verborgen.",
+    "steps": [
+     "De gedrukte code blijft je pagina openen, met naam, tekst, contactknoppen en openingstijden. Je kunt ze nog steeds bewerken.",
+     "Contactformulier en boekingsknop verdwijnen en er komen geen nieuwe aanvragen. Wat je hebt ingevuld, gaat niet verloren.",
+     "Eerdere aanvragen blijven in je account. Je kunt ze lezen, downloaden en verwijderen. Neem je het abonnement weer, dan is alles terug."
+    ]
+   }
+  },
+  "landing": {
+   "qr-code-landing-page": {
+    "nav": "Pagina voor een QR-code",
+    "title": "QR-code met eigen pagina, zonder website",
+    "description": "Een QR-code die je eigen pagina opent: foto, naam, bellen, kaart en openingstijden. Geen website nodig. Eenmalig {price}, altijd aan te passen.",
+    "h1": "Een QR-code met een eigen pagina",
+    "intro": "Geen website? Na een scan zien mensen wie je bent, of je open bent en hoe ze je bereiken.",
+    "steps": [
+     "Kies een afbeelding en kleur, of upload je eigen foto.",
+     "Voeg je naam, een korte tekst, contactknoppen en openingstijden toe.",
+     "Download de code, print hem en wijzig de pagina wanneer je wilt."
+    ],
+    "sections": [
+     {
+      "heading": "Gemaakt voor de telefoon in de hand",
+      "paragraphs": [
+       "De pagina laat meteen zien of je vandaag open bent. Eén tik om te bellen of de kaart te openen. Geen advertenties, geen cookies, niets te installeren."
+      ]
+     },
+     {
+      "heading": "Eén betaling, en de pagina blijft",
+      "paragraphs": [
+       "De pagina hoort bij elke permanente code van {price}. Zonder maandelijkse kosten. Wijzig hem zo vaak je wilt. De gedrukte code blijft hetzelfde."
+      ]
+     }
+    ],
+    "faq": [
+     {
+      "q": "Heb ik een website nodig?",
+      "a": "Nee. Wij hosten de pagina. Krijg je later een website, dan laat je dezelfde code daarheen gaan."
+     },
+     {
+      "q": "Kunnen mensen me via de pagina een bericht sturen?",
+      "a": "Knoppen voor bellen en e-mail horen bij elke pagina. Een contactformulier krijg je met Business en Agency."
+     }
+    ]
+   },
+   "qr-code-contact-form": {
+    "nav": "Contactformulier",
+    "title": "QR-code die een contactformulier opent",
+    "description": "Zet een QR-code op je bus, bord of flyer en ontvang aanvragen per e-mail. Eén kort formulier. Onderdeel van Business en Agency.",
+    "h1": "Een contactformulier achter je QR-code",
+    "intro": "Mensen scannen, schrijven wat ze nodig hebben en jij krijgt het meteen per e-mail.",
+    "steps": [
+     "Maak een permanente code en kies ‘Een pagina die we voor je maken’.",
+     "Zet met Business of Agency het contactformulier aan en kies wat je vraagt.",
+     "Print de code en beantwoord aanvragen vanuit je e-mail of account."
+    ],
+    "sections": [
+     {
+      "heading": "Bewust kort",
+      "paragraphs": [
+       "Naam, telefoon of e-mail, een bericht en eventueel een gewenste datum. Elke aanvraag blijft ook in je account, zodat er geen verdwijnt in een volle mailbox."
+      ]
+     },
+     {
+      "heading": "Naar je CRM, als je er een gebruikt",
+      "paragraphs": [
+       "Zapier of Make geeft elke aanvraag door aan het CRM dat je al gebruikt. Je koppelt het zelf in je account."
+      ]
+     }
+    ],
+    "faq": [
+     {
+      "q": "Wat gebeurt er als ik het abonnement opzeg?",
+      "a": "De code opent je pagina nog steeds. Alleen het formulier wordt verborgen. Aanvragen die je al hebt, blijven in je account."
+     },
+     {
+      "q": "Wie kan de aanvragen zien?",
+      "a": "Jij en teamleden die mogen bewerken. Ze zijn van jou, wij geven ze alleen door en bewaren ze. Na uiterlijk 24 maanden verwijderen we ze."
+     }
+    ]
+   },
+   "qr-code-for-appointments": {
+    "nav": "Afspraken",
+    "title": "QR-code voor afspraken en boekingen",
+    "description": "Een QR-code voor je deur, kaartje of spiegel die naar je boekingspagina leidt: Calendly, Booksy, Fresha en andere. Wijzig de link zonder opnieuw te drukken.",
+    "h1": "QR-codes voor afspraken",
+    "intro": "Je klanten scannen en boeken een tijd, ook als je dicht bent of je handen vol hebt.",
+    "steps": [
+     "Kopieer de link van je boekingspagina.",
+     "Maak een permanente code die hem opent, of met Business of Agency een pagina met een boekingsknop.",
+     "Print hem voor de deur, de balie en je kaartjes en test hem met je telefoon."
+    ],
+    "sections": [
+     {
+      "heading": "Wissel van boekingsdienst, houd het bord",
+      "paragraphs": [
+       "Een permanente code kan altijd naar een nieuw adres wijzen. Stap over naar een andere boekingsdienst en elke gedrukte code gaat mee."
+      ]
+     },
+     {
+      "heading": "Waar het goed werkt",
+      "paragraphs": [
+       "Op de deur voor wie langskomt als je dicht bent, op de spiegel of balie voor het volgende bezoek en op je kaartje."
+      ]
+     }
+    ],
+    "faq": [
+     {
+      "q": "Welke boekingsdiensten werken?",
+      "a": "Elke dienst met een openbare https-link, zoals Calendly, Booksy, Fresha of een Google-boekingspagina."
+     },
+     {
+      "q": "Ik heb geen boekingsdienst. Wat kan ik doen?",
+      "a": "Gebruik een pagina met een belknop, of in Business en Agency het formulier met gewenste datum. Je bevestigt de tijd dan zelf."
+     }
+    ]
+   }
+  }
+ },
+ "pl": {
+  "pricing": {
+   "page": "Strona dla Twojego kodu, bez własnej witryny",
+   "page_form": "Formularz kontaktowy na stronach, z listą zgłoszeń",
+   "page_booking": "Przycisk do Twojej strony rezerwacji",
+   "connections": "Zgłoszenia do Twojego CRM przez Zapier lub Make"
+  },
+  "help": {
+   "make-page": {
+    "title": "Jak zrobić stronę dla kodu",
+    "summary": "Pokaż swoją firmę po skanie, bez własnej witryny.",
+    "steps": [
+     "Tworząc stały kod, wybierz „Strona, którą zrobimy dla Ciebie”. Dodaj nazwę, krótki tekst i obraz, a potem zapłać lub użyj kredytu.",
+     "Otwórz kod w Moje kody i wybierz Zmień. Włącz potrzebne części, na przykład główny przycisk, kontakt i godziny otwarcia.",
+     "Zapisz i zeskanuj kod. Stronę możesz zmieniać w każdej chwili, a wydrukowany kod pozostaje ten sam."
+    ]
+   },
+   "page-photo": {
+    "title": "Własne zdjęcie na stronie",
+    "summary": "Zamień rysunek na zdjęcie swojego miejsca lub pracy.",
+    "steps": [
+     "Otwórz stronę w edytorze i wybierz Obraz i kolor, a potem Własne zdjęcie.",
+     "Wybierz plik JPG, PNG lub WebP do 12 MB. Przycinamy do środka, więc główny motyw powinien być w centrum.",
+     "Używaj tylko zdjęć, które wolno Ci opublikować. Miejsce i czas zapisane w pliku przez telefon usuwamy przed zapisaniem."
+    ]
+   },
+   "receive-requests": {
+    "title": "Jak otrzymywać zgłoszenia ze strony",
+    "summary": "Włącz formularz kontaktowy. Dla Business i Agency.",
+    "steps": [
+     "W edytorze włącz Formularz kontaktowy i wybierz pytania. Imię i nazwisko oraz telefon lub e-mail są zawsze w formularzu.",
+     "Sprawdź adres w polu Wysyłaj zgłoszenia na. Nowy adres musi najpierw potwierdzić odbiorca.",
+     "Wyślij test z telefonu. Każde zgłoszenie przychodzi e-mailem i zostaje w Zgłoszeniach, gdzie możesz odpowiedzieć, oznaczyć je jako załatwione lub usunąć."
+    ]
+   },
+   "connect-crm": {
+    "title": "Wysyłanie zgłoszeń do CRM",
+    "summary": "Przekazuj każde zgłoszenie przez Zapier lub Make. Dla Business i Agency.",
+    "steps": [
+     "Utwórz webhook w Make lub Zapier i skopiuj jego adres. Zapier wymaga płatnego planu, Make ma darmowy.",
+     "Na swoim koncie otwórz Połączenia, Inny CRM, wklej adres i zapisz.",
+     "Wyślij zgłoszenie testowe, a potem wybierz swój CRM jako następny krok w Make lub Zapier."
+    ]
+   },
+   "booking-link": {
+    "title": "Przycisk rezerwacji na stronie",
+    "summary": "Otwiera Calendly, Booksy lub inną stronę rezerwacji. Dla Business i Agency.",
+    "steps": [
+     "Skopiuj publiczny link do strony rezerwacji z używanej usługi.",
+     "W edytorze włącz Przycisk rezerwacji, wklej link i wpisz tekst przycisku.",
+     "Zapisz, zeskanuj kod i dotknij przycisku. Rezerwacje powstają i zostają w Twojej usłudze, nie u nas."
+    ]
+   },
+   "page-after-plan": {
+    "title": "Co się dzieje ze stroną po zakończeniu planu",
+    "summary": "Strona zostaje. Ukrywamy tylko formularz i rezerwację.",
+    "steps": [
+     "Wydrukowany kod nadal otwiera stronę z nazwą, tekstem, przyciskami kontaktu i godzinami otwarcia. Wciąż możesz je edytować.",
+     "Formularz i przycisk rezerwacji znikają, a nowe zgłoszenia nie przychodzą. Wpisane ustawienia nie przepadają.",
+     "Wcześniejsze zgłoszenia zostają na koncie. Możesz je czytać, pobierać i usuwać. Po powrocie do planu wszystko znów działa."
+    ]
+   }
+  },
+  "landing": {
+   "qr-code-landing-page": {
+    "nav": "Strona dla kodu QR",
+    "title": "Kod QR z własną stroną, bez witryny",
+    "description": "Kod QR, który otwiera Twoją stronę: obraz, nazwa, telefon, mapa i godziny otwarcia. Bez witryny. {price} jednorazowo, zmiany w każdej chwili.",
+    "h1": "Kod QR z własną stroną",
+    "intro": "Nie masz witryny? Po skanie widać, kim jesteś, czy jest otwarte i jak się skontaktować.",
+    "steps": [
+     "Wybierz obraz i kolor albo prześlij własne zdjęcie.",
+     "Dodaj nazwę, krótki tekst, przyciski kontaktu i godziny otwarcia.",
+     "Pobierz kod, wydrukuj go i zmieniaj stronę, kiedy chcesz."
+    ],
+    "sections": [
+     {
+      "heading": "Zrobiona pod telefon w dłoni",
+      "paragraphs": [
+       "Strona od razu pokazuje, czy dziś jest otwarte. Jedno dotknięcie dzwoni lub otwiera mapę. Bez reklam, bez plików cookie, bez instalowania."
+      ]
+     },
+     {
+      "heading": "Jedna płatność, a strona zostaje",
+      "paragraphs": [
+       "Strona jest w cenie każdego stałego kodu za {price}. Bez opłaty miesięcznej. Zmieniaj ją tak często, jak chcesz. Wydrukowany kod pozostaje ten sam."
+      ]
+     }
+    ],
+    "faq": [
+     {
+      "q": "Czy potrzebuję witryny?",
+      "a": "Nie. Stronę hostujemy my. Jeśli później będziesz mieć witrynę, przełączysz na nią ten sam kod."
+     },
+     {
+      "q": "Czy można napisać do mnie ze strony?",
+      "a": "Przyciski telefonu i e-maila są na każdej stronie. Formularz kontaktowy jest w planach Business i Agency."
+     }
+    ]
+   },
+   "qr-code-contact-form": {
+    "nav": "Formularz kontaktowy",
+    "title": "Kod QR, który otwiera formularz kontaktowy",
+    "description": "Umieść kod QR na aucie, szyldzie lub ulotce i odbieraj zgłoszenia e-mailem. Jeden krótki formularz. W planach Business i Agency.",
+    "h1": "Formularz kontaktowy za Twoim kodem QR",
+    "intro": "Ludzie skanują, piszą, czego potrzebują, a Ty od razu dostajesz to e-mailem.",
+    "steps": [
+     "Utwórz stały kod i wybierz „Strona, którą zrobimy dla Ciebie”.",
+     "W planie Business lub Agency włącz formularz i wybierz pytania.",
+     "Wydrukuj kod i odpowiadaj z poczty lub konta."
+    ],
+    "sections": [
+     {
+      "heading": "Krótki, i to celowo",
+      "paragraphs": [
+       "Imię i nazwisko, telefon lub e-mail, wiadomość i opcjonalnie preferowana data. Każde zgłoszenie zostaje też na koncie, więc nie zginie w pełnej skrzynce."
+      ]
+     },
+     {
+      "heading": "Do Twojego CRM, jeśli go używasz",
+      "paragraphs": [
+       "Zapier lub Make przekaże każde zgłoszenie do CRM, którego już używasz. Połączenie ustawiasz na swoim koncie."
+      ]
+     }
+    ],
+    "faq": [
+     {
+      "q": "Co się stanie, gdy anuluję plan?",
+      "a": "Kod nadal otwiera Twoją stronę. Ukryty jest tylko formularz. Otrzymane zgłoszenia zostają na koncie."
+     },
+     {
+      "q": "Kto widzi zgłoszenia?",
+      "a": "Ty i osoby z zespołu z prawem edycji. Należą do Ciebie, my je tylko przekazujemy i przechowujemy. Usuwamy je najpóźniej po 24 miesiącach."
+     }
+    ]
+   },
+   "qr-code-for-appointments": {
+    "nav": "Umawianie wizyt",
+    "title": "Kod QR do umawiania wizyt i rezerwacji",
+    "description": "Kod QR na drzwi, wizytówkę lub lustro, który prowadzi do Twojej strony rezerwacji: Calendly, Booksy, Fresha i inne. Link zmienisz bez ponownego druku.",
+    "h1": "Kody QR do umawiania wizyt",
+    "intro": "Klienci skanują i umawiają termin, także gdy jest zamknięte lub masz pełne ręce pracy.",
+    "steps": [
+     "Skopiuj link do swojej strony rezerwacji.",
+     "Utwórz stały kod, który ją otwiera, albo w planie Business lub Agency stronę z przyciskiem rezerwacji.",
+     "Wydrukuj go na drzwi, ladę i wizytówki, a potem sprawdź telefonem."
+    ],
+    "sections": [
+     {
+      "heading": "Zmień usługę rezerwacji, zostaw szyld",
+      "paragraphs": [
+       "Stały kod w każdej chwili może prowadzić pod nowy adres. Zmieniasz usługę rezerwacji, a wszystkie wydrukowane kody idą za Tobą."
+      ]
+     },
+     {
+      "heading": "Gdzie się sprawdza",
+      "paragraphs": [
+       "Na drzwiach dla osób, które trafią na zamknięte, na lustrze lub ladzie przed kolejną wizytą i na wizytówce."
+      ]
+     }
+    ],
+    "faq": [
+     {
+      "q": "Jakie usługi rezerwacji działają?",
+      "a": "Każda, która daje publiczny link https, na przykład Calendly, Booksy, Fresha lub strona rezerwacji Google."
+     },
+     {
+      "q": "Nie mam usługi rezerwacji. Co mogę zrobić?",
+      "a": "Użyj strony z przyciskiem telefonu albo, w Business i Agency, formularza z preferowaną datą. Termin potwierdzasz wtedy samodzielnie."
+     }
+    ]
+   }
+  }
+ },
+ "uk": {
+  "pricing": {
+   "page": "Сторінка для вашого коду, сайт не потрібен",
+   "page_form": "Форма зв’язку на ваших сторінках зі списком запитів",
+   "page_booking": "Кнопка запису з посиланням на вашу сторінку запису",
+   "connections": "Запити у вашу CRM через Zapier або Make"
+  },
+  "help": {
+   "make-page": {
+    "title": "Як створити сторінку для коду",
+    "summary": "Покажіть свій бізнес після сканування без власного сайту.",
+    "steps": [
+     "Створюючи постійний код, виберіть «Сторінка, яку зробимо ми». Додайте назву, короткий текст і зображення, потім оплатіть або використайте кредит.",
+     "Відкрийте код у «Мої коди» і виберіть «Змінити». Увімкніть потрібне: головну кнопку, контакти, години роботи.",
+     "Збережіть і відскануйте код. Сторінку можна змінювати будь-коли, надрукований код залишиться тим самим."
+    ]
+   },
+   "page-photo": {
+    "title": "Власне фото на сторінці",
+    "summary": "Замініть малюнок на фото свого закладу чи роботи.",
+    "steps": [
+     "Відкрийте сторінку в редакторі, виберіть «Зображення та колір», потім «Своє фото».",
+     "Виберіть JPG, PNG або WebP до 12 МБ. Ми обрізаємо фото по центру, тому головне має бути посередині.",
+     "Використовуйте лише фото, які маєте право публікувати. Місце й час, які телефон записує у файл, ми видаляємо перед збереженням."
+    ]
+   },
+   "receive-requests": {
+    "title": "Як отримувати запити зі сторінки",
+    "summary": "Увімкніть форму зв’язку. Для Business і Agency.",
+    "steps": [
+     "У редакторі ввімкніть форму зв’язку й виберіть, що питати. Ім’я та телефон або пошту питаємо завжди.",
+     "Перевірте адресу в полі «Надсилати запити на». Нову адресу спершу має підтвердити її власник.",
+     "Надішліть собі тест із телефону. Кожен запит приходить на пошту й залишається в «Запитах», де можна відповісти, позначити його опрацьованим або видалити."
+    ]
+   },
+   "connect-crm": {
+    "title": "Надсилання запитів у CRM",
+    "summary": "Передавайте кожен запит через Zapier або Make. Для Business і Agency.",
+    "steps": [
+     "Створіть вебхук у Make або Zapier і скопіюйте його адресу. Zapier потребує платного тарифу, у Make є безкоштовний.",
+     "У кабінеті відкрийте «Підключення», «Інша CRM», вставте адресу і збережіть.",
+     "Надішліть тестовий запит, а потім виберіть свою CRM наступним кроком у Make або Zapier."
+    ]
+   },
+   "booking-link": {
+    "title": "Кнопка запису на сторінці",
+    "summary": "Відкриває Calendly, Booksy або іншу сторінку запису. Для Business і Agency.",
+    "steps": [
+     "Скопіюйте публічне посилання на сторінку запису у своєму сервісі.",
+     "У редакторі ввімкніть кнопку запису, вставте посилання та вкажіть напис.",
+     "Збережіть, відскануйте код і натисніть кнопку. Записи створюються і зберігаються у вашому сервісі, а не в нас."
+    ]
+   },
+   "page-after-plan": {
+    "title": "Що буде зі сторінкою, коли закінчиться тариф",
+    "summary": "Сторінка залишається. Ховаються лише форма та запис.",
+    "steps": [
+     "Надрукований код і далі відкриває сторінку з назвою, текстом, кнопками зв’язку та годинами роботи. Їх можна редагувати.",
+     "Форма та кнопка запису зникають, нові запити не надходять. Введені вами налаштування не губляться.",
+     "Попередні запити залишаються в кабінеті. Їх можна читати, завантажувати й видаляти. Поновіть тариф, і все повернеться."
+    ]
+   }
+  },
+  "landing": {
+   "qr-code-landing-page": {
+    "nav": "Сторінка для QR-коду",
+    "title": "QR-код із власною сторінкою, без сайту",
+    "description": "QR-код, що відкриває вашу сторінку: зображення, назва, дзвінок, карта, години роботи. Сайт не потрібен. {price} один раз, зміни будь-коли.",
+    "h1": "QR-код із власною сторінкою",
+    "intro": "Немає сайту? Після сканування люди бачать, хто ви, чи відчинено і як з вами зв’язатися.",
+    "steps": [
+     "Виберіть зображення й колір або завантажте своє фото.",
+     "Додайте назву, короткий текст, кнопки зв’язку й години роботи.",
+     "Завантажте код, надрукуйте його і змінюйте сторінку, коли захочете."
+    ],
+    "sections": [
+     {
+      "heading": "Зроблено для телефона в руці",
+      "paragraphs": [
+       "Сторінка одразу показує, чи відчинено сьогодні. Один дотик, щоб подзвонити або відкрити карту. Без реклами, без cookie, нічого не треба встановлювати."
+      ]
+     },
+     {
+      "heading": "Один платіж, і сторінка залишається",
+      "paragraphs": [
+       "Сторінка входить у кожен постійний код за {price}. Щомісячної плати за неї немає. Змінюйте її скільки завгодно, надрукований код той самий."
+      ]
+     }
+    ],
+    "faq": [
+     {
+      "q": "Чи потрібен мені сайт?",
+      "a": "Ні. Сторінку розміщуємо ми. Якщо згодом з’явиться сайт, той самий код можна спрямувати на нього."
+     },
+     {
+      "q": "Чи можуть мені написати зі сторінки?",
+      "a": "Кнопки дзвінка й пошти є на кожній сторінці. Форма зв’язку входить у тарифи Business і Agency."
+     }
+    ]
+   },
+   "qr-code-contact-form": {
+    "nav": "Форма зв’язку",
+    "title": "QR-код, що відкриває форму зв’язку",
+    "description": "QR-код на авто, вивісці чи листівці, і запити надходять на пошту. Коротка форма: ім’я, контакт, повідомлення. У тарифах Business і Agency.",
+    "h1": "Форма зв’язку за вашим QR-кодом",
+    "intro": "Люди сканують, пишуть, що їм потрібно, і ви одразу отримуєте це на пошту.",
+    "steps": [
+     "Створіть постійний код і виберіть «Сторінка, яку зробимо ми».",
+     "У Business або Agency ввімкніть форму та виберіть, що питати.",
+     "Надрукуйте код і відповідайте з пошти або кабінету."
+    ],
+    "sections": [
+     {
+      "heading": "Коротка навмисно",
+      "paragraphs": [
+       "Ім’я, телефон або пошта, повідомлення і, за бажанням, зручна дата. Кожен запит зберігається і в кабінеті, тож не загубиться в переповненій пошті."
+      ]
+     },
+     {
+      "heading": "У вашу CRM, якщо вона є",
+      "paragraphs": [
+       "Zapier або Make передасть кожен запит у вашу CRM. Підключення ви налаштовуєте самі в кабінеті."
+      ]
+     }
+    ],
+    "faq": [
+     {
+      "q": "Що буде, якщо я скасую тариф?",
+      "a": "Код і далі відкриває вашу сторінку. Приховано лише форму. Отримані запити залишаються в кабінеті."
+     },
+     {
+      "q": "Хто бачить запити?",
+      "a": "Ви та учасники команди з правом редагування. Вони належать вам, ми лише передаємо та зберігаємо їх. Видаляємо щонайпізніше через 24 місяці."
+     }
+    ]
+   },
+   "qr-code-for-appointments": {
+    "nav": "Запис на прийом",
+    "title": "QR-код для запису та бронювання",
+    "description": "QR-код на двері, візитку чи дзеркало, що веде на вашу сторінку запису: Calendly, Booksy, Fresha та інші. Посилання можна змінити без передруку.",
+    "h1": "QR-коди для запису на прийом",
+    "intro": "Клієнти сканують і записуються, навіть коли зачинено або ви зайняті.",
+    "steps": [
+     "Скопіюйте посилання на свою сторінку запису.",
+     "Створіть постійний код, що її відкриває, або в Business чи Agency сторінку з кнопкою запису.",
+     "Надрукуйте його для дверей, стійки та візиток і перевірте телефоном."
+    ],
+    "sections": [
+     {
+      "heading": "Змініть сервіс запису, а вивіску залиште",
+      "paragraphs": [
+       "Постійний код можна будь-коли спрямувати на нову адресу. Перейдіть на інший сервіс запису, і всі надруковані коди поведуть туди."
+      ]
+     },
+     {
+      "heading": "Де він корисний",
+      "paragraphs": [
+       "На дверях для тих, хто прийшов у неробочий час, на дзеркалі чи стійці для наступного візиту та на візитці."
+      ]
+     }
+    ],
+    "faq": [
+     {
+      "q": "Які сервіси запису підходять?",
+      "a": "Будь-який із публічним посиланням https, наприклад Calendly, Booksy, Fresha або сторінка запису Google."
+     },
+     {
+      "q": "У мене немає сервісу запису. Що робити?",
+      "a": "Скористайтеся сторінкою з кнопкою дзвінка або, у Business і Agency, формою з бажаною датою. Час тоді підтверджуєте ви самі."
+     }
+    ]
+   }
+  }
+ },
+ "tr": {
+  "pricing": {
+   "page": "Kodunuz için bir sayfa, web sitesi gerekmez",
+   "page_form": "Sayfalarınızda iletişim formu ve talep listesi",
+   "page_booking": "Randevu sayfanız için düğme",
+   "connections": "Talepler Zapier veya Make ile CRM’inize"
+  },
+  "help": {
+   "make-page": {
+    "title": "Kodunuz için sayfa oluşturma",
+    "summary": "Web siteniz olmadan, taramadan sonra işletmenizi gösterin.",
+    "steps": [
+     "Kalıcı kod oluştururken \"Sizin için hazırladığımız bir sayfa\" seçeneğini seçin. Ad, kısa metin ve resim ekleyin, ardından ödeyin veya kredi kullanın.",
+     "Kodu Kodlarım bölümünde açın ve Düzenle seçeneğini seçin. Ana düğme, iletişim bilgileri ve çalışma saatleri gibi ihtiyacınız olan bölümleri açın.",
+     "Kaydedin ve kodu tarayın. Sayfayı istediğiniz zaman değiştirebilirsiniz, basılı kod aynı kalır."
+    ]
+   },
+   "page-photo": {
+    "title": "Sayfada kendi fotoğrafınızı kullanma",
+    "summary": "Çizimi iş yerinizin veya işinizin fotoğrafıyla değiştirin.",
+    "steps": [
+     "Sayfayı düzenleyicide açın, Resim ve renk bölümünü, ardından Kendi fotoğrafınız seçeneğini seçin.",
+     "En fazla 12 MB boyutunda JPG, PNG veya WebP seçin. Ortadan kırparız, bu yüzden konu ortada olsun.",
+     "Yalnızca yayımlama hakkınız olan fotoğrafları kullanın. Telefonunuzun dosyaya kaydettiği yer ve zaman, saklanmadan önce kaldırılır."
+    ]
+   },
+   "receive-requests": {
+    "title": "Sayfadan talep alma",
+    "summary": "İletişim formunu açın. Business ve Agency için.",
+    "steps": [
+     "Düzenleyicide İletişim formu bölümünü açın ve ne sorulacağını seçin. Ad ve telefon veya e-posta her zaman sorulur.",
+     "Taleplerin gönderileceği adresi kontrol edin. Yeni bir adresi önce alıcısının onaylaması gerekir.",
+     "Telefonunuzdan bir deneme gönderin. Her talep e-posta ile gelir ve Talepler bölümünde kalır; orada yanıtlayabilir, tamamlandı olarak işaretleyebilir veya silebilirsiniz."
+    ]
+   },
+   "connect-crm": {
+    "title": "Talepleri CRM’inize gönderme",
+    "summary": "Her talebi Zapier veya Make ile iletin. Business ve Agency için.",
+    "steps": [
+     "Make veya Zapier içinde bir webhook oluşturup adresini kopyalayın. Zapier bunun için ücretli plan ister, Make’in ücretsiz planı vardır.",
+     "Hesabınızda Bağlantılar, Başka bir CRM bölümünü açın, adresi yapıştırıp kaydedin.",
+     "Bir test talebi gönderin, ardından Make veya Zapier içinde sonraki adım olarak CRM’inizi seçin."
+    ]
+   },
+   "booking-link": {
+    "title": "Sayfaya randevu düğmesi ekleme",
+    "summary": "Calendly, Booksy veya başka bir randevu sayfasını açar. Business ve Agency için.",
+    "steps": [
+     "Kullandığınız hizmetten randevu sayfanızın herkese açık bağlantısını kopyalayın.",
+     "Düzenleyicide Randevu düğmesi bölümünü açın, bağlantıyı yapıştırın ve düğme yazısını girin.",
+     "Kaydedin, kodu tarayın ve düğmeye dokunun. Randevular bizde değil, kullandığınız hizmette oluşturulur ve saklanır."
+    ]
+   },
+   "page-after-plan": {
+    "title": "Plan bitince sayfaya ne olur",
+    "summary": "Sayfa kalır. Yalnızca form ve randevu gizlenir.",
+    "steps": [
+     "Basılı kod; ad, metin, iletişim düğmeleri ve çalışma saatleriyle sayfanızı açmaya devam eder. Bunları yine düzenleyebilirsiniz.",
+     "İletişim formu ve randevu düğmesi sayfadan kalkar, yeni talepler durur. Girdiğiniz hiçbir şey kaybolmaz.",
+     "Önceki talepler hesabınızda kalır. Bunları okuyabilir, indirebilir ve silebilirsiniz. Planı yeniden alınca her şey geri gelir."
+    ]
+   }
+  },
+  "landing": {
+   "qr-code-landing-page": {
+    "nav": "QR kod sayfası",
+    "title": "Kendi sayfası olan QR kod, web sitesi gerekmez",
+    "description": "Kendi sayfanızı açan QR kod: resim, ad, arama, harita ve çalışma saatleri. Web sitesi gerekmez. Tek seferlik {price}, istediğiniz zaman düzenleyin.",
+    "h1": "Kendi sayfası olan bir QR kod",
+    "intro": "Web siteniz yok mu? Kodu tarayanlar kim olduğunuzu, açık olup olmadığınızı ve size nasıl ulaşacağını görür.",
+    "steps": [
+     "Bir resim ve renk seçin ya da kendi fotoğrafınızı yükleyin.",
+     "Adınızı, kısa bir metin, iletişim düğmeleri ve çalışma saatlerini ekleyin.",
+     "Kodu indirin, basın ve sayfayı istediğiniz zaman değiştirin."
+    ],
+    "sections": [
+     {
+      "heading": "Eldeki telefon için yapıldı",
+      "paragraphs": [
+       "Sayfa bugün açık olup olmadığınızı hemen gösterir. Tek dokunuşla arama yapılır veya harita açılır. Reklam yok, çerez yok, kurulacak bir şey yok."
+      ]
+     },
+     {
+      "heading": "Tek ödeme, sayfa kalır",
+      "paragraphs": [
+       "Sayfa, {price} tutarındaki her kalıcı koda dahildir. Aylık ücreti yoktur. İstediğiniz kadar düzenleyin. Basılı kod aynı kalır."
+      ]
+     }
+    ],
+    "faq": [
+     {
+      "q": "Web sitesine ihtiyacım var mı?",
+      "a": "Hayır. Sayfayı biz barındırırız. Daha sonra web siteniz olursa aynı kodu ona yönlendirebilirsiniz."
+     },
+     {
+      "q": "Sayfadan bana mesaj gönderilebilir mi?",
+      "a": "Arama ve e-posta düğmeleri her sayfada vardır. İletişim formu Business ve Agency planlarıyla gelir."
+     }
+    ]
+   },
+   "qr-code-contact-form": {
+    "nav": "İletişim formu",
+    "title": "İletişim formu açan QR kod",
+    "description": "Aracınıza, tabelanıza veya el ilanınıza QR kod koyun, talepler e-postanıza gelsin. Tek kısa form. Business ve Agency planlarına dahildir.",
+    "h1": "QR kodunuzun arkasında bir iletişim formu",
+    "intro": "İnsanlar tarar, neye ihtiyaç duyduğunu yazar ve size hemen e-posta gelir.",
+    "steps": [
+     "Kalıcı bir kod oluşturun ve \"Sizin için hazırladığımız bir sayfa\" seçeneğini seçin.",
+     "Business veya Agency ile iletişim formunu açın ve ne sorulacağını seçin.",
+     "Kodu basın ve talepleri e-postanızdan veya hesabınızdan yanıtlayın."
+    ],
+    "sections": [
+     {
+      "heading": "Bilerek kısa",
+      "paragraphs": [
+       "Ad, telefon veya e-posta, mesaj ve isterseniz tercih edilen tarih. Her talep hesabınızda da saklanır, dolu bir posta kutusunda kaybolmaz."
+      ]
+     },
+     {
+      "heading": "Kullanıyorsanız CRM’inize",
+      "paragraphs": [
+       "Zapier veya Make her talebi kullandığınız CRM’e iletebilir. Bağlantıyı hesabınızdan kendiniz kurarsınız."
+      ]
+     }
+    ],
+    "faq": [
+     {
+      "q": "Planı iptal edersem ne olur?",
+      "a": "Kod sayfanızı açmaya devam eder. Yalnızca form gizlenir. Aldığınız talepler hesabınızda kalır."
+     },
+     {
+      "q": "Talepleri kim görebilir?",
+      "a": "Siz ve ekibinizde düzenleme yetkisi olanlar. Talepler sizindir, biz yalnızca iletir ve saklarız. En geç 24 ay sonra sileriz."
+     }
+    ]
+   },
+   "qr-code-for-appointments": {
+    "nav": "Randevular",
+    "title": "Randevu ve rezervasyon için QR kod",
+    "description": "Kapınız, kartınız veya aynanız için randevu sayfanıza götüren QR kod: Calendly, Booksy, Fresha ve diğerleri. Bağlantıyı yeniden basmadan değiştirin.",
+    "h1": "Randevular için QR kodlar",
+    "intro": "Müşterileriniz kapalı veya meşgul olduğunuzda bile tarayıp randevu alır.",
+    "steps": [
+     "Randevu sayfanızın bağlantısını kopyalayın.",
+     "Onu açan kalıcı bir kod ya da Business veya Agency ile randevu düğmeli bir sayfa oluşturun.",
+     "Kapı, tezgâh ve kartlarınız için basın ve telefonunuzla deneyin."
+    ],
+    "sections": [
+     {
+      "heading": "Randevu hizmetini değiştirin, tabela kalsın",
+      "paragraphs": [
+       "Kalıcı kod istediğiniz zaman yeni bir adrese yönlendirilebilir. Randevu hizmetinizi değiştirin, basılı tüm kodlar sizi izler."
+      ]
+     },
+     {
+      "heading": "Nerede işe yarar",
+      "paragraphs": [
+       "Kapalıyken gelenler için kapıda, bir sonraki ziyaret için aynada veya tezgâhta ve dağıttığınız kartta."
+      ]
+     }
+    ],
+    "faq": [
+     {
+      "q": "Hangi randevu hizmetleri çalışır?",
+      "a": "Herkese açık https bağlantısı veren her hizmet, örneğin Calendly, Booksy, Fresha veya Google randevu sayfası."
+     },
+     {
+      "q": "Randevu hizmetim yok. Ne yapabilirim?",
+      "a": "Arama düğmeli bir sayfa ya da Business ve Agency planlarında tercih edilen tarihli formu kullanın. Saati siz onaylarsınız."
+     }
+    ]
+   }
+  }
+ }
+}

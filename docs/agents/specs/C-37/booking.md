@@ -1,6 +1,6 @@
 # C-43 · Booking in the owner's own calendar
 
-Screens: `1-…`, phones 4 to 6; `4-…`, phones 2 and 3. Mockup: `hair`, `hairWho`, `hairOk`, `ask`, `done`. Texts: Claude adds `texts/booking.json` (namespace `booking`) before the card becomes `ready`. Behind `GOOGLE_CALENDAR_CLIENT_ID`/`_SECRET` and `MICROSOFT_CLIENT_ID`/`_SECRET`; each without keys is not shown. The founder starts Google's and
+Screens: `1-…`, phones 4 to 6; `4-…`, phones 2 and 3. Mockup: `hair`, `hairWho`, `hairOk`, `ask`, `done`. Texts: `texts/booking.json` (namespace `booking`). Legal wording: `legal.md`, part B. Behind `GOOGLE_CALENDAR_CLIENT_ID`/`_SECRET` and `MICROSOFT_CLIENT_ID`/`_SECRET`; each without keys is not shown. The founder starts Google's and
 Microsoft's checks as soon as this works on a preview. Until then only accounts he lists as testers can connect.
 
 ## 1. Connecting
@@ -13,7 +13,7 @@ Microsoft's checks as soon as this works on a preview. Until then only accounts 
 ## 2. Free times
 - Pure function `freeSlots({ hours, busy, bookings, service, breakMinutes, now, timeZone })`: starts every 15 minutes from the beginning of a span, never outside the hours, never over busy time plus break. Times are stored in UTC, worked out in the **owner's** zone and shown in it. If the visitor's zone differs, one line says whose time it is.
 - `GET https://<our site>/api/pages/<slug>/slots?service=&from=`: 5 open days, busy times kept for 60 seconds, 30 calls a minute per sender. It returns starts, never the reasons why something is taken.
-- The calendar does not answer within 4 seconds: no times are invented. The page says `notNow` and shows Call and the contact form, if there are any.
+- The calendar does not answer within 4 seconds: no times are invented. The page says `visitor.notNow` and shows Call and the contact form, if there are any.
 
 ## 3. Booking
 - Steps as in the mockup: service (only if more than one), day, time, name and email, "Book". Same stamp, hidden field and limits as the form, plus 3 open bookings per email and page.
