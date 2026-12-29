@@ -1,3 +1,4 @@
+import { sourceCopy } from "@/messages/found/admin";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense, type ReactNode } from "react";
@@ -9,12 +10,13 @@ import { AdminNav } from "./nav";
 import { accountQuiet } from "@/app/_components/chrome-classes";
 import { LogoMark } from "@/app/_components/site-chrome";
 
-export type AdminSection = keyof AdminMessages["nav"];
+export type AdminSection = keyof AdminMessages["nav"] | "sources";
 const SECTIONS: { id: AdminSection; path: string }[] = [
   { id: "overview", path: "/admin" },
   { id: "reports", path: "/admin/reports" },
   { id: "codes", path: "/admin/codes" },
   { id: "orders", path: "/admin/orders" },
+  { id: "sources", path: "/admin/sources" },
   { id: "invoices", path: "/admin/invoices" },
   { id: "cancellations", path: "/admin/cancellations" },
   { id: "users", path: "/admin/users" },
@@ -58,7 +60,7 @@ async function Guarded({
           <Link href="/" aria-label={t.nav.site} className="flex min-h-11 shrink-0 items-center [&>svg]:size-8"><LogoMark /></Link>
           <AdminNav label={t.panel.navLabel}>
             {SECTIONS.map(s => <Link key={s.id} href={s.path} aria-current={s.id === section ? "page" : undefined}
-              className="flex h-[60px] shrink-0 items-center border-b-2 border-transparent px-[11px] text-[15px] font-semibold text-muted no-underline aria-[current=page]:border-ink aria-[current=page]:text-ink sm:px-3.5">{t.nav[s.id]}</Link>)}
+              className="flex h-[60px] shrink-0 items-center border-b-2 border-transparent px-[11px] text-[15px] font-semibold text-muted no-underline aria-[current=page]:border-ink aria-[current=page]:text-ink sm:px-3.5">{s.id === "sources" ? sourceCopy.title : t.nav[s.id]}</Link>)}
           </AdminNav>
         </div>
       </header>

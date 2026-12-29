@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { conversionValue, DENIED, googleConsent, parseConsent, purchaseKey, serializeConsent } from "./consent.ts";
 
 test("consent requires a valid version and explicit boolean choices", () => {
-  for (const value of [undefined, "", "%", "null", encodeURIComponent('{"version":1,"advertising":true}'), encodeURIComponent('{"version":2,"analytics":true,"advertising":true}')]) {
+  for (const value of [undefined, "", "%", "null", encodeURIComponent('{"version":1,"advertising":true}'), encodeURIComponent('{"version":1,"analytics":true,"advertising":true}')]) {
     assert.equal(parseConsent(value), null);
   }
   for (const analytics of [true, false]) for (const advertising of [true, false]) {

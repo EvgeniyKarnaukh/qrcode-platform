@@ -102,6 +102,7 @@ export default async function PrivacyPage() {
           privacy policy.
         </li>
         <li>Google: checking the links in codes against lists of harmful sites (only the link is sent).</li>
+        <li>Google Ireland Limited: Google Analytics, only if you give analytics consent, to understand how visitors find and use our site.</li>
       </ul>
       <p>
         Some of these companies are based in the USA or process data worldwide. Transfers outside the EU rely on the
@@ -132,9 +133,11 @@ export default async function PrivacyPage() {
       <h2 data-testid="legal-heading" id="cookies">Cookies</h2>
       <p>
         We use only the cookies below. Necessary cookies need no consent because the site cannot work without them.
-        You can change your analytics and advertising choice at any time with Cookie settings in the footer. We do
-        not use any analytics cookies today; the analytics choice is kept for when we do, and we will list them here
-        first.
+        You can change your analytics and advertising choice at any time with Cookie settings in the footer. We
+        use analytics cookies only when you agree. We measure page views, sign-ups, free downloads and purchases
+        (including the amount and product, not your name or email). We save the first and latest promotion source
+        with your order only if you agreed to analytics. Your answer to “How did you find us?” is voluntary and
+        stays with us, not Google. We never use analytics on a page opened by scanning a paid QR code.
       </p>
       <ul>
         <li>
@@ -147,8 +150,10 @@ export default async function PrivacyPage() {
           more than one. 12 months.
         </li>
         <li>
-          <strong>ltqr_consent</strong> (necessary): remembers your cookie choice. 12 months.
+          <strong>ltqr_consent</strong> (necessary): remembers your cookie choice. Six months.
         </li>
+        <li><strong>_ga</strong> and <strong>_ga_5QTELFDW1D</strong> (analytics, only with consent, set by Google): measure how visitors use the site. 180 days.</li>
+        <li><strong>ltqr_source</strong> (analytics, only with consent): remembers the first and most recent source of a visit, for 90 days.</li>
         <li>
           <strong>Google Ads cookies</strong> (advertising, only with your consent, set by Google): measure whether
           our ads led to a sign-up or purchase. Google receives data only after advertising consent and when the
@@ -156,8 +161,8 @@ export default async function PrivacyPage() {
         </li>
       </ul>
       <p>
-        Only with advertising consent, after a purchase we store one small note in your browser&rsquo;s local
-        storage with the payment session reference, so the same purchase is not reported to Google twice.
+        Only with analytics or advertising consent, after a purchase we store one small note in your browser&rsquo;s local
+        storage with a scrambled payment reference, so the same purchase is not reported to Google twice.
       </p>
       <p>
         When you go to payment for a code, your browser keeps a copy of what you typed in that tab&rsquo;s session

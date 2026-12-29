@@ -267,6 +267,10 @@ const pl = {
     title: "Administracja kodami QR: szczegóły faktury",
     description: "Zastrzeżony administracyjny widok jednej faktury.",
   },
+  "/admin/sources": {
+    title: "Administracja kodami QR: źródła",
+    description: "Raport administracyjny o źródłach zakupów i promocji.",
+  },
   "/admin/orders": {
     title: "Administracja kodami QR: zamówienia",
     description: "Zastrzeżony administracyjny przegląd zamówień.",

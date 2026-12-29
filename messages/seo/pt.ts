@@ -272,6 +272,10 @@ const pt = {
     title: "Detalhe da fatura na administração",
     description: "Detalhe de administração restrito de uma fatura.",
   },
+  "/admin/sources": {
+    title: "Administração de QR: fontes",
+    description: "Relatório administrativo restrito das fontes de compras e promoção.",
+  },
   "/admin/orders": {
     title: "Encomendas na administração dos códigos QR",
     description: "Resumo de administração restrito das encomendas.",
