@@ -1,2 +1,2 @@
 import "server-only";
-export { getPage, listPageLinks } from "./server/repository.ts";
+export { getPage, listPageLinks, insertPendingPage, getEditablePage, saveOwnedPage, pageOrigin } from "./server/repository.ts";

@@ -235,6 +235,10 @@ const nl = {
     title: "Betaalbewijs van een aankoop | Lifetime QR Code",
     description: "Bekijk het betaalbewijs van een gekozen aankoop in je account.",
   },
+  "/dashboard/codes/[id]/page": {
+    title: "Bewerk je pagina",
+    description: "Bewerk de naam, afbeelding, knoppen en openingstijden van de pagina achter je permanente QR-code.",
+  },
   "/dashboard/codes/[id]": {
     title: "Details van de permanente QR-code",
     description: "Bekijk, download en beheer een geselecteerde permanente QR-code.",

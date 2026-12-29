@@ -235,6 +235,10 @@ const pl = {
     title: "Potwierdzenie jednego zakupu | Lifetime QR Code",
     description: "Zobacz potwierdzenie wybranego zakupu na twoim koncie.",
   },
+  "/dashboard/codes/[id]/page": {
+    title: "Edytuj swoją stronę",
+    description: "Zmień nazwę, zdjęcie, przyciski i godziny otwarcia strony swojego stałego kodu QR.",
+  },
   "/dashboard/codes/[id]": {
     title: "Szczegóły stałego kodu QR",
     description: "Wyświetl, pobierz i zarządzaj wybranym stałym kodem QR.",

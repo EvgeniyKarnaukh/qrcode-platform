@@ -45,7 +45,7 @@ async function accessKeyId({ accountId, token }: R2Config, signal: AbortSignal):
   throw new Error("Cloudflare did not recognise CLOUDFLARE_API_TOKEN");
 }
 
-async function send(method: SignInput["method"], key: string, signal: AbortSignal, body?: Uint8Array<ArrayBuffer>): Promise<Response> {
+async function send(method: SignInput["method"], key: string, signal: AbortSignal, body?: Uint8Array<ArrayBuffer>, type = "image/png"): Promise<Response> {
   const cfg = r2Config();
   if (!cfg) throw new Error("R2 is not set up");
   const url = new URL(`${cfg.endpoint}/${cfg.bucket}/${key}`);
@@ -53,7 +53,7 @@ async function send(method: SignInput["method"], key: string, signal: AbortSigna
     method, url, body, region: "auto",
     accessKeyId: await accessKeyId(cfg, signal),
     secretAccessKey: sha256Hex(cfg.token),
-    headers: body ? { "content-type": "image/png" } : undefined,
+    headers: body ? { "content-type": type } : undefined,
   });
   return fetch(url, { method, headers, body, cache: "no-store", signal });
 }
@@ -68,8 +68,8 @@ export async function r2Get(key: string, signal: AbortSignal): Promise<Uint8Arra
   throw new Error(`R2 GET: HTTP ${res.status}`);
 }
 
-export async function r2Put(key: string, body: Uint8Array<ArrayBuffer>, signal: AbortSignal): Promise<void> {
-  const res = await send("PUT", key, signal, body);
+export async function r2Put(key: string, body: Uint8Array<ArrayBuffer>, signal: AbortSignal, type = "image/png"): Promise<void> {
+  const res = await send("PUT", key, signal, body, type);
   if (!res.ok) throw new Error(`R2 PUT: HTTP ${res.status}`);
 }
 

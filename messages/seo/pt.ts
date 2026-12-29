@@ -240,6 +240,10 @@ const pt = {
     title: "Kits de marca | Lifetime QR Code",
     description: "Guarde e reutilize estilos dos seus códigos QR.",
   },
+  "/dashboard/codes/[id]/page": {
+    title: "Editar a sua página",
+    description: "Edite o nome, a imagem, os botões e o horário da página do seu código QR permanente.",
+  },
   "/dashboard/codes/[id]": {
     title: "Detalhes do código QR permanente",
     description: "Veja, descarregue e gira um código QR permanente selecionado.",

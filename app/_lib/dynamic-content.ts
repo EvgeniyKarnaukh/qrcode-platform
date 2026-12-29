@@ -1,4 +1,5 @@
 import "server-only";
+import { ART, parsePage, type PageContent } from "@/modules/pages";
 import { MAX_CONTENT_LENGTH } from "@/modules/codes";
 import type { ContentType } from "@/modules/redirect";
 import { screenDestination } from "@/modules/safety/server";
@@ -18,6 +19,8 @@ export const CONTENT_TYPE_OF: Record<Exclude<Kind, "website">, ContentType> = {
 
 export type DynamicContent =
   | { kind: "website" }
+  | { kind: "page"; ok: true; contentType: "page"; destination: string; page: PageContent }
+  | { kind: "page"; ok: false; issue: "empty" | "too-long" }
   | { kind: Exclude<Kind, "website">; ok: true; contentType: ContentType; destination: string }
   | { kind: Exclude<Kind, "website">; ok: false; issue: Issue | "empty" | "too-long" | "unsafe" };
 
@@ -51,12 +54,19 @@ function readInput(kind: Exclude<Kind, "website">, raw: unknown): GeneratorInput
  */
 export async function dynamicContentFromForm(form: FormData, check: "create" | "edit", codeId: string | null = null): Promise<DynamicContent> {
   const kind = form.get("kind");
-  if (!isKind(kind) || kind === "website") return { kind: "website" };
+  if (kind !== "page" && (!isKind(kind) || kind === "website")) return { kind: "website" };
   let raw: unknown = null;
   try {
     raw = JSON.parse(String(form.get("content") ?? "null"));
   } catch {
     raw = null;
+  }
+  if (kind === "page") {
+    const r=raw as Partial<PageContent>|null;
+    if (!r || typeof r.name!=="string" || !r.name.trim()) return {kind,ok:false,issue:"empty"};
+    if (Array.from(r.name).length>60 || (typeof r.text==="string" && Array.from(r.text).length>200)) return {kind,ok:false,issue:"too-long"};
+    const art=r.cover?.kind==="art"&&Object.hasOwn(ART,r.cover.id)?ART[r.cover.id]:ART.plain;
+    return {kind,ok:true,contentType:"page",destination:"",page:parsePage({name:r.name,text:r.text,cover:{kind:"art",id:art.id},color:art.color})};
   }
   const input = readInput(kind, raw);
   const outcome = getOutcome(kind, input);

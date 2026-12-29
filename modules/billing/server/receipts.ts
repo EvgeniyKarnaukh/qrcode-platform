@@ -1,4 +1,6 @@
 import "server-only";
+import { getPage } from "@/modules/pages/server";
+import editorMessages from "@/messages/page-editor";
 import emailMessages from "@/messages/emails";
 import generatorMessages from "@/messages/generator";
 import { rememberPurchaseLanguage } from "@/modules/auth/server";
@@ -158,9 +160,10 @@ async function buildPurchaseEmail(order: OrderRow, buyerEmail: string, receipt: 
     ...common,
     kind: "code",
     // A hosted-page code (ADR 0012) stores Wi-Fi passwords, vCards…: name its kind instead.
-    code: { name: code.contentType === "page" ? code.name ?? code.slug : code.name, link, destination: code.contentType === "url" ? (code.destination ?? "") : code.contentType === "page" ? (await pageMessages.load(locale)).kind : (await generatorMessages.load(locale)).kinds[HOSTED_KIND[code.contentType]] },
+    code: { name: code.contentType === "page" ? (await getPage(code.id,code.name??code.slug)).name : code.name, link, destination: code.contentType === "url" ? (code.destination ?? "") : code.contentType === "page" ? (await pageMessages.load(locale)).kind : (await generatorMessages.load(locale)).kinds[HOSTED_KIND[code.contentType]] },
     imageSrc: `cid:${file}`,
-    actionUrl: signInUrl(origin, buyerEmail, "/dashboard", order.locale),
+    actionUrl: signInUrl(origin, buyerEmail, code.contentType==="page"?`/dashboard/codes/${code.id}/page`:"/dashboard", order.locale),
+    ...(code.contentType==="page"?{actionLabel:(await editorMessages.load(locale)).fillIn}:{}),
   });
   return {
     ...rendered,

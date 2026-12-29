@@ -1,6 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import {ART,parsePage} from "@/modules/pages";
+import type {PageEditorMessages} from "@/messages/page-editor";
+import type {PageMessages} from "@/messages/page";
+import {ArtPicker,PagePreview,PageIcon} from "@/app/_components/account/page-preview";
 import { useActionState, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { format, formatParts, href, plural, type Locale } from "@/modules/i18n";
 import type en from "@/messages/site/en";
@@ -42,6 +46,7 @@ export interface CreditOption {
 }
 
 export interface CreateFormProps {
+  editor:PageEditorMessages; pageCopy:PageMessages; origin:string; initialKind?:"website"|"page";
   labels: { design: string; close: string };
   heading?: ReactNode;
   noScript?: boolean;
@@ -78,9 +83,10 @@ function Fields({
   credits,
   reviewLabel,
   generator,
-  draft,
+  draft,editor,pageCopy,origin,initialKind,
 }: CreateFormProps & { draft: CreateDraft | null }) {
-  const [kind, setKind] = useState<Kind>(draft?.kind ?? "website");
+  const [kind, setKind] = useState<Kind|"page">(draft?.kind ?? initialKind ?? "website");
+  const [page,setPage]=useState(draft?.page??parsePage(null));
   const [input, setInput] = useState<GeneratorInput>(draft?.input ?? EMPTY_INPUT);
   const [style, setStyle] = useState(draft?.style ?? DEFAULT_STYLE);
   const [kindsOpen, setKindsOpen] = useState(false);
@@ -103,7 +109,7 @@ function Fields({
   const scan = useScanCheck(matrix, style, sampleText);
   const preset = presetOf(style);
   const row = "flex min-h-[54px] w-full cursor-pointer items-center gap-3 px-4 py-2 text-left text-[17px] font-medium";
-  const outcome = kind === "website" ? null : getOutcome(kind, input);
+  const outcome = kind === "website" || kind === "page" ? null : getOutcome(kind, input);
   const [paid, action, pending] = useActionState<CreateState, FormData>(startCheckout, {});
   const [credit, creditAction, creditPending] = useActionState<CreditState, FormData>(createWithCredit, {});
   const creditError = credit.issue ? credits?.t.destination[credit.issue] : credit.error ? credits?.t.errors[credit.error] : undefined;
@@ -160,20 +166,24 @@ function Fields({
       className="grid min-h-[800px] grid-cols-1 content-start items-start gap-4 lg:min-h-[590px] lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-x-12" noValidate={!noScript}>
       <input type="hidden" name="lang" value={locale} />
       <input type="hidden" name="kind" value={kind} />
-      <input type="hidden" name="content" value={contentJson(kind, input)} />
+      <input type="hidden" name="content" value={kind==="page"?JSON.stringify(page):contentJson(kind, input)} />
       <input type="hidden" name="style" value={isDefaultStyle(style) ? "" : JSON.stringify(style)} />
       <div className="flex min-w-0 flex-col gap-5 lg:col-start-1 lg:row-start-1">
         {heading}
         <div className="flex min-w-0 flex-col gap-4 rounded-[20px] bg-white p-4">
           {noScript ? <p className="font-semibold">{generator.kinds.website}</p> : (
             <fieldset className="min-w-0">
-              <legend className="sr-only">{generator.kindLegend}</legend>
-              <button type="button" data-testid="create-kind-picker" aria-label={`${generator.kindLegend} ${generator.kinds[kind]}`} aria-expanded={kindsOpen}
-                onClick={() => setKindsOpen(!kindsOpen)} className="inline-flex min-h-11 max-w-full cursor-pointer items-center gap-2 rounded-full bg-quiet px-4 py-2 font-semibold">
-                {generator.kinds[kind]}<Icon name="chevron-down" className={kindsOpen ? "rotate-180" : ""} />
-              </button>
+              <legend className="mb-2 font-semibold">{editor.kind.question}</legend>
+              <div className="divide-y divide-line">
+                {(["website","page"] as const).map(id=><button type="button" key={id} data-testid={`create-kind-${id}`} aria-pressed={kind===id} className={`${row} rounded-xl aria-pressed:bg-aqua-soft`} onClick={()=>{setKind(id);setKindsOpen(false);setCleared({paid,credit});}}>
+                  <PageIcon name={id}/><span className="min-w-0 flex-1">{editor.kind[id]}<span className="block text-sm font-normal text-muted">{id==="website"?editor.kind.websiteHint:editor.kind.pageHint}</span></span>{kind===id&&<Icon name="check"/>}
+                </button>)}
+                <button type="button" data-testid="create-kind-picker" aria-expanded={kindsOpen} className={row} onClick={()=>setKindsOpen(!kindsOpen)}>
+                  <PageIcon name="other"/><span className="min-w-0 flex-1">{kind!=="website"&&kind!=="page"?generator.kinds[kind]:editor.kind.other}</span><Icon name="chevron-down" className={kindsOpen?"rotate-180":""}/>
+                </button>
+              </div>
               <div data-testid="create-kinds" hidden={!kindsOpen} className={kindsOpen ? "mt-3 flex flex-wrap gap-1.5" : "hidden"}>
-                {KINDS.map(id => (
+                {KINDS.filter(id=>id!=="website").map(id => (
                   <button key={id} type="button" data-testid={`create-kind-${id}`} aria-pressed={kind === id}
                     onClick={() => { focusField.current = true; if (id !== kind) setCleared({ paid, credit }); setKind(id); setKindsOpen(false); }}
                     className="min-h-11 cursor-pointer rounded-full bg-quiet px-3.5 text-[15px] font-medium text-ink aria-pressed:bg-ink aria-pressed:text-white">
@@ -184,7 +194,14 @@ function Fields({
             </fieldset>
           )}
           <div ref={fields} className="flex min-w-0 flex-col gap-2">
-            {kind !== "website" ? (
+            {kind==="page"?<>
+              <label className="flex flex-col gap-1">{editor.field.name}<input data-testid="page-name-input" required maxLength={60} className={inputClass} value={page.name} onChange={e=>setPage({...page,name:e.target.value})}/></label>
+              <label className="flex flex-col gap-1">{editor.field.text}<textarea data-testid="page-text-input" maxLength={200} className={inputClass} value={page.text} onChange={e=>setPage({...page,text:e.target.value})}/></label>
+              <ArtPicker value={page.cover} t={editor} scroll onChange={id=>setPage({...page,cover:{kind:"art",id},color:ART[id].color})}/>
+              <PagePreview content={page} t={editor} m={pageCopy} locale={locale} origin={origin}/>
+              <p className="text-sm text-muted">{editor.afterPaying}</p>
+              {(contentIssue||error)&&<p role="alert" className="text-alert">{contentIssue??error}</p>}
+            </>:kind !== "website" ? (
               <>
                 <TypeForm compact kind={kind} input={input} onChange={setInput} issue={outcome && "issue" in outcome ? outcome.issue : null} m={kind === "text" ? { ...generator, fields: { ...generator.fields, text: { ...generator.fields.text, hint: generator.paidTextHint } } } : generator} />
                 <span data-testid="paid-content-help" className={`text-sm ${contentIssue || error ? "text-alert" : "text-muted"}`} role="status">{contentIssue ?? error ?? copy.contentHelp}</span>

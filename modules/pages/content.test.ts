@@ -57,6 +57,13 @@ test("opening status: before, within, between, after, overnight, closed and fore
   assert.equal(status("2026-12-28T09:00Z",{timeZone:"UTC",days:emptyDays()}),"Closed");
   assert.match(status("2026-12-28T07:00Z",{...schedule,timeZone:"Europe/Paris"}),/Open today until 12:00/);
 });
+test("weekday ranges use the same explicit separator in server and browser", () => {
+  const hours:Hours={timeZone:"UTC",days:{...emptyDays(),mon:[{from:"08:00",to:"17:00"}]}};
+  assert.deepEqual(openingHours(hours,new Date("2026-12-29T12:00Z"),"en",en).rows,[
+    {day:"Mon",time:"08:00 to 17:00"},
+    {day:"Tue – Sun",time:"Closed"},
+  ]);
+});
 test("opening hours follow local clocks through spring DST", () => {
   const hours:Hours = {timeZone:"Europe/Dublin",days:{...emptyDays(),sun:[{from:"00:30",to:"03:00"}]}};
   assert.match(status("2026-03-29T00:45Z",hours),/Open today until 03:00/);
@@ -99,4 +106,20 @@ test("page tools belong only to the appropriate plans and roles", () => {
   assert.equal(roleCan("editor","requests.manage"),true);
   assert.equal(roleCan("editor","connections.manage"),false);
   assert.equal(roleCan("admin","connections.manage"),true);
+});
+
+test("main button is hidden without losing its URL, and overlapping hours are rejected",()=>{
+  const content=parsePage({name:"Shop",button:{label:"Visit",url:"https://example.com"},show:{button:false}});
+  const html=renderPage({content,messages:en,lang:"en",slug:"test",origin:"https://lifetimeqrcode.com",now:new Date(0),branded:true}).html;
+  assert.ok(!html.includes("https://example.com"));
+  assert.equal(content.button?.url,"https://example.com");
+  assert.equal(validatePage({...content,hours:{timeZone:"UTC",days:{...emptyDays(),sun:[{from:"22:00",to:"03:00"}],mon:[{from:"02:00",to:"04:00"}]}}}).hours,"invalid");
+});
+test("cover and logo use the immutable image endpoint with drawing fallback",()=>{
+  const id="a".repeat(64);
+  const c=parsePage({name:"Shop",color:"green",cover:{kind:"photo",file:id},logo:{kind:"file",file:id}});
+  const html=renderPage({content:c,messages:en,lang:"en",slug:"test",origin:"https://lifetimeqrcode.com",now:new Date(0),branded:true}).html;
+  assert.match(html,/data-art="garden"/);
+  assert.match(html,/width="1200" height="630" fetchpriority="high"/);
+  assert.ok(html.includes("/api/pages/files/"+id));
 });

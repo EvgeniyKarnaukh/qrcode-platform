@@ -33,3 +33,13 @@ Deploy the new redirect Worker after merging C-38 and before merging C-39. Old W
 fall back to the app for the new record, so a page still opens but the scan is not counted.
 Apply the migration to staging before merging; after page codes exist, a rollback must
 preserve the schema and the page route (ADR 0003).
+
+## C-39: editing and images
+
+A paid URL code and a page code can change into one another without changing the
+printed address. The retained page and URL are not deleted. All other types remain
+fixed. Saving page content uses the version from the editor and an account-checked
+transaction; a stale version cannot overwrite a newer page. Browser-converted,
+content-addressed JPEG/WebP images use the existing R2 bucket, with database storage
+only where R2 is not configured. Cleanup claims and rechecks an unreferenced
+image before deleting it, including references in retained pages.

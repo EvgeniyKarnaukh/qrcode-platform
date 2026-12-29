@@ -26,13 +26,13 @@ export interface PageContent {
   email: string;
   address: string;
   hours: Hours | null;
-  show: { contact: boolean; hours: boolean; form: boolean; booking: boolean };
+  show: { button?: boolean; contact: boolean; hours: boolean; form: boolean; booking: boolean };
 }
 type Obj = Record<string, unknown>;
 const obj = (v: unknown): Obj => v !== null && typeof v === "object" && !Array.isArray(v) ? v as Obj : {};
 const str = (v: unknown, max: number) => typeof v === "string" ? Array.from(v).slice(0,max).join("") : "";
 const size = (v: string) => Array.from(v).length;
-const file = (v: unknown): v is string => typeof v === "string" && /^[a-zA-Z0-9_-]{1,128}$/.test(v);
+const file = (v: unknown): v is string => typeof v === "string" && /^[a-f0-9]{64}$/.test(v);
 const time = (v: unknown): v is string => typeof v === "string" && /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(v);
 const zone = (v: unknown): v is string => {
   if (typeof v !== "string" || v.length > 100) return false;
@@ -66,7 +66,7 @@ export function parsePage(raw: unknown, fallbackName = ""): PageContent {
       text:str(r.text,200), note:str(r.note,600),
       button:validLink(b.url) && str(b.label,30).trim() ? {label:str(b.label,30),url:b.url} : null,
       phone:validPhone(phone) ? phone : "", email:validEmail(email) ? email : "", address:str(r.address,200),
-      hours:hoursFrom(r.hours), show:{contact:s.contact !== false,hours:s.hours !== false,form:s.form === true,booking:s.booking === true},
+      hours:hoursFrom(r.hours), show:{button:s.button !== false,contact:s.contact !== false,hours:s.hours !== false,form:s.form === true,booking:s.booking === true},
     };
   } catch { return parsePage(null, typeof fallbackName === "string" ? fallbackName : ""); }
 }
@@ -93,7 +93,20 @@ export function validatePage(input: unknown): PageIssues {
   if (r.hours !== null && r.hours !== undefined) {
     const h = obj(r.hours), days = obj(h.days);
     if (!zone(h.timeZone) || DAYS.some(d => !Array.isArray(days[d]) || (days[d] as unknown[]).length > 2 || !(days[d] as unknown[]).every(validSpan))) issues.hours = "invalid";
+    else if (overlappingHours(days as Hours["days"])) issues.hours = "invalid";
   }
-  if (["contact","hours","form","booking"].some(k => typeof s[k] !== "boolean")) issues.show = "invalid";
+  if ((s.button !== undefined && typeof s.button !== "boolean") || ["contact","hours","form","booking"].some(k => typeof s[k] !== "boolean")) issues.show = "invalid";
   return issues;
+}
+
+/** Treat overnight spans as extending into the following weekday, including Sunday. */
+export function overlappingHours(days: Hours["days"]): boolean {
+  const minute = (v: string) => Number(v.slice(0,2))*60+Number(v.slice(3));
+  const intervals = DAYS.flatMap((day,i) => days[day].map(span => {
+    const start=minute(span.from), end=minute(span.to);
+    return [i*1440+start,i*1440+end+(end<start?1440:0)];
+  }));
+  const week=7*1440;
+  return intervals.some(([a,b],i) => intervals.some(([c,d],j) => i!==j &&
+    [-week,0,week].some(offset => a<d+offset && c+offset<b)));
 }

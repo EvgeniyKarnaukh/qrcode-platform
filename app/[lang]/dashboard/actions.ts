@@ -57,7 +57,7 @@ export async function saveCode(codeId: string, _prev: EditState, form: FormData)
   if (!existing || existing.ownerId !== accountId) return { error: site.dashboardUi.notEditable };
   const content = await dynamicContentFromForm(form, "edit", codeId);
   if (
-    (existing.contentType === "url") !== (content.kind === "website") ||
+    (["url","page"].includes(existing.contentType)) !== (content.kind === "website") ||
     (content.kind !== "website" && content.ok && content.contentType !== existing.contentType)
   ) {
     return { error: site.dashboardUi.notEditable };
@@ -68,7 +68,7 @@ export async function saveCode(codeId: string, _prev: EditState, form: FormData)
       destination: content.destination,
       name: normalizeName(String(form.get("name") ?? "")),
       content_type: content.contentType,
-    });
+    }, existing.contentType);
     if (!saved) return { error: site.dashboardUi.notEditable };
     revalidatePath("/[lang]/dashboard", "page");
     revalidatePath("/[lang]/dashboard/codes/[id]", "page");
@@ -86,7 +86,8 @@ export async function saveCode(codeId: string, _prev: EditState, form: FormData)
   const updated = await updateOwnedCode(accountId, codeId, {
     destination,
     name: normalizeName(String(form.get("name") ?? "")),
-  });
+    content_type:"url",
+  }, existing.contentType);
   if (!updated) return { error: site.dashboardUi.notEditable };
   revalidatePath("/[lang]/dashboard", "page");
   revalidatePath("/[lang]/dashboard/codes/[id]", "page");

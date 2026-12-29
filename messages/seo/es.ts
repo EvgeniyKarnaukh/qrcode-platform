@@ -235,6 +235,10 @@ const es = {
     title: "Recibo de compra | Lifetime QR Code",
     description: "Consulte el recibo de una compra de su cuenta.",
   },
+  "/dashboard/codes/[id]/page": {
+    title: "Editar tu página",
+    description: "Edita el nombre, la imagen, los botones y el horario de la página de tu código QR permanente.",
+  },
   "/dashboard/codes/[id]": {
     title: "Detalles del código QR permanente",
     description: "Consulte, descargue y gestione un código QR permanente seleccionado.",

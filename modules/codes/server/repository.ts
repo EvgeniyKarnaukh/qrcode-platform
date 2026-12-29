@@ -352,16 +352,16 @@ type OwnerChange =
  * Changes made by the owner in the dashboard. Archive and unarchive only switch
  * between `active` and `archived`; both keep redirecting (ADR 0003).
  */
-export async function updateOwnedCode(ownerId: string, codeId: string, change: OwnerChange): Promise<Code | null> {
+export async function updateOwnedCode(ownerId: string, codeId: string, change: OwnerChange, expectedType?: ContentType): Promise<Code | null> {
   const row = "style" in change ? { style: await storeDesign(change.style) } : change;
-  const { data, error } = await serviceSupabase()
+  let query = serviceSupabase()
     .from("codes")
     .update(row)
     .eq("id", codeId)
     .eq("owner_id", ownerId)
-    .in("status", ["active", "archived"])
-    .select(COLUMNS)
-    .maybeSingle<CodeRow>();
+    .in("status", ["active", "archived"]);
+  if(expectedType) query=query.eq("content_type",expectedType);
+  const {data,error}=await query.select(COLUMNS).maybeSingle<CodeRow>();
   if (error) throw new Error(`update code failed: ${error.message}`);
   if (!data) return null;
   const code = fromRow(data);
@@ -478,4 +478,14 @@ export async function getOwnedCodes(ownerId: string, ids: string[]): Promise<Cod
     .returns<CodeRow[]>();
   if (error) throw new Error(`read codes failed: ${error.message}`);
   return (data ?? []).map(fromRow);
+}
+
+/** Atomically retain the old URL and reserve the page before changing the edge record. */
+export async function switchOwnedCodeToPage(ownerId:string, codeId:string, content:object):Promise<boolean>{
+  const {data,error}=await serviceSupabase().rpc("switch_code_to_page",{p_code:codeId,p_account:ownerId,p_content:content});
+  if(error) throw new Error("Page switch failed");
+  if(!data) return false;
+  const code=await getCodeById(codeId);
+  if(code) await syncEdge(code);
+  return true;
 }

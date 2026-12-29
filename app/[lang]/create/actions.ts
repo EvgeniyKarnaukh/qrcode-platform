@@ -83,7 +83,8 @@ async function startContentCheckout(content: Exclude<DynamicContent, { kind: "we
     url = await startPermanentCodeCheckout({
       destination: content.destination,
       contentType: content.contentType,
-      name: normalizeName(rawName),
+      ...(content.kind === "page" ? {page:content.page} : {}),
+      name: normalizeName(rawName || (content.kind === "page" ? content.page.name : "")),
       style: styleFromForm(form.get("style")),
       siteOrigin: await requestOrigin(),
       locale: formLocale(form),
@@ -118,7 +119,7 @@ export async function createWithCredit(_prev: CreditState, form: FormData): Prom
   const lang = String(form.get("lang") ?? "");
   const keep = { destination: rawDestination, name: rawName };
   const content = await dynamicContentFromForm(form, "create");
-  let item: { destination: string; contentType?: Extract<DynamicContent, { ok: true }>["contentType"] };
+  let item: { destination: string; contentType?: Extract<DynamicContent, { ok: true }>["contentType"]; page?: import("@/modules/pages").PageContent };
   if (content.kind === "website") {
     const issue = getDestinationIssue(rawDestination);
     if (issue) return { issue, ...keep };
@@ -126,7 +127,7 @@ export async function createWithCredit(_prev: CreditState, form: FormData): Prom
   } else if (!content.ok) {
     return { contentIssue: content.issue, ...keep };
   } else {
-    item = { destination: content.destination, contentType: content.contentType };
+    item = { destination: content.destination, contentType: content.contentType, ...(content.kind === "page" ? {page:content.page} : {}) };
   }
 
   const user = await getCurrentUser();
@@ -140,7 +141,7 @@ export async function createWithCredit(_prev: CreditState, form: FormData): Prom
   let result;
   try {
     result = await createCodesFromCredits(user.id, [
-      { ...item, name: normalizeName(rawName), style: styleFromForm(form.get("style")) },
+      { ...item, name: normalizeName(rawName || item.page?.name || ""), style: styleFromForm(form.get("style")) },
     ]);
   } catch (error) {
     console.error("[create] credit code failed", error);

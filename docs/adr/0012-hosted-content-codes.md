@@ -23,7 +23,7 @@ as permanent, editable codes, and competitors sell them. A printed code must kee
 - Creating and editing reuse the free generator's form (`TypeForm`); the server rebuilds the text from
   the posted fields with the same builders, caps it at 2,048 characters and screens a contact's
   website with Google Web Risk (ADR 0007). A code keeps its kind: a link stays a link, a hosted-page
-  code keeps a hosted page.
+  code keeps a hosted page. The only exception (C-39) is URL ↔ page: the slug and design are unchanged, the old URL and page content are retained, and any new URL is screened.
 - Purchase emails and the done page name the kind instead of showing raw content (a Wi-Fi password
   never appears in an email).
 
