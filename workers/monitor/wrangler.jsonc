@@ -5,7 +5,7 @@
   // The GitHub workflow .github/workflows/monitor.yml stays as the outside backup and also checks
   // that this Worker ran in the last 30 minutes (GET /status).
   // Secrets (set by .github/workflows/deploy-monitor.yml): RESEND_API_KEY, OPS_ALERT_EMAIL,
-  // CANARY_SLUG, CANARY_LOCATION. Runbook: docs/runbook.md.
+  // CANARY_SLUG. Runbook: docs/runbook.md.
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "qrcode-monitor",
   "account_id": "cdf3567f0ffad0ba625c4c50fb814836",

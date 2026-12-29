@@ -14,8 +14,8 @@ working** (ADR 0003). Fix the site second, everything else third.
 | Abuse report, auto-pause, daily safety digest | `modules/safety` | `SAFETY_ALERT_EMAIL` |
 | Runtime errors | Vercel → Logs / Observability (filter `[alert]`, `[stripe]`, `[api]`, `[workspaces]`) | look when alerted |
 
-Set up once: repo variables `MONITOR_CANARY_SLUG` (a real paid code kept for monitoring) and
-`MONITOR_CANARY_LOCATION` (copy the `Location` from `curl -sI https://ltqr.net/<slug>`), and repo secrets
+Set up once: repo variable `MONITOR_CANARY_SLUG` (a real paid code; the check only asks that it opens,
+so its owner may change the link freely; a wrong link in KV is found by the nightly reconcile), and repo secrets
 `RESEND_API_KEY`, `OPS_ALERT_EMAIL`. The workflow "Deploy monitor worker" copies them into the
 monitor Worker on every change to `workers/monitor/**` (or run it by hand). A real outage usually
 brings two emails (Worker and GitHub); only the GitHub one means Cloudflare itself may be the problem.

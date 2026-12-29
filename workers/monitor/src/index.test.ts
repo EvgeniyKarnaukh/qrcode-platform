@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { decide, runChecks, sameUrl, buildChecks, type Env, type MonitorState } from "./index.ts";
+import { decide, runChecks, codeOpens, buildChecks, type Env, type MonitorState } from "./index.ts";
 
 const ok = [
   { name: "Site home page", problem: null },
@@ -57,12 +57,16 @@ test("first run: email only if something is down", () => {
   assert.match(decide(null, bad, "2026-12-21T10:00:00.000Z").alert!.subject, /^DOWN/);
 });
 
-test("canary check only with both slug and location; URLs compared normalised", () => {
+test("canary check only with a slug; any destination is fine, a stopped or missing code is not", () => {
   const env = { SITE_URL: "https://s.test/", SHORT_URL: "https://l.test" } as Env;
   assert.equal(buildChecks(env).length, 4);
-  assert.equal(buildChecks({ ...env, CANARY_SLUG: "AB12", CANARY_LOCATION: "https://x.test" }).length, 5);
-  assert.ok(sameUrl("https://x.test/", "https://x.test"));
-  assert.ok(!sameUrl(null, "https://x.test"));
+  assert.equal(buildChecks({ ...env, CANARY_SLUG: "AB12" }).length, 5);
+  assert.ok(codeOpens(302, "https://x.test/"));
+  assert.ok(codeOpens(302, "https://changed-by-owner.test/page"));
+  assert.ok(codeOpens(200, null), "a hosted page");
+  assert.ok(!codeOpens(302, null));
+  assert.ok(!codeOpens(302, "/login"));
+  for (const status of [403, 404, 410, 500, 503]) assert.ok(!codeOpens(status, null));
 });
 
 function memoryKv() {
