@@ -50,7 +50,7 @@ How to read it:
 | C-37 | Knowing where visitors and buyers come from: Google Analytics after consent, source of each purchase, `/admin/sources` (founder's order 28 Dec) | codex | done | — | 29 Dec | #140 |
 | C-38 | A page behind the code, part 1: its data and the page a scan opens (mockups approved 28 Dec) | codex | done | — | 29 Dec | #139 |
 | C-39 | A page behind the code, part 2: making and editing it, own photo and logo | codex | done | C-38, then the production Worker deploy | after C-38 | #141 |
-| C-40 | Contact form, email to the owner, Requests | codex | ready | C-39 | after C-39 | |
+| C-40 | Contact form, email to the owner, Requests | codex | in-review | C-39 | after C-39 | #144 |
 | C-41 | Connections: booking link, Zapier, Make | codex | queued | C-40 | after C-40 | |
 | C-42 | Direct HubSpot, Pipedrive, Zoho CRM, Salesforce | codex | queued | C-41, developer accounts | after C-41 | |
 | C-43 | Booking in the owner's Google or Outlook calendar | codex | queued | C-41, Google and Microsoft apps | after C-41 | |
@@ -611,7 +611,7 @@ How to read it:
 - **Phrase in the terms** (`rest.md`, section 6): approved by the founder, 27 Dec 2026 ("your plan" instead of "Manage"). Change it in C-36.
 
 ### C-37 to C-44 · A page behind the code, requests, booking, and where buyers come from
-- **Owner:** codex · **Status:** C-37 done (#140, merged 29 Dec); C-38 done (#139); C-39 done (#141, merged 29 Dec); C-40 ready; C-41 to C-44 queued. **Asked by:** Yevhen, 28 Dec 2026, who approved the mockups the same day. He wants it as fast as good work allows.
+- **Owner:** codex · **Status:** C-37 done (#140, merged 29 Dec); C-38 done (#139); C-39 done (#141, merged 29 Dec); C-40 in-review (#144); C-41 to C-44 queued. **Asked by:** Yevhen, 28 Dec 2026, who approved the mockups the same day. He wants it as fast as good work allows.
 - **Goal:** a scan can open a page we make for the owner, with a contact form, booking and CRM in Business and Agency; and Yevhen sees which promotion brings orders.
 - **Read:** `docs/agents/specs/C-37/README.md` first, every time, then the file of the card: C-37 `analytics.md`, C-38 `page.md`, C-39 `editor.md`, C-40 `form.md`, C-41 `connections.md`, C-42 `crm.md`, C-43 `booking.md`, C-44 `launch-texts.md`. Pictures in `screens/`, drawings in `art/`, words in ten languages in `texts/`.
 - **One card, one session, one PR.** C-37 and C-38 share no files, so two sessions may do them at the same time. All others go one after another.
