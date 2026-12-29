@@ -1,4 +1,16 @@
 const pl = {
+  "/dashboard/requests": {
+    "title": "Zgłoszenia",
+    "description": "Nie ma jeszcze zgłoszeń. Włącz formularz kontaktowy na jednej ze stron."
+  },
+  "/dashboard/requests/[id]": {
+    "title": "Zgłoszenia · Telefon lub e-mail",
+    "description": "Zniknie na zawsze. Kopia wysłana na e-mail lub do CRM tam zostanie."
+  },
+  "/form-privacy/[slug]": {
+    "title": "Prywatność tego formularza",
+    "description": "Dane służą do odpowiedzi na zgłoszenie."
+  },
   "/faq": {
     title: "Najczęstsze pytania | Lifetime QR Code",
     description: "Proste odpowiedzi o darmowych i stałych kodach QR, cenach, prywatności i o tym, co dzieje się po wydruku.",

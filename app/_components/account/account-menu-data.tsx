@@ -1,3 +1,5 @@
+import {requestNav} from "@/modules/pages/server";
+import requestCopy from "@/messages/requests";
 import Link from "next/link";
 import { getCurrentUser } from "@/modules/auth/server";
 import { getAccountContext, hasPermission, listAccountsForUser, getTeam, listClients } from "@/modules/workspaces/server";
@@ -43,7 +45,9 @@ export async function AccountMenuData({ root }: { root: boolean }) {
     listBrandKits(account).catch(() => null), read ? accountHasCodes(account.accountId).catch(() => false) : false,
     read ? getEntitlements(account.accountId).catch(() => null) : null,
   ]);
+  const [requests,r]=await Promise.all([requestNav(account).catch(()=>({visible:false,newCount:0})),getMessages(requestCopy)]);
   const links = [
+    ...(requests.visible?[{href:to("/dashboard/requests"),label:r.title,testId:"dashboard-requests-link",icon:"mail" as const,note:requests.newCount?plural(locale,requests.newCount,r.newCount):undefined}]:[]),
     { href: to("/dashboard/clients"), label: team.clients, testId: "dashboard-clients-link", icon: "briefcase" as const, note: clients?.ok && clients.included ? formatNumber(locale, clients.clients.filter(c => !c.archived).length) : undefined },
     { href: to("/dashboard/team"), label: team.team, testId: "dashboard-team-link", icon: "people" as const, note: people?.ok && people.team.teamIncluded ? plural(locale, people.team.members.filter(m => m.state === "joined").length + 1, t.people) : undefined },
     ...(customDomainsEnabled() ? [{ href: to("/dashboard/domains"), label: domains.nav, testId: "dashboard-domains-link", icon: "globe" as const, note: hosts.length === 1 ? hosts[0] : undefined }] : []),

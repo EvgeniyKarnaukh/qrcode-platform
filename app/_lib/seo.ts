@@ -24,6 +24,8 @@ export function isIndexable(path: SeoPath): boolean {
 }
 
 const PRIVATE_CANONICAL: Partial<Record<SeoPath, string>> = {
+  "/dashboard/requests/[id]": "/dashboard/requests",
+  "/form-privacy/[slug]": "/privacy",
   "/dashboard/receipts/[orderId]": "/dashboard/receipts",
   "/dashboard/receipts/[orderId]/cancel": "/dashboard/receipts",
   "/dashboard/cancelled/[id]": "/dashboard/plan",

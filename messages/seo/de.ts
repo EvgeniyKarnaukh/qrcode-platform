@@ -1,4 +1,16 @@
 const de = {
+  "/dashboard/requests": {
+    "title": "Anfragen",
+    "description": "Noch keine Anfragen. Schalten Sie das Kontaktformular auf einer Ihrer Seiten ein."
+  },
+  "/dashboard/requests/[id]": {
+    "title": "Anfragen · Telefon oder E-Mail",
+    "description": "Sie ist dann endgültig weg. Eine Kopie in Ihrem Postfach oder CRM bleibt dort."
+  },
+  "/form-privacy/[slug]": {
+    "title": "Datenschutz bei diesem Formular",
+    "description": "Die Angaben werden verwendet, um Ihre Anfrage zu beantworten."
+  },
   "/faq": {
     title: "Häufig gestellte Fragen | Lifetime QR Code",
     description: "Klare Antworten zu kostenlosen und dauerhaften QR-Codes, Preisen, Datenschutz und der Nutzung nach dem Druck.",

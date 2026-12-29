@@ -8,7 +8,7 @@ import {getCurrentUser} from "@/modules/auth/server";
 import {getAccountContext,hasPermission} from "@/modules/workspaces/server";
 import {getOrganizedCode,shortLinkPartsFor} from "@/modules/codes/server";
 import {isLabelId} from "@/modules/codes";
-import {getEditablePage} from "@/modules/pages/server";
+import {getEditablePage,editorForm,pageFormsEnabled} from "@/modules/pages/server";
 import {getHref,getLocale,getMessages} from "@/modules/i18n/server";
 import editorMessages from "@/messages/page-editor";
 import pageMessages from "@/messages/page";
@@ -30,5 +30,7 @@ async function Editor({params}:{params:Promise<{lang:string;id:string}>}){
   const code=await getOrganizedCode(account.accountId,id);
   if(!code||code.contentType!=="page"||!["active","archived"].includes(code.status))notFound();
   const [data,entitlements]=await Promise.all([getEditablePage(id,code.name??code.slug),getEntitlements(account.accountId)]);
-  return <><AccountHeader active="codes"/><PageEditor id={id} slug={code.slug} initial={data} locale={locale} origin={pageOrigin()} branded={!can(entitlements,"white_label")} link={shortLinkPartsFor(origin,code).link} t={t} m={m} unsafe={safety.unsafeLink} back={to(`/dashboard/codes/${id}`)} backText={s.dashboardUi.title}/></>;
+  const forms=pageFormsEnabled(),included=can(entitlements,"page_form");
+  const form=forms&&included?await editorForm(id,account.accountId):null;
+  return <><AccountHeader active="codes"/><PageEditor forms={forms} initialForm={form} pricing={to("/pricing")} id={id} slug={code.slug} initial={data} locale={locale} origin={pageOrigin()} branded={!can(entitlements,"white_label")} link={shortLinkPartsFor(origin,code).link} t={t} m={m} unsafe={safety.unsafeLink} back={to(`/dashboard/codes/${id}`)} backText={s.dashboardUi.title}/></>;
 }

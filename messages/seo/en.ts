@@ -1,5 +1,17 @@
 // Metadata only; route keys are kept in sync with app/[lang]/ pages.
 const en = {
+  "/dashboard/requests": {
+    "title": "Requests",
+    "description": "No requests yet. Turn on the contact form on one of your pages."
+  },
+  "/dashboard/requests/[id]": {
+    "title": "Requests · Phone or email",
+    "description": "It is gone for good. A copy already sent to your email or CRM stays there."
+  },
+  "/form-privacy/[slug]": {
+    "title": "Privacy of this form",
+    "description": "The details are used to answer your request."
+  },
   "/faq": {
     "title": "Frequently asked questions | Lifetime QR Code",
     "description": "Straight answers about free and permanent QR codes, pricing, privacy and what happens after you print."

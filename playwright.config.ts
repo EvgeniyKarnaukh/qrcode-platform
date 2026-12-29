@@ -46,6 +46,7 @@ export default defineConfig({
       env: {
         NODE_OPTIONS: [process.env.NODE_OPTIONS, "--import=./e2e/fake-resend.mjs"].filter(Boolean).join(" "),
         RESEND_API_KEY: "re_e2e_fake",
+        PAGE_FORMS: "on",
         TRUSTPILOT_AFS_EMAIL: "trustpilot-afs@example.com",
         SITE_URL: `http://localhost:${PORT}`,
         NEXT_PUBLIC_GA_MEASUREMENT_ID: "G-E2ETEST",
