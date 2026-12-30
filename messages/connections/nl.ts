@@ -1,4 +1,4 @@
-export default {
+const messages = {
   "title": "Koppelingen",
   "intro": "Aanvragen en boekingen gaan naar de programma’s die je al gebruikt.",
   "calendar": "Agenda",
@@ -52,3 +52,4 @@ export default {
     "button": "Koppelingen openen"
   }
 };
+export default messages;

@@ -1,4 +1,4 @@
-export default {
+const messages = {
   "title": "Verbindungen",
   "intro": "Anfragen und Buchungen gehen an die Programme, die Sie schon nutzen.",
   "calendar": "Kalender",
@@ -52,3 +52,4 @@ export default {
     "button": "Verbindungen öffnen"
   }
 };
+export default messages;

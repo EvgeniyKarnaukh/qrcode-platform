@@ -1,4 +1,4 @@
-export default {
+const messages = {
   "title": "Bağlantılar",
   "intro": "Talepler ve randevular zaten kullandığınız araçlara gider.",
   "calendar": "Takvim",
@@ -52,3 +52,4 @@ export default {
     "button": "Bağlantıları aç"
   }
 };
+export default messages;
