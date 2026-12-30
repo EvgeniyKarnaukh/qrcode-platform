@@ -255,7 +255,7 @@
    "step1": "Open in Salesforce Setup, Company Information, en kopieer de Organization ID.",
    "step2": "Zet Web-to-Lead aan en laat de reCAPTCHA-controle uit.",
    "note": "Salesforce neemt zo tot 500 leads per dag aan en bevestigt ze niet afzonderlijk.",
-   "testSent": "We hebben een testlead met de naam ‘{name}’ verstuurd. Salesforce bevestigt dit niet, dus zoek hem tussen uw leads.",
+   "testSent": "We hebben een testlead met de naam ‘{name}’ verstuurd. Salesforce bevestigt dit niet, dus zoek hem tussen je leads.",
    "repeats": "Salesforce maakt voor elke aanvraag een nieuwe lead. De eigen duplicaatregels van Salesforce bepalen wat er met herhalingen gebeurt."
   }
  },
