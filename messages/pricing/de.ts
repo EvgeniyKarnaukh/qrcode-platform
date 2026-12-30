@@ -28,6 +28,7 @@ const de = {
     pack50Note: "{price} pro Code, {saving} % sparen",
     comingSoon: "Noch nicht verfügbar",
     included: [
+      "Eine Seite für Ihren Code, ganz ohne Website",
       "Link nach dem Druck jederzeit ändern",
       "PNG, SVG und PDF herunterladen",
       "Nie eine monatliche Gebühr",
@@ -50,6 +51,9 @@ const de = {
     talkToUs: "Sprechen Sie mit uns",
     creditsNote: "Guthaben wird gutgeschrieben, sobald eine Rechnung bezahlt ist. Bei jährlicher Zahlung erhalten Sie das Guthaben für das ganze Jahr auf einmal. Ungenutztes Guthaben verfällt nie. Eine Rechnung über null Euro bringt kein Guthaben.",
     features: {
+      "page_form": "Kontaktformular auf Ihren Seiten, mit Liste der Anfragen",
+      "page_booking": "Buchungsbutton für Ihre Buchungsseite",
+      "connections": "Anfragen per Zapier oder Make in Ihr CRM",
       included: {
         one: "Jeden Monat {count} neuer dauerhafter Code, der Ihnen bleibt",
         other: "Jeden Monat {count} neue dauerhafte Codes, die Ihnen bleiben",

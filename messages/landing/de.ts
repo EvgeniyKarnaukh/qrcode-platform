@@ -654,6 +654,120 @@ const de = {
         },
       ],
     },
+    "qr-code-landing-page": {
+      "kind": "page",
+      "group": "use",
+      "nav": "Seite für einen QR-Code",
+      "title": "QR-Code mit eigener Landingpage, ohne Website",
+      "description": "QR-Code, der Ihre eigene Seite öffnet: Bild, Name, Anruf, Karte und Öffnungszeiten. Keine Website nötig. Einmalig {price}, jederzeit änderbar.",
+      "h1": "Ein QR-Code mit eigener Seite",
+      "intro": "Keine Website? Nach dem Scan sehen Menschen, wer Sie sind, ob Sie geöffnet haben und wie man Sie erreicht.",
+      "steps": [
+        "Wählen Sie Bild und Farbe oder laden Sie ein eigenes Foto hoch.",
+        "Ergänzen Sie Name, kurzen Text, Kontaktbuttons und Öffnungszeiten.",
+        "Laden Sie den Code herunter, drucken Sie ihn und ändern Sie die Seite, wann Sie möchten."
+      ],
+      "sections": [
+        {
+          "heading": "Gemacht für das Telefon in der Hand",
+          "paragraphs": [
+            "Die Seite zeigt sofort, ob Sie heute geöffnet haben. Ein Tipp ruft Sie an oder öffnet die Karte. Keine Werbung, keine Cookies, nichts zu installieren."
+          ]
+        },
+        {
+          "heading": "Eine Zahlung, und die Seite bleibt",
+          "paragraphs": [
+            "Die Seite gehört zu jedem dauerhaften Code für {price}. Dafür fällt keine Monatsgebühr an. Ändern Sie sie, so oft Sie möchten. Der gedruckte Code bleibt gleich."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Brauche ich eine Website?",
+          "a": "Nein. Wir hosten die Seite. Wenn Sie später eine Website haben, stellen Sie denselben Code darauf um."
+        },
+        {
+          "q": "Können mir Besucher über die Seite schreiben?",
+          "a": "Buttons für Anruf und E-Mail gehören zu jeder Seite. Ein Kontaktformular gibt es mit den Tarifen Business und Agency."
+        }
+      ]
+    },
+    "qr-code-contact-form": {
+      "kind": "page",
+      "group": "use",
+      "nav": "Kontaktformular",
+      "title": "QR-Code, der ein Kontaktformular öffnet",
+      "description": "QR-Code auf Wagen, Schild oder Flyer, und Anfragen kommen per E-Mail. Name, Kontakt und Nachricht in einem kurzen Formular. In Business und Agency.",
+      "h1": "Ein Kontaktformular hinter Ihrem QR-Code",
+      "intro": "Menschen scannen, schreiben, was sie brauchen, und Sie erhalten es sofort per E-Mail.",
+      "steps": [
+        "Erstellen Sie einen dauerhaften Code und wählen Sie „Eine Seite, die wir für Sie erstellen“.",
+        "Schalten Sie mit Business oder Agency das Kontaktformular ein und wählen Sie die Fragen.",
+        "Drucken Sie den Code und beantworten Sie Anfragen per E-Mail oder im Konto."
+      ],
+      "sections": [
+        {
+          "heading": "Bewusst kurz",
+          "paragraphs": [
+            "Name, Telefon oder E-Mail, Nachricht und auf Wunsch ein Wunschtermin. Jede Anfrage bleibt auch in Ihrem Konto, damit im vollen Postfach keine verloren geht."
+          ]
+        },
+        {
+          "heading": "Auf Wunsch in Ihr CRM",
+          "paragraphs": [
+            "Zapier oder Make geben jede Anfrage an Ihr CRM weiter. Die Verbindung richten Sie selbst in Ihrem Konto ein."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Was passiert, wenn ich den Tarif kündige?",
+          "a": "Der Code öffnet weiter Ihre Seite. Nur das Formular wird ausgeblendet. Vorhandene Anfragen bleiben in Ihrem Konto."
+        },
+        {
+          "q": "Wer kann die Anfragen sehen?",
+          "a": "Sie und Teammitglieder mit Bearbeitungsrecht. Die Anfragen gehören Ihnen, wir übermitteln und speichern sie nur. Nach spätestens 24 Monaten löschen wir sie."
+        }
+      ]
+    },
+    "qr-code-for-appointments": {
+      "kind": "page",
+      "group": "use",
+      "nav": "Termine",
+      "title": "QR-Code für Termine und Buchungen",
+      "description": "QR-Code für Tür, Karte oder Spiegel, der zu Ihrer Buchungsseite führt: Calendly, Booksy, Fresha und andere. Link später ändern, ohne neu zu drucken.",
+      "h1": "QR-Codes für Termine",
+      "intro": "Ihre Kunden scannen und buchen einen Termin, auch wenn Sie geschlossen haben oder gerade arbeiten.",
+      "steps": [
+        "Kopieren Sie den Link Ihrer Buchungsseite.",
+        "Erstellen Sie einen dauerhaften Code, der sie öffnet, oder mit Business oder Agency eine Seite mit Buchungsbutton.",
+        "Drucken Sie ihn für Tür, Theke und Karten und testen Sie ihn mit dem Telefon."
+      ],
+      "sections": [
+        {
+          "heading": "Buchungsdienst wechseln, Schild behalten",
+          "paragraphs": [
+            "Ein dauerhafter Code kann jederzeit auf eine neue Adresse zeigen. Wechseln Sie den Buchungsdienst, und jeder gedruckte Code zieht mit."
+          ]
+        },
+        {
+          "heading": "Wo er gut funktioniert",
+          "paragraphs": [
+            "An der Tür für alle, die vor verschlossener Tür stehen, am Spiegel oder an der Theke für den nächsten Besuch und auf Ihrer Karte."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Welche Buchungsdienste funktionieren?",
+          "a": "Alle, die Ihnen einen öffentlichen https-Link geben, zum Beispiel Calendly, Booksy, Fresha oder eine Google-Buchungsseite."
+        },
+        {
+          "q": "Ich habe keinen Buchungsdienst. Was kann ich tun?",
+          "a": "Nutzen Sie eine Seite mit Anruf-Button oder in Business und Agency das Kontaktformular mit Wunschtermin. Den Termin bestätigen Sie dann selbst."
+        }
+      ]
+    },
   },
 };
 

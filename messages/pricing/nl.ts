@@ -28,6 +28,7 @@ const nl = {
     pack50Note: "{price} per code, bespaar {saving}%",
     comingSoon: "Nog niet beschikbaar",
     included: [
+      "Een pagina voor je code, geen website nodig",
       "Wijzig de link na het drukken wanneer je wilt",
       "Download PNG, SVG en PDF",
       "Nooit een maandbedrag",
@@ -50,6 +51,9 @@ const nl = {
     talkToUs: "Neem contact op",
     creditsNote: "Credits worden toegevoegd zodra een factuur is betaald. Bij jaarbetaling krijg je de credits voor het hele jaar in één keer. Ongebruikte credits verlopen nooit. Een factuur van nul euro voegt geen credits toe.",
     features: {
+      "page_form": "Contactformulier op je pagina’s, met een lijst van aanvragen",
+      "page_booking": "Boekingsknop naar je boekingspagina",
+      "connections": "Aanvragen naar je CRM via Zapier of Make",
       included: {
         one: "Elke maand {count} nieuwe permanente code, die van jou blijft",
         other: "Elke maand {count} nieuwe permanente codes, die van jou blijven",

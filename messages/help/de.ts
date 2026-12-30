@@ -20,6 +20,60 @@ const copy = {
   faq: "Häufig gestellte Fragen",
   support: "Support kontaktieren",
   articles: {
+    "make-page": {
+      "title": "Eine Seite für Ihren Code erstellen",
+      "summary": "Zeigen Sie Ihr Unternehmen nach dem Scan, ohne eigene Website.",
+      "steps": [
+        "Wählen Sie beim Erstellen eines dauerhaften Codes „Eine Seite, die wir für Sie erstellen“. Geben Sie Name, kurzen Text und Bild an und zahlen Sie oder nutzen Sie ein Guthaben.",
+        "Öffnen Sie den Code in Meine Codes und wählen Sie Ändern. Schalten Sie ein, was Sie brauchen, etwa Hauptbutton, Kontaktdaten und Öffnungszeiten.",
+        "Speichern Sie und scannen Sie den Code. Sie können die Seite jederzeit ändern, der gedruckte Code bleibt gleich."
+      ]
+    },
+    "page-photo": {
+      "title": "Eigenes Foto auf der Seite verwenden",
+      "summary": "Ersetzen Sie die Zeichnung durch ein Bild Ihres Betriebs.",
+      "steps": [
+        "Öffnen Sie die Seite im Editor und wählen Sie Bild und Farbe, dann Eigenes Foto.",
+        "Wählen Sie JPG, PNG oder WebP bis 12 MB. Wir schneiden auf die Mitte zu, also sollte das Motiv in der Mitte sein.",
+        "Verwenden Sie nur Fotos, die Sie veröffentlichen dürfen. Ort und Zeit, die Ihr Telefon in der Datei speichert, werden vor dem Speichern entfernt."
+      ]
+    },
+    "receive-requests": {
+      "title": "Anfragen über eine Seite erhalten",
+      "summary": "Schalten Sie das Kontaktformular ein. Für Business und Agency.",
+      "steps": [
+        "Schalten Sie im Editor das Kontaktformular ein und wählen Sie die Fragen. Name und Telefon oder E-Mail werden immer gefragt.",
+        "Prüfen Sie die Adresse unter Anfragen senden an. Eine neue Adresse muss dort zuerst bestätigt werden.",
+        "Senden Sie sich vom Telefon einen Test. Jede Anfrage kommt per E-Mail und bleibt unter Anfragen, wo Sie antworten, sie als erledigt markieren oder löschen können."
+      ]
+    },
+    "connect-crm": {
+      "title": "Anfragen an Ihr CRM senden",
+      "summary": "Leiten Sie jede Anfrage mit Zapier oder Make weiter. Für Business und Agency.",
+      "steps": [
+        "Erstellen Sie in Make oder Zapier einen Webhook und kopieren Sie seine Adresse. Zapier verlangt dafür einen kostenpflichtigen Tarif, Make bietet einen kostenlosen.",
+        "Öffnen Sie in Ihrem Konto Verbindungen, Anderes CRM, fügen Sie die Adresse ein und speichern Sie. Auf dem Telefon finden Sie Verbindungen auf der Seite Anfragen.",
+        "Senden Sie eine Testanfrage und wählen Sie in Make oder Zapier Ihr CRM als nächsten Schritt."
+      ]
+    },
+    "booking-link": {
+      "title": "Einen Buchungsbutton hinzufügen",
+      "summary": "Öffnet Calendly, Booksy oder eine andere Buchungsseite. Für Business und Agency.",
+      "steps": [
+        "Kopieren Sie den öffentlichen Link Ihrer Buchungsseite aus Ihrem Dienst.",
+        "Schalten Sie im Editor den Buchungsbutton ein, fügen Sie den Link ein und wählen Sie den Text.",
+        "Speichern Sie, scannen Sie den Code und tippen Sie auf den Button. Buchungen entstehen und bleiben in Ihrem Buchungsdienst, nicht bei uns."
+      ]
+    },
+    "page-after-plan": {
+      "title": "Was mit einer Seite geschieht, wenn ein Tarif endet",
+      "summary": "Die Seite bleibt. Nur Formular und Buchung werden ausgeblendet.",
+      "steps": [
+        "Der gedruckte Code öffnet weiter Ihre Seite mit Name, Text, Kontaktbuttons und Öffnungszeiten. Sie können alles weiter bearbeiten.",
+        "Kontaktformular und Buchungsbutton verschwinden, neue Anfragen kommen nicht mehr. Ihre Eingaben gehen nicht verloren.",
+        "Frühere Anfragen bleiben in Ihrem Konto. Sie können sie lesen, herunterladen und löschen. Mit einem neuen Tarif ist alles wieder da."
+      ]
+    },
     "create-free": {
       title: "Kostenlosen QR-Code erstellen",
       summary: "Erstellen Sie einen statischen Code ohne Konto und ohne Zahlung.",

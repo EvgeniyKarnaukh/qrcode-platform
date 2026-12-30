@@ -20,6 +20,60 @@ const copy = {
   faq: "Perguntas frequentes",
   support: "Contactar o apoio",
   articles: {
+    "make-page": {
+      "title": "Criar uma página para o seu código",
+      "summary": "Mostre o seu negócio após a leitura, sem ter um site.",
+      "steps": [
+        "Ao criar um código permanente, escolha \"Uma página que criamos para si\". Adicione o nome, um texto curto e uma imagem e pague ou use um crédito.",
+        "Abra o código em Os meus códigos e escolha Editar. Ative o que precisa, como o botão principal, os contactos e o horário.",
+        "Guarde e leia o código. Pode alterar a página em qualquer altura; o código impresso fica igual."
+      ]
+    },
+    "page-photo": {
+      "title": "Usar a sua foto numa página",
+      "summary": "Troque o desenho por uma foto do seu espaço ou trabalho.",
+      "steps": [
+        "Abra a página no editor e escolha Imagem e cor, depois A sua própria foto.",
+        "Escolha um JPG, PNG ou WebP até 12 MB. Cortamos ao centro, por isso mantenha o motivo no meio.",
+        "Use apenas fotos que possa publicar. O local e a hora que o telemóvel guarda no ficheiro são removidos antes de o guardarmos."
+      ]
+    },
+    "receive-requests": {
+      "title": "Receber pedidos de uma página",
+      "summary": "Ative o formulário de contacto. Para Business e Agency.",
+      "steps": [
+        "No editor, ative o Formulário de contacto e escolha o que perguntar. Nome e telefone ou e-mail são sempre pedidos.",
+        "Verifique o endereço em Enviar pedidos para. Um endereço novo tem primeiro de ser confirmado pelo destinatário.",
+        "Faça um teste no telemóvel. Cada pedido chega por e-mail e fica em Pedidos, onde pode responder, marcar como tratado ou eliminar."
+      ]
+    },
+    "connect-crm": {
+      "title": "Enviar pedidos para o seu CRM",
+      "summary": "Encaminhe cada pedido com o Zapier ou o Make. Para Business e Agency.",
+      "steps": [
+        "Crie um webhook no Make ou no Zapier e copie o endereço. O Zapier exige um plano pago; o Make tem um gratuito.",
+        "Na sua conta abra Ligações, Outro CRM, cole o endereço e guarde. No telemóvel, Ligações está na página Pedidos.",
+        "Envie um pedido de teste e escolha o seu CRM como passo seguinte no Make ou no Zapier."
+      ]
+    },
+    "booking-link": {
+      "title": "Adicionar um botão de marcação",
+      "summary": "Abre o Calendly, o Booksy ou outra página de marcações. Para Business e Agency.",
+      "steps": [
+        "Copie o link público da sua página de marcações no serviço que usa.",
+        "No editor, ative o Botão de marcação, cole o link e escolha o texto.",
+        "Guarde, leia o código e toque no botão. As marcações são feitas e ficam no seu serviço, não connosco."
+      ]
+    },
+    "page-after-plan": {
+      "title": "O que acontece a uma página quando um plano termina",
+      "summary": "A página fica. Só o formulário e a marcação ficam ocultos.",
+      "steps": [
+        "O código impresso continua a abrir a página, com nome, texto, botões de contacto e horário. Pode continuar a editá-los.",
+        "O formulário e o botão de marcação desaparecem e deixam de chegar pedidos. Nada do que escreveu se perde.",
+        "Os pedidos anteriores ficam na sua conta. Pode lê-los, transferi-los e eliminá-los. Volte a ter o plano e tudo regressa."
+      ]
+    },
     "create-free": {
       title: "Criar um código QR gratuito",
       summary: "Crie um código estático sem conta e sem pagamento.",

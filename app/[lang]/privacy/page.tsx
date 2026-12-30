@@ -47,9 +47,9 @@ export default async function PrivacyPage() {
           Legal basis: our legitimate interest in showing you scan statistics and keeping the service secure.
         </li>
         <li>
-          <strong>Hosted pages</strong>: what you put on a contact card, Wi-Fi, text or similar page. It is shown to
-          anyone who scans the code. Legal basis: contract.
+          <strong>Hosted pages</strong>: what you put on a contact card, Wi-Fi, text or similar page, or on the page about your business, including photos and logos you upload. It is shown to anyone who scans the code. We remove the place and time that phones save inside photos. Legal basis: contract.
         </li>
+        <li><strong>Connections</strong>: the services you connect, their addresses and access keys, which we store encrypted. Legal basis: contract.</li>
         <li>
           <strong>Subscriptions</strong>: plan, billing period, status, renewal dates and Stripe&rsquo;s customer and
           subscription references. Legal basis: contract and our duty to keep accounting records.
@@ -86,6 +86,9 @@ export default async function PrivacyPage() {
         <Link href={to("/dpa")}>data processing agreement</Link>.
       </p>
 
+      <h2 data-testid="legal-heading" id="business-requests">If you write to a business through one of our pages</h2>
+      <p>The business named on the page receives your request and decides how it is used. It is the controller; we pass the request on and store it for the business. We process your name, your phone number or email address, your message, a preferred date if you give one, the page and the time. To stop abuse of the form we keep a scrambled form of your IP address for up to 24 hours; legal basis: our legitimate interest in keeping the form safe. We delete a request after 24 months at the latest, or earlier when the business deletes it. If the business has connected another service, such as a CRM, the request is sent there on its instruction. To see, correct or delete your request, write to the business first. If it does not answer, write to us and we will help. A page opened by a scan sets no cookies and has no analytics.</p>
+
       <h2 data-testid="legal-heading" id="processors">Who processes data for us</h2>
       <ul>
         <li>Supabase: database and sign-in, hosted in the EU (Ireland).</li>
@@ -120,6 +123,9 @@ export default async function PrivacyPage() {
           The fact that we asked you for a review: a scrambled form of your email address, so that we never ask twice.
         </li>
         <li>Logos you upload: while a design uses them, then up to 31 days.</li>
+        <li>Requests sent through a contact form: up to 24 months, or until the account holder deletes them.</li>
+        <li>Photos and logos on your pages: while a page uses them, then up to 31 days.</li>
+        <li>Connections: until you disconnect them or delete your account.</li>
         <li>
           Team members, invitations, code transfer offers, clients, API keys, API request counts and webhooks: while
           the account exists, or until you remove them.

@@ -654,6 +654,120 @@ const fr = {
         },
       ],
     },
+    "qr-code-landing-page": {
+      "kind": "page",
+      "group": "use",
+      "nav": "Page pour QR code",
+      "title": "QR code avec page dédiée, sans site web",
+      "description": "Un QR code qui ouvre votre propre page : image, nom, appel, plan et horaires. Aucun site nécessaire. {price} une seule fois, modifiable à tout moment.",
+      "h1": "Un QR code avec sa propre page",
+      "intro": "Pas de site web ? Un scan montre qui vous êtes, si vous êtes ouvert et comment vous joindre.",
+      "steps": [
+        "Choisissez une image et une couleur, ou importez votre photo.",
+        "Ajoutez votre nom, un texte court, les boutons de contact et les horaires.",
+        "Téléchargez le code, imprimez-le et modifiez la page quand vous voulez."
+      ],
+      "sections": [
+        {
+          "heading": "Pensée pour le téléphone en main",
+          "paragraphs": [
+            "La page montre tout de suite si vous êtes ouvert aujourd’hui. Un geste suffit pour appeler ou ouvrir le plan. Sans publicité, sans cookies, rien à installer."
+          ]
+        },
+        {
+          "heading": "Un seul paiement, et la page reste",
+          "paragraphs": [
+            "La page est comprise avec chaque code permanent à {price}. Aucun abonnement mensuel pour elle. Modifiez-la autant que vous voulez, le code imprimé ne change pas."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Ai-je besoin d’un site web ?",
+          "a": "Non. Nous hébergeons la page. Si vous avez un site plus tard, vous pourrez y diriger le même code."
+        },
+        {
+          "q": "Peut-on m’écrire depuis la page ?",
+          "a": "Les boutons d’appel et d’e-mail sont compris sur chaque page. Le formulaire de contact fait partie des offres Business et Agency."
+        }
+      ]
+    },
+    "qr-code-contact-form": {
+      "kind": "page",
+      "group": "use",
+      "nav": "Formulaire de contact",
+      "title": "QR code vers un formulaire de contact",
+      "description": "Un QR code sur votre camionnette, panneau ou prospectus, et les demandes arrivent par e-mail. Un formulaire court. Avec les offres Business et Agency.",
+      "h1": "Un formulaire de contact derrière votre QR code",
+      "intro": "On scanne, on écrit ce dont on a besoin, et vous le recevez aussitôt par e-mail.",
+      "steps": [
+        "Créez un code permanent et choisissez « Une page que nous créons pour vous ».",
+        "Avec Business ou Agency, activez le formulaire et choisissez les questions.",
+        "Imprimez le code et répondez depuis votre messagerie ou votre compte."
+      ],
+      "sections": [
+        {
+          "heading": "Court, exprès",
+          "paragraphs": [
+            "Nom, téléphone ou e-mail, message et, si vous voulez, date souhaitée. Chaque demande reste aussi dans votre compte : aucune ne se perd dans une boîte pleine."
+          ]
+        },
+        {
+          "heading": "Dans votre CRM, si vous en avez un",
+          "paragraphs": [
+            "Zapier ou Make peuvent transmettre chaque demande à votre CRM. Vous faites la connexion vous-même dans votre compte."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Que se passe-t-il si je résilie l’offre ?",
+          "a": "Le code ouvre toujours votre page. Seul le formulaire est masqué. Les demandes déjà reçues restent dans votre compte."
+        },
+        {
+          "q": "Qui peut voir les demandes ?",
+          "a": "Vous et les membres de votre équipe autorisés à modifier. Elles vous appartiennent, nous les transmettons et les conservons seulement. Nous les supprimons après 24 mois au plus tard."
+        }
+      ]
+    },
+    "qr-code-for-appointments": {
+      "kind": "page",
+      "group": "use",
+      "nav": "Rendez-vous",
+      "title": "QR code pour rendez-vous et réservations",
+      "description": "Un QR code pour la porte, la carte ou le miroir, vers votre page de réservation : Calendly, Booksy, Fresha et autres. Lien modifiable sans réimprimer.",
+      "h1": "QR codes pour les rendez-vous",
+      "intro": "Vos clients scannent et réservent, même quand vous êtes fermé ou occupé.",
+      "steps": [
+        "Copiez le lien de votre page de réservation.",
+        "Créez un code permanent qui l’ouvre ou, avec Business ou Agency, une page avec un bouton de réservation.",
+        "Imprimez-le pour la porte, le comptoir et vos cartes, puis testez-le avec votre téléphone."
+      ],
+      "sections": [
+        {
+          "heading": "Changez de service, gardez le panneau",
+          "paragraphs": [
+            "Un code permanent peut mener à une nouvelle adresse à tout moment. Changez de service de réservation, et chaque code imprimé suit."
+          ]
+        },
+        {
+          "heading": "Où le placer",
+          "paragraphs": [
+            "Sur la porte pour ceux qui passent quand c’est fermé, sur le miroir ou le comptoir pour la prochaine visite, et sur votre carte."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Quels services de réservation conviennent ?",
+          "a": "Tous ceux qui fournissent un lien https public, par exemple Calendly, Booksy, Fresha ou une page de réservation Google."
+        },
+        {
+          "q": "Je n’ai pas de service de réservation. Que faire ?",
+          "a": "Utilisez une page avec un bouton d’appel ou, avec Business et Agency, le formulaire avec date souhaitée. Vous confirmez ensuite l’heure vous-même."
+        }
+      ]
+    },
   },
 };
 

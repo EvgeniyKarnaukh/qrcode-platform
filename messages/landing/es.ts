@@ -654,6 +654,120 @@ const es = {
         },
       ],
     },
+    "qr-code-landing-page": {
+      "kind": "page",
+      "group": "use",
+      "nav": "Página para código QR",
+      "title": "Código QR con página propia, sin sitio web",
+      "description": "Un código QR que abre su propia página: imagen, nombre, llamada, mapa y horario. Sin sitio web. {price} una sola vez y editable cuando quiera.",
+      "h1": "Un código QR con su propia página",
+      "intro": "¿Sin sitio web? Con un escaneo se ve quién es usted, si está abierto y cómo contactarle.",
+      "steps": [
+        "Elija una imagen y un color, o suba su propia foto.",
+        "Añada su nombre, un texto breve, los botones de contacto y el horario.",
+        "Descargue el código, imprímalo y cambie la página cuando quiera."
+      ],
+      "sections": [
+        {
+          "heading": "Hecha para el teléfono en la mano",
+          "paragraphs": [
+            "La página muestra al instante si hoy está abierto. Con un toque se llama o se abre el mapa. Sin anuncios, sin cookies y sin instalar nada."
+          ]
+        },
+        {
+          "heading": "Un solo pago y la página se queda",
+          "paragraphs": [
+            "La página está incluida en cada código permanente de {price}. No tiene cuota mensual. Edítela cuantas veces quiera. El código impreso no cambia."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "¿Necesito un sitio web?",
+          "a": "No. Nosotros alojamos la página. Si más adelante tiene un sitio web, puede dirigir el mismo código a él."
+        },
+        {
+          "q": "¿Me pueden escribir desde la página?",
+          "a": "Los botones de llamada y correo están en todas las páginas. El formulario de contacto se incluye en los planes Business y Agency."
+        }
+      ]
+    },
+    "qr-code-contact-form": {
+      "kind": "page",
+      "group": "use",
+      "nav": "Formulario de contacto",
+      "title": "Código QR que abre un formulario de contacto",
+      "description": "Ponga un código QR en su furgoneta, cartel o folleto y reciba solicitudes por correo. Un formulario breve. Incluido en los planes Business y Agency.",
+      "h1": "Un formulario de contacto tras su código QR",
+      "intro": "La gente escanea, escribe lo que necesita y usted lo recibe enseguida por correo.",
+      "steps": [
+        "Cree un código permanente y elija «Una página que creamos para usted».",
+        "Con Business o Agency, active el formulario y elija qué preguntar.",
+        "Imprima el código y responda desde su correo o su cuenta."
+      ],
+      "sections": [
+        {
+          "heading": "Breve a propósito",
+          "paragraphs": [
+            "Nombre, teléfono o correo, mensaje y, si quiere, fecha preferida. Cada solicitud queda también en su cuenta, para que ninguna se pierda en un buzón lleno."
+          ]
+        },
+        {
+          "heading": "A su CRM, si usa uno",
+          "paragraphs": [
+            "Zapier o Make pueden pasar cada solicitud a su CRM. Lo conecta usted en su cuenta."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "¿Qué pasa si cancelo el plan?",
+          "a": "El código sigue abriendo su página. Solo se oculta el formulario. Las solicitudes recibidas siguen en su cuenta."
+        },
+        {
+          "q": "¿Quién puede ver las solicitudes?",
+          "a": "Usted y las personas de su equipo que pueden editar. Son suyas; nosotros solo las transmitimos y guardamos. Las borramos como máximo a los 24 meses."
+        }
+      ]
+    },
+    "qr-code-for-appointments": {
+      "kind": "page",
+      "group": "use",
+      "nav": "Citas",
+      "title": "Código QR para citas y reservas",
+      "description": "Un código QR para la puerta, la tarjeta o el espejo que lleva a su página de reservas: Calendly, Booksy, Fresha y otras. Cambie el enlace sin reimprimir.",
+      "h1": "Códigos QR para citas",
+      "intro": "Sus clientes escanean y reservan, también cuando está cerrado u ocupado.",
+      "steps": [
+        "Copie el enlace de su página de reservas.",
+        "Cree un código permanente que la abra o, con Business o Agency, una página con botón de reserva.",
+        "Imprímalo para la puerta, el mostrador y sus tarjetas, y pruébelo con el teléfono."
+      ],
+      "sections": [
+        {
+          "heading": "Cambie de servicio y conserve el cartel",
+          "paragraphs": [
+            "Un código permanente puede llevar a otra dirección cuando quiera. Cambie de servicio de reservas y todos los códigos impresos le siguen."
+          ]
+        },
+        {
+          "heading": "Dónde funciona bien",
+          "paragraphs": [
+            "En la puerta para quien llega cuando está cerrado, en el espejo o el mostrador para la próxima visita y en su tarjeta."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "¿Qué servicios de reserva funcionan?",
+          "a": "Cualquiera que le dé un enlace https público, por ejemplo Calendly, Booksy, Fresha o una página de reservas de Google."
+        },
+        {
+          "q": "No tengo servicio de reservas. ¿Qué puedo hacer?",
+          "a": "Use una página con botón de llamada o, en Business y Agency, el formulario con fecha preferida. Después usted confirma la hora."
+        }
+      ]
+    },
   },
 };
 

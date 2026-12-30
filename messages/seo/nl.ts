@@ -1,4 +1,40 @@
 const nl = {
+  "/help/make-page": {
+    "title": "Een pagina maken voor je code",
+    "description": "Laat je bedrijf zien na een scan, zonder eigen website."
+  },
+  "/help/page-photo": {
+    "title": "Je eigen foto op een pagina",
+    "description": "Vervang de tekening door een foto van je zaak of werk."
+  },
+  "/help/receive-requests": {
+    "title": "Aanvragen ontvangen via een pagina",
+    "description": "Zet het contactformulier aan. Voor Business en Agency."
+  },
+  "/help/connect-crm": {
+    "title": "Aanvragen naar je CRM sturen",
+    "description": "Geef elke aanvraag door met Zapier of Make. Voor Business en Agency."
+  },
+  "/help/booking-link": {
+    "title": "Een boekingsknop toevoegen",
+    "description": "Opent Calendly, Booksy of een andere boekingspagina. Voor Business en Agency."
+  },
+  "/help/page-after-plan": {
+    "title": "Wat er met een pagina gebeurt als een abonnement stopt",
+    "description": "De pagina blijft. Alleen het formulier en boeken worden verborgen."
+  },
+  "/qr-code-landing-page": {
+    "title": "QR-code met eigen pagina, zonder website",
+    "description": "Een QR-code die je eigen pagina opent: foto, naam, bellen, kaart en openingstijden. Geen website nodig. Eenmalig {price}, altijd aan te passen."
+  },
+  "/qr-code-contact-form": {
+    "title": "QR-code die een contactformulier opent",
+    "description": "Zet een QR-code op je bus, bord of flyer en ontvang aanvragen per e-mail. Eén kort formulier. Onderdeel van Business en Agency."
+  },
+  "/qr-code-for-appointments": {
+    "title": "QR-code voor afspraken en boekingen",
+    "description": "QR-code voor je deur, kaartje of spiegel die naar je boekingspagina leidt: Calendly, Booksy, Fresha en andere. Wijzig de link zonder opnieuw te drukken."
+  },
   "/dashboard/connections": {
     "title": "Koppelingen",
     "description": "Aanvragen en boekingen gaan naar de programma’s die je al gebruikt."

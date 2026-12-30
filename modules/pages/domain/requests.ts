@@ -25,3 +25,14 @@ export const requestFilter=(v:unknown):RequestFilter=>v==="new"||v==="done"?v:"a
 export interface PageRequest {
  id:string;code_id:string|null;page_name:string;code_name:string;name:string;contact:string;contact_kind:"email"|"phone";message:string;preferred_date:string|null;lang:string;status:"new"|"open"|"done";maybe_spam:boolean;created_at:string;expires_at:string;
 }
+const HOUR=3600000,DAY=24*HOUR;
+/**
+ * Retention promised in docs/agents/specs/C-37/legal.md: requests are gone after 24 months at the
+ * latest, and the scrambled IP after 24 hours at the latest. Jobs run every 10 minutes and nightly,
+ * so each cut-off keeps a margin: requests go one day before they expire, IP digests are blanked
+ * after 23 hours. Limit rows stay 24 hours without the IP, so the daily caps still count them.
+ */
+export function retentionCutoffs(now:Date){
+ const t=now.getTime();
+ return {requestsExpiringBy:new Date(t+DAY).toISOString(),senderBefore:new Date(t-23*HOUR).toISOString(),limitsBefore:new Date(t-DAY).toISOString(),now:now.toISOString()};
+}

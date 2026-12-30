@@ -13,10 +13,12 @@ import { CanceledNotice } from "@/app/_components/canceled-notice";
 import { PlanChooser } from "./plan-chooser";
 import { subscribeAction } from "./actions";
 import { customDomainsEnabled } from "@/modules/domains/server";
+import { pageFormsEnabled } from "@/modules/pages/server";
+import { connectionsEnabled } from "@/modules/connections/server";
 import { planFeatures } from "./plans";
 
 /** Read when the page is built: turning the switch on needs a redeploy (ADR 0015). */
-const live = { customDomain: customDomainsEnabled() };
+const live = { customDomain: customDomainsEnabled(), pageForm: pageFormsEnabled(), pageBooking: connectionsEnabled(), connections: connectionsEnabled() };
 
 export function generateMetadata() {
   return seoMetadata("/pricing");

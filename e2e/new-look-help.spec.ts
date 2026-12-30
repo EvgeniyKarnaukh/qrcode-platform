@@ -31,7 +31,7 @@ test("Help: every language searches the example from the first letter, with no U
     const links = page.getByTestId("help-article-link");
     await expect(search).toHaveAttribute("placeholder", t.searchExample);
     await expect(search).toHaveAttribute("aria-label", t.search);
-    await expect(links).toHaveCount(20);
+    await expect(links).toHaveCount(26);
     const example = t.searchExample.split(":").at(-1)!.trim();
     // Try the first letter and then the whole example, including uppercase and no diacritics.
     const query = example.toUpperCase().normalize("NFD").replace(/\p{M}/gu, "");
@@ -53,10 +53,10 @@ test("Help: every language searches the example from the first letter, with no U
     await expect(page.getByTestId("help-search-status")).toContainText("0");
     await search.press("Escape");
     await expect(search).toHaveValue("");
-    await expect(links).toHaveCount(20);
+    await expect(links).toHaveCount(26);
     await search.fill(query);
     await search.fill("");
-    await expect(links).toHaveCount(20);
+    await expect(links).toHaveCount(26);
     // All languages at 320px, in the index, open groups, and the article.
     await page.setViewportSize({ width: 320, height: 800 });
     const details = page.getByTestId("help-group");
@@ -83,7 +83,7 @@ test("Help: responsive groups, keyboard, search states, article and fragment", a
   const links = page.getByTestId("help-article-link");
   await expect(groups).toHaveCount(4);
   await expect(starts).toHaveCount(4);
-  await expect(links).toHaveCount(20);
+  await expect(links).toHaveCount(26);
   if (mobile) {
     await expect(starts.first()).toBeVisible();
     await expect(groups.first()).not.toHaveAttribute("open", "");
@@ -109,7 +109,7 @@ test("Help: responsive groups, keyboard, search states, article and fragment", a
     }
     await captureC27(page, `help-group-${await group.getAttribute("id")}`);
   }
-  expect(reached.size).toBe(20);
+  expect(reached.size).toBe(26);
 
   const search = page.getByTestId("help-search");
   await page.context().setOffline(true);
@@ -124,7 +124,7 @@ test("Help: responsive groups, keyboard, search states, article and fragment", a
   await expect(page.getByTestId("help-nothing")).toBeVisible();
   await captureC27(page, "help-search-empty");
   await search.press("Escape");
-  await expect(links).toHaveCount(20);
+  await expect(links).toHaveCount(26);
   await captureC27(page, "help-restored");
   await page.context().setOffline(false);
 
@@ -140,12 +140,12 @@ test("Help: responsive groups, keyboard, search states, article and fragment", a
   await expect(page.getByTestId("help-write")).toHaveAttribute("href", "/support");
   await captureC27(page, "help-article");
   await page.getByTestId("help-back").click();
-  await expect(links).toHaveCount(20);
+  await expect(links).toHaveCount(26);
 });
 
 test("Help: server renders every guide and remains usable without scripts", async ({ browser, request }, info) => {
   const html = await (await request.get("/help")).text();
-  expect(html.match(/data-testid="help-article-link"/g)).toHaveLength(20);
+  expect(html.match(/data-testid="help-article-link"/g)).toHaveLength(26);
   expect(html.match(/data-testid="help-start-link"/g)).toHaveLength(4);
   const context = await browser.newContext({ javaScriptEnabled: false, baseURL: "http://localhost:3000", viewport: { width: info.project.name === "mobile" ? 360 : 1280, height: 800 } });
   try {
@@ -153,9 +153,9 @@ test("Help: server renders every guide and remains usable without scripts", asyn
     await page.goto("/help");
     const groups = page.getByTestId("help-group");
     const links = page.getByTestId("help-article-link");
-    await expect(links).toHaveCount(20);
+    await expect(links).toHaveCount(26);
     await page.getByTestId("help-search").fill("print");
-    await expect(links).toHaveCount(20);
+    await expect(links).toHaveCount(26);
     for (const group of await groups.all()) {
       if (await group.getAttribute("open") === null) {
         const summary = group.getByTestId("help-group-summary");

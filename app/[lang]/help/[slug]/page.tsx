@@ -30,6 +30,10 @@ export default async function HelpArticlePage({ params }: Props) {
     const group: readonly string[] = slugs;
     return group.includes(slug) ? slugs.filter((item) => item !== slug) : [];
   });
+  const pageGuides = ["make-page", "page-photo", "receive-requests", "connect-crm", "booking-link", "page-after-plan"] as const;
+  if ((pageGuides as readonly string[]).includes(slug)) {
+    for (const guide of pageGuides) if (guide !== slug && !related.includes(guide)) related.push(guide);
+  }
   return (
     <div className="flex min-h-screen flex-col bg-white">
       <SeoJsonLd path={`/help/${slug}`} />

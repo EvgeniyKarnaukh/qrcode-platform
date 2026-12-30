@@ -50,7 +50,8 @@ export function absoluteAlternates(path: string): Record<string, string> {
 
 /** One policy for every route; no request/query data or account information enters metadata. */
 export function pageMetadata(locale: Locale, path: SeoPath, copy: SeoMessages, canonicalPath?: string): Metadata {
-  const { title, description } = copy[path];
+  const { title, description: template } = copy[path];
+  const description = template.replaceAll("{price}", singlePrice(locale));
   const index = isIndexable(path);
   const canonical = canonicalUrl(locale, canonicalPath ?? PRIVATE_CANONICAL[path] ?? path);
   return {
@@ -132,7 +133,8 @@ function productNode(locale: Locale, sku: Sku, name: string, description: string
 export async function pageGraph(locale: Locale, path: SeoPath, read: CatalogReader = (catalog) => catalog.load(locale)) {
   if (!isIndexable(path)) return null;
   const copy = await read(seoCatalog);
-  const { title, description } = copy[path];
+  const { title, description: template } = copy[path];
+  const description = template.replaceAll("{price}", singlePrice(locale));
   const url = canonicalUrl(locale, path);
   const graph: SchemaNode[] = [{
     "@type": "WebPage", "@id": `${url}#webpage`, url, name: title, description, inLanguage: locale,
@@ -174,7 +176,7 @@ export async function pageGraph(locale: Locale, path: SeoPath, read: CatalogRead
           { "@type": "ListItem", position: 2, name: content.nav, item: url },
         ],
       },
-      applicationNode(url, fill(content.h1), description, false),
+      ...(content.kind === "page" ? [productNode(locale, "permanent_single", fill(content.h1), description)] : [applicationNode(url, fill(content.h1), description, false)]),
       faqNode(url, content.faq.map(({ q, a }) => ({ q: fill(q), a: fill(a) }))),
     );
   }

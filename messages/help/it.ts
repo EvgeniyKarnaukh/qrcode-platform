@@ -20,6 +20,60 @@ const copy = {
   faq: "Domande frequenti",
   support: "Contatta l’assistenza",
   articles: {
+    "make-page": {
+      "title": "Creare una pagina per il tuo codice",
+      "summary": "Mostra la tua attività dopo la scansione, senza un sito.",
+      "steps": [
+        "Quando crei un codice permanente, scegli \"Una pagina che creiamo per te\". Aggiungi nome, testo breve e immagine, poi paga o usa un credito.",
+        "Apri il codice in I miei codici e scegli Modifica. Attiva ciò che ti serve, come pulsante principale, contatti e orari.",
+        "Salva e scansiona il codice. Puoi cambiare la pagina quando vuoi, il codice stampato resta uguale."
+      ]
+    },
+    "page-photo": {
+      "title": "Usare la tua foto su una pagina",
+      "summary": "Sostituisci il disegno con una foto del tuo locale o lavoro.",
+      "steps": [
+        "Apri la pagina nell’editor e scegli Immagine e colore, poi La tua foto.",
+        "Scegli un JPG, PNG o WebP fino a 12 MB. Ritagliamo al centro, quindi tieni il soggetto in mezzo.",
+        "Usa solo foto che puoi pubblicare. Luogo e ora salvati dal telefono nel file vengono rimossi prima dell’archiviazione."
+      ]
+    },
+    "receive-requests": {
+      "title": "Ricevere richieste da una pagina",
+      "summary": "Attiva il modulo di contatto. Per Business e Agency.",
+      "steps": [
+        "Nell’editor attiva Modulo di contatto e scegli che cosa chiedere. Nome e telefono o email sono sempre richiesti.",
+        "Controlla l’indirizzo in Invia le richieste a. Un indirizzo nuovo va prima confermato da chi lo riceve.",
+        "Fai una prova dal telefono. Ogni richiesta arriva via email e resta in Richieste, dove puoi rispondere, segnarla come gestita o eliminarla."
+      ]
+    },
+    "connect-crm": {
+      "title": "Inviare le richieste al tuo CRM",
+      "summary": "Inoltra ogni richiesta con Zapier o Make. Per Business e Agency.",
+      "steps": [
+        "Crea un webhook in Make o Zapier e copia l’indirizzo. Zapier richiede un piano a pagamento, Make ne ha uno gratuito.",
+        "Nel tuo account apri Connessioni, Un altro CRM, incolla l’indirizzo e salva. Sul telefono trovi Connessioni nella pagina Richieste.",
+        "Invia una richiesta di prova, poi scegli il tuo CRM come passo successivo in Make o Zapier."
+      ]
+    },
+    "booking-link": {
+      "title": "Aggiungere un pulsante di prenotazione",
+      "summary": "Apre Calendly, Booksy o un’altra pagina di prenotazione. Per Business e Agency.",
+      "steps": [
+        "Copia il link pubblico della tua pagina di prenotazione dal servizio che usi.",
+        "Nell’editor attiva Pulsante di prenotazione, incolla il link e scegli il testo.",
+        "Salva, scansiona il codice e tocca il pulsante. Le prenotazioni si fanno e restano nel tuo servizio, non da noi."
+      ]
+    },
+    "page-after-plan": {
+      "title": "Che cosa succede a una pagina quando finisce un piano",
+      "summary": "La pagina resta. Si nascondono solo il modulo e la prenotazione.",
+      "steps": [
+        "Il codice stampato continua ad aprire la pagina, con nome, testo, pulsanti di contatto e orari. Puoi ancora modificarli.",
+        "Il modulo e il pulsante di prenotazione spariscono e non arrivano nuove richieste. Ciò che hai inserito non va perso.",
+        "Le richieste passate restano nel tuo account. Puoi leggerle, scaricarle ed eliminarle. Riattiva il piano e torna tutto."
+      ]
+    },
     "create-free": {
       title: "Creare un codice QR gratuito",
       summary: "Crea un codice statico senza account e senza pagare.",

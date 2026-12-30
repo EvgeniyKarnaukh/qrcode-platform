@@ -55,3 +55,12 @@ and confirmation records never enter the redirect record. Requests remain with t
 receiving account after a transfer; they expire after 24 months. Email uses a durable
 retry queue and an explicit confirmation for addresses outside the account. The
 production flag stays off until C-44.
+
+## C-44: launch information
+
+Permanent page landings use the same renderer as the actual hosted page for an
+inert illustrative preview. Their CTA starts permanent-page creation; metadata,
+sitemap and structured data are localized and describe the paid product, not a
+free generator. Pricing lists optional tools by the shared entitlement and
+their configured availability. Legal Part A is published before enabling forms;
+direct CRM/calendar providers are not advertised in this launch.

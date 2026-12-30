@@ -167,6 +167,8 @@ test("all sitemap pages and their internal links have valid status, metadata and
     "/dynamic-qr-code", "/qr-code-for-restaurant-menu", "/qr-code-for-business-cards",
     "/qr-code-for-google-reviews", "/qr-code-for-packaging", "/gs1-digital-link-generator",
     "/qr-code-for-events", "/qr-code-for-real-estate",
+    "/qr-code-landing-page", "/qr-code-contact-form", "/qr-code-for-appointments",
+    "/help/make-page", "/help/page-photo", "/help/receive-requests", "/help/connect-crm", "/help/booking-link", "/help/page-after-plan",
   ];
   for (const route of requiredRoutes) {
     for (const lang of LOCALES) expect.soft(paths.has(href(lang, route)), "missing sitemap route " + href(lang, route)).toBe(true);

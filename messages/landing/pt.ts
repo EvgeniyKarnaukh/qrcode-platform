@@ -654,6 +654,120 @@ const pt = {
         },
       ],
     },
+    "qr-code-landing-page": {
+      "kind": "page",
+      "group": "use",
+      "nav": "Página para código QR",
+      "title": "Código QR com página própria, sem site",
+      "description": "Um código QR que abre a sua própria página: imagem, nome, chamada, mapa e horário. Sem site. {price} uma só vez e editável sempre que quiser.",
+      "h1": "Um código QR com a sua própria página",
+      "intro": "Sem site? Com uma leitura vê-se quem é, se está aberto e como o contactar.",
+      "steps": [
+        "Escolha uma imagem e uma cor, ou carregue a sua foto.",
+        "Adicione o nome, um texto curto, os botões de contacto e o horário.",
+        "Transfira o código, imprima-o e altere a página quando quiser."
+      ],
+      "sections": [
+        {
+          "heading": "Feita para o telemóvel na mão",
+          "paragraphs": [
+            "A página mostra logo se está aberto hoje. Um toque liga ou abre o mapa. Sem anúncios, sem cookies e sem nada para instalar."
+          ]
+        },
+        {
+          "heading": "Um só pagamento e a página fica",
+          "paragraphs": [
+            "A página está incluída em cada código permanente de {price}. Não tem mensalidade. Edite-a quantas vezes quiser. O código impresso fica igual."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Preciso de um site?",
+          "a": "Não. Nós alojamos a página. Se mais tarde tiver um site, pode apontar o mesmo código para lá."
+        },
+        {
+          "q": "Podem enviar-me uma mensagem pela página?",
+          "a": "Os botões de chamada e e-mail existem em todas as páginas. O formulário de contacto vem com os planos Business e Agency."
+        }
+      ]
+    },
+    "qr-code-contact-form": {
+      "kind": "page",
+      "group": "use",
+      "nav": "Formulário de contacto",
+      "title": "Código QR que abre um formulário de contacto",
+      "description": "Ponha um código QR na carrinha, placa ou folheto e receba pedidos por e-mail. Um formulário curto. Incluído nos planos Business e Agency.",
+      "h1": "Um formulário de contacto no seu código QR",
+      "intro": "As pessoas leem o código, escrevem o que precisam e recebe logo por e-mail.",
+      "steps": [
+        "Crie um código permanente e escolha \"Uma página que criamos para si\".",
+        "Com Business ou Agency, ative o formulário e escolha o que perguntar.",
+        "Imprima o código e responda a partir do e-mail ou da conta."
+      ],
+      "sections": [
+        {
+          "heading": "Curto de propósito",
+          "paragraphs": [
+            "Nome, telefone ou e-mail, mensagem e, se quiser, data preferida. Cada pedido fica também na sua conta, para nenhum se perder numa caixa cheia."
+          ]
+        },
+        {
+          "heading": "Para o seu CRM, se usar um",
+          "paragraphs": [
+            "O Zapier ou o Make podem passar cada pedido para o CRM que já usa. Faz a ligação na sua conta."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "O que acontece se cancelar o plano?",
+          "a": "O código continua a abrir a página. Só o formulário fica oculto. Os pedidos já recebidos ficam na sua conta."
+        },
+        {
+          "q": "Quem pode ver os pedidos?",
+          "a": "O titular da conta e as pessoas da equipa que podem editar. São seus; nós apenas os transmitimos e guardamos. Eliminamo-los no máximo após 24 meses."
+        }
+      ]
+    },
+    "qr-code-for-appointments": {
+      "kind": "page",
+      "group": "use",
+      "nav": "Marcações",
+      "title": "Código QR para marcações e reservas",
+      "description": "Um código QR para a porta, o cartão ou o espelho que leva à sua página de marcações: Calendly, Booksy, Fresha e outras. Altere o link sem reimprimir.",
+      "h1": "Códigos QR para marcações",
+      "intro": "Os seus clientes leem o código e marcam, mesmo quando está fechado ou ocupado.",
+      "steps": [
+        "Copie o link da sua página de marcações.",
+        "Crie um código permanente que a abra ou, com Business ou Agency, uma página com botão de marcação.",
+        "Imprima-o para a porta, o balcão e os cartões e teste-o com o telemóvel."
+      ],
+      "sections": [
+        {
+          "heading": "Mude de serviço e mantenha a placa",
+          "paragraphs": [
+            "Um código permanente pode apontar para outro endereço em qualquer altura. Mude de serviço de marcações e todos os códigos impressos acompanham."
+          ]
+        },
+        {
+          "heading": "Onde funciona bem",
+          "paragraphs": [
+            "Na porta para quem passa quando está fechado, no espelho ou no balcão para a próxima visita e no seu cartão."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Que serviços de marcação funcionam?",
+          "a": "Qualquer um que dê um link https público, por exemplo Calendly, Booksy, Fresha ou uma página de marcações do Google."
+        },
+        {
+          "q": "Não tenho serviço de marcações. O que posso fazer?",
+          "a": "Use uma página com botão de chamada ou, em Business e Agency, o formulário com data preferida. Depois confirma a hora diretamente."
+        }
+      ]
+    },
   },
 };
 

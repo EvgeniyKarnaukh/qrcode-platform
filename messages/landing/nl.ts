@@ -654,6 +654,120 @@ const nl = {
         },
       ],
     },
+    "qr-code-landing-page": {
+      "kind": "page",
+      "group": "use",
+      "nav": "Pagina voor een QR-code",
+      "title": "QR-code met eigen pagina, zonder website",
+      "description": "Een QR-code die je eigen pagina opent: foto, naam, bellen, kaart en openingstijden. Geen website nodig. Eenmalig {price}, altijd aan te passen.",
+      "h1": "Een QR-code met een eigen pagina",
+      "intro": "Geen website? Na een scan zien mensen wie je bent, of je open bent en hoe ze je bereiken.",
+      "steps": [
+        "Kies een afbeelding en kleur, of upload je eigen foto.",
+        "Voeg je naam, een korte tekst, contactknoppen en openingstijden toe.",
+        "Download de code, print hem en wijzig de pagina wanneer je wilt."
+      ],
+      "sections": [
+        {
+          "heading": "Gemaakt voor de telefoon in de hand",
+          "paragraphs": [
+            "De pagina laat meteen zien of je vandaag open bent. Eén tik om te bellen of de kaart te openen. Geen advertenties, geen cookies, niets te installeren."
+          ]
+        },
+        {
+          "heading": "Eén betaling, en de pagina blijft",
+          "paragraphs": [
+            "De pagina hoort bij elke permanente code van {price}. Zonder maandelijkse kosten. Wijzig hem zo vaak je wilt. De gedrukte code blijft hetzelfde."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Heb ik een website nodig?",
+          "a": "Nee. Wij hosten de pagina. Krijg je later een website, dan laat je dezelfde code daarheen gaan."
+        },
+        {
+          "q": "Kunnen mensen me via de pagina een bericht sturen?",
+          "a": "Knoppen voor bellen en e-mail horen bij elke pagina. Een contactformulier krijg je met Business en Agency."
+        }
+      ]
+    },
+    "qr-code-contact-form": {
+      "kind": "page",
+      "group": "use",
+      "nav": "Contactformulier",
+      "title": "QR-code die een contactformulier opent",
+      "description": "Zet een QR-code op je bus, bord of flyer en ontvang aanvragen per e-mail. Eén kort formulier. Onderdeel van Business en Agency.",
+      "h1": "Een contactformulier achter je QR-code",
+      "intro": "Mensen scannen, schrijven wat ze nodig hebben en jij krijgt het meteen per e-mail.",
+      "steps": [
+        "Maak een permanente code en kies ‘Een pagina die we voor je maken’.",
+        "Zet met Business of Agency het contactformulier aan en kies wat je vraagt.",
+        "Print de code en beantwoord aanvragen vanuit je e-mail of account."
+      ],
+      "sections": [
+        {
+          "heading": "Bewust kort",
+          "paragraphs": [
+            "Naam, telefoon of e-mail, een bericht en eventueel een gewenste datum. Elke aanvraag blijft ook in je account, zodat er geen verdwijnt in een volle mailbox."
+          ]
+        },
+        {
+          "heading": "Naar je CRM, als je er een gebruikt",
+          "paragraphs": [
+            "Zapier of Make geeft elke aanvraag door aan het CRM dat je al gebruikt. Je koppelt het zelf in je account."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Wat gebeurt er als ik het abonnement opzeg?",
+          "a": "De code opent je pagina nog steeds. Alleen het formulier wordt verborgen. Aanvragen die je al hebt, blijven in je account."
+        },
+        {
+          "q": "Wie kan de aanvragen zien?",
+          "a": "Jij en teamleden die mogen bewerken. Ze zijn van jou, wij geven ze alleen door en bewaren ze. Na uiterlijk 24 maanden verwijderen we ze."
+        }
+      ]
+    },
+    "qr-code-for-appointments": {
+      "kind": "page",
+      "group": "use",
+      "nav": "Afspraken",
+      "title": "QR-code voor afspraken en boekingen",
+      "description": "Een QR-code voor je deur, kaartje of spiegel die naar je boekingspagina leidt: Calendly, Booksy, Fresha en andere. Wijzig de link zonder opnieuw te drukken.",
+      "h1": "QR-codes voor afspraken",
+      "intro": "Je klanten scannen en boeken een tijd, ook als je dicht bent of je handen vol hebt.",
+      "steps": [
+        "Kopieer de link van je boekingspagina.",
+        "Maak een permanente code die hem opent, of met Business of Agency een pagina met een boekingsknop.",
+        "Print hem voor de deur, de balie en je kaartjes en test hem met je telefoon."
+      ],
+      "sections": [
+        {
+          "heading": "Wissel van boekingsdienst, houd het bord",
+          "paragraphs": [
+            "Een permanente code kan altijd naar een nieuw adres wijzen. Stap over naar een andere boekingsdienst en elke gedrukte code gaat mee."
+          ]
+        },
+        {
+          "heading": "Waar het goed werkt",
+          "paragraphs": [
+            "Op de deur voor wie langskomt als je dicht bent, op de spiegel of balie voor het volgende bezoek en op je kaartje."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Welke boekingsdiensten werken?",
+          "a": "Elke dienst met een openbare https-link, zoals Calendly, Booksy, Fresha of een Google-boekingspagina."
+        },
+        {
+          "q": "Ik heb geen boekingsdienst. Wat kan ik doen?",
+          "a": "Gebruik een pagina met een belknop, of in Business en Agency het formulier met gewenste datum. Je bevestigt de tijd dan zelf."
+        }
+      ]
+    },
   },
 };
 

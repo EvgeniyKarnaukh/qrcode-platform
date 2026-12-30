@@ -654,6 +654,120 @@ const pl = {
         },
       ],
     },
+    "qr-code-landing-page": {
+      "kind": "page",
+      "group": "use",
+      "nav": "Strona dla kodu QR",
+      "title": "Kod QR z własną stroną, bez witryny",
+      "description": "Kod QR, który otwiera Twoją stronę: obraz, nazwa, telefon, mapa i godziny otwarcia. Bez witryny. {price} jednorazowo, zmiany w każdej chwili.",
+      "h1": "Kod QR z własną stroną",
+      "intro": "Nie masz witryny? Po skanie widać, kim jesteś, czy jest otwarte i jak się skontaktować.",
+      "steps": [
+        "Wybierz obraz i kolor albo prześlij własne zdjęcie.",
+        "Dodaj nazwę, krótki tekst, przyciski kontaktu i godziny otwarcia.",
+        "Pobierz kod, wydrukuj go i zmieniaj stronę, kiedy chcesz."
+      ],
+      "sections": [
+        {
+          "heading": "Zrobiona pod telefon w dłoni",
+          "paragraphs": [
+            "Strona od razu pokazuje, czy dziś jest otwarte. Jedno dotknięcie dzwoni lub otwiera mapę. Bez reklam, bez plików cookie, bez instalowania."
+          ]
+        },
+        {
+          "heading": "Jedna płatność, a strona zostaje",
+          "paragraphs": [
+            "Strona jest w cenie każdego stałego kodu za {price}. Bez opłaty miesięcznej. Zmieniaj ją tak często, jak chcesz. Wydrukowany kod pozostaje ten sam."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Czy potrzebuję witryny?",
+          "a": "Nie. Stronę hostujemy my. Jeśli później będziesz mieć witrynę, przełączysz na nią ten sam kod."
+        },
+        {
+          "q": "Czy można napisać do mnie ze strony?",
+          "a": "Przyciski telefonu i e-maila są na każdej stronie. Formularz kontaktowy jest w planach Business i Agency."
+        }
+      ]
+    },
+    "qr-code-contact-form": {
+      "kind": "page",
+      "group": "use",
+      "nav": "Formularz kontaktowy",
+      "title": "Kod QR, który otwiera formularz kontaktowy",
+      "description": "Umieść kod QR na aucie, szyldzie lub ulotce i odbieraj zgłoszenia e-mailem. Jeden krótki formularz. W planach Business i Agency.",
+      "h1": "Formularz kontaktowy za Twoim kodem QR",
+      "intro": "Ludzie skanują, piszą, czego potrzebują, a Ty od razu dostajesz to e-mailem.",
+      "steps": [
+        "Utwórz stały kod i wybierz „Strona, którą zrobimy dla Ciebie”.",
+        "W planie Business lub Agency włącz formularz i wybierz pytania.",
+        "Wydrukuj kod i odpowiadaj z poczty lub konta."
+      ],
+      "sections": [
+        {
+          "heading": "Krótki, i to celowo",
+          "paragraphs": [
+            "Imię i nazwisko, telefon lub e-mail, wiadomość i opcjonalnie preferowana data. Każde zgłoszenie zostaje też na koncie, więc nie zginie w pełnej skrzynce."
+          ]
+        },
+        {
+          "heading": "Do Twojego CRM, jeśli go używasz",
+          "paragraphs": [
+            "Zapier lub Make przekaże każde zgłoszenie do CRM, którego już używasz. Połączenie ustawiasz na swoim koncie."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Co się stanie, gdy anuluję plan?",
+          "a": "Kod nadal otwiera Twoją stronę. Ukryty jest tylko formularz. Otrzymane zgłoszenia zostają na koncie."
+        },
+        {
+          "q": "Kto widzi zgłoszenia?",
+          "a": "Ty i osoby z zespołu z prawem edycji. Należą do Ciebie, my je tylko przekazujemy i przechowujemy. Usuwamy je najpóźniej po 24 miesiącach."
+        }
+      ]
+    },
+    "qr-code-for-appointments": {
+      "kind": "page",
+      "group": "use",
+      "nav": "Umawianie wizyt",
+      "title": "Kod QR do umawiania wizyt i rezerwacji",
+      "description": "Kod QR na drzwi, wizytówkę lub lustro, który prowadzi do Twojej strony rezerwacji: Calendly, Booksy, Fresha i inne. Link zmienisz bez ponownego druku.",
+      "h1": "Kody QR do umawiania wizyt",
+      "intro": "Klienci skanują i umawiają termin, także gdy jest zamknięte lub masz pełne ręce pracy.",
+      "steps": [
+        "Skopiuj link do swojej strony rezerwacji.",
+        "Utwórz stały kod, który ją otwiera, albo w planie Business lub Agency stronę z przyciskiem rezerwacji.",
+        "Wydrukuj go na drzwi, ladę i wizytówki, a potem sprawdź telefonem."
+      ],
+      "sections": [
+        {
+          "heading": "Zmień usługę rezerwacji, zostaw szyld",
+          "paragraphs": [
+            "Stały kod w każdej chwili może prowadzić pod nowy adres. Zmieniasz usługę rezerwacji, a wszystkie wydrukowane kody idą za Tobą."
+          ]
+        },
+        {
+          "heading": "Gdzie się sprawdza",
+          "paragraphs": [
+            "Na drzwiach dla osób, które trafią na zamknięte, na lustrze lub ladzie przed kolejną wizytą i na wizytówce."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Jakie usługi rezerwacji działają?",
+          "a": "Każda, która daje publiczny link https, na przykład Calendly, Booksy, Fresha lub strona rezerwacji Google."
+        },
+        {
+          "q": "Nie mam usługi rezerwacji. Co mogę zrobić?",
+          "a": "Użyj strony z przyciskiem telefonu albo, w Business i Agency, formularza z preferowaną datą. Termin potwierdzasz wtedy samodzielnie."
+        }
+      ]
+    },
   },
 };
 

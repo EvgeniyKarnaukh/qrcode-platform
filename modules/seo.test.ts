@@ -32,6 +32,7 @@ const { default: faq } = await import("../messages/faq/index.ts");
 const { default: help, HELP_SLUGS, isHelpSlug } = await import("../messages/help/index.ts");
 const { HELP_GROUPS, HELP_ACTIONS } = await import("../app/[lang]/help/articles.ts");
 const { LOCALES } = await import("./i18n/index.ts");
+const { singlePrice } = await import("../app/_lib/price.ts");
 const { SKUS } = await import("./billing/index.ts");
 const { default: robots } = await import("../app/robots.ts");
 const { default: sitemap } = await import("../app/sitemap.ts");
@@ -54,7 +55,8 @@ test("all localized page routes have metadata entries and unique bounded title a
     const descriptions = new Set<string>();
     for (const path of routes) {
       const metadata = pageMetadata(locale, path, copy);
-      const { title, description } = copy[path];
+      const { title, description: template } = copy[path];
+      const description = template.replaceAll("{price}", singlePrice(locale));
       assert.ok(title.length > 0 && title.length <= 60, `${locale} ${path}: ${title.length} title chars`);
       assert.ok(description.length > 0 && description.length <= 155, `${locale} ${path}: ${description.length} description chars`);
       assert.ok(!titles.has(title), `${locale} duplicate title: ${title}`);
@@ -124,7 +126,7 @@ test("every page and language emits exactly the appropriate valid JSON-LD graph"
       if (path === "/create") required.push("Product");
       if (path === "/pricing") required.push("Product", "Product", "Product", "FAQPage");
       if (path === "/packs") required.push("Product", "Product");
-      if (isLanding) required.push("BreadcrumbList", "WebApplication", "FAQPage");
+      if (isLanding) required.push("BreadcrumbList", l.pages[path.slice(1) as keyof typeof l.pages].kind === "page" ? "Product" : "WebApplication", "FAQPage");
       assert.deepEqual(graph.map(n => n["@type"]).sort(), required.sort(), `${locale} ${path}`);
       for (const node of graph) {
         if (node["@type"] === "Organization") {
@@ -158,7 +160,7 @@ test("every page and language emits exactly the appropriate valid JSON-LD graph"
           const questions = path === "/" ? [{ q: home.freeQ, a: home.freeA }, { q: home.subQ, a: home.subA }, { q: home.moveQ, a: home.moveA }]
             : path === "/faq" ? Object.values(f.groups).flatMap((g) => g.items)
             : path === "/pricing" ? p.faq.items
-            : l.pages[path.slice(1) as keyof typeof l.pages].faq.map(({ q, a }) => ({ q: q.replaceAll("{price}", "€29"), a: a.replaceAll("{price}", "€29") }));
+            : l.pages[path.slice(1) as keyof typeof l.pages].faq.map(({ q, a }) => ({ q: q.replaceAll("{price}", singlePrice(locale)), a: a.replaceAll("{price}", singlePrice(locale)) }));
           assert.ok(questions.length);
           assert.deepEqual(node.mainEntity, questions.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })));
         }
@@ -175,7 +177,7 @@ test("JSON-LD script escaping prevents closing the script element", () => {
 });
 
 test("FAQ and help directory cover all locales and every article resolves to a real tool", async () => {
-  assert.equal(HELP_SLUGS.length, 20);
+  assert.equal(HELP_SLUGS.length, 26);
   assert.deepEqual(Object.values(HELP_GROUPS).flat().sort(), [...HELP_SLUGS].sort());
   assert.deepEqual(Object.keys(HELP_ACTIONS).sort(), [...HELP_SLUGS].sort());
   assert.equal(isHelpSlug("missing"), false);
@@ -183,7 +185,7 @@ test("FAQ and help directory cover all locales and every article resolves to a r
   for (const slug of HELP_SLUGS) {
     assert.ok(isHelpSlug(slug));
     assert.ok(isIndexable(`/help/${slug}`));
-    assert.ok(routes.includes(HELP_ACTIONS[slug].split("#")[0] as SeoPath));
+    assert.ok(routes.includes(HELP_ACTIONS[slug].split(/[?#]/)[0] as SeoPath));
   }
   for (const locale of LOCALES) {
     const [f, h, seo] = await Promise.all([faq.load(locale), help.load(locale), catalog.load(locale)]);

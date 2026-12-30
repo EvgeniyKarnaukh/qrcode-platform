@@ -9,7 +9,7 @@ import {button,emailDocument,heading,html,paragraph,plainText,rows} from "@/modu
 import {sendEmail} from "@/modules/notifications/server";
 import {format,href,plural} from "@/modules/i18n";
 import copy from "@/messages/requests";
-import {requestSubject,type PageRequest,type RequestFilter} from "../domain/requests.ts";
+import {requestSubject,retentionCutoffs,type PageRequest,type RequestFilter} from "../domain/requests.ts";
 import {pageFormsEnabled,recipientFor,sendFormConfirmation} from "./forms.ts";
 import {pageOrigin} from "./repository.ts";
 const columns="id,code_id,page_name,code_name,name,contact,contact_kind,message,preferred_date,lang,status,maybe_spam,created_at,expires_at";
@@ -23,7 +23,7 @@ export async function requestNav(account:AccountContext){
  return {visible:(pageFormsEnabled()&&can(entitlements,"page_form"))||(total.count??0)>0,newCount:fresh.count??0};
 }
 export async function listRequests(account:AccountContext,filter:RequestFilter,offset=0,limit=50){
- let query=scoped(account).select(columns,{count:"exact"}).eq("account_id",account.accountId).order("created_at",{ascending:false}).order("id").range(offset,offset+limit-1);
+ let query=scoped(account).select(columns,{count:"exact"}).eq("account_id",account.accountId).gt("expires_at",new Date().toISOString()).order("created_at",{ascending:false}).order("id").range(offset,offset+limit-1);
  if(filter!=="all")query=query.eq("status",filter);
  const {data,error,count}=await query.returns<PageRequest[]>();
  if(error)throw new Error("Requests unavailable");
@@ -34,7 +34,7 @@ export async function exportRequests(account:AccountContext,filter:RequestFilter
  for(let offset=0;;offset+=500){const batch=await listRequests(account,filter,offset,500);result.push(...batch.rows);if(batch.rows.length<500) return result;}
 }
 export async function readRequest(account:AccountContext,id:string){
- const {data,error}=await scoped(account).select(columns).eq("account_id",account.accountId).eq("id",id).maybeSingle<PageRequest>();
+ const {data,error}=await scoped(account).select(columns).eq("account_id",account.accountId).eq("id",id).gt("expires_at",new Date().toISOString()).maybeSingle<PageRequest>();
  if(error)throw new Error("Request unavailable");return data;
 }
 export async function changeRequest(account:AccountContext,id:string,status:"open"|"done"|"delete",onlyNew=false){
@@ -87,7 +87,7 @@ export async function deliverRequest(id:string){
 }
 export async function retryPageDeliveries(){
  const db=serviceSupabase();
- await db.from("page_request_limits").delete().lt("created_at",new Date(Date.now()-86400000).toISOString());
+ await pruneRetention();
  await db.from("page_deliveries").update({status:"failed",error:"send"}).eq("status","sending").gte("attempts",5).lte("next_at",new Date().toISOString());
  const {data}=await db.from("page_deliveries").select("request_id").in("status",["waiting","sending"]).lt("attempts",5).lte("next_at",new Date().toISOString()).limit(30);
  for(const row of data??[])await deliverRequest(row.request_id);
@@ -95,7 +95,13 @@ export async function retryPageDeliveries(){
  for(const row of pending.data??[])try{await sendFormConfirmation(row.id);}catch{/* retry on next run, idempotency key */}
 }
 export async function cleanPageRequests(){
- const db=serviceSupabase(),now=new Date(),day=new Date(now.getTime()-86400000).toISOString();
- const results=await Promise.all([db.from("page_requests").delete().lte("expires_at",now.toISOString()),db.from("page_request_limits").delete().lt("created_at",day),db.from("page_email_slots").delete().lt("created_at",day),db.from("page_email_confirmations").delete().is("confirmed_at",null).lt("expires_at",now.toISOString())]);
+ const db=serviceSupabase(),c=retentionCutoffs(new Date());
+ const results=await Promise.all([pruneRetention(),db.from("page_email_slots").delete().lt("created_at",c.limitsBefore),db.from("page_email_confirmations").delete().is("confirmed_at",null).lt("expires_at",c.now)]);
+ return results.every(r=>r===true||(typeof r==="object"&&!r.error));
+}
+/** Runs every 10 minutes and nightly, so the promised maximums hold even if one job is late. */
+async function pruneRetention(){
+ const db=serviceSupabase(),c=retentionCutoffs(new Date());
+ const results=await Promise.all([db.from("page_requests").delete().lte("expires_at",c.requestsExpiringBy),db.from("page_request_limits").update({sender:""}).lt("created_at",c.senderBefore).neq("sender",""),db.from("page_request_limits").delete().lt("created_at",c.limitsBefore)]);
  return results.every(r=>!r.error);
 }

@@ -1,4 +1,40 @@
 const pl = {
+  "/help/make-page": {
+    "title": "Jak zrobić stronę dla kodu",
+    "description": "Pokaż swoją firmę po skanie, bez własnej witryny."
+  },
+  "/help/page-photo": {
+    "title": "Własne zdjęcie na stronie",
+    "description": "Zamień rysunek na zdjęcie swojego miejsca lub pracy."
+  },
+  "/help/receive-requests": {
+    "title": "Jak otrzymywać zgłoszenia ze strony",
+    "description": "Włącz formularz kontaktowy. Dla Business i Agency."
+  },
+  "/help/connect-crm": {
+    "title": "Wysyłanie zgłoszeń do CRM",
+    "description": "Przekazuj każde zgłoszenie przez Zapier lub Make. Dla Business i Agency."
+  },
+  "/help/booking-link": {
+    "title": "Przycisk rezerwacji na stronie",
+    "description": "Otwiera Calendly, Booksy lub inną stronę rezerwacji. Dla Business i Agency."
+  },
+  "/help/page-after-plan": {
+    "title": "Co się dzieje ze stroną po zakończeniu planu",
+    "description": "Strona zostaje. Ukrywamy tylko formularz i rezerwację."
+  },
+  "/qr-code-landing-page": {
+    "title": "Kod QR z własną stroną, bez witryny",
+    "description": "Kod QR, który otwiera Twoją stronę: obraz, nazwa, telefon, mapa i godziny otwarcia. Bez witryny. {price} jednorazowo, zmiany w każdej chwili."
+  },
+  "/qr-code-contact-form": {
+    "title": "Kod QR, który otwiera formularz kontaktowy",
+    "description": "Umieść kod QR na aucie, szyldzie lub ulotce i odbieraj zgłoszenia e-mailem. Jeden krótki formularz. W planach Business i Agency."
+  },
+  "/qr-code-for-appointments": {
+    "title": "Kod QR do umawiania wizyt i rezerwacji",
+    "description": "Kod QR na drzwi, wizytówkę lub lustro, który prowadzi do Twojej strony rezerwacji: Calendly, Booksy, Fresha i inne. Link zmienisz bez ponownego druku."
+  },
   "/dashboard/connections": {
     "title": "Połączenia",
     "description": "Zgłoszenia i rezerwacje trafiają do narzędzi, których już używasz."

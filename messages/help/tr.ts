@@ -20,6 +20,60 @@ const copy = {
   faq: "Sık sorulan sorular",
   support: "Desteğe ulaşın",
   articles: {
+    "make-page": {
+      "title": "Kodunuz için sayfa oluşturma",
+      "summary": "Web siteniz olmadan, taramadan sonra işletmenizi gösterin.",
+      "steps": [
+        "Kalıcı kod oluştururken \"Sizin için hazırladığımız bir sayfa\" seçeneğini seçin. Ad, kısa metin ve resim ekleyin, ardından ödeyin veya kredi kullanın.",
+        "Kodu Kodlarım bölümünde açın ve Düzenle seçeneğini seçin. Ana düğme, iletişim bilgileri ve çalışma saatleri gibi ihtiyacınız olan bölümleri açın.",
+        "Kaydedin ve kodu tarayın. Sayfayı istediğiniz zaman değiştirebilirsiniz, basılı kod aynı kalır."
+      ]
+    },
+    "page-photo": {
+      "title": "Sayfada kendi fotoğrafınızı kullanma",
+      "summary": "Çizimi iş yerinizin veya işinizin fotoğrafıyla değiştirin.",
+      "steps": [
+        "Sayfayı düzenleyicide açın, Resim ve renk bölümünü, ardından Kendi fotoğrafınız seçeneğini seçin.",
+        "En fazla 12 MB boyutunda JPG, PNG veya WebP seçin. Ortadan kırparız, bu yüzden konu ortada olsun.",
+        "Yalnızca yayımlama hakkınız olan fotoğrafları kullanın. Telefonunuzun dosyaya kaydettiği yer ve zaman, saklanmadan önce kaldırılır."
+      ]
+    },
+    "receive-requests": {
+      "title": "Sayfadan talep alma",
+      "summary": "İletişim formunu açın. Business ve Agency için.",
+      "steps": [
+        "Düzenleyicide İletişim formu bölümünü açın ve ne sorulacağını seçin. Ad ve telefon veya e-posta her zaman sorulur.",
+        "Taleplerin gönderileceği adresi kontrol edin. Yeni bir adresi önce alıcısının onaylaması gerekir.",
+        "Telefonunuzdan bir deneme gönderin. Her talep e-posta ile gelir ve Talepler bölümünde kalır; orada yanıtlayabilir, tamamlandı olarak işaretleyebilir veya silebilirsiniz."
+      ]
+    },
+    "connect-crm": {
+      "title": "Talepleri CRM’inize gönderme",
+      "summary": "Her talebi Zapier veya Make ile iletin. Business ve Agency için.",
+      "steps": [
+        "Make veya Zapier içinde bir webhook oluşturup adresini kopyalayın. Zapier bunun için ücretli plan ister, Make’in ücretsiz planı vardır.",
+        "Hesabınızda Bağlantılar, Başka bir CRM bölümünü açın, adresi yapıştırıp kaydedin. Telefonda Bağlantılar, Talepler sayfasındadır.",
+        "Bir test talebi gönderin, ardından Make veya Zapier içinde sonraki adım olarak CRM’inizi seçin."
+      ]
+    },
+    "booking-link": {
+      "title": "Sayfaya randevu düğmesi ekleme",
+      "summary": "Calendly, Booksy veya başka bir randevu sayfasını açar. Business ve Agency için.",
+      "steps": [
+        "Kullandığınız hizmetten randevu sayfanızın herkese açık bağlantısını kopyalayın.",
+        "Düzenleyicide Randevu düğmesi bölümünü açın, bağlantıyı yapıştırın ve düğme yazısını girin.",
+        "Kaydedin, kodu tarayın ve düğmeye dokunun. Randevular bizde değil, kullandığınız hizmette oluşturulur ve saklanır."
+      ]
+    },
+    "page-after-plan": {
+      "title": "Plan bitince sayfaya ne olur",
+      "summary": "Sayfa kalır. Yalnızca form ve randevu gizlenir.",
+      "steps": [
+        "Basılı kod; ad, metin, iletişim düğmeleri ve çalışma saatleriyle sayfanızı açmaya devam eder. Bunları yine düzenleyebilirsiniz.",
+        "İletişim formu ve randevu düğmesi sayfadan kalkar, yeni talepler durur. Girdiğiniz hiçbir şey kaybolmaz.",
+        "Önceki talepler hesabınızda kalır. Bunları okuyabilir, indirebilir ve silebilirsiniz. Planı yeniden alınca her şey geri gelir."
+      ]
+    },
     "create-free": {
       title: "Ücretsiz QR kod oluşturma",
       summary: "Hesap açmadan ve ödeme yapmadan statik bir kod oluşturun.",

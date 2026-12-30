@@ -1,4 +1,40 @@
 const de = {
+  "/help/make-page": {
+    "title": "Eine Seite für Ihren Code erstellen",
+    "description": "Zeigen Sie Ihr Unternehmen nach dem Scan, ohne eigene Website."
+  },
+  "/help/page-photo": {
+    "title": "Eigenes Foto auf der Seite verwenden",
+    "description": "Ersetzen Sie die Zeichnung durch ein Bild Ihres Betriebs."
+  },
+  "/help/receive-requests": {
+    "title": "Anfragen über eine Seite erhalten",
+    "description": "Schalten Sie das Kontaktformular ein. Für Business und Agency."
+  },
+  "/help/connect-crm": {
+    "title": "Anfragen an Ihr CRM senden",
+    "description": "Leiten Sie jede Anfrage mit Zapier oder Make weiter. Für Business und Agency."
+  },
+  "/help/booking-link": {
+    "title": "Einen Buchungsbutton hinzufügen",
+    "description": "Öffnet Calendly, Booksy oder eine andere Buchungsseite. Für Business und Agency."
+  },
+  "/help/page-after-plan": {
+    "title": "Was mit einer Seite geschieht, wenn ein Tarif endet",
+    "description": "Die Seite bleibt. Nur Formular und Buchung werden ausgeblendet."
+  },
+  "/qr-code-landing-page": {
+    "title": "QR-Code mit eigener Landingpage, ohne Website",
+    "description": "QR-Code, der Ihre eigene Seite öffnet: Bild, Name, Anruf, Karte und Öffnungszeiten. Keine Website nötig. Einmalig {price}, jederzeit änderbar."
+  },
+  "/qr-code-contact-form": {
+    "title": "QR-Code, der ein Kontaktformular öffnet",
+    "description": "QR-Code auf Wagen, Schild oder Flyer, und Anfragen kommen per E-Mail. Name, Kontakt und Nachricht in einem kurzen Formular. In Business und Agency."
+  },
+  "/qr-code-for-appointments": {
+    "title": "QR-Code für Termine und Buchungen",
+    "description": "QR-Code für Tür, Karte oder Spiegel, der zu Ihrer Buchungsseite führt: Calendly, Booksy, Fresha und andere. Link später ändern, ohne neu zu drucken."
+  },
   "/dashboard/connections": {
     "title": "Verbindungen",
     "description": "Anfragen und Buchungen gehen an die Programme, die Sie schon nutzen."

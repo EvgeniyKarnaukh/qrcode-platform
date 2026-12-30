@@ -12,7 +12,7 @@ export interface LandingSection {
 
 export interface LandingContent {
   /** Generator kind the page opens with. */
-  kind: "website" | "wifi" | "contact" | "whatsapp" | "text" | "email" | "phone" | "sms" | "location" | "gs1";
+  kind: "website" | "wifi" | "contact" | "whatsapp" | "text" | "email" | "phone" | "sms" | "location" | "gs1" | "page";
   group: "type" | "use";
   /** Short name for links and breadcrumbs. */
   nav: string;
@@ -682,6 +682,120 @@ const en = {
           a: "At least 15 cm for scanning from the pavement. Use SVG so the sign maker can scale it without blur.",
         },
       ],
+    },
+    "qr-code-landing-page": {
+      "kind": "page",
+      "group": "use",
+      "nav": "Page for a QR code",
+      "title": "QR code landing page without a website",
+      "description": "Make a QR code that opens your own page: picture, name, call and map buttons, opening hours. No website needed. {price} once, and you can edit it any time.",
+      "h1": "A QR code with its own page",
+      "intro": "No website? Scan the code and people see who you are, whether you are open and how to reach you.",
+      "steps": [
+        "Choose a picture and a colour, or upload your own photo.",
+        "Add your name, a short text, contact buttons and opening hours.",
+        "Download the code, print it, and change the page whenever you like."
+      ],
+      "sections": [
+        {
+          "heading": "Made for the phone in someone’s hand",
+          "paragraphs": [
+            "The page shows at once whether you are open today. One tap calls you or opens the map. It has no ads, no cookies and nothing to install."
+          ]
+        },
+        {
+          "heading": "One payment, and the page stays",
+          "paragraphs": [
+            "The page comes with every permanent code for {price}. There is no monthly fee for it. Edit it as often as you like. The printed code stays the same."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Do I need a website?",
+          "a": "No. We host the page. If you get a website later, you can switch the same code to it."
+        },
+        {
+          "q": "Can people send me a message from the page?",
+          "a": "Call and email buttons are part of every page. A contact form comes with the Business and Agency plans."
+        }
+      ]
+    },
+    "qr-code-contact-form": {
+      "kind": "page",
+      "group": "use",
+      "nav": "Contact form",
+      "title": "QR code that opens a contact form",
+      "description": "Put a QR code on your van, sign or flyer and receive requests by email. Name, contact and message in one short form. Part of the Business and Agency plans.",
+      "h1": "A contact form behind your QR code",
+      "intro": "People scan, write what they need, and you get it by email while they still remember you.",
+      "steps": [
+        "Make a permanent code and choose A page we make for you.",
+        "With Business or Agency, turn on the contact form and choose what to ask.",
+        "Print the code and answer requests from your email or your account."
+      ],
+      "sections": [
+        {
+          "heading": "Short on purpose",
+          "paragraphs": [
+            "Name, phone or email, a message and, if you want, a preferred date. Every request is also kept in your account, so none gets lost in a full mailbox."
+          ]
+        },
+        {
+          "heading": "Into your CRM, if you use one",
+          "paragraphs": [
+            "Zapier or Make can pass each request on to the CRM you already use. You connect it yourself in your account."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "What happens if I end the plan?",
+          "a": "The code still opens your page. Only the form is hidden. Requests you already have stay in your account."
+        },
+        {
+          "q": "Who can see the requests?",
+          "a": "You and the people in your team who may edit. They belong to you, we only pass them on and store them. We delete them after 24 months at the latest."
+        }
+      ]
+    },
+    "qr-code-for-appointments": {
+      "kind": "page",
+      "group": "use",
+      "nav": "Appointments",
+      "title": "QR code for appointments and bookings",
+      "description": "A QR code for your door, card or mirror that leads to your booking page: Calendly, Booksy, Fresha and others. Change the link later without printing again.",
+      "h1": "QR codes for appointments",
+      "intro": "Your customers scan and book a time, also when you are closed or have your hands full.",
+      "steps": [
+        "Copy the link of your booking page.",
+        "Make a permanent code that opens it, or a page with a Book button in Business or Agency.",
+        "Print it for the door, the counter and your cards, and test it with your phone."
+      ],
+      "sections": [
+        {
+          "heading": "Change your booking service, keep the sign",
+          "paragraphs": [
+            "A permanent code can point to a new address at any time. Move from one booking service to another, and every printed code follows."
+          ]
+        },
+        {
+          "heading": "Where it works well",
+          "paragraphs": [
+            "On the door for people who come when you are closed, on the mirror or counter for the next visit, and on the card you hand out."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Which booking services work?",
+          "a": "Any that gives you a public https link, for example Calendly, Booksy, Fresha or a Google booking page."
+        },
+        {
+          "q": "I have no booking service. What can I do?",
+          "a": "Use a page with a call button, or the contact form with a preferred date in Business and Agency. You then confirm the time yourself."
+        }
+      ]
     },
   } satisfies Record<string, LandingContent>,
 };

@@ -28,6 +28,7 @@ const pl = {
     pack50Note: "{price} za kod, oszczędzasz {saving}%",
     comingSoon: "Jeszcze niedostępne",
     included: [
+      "Strona dla Twojego kodu, bez własnej witryny",
       "Zmiana linku po wydruku w każdej chwili",
       "Pobieranie PNG, SVG i PDF",
       "Nigdy żadnych opłat miesięcznych",
@@ -50,6 +51,9 @@ const pl = {
     talkToUs: "Porozmawiaj z nami",
     creditsNote: "Kredyty dodajemy po opłaceniu faktury. Przy płatności rocznej dostajesz kredyty na cały rok od razu. Niewykorzystane kredyty nigdy nie wygasają. Faktura na zero euro nie dodaje kredytów.",
     features: {
+      "page_form": "Formularz kontaktowy na stronach, z listą zgłoszeń",
+      "page_booking": "Przycisk do Twojej strony rezerwacji",
+      "connections": "Zgłoszenia do Twojego CRM przez Zapier lub Make",
       included: {
         one: "Co miesiąc {count} nowy stały kod, twój na zawsze",
         few: "Co miesiąc {count} nowe stałe kody, twoje na zawsze",

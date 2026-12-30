@@ -20,6 +20,60 @@ const copy = {
   "faq": "Frequently asked questions",
   "support": "Contact support",
   "articles": {
+    "make-page": {
+      "title": "Make a page for your code",
+      "summary": "Show your business after a scan, without a website of your own.",
+      "steps": [
+        "When you make a permanent code, choose A page we make for you. Add the name, a short text and a picture, then pay or use a credit.",
+        "Open the code in My codes and choose Edit. Turn on the parts you need, such as the main button, contact details and opening hours.",
+        "Save and scan the code. You can change the page at any time, and the printed code stays the same."
+      ]
+    },
+    "page-photo": {
+      "title": "Use your own photo on a page",
+      "summary": "Replace the drawing with a picture of your place or work.",
+      "steps": [
+        "Open the page in the editor and choose Picture and colour, then Your own photo.",
+        "Pick a JPG, PNG or WebP of up to 12 MB. We cut it to the middle, so keep the subject in the centre.",
+        "Use only photos you may publish. The place and time saved in the file by your phone are removed before we store it."
+      ]
+    },
+    "receive-requests": {
+      "title": "Receive requests from a page",
+      "summary": "Turn on the contact form. For Business and Agency.",
+      "steps": [
+        "In the page editor turn on Contact form and choose what to ask. Name and phone or email are always asked.",
+        "Check the address under Send requests to. If it is a new address, the person there must first confirm it.",
+        "Send yourself a test from your phone. Every request arrives by email and stays in Requests, where you can answer, mark it as done or delete it."
+      ]
+    },
+    "connect-crm": {
+      "title": "Send requests to your CRM",
+      "summary": "Use Zapier or Make to pass each request on. For Business and Agency.",
+      "steps": [
+        "Create a webhook in Make or Zapier and copy its address. Zapier asks for a paid plan for this, Make has a free one.",
+        "In your account open Connections, Any other CRM, paste the address and save. On a phone you find Connections on the Requests page.",
+        "Send a test request, then choose your CRM as the next step in Make or Zapier."
+      ]
+    },
+    "booking-link": {
+      "title": "Add a Book button to a page",
+      "summary": "Open Calendly, Booksy or another booking page. For Business and Agency.",
+      "steps": [
+        "Copy the public link of your booking page from the service you use.",
+        "In the page editor turn on Book button, paste the link and choose the words on the button.",
+        "Save, scan the code and tap the button. Bookings are made and kept in your booking service, not with us."
+      ]
+    },
+    "page-after-plan": {
+      "title": "What happens to a page when a plan ends",
+      "summary": "The page stays. Only the form and booking are hidden.",
+      "steps": [
+        "The printed code keeps opening your page, with name, text, contact buttons and opening hours. You can still edit them.",
+        "Contact form and Book button disappear from the page, and new requests stop. Nothing you typed in is lost.",
+        "Earlier requests stay in your account. You can read, download and delete them. Take the plan again and everything is back."
+      ]
+    },
     "create-free": {
       "title": "Create a free QR code",
       "summary": "Make a static code with no account or payment.",

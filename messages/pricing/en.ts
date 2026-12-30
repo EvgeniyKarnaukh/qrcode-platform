@@ -29,6 +29,7 @@ const en = {
     pack50Note: "{price} per code, save {saving}%",
     comingSoon: "Not available yet",
     included: [
+      "A page for your code, no website needed",
       "Edit the link any time after printing",
       "Download PNG, SVG and PDF",
       "No monthly fee, ever",
@@ -51,6 +52,9 @@ const en = {
     talkToUs: "Talk to us",
     creditsNote: "Credits are added when an invoice is paid. With yearly billing, the full year’s credits arrive at once. Unused credits never expire. A zero-value invoice adds no credits.",
     features: {
+      "page_form": "Contact form on your pages, with a list of requests",
+      "page_booking": "Book button for your booking page",
+      "connections": "Requests sent to your CRM through Zapier or Make",
       "included": {
         "one": "{count} new permanent code every month, yours to keep",
         "other": "{count} new permanent codes every month, yours to keep"

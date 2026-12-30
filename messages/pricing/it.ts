@@ -28,6 +28,7 @@ const it = {
     pack50Note: "{price} per codice, risparmi il {saving}%",
     comingSoon: "Non ancora disponibile",
     included: [
+      "Una pagina per il tuo codice, senza bisogno di un sito",
       "Modifica il link in qualsiasi momento dopo la stampa",
       "Scarica PNG, SVG e PDF",
       "Nessun costo mensile, mai",
@@ -50,6 +51,9 @@ const it = {
     talkToUs: "Parliamone",
     creditsNote: "I crediti vengono aggiunti quando una fattura è pagata. Con la fatturazione annuale i crediti di tutto l’anno arrivano subito. I crediti non usati non scadono mai. Una fattura a importo zero non aggiunge crediti.",
     features: {
+      "page_form": "Modulo di contatto sulle tue pagine, con elenco delle richieste",
+      "page_booking": "Pulsante per la tua pagina di prenotazione",
+      "connections": "Richieste inviate al tuo CRM tramite Zapier o Make",
       included: {
         one: "{count} nuovo codice permanente ogni mese, che resta tuo",
         other: "{count} nuovi codici permanenti ogni mese, che restano tuoi",
