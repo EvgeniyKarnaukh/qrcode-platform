@@ -1,8 +1,9 @@
 "use client";
 import {useEffect,useState,useTransition,type ReactNode} from "react";
-import {ART,COLORS,DAYS,type PageContent,type Hours,type Span,type Day,type PageIssues,type FormSettings,emailAddress} from "@/modules/pages";
+import {ART,COLORS,DAYS,type PageContent,type Hours,type Span,type Day,type PageIssues,type FormSettings,type BookingSettings,parseBooking,emailAddress} from "@/modules/pages";
 import {pageImageDimensions,pageImageLimit,stripCanvasImageMetadata,inspectPageImage} from "@/modules/files";
 import {format,formatParts,plural,type Locale} from "@/modules/i18n";
+import type {ConnectionsMessages} from "@/messages/connections";
 import type {PageEditorMessages} from "@/messages/page-editor";
 import type {PageMessages} from "@/messages/page";
 import {ArtPicker,PagePreview,PageIcon} from "@/app/_components/account/page-preview";
@@ -10,7 +11,7 @@ import {Sheet} from "@/app/_components/account/sheet";
 import {Icon} from "@/app/_components/icon";
 import {accountField,accountHeading,accountPrimary,accountQuiet,accountSheetHeading} from "@/app/_components/chrome-classes";
 import {savePage} from "../page-actions";
-type Row="look"|"text"|"button"|"contact"|"hours"|"note"|"form";
+type Row="look"|"text"|"button"|"contact"|"hours"|"note"|"form"|"book";
 const baseRows:Row[]=["look","text","button","contact","hours","note"];
 const defaults=()=>Object.fromEntries(DAYS.map(d=>[d,[]])) as unknown as Hours["days"];
 const span={from:"09:00",to:"17:00"};
@@ -48,11 +49,14 @@ async function convertPicture(file:File,kind:"cover"|"logo"){
     throw new Error("photoSize");
   }finally{URL.revokeObjectURL(url);}
 }
-export function PageEditor({id,slug,initial,locale,origin,link,t,m,unsafe,back,backText,branded,forms,initialForm,pricing}:{id:string;slug:string;initial:{content:PageContent;version:string|null};locale:Locale;origin:string;link:string;t:PageEditorMessages;m:PageMessages;unsafe:string;back:string;backText:string;branded:boolean;forms:boolean;initialForm:{settings:FormSettings;confirmed:boolean}|null;pricing:string}){
+export function PageEditor({id,slug,initial,locale,origin,link,t,m,unsafe,back,backText,branded,forms,initialForm,pricing,bookingEnabled,initialBooking,conn}:{id:string;slug:string;initial:{content:PageContent;version:string|null};locale:Locale;origin:string;link:string;t:PageEditorMessages;m:PageMessages;unsafe:string;back:string;backText:string;branded:boolean;forms:boolean;initialForm:{settings:FormSettings;confirmed:boolean}|null;pricing:string;bookingEnabled:boolean;initialBooking:BookingSettings|null;conn:ConnectionsMessages}){
   const [form,setForm]=useState(initialForm?.settings);
   const [savedForm,setSavedForm]=useState(JSON.stringify(initialForm?.settings));
   const [pendingEmail,setPendingEmail]=useState("");
-  const rows:Row[]=forms?[...baseRows.slice(0,4),"form",...baseRows.slice(4)]:baseRows;
+  const [book,setBook]=useState<BookingSettings|undefined>(bookingEnabled?(initialBooking??{enabled:false,label:conn.book.label,url:""}):undefined);
+  const [savedBook,setSavedBook]=useState(JSON.stringify(book));
+  const rows:Row[]=forms?[...baseRows.slice(0,4),"form",...baseRows.slice(4)]:baseRows.slice();
+  if(bookingEnabled)rows.splice(rows.indexOf("hours"),0,"book");
   const [content,setContent]=useState(initial.content);
   const [saved,setSaved]=useState(JSON.stringify(initial.content));
   const [version,setVersion]=useState(initial.version);
@@ -62,7 +66,7 @@ export function PageEditor({id,slug,initial,locale,origin,link,t,m,unsafe,back,b
   const [busy,start]=useTransition();
   const [uploading,setUploading]=useState(false);
   const [leave,setLeave]=useState<string|null>(null);
-  const dirty=JSON.stringify(content)!==saved||JSON.stringify(form)!==savedForm;
+  const dirty=JSON.stringify(content)!==saved||JSON.stringify(form)!==savedForm||JSON.stringify(book)!==savedBook;
   const update=(patch:Partial<PageContent>)=>{setContent(c=>({...c,...patch}));setStatus("");};
   useEffect(()=>{
     if(!dirty)return;
@@ -83,10 +87,11 @@ export function PageEditor({id,slug,initial,locale,origin,link,t,m,unsafe,back,b
   };
   const save=()=>{setError("");start(async()=>{
     if(form&&!emailAddress(form.sendTo.trim())){setSheet("form");setError(t.error.email);return;}
-    const result=await savePage(id,version,content,form);
-    if("version" in result){setVersion(result.version);setSaved(JSON.stringify(content));setSavedForm(JSON.stringify(form));if(result.confirmation&&form)setPendingEmail(form.sendTo);setStatus(t.saved);setSheet(null);}
+    if(book&&!parseBooking(book)){setSheet("book");setError(conn.error.address);return;}
+    const result=await savePage(id,version,content,form,book);
+    if("version" in result){setVersion(result.version);setSaved(JSON.stringify(content));setSavedForm(JSON.stringify(form));setSavedBook(JSON.stringify(book));if(result.confirmation&&form)setPendingEmail(form.sendTo);setStatus(t.saved);setSheet(null);}
     else if(result.error==="invalid")setError(showError(result.issues));
-    else if(result.error==="unsafe"){setSheet("button");setError(unsafe);}
+    else if(result.error==="unsafe"){setSheet(result.issues?.show?"book":"button");setError(unsafe);}
     else setError(t.error[result.error]);
   });};
   async function upload(file:File|undefined,kind:"cover"|"logo"){
@@ -110,9 +115,9 @@ export function PageEditor({id,slug,initial,locale,origin,link,t,m,unsafe,back,b
     text:content.name||t.row.empty,button:content.show.button===false?t.row.off:content.button?.label||t.row.empty,
     contact:content.show.contact?([content.phone,content.email,content.address].some(Boolean)?plural(locale,[content.phone,content.email,content.address].filter(Boolean).length,t.row.buttons):t.row.empty):t.row.off,
     hours:content.show.hours?DAYS.filter(d=>hours.days[d].length).map(d=>dayName(DAYS.indexOf(d))).join(", ")||t.row.empty:t.row.off,
-    note:content.note||t.row.empty,form:form?.enabled?plural(locale,2+Number(form.message)+Number(form.date),t.row.fields):t.row.off
+    book:book?.enabled?book.label:t.row.off,note:content.note||t.row.empty,form:form?.enabled?plural(locale,2+Number(form.message)+Number(form.date),t.row.fields):t.row.off
   };
-  const preview=<PagePreview content={content} t={t} m={m} locale={locale} origin={origin} slug={slug} branded={branded} form={form?.enabled?{message:form.message,date:form.date,stamp:""}:null}/>;
+  const preview=<PagePreview content={content} t={t} m={m} locale={locale} origin={origin} slug={slug} branded={branded} booking={parseBooking(book)} form={form?.enabled?{message:form.message,date:form.date,stamp:""}:null}/>;
   const open=(row:Row|"preview")=>{setError("");setSheet(row);};
   const fields:Record<Row,ReactNode>={
     look:<><ArtPicker t={t} value={content.cover} onChange={id=>update({cover:{kind:"art",id},color:ART[id].color})}/>
@@ -128,17 +133,18 @@ export function PageEditor({id,slug,initial,locale,origin,link,t,m,unsafe,back,b
         {hours.days[day].map((s,j)=><div key={j} className="grid grid-cols-2 gap-2">{(["from","to"] as const).map(f=><label key={f} className="min-w-0 text-sm">{t.hours[f]}<input data-testid={`page-hours-${day}-${j}-${f}`} className="block h-11 w-full min-w-0 rounded border border-line px-1" type="time" value={s[f]} onChange={e=>changeHours(day,hours.days[day].map((v,k)=>k===j?{...v,[f]:e.target.value}:v))}/></label>)}</div>)}
         {!!hours.days[day].length&&<div className="flex flex-wrap gap-2"><button type="button" className="min-h-11 text-sm text-evergreen-deep" onClick={()=>changeHours(day,hours.days[day].length===2?hours.days[day].slice(0,1):[...hours.days[day],{from:"18:00",to:"20:00"}])}>{hours.days[day].length===2?t.look.remove:t.hours.addBreak}</button><button type="button" className="min-h-11 text-sm text-evergreen-deep" onClick={()=>update({hours:{...hours,days:Object.fromEntries(DAYS.map(d=>[d,hours.days[day]])) as Hours["days"]}})}>{t.hours.copyToAll}</button></div>}</fieldset>)}</>,
     form:form?<><div className="flex items-center justify-between"><span>{t.row.form}</span><Toggle id="page-form-enabled" label={t.row.form} value={form.enabled} onChange={()=>setForm({...form,enabled:!form.enabled})}/></div><p>{t.form.name} · {t.form.always}</p><p>{t.form.contact} · {t.form.always}</p><div className="flex items-center justify-between"><span>{t.form.message}</span><Toggle id="page-form-message" label={t.form.message} value={form.message} onChange={()=>setForm({...form,message:!form.message})}/></div><div className="flex items-center justify-between"><span>{t.form.date}</span><Toggle id="page-form-date" label={t.form.date} value={form.date} onChange={()=>setForm({...form,date:!form.date})}/></div><Field id="page-form-email" label={t.form.sendTo} value={form.sendTo} type="email" max={254} onChange={sendTo=>setForm({...form,sendTo})}/>{pendingEmail&&<p>{format(t.form.confirm,{email:pendingEmail})}</p>}</>:<a href={pricing} className={accountQuiet}>{t.inPlans}</a>,
+    book:book?<><Field id="page-book-label" label={t.field.label} max={30} value={book.label} onChange={label=>setBook({...book,label})}/><Field id="page-book-url" label={conn.book.link} type="url" value={book.url} onChange={url=>setBook({...book,url})}/><p className="text-sm text-muted">{conn.book.otherHint}</p></>:null,
     note:<Field id="page-note" label={t.field.note} value={content.note} max={600} multiline onChange={note=>update({note})}/>
   };
   return <main className="mx-auto w-full max-w-[1000px] px-4 pb-28 pt-5 sm:px-8" data-testid="page-editor">
     <a href={back} className="mb-3 hidden min-h-11 items-center gap-1 text-muted sm:inline-flex"><Icon name="chevron-left"/>{backText}</a>
     <div className="mb-5 flex flex-wrap items-center justify-between gap-3"><h1 className={accountHeading}>{t.title}</h1><button type="button" onClick={save} disabled={busy||uploading} data-testid="page-save-desktop" className={`${accountPrimary} hidden min-[860px]:inline-flex`}>{t.save}</button></div>
     <p className="mb-6 flex items-center gap-2 text-evergreen-deep [overflow-wrap:anywhere]"><Icon name="check"/><span>{formatParts(t.liveAt,{url:<a key="url" href={link} target="_blank" rel="noopener" className="underline">{link}</a>})}</span></p>
-    <div className="grid gap-8 min-[860px]:grid-cols-[minmax(0,1fr)_340px]"><div inert={busy} className="divide-y divide-line border-y border-line">{rows.map(row=><div key={row} className="flex min-h-[76px] items-center gap-2"><button type="button" data-testid={`page-row-${row}`} className="flex min-w-0 flex-1 items-center gap-3 py-3 text-left" onClick={()=>open(row)}><PageIcon name={row==="form"?"contact":row}/><span className="min-w-0 flex-1"><strong className="block font-semibold">{t.row[row]}</strong><span className="block truncate text-sm text-muted">{summary[row]}</span></span><Icon name="chevron-right" className="text-muted"/></button>
-      {(["button","contact","hours"] as const).some(v=>v===row)&&<Toggle id={`page-toggle-${row}`} value={content.show[row as "button"|"contact"|"hours"]!==false} label={t.row[row]} onChange={()=>update({show:{...content.show,[row]:content.show[row as "button"|"contact"|"hours"]===false}})}/>}</div>)}</div><div className="hidden min-[860px]:block">{preview}</div></div>
+    <div className="grid gap-8 min-[860px]:grid-cols-[minmax(0,1fr)_340px]"><div inert={busy} className="divide-y divide-line border-y border-line">{rows.map(row=><div key={row} className="flex min-h-[76px] items-center gap-2"><button type="button" data-testid={`page-row-${row}`} className="flex min-w-0 flex-1 items-center gap-3 py-3 text-left" onClick={()=>open(row)}><PageIcon name={row==="form"?"contact":row==="book"?"hours":row}/><span className="min-w-0 flex-1"><strong className="block font-semibold">{t.row[row]}</strong><span className="block truncate text-sm text-muted">{summary[row]}</span></span><Icon name="chevron-right" className="text-muted"/></button>
+      {row==="book"&&book&&<Toggle id="page-toggle-book" value={book.enabled} label={t.row.book} onChange={()=>setBook({...book,enabled:!book.enabled})}/>}{(["button","contact","hours"] as const).some(v=>v===row)&&<Toggle id={`page-toggle-${row}`} value={content.show[row as "button"|"contact"|"hours"]!==false} label={t.row[row]} onChange={()=>update({show:{...content.show,[row]:content.show[row as "button"|"contact"|"hours"]===false}})}/>}</div>)}</div><div className="hidden min-[860px]:block">{preview}</div></div>
     <p role="status" data-testid="page-save-status" className="mt-4 text-evergreen-deep">{status}</p>{pendingEmail&&<p className="text-muted">{format(t.form.confirm,{email:pendingEmail})}</p>}{error&&!sheet&&<p role="alert" data-testid="page-save-error" className="text-alert">{error}</p>}
     <div className="fixed inset-x-0 bottom-0 z-10 flex gap-2 border-t border-line bg-white px-4 pt-3 pb-[calc(12px+env(safe-area-inset-bottom))] min-[860px]:hidden"><button type="button" data-testid="page-view" className={accountQuiet} onClick={()=>open("preview")}><PageIcon name="view"/>{t.view}</button><button type="button" data-testid="page-save-mobile" disabled={busy||uploading} className={`${accountPrimary} flex-1`} onClick={save}>{t.save}</button></div>
     {sheet&&<Sheet open fullScreen={sheet==="preview"} onClose={()=>setSheet(null)} busy={uploading} label={sheet==="preview"?t.view:t.row[sheet]} testId={`page-sheet-${sheet}`}><h2 className={accountSheetHeading}>{sheet==="preview"?t.view:t.row[sheet]}</h2>{sheet==="preview"?preview:fields[sheet]}{error&&<p role="alert" data-testid="page-field-error" className="text-alert">{error}</p>}<button type="button" data-testid="page-sheet-done" className={accountPrimary} disabled={uploading} onClick={()=>setSheet(null)}>{t.done}</button></Sheet>}
-    {leave&&<Sheet open label={t.leave.title} onClose={()=>setLeave(null)} testId="page-leave"><h2 className={accountSheetHeading}>{t.leave.title}</h2><button type="button" className={accountPrimary} onClick={()=>setLeave(null)}>{t.leave.stay}</button><button type="button" className={accountQuiet} onClick={()=>{setSaved(JSON.stringify(content));setSavedForm(JSON.stringify(form));setTimeout(()=>location.assign(leave),0);}}>{t.leave.go}</button></Sheet>}
+    {leave&&<Sheet open label={t.leave.title} onClose={()=>setLeave(null)} testId="page-leave"><h2 className={accountSheetHeading}>{t.leave.title}</h2><button type="button" className={accountPrimary} onClick={()=>setLeave(null)}>{t.leave.stay}</button><button type="button" className={accountQuiet} onClick={()=>{setSaved(JSON.stringify(content));setSavedForm(JSON.stringify(form));setSavedBook(JSON.stringify(book));setTimeout(()=>location.assign(leave),0);}}>{t.leave.go}</button></Sheet>}
   </main>;
 }

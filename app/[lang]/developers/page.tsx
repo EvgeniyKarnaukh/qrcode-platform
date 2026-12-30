@@ -3,6 +3,8 @@ import Link from "next/link";
 import { DEFAULT_PLANS } from "@/modules/entitlements";
 import { format, formatNumber } from "@/modules/i18n";
 import { getHref, getLocale, getMessages } from "@/modules/i18n/server";
+import connectionCopy from "@/messages/connections";
+import {requestEvent} from "@/modules/connections";
 import messages from "@/messages/api";
 import { buttonPrimary, SiteFooter, SiteHeader } from "@/app/_components/site-chrome";
 import { pageHeading } from "@/app/_components/chrome-classes";
@@ -34,7 +36,7 @@ function Code({ children, copy, copied, language = "cURL" }: { children: string;
 }
 
 export default async function DevelopersPage() {
-  const [{ docs: t, dashboard }, locale, to] = await Promise.all([getMessages(messages), getLocale(), getHref()]);
+  const [{ docs: t, dashboard }, locale, to, connections] = await Promise.all([getMessages(messages), getLocale(), getHref(), getMessages(connectionCopy)]);
   const section = "flex min-w-0 scroll-mt-5 flex-col gap-3";
   const h2 = "font-display text-[26px] font-semibold";
   const sections = [
@@ -94,6 +96,9 @@ export default async function DevelopersPage() {
               <p>{t.webhooksText}</p>
               <h3 className="font-semibold">{t.verifyTitle}</h3>
               <Code {...labels} language="Node.js">{SAMPLES.verify}</Code>
+              <h3 className="font-semibold">{connections.title}: <code>request.created</code></h3>
+              <p>{connections.hook.hint}. {connections.inPlans}</p>
+              <Code {...labels} language="HTTP">{'Idempotency-Key: 00000000-0000-4000-8000-000000000001\n\n'+JSON.stringify(requestEvent({id:"00000000-0000-4000-8000-000000000001",created_at:"2026-12-30T00:00:00Z",page_name:"Example",code_name:"Example",slug:"EXAMPLE",name:"Example",contact:"visitor@example.com",contact_kind:"email",message:"Hello",preferred_date:null}),null,2)}</Code>
             </section>
             <section id="promise" className={section}>
               <h2 className={h2}>{t.promiseTitle}</h2>

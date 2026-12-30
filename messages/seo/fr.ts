@@ -1,4 +1,8 @@
 const fr = {
+  "/dashboard/connections": {
+    "title": "Connexions",
+    "description": "Les demandes et réservations arrivent dans les outils que vous utilisez déjà."
+  },
   "/dashboard/requests": {
     "title": "Demandes",
     "description": "Aucune demande pour l’instant. Activez le formulaire de contact sur l’une de vos pages."

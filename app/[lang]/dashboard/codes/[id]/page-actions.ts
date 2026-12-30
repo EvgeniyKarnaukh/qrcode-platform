@@ -2,10 +2,11 @@
 import {getCurrentUser} from "@/modules/auth/server";
 import {getAccountContext,hasPermission} from "@/modules/workspaces/server";
 import {getCodeById,switchOwnedCodeToPage} from "@/modules/codes/server";
-import {parsePage,validatePage,type PageContent,type PageIssues,parseForm,type FormSettings} from "@/modules/pages";
-import {saveOwnedPage,savePageAndForm,pageFormsEnabled,prepareConfirmation,sendFormConfirmation} from "@/modules/pages/server";
+import {parsePage,validatePage,type PageContent,type PageIssues,parseForm,type FormSettings,parseBooking,type BookingSettings} from "@/modules/pages";
+import {saveOwnedPage,savePageAndForm,pageFormsEnabled,prepareConfirmation,sendFormConfirmation,savePageAndBooking} from "@/modules/pages/server";
 import {getEntitlements} from "@/modules/entitlements/server";
 import {can} from "@/modules/entitlements";
+import {connectionsEnabled} from "@/modules/connections/server";
 import {screenDestination} from "@/modules/safety/server";
 import {revalidatePath} from "next/cache";
 
@@ -25,7 +26,7 @@ export async function makePage(codeId:string){
   return result;
 }
 export type PageSaveResult={version:string;confirmation?:boolean}|{error:"failed"|"changedElsewhere"|"unsafe"|"invalid";issues?:PageIssues};
-export async function savePage(codeId:string,version:string|null,content:PageContent,form?:FormSettings):Promise<PageSaveResult>{
+export async function savePage(codeId:string,version:string|null,content:PageContent,form?:FormSettings,booking?:BookingSettings):Promise<PageSaveResult>{
   try{
     const account=await editorAccount();
     if(!account)return {error:"failed"};
@@ -37,7 +38,10 @@ export async function savePage(codeId:string,version:string|null,content:PageCon
     if(parsed.button&&!(await screenDestination(parsed.button.url,"edit",codeId)).allowed)return {error:"unsafe",issues:{button:"invalid"}};
     const settings=form===undefined?null:parseForm(form);
     if(form!==undefined&&(!settings||!pageFormsEnabled()||!can(await getEntitlements(account.accountId),"page_form")))return {error:"failed"};
-    const result=settings?await savePageAndForm(account.accountId,account.userId,codeId,version,parsed,settings):await saveOwnedPage(account.accountId,account.userId,codeId,version,parsed);
+    const book=booking===undefined?null:parseBooking(booking);
+    if(booking!==undefined&&(!book||!connectionsEnabled()||!can(await getEntitlements(account.accountId),"page_booking")))return {error:"invalid",issues:{show:"invalid"}};
+    if(book?.url&&!(await screenDestination(book.url,"edit",codeId)).allowed)return {error:"unsafe",issues:{show:"invalid"}};
+    const result=book?await savePageAndBooking(account.accountId,account.userId,codeId,version,parsed,settings,book):settings?await savePageAndForm(account.accountId,account.userId,codeId,version,parsed,settings):await saveOwnedPage(account.accountId,account.userId,codeId,version,parsed);
     if(result==="conflict")return {error:"changedElsewhere"};
     if(result==="image")return {error:"invalid",issues:{cover:"invalid"}};
     if(!result||result==="denied")return {error:"failed"};

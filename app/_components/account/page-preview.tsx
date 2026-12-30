@@ -1,10 +1,10 @@
 "use client";
 import {useEffect,useRef,useState} from "react";
-import {ART,renderPage,type PageContent,type ArtId,type RenderForm} from "@/modules/pages";
+import {ART,renderPage,type PageContent,type ArtId,type BookingSettings,type RenderForm} from "@/modules/pages";
 import type {PageEditorMessages} from "@/messages/page-editor";
 import type {PageMessages} from "@/messages/page";
 import {format,type Locale} from "@/modules/i18n";
-export function PagePreview({content,t,m,locale,origin,slug="",branded=true,form}:{content:PageContent;t:PageEditorMessages;m:PageMessages;locale:Locale;origin:string;slug?:string;branded?:boolean;form?:RenderForm|null}){
+export function PagePreview({content,t,m,locale,origin,slug="",branded=true,form,booking}:{content:PageContent;t:PageEditorMessages;m:PageMessages;locale:Locale;origin:string;slug?:string;branded?:boolean;form?:RenderForm|null;booking?:BookingSettings|null}){
   const box=useRef<HTMLDivElement>(null);
   const [width,setWidth]=useState(300);
   const [now,setNow]=useState(()=>new Date(0));
@@ -16,8 +16,8 @@ export function PagePreview({content,t,m,locale,origin,slug="",branded=true,form
     const timer=setInterval(()=>setNow(new Date()),30_000);
     return ()=>{observer.disconnect();clearTimeout(initial);clearInterval(timer);};
   },[]);
-  const html=renderPage({content,messages:m,lang:locale,slug,now,origin,branded,form}).html;
-  const height=Math.max(680,330+(form?420:0)+Math.ceil(content.text.length/35)*24+Math.ceil(content.note.length/35)*24+(content.button?68:0)+(content.show.contact?120:0)+(content.hours&&content.show.hours?240:0));
+  const html=renderPage({content,messages:m,lang:locale,slug,now,origin,branded,form,booking}).html;
+  const height=Math.max(680,330+(form?420:0)+Math.ceil(content.text.length/35)*24+Math.ceil(content.note.length/35)*24+(content.button?68:0)+(booking?.enabled?68:0)+(content.show.contact?120:0)+(content.hours&&content.show.hours?240:0));
   return <div ref={box} className="mx-auto w-full max-w-[390px] overflow-x-hidden overflow-y-auto rounded-[24px] border-[6px] border-ink bg-white" style={{height:Math.ceil(width/390*680)+12}}>
     <div style={{height:Math.ceil(height*width/390)}}><iframe data-testid="page-preview" title={format(t.preview,{name:content.name})} sandbox="" srcDoc={html} tabIndex={-1} className="origin-top-left border-0 pointer-events-none" style={{width:390,height,transform:`scale(${width/390})`}} /></div>
   </div>;

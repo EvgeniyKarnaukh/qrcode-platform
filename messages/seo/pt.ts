@@ -1,4 +1,8 @@
 const pt = {
+  "/dashboard/connections": {
+    "title": "Ligações",
+    "description": "Os pedidos e as marcações chegam às ferramentas que já usa."
+  },
   "/dashboard/requests": {
     "title": "Pedidos",
     "description": "Ainda não há pedidos. Ative o formulário de contacto numa das suas páginas."

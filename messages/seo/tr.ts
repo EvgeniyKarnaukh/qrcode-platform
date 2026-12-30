@@ -1,4 +1,8 @@
 const tr = {
+  "/dashboard/connections": {
+    "title": "Bağlantılar",
+    "description": "Talepler ve randevular zaten kullandığınız araçlara gider."
+  },
   "/dashboard/requests": {
     "title": "Talepler",
     "description": "Henüz talep yok. Sayfalarınızdan birinde iletişim formunu açın."

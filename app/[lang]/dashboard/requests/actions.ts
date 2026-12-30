@@ -17,3 +17,11 @@ export async function updateRequest(id:string,status:"open"|"done"|"delete",list
  revalidatePath("/[lang]/dashboard/requests/[id]","page");
  redirect(list);
 }
+
+export async function resendRequest(id:string){
+ const user=await getCurrentUser();if(!user)return;
+ const account=await getAccountContext(user.id,user.email);
+ if(!hasPermission(account,"requests.manage")||!isLabelId(id))return;
+ await (await import("@/modules/connections/server")).resendConnections(account,id);
+ revalidatePath("/[lang]/dashboard/requests/[id]","page");
+}
