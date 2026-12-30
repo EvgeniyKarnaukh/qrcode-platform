@@ -11,7 +11,7 @@ export function generateMetadata() {
 export default async function RefundPolicyPage() {
   const to = await getHref();
   return (
-    <LegalPage title="Refund policy" updated={formatLegalDate(site.termsVersion)}>
+    <LegalPage title="Refund policy" updated={formatLegalDate(site.refundPolicyVersion)}>
       <SeoJsonLd path="/refund-policy" />
       <p>
         <strong>

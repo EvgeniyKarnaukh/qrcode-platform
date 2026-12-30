@@ -17,4 +17,6 @@ export const site = {
   termsVersion: "2026-12-30",
   /** Date of the privacy policy, which can change without the terms. */
   privacyVersion: "2026-12-30",
+  /** Date of the refund policy, independent of changes to the terms. */
+  refundPolicyVersion: "2026-12-27",
 };

@@ -136,7 +136,12 @@ test("Help: responsive groups, keyboard, search states, article and fragment", a
   await expect(page.getByTestId("help-article-title")).toHaveText(t.articles["edit-destination"].title);
   await expect(page.getByTestId("help-steps")).toBeVisible();
   await expect(page.getByTestId("help-tool-link")).toHaveAttribute("href", "/dashboard");
-  await expect(page.getByTestId("help-related-link")).toHaveCount(4);
+  // Getting started now includes make-page and page-photo alongside the original five guides.
+  const related = page.getByTestId("help-related-link");
+  await expect(related).toHaveCount(6);
+  expect(await related.evaluateAll(links => links.map(link => link.getAttribute("href")))).toEqual([
+    "/help/create-free", "/help/create-permanent", "/help/sign-in", "/help/edit-content", "/help/make-page", "/help/page-photo",
+  ]);
   await expect(page.getByTestId("help-write")).toHaveAttribute("href", "/support");
   await captureC27(page, "help-article");
   await page.getByTestId("help-back").click();

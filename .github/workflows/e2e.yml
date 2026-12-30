@@ -28,6 +28,10 @@ jobs:
       NEXT_PUBLIC_GOOGLE_ADS_PURCHASE_LABEL: E2E
       # Read while building too (/pricing is prerendered), so the build and the server must agree.
       CUSTOM_DOMAINS_TARGET: customers.ltqr.net
+      # Hosted-page pricing is prerendered too. Match the fake values in playwright.config.ts.
+      PAGE_FORMS: "on"
+      RESEND_API_KEY: re_e2e_fake
+      CONNECTIONS_KEY: KioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKio=
       # The payment pages are prerendered too: with it they show the review question (ADR 0017).
       TRUSTPILOT_AFS_EMAIL: trustpilot-afs@example.com
     steps:
