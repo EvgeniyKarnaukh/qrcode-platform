@@ -654,6 +654,120 @@ const it = {
         },
       ],
     },
+    "qr-code-landing-page": {
+      "kind": "page",
+      "group": "use",
+      "nav": "Pagina per codice QR",
+      "title": "Codice QR con pagina propria, senza sito",
+      "description": "Un codice QR che apre la tua pagina: immagine, nome, chiamata, mappa e orari. Nessun sito necessario. {price} una volta sola, modificabile sempre.",
+      "h1": "Un codice QR con la sua pagina",
+      "intro": "Niente sito? Con una scansione si vede chi sei, se sei aperto e come contattarti.",
+      "steps": [
+        "Scegli immagine e colore, oppure carica una tua foto.",
+        "Aggiungi nome, testo breve, pulsanti di contatto e orari.",
+        "Scarica il codice, stampalo e cambia la pagina quando vuoi."
+      ],
+      "sections": [
+        {
+          "heading": "Fatta per il telefono in mano",
+          "paragraphs": [
+            "La pagina mostra subito se oggi sei aperto. Un tocco per chiamare o aprire la mappa. Niente pubblicità, niente cookie, nulla da installare."
+          ]
+        },
+        {
+          "heading": "Un solo pagamento e la pagina resta",
+          "paragraphs": [
+            "La pagina è inclusa in ogni codice permanente da {price}. Nessun canone mensile. Modificala quanto vuoi: il codice stampato resta uguale."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Mi serve un sito web?",
+          "a": "No. La pagina la ospitiamo noi. Se in futuro avrai un sito, potrai collegare lo stesso codice."
+        },
+        {
+          "q": "Le persone possono scrivermi dalla pagina?",
+          "a": "I pulsanti per chiamare e scrivere sono in ogni pagina. Il modulo di contatto è nei piani Business e Agency."
+        }
+      ]
+    },
+    "qr-code-contact-form": {
+      "kind": "page",
+      "group": "use",
+      "nav": "Modulo di contatto",
+      "title": "Codice QR che apre un modulo di contatto",
+      "description": "Metti un codice QR su furgone, insegna o volantino e ricevi richieste via email. Un modulo breve. Incluso nei piani Business e Agency.",
+      "h1": "Un modulo di contatto dietro il tuo codice QR",
+      "intro": "Le persone scansionano, scrivono che cosa serve e tu lo ricevi subito via email.",
+      "steps": [
+        "Crea un codice permanente e scegli \"Una pagina che creiamo per te\".",
+        "Con Business o Agency attiva il modulo e scegli che cosa chiedere.",
+        "Stampa il codice e rispondi dalla tua email o dal tuo account."
+      ],
+      "sections": [
+        {
+          "heading": "Breve di proposito",
+          "paragraphs": [
+            "Nome, telefono o email, messaggio e, se vuoi, data preferita. Ogni richiesta resta anche nel tuo account, così nessuna si perde in una casella piena."
+          ]
+        },
+        {
+          "heading": "Nel tuo CRM, se ne usi uno",
+          "paragraphs": [
+            "Zapier o Make possono inoltrare ogni richiesta al CRM che usi già. Lo colleghi tu dal tuo account."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Che cosa succede se disdico il piano?",
+          "a": "Il codice apre ancora la tua pagina. Si nasconde solo il modulo. Le richieste ricevute restano nel tuo account."
+        },
+        {
+          "q": "Chi può vedere le richieste?",
+          "a": "Tu e le persone del tuo team che possono modificare. Sono tue: noi le trasmettiamo e le conserviamo soltanto. Le eliminiamo al più tardi dopo 24 mesi."
+        }
+      ]
+    },
+    "qr-code-for-appointments": {
+      "kind": "page",
+      "group": "use",
+      "nav": "Appuntamenti",
+      "title": "Codice QR per appuntamenti e prenotazioni",
+      "description": "Un codice QR per porta, biglietto o specchio che porta alla tua pagina di prenotazione: Calendly, Booksy, Fresha e altre. Cambi il link senza ristampare.",
+      "h1": "Codici QR per appuntamenti",
+      "intro": "I tuoi clienti scansionano e prenotano, anche quando sei chiuso o impegnato.",
+      "steps": [
+        "Copia il link della tua pagina di prenotazione.",
+        "Crea un codice permanente che la apre o, con Business o Agency, una pagina con il pulsante di prenotazione.",
+        "Stampalo per porta, bancone e biglietti e provalo con il telefono."
+      ],
+      "sections": [
+        {
+          "heading": "Cambia servizio, tieni il cartello",
+          "paragraphs": [
+            "Un codice permanente può puntare a un nuovo indirizzo in qualsiasi momento. Cambi servizio di prenotazione e ogni codice stampato ti segue."
+          ]
+        },
+        {
+          "heading": "Dove funziona bene",
+          "paragraphs": [
+            "Sulla porta per chi passa quando è chiuso, sullo specchio o sul bancone per la prossima visita e sul tuo biglietto."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Quali servizi di prenotazione funzionano?",
+          "a": "Tutti quelli che danno un link https pubblico, ad esempio Calendly, Booksy, Fresha o una pagina di prenotazione Google."
+        },
+        {
+          "q": "Non ho un servizio di prenotazione. Che cosa posso fare?",
+          "a": "Usa una pagina con il pulsante di chiamata o, in Business e Agency, il modulo con data preferita. Poi confermi tu l’orario."
+        }
+      ]
+    },
   },
 };
 

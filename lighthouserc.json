@@ -8,7 +8,8 @@
         "http://localhost:3000/create",
         "http://localhost:3000/pricing",
         "http://localhost:3000/url-qr-code-generator",
-        "http://localhost:3000/login"
+        "http://localhost:3000/login",
+        "http://localhost:3000/qr-code-landing-page"
       ],
       "numberOfRuns": 3,
       "settings": {
@@ -56,7 +57,7 @@
           }
         },
         {
-          "matchingUrlPattern": "localhost:3000/(create|pricing|url-qr-code-generator)?$",
+          "matchingUrlPattern": "localhost:3000/(create|pricing|url-qr-code-generator|qr-code-landing-page)?$",
           "assertions": {
             "categories:seo": [
               "error",

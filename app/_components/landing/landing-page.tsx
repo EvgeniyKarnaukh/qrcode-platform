@@ -14,6 +14,7 @@ import { PermanentOffer } from "../home/offer";
 import { Icon } from "../icon";
 import { isKind } from "../generator/kinds";
 import { SiteFooter, SiteHeader } from "../site-chrome";
+import { PageHero } from "./page-hero";
 import { landingPath, LANDING_SLUGS } from "./slugs";
 
 function page(landing: LandingMessages, slug: LandingSlug): LandingContent {
@@ -84,6 +85,7 @@ export async function LandingPage({
   const content = page(landing, slug);
   const price = singlePrice(locale);
   const fill = (text: string) => text.replaceAll("{price}", price);
+  const hosted = content.kind === "page";
   const kind = isKind(content.kind) ? content.kind : "website";
 
   return (
@@ -94,14 +96,14 @@ export async function LandingPage({
       <main>
         <section className="relative isolate overflow-hidden bg-aqua-soft">
           {!ownGenerator && <HeroWaves />}
-          <div className={`mx-auto max-w-[1200px] px-5 md:px-8 pt-8 lg:px-[60px] lg:pt-16 ${ownGenerator ? "pb-7 lg:pb-[76px]" : "pb-24 lg:pb-[150px]"}`}>
-            {ownGenerator ?? (
+          <div className={`mx-auto max-w-[1200px] px-5 md:px-8 pt-8 lg:px-[60px] lg:pt-16 ${ownGenerator || hosted ? "pb-7 lg:pb-[76px]" : "pb-24 lg:pb-[150px]"}`}>
+            {hosted ? <PageHero content={content} slug={slug} locale={locale} /> : ownGenerator ?? (
               <FreeGenerator m={generator} styleMessages={styleMessages} initialKind={kind} heading={fill(content.h1)} intro={fill(content.intro)} labels={copy.dashboardUi} />
             )}
           </div>
         </section>
 
-        {!ownGenerator && <PermanentOffer />}
+        {!ownGenerator && !hosted && <PermanentOffer />}
 
         <section aria-labelledby="steps" className="bg-white">
           <div className="mx-auto grid max-w-[1200px] grid-cols-1 gap-11 px-5 md:px-8 py-[52px] lg:grid-cols-2 lg:gap-20 lg:px-[60px] lg:py-[88px]">

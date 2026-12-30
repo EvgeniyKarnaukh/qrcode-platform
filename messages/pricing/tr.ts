@@ -28,6 +28,7 @@ const tr = {
     pack50Note: "Kod başına {price}, %{saving} tasarruf",
     comingSoon: "Henüz mevcut değil",
     included: [
+      "Kodunuz için bir sayfa, web sitesi gerekmez",
       "Baskıdan sonra bağlantıyı istediğiniz zaman değiştirin",
       "PNG, SVG ve PDF indirin",
       "Aylık ücret hiçbir zaman yok",
@@ -50,6 +51,9 @@ const tr = {
     talkToUs: "Bizimle görüşün",
     creditsNote: "Krediler, fatura ödendikten sonra eklenir. Yıllık ödemede tüm yılın kredilerini bir kerede alırsınız. Kullanılmayan kredilerin süresi asla dolmaz. Sıfır euroluk bir fatura kredi eklemez.",
     features: {
+      "page_form": "Sayfalarınızda iletişim formu ve talep listesi",
+      "page_booking": "Randevu sayfanız için düğme",
+      "connections": "Talepler Zapier veya Make ile CRM’inize",
       included: {
         one: "Her ay {count} yeni kalıcı kod, sonsuza kadar sizin",
         other: "Her ay {count} yeni kalıcı kod, sonsuza kadar sizin",

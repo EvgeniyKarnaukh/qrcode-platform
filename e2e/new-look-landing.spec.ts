@@ -26,6 +26,7 @@ import { captureC27, dismissCookies } from "./new-look-c27-helpers";
 // Imported directly: Playwright wraps the lazy imports of landing.load() once more, so it would
 // quietly answer with the English fallback in every language.
 const landing: Record<Locale, LandingMessages> = { en, de, fr, es, it, pt, nl, pl, uk, tr };
+const legacySlugs = LANDING_SLUGS.filter(slug => landing.en.pages[slug].kind !== "page");
 const localizedSlugs = ["wifi-qr-code-generator", "qr-code-for-restaurant-menu", "gs1-digital-link-generator"] as const;
 const normal = (text: string) => text.replace(/\s+/gu, " ").trim();
 
@@ -38,7 +39,7 @@ test("C-35 server HTML preserves every passage, link and main's SEO", async ({ p
   test.setTimeout(180_000);
   for (const locale of LOCALES) {
     const copy = landing[locale];
-    for (const slug of locale === "en" ? LANDING_SLUGS : localizedSlugs) {
+    for (const slug of locale === "en" ? legacySlugs : localizedSlugs) {
       const path = href(locale, `/${slug}`);
       const response = await request.get(path);
       expect(response.status(), path).toBe(200);
@@ -76,7 +77,7 @@ test("C-35 server HTML preserves every passage, link and main's SEO", async ({ p
       for (const section of content.sections) for (const text of section.paragraphs) expect(doc.paragraphs.map(normal), path).toContain(fill(text));
       expect(doc.questions.map(normal), path).toEqual(content.faq.map(item => fill(item.q)));
       expect(doc.answers.map(normal), path).toEqual(content.faq.map(item => fill(item.a)));
-      expect(doc.links, path).toHaveLength(17);
+      expect(doc.links, path).toHaveLength(20);
       expect(doc.links.map(link => link.href).sort(), path).toEqual(LANDING_SLUGS.map(slug => href(locale, `/${slug}`)).sort());
       expect(doc.links.filter(link => link.current === "page"), path).toEqual([{ href: path, current: "page" }]);
       expect(doc.createLinks, path).toBe(content.kind === "gs1" ? 0 : 1);
@@ -116,7 +117,7 @@ const inputs: Record<string, { fields: [string, string][]; payload: string }> = 
   gs1: { fields: [["gs1-gtin", "9520123456788"], ["gs1-website", "brand.example"]], payload: "https://brand.example/01/09520123456788" },
 };
 
-for (const slug of LANDING_SLUGS) {
+for (const slug of legacySlugs) {
   test(`C-35 ${slug}: initial kind, real PNG, FAQ and pictures`, async ({ page }) => {
     test.setTimeout(120_000);
     const content = landing.en.pages[slug];
@@ -187,7 +188,7 @@ for (const slug of LANDING_SLUGS) {
 
 async function narrow(page: Page, locale: Locale) {
   await page.setViewportSize({ width: 320, height: 800 });
-  for (const slug of LANDING_SLUGS) {
+  for (const slug of legacySlugs) {
     await page.goto(href(locale, `/${slug}`));
     await dismissCookies(page);
     await expect(page.getByTestId(`landing-link-${slug}`)).toBeAttached();

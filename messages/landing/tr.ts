@@ -654,6 +654,120 @@ const tr = {
         },
       ],
     },
+    "qr-code-landing-page": {
+      "kind": "page",
+      "group": "use",
+      "nav": "QR kod sayfası",
+      "title": "Kendi sayfası olan QR kod, web sitesi gerekmez",
+      "description": "Kendi sayfanızı açan QR kod: resim, ad, arama, harita ve çalışma saatleri. Web sitesi gerekmez. Tek seferlik {price}, istediğiniz zaman düzenleyin.",
+      "h1": "Kendi sayfası olan bir QR kod",
+      "intro": "Web siteniz yok mu? Kodu tarayanlar kim olduğunuzu, açık olup olmadığınızı ve size nasıl ulaşacağını görür.",
+      "steps": [
+        "Bir resim ve renk seçin ya da kendi fotoğrafınızı yükleyin.",
+        "Adınızı, kısa bir metin, iletişim düğmeleri ve çalışma saatlerini ekleyin.",
+        "Kodu indirin, basın ve sayfayı istediğiniz zaman değiştirin."
+      ],
+      "sections": [
+        {
+          "heading": "Eldeki telefon için yapıldı",
+          "paragraphs": [
+            "Sayfa bugün açık olup olmadığınızı hemen gösterir. Tek dokunuşla arama yapılır veya harita açılır. Reklam yok, çerez yok, kurulacak bir şey yok."
+          ]
+        },
+        {
+          "heading": "Tek ödeme, sayfa kalır",
+          "paragraphs": [
+            "Sayfa, {price} tutarındaki her kalıcı koda dahildir. Aylık ücreti yoktur. İstediğiniz kadar düzenleyin. Basılı kod aynı kalır."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Web sitesine ihtiyacım var mı?",
+          "a": "Hayır. Sayfayı biz barındırırız. Daha sonra web siteniz olursa aynı kodu ona yönlendirebilirsiniz."
+        },
+        {
+          "q": "Sayfadan bana mesaj gönderilebilir mi?",
+          "a": "Arama ve e-posta düğmeleri her sayfada vardır. İletişim formu Business ve Agency planlarıyla gelir."
+        }
+      ]
+    },
+    "qr-code-contact-form": {
+      "kind": "page",
+      "group": "use",
+      "nav": "İletişim formu",
+      "title": "İletişim formu açan QR kod",
+      "description": "Aracınıza, tabelanıza veya el ilanınıza QR kod koyun, talepler e-postanıza gelsin. Tek kısa form. Business ve Agency planlarına dahildir.",
+      "h1": "QR kodunuzun arkasında bir iletişim formu",
+      "intro": "İnsanlar tarar, neye ihtiyaç duyduğunu yazar ve size hemen e-posta gelir.",
+      "steps": [
+        "Kalıcı bir kod oluşturun ve \"Sizin için hazırladığımız bir sayfa\" seçeneğini seçin.",
+        "Business veya Agency ile iletişim formunu açın ve ne sorulacağını seçin.",
+        "Kodu basın ve talepleri e-postanızdan veya hesabınızdan yanıtlayın."
+      ],
+      "sections": [
+        {
+          "heading": "Bilerek kısa",
+          "paragraphs": [
+            "Ad, telefon veya e-posta, mesaj ve isterseniz tercih edilen tarih. Her talep hesabınızda da saklanır, dolu bir posta kutusunda kaybolmaz."
+          ]
+        },
+        {
+          "heading": "Kullanıyorsanız CRM’inize",
+          "paragraphs": [
+            "Zapier veya Make her talebi kullandığınız CRM’e iletebilir. Bağlantıyı hesabınızdan kendiniz kurarsınız."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Planı iptal edersem ne olur?",
+          "a": "Kod sayfanızı açmaya devam eder. Yalnızca form gizlenir. Aldığınız talepler hesabınızda kalır."
+        },
+        {
+          "q": "Talepleri kim görebilir?",
+          "a": "Siz ve ekibinizde düzenleme yetkisi olanlar. Talepler sizindir, biz yalnızca iletir ve saklarız. En geç 24 ay sonra sileriz."
+        }
+      ]
+    },
+    "qr-code-for-appointments": {
+      "kind": "page",
+      "group": "use",
+      "nav": "Randevular",
+      "title": "Randevu ve rezervasyon için QR kod",
+      "description": "Kapınız, kartınız veya aynanız için randevu sayfanıza götüren QR kod: Calendly, Booksy, Fresha ve diğerleri. Bağlantıyı yeniden basmadan değiştirin.",
+      "h1": "Randevular için QR kodlar",
+      "intro": "Müşterileriniz kapalı veya meşgul olduğunuzda bile tarayıp randevu alır.",
+      "steps": [
+        "Randevu sayfanızın bağlantısını kopyalayın.",
+        "Onu açan kalıcı bir kod ya da Business veya Agency ile randevu düğmeli bir sayfa oluşturun.",
+        "Kapı, tezgâh ve kartlarınız için basın ve telefonunuzla deneyin."
+      ],
+      "sections": [
+        {
+          "heading": "Randevu hizmetini değiştirin, tabela kalsın",
+          "paragraphs": [
+            "Kalıcı kod istediğiniz zaman yeni bir adrese yönlendirilebilir. Randevu hizmetinizi değiştirin, basılı tüm kodlar sizi izler."
+          ]
+        },
+        {
+          "heading": "Nerede işe yarar",
+          "paragraphs": [
+            "Kapalıyken gelenler için kapıda, bir sonraki ziyaret için aynada veya tezgâhta ve dağıttığınız kartta."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Hangi randevu hizmetleri çalışır?",
+          "a": "Herkese açık https bağlantısı veren her hizmet, örneğin Calendly, Booksy, Fresha veya Google randevu sayfası."
+        },
+        {
+          "q": "Randevu hizmetim yok. Ne yapabilirim?",
+          "a": "Arama düğmeli bir sayfa ya da Business ve Agency planlarında tercih edilen tarihli formu kullanın. Saati siz onaylarsınız."
+        }
+      ]
+    },
   },
 };
 

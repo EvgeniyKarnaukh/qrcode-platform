@@ -14,7 +14,9 @@ export const site = {
   /** Year of first publication, for the copyright line. */
   copyrightYear: 2026,
   /** Bump when Terms change; stored with every order as proof of what the buyer accepted. */
-  termsVersion: "2026-12-27",
+  termsVersion: "2026-12-30",
   /** Date of the privacy policy, which can change without the terms. */
-  privacyVersion: "2026-12-29",
+  privacyVersion: "2026-12-30",
+  /** Date of the refund policy, independent of changes to the terms. */
+  refundPolicyVersion: "2026-12-27",
 };

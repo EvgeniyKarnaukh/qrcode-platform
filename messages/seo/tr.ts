@@ -1,4 +1,40 @@
 const tr = {
+  "/help/make-page": {
+    "title": "Kodunuz için sayfa oluşturma",
+    "description": "Web siteniz olmadan, taramadan sonra işletmenizi gösterin."
+  },
+  "/help/page-photo": {
+    "title": "Sayfada kendi fotoğrafınızı kullanma",
+    "description": "Çizimi iş yerinizin veya işinizin fotoğrafıyla değiştirin."
+  },
+  "/help/receive-requests": {
+    "title": "Sayfadan talep alma",
+    "description": "İletişim formunu açın. Business ve Agency için."
+  },
+  "/help/connect-crm": {
+    "title": "Talepleri CRM’inize gönderme",
+    "description": "Her talebi Zapier veya Make ile iletin. Business ve Agency için."
+  },
+  "/help/booking-link": {
+    "title": "Sayfaya randevu düğmesi ekleme",
+    "description": "Calendly, Booksy veya başka bir randevu sayfasını açar. Business ve Agency için."
+  },
+  "/help/page-after-plan": {
+    "title": "Plan bitince sayfaya ne olur",
+    "description": "Sayfa kalır. Yalnızca form ve randevu gizlenir."
+  },
+  "/qr-code-landing-page": {
+    "title": "Kendi sayfası olan QR kod, web sitesi gerekmez",
+    "description": "Kendi sayfanızı açan QR kod: resim, ad, arama, harita ve çalışma saatleri. Web sitesi gerekmez. Tek seferlik {price}, istediğiniz zaman düzenleyin."
+  },
+  "/qr-code-contact-form": {
+    "title": "İletişim formu açan QR kod",
+    "description": "Aracınıza, tabelanıza veya el ilanınıza QR kod koyun, talepler e-postanıza gelsin. Tek kısa form. Business ve Agency planlarına dahildir."
+  },
+  "/qr-code-for-appointments": {
+    "title": "Randevu ve rezervasyon için QR kod",
+    "description": "Kapınız, kartınız veya aynanız için randevu sayfanıza götüren QR kod: Calendly, Booksy, Fresha ve diğerleri. Bağlantıyı yeniden basmadan değiştirin."
+  },
   "/dashboard/connections": {
     "title": "Bağlantılar",
     "description": "Talepler ve randevular zaten kullandığınız araçlara gider."

@@ -20,6 +20,60 @@ const copy = {
   faq: "Questions fréquentes",
   support: "Contacter l’assistance",
   articles: {
+    "make-page": {
+      "title": "Créer une page pour votre code",
+      "summary": "Présentez votre activité après un scan, sans site web.",
+      "steps": [
+        "En créant un code permanent, choisissez « Une page que nous créons pour vous ». Ajoutez le nom, un texte court et une image, puis payez ou utilisez un crédit.",
+        "Ouvrez le code dans Mes codes et choisissez Modifier. Activez ce dont vous avez besoin : bouton principal, coordonnées, horaires.",
+        "Enregistrez et scannez le code. Vous pouvez modifier la page à tout moment, le code imprimé ne change pas."
+      ]
+    },
+    "page-photo": {
+      "title": "Utiliser votre photo sur une page",
+      "summary": "Remplacez le dessin par une photo de votre lieu ou de votre travail.",
+      "steps": [
+        "Ouvrez la page dans l’éditeur, choisissez Image et couleur, puis Votre propre photo.",
+        "Choisissez un fichier JPG, PNG ou WebP de 12 Mo maximum. Nous recadrons au centre : placez le sujet au milieu.",
+        "N’utilisez que des photos que vous avez le droit de publier. Le lieu et l’heure enregistrés par votre téléphone sont supprimés avant le stockage."
+      ]
+    },
+    "receive-requests": {
+      "title": "Recevoir des demandes depuis une page",
+      "summary": "Activez le formulaire de contact. Pour Business et Agency.",
+      "steps": [
+        "Dans l’éditeur, activez Formulaire de contact et choisissez les questions. Le nom et un téléphone ou e-mail sont toujours demandés.",
+        "Vérifiez l’adresse sous Envoyer les demandes à. Une nouvelle adresse doit d’abord être confirmée par son destinataire.",
+        "Faites un essai depuis votre téléphone. Chaque demande arrive par e-mail et reste dans Demandes, où vous pouvez répondre, la marquer comme traitée ou la supprimer."
+      ]
+    },
+    "connect-crm": {
+      "title": "Envoyer les demandes à votre CRM",
+      "summary": "Transmettez chaque demande avec Zapier ou Make. Pour Business et Agency.",
+      "steps": [
+        "Créez un webhook dans Make ou Zapier et copiez son adresse. Zapier demande une offre payante, Make en propose une gratuite.",
+        "Dans votre compte, ouvrez Connexions, Un autre CRM, collez l’adresse et enregistrez. Sur téléphone, Connexions se trouve sur la page Demandes.",
+        "Envoyez une demande de test, puis choisissez votre CRM comme étape suivante dans Make ou Zapier."
+      ]
+    },
+    "booking-link": {
+      "title": "Ajouter un bouton de réservation",
+      "summary": "Ouvre Calendly, Booksy ou une autre page de réservation. Pour Business et Agency.",
+      "steps": [
+        "Copiez le lien public de votre page de réservation dans le service que vous utilisez.",
+        "Dans l’éditeur, activez Bouton de réservation, collez le lien et choisissez le texte.",
+        "Enregistrez, scannez le code et touchez le bouton. Les réservations se font et restent dans votre service, pas chez nous."
+      ]
+    },
+    "page-after-plan": {
+      "title": "Que devient une page quand une offre se termine",
+      "summary": "La page reste. Seuls le formulaire et la réservation sont masqués.",
+      "steps": [
+        "Le code imprimé ouvre toujours votre page, avec nom, texte, boutons de contact et horaires. Vous pouvez encore les modifier.",
+        "Le formulaire et le bouton de réservation disparaissent, et les nouvelles demandes s’arrêtent. Vos réglages ne sont pas perdus.",
+        "Les demandes passées restent dans votre compte : vous pouvez les lire, les télécharger et les supprimer. Reprenez l’offre et tout revient."
+      ]
+    },
     "create-free": {
       title: "Créer un QR code gratuit",
       summary: "Créez un code statique sans compte ni paiement.",

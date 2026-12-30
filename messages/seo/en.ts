@@ -1,5 +1,41 @@
 // Metadata only; route keys are kept in sync with app/[lang]/ pages.
 const en = {
+  "/help/make-page": {
+    "title": "Make a page for your code",
+    "description": "Show your business after a scan, without a website of your own."
+  },
+  "/help/page-photo": {
+    "title": "Use your own photo on a page",
+    "description": "Replace the drawing with a picture of your place or work."
+  },
+  "/help/receive-requests": {
+    "title": "Receive requests from a page",
+    "description": "Turn on the contact form. For Business and Agency."
+  },
+  "/help/connect-crm": {
+    "title": "Send requests to your CRM",
+    "description": "Use Zapier or Make to pass each request on. For Business and Agency."
+  },
+  "/help/booking-link": {
+    "title": "Add a Book button to a page",
+    "description": "Open Calendly, Booksy or another booking page. For Business and Agency."
+  },
+  "/help/page-after-plan": {
+    "title": "What happens to a page when a plan ends",
+    "description": "The page stays. Only the form and booking are hidden."
+  },
+  "/qr-code-landing-page": {
+    "title": "QR code landing page without a website",
+    "description": "Make a QR code that opens your own page: picture, name, call and map buttons, opening hours. No website needed. {price} once, and you can edit it any time."
+  },
+  "/qr-code-contact-form": {
+    "title": "QR code that opens a contact form",
+    "description": "Put a QR code on your van, sign or flyer and receive requests by email. Name, contact and message in one short form. Part of the Business and Agency plans."
+  },
+  "/qr-code-for-appointments": {
+    "title": "QR code for appointments and bookings",
+    "description": "A QR code for your door, card or mirror that leads to your booking page: Calendly, Booksy, Fresha and others. Change the link later without printing again."
+  },
   "/dashboard/connections": {
     "title": "Connections",
     "description": "Requests and bookings go to the tools you already use."

@@ -37,8 +37,7 @@ export default async function TermsPage() {
           permanent code. Credits never expire.
         </li>
         <li>
-          <strong>Hosted pages.</strong> Some permanent codes open a simple page that we host for you, such as a
-          contact card, Wi-Fi details or a text. What you put on that page is shown to anyone who scans the code.
+          <strong>Hosted pages.</strong> A permanent code can open a page that we host for you: a contact card, Wi-Fi details, a text, or a page about your business with a picture, buttons and opening hours. What you put on it is shown to anyone who scans the code. The page is part of the code and costs nothing extra.
         </li>
         <li>
           <strong>Business and Agency plans.</strong> Subscriptions that add tools on top of permanent codes: included
@@ -49,6 +48,7 @@ export default async function TermsPage() {
           <strong>Your own domain.</strong> With Business and Agency, your codes can show an address on a domain you
           own, for example go.brand.com, instead of ltqr.net. Section 2 explains what that address depends on.
         </li>
+        <li><strong>Contact form, booking button and connections.</strong> With Business and Agency, your page can have a contact form and a button to your booking service, and we can pass requests on to services you connect, such as Zapier or Make.</li>
       </ul>
 
       <h2 data-testid="legal-heading" id="promise">2. Our promise</h2>
@@ -119,7 +119,7 @@ export default async function TermsPage() {
         <li>
           <strong>What ends with the plan.</strong> Team access, client workspaces, the API and the other plan
           tools. Your codes keep redirecting, and you can still change where they lead. A domain you have connected stays
-          connected, but you cannot add new ones.
+          connected, but you cannot add new ones. The contact form and the booking button disappear from your pages, and connections pause. The pages themselves stay. Requests you already received stay in your account, where you can read, download and delete them.
         </li>
         <li>
           <strong>Included codes.</strong> Each paid period adds the included codes to your account as credits. They
@@ -218,6 +218,8 @@ export default async function TermsPage() {
       <p>You may not use our codes, hosted pages, short links or API for:</p>
       <ul>
         <li>phishing, malware, scams or anything that tricks people into giving money or data;</li>
+        <li>a page that pretends to be another person, company, bank or public body;</li>
+        <li>asking visitors, on a page or in a form, for passwords, card or bank details, or copies of identity documents;</li>
         <li>content that is illegal in Ireland or the EU, including content that infringes other people&rsquo;s rights;</li>
         <li>spam, or hiding the real destination of a link to get around another service&rsquo;s rules;</li>
         <li>overloading or probing our systems, or getting around plan limits.</li>
@@ -241,6 +243,7 @@ export default async function TermsPage() {
         and give us only the permission we need to run the redirect, show hosted pages and show your codes in your
         dashboard.
       </p>
+      <p>You decide what happens to requests sent through your contact form. You are the one who must answer them, use them only for the purpose people wrote to you for, and respect data protection law. We keep each request for up to 24 months, unless you delete it earlier. A service you connect receives requests on your instruction; your agreement with that service covers what it does with them.</p>
       <p>
         If you use the service for a business and put other people&rsquo;s personal data into it, for example team
         members&rsquo; emails or a contact card of an employee, we process that data for you under our{" "}

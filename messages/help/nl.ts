@@ -20,6 +20,60 @@ const copy = {
   faq: "Veelgestelde vragen",
   support: "Neem contact op",
   articles: {
+    "make-page": {
+      "title": "Een pagina maken voor je code",
+      "summary": "Laat je bedrijf zien na een scan, zonder eigen website.",
+      "steps": [
+        "Kies bij het maken van een permanente code ‘Een pagina die we voor je maken’. Voeg naam, korte tekst en afbeelding toe en betaal of gebruik een credit.",
+        "Open de code in Mijn codes en kies Wijzigen. Zet aan wat je nodig hebt, zoals hoofdknop, contactgegevens en openingstijden.",
+        "Sla op en scan de code. Je kunt de pagina altijd wijzigen, de gedrukte code blijft hetzelfde."
+      ]
+    },
+    "page-photo": {
+      "title": "Je eigen foto op een pagina",
+      "summary": "Vervang de tekening door een foto van je zaak of werk.",
+      "steps": [
+        "Open de pagina in de editor en kies Afbeelding en kleur, daarna Je eigen foto.",
+        "Kies een JPG, PNG of WebP tot 12 MB. We snijden bij naar het midden, dus houd het onderwerp in het midden.",
+        "Gebruik alleen foto’s die je mag publiceren. De plaats en tijd die je telefoon in het bestand zet, verwijderen we vóór het opslaan."
+      ]
+    },
+    "receive-requests": {
+      "title": "Aanvragen ontvangen via een pagina",
+      "summary": "Zet het contactformulier aan. Voor Business en Agency.",
+      "steps": [
+        "Zet in de editor het contactformulier aan en kies wat je vraagt. Naam en telefoon of e-mail worden altijd gevraagd.",
+        "Controleer het adres bij Aanvragen sturen naar. Een nieuw adres moet eerst door de ontvanger worden bevestigd.",
+        "Stuur jezelf een test vanaf je telefoon. Elke aanvraag komt per e-mail en blijft bij Aanvragen, waar je kunt antwoorden, afhandelen of verwijderen."
+      ]
+    },
+    "connect-crm": {
+      "title": "Aanvragen naar je CRM sturen",
+      "summary": "Geef elke aanvraag door met Zapier of Make. Voor Business en Agency.",
+      "steps": [
+        "Maak een webhook in Make of Zapier en kopieer het adres. Zapier vraagt hiervoor een betaald abonnement, Make heeft een gratis abonnement.",
+        "Open in je account Koppelingen, Een ander CRM, plak het adres en sla op. Op je telefoon vind je Koppelingen op de pagina Aanvragen.",
+        "Stuur een testaanvraag en kies je CRM als volgende stap in Make of Zapier."
+      ]
+    },
+    "booking-link": {
+      "title": "Een boekingsknop toevoegen",
+      "summary": "Opent Calendly, Booksy of een andere boekingspagina. Voor Business en Agency.",
+      "steps": [
+        "Kopieer de openbare link van je boekingspagina uit de dienst die je gebruikt.",
+        "Zet in de editor de boekingsknop aan, plak de link en kies de tekst.",
+        "Sla op, scan de code en tik op de knop. Boekingen worden gemaakt en bewaard in je boekingsdienst, niet bij ons."
+      ]
+    },
+    "page-after-plan": {
+      "title": "Wat er met een pagina gebeurt als een abonnement stopt",
+      "summary": "De pagina blijft. Alleen het formulier en boeken worden verborgen.",
+      "steps": [
+        "De gedrukte code blijft je pagina openen, met naam, tekst, contactknoppen en openingstijden. Je kunt ze nog steeds bewerken.",
+        "Contactformulier en boekingsknop verdwijnen en er komen geen nieuwe aanvragen. Wat je hebt ingevuld, gaat niet verloren.",
+        "Eerdere aanvragen blijven in je account. Je kunt ze lezen, downloaden en verwijderen. Neem je het abonnement weer, dan is alles terug."
+      ]
+    },
     "create-free": {
       title: "Een gratis QR-code maken",
       summary: "Maak een statische code zonder account en zonder te betalen.",

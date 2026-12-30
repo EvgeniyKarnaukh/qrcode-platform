@@ -27,22 +27,22 @@ export default async function DpaPage() {
       <ul>
         <li>
           <strong>Purpose:</strong> running your account: storing and showing your codes, hosted pages and scan
-          statistics, giving your team access, sending invitations, and serving your API and webhooks.
+          statistics, receiving, storing and passing on requests from your contact forms, giving your team access, sending invitations, and serving your API and webhooks.
         </li>
         <li>
           <strong>Data:</strong> names, emails, phone numbers, job titles, addresses and other details you put into
           contact cards and other hosted pages; team members&rsquo; and invited people&rsquo;s emails and roles; client
-          names; any personal data inside links you set.
+          names; any personal data inside links you set; what visitors send through your contact form: name, phone number or email address, message, preferred date, and the time and page.
         </li>
         <li>
           <strong>People concerned:</strong> your employees, team members, clients and their contacts, and anyone whose
-          details you put into a code.
+          details you put into a code, and visitors who write to you through your page.
         </li>
         <li>
-          <strong>Duration:</strong> for as long as you use the service, and then until deletion under section 7.
+          <strong>Duration:</strong> for as long as you use the service, and then until deletion under section 7. Requests from contact forms are deleted after 24 months at the latest, or when you delete them.
         </li>
       </ul>
-      <p>Do not put special categories of data (such as health data) into codes or hosted pages.</p>
+      <p>Do not put special categories of data (such as health data) into codes or hosted pages, or ask for it in a form.</p>
 
       <h2 data-testid="legal-heading" id="your-instructions">2. Your instructions</h2>
       <p>
@@ -51,6 +51,7 @@ export default async function DpaPage() {
         protection law, we will tell you. If EU or Irish law requires us to process data otherwise, we will tell you
         first unless the law forbids it.
       </p>
+      <p>Connecting another service, such as Zapier, Make or your CRM, is an instruction to send requests there. That service works for you, not for us. It is not our sub-processor, and your own agreement with it applies.</p>
 
       <h2 data-testid="legal-heading" id="confidentiality-and-security">3. Confidentiality and security</h2>
       <p>

@@ -1,4 +1,40 @@
 const es = {
+  "/help/make-page": {
+    "title": "Crear una página para su código",
+    "description": "Muestre su negocio tras el escaneo, sin tener sitio web."
+  },
+  "/help/page-photo": {
+    "title": "Usar su propia foto en una página",
+    "description": "Cambie el dibujo por una foto de su local o su trabajo."
+  },
+  "/help/receive-requests": {
+    "title": "Recibir solicitudes desde una página",
+    "description": "Active el formulario de contacto. Para Business y Agency."
+  },
+  "/help/connect-crm": {
+    "title": "Enviar solicitudes a su CRM",
+    "description": "Pase cada solicitud con Zapier o Make. Para Business y Agency."
+  },
+  "/help/booking-link": {
+    "title": "Añadir un botón de reserva",
+    "description": "Abre Calendly, Booksy u otra página de reservas. Para Business y Agency."
+  },
+  "/help/page-after-plan": {
+    "title": "Qué pasa con una página cuando termina un plan",
+    "description": "La página se queda. Solo se ocultan el formulario y la reserva."
+  },
+  "/qr-code-landing-page": {
+    "title": "Código QR con página propia, sin sitio web",
+    "description": "Un código QR que abre su propia página: imagen, nombre, llamada, mapa y horario. Sin sitio web. {price} una sola vez y editable cuando quiera."
+  },
+  "/qr-code-contact-form": {
+    "title": "Código QR que abre un formulario de contacto",
+    "description": "Ponga un código QR en su furgoneta, cartel o folleto y reciba solicitudes por correo. Un formulario breve. Incluido en los planes Business y Agency."
+  },
+  "/qr-code-for-appointments": {
+    "title": "Código QR para citas y reservas",
+    "description": "Un código QR para la puerta, la tarjeta o el espejo que lleva a su página de reservas: Calendly, Booksy, Fresha y otras. Cambie el enlace sin reimprimir."
+  },
   "/dashboard/connections": {
     "title": "Conexiones",
     "description": "Las solicitudes y reservas llegan a las herramientas que ya usa."

@@ -20,6 +20,60 @@ const copy = {
   faq: "Preguntas frecuentes",
   support: "Contactar con soporte",
   articles: {
+    "make-page": {
+      "title": "Crear una página para su código",
+      "summary": "Muestre su negocio tras el escaneo, sin tener sitio web.",
+      "steps": [
+        "Al crear un código permanente, elija «Una página que creamos para usted». Añada el nombre, un texto breve y una imagen, y pague o use un crédito.",
+        "Abra el código en Mis códigos y elija Editar. Active lo que necesite, como el botón principal, el contacto y el horario.",
+        "Guarde y escanee el código. Puede cambiar la página cuando quiera; el código impreso no cambia."
+      ]
+    },
+    "page-photo": {
+      "title": "Usar su propia foto en una página",
+      "summary": "Cambie el dibujo por una foto de su local o su trabajo.",
+      "steps": [
+        "Abra la página en el editor y elija Imagen y color, después Su propia foto.",
+        "Elija un JPG, PNG o WebP de hasta 12 MB. Recortamos hacia el centro, así que deje el motivo en el medio.",
+        "Use solo fotos que pueda publicar. El lugar y la hora que su teléfono guarda en el archivo se eliminan antes de almacenarlo."
+      ]
+    },
+    "receive-requests": {
+      "title": "Recibir solicitudes desde una página",
+      "summary": "Active el formulario de contacto. Para Business y Agency.",
+      "steps": [
+        "En el editor, active Formulario de contacto y elija qué preguntar. El nombre y el teléfono o correo se piden siempre.",
+        "Revise la dirección en Enviar solicitudes a. Si es nueva, primero debe confirmarla su destinatario.",
+        "Envíese una prueba desde el teléfono. Cada solicitud llega por correo y queda en Solicitudes, donde puede responder, marcarla como resuelta o borrarla."
+      ]
+    },
+    "connect-crm": {
+      "title": "Enviar solicitudes a su CRM",
+      "summary": "Pase cada solicitud con Zapier o Make. Para Business y Agency.",
+      "steps": [
+        "Cree un webhook en Make o Zapier y copie su dirección. Zapier requiere un plan de pago; Make tiene uno gratuito.",
+        "En su cuenta abra Conexiones, Cualquier otro CRM, pegue la dirección y guarde. En el teléfono, Conexiones está en la página Solicitudes.",
+        "Envíe una solicitud de prueba y elija su CRM como siguiente paso en Make o Zapier."
+      ]
+    },
+    "booking-link": {
+      "title": "Añadir un botón de reserva",
+      "summary": "Abre Calendly, Booksy u otra página de reservas. Para Business y Agency.",
+      "steps": [
+        "Copie el enlace público de su página de reservas en el servicio que usa.",
+        "En el editor, active Botón de reserva, pegue el enlace y elija el texto.",
+        "Guarde, escanee el código y pulse el botón. Las reservas se hacen y se guardan en su servicio, no con nosotros."
+      ]
+    },
+    "page-after-plan": {
+      "title": "Qué pasa con una página cuando termina un plan",
+      "summary": "La página se queda. Solo se ocultan el formulario y la reserva.",
+      "steps": [
+        "El código impreso sigue abriendo su página, con nombre, texto, botones de contacto y horario. Puede seguir editándolos.",
+        "El formulario y el botón de reserva desaparecen y no llegan más solicitudes. No se pierde nada de lo que escribió.",
+        "Las solicitudes anteriores siguen en su cuenta. Puede leerlas, descargarlas y borrarlas. Si vuelve a contratar el plan, todo regresa."
+      ]
+    },
     "create-free": {
       title: "Crear un código QR gratis",
       summary: "Cree un código estático sin cuenta ni pago.",

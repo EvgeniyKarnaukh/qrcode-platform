@@ -30,7 +30,7 @@ for (const { prefix, lang, faq, help, article } of locales) {
     await page.getByTestId("footer-help").click();
     await expect(page.getByTestId("help-title")).toHaveText(help);
     const links = page.getByTestId("help-article-link");
-    await expect(links).toHaveCount(20);
+    await expect(links).toHaveCount(26);
     await page.getByTestId("help-group-summary").first().click();
     await links.first().click();
     await expect(page).toHaveURL(new RegExp(`${prefix}/help/create-free$`));
@@ -41,7 +41,7 @@ for (const { prefix, lang, faq, help, article } of locales) {
     expect(await page.evaluate(() => document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href))
       .toBe(`https://lifetimeqrcode.com${prefix}/help/create-free`);
     await page.getByTestId("help-back").click();
-    await expect(page.getByTestId("help-article-link")).toHaveCount(20);
+    await expect(page.getByTestId("help-article-link")).toHaveCount(26);
   });
 }
 

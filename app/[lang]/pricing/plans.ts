@@ -26,7 +26,7 @@ export interface PlanFeature {
 
 /** Plan entitlements, not marketing numbers. Incomplete UIs, and custom domains
  *  while their switch is off (ADR 0015), are explicitly marked as upcoming; do not sell them as available today. */
-export function planFeatures(plan: SubscriptionPlan, locale: Locale, t: PricingMessages["subs"], live: { customDomain: boolean } = { customDomain: false }): PlanFeature[] {
+export function planFeatures(plan: SubscriptionPlan, locale: Locale, t: PricingMessages["subs"], live: { customDomain: boolean; pageForm?: boolean; pageBooking?: boolean; connections?: boolean } = { customDomain: false }): PlanFeature[] {
   const { limits, features } = DEFAULT_PLANS[plan];
   const f = t.features;
   const rows: PlanFeature[] = [];
@@ -46,6 +46,9 @@ export function planFeatures(plan: SubscriptionPlan, locale: Locale, t: PricingM
     if (live.customDomain) rows.push({ key: "customDomain", text: f.customDomain });
     else in2027("customDomain");
   }
+  if (features.includes("page_form") && live.pageForm) rows.push({ key: "page_form", text: f.page_form });
+  if (features.includes("page_booking") && live.pageBooking) rows.push({ key: "page_booking", text: f.page_booking });
+  if (features.includes("connections") && live.connections && live.pageForm) rows.push({ key: "connections", text: f.connections });
   if (features.includes("white_label")) rows.push({ key: "noBranding", text: f.noBranding });
   return rows;
 }

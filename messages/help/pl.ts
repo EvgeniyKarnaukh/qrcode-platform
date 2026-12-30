@@ -20,6 +20,60 @@ const copy = {
   faq: "Najczęstsze pytania",
   support: "Skontaktuj się z nami",
   articles: {
+    "make-page": {
+      "title": "Jak zrobić stronę dla kodu",
+      "summary": "Pokaż swoją firmę po skanie, bez własnej witryny.",
+      "steps": [
+        "Tworząc stały kod, wybierz „Strona, którą zrobimy dla Ciebie”. Dodaj nazwę, krótki tekst i obraz, a potem zapłać lub użyj kredytu.",
+        "Otwórz kod w Moje kody i wybierz Zmień. Włącz potrzebne części, na przykład główny przycisk, kontakt i godziny otwarcia.",
+        "Zapisz i zeskanuj kod. Stronę możesz zmieniać w każdej chwili, a wydrukowany kod pozostaje ten sam."
+      ]
+    },
+    "page-photo": {
+      "title": "Własne zdjęcie na stronie",
+      "summary": "Zamień rysunek na zdjęcie swojego miejsca lub pracy.",
+      "steps": [
+        "Otwórz stronę w edytorze i wybierz Obraz i kolor, a potem Własne zdjęcie.",
+        "Wybierz plik JPG, PNG lub WebP do 12 MB. Przycinamy do środka, więc główny motyw powinien być w centrum.",
+        "Używaj tylko zdjęć, które wolno Ci opublikować. Miejsce i czas zapisane w pliku przez telefon usuwamy przed zapisaniem."
+      ]
+    },
+    "receive-requests": {
+      "title": "Jak otrzymywać zgłoszenia ze strony",
+      "summary": "Włącz formularz kontaktowy. Dla Business i Agency.",
+      "steps": [
+        "W edytorze włącz Formularz kontaktowy i wybierz pytania. Imię i nazwisko oraz telefon lub e-mail są zawsze w formularzu.",
+        "Sprawdź adres w polu Wysyłaj zgłoszenia na. Nowy adres musi najpierw potwierdzić odbiorca.",
+        "Wyślij test z telefonu. Każde zgłoszenie przychodzi e-mailem i zostaje w Zgłoszeniach, gdzie możesz odpowiedzieć, oznaczyć je jako załatwione lub usunąć."
+      ]
+    },
+    "connect-crm": {
+      "title": "Wysyłanie zgłoszeń do CRM",
+      "summary": "Przekazuj każde zgłoszenie przez Zapier lub Make. Dla Business i Agency.",
+      "steps": [
+        "Utwórz webhook w Make lub Zapier i skopiuj jego adres. Zapier wymaga płatnego planu, Make ma darmowy.",
+        "Na swoim koncie otwórz Połączenia, Inny CRM, wklej adres i zapisz. Na telefonie Połączenia są na stronie Zgłoszenia.",
+        "Wyślij zgłoszenie testowe, a potem wybierz swój CRM jako następny krok w Make lub Zapier."
+      ]
+    },
+    "booking-link": {
+      "title": "Przycisk rezerwacji na stronie",
+      "summary": "Otwiera Calendly, Booksy lub inną stronę rezerwacji. Dla Business i Agency.",
+      "steps": [
+        "Skopiuj publiczny link do strony rezerwacji z używanej usługi.",
+        "W edytorze włącz Przycisk rezerwacji, wklej link i wpisz tekst przycisku.",
+        "Zapisz, zeskanuj kod i dotknij przycisku. Rezerwacje powstają i zostają w Twojej usłudze, nie u nas."
+      ]
+    },
+    "page-after-plan": {
+      "title": "Co się dzieje ze stroną po zakończeniu planu",
+      "summary": "Strona zostaje. Ukrywamy tylko formularz i rezerwację.",
+      "steps": [
+        "Wydrukowany kod nadal otwiera stronę z nazwą, tekstem, przyciskami kontaktu i godzinami otwarcia. Wciąż możesz je edytować.",
+        "Formularz i przycisk rezerwacji znikają, a nowe zgłoszenia nie przychodzą. Wpisane ustawienia nie przepadają.",
+        "Wcześniejsze zgłoszenia zostają na koncie. Możesz je czytać, pobierać i usuwać. Po powrocie do planu wszystko znów działa."
+      ]
+    },
     "create-free": {
       title: "Jak utworzyć darmowy kod QR",
       summary: "Utwórz statyczny kod bez konta i bez płacenia.",
