@@ -50,7 +50,7 @@ export async function AccountMenuData({ root }: { root: boolean }) {
   const [requests,r]=await Promise.all([requestNav(account).catch(()=>({visible:false,newCount:0})),getMessages(requestCopy)]);
   const c=await getMessages(connectionCopy);
   const links = [
-    ...(connectionNav(account)?[{href:to("/dashboard/connections"),label:c.title,testId:"dashboard-connections-link",icon:"link" as const}]:[]),
+    ...(connectionNav(account)&&!requests.visible?[{href:to("/dashboard/connections"),label:c.title,testId:"dashboard-connections-link",icon:"link" as const}]:[]),
     ...(requests.visible?[{href:to("/dashboard/requests"),label:r.title,testId:"dashboard-requests-link",icon:"mail" as const,note:requests.newCount?plural(locale,requests.newCount,r.newCount):undefined}]:[]),
     { href: to("/dashboard/clients"), label: team.clients, testId: "dashboard-clients-link", icon: "briefcase" as const, note: clients?.ok && clients.included ? formatNumber(locale, clients.clients.filter(c => !c.archived).length) : undefined },
     { href: to("/dashboard/team"), label: team.team, testId: "dashboard-team-link", icon: "people" as const, note: people?.ok && people.team.teamIncluded ? plural(locale, people.team.members.filter(m => m.state === "joined").length + 1, t.people) : undefined },

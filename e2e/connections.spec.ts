@@ -1,14 +1,27 @@
 import {createHmac} from "node:crypto";
 import {expect,test} from "@playwright/test";
 import {businessBuyer,captureC27,dismissCookies} from "./new-look-c27-helpers";
-import {signInBuyer} from "./helpers";
+import {openAccountMenu,signInBuyer} from "./helpers";
 
 test("connections, signed jobs, private destinations, booking and overlapping claims",async({page,context,request,browser},info)=>{
  test.setTimeout(180000);
+ // Both Playwright projects share this fake server. The preceding project
+ // deliberately leaves it slow; reset before sending this project's test.
+ const receiver="http://localhost:12114";
+ expect((await request.post(receiver+"/control",{data:{statuses:[200],delay:0}})).ok()).toBe(true);
  const {db,email,id}=await businessBuyer();
  await signInBuyer(context,email);
  await page.setViewportSize({width:info.project.name==="mobile"?360:1280,height:850});
- await page.goto("/dashboard/connections");await dismissCookies(page);
+ await page.goto("/dashboard");await dismissCookies(page);
+ if(info.project.name==="mobile"){
+  await openAccountMenu(page);
+  const menu=page.getByTestId("account-menu-sheet");
+  await expect(menu.getByTestId("dashboard-connections-link")).toHaveCount(0);
+  await menu.getByTestId("dashboard-requests-link").click();
+  await page.getByTestId("dashboard-connections-link").click();
+ }else await page.getByTestId("account-tab-connections").click();
+ await expect(page).toHaveURL(/\/dashboard\/connections$/);
+ await expect(page.getByTestId("connections")).toBeVisible();
  await captureC27(page,"connections");
  await page.getByTestId("connection-row-new").click();
  await page.getByTestId("connection-address").fill("https://127.0.0.1/");
@@ -26,7 +39,11 @@ test("connections, signed jobs, private destinations, booking and overlapping cl
  expect(secret).toMatch(/^whsec_/);
  await captureC27(page,"connection-secret");
  await page.getByTestId("connection-test").click();
- await expect(page.getByTestId("connection-feedback")).toContainText("It arrived");
+ const feedback=page.getByTestId("connection-sheet").getByTestId("connection-feedback");
+ await expect(feedback).toContainText("It arrived");
+ await expect(feedback).toBeInViewport();
+ await expect(page.getByTestId("connection-secret")).toHaveText(secret);
+ await captureC27(page,"connection-tested");
  await page.goto("/create?kind=page");await dismissCookies(page);
  await page.getByTestId("page-name-input").fill("Garden");
  await page.getByTestId("create-use-credit").click();
@@ -47,7 +64,6 @@ test("connections, signed jobs, private destinations, booking and overlapping cl
  await page.goto(path);
  await expect(page.getByTestId("page-book-link")).toBeVisible();
  await captureC27(page,"booking-public");
- const receiver="http://localhost:12114";
  await request.post(receiver+"/control",{data:{statuses:[500,200],delay:0}});
  await page.getByTestId("request-name").fill("Guest");await page.getByTestId("request-contact").fill("guest@example.com");await page.waitForTimeout(2100);
  await page.getByTestId("request-send").click();
@@ -89,6 +105,9 @@ test("connections, signed jobs, private destinations, booking and overlapping cl
  await request.post(receiver+"/control",{data:{statuses:[200],delay:9000}});
  await page.goto(path);await page.getByTestId("request-name").fill("Slow");await page.getByTestId("request-contact").fill("guest@example.com");await page.waitForTimeout(2100);
  const started=Date.now();await page.getByTestId("request-send").click();await expect(page.getByTestId("request-success")).toBeVisible({timeout:8000});expect(Date.now()-started).toBeLessThan(9000);
+ const {data:slow}=await db.from("page_requests").select("id").eq("account_id",id).eq("name","Slow").single();
+ expect(slow?.id).toBeTruthy();
+ await expect.poll(async()=> (await db.from("page_connection_deliveries").select("status").eq("request_id",slow!.id).single()).data?.status,{timeout:15000}).toBe("sent");
  expect((await db.from("subscriptions").update({status:"canceled",current_period_end:new Date(0).toISOString()}).eq("user_id",id)).error).toBeNull();
  await page.goto(path);await expect(page.getByTestId("page-book-link")).toHaveCount(0);await expect(page.getByTestId("page-name")).toHaveText("Garden");
  const other=await businessBuyer();const outsider=await browser.newContext({baseURL:"http://localhost:3000"});

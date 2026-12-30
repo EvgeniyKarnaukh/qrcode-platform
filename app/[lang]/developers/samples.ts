@@ -1,3 +1,5 @@
+import { requestEvent } from "@/modules/connections";
+
 /** Code samples on the API docs page. Code, not prose: not translated. */
 export const SAMPLES = {
   auth: `curl https://lifetimeqrcode.com/api/v1/account \\
@@ -19,4 +21,5 @@ export function verify(rawBody, header, secret) {
   return parts.v1?.length === expected.length &&
     timingSafeEqual(Buffer.from(parts.v1), Buffer.from(expected));
 }`,
+  requestCreated: 'Idempotency-Key: 00000000-0000-4000-8000-000000000001\n\n'+JSON.stringify(requestEvent({id:"00000000-0000-4000-8000-000000000001",created_at:"2026-12-30T00:00:00Z",page_name:"Example",code_name:"Example",slug:"EXAMPLE",name:"Example",contact:"visitor@example.com",contact_kind:"email",message:"Hello",preferred_date:null}),null,2),
 } as const;
