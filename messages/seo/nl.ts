@@ -1,4 +1,8 @@
 const nl = {
+  "/dashboard/connections": {
+    "title": "Koppelingen",
+    "description": "Aanvragen en boekingen gaan naar de programma’s die je al gebruikt."
+  },
   "/dashboard/requests": {
     "title": "Aanvragen",
     "description": "Nog geen aanvragen. Zet het contactformulier aan op een van je pagina’s."

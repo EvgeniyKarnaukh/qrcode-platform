@@ -1,4 +1,5 @@
 import {retryPageDeliveries,pageFormsEnabled} from "@/modules/pages/server";
+import {connectionsEnabled,deliverConnections} from "@/modules/connections/server";
 import { timingSafeEqual } from "node:crypto";
 import { drainEdgeQueue, reconcileEdge } from "@/modules/codes/server";
 import { advanceDomains, recheckActiveDomains } from "@/modules/domains/server";
@@ -25,6 +26,7 @@ export async function GET(request: Request) {
       console.error("[cron] domain checks failed", error);
     }
     if(job==="retry"&&pageFormsEnabled())try{await retryPageDeliveries();}catch{console.error("[cron] page delivery retry failed");}
+    if(job==="retry"&&pageFormsEnabled()&&connectionsEnabled())try{await deliverConnections();}catch{console.error("[cron] connection delivery retry failed");}
     return Response.json(result, { status: result.ok ? 200 : 500 });
   } catch (error) {
     console.error(`[cron] edge-sync ${job} failed`, error);

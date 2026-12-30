@@ -1,5 +1,5 @@
 import "server-only";
-import { createHmac, randomBytes } from "node:crypto";
+import { randomBytes } from "node:crypto";
 import { scanTotalsOnDay } from "@/modules/analytics/server";
 import { getOwnedCodes, shortLinkFor } from "@/modules/codes/server";
 import { optionalEnv, serviceSupabase } from "@/modules/core/server";
@@ -8,12 +8,12 @@ import { getEntitlements } from "@/modules/entitlements/server";
 import { hasPermission, type AccountContext } from "@/modules/workspaces/server";
 import {
   MAX_WEBHOOKS_PER_ACCOUNT,
-  signatureHeader,
-  signedPayload,
   missedDays,
   WEBHOOK_MAX_FAILURES,
   webhookUrlIssue,
 } from "../domain/api.ts";
+
+import {deliver} from "./deliver.ts";
 
 const siteOrigin = () => optionalEnv("SITE_URL") ?? "https://lifetimeqrcode.com";
 
@@ -117,29 +117,6 @@ export async function enableWebhook(context: AccountContext, id: string): Promis
     .maybeSingle();
   if (error) return { ok: false, error: "failed" };
   return data ? { ok: true } : { ok: false, error: "notFound" };
-}
-
-/** Signs and posts one event. Never follows redirects; 10 s timeout; 2xx = delivered. */
-export async function deliver(endpoint: { url: string; secret: string }, event: object): Promise<number> {
-  const body = JSON.stringify(event);
-  const timestamp = Math.floor(Date.now() / 1000);
-  const mac = createHmac("sha256", endpoint.secret).update(signedPayload(timestamp, body)).digest("hex");
-  try {
-    const response = await fetch(endpoint.url, {
-      method: "POST",
-      redirect: "manual",
-      signal: AbortSignal.timeout(10_000),
-      headers: {
-        "Content-Type": "application/json",
-        "User-Agent": "LifetimeQRCode-Webhooks/1",
-        "Ltqr-Signature": signatureHeader(timestamp, mac),
-      },
-      body,
-    });
-    return response.status;
-  } catch {
-    return 0;
-  }
 }
 
 /** Sends a test event now (dashboard "Send test"). */

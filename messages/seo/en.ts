@@ -1,5 +1,9 @@
 // Metadata only; route keys are kept in sync with app/[lang]/ pages.
 const en = {
+  "/dashboard/connections": {
+    "title": "Connections",
+    "description": "Requests and bookings go to the tools you already use."
+  },
   "/dashboard/requests": {
     "title": "Requests",
     "description": "No requests yet. Turn on the contact form on one of your pages."

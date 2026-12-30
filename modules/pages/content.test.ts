@@ -123,3 +123,14 @@ test("cover and logo use the immutable image endpoint with drawing fallback",()=
   assert.match(html,/width="1200" height="630" fetchpriority="high"/);
   assert.ok(html.includes("/api/pages/files/"+id));
 });
+
+test("booking is private, HTTPS-only, and takes precedence over the main button",()=>{
+ const content=parsePage({name:"Garden",button:{label:"Visit",url:"https://example.com"}});
+ const props={content,messages:en,lang:"en" as const,slug:"example",now:new Date(),origin:"https://lifetimeqrcode.com",branded:true};
+ const booking={enabled:true,label:"Book <now>",url:"https://example.com/book"};
+ const {html}=renderPage({...props,booking});
+ assert.match(html,/class="button primary"[^>]+data-testid="page-book-link"/);
+ assert.ok(html.indexOf("Book &lt;now&gt;")<html.indexOf(">Visit</a>"));
+ assert.doesNotMatch(renderPage({...props,booking:{...booking,url:"javascript:alert(1)"}}).html,/page-book-link/);
+ assert.doesNotMatch(renderPage(props).html,/page-book-link/);
+});

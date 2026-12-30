@@ -8,8 +8,10 @@ import {getCurrentUser} from "@/modules/auth/server";
 import {getAccountContext,hasPermission} from "@/modules/workspaces/server";
 import {getOrganizedCode,shortLinkPartsFor} from "@/modules/codes/server";
 import {isLabelId} from "@/modules/codes";
-import {getEditablePage,editorForm,pageFormsEnabled} from "@/modules/pages/server";
+import {getEditablePage,editorForm,pageFormsEnabled,editorBooking} from "@/modules/pages/server";
 import {getHref,getLocale,getMessages} from "@/modules/i18n/server";
+import {connectionsEnabled} from "@/modules/connections/server";
+import connectionMessages from "@/messages/connections";
 import editorMessages from "@/messages/page-editor";
 import pageMessages from "@/messages/page";
 import siteMessages from "@/messages/site";
@@ -32,5 +34,7 @@ async function Editor({params}:{params:Promise<{lang:string;id:string}>}){
   const [data,entitlements]=await Promise.all([getEditablePage(id,code.name??code.slug),getEntitlements(account.accountId)]);
   const forms=pageFormsEnabled(),included=can(entitlements,"page_form");
   const form=forms&&included?await editorForm(id,account.accountId):null;
-  return <><AccountHeader active="codes"/><PageEditor forms={forms} initialForm={form} pricing={to("/pricing")} id={id} slug={code.slug} initial={data} locale={locale} origin={pageOrigin()} branded={!can(entitlements,"white_label")} link={shortLinkPartsFor(origin,code).link} t={t} m={m} unsafe={safety.unsafeLink} back={to(`/dashboard/codes/${id}`)} backText={s.dashboardUi.title}/></>;
+  const booking=connectionsEnabled()&&can(entitlements,"page_booking")?await editorBooking(id,account.accountId):null;
+  const conn=await getMessages(connectionMessages);
+  return <><AccountHeader active="codes"/><PageEditor bookingEnabled={connectionsEnabled()&&can(entitlements,"page_booking")} initialBooking={booking} conn={conn} forms={forms} initialForm={form} pricing={to("/pricing")} id={id} slug={code.slug} initial={data} locale={locale} origin={pageOrigin()} branded={!can(entitlements,"white_label")} link={shortLinkPartsFor(origin,code).link} t={t} m={m} unsafe={safety.unsafeLink} back={to(`/dashboard/codes/${id}`)} backText={s.dashboardUi.title}/></>;
 }

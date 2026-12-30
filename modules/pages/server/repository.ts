@@ -1,6 +1,7 @@
 import "server-only";
-import { listWorkingPageIds } from "@/modules/codes/server";
+import { listWorkingPageIds,getCodeById } from "@/modules/codes/server";
 import { serviceSupabase } from "@/modules/core/server";
+import {parseBooking} from "../domain/booking.ts";
 import { parsePage } from "../domain/content.ts";
 
 /** Only public content; private account settings are never read by C-38. */
@@ -18,7 +19,15 @@ export async function listPageLinks(afterId:string|null,limit:number) {
     .in("code_id",ids).returns<{code_id:string;content:unknown}[]>();
   if(error) throw new Error("Page links unavailable");
   const links = new Map((data??[]).map(r=>[r.code_id,parsePage(r.content).button?.url??null]));
-  return ids.map(id=>({id,destination:links.get(id)??null}));
+  const {data:settings,error:bookingError}=await serviceSupabase().from("page_settings").select("code_id,account_id,booking").in("code_id",ids).not("booking","is",null).returns<{code_id:string;account_id:string;booking:unknown}[]>();
+  if(bookingError)throw new Error("Booking links unavailable");
+  const bookings=await Promise.all((settings??[]).map(async r=>{
+   const b=parseBooking(r.booking);if(!b?.enabled)return null;
+   const code=await getCodeById(r.code_id);return code?.ownerId===r.account_id?{id:r.code_id,destination:b.url}:null;
+  }));
+  const byId=new Map(bookings.filter(b=>b!==null).map(b=>[b.id,b]));
+  return ids.flatMap(id=>[{id,destination:links.get(id)??null},...(byId.has(id)?[byId.get(id)!]:[])]);
+
 }
 
 export async function insertPendingPage(codeId:string, content:import("../domain/content.ts").PageContent) {

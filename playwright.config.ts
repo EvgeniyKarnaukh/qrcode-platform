@@ -25,6 +25,7 @@ export default defineConfig({
     { name: "mobile", use: { ...devices["Pixel 7"] } },
   ],
   webServer: [
+    {command:"node e2e/fake-connections.mjs",url:"http://localhost:12114/health",reuseExistingServer:!process.env.CI},
     {
       command: "node e2e/fake-stripe.mjs",
       url: "http://localhost:12111/v1/prices",
@@ -47,6 +48,8 @@ export default defineConfig({
         NODE_OPTIONS: [process.env.NODE_OPTIONS, "--import=./e2e/fake-resend.mjs"].filter(Boolean).join(" "),
         RESEND_API_KEY: "re_e2e_fake",
         PAGE_FORMS: "on",
+        CONNECTIONS_KEY: Buffer.alloc(32,42).toString("base64"),
+        CONNECTIONS_TEST_RECEIVER: "http://localhost:12114/events",
         TRUSTPILOT_AFS_EMAIL: "trustpilot-afs@example.com",
         SITE_URL: `http://localhost:${PORT}`,
         NEXT_PUBLIC_GA_MEASUREMENT_ID: "G-E2ETEST",

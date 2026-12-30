@@ -3,3 +3,4 @@ export * from "./domain/art.ts";
 export * from "./domain/render.ts";
 export * from "./domain/requests.ts";
 export { formScript,successMarkup,escapeText,type RenderForm } from "./domain/form-render.ts";
+export * from "./domain/booking.ts";

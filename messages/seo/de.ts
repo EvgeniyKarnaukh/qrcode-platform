@@ -1,4 +1,8 @@
 const de = {
+  "/dashboard/connections": {
+    "title": "Verbindungen",
+    "description": "Anfragen und Buchungen gehen an die Programme, die Sie schon nutzen."
+  },
   "/dashboard/requests": {
     "title": "Anfragen",
     "description": "Noch keine Anfragen. Schalten Sie das Kontaktformular auf einer Ihrer Seiten ein."

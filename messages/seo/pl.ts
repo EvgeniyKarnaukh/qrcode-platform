@@ -1,4 +1,8 @@
 const pl = {
+  "/dashboard/connections": {
+    "title": "Połączenia",
+    "description": "Zgłoszenia i rezerwacje trafiają do narzędzi, których już używasz."
+  },
   "/dashboard/requests": {
     "title": "Zgłoszenia",
     "description": "Nie ma jeszcze zgłoszeń. Włącz formularz kontaktowy na jednej ze stron."
