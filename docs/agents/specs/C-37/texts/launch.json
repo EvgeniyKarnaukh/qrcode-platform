@@ -40,7 +40,7 @@
     "summary": "Use Zapier or Make to pass each request on. For Business and Agency.",
     "steps": [
      "Create a webhook in Make or Zapier and copy its address. Zapier asks for a paid plan for this, Make has a free one.",
-     "In your account open Connections, Any other CRM, paste the address and save.",
+     "In your account open Connections, Any other CRM, paste the address and save. On a phone you find Connections on the Requests page.",
      "Send a test request, then choose your CRM as the next step in Make or Zapier."
     ]
    },
@@ -214,7 +214,7 @@
     "summary": "Leiten Sie jede Anfrage mit Zapier oder Make weiter. Für Business und Agency.",
     "steps": [
      "Erstellen Sie in Make oder Zapier einen Webhook und kopieren Sie seine Adresse. Zapier verlangt dafür einen kostenpflichtigen Tarif, Make bietet einen kostenlosen.",
-     "Öffnen Sie in Ihrem Konto Verbindungen, Anderes CRM, fügen Sie die Adresse ein und speichern Sie.",
+     "Öffnen Sie in Ihrem Konto Verbindungen, Anderes CRM, fügen Sie die Adresse ein und speichern Sie. Auf dem Telefon finden Sie Verbindungen auf der Seite Anfragen.",
      "Senden Sie eine Testanfrage und wählen Sie in Make oder Zapier Ihr CRM als nächsten Schritt."
     ]
    },
@@ -388,7 +388,7 @@
     "summary": "Transmettez chaque demande avec Zapier ou Make. Pour Business et Agency.",
     "steps": [
      "Créez un webhook dans Make ou Zapier et copiez son adresse. Zapier demande une offre payante, Make en propose une gratuite.",
-     "Dans votre compte, ouvrez Connexions, Un autre CRM, collez l’adresse et enregistrez.",
+     "Dans votre compte, ouvrez Connexions, Un autre CRM, collez l’adresse et enregistrez. Sur téléphone, Connexions se trouve sur la page Demandes.",
      "Envoyez une demande de test, puis choisissez votre CRM comme étape suivante dans Make ou Zapier."
     ]
    },
@@ -562,7 +562,7 @@
     "summary": "Pase cada solicitud con Zapier o Make. Para Business y Agency.",
     "steps": [
      "Cree un webhook en Make o Zapier y copie su dirección. Zapier requiere un plan de pago; Make tiene uno gratuito.",
-     "En su cuenta abra Conexiones, Cualquier otro CRM, pegue la dirección y guarde.",
+     "En su cuenta abra Conexiones, Cualquier otro CRM, pegue la dirección y guarde. En el teléfono, Conexiones está en la página Solicitudes.",
      "Envíe una solicitud de prueba y elija su CRM como siguiente paso en Make o Zapier."
     ]
    },
@@ -736,7 +736,7 @@
     "summary": "Inoltra ogni richiesta con Zapier o Make. Per Business e Agency.",
     "steps": [
      "Crea un webhook in Make o Zapier e copia l’indirizzo. Zapier richiede un piano a pagamento, Make ne ha uno gratuito.",
-     "Nel tuo account apri Connessioni, Un altro CRM, incolla l’indirizzo e salva.",
+     "Nel tuo account apri Connessioni, Un altro CRM, incolla l’indirizzo e salva. Sul telefono trovi Connessioni nella pagina Richieste.",
      "Invia una richiesta di prova, poi scegli il tuo CRM come passo successivo in Make o Zapier."
     ]
    },
@@ -910,7 +910,7 @@
     "summary": "Encaminhe cada pedido com o Zapier ou o Make. Para Business e Agency.",
     "steps": [
      "Crie um webhook no Make ou no Zapier e copie o endereço. O Zapier exige um plano pago; o Make tem um gratuito.",
-     "Na sua conta abra Ligações, Outro CRM, cole o endereço e guarde.",
+     "Na sua conta abra Ligações, Outro CRM, cole o endereço e guarde. No telemóvel, Ligações está na página Pedidos.",
      "Envie um pedido de teste e escolha o seu CRM como passo seguinte no Make ou no Zapier."
     ]
    },
@@ -1084,7 +1084,7 @@
     "summary": "Geef elke aanvraag door met Zapier of Make. Voor Business en Agency.",
     "steps": [
      "Maak een webhook in Make of Zapier en kopieer het adres. Zapier vraagt hiervoor een betaald abonnement, Make heeft een gratis abonnement.",
-     "Open in je account Koppelingen, Een ander CRM, plak het adres en sla op.",
+     "Open in je account Koppelingen, Een ander CRM, plak het adres en sla op. Op je telefoon vind je Koppelingen op de pagina Aanvragen.",
      "Stuur een testaanvraag en kies je CRM als volgende stap in Make of Zapier."
     ]
    },
@@ -1258,7 +1258,7 @@
     "summary": "Przekazuj każde zgłoszenie przez Zapier lub Make. Dla Business i Agency.",
     "steps": [
      "Utwórz webhook w Make lub Zapier i skopiuj jego adres. Zapier wymaga płatnego planu, Make ma darmowy.",
-     "Na swoim koncie otwórz Połączenia, Inny CRM, wklej adres i zapisz.",
+     "Na swoim koncie otwórz Połączenia, Inny CRM, wklej adres i zapisz. Na telefonie Połączenia są na stronie Zgłoszenia.",
      "Wyślij zgłoszenie testowe, a potem wybierz swój CRM jako następny krok w Make lub Zapier."
     ]
    },
@@ -1432,7 +1432,7 @@
     "summary": "Передавайте кожен запит через Zapier або Make. Для Business і Agency.",
     "steps": [
      "Створіть вебхук у Make або Zapier і скопіюйте його адресу. Zapier потребує платного тарифу, у Make є безкоштовний.",
-     "У кабінеті відкрийте «Підключення», «Інша CRM», вставте адресу і збережіть.",
+     "У кабінеті відкрийте «Підключення», «Інша CRM», вставте адресу і збережіть. На телефоні «Підключення» є на сторінці «Запити».",
      "Надішліть тестовий запит, а потім виберіть свою CRM наступним кроком у Make або Zapier."
     ]
    },
@@ -1606,7 +1606,7 @@
     "summary": "Her talebi Zapier veya Make ile iletin. Business ve Agency için.",
     "steps": [
      "Make veya Zapier içinde bir webhook oluşturup adresini kopyalayın. Zapier bunun için ücretli plan ister, Make’in ücretsiz planı vardır.",
-     "Hesabınızda Bağlantılar, Başka bir CRM bölümünü açın, adresi yapıştırıp kaydedin.",
+     "Hesabınızda Bağlantılar, Başka bir CRM bölümünü açın, adresi yapıştırıp kaydedin. Telefonda Bağlantılar, Talepler sayfasındadır.",
      "Bir test talebi gönderin, ardından Make veya Zapier içinde sonraki adım olarak CRM’inizi seçin."
     ]
    },

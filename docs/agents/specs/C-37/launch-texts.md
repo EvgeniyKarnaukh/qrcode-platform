@@ -12,3 +12,5 @@ Comes when C-41 is merged. Texts in ten languages: `texts/launch.json`. Legal wo
 5. Then `PAGE_FORMS=on` in production.
 
 Tests: as for C-35 (every text in the HTML of the server, ten languages), links spec, claims checked against entitlements, Lighthouse for one new page in the report.
+
+**Files.** May touch: `app/[lang]/{pricing,help,terms,privacy,dpa}/**`, the three new page folders, `app/_components/landing/**`, `app/_lib/{seo,site}.ts`, `messages/{pricing,help,landing}/**`, the sitemap, e2e. Must not touch: `modules/connections`, `app/[lang]/dashboard/**`, `messages/{connections,requests}` (C-42 may be open), prices, amounts, checkout.
