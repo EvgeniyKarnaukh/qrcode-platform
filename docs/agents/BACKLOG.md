@@ -52,9 +52,9 @@ How to read it:
 | C-39 | A page behind the code, part 2: making and editing it, own photo and logo | codex | done | C-38, then the production Worker deploy | after C-38 | #141 |
 | C-40 | Contact form, email to the owner, Requests | codex | done | C-39 | after C-39 | #144 |
 | C-41 | Connections: booking link, Zapier, Make | codex | done | C-40 | after C-40 | #145 |
+| C-44 | Prices, help, legal texts and three search pages for all this | codex | ready | C-41 (founder approved `legal.md` 29 Dec) | after C-41 | |
 | C-42 | Direct HubSpot, Pipedrive, Zoho CRM, Salesforce | codex | ready | C-41, developer accounts | after C-41 | |
 | C-43 | Booking in the owner's Google or Outlook calendar | codex | queued | C-41, Google and Microsoft apps | after C-41 | |
-| C-44 | Prices, help, legal texts and three search pages for all this | codex | queued | C-41 (founder approved `legal.md` 29 Dec) | after C-41 | |
 | C-25 | New look: Clients and Own domain | codex | done | C-23 | 27 Dec | #97 |
 | C-26 | New look: Brand kits and API | codex | done | C-25 | 28 Dec | #98 |
 | C-30 | New look: My codes, the page of one code and the account menu (mockup approved by the founder 26 Dec) | codex | done | C-26 | 28 Dec | #100 |
@@ -611,10 +611,10 @@ How to read it:
 - **Phrase in the terms** (`rest.md`, section 6): approved by the founder, 27 Dec 2026 ("your plan" instead of "Manage"). Change it in C-36.
 
 ### C-37 to C-44 · A page behind the code, requests, booking, and where buyers come from
-- **Owner:** codex · **Status:** C-37 done (#140, merged 29 Dec); C-38 done (#139); C-39 done (#141, merged 29 Dec); C-40 done (#144, merged 29 Dec, form behind PAGE_FORMS, off in production); C-41 done (#145, merged 30 Dec); C-42 ready; C-43 and C-44 queued. **Asked by:** Yevhen, 28 Dec 2026, who approved the mockups the same day. He wants it as fast as good work allows.
+- **Owner:** codex · **Status:** C-37 done (#140, merged 29 Dec); C-38 done (#139); C-39 done (#141, merged 29 Dec); C-40 done (#144, merged 29 Dec, form behind PAGE_FORMS, off in production); C-41 done (#145, merged 30 Dec); C-44 ready, first; C-42 ready; C-43 queued. **Asked by:** Yevhen, 28 Dec 2026, who approved the mockups the same day. He wants it as fast as good work allows.
 - **Goal:** a scan can open a page we make for the owner, with a contact form, booking and CRM in Business and Agency; and Yevhen sees which promotion brings orders.
 - **Read:** `docs/agents/specs/C-37/README.md` first, every time, then the file of the card: C-37 `analytics.md`, C-38 `page.md`, C-39 `editor.md`, C-40 `form.md`, C-41 `connections.md`, C-42 `crm.md`, C-43 `booking.md`, C-44 `launch-texts.md`. Pictures in `screens/`, drawings in `art/`, words in ten languages in `texts/`.
-- **One card, one session, one PR.** C-37 and C-38 share no files, so two sessions may do them at the same time. All others go one after another.
+- **One card, one session, one PR.** C-37 and C-38 share no files, so two sessions may do them at the same time. C-44 and C-42 may run at the same time too: C-44 leaves `messages/{connections,requests}`, `modules/connections` and `app/[lang]/dashboard/**` alone, C-42 leaves prices, help, legal and search pages alone. All others go one after another.
 - **May touch / must not touch:** the section "Files" of the card. ADR 0003 and its tests stay as they are; prices, amounts and payment steps do not change.
 - **Acceptance criteria:** the section "Tests" of the card; the rules in section 4 of the README; `pnpm check`, `pnpm build`, full e2e and Lighthouse mobile 0.95 or higher; pictures of every state at 360 and 1280 px in the e2e report. Claude compares them with the mockup, applies the migration to staging before the merge and may push small fixes.
 - **Needs from Yevhen** (the card is built and merged without it, the feature stays invisible until then):
