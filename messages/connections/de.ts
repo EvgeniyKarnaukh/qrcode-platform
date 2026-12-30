@@ -50,6 +50,41 @@ const messages = {
     "subject": "{service} nimmt Ihre Anfragen nicht an",
     "text": "Keine Anfrage ist verloren: Alle finden Sie in Ihrem Konto. Bitte öffnen Sie Verbindungen und prüfen Sie diese.",
     "button": "Verbindungen öffnen"
+  },
+  "direct": {
+    "connect": "{service} verbinden",
+    "continue": "Weiter mit {service}",
+    "notNow": "Nicht jetzt",
+    "willAsk": "{service} bittet Sie, sich anzumelden und dies zu erlauben.",
+    "ask1": "Jede Anfrage wird ein Kontakt oder Lead",
+    "ask1Hint": "Mit der Nachricht als Notiz",
+    "ask2": "Wir löschen und überschreiben nichts",
+    "ask2Hint": "Wir suchen zuerst per E-Mail nach einem vorhandenen Kontakt",
+    "ask3": "Sie können jederzeit trennen",
+    "ask3Hint": "Bereits angelegte Kontakte bleiben in {service}",
+    "connected": "Verbunden",
+    "auto": "Jede neue Anfrage geht automatisch an {service}.",
+    "toName": "Name des Kontakts",
+    "toNote": "Notiz",
+    "pageName": "Name der Seite",
+    "toSource": "Quelle",
+    "testMade": "Wir haben einen Testkontakt „{name}“ angelegt. Sie können ihn in {service} löschen.",
+    "handedOver": "Übergeben"
+  },
+  "reason": {
+    "denied": "Der Zugriff wurde nicht erlaubt. Es hat sich nichts geändert.",
+    "expired": "Das hat zu lange gedauert. Bitte verbinden Sie erneut.",
+    "signInAgain": "{service} akzeptiert unseren Zugriff nicht mehr. Bitte verbinden Sie erneut.",
+    "noAnswer": "{service} hat nicht geantwortet. Wir versuchen es erneut.",
+    "rejected": "{service} hat diese Anfrage nicht angenommen. Bitte prüfen Sie dort die Pflichtfelder."
+  },
+  "salesforce": {
+    "id": "Salesforce-Organisations-ID",
+    "step1": "Öffnen Sie in Salesforce Setup, Company Information, und kopieren Sie die Organization ID.",
+    "step2": "Schalten Sie Web-to-Lead ein und lassen Sie die reCAPTCHA-Prüfung aus.",
+    "note": "Salesforce nimmt so bis zu 500 Leads pro Tag an und bestätigt sie nicht einzeln.",
+    "testSent": "Wir haben einen Test-Lead „{name}“ gesendet. Salesforce bestätigt ihn nicht, sehen Sie also bei Ihren Leads nach.",
+    "repeats": "Salesforce legt für jede Anfrage einen neuen Lead an. Was mit Wiederholungen geschieht, entscheiden die Duplikatregeln in Salesforce."
   }
 };
 export default messages;

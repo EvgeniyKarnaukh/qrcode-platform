@@ -50,6 +50,41 @@ const messages = {
     "subject": "{service} n’accepte pas vos demandes",
     "text": "Aucune demande n’est perdue : elles sont toutes dans votre compte. Ouvrez Connexions et vérifiez celle-ci.",
     "button": "Ouvrir Connexions"
+  },
+  "direct": {
+    "connect": "Connecter {service}",
+    "continue": "Continuer avec {service}",
+    "notNow": "Pas maintenant",
+    "willAsk": "{service} vous demandera de vous connecter et d’autoriser l’accès.",
+    "ask1": "Chaque demande devient un contact ou un prospect",
+    "ask1Hint": "Avec le message en note",
+    "ask2": "Nous ne supprimons et n’écrasons rien",
+    "ask2Hint": "Nous cherchons d’abord un contact existant par e-mail",
+    "ask3": "Vous pouvez déconnecter à tout moment",
+    "ask3Hint": "Les contacts déjà créés restent dans {service}",
+    "connected": "Connecté",
+    "auto": "Chaque nouvelle demande part automatiquement vers {service}.",
+    "toName": "Nom du contact",
+    "toNote": "Note",
+    "pageName": "Nom de la page",
+    "toSource": "Source",
+    "testMade": "Nous avons ajouté un contact de test « {name} ». Vous pouvez le supprimer dans {service}.",
+    "handedOver": "Transmise"
+  },
+  "reason": {
+    "denied": "L’accès n’a pas été autorisé. Rien n’a changé.",
+    "expired": "Cela a pris trop de temps. Reconnectez-vous.",
+    "signInAgain": "{service} n’accepte plus notre accès. Reconnectez-vous.",
+    "noAnswer": "{service} n’a pas répondu. Nous allons réessayer.",
+    "rejected": "{service} n’a pas accepté cette demande. Vérifiez-y les champs obligatoires."
+  },
+  "salesforce": {
+    "id": "ID d’organisation Salesforce",
+    "step1": "Dans Salesforce, ouvrez Setup, Company Information, et copiez l’Organization ID.",
+    "step2": "Activez Web-to-Lead et laissez la vérification reCAPTCHA désactivée.",
+    "note": "Salesforce accepte ainsi jusqu’à 500 prospects par jour et ne confirme pas chacun.",
+    "testSent": "Nous avons envoyé un prospect de test nommé « {name} ». Salesforce ne le confirme pas, cherchez-le donc parmi vos prospects.",
+    "repeats": "Salesforce crée un nouveau prospect pour chaque demande. Ses propres règles de doublons décident du sort des répétitions."
   }
 };
 export default messages;

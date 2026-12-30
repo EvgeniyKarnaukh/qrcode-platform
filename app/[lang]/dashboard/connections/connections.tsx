@@ -5,9 +5,11 @@ import {Icon} from "@/app/_components/icon";
 import {accountDanger,accountField,accountPrimary,accountQuiet,accountSheetHeading} from "@/app/_components/chrome-classes";
 import {format,formatDate,type Locale} from "@/modules/i18n";
 import type {ConnectionsMessages} from "@/messages/connections";
-import type {ConnectionSummary} from "@/modules/connections";
+import {DirectConnections} from "./direct";
+import type {CrmService,ConnectionSummary} from "@/modules/connections";
 import {connect,disconnect,showSecret,sendTest,changeAddress} from "./actions";
-export function Connections({rows,t,close,locale}:{rows:ConnectionSummary[];t:ConnectionsMessages;close:string;locale:Locale}){
+export function Connections({rows,t,close,locale,services,labels,initial}:{rows:ConnectionSummary[];t:ConnectionsMessages;close:string;locale:Locale;services:CrmService[];labels:{name:string;contact:string;message:string};initial?:{service:CrmService;result:string}}){
+ const webhookRows=rows.filter(r=>r.service==="webhook");
  const [sheet,setSheet]=useState<"booking"|"new"|string|null>(null);
  const [url,setUrl]=useState("");
  const [secret,setSecret]=useState("");
@@ -18,7 +20,7 @@ export function Connections({rows,t,close,locale}:{rows:ConnectionSummary[];t:Co
  const [confirm,setConfirm]=useState(false);
  const [busy,start]=useTransition();
  const [testedRows,setTestedRows]=useState<Record<string,ConnectionSummary>>({});
- const visibleRows=rows.map(r=>testedRows[r.id]??r);
+ const visibleRows=webhookRows.map(r=>testedRows[r.id]??r);
  const forgetTest=(id:string)=>setTestedRows(previous=>{const next={...previous};delete next[id];return next;});
  const current=visibleRows.find(r=>r.id===sheet);
  const open=(id:string)=>{setSheet(id);setSecret("");setUrl("");setMessage("");setFailed(false);setConfirm(false);};
@@ -30,7 +32,7 @@ export function Connections({rows,t,close,locale}:{rows:ConnectionSummary[];t:Co
  <span className="min-w-0 flex-1"><strong className="block font-semibold">{title}</strong><span className="block text-sm text-muted">{hint}</span></span>
  {status&&<span className="flex items-center gap-1 text-sm text-evergreen-deep">{status==="on"&&<Icon name="check"/>}{t[status]}</span>}<Icon name="chevron-right" className="text-muted"/></button>;
  return <><section className="space-y-2"><h2 className="font-semibold">{t.calendar}</h2>{row("booking",t.book.other,t.book.otherHint,"↗","#51666f")}</section>
- <section className="space-y-2"><h2 className="font-semibold">{t.crm}</h2>{visibleRows.map((r,i)=>row(r.id,t.hook.title+" "+(i+1),t.hook.hint,"+","#51666f",r.status))}{rows.length<3&&row("new",t.hook.title,t.hook.hint,"+","#51666f")}</section>
+ <section className="space-y-2"><h2 className="font-semibold">{t.crm}</h2><DirectConnections services={services} rows={rows} t={t} close={close} locale={locale} labels={labels} initial={initial}/>{visibleRows.map((r,i)=>row(r.id,t.hook.title+" "+(i+1),t.hook.hint,"+","#51666f",r.status))}{webhookRows.length<3&&row("new",t.hook.title,t.hook.hint,"+","#51666f")}</section>
  {sheet&&<Sheet open onClose={done} busy={busy} label={sheet==="booking"?t.book.other:t.hook.title} testId="connection-sheet">
  <h2 className={accountSheetHeading}>{sheet==="booking"?t.book.other:confirm?format(t.disconnect.title,{service:t.hook.title}):t.hook.title}</h2>
  {sheet==="booking"?<p>{t.book.where}</p>:confirm&&current?<><p>{t.disconnect.text}</p>{resultMessage}<button className={accountQuiet} onClick={()=>setConfirm(false)}>{close}</button><button data-testid="connection-confirm-disconnect" disabled={busy} className={accountDanger} onClick={()=>start(async()=>{if(await disconnect(current.id)){forgetTest(current.id);done();}else feedback(false);})}>{t.disconnect.button}</button></>:<>

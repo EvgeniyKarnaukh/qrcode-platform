@@ -50,6 +50,41 @@ const messages = {
     "subject": "{service} nie przyjmuje zgłoszeń",
     "text": "Żadne zgłoszenie nie przepadło: wszystkie są na Twoim koncie. Otwórz Połączenia i sprawdź to połączenie.",
     "button": "Otwórz Połączenia"
+  },
+  "direct": {
+    "connect": "Połącz z {service}",
+    "continue": "Dalej z {service}",
+    "notNow": "Nie teraz",
+    "willAsk": "{service} poprosi o zalogowanie i zgodę.",
+    "ask1": "Każde zgłoszenie staje się kontaktem lub leadem",
+    "ask1Hint": "Z wiadomością jako notatką",
+    "ask2": "Niczego nie usuwamy ani nie nadpisujemy",
+    "ask2Hint": "Najpierw szukamy istniejącego kontaktu po adresie e-mail",
+    "ask3": "Możesz odłączyć w każdej chwili",
+    "ask3Hint": "Utworzone kontakty zostają w {service}",
+    "connected": "Połączono",
+    "auto": "Każde nowe zgłoszenie trafia automatycznie do {service}.",
+    "toName": "Nazwa kontaktu",
+    "toNote": "Notatka",
+    "pageName": "Nazwa strony",
+    "toSource": "Źródło",
+    "testMade": "Dodaliśmy kontakt testowy „{name}”. Możesz go usunąć w {service}.",
+    "handedOver": "Przekazano"
+  },
+  "reason": {
+    "denied": "Nie udzielono dostępu. Nic się nie zmieniło.",
+    "expired": "Trwało to zbyt długo. Połącz ponownie.",
+    "signInAgain": "{service} nie przyjmuje już naszego dostępu. Połącz ponownie.",
+    "noAnswer": "{service} nie odpowiada. Spróbujemy ponownie.",
+    "rejected": "{service} nie przyjmuje tego zgłoszenia. Sprawdź tam pola wymagane."
+  },
+  "salesforce": {
+    "id": "Identyfikator organizacji Salesforce",
+    "step1": "W Salesforce otwórz Setup, Company Information i skopiuj Organization ID.",
+    "step2": "Włącz Web-to-Lead i pozostaw weryfikację reCAPTCHA wyłączoną.",
+    "note": "W ten sposób Salesforce przyjmuje do 500 leadów dziennie i nie potwierdza każdego z nich.",
+    "testSent": "Wysłaliśmy testowy lead o nazwie „{name}”. Salesforce tego nie potwierdza, więc poszukaj go wśród swoich leadów.",
+    "repeats": "Salesforce tworzy nowy lead dla każdego zgłoszenia. O powtórzeniach decydują jego własne reguły duplikatów."
   }
 };
 export default messages;

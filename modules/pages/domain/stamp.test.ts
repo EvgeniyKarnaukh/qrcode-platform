@@ -24,3 +24,11 @@ test("request validation and safe email subject",()=>{
  assert.equal(validateRequest(r,{...form,message:false}).fields.message,"");
  assert.equal(requestSubject("New request from {name}","A\nB"),"New request from A B");
 });
+test("retention cut-offs keep inside the promised maximums",async()=>{
+ const {retentionCutoffs}=await import("./requests.ts");
+ const now=new Date("2026-12-30T03:50:00Z"),c=retentionCutoffs(now);
+ assert.equal(c.requestsExpiringBy,"2026-12-31T03:50:00.000Z");
+ assert.equal(c.senderBefore,"2026-12-29T04:50:00.000Z");
+ assert.equal(c.limitsBefore,"2026-12-29T03:50:00.000Z");
+ assert.equal(c.now,now.toISOString());
+});

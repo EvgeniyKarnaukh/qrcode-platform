@@ -32,7 +32,9 @@
    "id": "Salesforce organization ID",
    "step1": "In Salesforce, open Setup, Company Information, and copy the Organization ID.",
    "step2": "Turn on Web-to-Lead and leave its reCAPTCHA check off.",
-   "note": "Salesforce takes up to 500 leads a day this way and does not confirm each one."
+   "note": "Salesforce takes up to 500 leads a day this way and does not confirm each one.",
+   "testSent": "We sent a test lead named \"{name}\". Salesforce does not confirm it, so look for it among your leads.",
+   "repeats": "Salesforce makes a new lead for each request. Its own duplicate rules decide what happens to repeats."
   }
  },
  "de": {
@@ -67,7 +69,9 @@
    "id": "Salesforce-Organisations-ID",
    "step1": "Öffnen Sie in Salesforce Setup, Company Information, und kopieren Sie die Organization ID.",
    "step2": "Schalten Sie Web-to-Lead ein und lassen Sie die reCAPTCHA-Prüfung aus.",
-   "note": "Salesforce nimmt so bis zu 500 Leads pro Tag an und bestätigt sie nicht einzeln."
+   "note": "Salesforce nimmt so bis zu 500 Leads pro Tag an und bestätigt sie nicht einzeln.",
+   "testSent": "Wir haben einen Test-Lead „{name}“ gesendet. Salesforce bestätigt ihn nicht, sehen Sie also bei Ihren Leads nach.",
+   "repeats": "Salesforce legt für jede Anfrage einen neuen Lead an. Was mit Wiederholungen geschieht, entscheiden die Duplikatregeln in Salesforce."
   }
  },
  "fr": {
@@ -102,7 +106,9 @@
    "id": "ID d’organisation Salesforce",
    "step1": "Dans Salesforce, ouvrez Setup, Company Information, et copiez l’Organization ID.",
    "step2": "Activez Web-to-Lead et laissez la vérification reCAPTCHA désactivée.",
-   "note": "Salesforce accepte ainsi jusqu’à 500 prospects par jour et ne confirme pas chacun."
+   "note": "Salesforce accepte ainsi jusqu’à 500 prospects par jour et ne confirme pas chacun.",
+   "testSent": "Nous avons envoyé un prospect de test nommé « {name} ». Salesforce ne le confirme pas, cherchez-le donc parmi vos prospects.",
+   "repeats": "Salesforce crée un nouveau prospect pour chaque demande. Ses propres règles de doublons décident du sort des répétitions."
   }
  },
  "es": {
@@ -137,7 +143,9 @@
    "id": "ID de organización de Salesforce",
    "step1": "En Salesforce, abra Setup, Company Information, y copie el Organization ID.",
    "step2": "Active Web-to-Lead y deje desactivada la verificación reCAPTCHA.",
-   "note": "Salesforce acepta así hasta 500 clientes potenciales al día y no confirma cada uno."
+   "note": "Salesforce acepta así hasta 500 clientes potenciales al día y no confirma cada uno.",
+   "testSent": "Enviamos un cliente potencial de prueba llamado «{name}». Salesforce no lo confirma, así que búsquelo entre sus clientes potenciales.",
+   "repeats": "Salesforce crea un cliente potencial nuevo por cada solicitud. Sus propias reglas de duplicados deciden qué pasa con las repeticiones."
   }
  },
  "it": {
@@ -172,7 +180,9 @@
    "id": "ID organizzazione Salesforce",
    "step1": "In Salesforce apri Setup, Company Information, e copia l’Organization ID.",
    "step2": "Attiva Web-to-Lead e lascia disattivato il controllo reCAPTCHA.",
-   "note": "In questo modo Salesforce accetta fino a 500 lead al giorno e non li conferma uno per uno."
+   "note": "In questo modo Salesforce accetta fino a 500 lead al giorno e non li conferma uno per uno.",
+   "testSent": "Abbiamo inviato un lead di prova chiamato «{name}». Salesforce non lo conferma, quindi cercalo tra i tuoi lead.",
+   "repeats": "Salesforce crea un nuovo lead per ogni richiesta. Le sue regole sui duplicati decidono cosa succede alle ripetizioni."
   }
  },
  "pt": {
@@ -207,7 +217,9 @@
    "id": "ID da organização Salesforce",
    "step1": "No Salesforce, abra Setup, Company Information, e copie o Organization ID.",
    "step2": "Ative o Web-to-Lead e deixe a verificação reCAPTCHA desligada.",
-   "note": "Desta forma o Salesforce aceita até 500 potenciais clientes por dia e não confirma cada um."
+   "note": "Desta forma o Salesforce aceita até 500 potenciais clientes por dia e não confirma cada um.",
+   "testSent": "Enviámos um potencial cliente de teste chamado «{name}». O Salesforce não o confirma, por isso procure-o entre os seus potenciais clientes.",
+   "repeats": "O Salesforce cria um novo potencial cliente para cada pedido. As regras de duplicados do próprio Salesforce decidem o que acontece às repetições."
   }
  },
  "nl": {
@@ -242,7 +254,9 @@
    "id": "Salesforce-organisatie-ID",
    "step1": "Open in Salesforce Setup, Company Information, en kopieer de Organization ID.",
    "step2": "Zet Web-to-Lead aan en laat de reCAPTCHA-controle uit.",
-   "note": "Salesforce neemt zo tot 500 leads per dag aan en bevestigt ze niet afzonderlijk."
+   "note": "Salesforce neemt zo tot 500 leads per dag aan en bevestigt ze niet afzonderlijk.",
+   "testSent": "We hebben een testlead met de naam ‘{name}’ verstuurd. Salesforce bevestigt dit niet, dus zoek hem tussen je leads.",
+   "repeats": "Salesforce maakt voor elke aanvraag een nieuwe lead. De eigen duplicaatregels van Salesforce bepalen wat er met herhalingen gebeurt."
   }
  },
  "pl": {
@@ -277,7 +291,9 @@
    "id": "Identyfikator organizacji Salesforce",
    "step1": "W Salesforce otwórz Setup, Company Information i skopiuj Organization ID.",
    "step2": "Włącz Web-to-Lead i pozostaw weryfikację reCAPTCHA wyłączoną.",
-   "note": "W ten sposób Salesforce przyjmuje do 500 leadów dziennie i nie potwierdza każdego z nich."
+   "note": "W ten sposób Salesforce przyjmuje do 500 leadów dziennie i nie potwierdza każdego z nich.",
+   "testSent": "Wysłaliśmy testowy lead o nazwie „{name}”. Salesforce tego nie potwierdza, więc poszukaj go wśród swoich leadów.",
+   "repeats": "Salesforce tworzy nowy lead dla każdego zgłoszenia. O powtórzeniach decydują jego własne reguły duplikatów."
   }
  },
  "uk": {
@@ -312,7 +328,9 @@
    "id": "Ідентифікатор організації Salesforce",
    "step1": "У Salesforce відкрийте Setup, Company Information і скопіюйте Organization ID.",
    "step2": "Увімкніть Web-to-Lead і залиште перевірку reCAPTCHA вимкненою.",
-   "note": "Так Salesforce приймає до 500 лідів на день і не підтверджує кожен окремо."
+   "note": "Так Salesforce приймає до 500 лідів на день і не підтверджує кожен окремо.",
+   "testSent": "Ми надіслали тестовий лід «{name}». Salesforce цього не підтверджує, тож шукайте його серед своїх лідів.",
+   "repeats": "Salesforce створює новий лід для кожного запиту. Що буде з повторами, вирішують його власні правила дублікатів."
   }
  },
  "tr": {
@@ -347,7 +365,9 @@
    "id": "Salesforce kuruluş kimliği",
    "step1": "Salesforce içinde Setup, Company Information bölümünü açıp Organization ID değerini kopyalayın.",
    "step2": "Web-to-Lead özelliğini açın ve reCAPTCHA denetimini kapalı bırakın.",
-   "note": "Salesforce bu yolla günde 500 adede kadar potansiyel müşteri kabul eder ve her birini ayrıca onaylamaz."
+   "note": "Salesforce bu yolla günde 500 adede kadar potansiyel müşteri kabul eder ve her birini ayrıca onaylamaz.",
+   "testSent": "\"{name}\" adlı bir test potansiyel müşterisi gönderdik. Salesforce bunu onaylamaz, bu yüzden potansiyel müşterilerinizin arasında arayın.",
+   "repeats": "Salesforce her talep için yeni bir potansiyel müşteri kaydı oluşturur. Tekrarlara ne olacağına kendi yinelenen kayıt kuralları karar verir."
   }
  }
 }

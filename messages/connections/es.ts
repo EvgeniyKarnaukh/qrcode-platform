@@ -50,6 +50,41 @@ const messages = {
     "subject": "{service} no acepta sus solicitudes",
     "text": "No se ha perdido ninguna solicitud: están todas en su cuenta. Abra Conexiones y revise esta.",
     "button": "Abrir Conexiones"
+  },
+  "direct": {
+    "connect": "Conectar {service}",
+    "continue": "Continuar con {service}",
+    "notNow": "Ahora no",
+    "willAsk": "{service} le pedirá que inicie sesión y lo permita.",
+    "ask1": "Cada solicitud se convierte en un contacto o cliente potencial",
+    "ask1Hint": "Con el mensaje como nota",
+    "ask2": "Nunca borramos ni sobrescribimos nada",
+    "ask2Hint": "Primero buscamos un contacto existente por correo",
+    "ask3": "Puede desconectar cuando quiera",
+    "ask3Hint": "Los contactos ya creados se quedan en {service}",
+    "connected": "Conectado",
+    "auto": "Cada solicitud nueva llega sola a {service}.",
+    "toName": "Nombre del contacto",
+    "toNote": "Nota",
+    "pageName": "Nombre de la página",
+    "toSource": "Origen",
+    "testMade": "Hemos añadido un contacto de prueba «{name}». Puede borrarlo en {service}.",
+    "handedOver": "Entregada"
+  },
+  "reason": {
+    "denied": "No se permitió el acceso. No ha cambiado nada.",
+    "expired": "Ha tardado demasiado. Conéctese de nuevo.",
+    "signInAgain": "{service} ya no acepta nuestro acceso. Conecte de nuevo.",
+    "noAnswer": "{service} no respondió. Lo intentaremos de nuevo.",
+    "rejected": "{service} no aceptó esta solicitud. Revise allí los campos obligatorios."
+  },
+  "salesforce": {
+    "id": "ID de organización de Salesforce",
+    "step1": "En Salesforce, abra Setup, Company Information, y copie el Organization ID.",
+    "step2": "Active Web-to-Lead y deje desactivada la verificación reCAPTCHA.",
+    "note": "Salesforce acepta así hasta 500 clientes potenciales al día y no confirma cada uno.",
+    "testSent": "Enviamos un cliente potencial de prueba llamado «{name}». Salesforce no lo confirma, así que búsquelo entre sus clientes potenciales.",
+    "repeats": "Salesforce crea un cliente potencial nuevo por cada solicitud. Sus propias reglas de duplicados deciden qué pasa con las repeticiones."
   }
 };
 export default messages;
