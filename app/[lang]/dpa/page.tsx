@@ -2,6 +2,7 @@ import { seoMetadata, SeoJsonLd } from "@/app/_lib/seo";
 import Link from "next/link";
 import { getHref } from "@/modules/i18n/server";
 import { formatLegalDate, LegalPage } from "@/app/_components/legal-page";
+import {calendarEnabled} from "@/modules/connections/server";
 import { site } from "@/app/_lib/site";
 
 export function generateMetadata() {
@@ -11,6 +12,7 @@ export function generateMetadata() {
 export default async function DpaPage() {
   const to = await getHref();
   const { legal } = site;
+  const calendars=calendarEnabled("google")||calendarEnabled("microsoft");
   const email = <a href="#contact">our support address</a>;
   return (
     <LegalPage title="Data processing agreement" updated={formatLegalDate(site.termsVersion)}>
@@ -27,12 +29,12 @@ export default async function DpaPage() {
       <ul>
         <li>
           <strong>Purpose:</strong> running your account: storing and showing your codes, hosted pages and scan
-          statistics, receiving, storing and passing on requests from your contact forms, giving your team access, sending invitations, and serving your API and webhooks.
+          statistics, receiving, storing and passing on requests from your contact forms{calendars?", taking bookings into the calendar you connect":""}, giving your team access, sending invitations, and serving your API and webhooks.
         </li>
         <li>
           <strong>Data:</strong> names, emails, phone numbers, job titles, addresses and other details you put into
           contact cards and other hosted pages; team members&rsquo; and invited people&rsquo;s emails and roles; client
-          names; any personal data inside links you set; what visitors send through your contact form: name, phone number or email address, message, preferred date, and the time and page.
+          names; any personal data inside links you set; what visitors send through your contact form: name, phone number or email address, message, preferred date, and the time and page{calendars?", and bookings: name, email address, service and time":""}.
         </li>
         <li>
           <strong>People concerned:</strong> your employees, team members, clients and their contacts, and anyone whose
@@ -51,7 +53,7 @@ export default async function DpaPage() {
         protection law, we will tell you. If EU or Irish law requires us to process data otherwise, we will tell you
         first unless the law forbids it.
       </p>
-      <p>Connecting another service, such as Zapier, Make or your CRM, is an instruction to send requests there. That service works for you, not for us. It is not our sub-processor, and your own agreement with it applies.</p>
+      <p>Connecting another service, such as Zapier, Make or your CRM{calendars?", or your calendar":""}, is an instruction to send requests there. That service works for you, not for us. It is not our sub-processor, and your own agreement with it applies.</p>
 
       <h2 data-testid="legal-heading" id="confidentiality-and-security">3. Confidentiality and security</h2>
       <p>

@@ -22,7 +22,7 @@ export async function listPageLinks(afterId:string|null,limit:number) {
   const {data:settings,error:bookingError}=await serviceSupabase().from("page_settings").select("code_id,account_id,booking").in("code_id",ids).not("booking","is",null).returns<{code_id:string;account_id:string;booking:unknown}[]>();
   if(bookingError)throw new Error("Booking links unavailable");
   const bookings=await Promise.all((settings??[]).map(async r=>{
-   const b=parseBooking(r.booking);if(!b?.enabled)return null;
+   const b=parseBooking(r.booking);if(!b?.enabled||b.mode==="calendar")return null;
    const code=await getCodeById(r.code_id);return code?.ownerId===r.account_id?{id:r.code_id,destination:b.url}:null;
   }));
   const byId=new Map(bookings.filter(b=>b!==null).map(b=>[b.id,b]));
