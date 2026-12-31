@@ -4,7 +4,13 @@ import {localDb,signInBuyer,uniqueEmail,decodePng} from "./helpers";
 import {dismissCookies} from "./new-look-c27-helpers";
 import {parsePage,renderPage} from "../modules/pages";
 import messages from "../messages/page/en";
-import editorMessages from "../messages/page-editor";
+import de from "@/messages/page-editor/de";
+import nl from "@/messages/page-editor/nl";
+import uk from "@/messages/page-editor/uk";
+import tr from "@/messages/page-editor/tr";
+
+// Playwright does not resolve the lazy locale imports like Next does.
+const editorTranslations = {de,nl,uk,tr};
 
 async function capture(page:Page,info:TestInfo,name:string){
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
@@ -165,7 +171,7 @@ test("buy page by card, keep canceled draft and print the same slug through both
 
   // Test both states and long link wrapping in the four requested translations.
   for(const lang of ["de","nl","uk","tr"] as const){
-    const t=await editorMessages.load(lang);
+    const t=editorTranslations[lang];
     await page.goto("/"+lang+detail);
     await expect(linkChoice).toContainText(t.choose.link);
     await expect(linkChoice).toContainText(t.choose.now);
@@ -189,7 +195,7 @@ test("buy page by card, keep canceled draft and print the same slug through both
   await expect(linkChoice).toContainText(retained);
   await captureChoice(page,info,`${width}-page-chosen`);
   for(const lang of ["de","nl","uk","tr"] as const){
-    const t=await editorMessages.load(lang);
+    const t=editorTranslations[lang];
     await page.goto("/"+lang+detail);
     await expect(pageChoice).toContainText(t.choose.page);
     await expect(pageChoice).toContainText(t.choose.now);
@@ -333,6 +339,10 @@ test("buy a page with credit; upload scrubbed images, handle R2 outage and prese
     await noAccess.getByTestId("account-menu").click();
     await noAccess.getByTestId("account-switcher").selectOption(owner);
     await noAccess.getByTestId("switch-account").click();
+    // The switch is a server action; navigating immediately can abort it before
+    // the workspace cookie is set. Both requests below must use the viewer account.
+    await expect(noAccess.getByTestId("account-menu-sheet")).toBeHidden();
+    await expect.poll(async()=> (await outsider.cookies()).find(cookie=>cookie.name==="ltqr_account")?.value).toBe(owner);
     await noAccess.goto("/dashboard/codes/"+code.id+"/page");
     await expect(noAccess.getByTestId("code-not-found")).toBeVisible();
     await noAccess.goto("/dashboard/codes/"+code.id);

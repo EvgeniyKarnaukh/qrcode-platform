@@ -32,3 +32,6 @@ export async function changeAddress(id:string,url:string){
 export async function connectSalesforceAction(org:string){
  try{const a=await account();if(!a)return null;const id=await connectSalesforce(a,org);if(id)revalidatePath("/[lang]/dashboard/connections","page");return id;}catch{return null;}
 }
+export async function calendarListAction(){try{const a=await account();return a?await (await import("@/modules/connections/server")).calendarChoices(a):[];}catch{return [];}}
+export async function calendarSaveAction(settings:unknown){try{const a=await account();if(!a)return false;const ok=await (await import("@/modules/connections/server")).saveCalendarSettings(a,settings);if(ok)revalidatePath("/[lang]/dashboard/connections","page");return ok;}catch{return false;}}
+export async function calendarDisconnectAction(){try{const a=await account();if(!a)return false;const ok=await (await import("@/modules/connections/server")).disconnectCalendar(a);if(ok)revalidatePath("/[lang]/dashboard/connections","page");return ok;}catch{return false;}}

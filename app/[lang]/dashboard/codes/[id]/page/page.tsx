@@ -10,7 +10,8 @@ import {getOrganizedCode,shortLinkPartsFor} from "@/modules/codes/server";
 import {isLabelId} from "@/modules/codes";
 import {getEditablePage,editorForm,pageFormsEnabled,editorBooking} from "@/modules/pages/server";
 import {getHref,getLocale,getMessages} from "@/modules/i18n/server";
-import {connectionsEnabled} from "@/modules/connections/server";
+import {connectionsEnabled,calendarSummary} from "@/modules/connections/server";
+import bookingMessages from "@/messages/booking";
 import connectionMessages from "@/messages/connections";
 import editorMessages from "@/messages/page-editor";
 import pageMessages from "@/messages/page";
@@ -35,6 +36,8 @@ async function Editor({params}:{params:Promise<{lang:string;id:string}>}){
   const forms=pageFormsEnabled(),included=can(entitlements,"page_form");
   const form=forms&&included?await editorForm(id,account.accountId):null;
   const booking=connectionsEnabled()&&can(entitlements,"page_booking")?await editorBooking(id,account.accountId):null;
+  const calendar=can(entitlements,"page_booking")?await calendarSummary(account.accountId):null;
+  const bookCopy=await getMessages(bookingMessages);
   const conn=await getMessages(connectionMessages);
-  return <><AccountHeader active="codes"/><PageEditor bookingEnabled={connectionsEnabled()&&can(entitlements,"page_booking")} initialBooking={booking} conn={conn} forms={forms} initialForm={form} pricing={to("/pricing")} id={id} slug={code.slug} initial={data} locale={locale} origin={pageOrigin()} branded={!can(entitlements,"white_label")} link={shortLinkPartsFor(origin,code).link} t={t} m={m} unsafe={safety.unsafeLink} back={to(`/dashboard/codes/${id}`)} backText={s.dashboardUi.title}/></>;
+  return <><AccountHeader active="codes"/><PageEditor calendarReady={calendar?.status==="on"&&!!calendar.settings} bookCopy={bookCopy} bookingEnabled={connectionsEnabled()&&can(entitlements,"page_booking")} initialBooking={booking} conn={conn} forms={forms} initialForm={form} pricing={to("/pricing")} id={id} slug={code.slug} initial={data} locale={locale} origin={pageOrigin()} branded={!can(entitlements,"white_label")} link={shortLinkPartsFor(origin,code).link} t={t} m={m} unsafe={safety.unsafeLink} back={to(`/dashboard/codes/${id}`)} backText={s.dashboardUi.title}/></>;
 }
