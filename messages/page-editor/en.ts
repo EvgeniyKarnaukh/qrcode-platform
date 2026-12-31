@@ -3,18 +3,26 @@ const messages = {
     "question": "What should the code open?",
     "website": "My website",
     "websiteHint": "Any link you already have",
-    "page": "A page we make for you",
-    "pageHint": "No website needed. Included with every permanent code.",
+    "page": "Landing page",
+    "pageHint": "A page we make for you. No website needed. Included with every permanent code.",
     "other": "Wi-Fi, contact, event and more"
   },
   "afterPaying": "You add buttons, opening hours and your own photo after paying.",
   "fillIn": "Fill in your page",
+  "choose": {
+    "link": "My link",
+    "linkEmpty": "No link yet",
+    "page": "Landing page",
+    "pageHint": "A page we make for you. No website needed.",
+    "now": "Opens now"
+  },
   "switch": {
-    "toPage": "Open a page we make for you instead",
-    "title": "Open a page instead of your link?",
+    "title": "Open the landing page instead of your link?",
     "text": "The printed code stays the same. We keep your link, so you can go back at any time.",
-    "confirm": "Make the page",
-    "toLink": "Open a link instead"
+    "confirm": "Open the landing page",
+    "back": "Open your link instead of the landing page?",
+    "backText": "The printed code stays the same. We keep your landing page, so you can go back at any time.",
+    "backConfirm": "Open my link"
   },
   "same": "Your printed code stays the same.",
   "title": "Your page",

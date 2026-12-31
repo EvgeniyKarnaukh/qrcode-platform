@@ -730,7 +730,7 @@ const en = {
       "h1": "A contact form behind your QR code",
       "intro": "People scan, write what they need, and you get it by email while they still remember you.",
       "steps": [
-        "Make a permanent code and choose A page we make for you.",
+        "Make a permanent code and choose “Landing page”.",
         "With Business or Agency, turn on the contact form and choose what to ask.",
         "Print the code and answer requests from your email or your account."
       ],

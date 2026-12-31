@@ -24,7 +24,7 @@ const copy = {
       "title": "Kodunuz için sayfa oluşturma",
       "summary": "Web siteniz olmadan, taramadan sonra işletmenizi gösterin.",
       "steps": [
-        "Kalıcı kod oluştururken \"Sizin için hazırladığımız bir sayfa\" seçeneğini seçin. Ad, kısa metin ve resim ekleyin, ardından ödeyin veya kredi kullanın.",
+        "Kalıcı kod oluştururken \"Açılış sayfası\" seçeneğini seçin. Ad, kısa metin ve resim ekleyin, ardından ödeyin veya kredi kullanın.",
         "Kodu Kodlarım bölümünde açın ve Düzenle seçeneğini seçin. Ana düğme, iletişim bilgileri ve çalışma saatleri gibi ihtiyacınız olan bölümleri açın.",
         "Kaydedin ve kodu tarayın. Sayfayı istediğiniz zaman değiştirebilirsiniz, basılı kod aynı kalır."
       ]

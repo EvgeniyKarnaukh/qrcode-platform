@@ -701,7 +701,7 @@ const pl = {
       "h1": "Formularz kontaktowy za Twoim kodem QR",
       "intro": "Ludzie skanują, piszą, czego potrzebują, a Ty od razu dostajesz to e-mailem.",
       "steps": [
-        "Utwórz stały kod i wybierz „Strona, którą zrobimy dla Ciebie”.",
+        "Utwórz stały kod i wybierz „Landing page”.",
         "W planie Business lub Agency włącz formularz i wybierz pytania.",
         "Wydrukuj kod i odpowiadaj z poczty lub konta."
       ],

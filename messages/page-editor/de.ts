@@ -3,18 +3,26 @@ const messages = {
     "question": "Was soll der Code öffnen?",
     "website": "Meine Website",
     "websiteHint": "Jeder Link, den Sie schon haben",
-    "page": "Eine Seite, die wir für Sie erstellen",
-    "pageHint": "Keine Website nötig. Bei jedem dauerhaften Code dabei.",
+    "page": "Landingpage",
+    "pageHint": "Eine Seite, die wir für Sie erstellen. Keine Website nötig. Bei jedem dauerhaften Code dabei.",
     "other": "WLAN, Kontakt, Termin und mehr"
   },
   "afterPaying": "Buttons, Öffnungszeiten und Ihr eigenes Foto ergänzen Sie nach der Zahlung.",
   "fillIn": "Seite ausfüllen",
+  "choose": {
+    "link": "Mein Link",
+    "linkEmpty": "Noch kein Link",
+    "page": "Landingpage",
+    "pageHint": "Eine Seite, die wir für Sie erstellen. Keine Website nötig.",
+    "now": "Öffnet sich jetzt"
+  },
   "switch": {
-    "toPage": "Stattdessen eine von uns erstellte Seite öffnen",
-    "title": "Seite statt Ihres Links öffnen?",
+    "title": "Landingpage statt Ihres Links öffnen?",
     "text": "Der gedruckte Code bleibt gleich. Ihr Link bleibt gespeichert, Sie können jederzeit zurück.",
-    "confirm": "Seite erstellen",
-    "toLink": "Stattdessen einen Link öffnen"
+    "confirm": "Landingpage öffnen",
+    "back": "Ihren Link statt der Landingpage öffnen?",
+    "backText": "Der gedruckte Code bleibt gleich. Ihre Landingpage bleibt gespeichert, Sie können jederzeit zurück.",
+    "backConfirm": "Meinen Link öffnen"
   },
   "same": "Ihr gedruckter Code bleibt gleich.",
   "title": "Ihre Seite",

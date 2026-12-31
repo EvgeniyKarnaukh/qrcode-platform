@@ -6,6 +6,7 @@ import {makePage} from "./page-actions";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useMemo, useRef, useState, useEffect, useTransition, type FormEvent, type ReactNode } from "react";
 import { Icon } from "@/app/_components/icon";
+import { PageIcon } from "@/app/_components/account/page-preview";
 import { Sheet } from "@/app/_components/account/sheet";
 import { RowMenu } from "@/app/_components/account/row-menu";
 import { accountHeading, accountField, accountPrimary, accountQuiet, accountPair, accountSheetHeading } from "@/app/_components/chrome-classes";
@@ -30,14 +31,14 @@ import { assignCodeToClientAction, startTransferAction, cancelTransferAction } f
 import { setCodeAddress } from "../../domains/actions";
 
 type Copy = Messages<typeof siteEn>["dashboardUi"];
-type View = "switch-page" | "menu" | "edit" | "print" | "labels" | "client" | "domain" | "transfer";
+type View = "switch-page" | "switch-link" | "menu" | "edit" | "print" | "labels" | "client" | "domain" | "transfer";
 const row = "flex min-h-[56px] min-w-0 items-center justify-between gap-3 border-t border-line py-3.5 text-[17px] no-underline";
 const quiet = "inline-flex min-h-11 shrink-0 cursor-pointer items-center justify-center gap-1 font-medium text-evergreen-deep disabled:opacity-50";
 export function CodeDetail({ code, t, copy, generator, team, domains, design, labels, assigned, client, hosts, currentHost,
-  transfer, transferable, editable, pageCode = false, editor,editorHref,oldDestination,pictureAlt, designHref }: {
+  transfer, transferable, editable, switchable, pageCode = false, editor,editorHref,oldDestination,pictureAlt, designHref }: {
   code: CardCode; t: DashboardMessages; copy: Copy; generator: GeneratorMessages; team: DashboardTeamMessages; domains: DomainsMessages;
   design: CodeStyleMessages; labels: CodeLabel[]; assigned: CodeLabels; client: { current: string | null; name?: string; options: { id: string; name: string; archived: boolean }[]; included: boolean };
-  hosts: string[]; currentHost: string | null; transfer?: { id: string; text: string }; transferable: boolean; editable: boolean;
+  hosts: string[]; currentHost: string | null; transfer?: { id: string; text: string }; transferable: boolean; editable: boolean; switchable: boolean;
   pictureAlt: string; designHref: string; pageCode?: boolean; editor:PageEditorMessages;editorHref:string;oldDestination:string;
 }) {
   const router=useRouter();
@@ -87,8 +88,24 @@ export function CodeDetail({ code, t, copy, generator, team, domains, design, la
     if (view === "domain") run(async () => { const r = await setCodeAddress(code.id, {}, form); return r.done ? undefined : r.error ? domains.errors[r.error] : t.failed; }, domains.addressSaved);
     if (view === "transfer") run(async () => { const r = await startTransferAction(code.id, {}, form); return r.ok ? undefined : r.error ?? t.failed; }, team.saved);
   }
+  function switchToLink() {
+    if (inFlight.current) return;
+    if (!oldDestination) {
+      setView("edit");
+      setError(editor.choose.linkEmpty);
+      return;
+    }
+    run(async () => {
+      const form = new FormData();
+      form.set("destination", oldDestination);
+      form.set("name", code.name ?? "");
+      const result = await saveCode(code.id, {}, form);
+      if (result.saved) return undefined;
+      setView("edit");
+      return result.error ?? t.failed;
+    }, copy.saved);
+  }
   const actions = [
-    ...(editable&&pageCode?[{label:editor.switch.toLink,testId:"switch-to-link",run:()=>show("edit")}]:[]),
     ...(editable ? [{ label: t.folderTags, testId: "organize-code", run: () => show("labels") }] : []),
     ...(canClient ? [{ label: team.clientLabel, testId: "code-client-toggle", run: () => show("client") }] : []),
     ...(canDomain ? [{ label: domains.addressLabel, testId: "code-address-toggle", run: () => show("domain") }] : []),
@@ -96,7 +113,7 @@ export function CodeDetail({ code, t, copy, generator, team, domains, design, la
     ...(editable ? [{ label: active ? copy.archive : copy.restore, testId: "archive-code", run: () => run(async () => { await setArchived(code.id, active); return undefined; }, t.saved) }] : []),
   ];
   const menuName = format(team.clientOptions, { name });
-  const title = view === "switch-page"?editor.switch.title:view === "edit" ? (code.content ? copy.editContent : t.editTitle) : view === "print" ? copy.pdfPrint :
+  const title = view === "switch-page" ? editor.switch.title : view === "switch-link" ? editor.switch.back : view === "edit" ? (code.content ? copy.editContent : t.editTitle) : view === "print" ? copy.pdfPrint :
     view === "labels" ? t.folderTags : view === "client" ? team.clientLabel : view === "domain" ? domains.addressLabel : team.transfer;
   const button = (label: string, testId: string, next: View, icon?: ReactNode) => <button type="button" className={quiet} data-testid={testId}
     aria-haspopup="dialog" onClick={e => show(next, e.currentTarget)}>{icon}{label}</button>;
@@ -133,10 +150,33 @@ export function CodeDetail({ code, t, copy, generator, team, domains, design, la
           }, t.saved)}>{team.cancelTransfer}</button>
         </div>}
         {error && !view && <p role="alert" className="text-alert">{error}</p>}
-        <div className={row}>
+        {switchable ? <fieldset data-testid="code-kind-choice" className="min-w-0 border-t border-line pb-3.5">
+          <legend className="sr-only">{editor.kind.question}</legend>
+          <p aria-hidden="true" className="mb-2 pt-3.5 font-semibold">{editor.kind.question}</p>
+          <div className="divide-y divide-line">
+            {(["link", "page"] as const).map(kind => {
+              const chosen = pageCode === (kind === "page");
+              return <div key={kind} className={`flex min-w-0 items-center rounded-xl ${chosen ? "bg-aqua-soft" : ""}`}>
+                <button type="button" data-testid={`code-kind-${kind}`} aria-pressed={chosen}
+                  aria-haspopup={chosen ? undefined : "dialog"}
+                  className="flex min-h-[54px] min-w-0 flex-1 cursor-pointer items-center gap-3 rounded-xl px-3 py-2 text-left text-[17px] font-medium"
+                  onClick={e => { if (!chosen) show(kind === "page" ? "switch-page" : "switch-link", e.currentTarget); }}>
+                  <PageIcon name={kind === "page" ? "page" : "website"} />
+                  <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">
+                    {editor.choose[kind]}
+                    <span className={`text-sm font-normal text-muted ${kind === "link" ? "line-clamp-2" : "block"}`}>{kind === "link" ? oldDestination || editor.choose.linkEmpty : editor.choose.pageHint}</span>
+                    {chosen && <span className="block text-sm font-semibold text-evergreen-deep">{editor.choose.now}</span>}
+                  </span>
+                  {chosen && <Icon name="check" />}
+                </button>
+                {chosen && <div className="shrink-0 pr-3 [&>a]:min-w-11 [&>button]:min-w-11">{pageCode ? <Link className={quiet} data-testid="edit-page" href={editorHref}>{t.edit}</Link> : button(t.edit, "edit-code", "edit")}</div>}
+              </div>;
+            })}
+          </div>
+        </fieldset> : <div className={row}>
           <div className="min-w-0"><p className="text-[15px] text-muted">{copy.opens}</p><p className="[overflow-wrap:anywhere]">{destination}</p></div>
           {editable && (pageCode?<Link className={quiet} data-testid="edit-page" href={editorHref}>{t.edit}</Link>:button(t.edit, "edit-code", "edit"))}
-        </div>
+        </div>}
         <div className={row}>
           <div className="min-w-0"><p className="text-[15px] text-muted">{copy.short}</p><p className="select-text [overflow-wrap:anywhere]">{copyState === "failed" ? code.link : <><span aria-hidden="true">{code.link.replace(/^https?:\/\//, "")}</span><span className="sr-only select-none">{code.link}</span></>}</p></div>
           <button type="button" data-testid="copy-short-link" aria-label={copyState === "copied" ? copy.copied : copy.copyLink} onClick={() => void copyLink()} className={quiet}><Icon name="copy" />{copyState === "copied" ? copy.copied : t.copy}</button>
@@ -148,15 +188,23 @@ export function CodeDetail({ code, t, copy, generator, team, domains, design, la
         {!editable && <div className="mt-4">{labelsText}</div>}
       </div>
     </div>
-    {view && view !== "menu" && <Sheet open onClose={close} label={title} testId={`code-${view}-sheet`} busy={busy} opener={opener}>
+    {view && view !== "menu" && <Sheet key={view} open onClose={close} label={title} testId={`code-${view}-sheet`} busy={busy} opener={opener}>
       <h2 className={accountSheetHeading}>{title}</h2>
-      {view==="switch-page"?<><p>{editor.switch.text}</p><button className={accountPrimary} type="button" data-testid="confirm-switch-page" disabled={busy} onClick={()=>run(async()=>{if(!await makePage(code.id))return t.failed;router.push(editorHref);return undefined;},copy.saved)}>{editor.switch.confirm}</button>{error&&<p role="alert">{error}</p>}<button type="button" className={accountQuiet} onClick={close}>{copy.close}</button></>:view === "print" ? <><PrintBar matrix={matrix} style={code.style} filename={`qr-${code.slug}`} m={generator.download} compact /><button type="button" className={accountQuiet} onClick={close}>{copy.close}</button></>
+      {view === "switch-page" || view === "switch-link" ? <>
+        <p>{view === "switch-page" ? editor.switch.text : editor.switch.backText}</p>
+        {view === "switch-link" && <p className="[overflow-wrap:anywhere]">{oldDestination || editor.choose.linkEmpty}</p>}
+        {error && <p role="alert" className="text-alert">{error}</p>}
+        <button className={accountPrimary} type="button" data-testid={view === "switch-page" ? "confirm-switch-page" : "confirm-switch-link"} disabled={busy}
+          onClick={() => view === "switch-page" ? run(async () => { if (!await makePage(code.id)) return t.failed; router.push(editorHref); return undefined; }, copy.saved) : switchToLink()}>
+          {view === "switch-page" ? editor.switch.confirm : editor.switch.backConfirm}
+        </button>
+        <button type="button" data-sheet-focus data-testid="close-switch" className={accountQuiet} disabled={busy} onClick={close}>{copy.close}</button>
+      </> : view === "print" ? <><PrintBar matrix={matrix} style={code.style} filename={`qr-${code.slug}`} m={generator.download} compact /><button type="button" className={accountQuiet} onClick={close}>{copy.close}</button></>
         : <form onSubmit={submit} className="flex flex-col gap-4" noValidate={view === "edit"} data-testid={view === "labels" ? "assign-labels" : undefined}>
           {view === "edit" && <>
             {code.content ? <ContentFields content={code.content} m={generator} /> : <label className="flex flex-col gap-1 font-medium">{t.linkLabel}<input data-testid="code-destination" name="destination" type="url" defaultValue={pageCode?oldDestination:code.destination??""} className={accountField} /></label>}
             <label className="flex flex-col gap-1 font-medium">{copy.name}<input data-testid="code-name" name="name" maxLength={120} defaultValue={code.name ?? ""} className={accountField} /></label>
             <p className="text-sm text-muted">{copy.same}</p>
-            {!pageCode&&!code.content&&<button type="button" data-testid="switch-to-page" className={quiet} onClick={()=>show("switch-page")}>{editor.switch.toPage}</button>}
           </>}
           {view === "labels" && <>
             <label className="flex flex-col gap-1 font-medium">{t.folderFilter}<select data-testid="assign-folder" name="folder" className={accountField} defaultValue={assigned.folderId ?? ""}>

@@ -3,18 +3,26 @@ const messages = {
     "question": "O que deve abrir o código?",
     "website": "O meu site",
     "websiteHint": "Qualquer link que já tenha",
-    "page": "Uma página que criamos para si",
-    "pageHint": "Não precisa de site. Incluída em cada código permanente.",
+    "page": "Landing page",
+    "pageHint": "Uma página que criamos para si. Não precisa de site. Incluída em cada código permanente.",
     "other": "Wi-Fi, contacto, evento e mais"
   },
   "afterPaying": "Os botões, o horário e a sua foto adicionam-se depois do pagamento.",
   "fillIn": "Preencher a página",
+  "choose": {
+    "link": "O meu link",
+    "linkEmpty": "Ainda sem link",
+    "page": "Landing page",
+    "pageHint": "Uma página que criamos para si. Não precisa de site.",
+    "now": "Abre agora"
+  },
   "switch": {
-    "toPage": "Abrir antes uma página que criamos",
-    "title": "Abrir uma página em vez do seu link?",
+    "title": "Abrir a landing page em vez do seu link?",
     "text": "O código impresso fica igual. Guardamos o seu link e pode voltar atrás em qualquer altura.",
-    "confirm": "Criar a página",
-    "toLink": "Abrir antes um link"
+    "confirm": "Abrir a landing page",
+    "back": "Abrir o seu link em vez da landing page?",
+    "backText": "O código impresso fica igual. Guardamos a sua landing page e pode voltar atrás em qualquer altura.",
+    "backConfirm": "Abrir o meu link"
   },
   "same": "O seu código impresso fica igual.",
   "title": "A sua página",

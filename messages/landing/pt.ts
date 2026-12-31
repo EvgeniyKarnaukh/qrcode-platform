@@ -701,7 +701,7 @@ const pt = {
       "h1": "Um formulário de contacto no seu código QR",
       "intro": "As pessoas leem o código, escrevem o que precisam e recebe logo por e-mail.",
       "steps": [
-        "Crie um código permanente e escolha \"Uma página que criamos para si\".",
+        "Crie um código permanente e escolha \"Landing page\".",
         "Com Business ou Agency, ative o formulário e escolha o que perguntar.",
         "Imprima o código e responda a partir do e-mail ou da conta."
       ],

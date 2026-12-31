@@ -24,7 +24,7 @@ const copy = {
       "title": "Crear una página para su código",
       "summary": "Muestre su negocio tras el escaneo, sin tener sitio web.",
       "steps": [
-        "Al crear un código permanente, elija «Una página que creamos para usted». Añada el nombre, un texto breve y una imagen, y pague o use un crédito.",
+        "Al crear un código permanente, elija «Landing page». Añada el nombre, un texto breve y una imagen, y pague o use un crédito.",
         "Abra el código en Mis códigos y elija Editar. Active lo que necesite, como el botón principal, el contacto y el horario.",
         "Guarde y escanee el código. Puede cambiar la página cuando quiera; el código impreso no cambia."
       ]

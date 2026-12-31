@@ -701,7 +701,7 @@ const nl = {
       "h1": "Een contactformulier achter je QR-code",
       "intro": "Mensen scannen, schrijven wat ze nodig hebben en jij krijgt het meteen per e-mail.",
       "steps": [
-        "Maak een permanente code en kies ‘Een pagina die we voor je maken’.",
+        "Maak een permanente code en kies ‘Landingspagina’.",
         "Zet met Business of Agency het contactformulier aan en kies wat je vraagt.",
         "Print de code en beantwoord aanvragen vanuit je e-mail of account."
       ],

@@ -3,18 +3,26 @@ const messages = {
     "question": "Wat moet de code openen?",
     "website": "Mijn website",
     "websiteHint": "Elke link die je al hebt",
-    "page": "Een pagina die we voor je maken",
-    "pageHint": "Geen website nodig. Inbegrepen bij elke permanente code.",
+    "page": "Landingspagina",
+    "pageHint": "Een pagina die we voor je maken. Geen website nodig. Inbegrepen bij elke permanente code.",
     "other": "Wifi, contact, evenement en meer"
   },
   "afterPaying": "Knoppen, openingstijden en je eigen foto voeg je na het betalen toe.",
   "fillIn": "Vul je pagina in",
+  "choose": {
+    "link": "Mijn link",
+    "linkEmpty": "Nog geen link",
+    "page": "Landingspagina",
+    "pageHint": "Een pagina die we voor je maken. Geen website nodig.",
+    "now": "Opent nu"
+  },
   "switch": {
-    "toPage": "Open in plaats daarvan een pagina die wij maken",
-    "title": "Een pagina openen in plaats van je link?",
+    "title": "De landingspagina openen in plaats van je link?",
     "text": "De gedrukte code blijft hetzelfde. We bewaren je link, dus je kunt altijd terug.",
-    "confirm": "Pagina maken",
-    "toLink": "Open in plaats daarvan een link"
+    "confirm": "Landingspagina openen",
+    "back": "Je link openen in plaats van de landingspagina?",
+    "backText": "De gedrukte code blijft hetzelfde. We bewaren je landingspagina, dus je kunt altijd terug.",
+    "backConfirm": "Mijn link openen"
   },
   "same": "Je gedrukte code blijft hetzelfde.",
   "title": "Je pagina",

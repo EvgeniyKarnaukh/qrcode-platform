@@ -100,7 +100,7 @@ async function Detail({ params, searchParams }: Pick<PageProps<"/[lang]/dashboar
         hosts={hosts} currentHost={code.linkHost}
         transfer={transfer ? { id: transfer.id, text: format(team.pendingTransfer, { email: transfer.toEmail, date: formatDate(locale, transfer.expiresAt) }) } : undefined}
         transferable={working && hasPermission(account, "codes.transfer") && !transfer}
-        editable={editable} editor={await getMessages(pageEditor)} editorHref={to(`/dashboard/codes/${id}/page`)} oldDestination={code.destination??""} pageCode={code.contentType === "page"} copy={copy} t={t} team={team} domains={domains} generator={generator} design={design}
+        editable={editable} switchable={editable && (code.contentType === "url" || code.contentType === "page")} editor={await getMessages(pageEditor)} editorHref={to(`/dashboard/codes/${id}/page`)} oldDestination={code.destination??""} pageCode={code.contentType === "page"} copy={copy} t={t} team={team} domains={domains} generator={generator} design={design}
         pictureAlt={format(copy.codeAlt, { link: parts.link })} designHref={designHref} />} />
     </main>
   </>;
