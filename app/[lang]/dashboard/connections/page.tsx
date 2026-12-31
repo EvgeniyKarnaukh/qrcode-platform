@@ -25,7 +25,7 @@ async function Content({searchParams}:{searchParams:PageProps<"/[lang]/dashboard
  const rows=included?await listConnections(account):[];
  const services=crmServices.filter(crmEnabled);
  const initial=typeof query.crm==="string"&&isCrmService(query.crm)&&services.includes(query.crm)&&typeof query.result==="string"&&["connected","denied","expired"].includes(query.result)?{service:query.crm,result:query.result}:undefined;
- return <><AccountHeader active="connections"/><main data-testid="connections" className="mx-auto max-w-[824px] space-y-5 px-5 pb-16 pt-6 sm:px-8 sm:pt-14">
+ return <><AccountHeader active="connections"/><main data-testid="connections" className="mx-auto w-full min-w-0 max-w-[824px] space-y-5 px-5 pb-16 pt-6 sm:px-8 sm:pt-14">
  <h1 className={accountHeading}>{t.title}</h1>
  {included?<><p className="text-muted">{t.intro}</p><Connections rows={rows} t={t} close={site.dashboardUi.close} locale={locale} services={services} labels={requests.column} initial={initial}/></>:<><p>{t.inPlans}</p><a className={accountPrimary} href={to("/pricing")}>{t.seePrices}</a></>}
  </main></>;

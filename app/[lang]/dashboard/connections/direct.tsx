@@ -26,10 +26,10 @@ export function DirectConnections({services,rows,t,close,locale,labels,initial}:
  const error=(message:string)=>{setFailed(true);setFeedback(message);};
  return <>
  {notice&&<p role="alert" data-testid="crm-callback-feedback" className="text-alert">{notice}</p>}
- {services.map(s=>{const row=rows.find(r=>r.service===s);return <button data-testid={"crm-row-"+s} key={s} onClick={()=>open(s)} type="button" className="flex min-h-[76px] w-full items-center gap-3 border-b border-line py-3 text-left">
+ {services.map(s=>{const row=rows.find(r=>r.service===s);return <button data-testid={"crm-row-"+s} key={s} onClick={()=>open(s)} type="button" className="flex min-h-[76px] w-full min-w-0 items-center gap-3 border-b border-line py-3 text-left">
  <span aria-hidden style={{background:colors[s]}} className="grid size-[42px] shrink-0 place-items-center rounded-xl text-lg font-semibold text-white">{crmNames[s][0]}</span>
- <span className="min-w-0 flex-1"><strong className="block font-semibold">{crmNames[s]}</strong><span className="block text-sm text-muted">{row?format(t.direct.auto,{service:crmNames[s]}):format(t.direct.connect,{service:crmNames[s]})}</span></span>
- {row&&<span className="flex shrink-0 items-center gap-1 text-sm text-evergreen-deep">{row.status==="on"&&<Icon name="check"/>}{t[row.status]}</span>}<Icon name="chevron-right" className="text-muted"/></button>;})}
+ <span className="flex min-w-0 flex-1 items-center gap-3 max-[359px]:flex-col max-[359px]:items-start max-[359px]:gap-1"><span className="min-w-0 flex-1 [overflow-wrap:anywhere]"><strong className="block font-semibold">{crmNames[s]}</strong><span className="block text-sm text-muted">{row?format(t.direct.auto,{service:crmNames[s]}):format(t.direct.connect,{service:crmNames[s]})}</span></span>
+ {row&&<span className="flex min-w-0 max-w-[40%] items-center gap-1 text-sm text-evergreen-deep [overflow-wrap:anywhere] max-[359px]:max-w-full">{row.status==="on"&&<Icon name="check"/>}<span className="min-w-0">{t[row.status]}</span></span>}</span><Icon name="chevron-right" className="text-muted"/></button>;})}
  {service&&<Sheet open onClose={clear} busy={busy} label={name} testId="crm-sheet">
  <h2 className={accountSheetHeading}>{confirm?format(t.disconnect.title,{service:name}):current?name:format(t.direct.connect,{service:name})}</h2>
  {feedback&&<p role={failed?"alert":"status"} data-testid="crm-feedback" className={failed?"text-alert":"text-evergreen-deep"}>{feedback}</p>}

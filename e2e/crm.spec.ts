@@ -97,5 +97,13 @@ test("direct CRMs: one-use account-bound OAuth, dedupe, refresh lock, queue, dis
  await page.getByTestId("crm-confirm-disconnect").click();
  await expect.poll(async()=> (await db.from("connections").select("id").eq("id",pipedrive.id)).data?.length).toBe(0);
  expect((await (await request.get(fake+"/state")).json()).revocations).toContain("oauth.pipedrive.com");
- for(const lang of ["en","de","uk"]){await page.setViewportSize({width:320,height:800});await page.goto((lang==="en"?"":"/"+lang)+dashboard);await expect(page.getByTestId("crm-row-hubspot")).toBeVisible();expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);}
+ for(const lang of ["en","de","uk"]){
+  await page.setViewportSize({width:320,height:800});
+  await page.goto((lang==="en"?"":"/"+lang)+dashboard);
+  await expect(page.getByTestId("crm-row-hubspot")).toBeVisible();
+  await page.evaluate(()=>document.fonts.ready.then(()=>undefined));
+  const dimensions=await page.evaluate(()=>({scrollWidth:document.documentElement.scrollWidth,innerWidth:window.innerWidth}));
+  await info.attach("crm-list-320-"+lang,{body:await page.screenshot({fullPage:true,animations:"disabled"}),contentType:"image/png"});
+  expect(dimensions.scrollWidth<=dimensions.innerWidth,`${info.project.name}/${lang}: ${dimensions.scrollWidth} > ${dimensions.innerWidth}`).toBe(true);
+ }
 });
