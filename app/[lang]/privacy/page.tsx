@@ -2,6 +2,7 @@ import { seoMetadata, SeoJsonLd } from "@/app/_lib/seo";
 import Link from "next/link";
 import { getHref } from "@/modules/i18n/server";
 import { formatLegalDate, LegalPage } from "@/app/_components/legal-page";
+import {calendarEnabled} from "@/modules/connections/server";
 import { site } from "@/app/_lib/site";
 
 export function generateMetadata() {
@@ -11,6 +12,8 @@ export function generateMetadata() {
 export default async function PrivacyPage() {
   const to = await getHref();
   const { legal } = site;
+  const google=calendarEnabled("google"),outlook=calendarEnabled("microsoft");
+  const calendars=google||outlook;
   return (
     <LegalPage title="Privacy policy" updated={formatLegalDate(site.privacyVersion)}>
       <SeoJsonLd path="/privacy" />
@@ -86,9 +89,16 @@ export default async function PrivacyPage() {
         <Link href={to("/dpa")}>data processing agreement</Link>.
       </p>
 
+      {calendars&&<>
+        <h2 data-testid="legal-heading" id="connected-calendar">Your connected calendar</h2>
+        <p>If you connect {google&&outlook?"a Google or Outlook calendar":google?"a Google calendar":"an Outlook calendar"}, we use it only for the booking button on your page. We read the names of your calendars, so you can choose one, and the times when you are busy, so nobody books a time that is taken. We do not read titles, descriptions or guests of your events. We add the bookings made on your page and change or remove those same bookings. We keep busy times for up to 60 seconds. We store the access key encrypted until you disconnect; then we delete it and cancel the access.</p>
+        <p>We do not sell this data, use it for advertising, or use it to train artificial intelligence. Nobody here reads it, unless you ask us for help and agree, or security or the law requires it.</p>
+        {google&&<p>The use of information received from Google Workspace scopes will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google User Data Policy</a>, including the Limited Use requirements.</p>}
+      </>}
       <h2 data-testid="legal-heading" id="business-requests">If you write to a business through one of our pages</h2>
       <p>The business named on the page receives your request and decides how it is used. It is the controller; we pass the request on and store it for the business. We process your name, your phone number or email address, your message, a preferred date if you give one, the page and the time. To stop abuse of the form we keep a scrambled form of your IP address for up to 24 hours; legal basis: our legitimate interest in keeping the form safe. We delete a request after 24 months at the latest, or earlier when the business deletes it. If the business has connected another service, such as a CRM, the request is sent there on its instruction. To see, correct or delete your request, write to the business first. If it does not answer, write to us and we will help. A page opened by a scan sets no cookies and has no analytics.</p>
 
+      {calendars&&<p>If you book a time, we also process the service, day and time you chose, and send you an email with a link to change or cancel. The booking is written into the calendar of the business. We delete it 24 months after the visit at the latest.</p>}
       <h2 data-testid="legal-heading" id="processors">Who processes data for us</h2>
       <ul>
         <li>Supabase: database and sign-in, hosted in the EU (Ireland).</li>

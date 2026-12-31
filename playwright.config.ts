@@ -25,6 +25,7 @@ export default defineConfig({
     { name: "mobile", use: { ...devices["Pixel 7"] } },
   ],
   webServer: [
+    {command:"node e2e/fake-calendar.mjs",url:"http://localhost:12116/health",reuseExistingServer:!process.env.CI},
     {command:"node e2e/fake-crm.mjs",url:"http://localhost:12115/health",reuseExistingServer:!process.env.CI},
     {command:"node e2e/fake-connections.mjs",url:"http://localhost:12114/health",reuseExistingServer:!process.env.CI},
     {
@@ -52,6 +53,9 @@ export default defineConfig({
         CONNECTIONS_KEY: Buffer.alloc(32,42).toString("base64"),
         CONNECTIONS_TEST_RECEIVER: "http://localhost:12114/events",
         CRM_TEST_BASE:"http://localhost:12115",
+        CALENDAR_TEST_BASE:"http://localhost:12116",CALENDAR_PUBLIC:"on",
+        GOOGLE_CALENDAR_CLIENT_ID:"fixture",GOOGLE_CALENDAR_CLIENT_SECRET:"fixture",
+        MICROSOFT_CLIENT_ID:"fixture",MICROSOFT_CLIENT_SECRET:"fixture",
         HUBSPOT_CLIENT_ID:"fixture",HUBSPOT_CLIENT_SECRET:"fixture",
         PIPEDRIVE_CLIENT_ID:"fixture",PIPEDRIVE_CLIENT_SECRET:"fixture",
         ZOHO_CLIENT_ID:"fixture",ZOHO_CLIENT_SECRET:"fixture",

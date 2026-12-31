@@ -21,3 +21,17 @@ export async function cleanPageRequests(...args:Parameters<typeof import("./serv
 export async function editorBooking(...args:Parameters<typeof import("./server/booking.ts").editorBooking>){return (await import("./server/booking.ts")).editorBooking(...args);}
 export async function publicBooking(...args:Parameters<typeof import("./server/booking.ts").publicBooking>){return (await import("./server/booking.ts")).publicBooking(...args);}
 export async function savePageAndBooking(...args:Parameters<typeof import("./server/booking.ts").savePageAndBooking>){return (await import("./server/booking.ts")).savePageAndBooking(...args);}
+
+export {bookingWhen,bookingIcs} from "./domain/booking-visit.ts";
+export {bookingStamp} from "./server/booking-stamp.ts";
+export async function bookingContext(...args:Parameters<typeof import("./server/calendar-booking.ts").bookingContext>){return (await import("./server/calendar-booking.ts")).bookingContext(...args);}
+export async function bookingMail(...args:Parameters<typeof import("./server/calendar-booking.ts").bookingMail>){return (await import("./server/calendar-booking.ts")).bookingMail(...args);}
+export async function availableSlots(...args:Parameters<typeof import("./server/calendar-booking.ts").availableSlots>){return (await import("./server/calendar-booking.ts")).availableSlots(...args);}
+export async function makeBooking(...args:Parameters<typeof import("./server/calendar-booking.ts").makeBooking>){return (await import("./server/calendar-booking.ts")).makeBooking(...args);}
+export async function bookingByToken(...args:Parameters<typeof import("./server/calendar-booking.ts").bookingByToken>){return (await import("./server/calendar-booking.ts")).bookingByToken(...args);}
+export async function cancelBooking(...args:Parameters<typeof import("./server/calendar-booking.ts").cancelBooking>){return (await import("./server/calendar-booking.ts")).cancelBooking(...args);}
+export async function bookingSlug(...args:Parameters<typeof import("./server/calendar-booking.ts").bookingSlug>){return (await import("./server/calendar-booking.ts")).bookingSlug(...args);}
+export async function listPageBookings(...args:Parameters<typeof import("./server/calendar-booking.ts").listPageBookings>){return (await import("./server/calendar-booking.ts")).listPageBookings(...args);}
+export async function cleanCalendarBookings(...args:Parameters<typeof import("./server/calendar-booking.ts").cleanCalendarBookings>){return (await import("./server/calendar-booking.ts")).cleanCalendarBookings(...args);}
+export async function nextPageBooking(...args:Parameters<typeof import("./server/calendar-booking.ts").nextPageBooking>){return (await import("./server/calendar-booking.ts")).nextPageBooking(...args);}
+export async function exportPageBookings(...args:Parameters<typeof import("./server/calendar-booking.ts").exportPageBookings>){return (await import("./server/calendar-booking.ts")).exportPageBookings(...args);}

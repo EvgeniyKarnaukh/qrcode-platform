@@ -1,4 +1,4 @@
-import {retryPageDeliveries,pageFormsEnabled} from "@/modules/pages/server";
+import {retryPageDeliveries,pageFormsEnabled,cleanCalendarBookings} from "@/modules/pages/server";
 import {connectionsEnabled,deliverConnections} from "@/modules/connections/server";
 import { timingSafeEqual } from "node:crypto";
 import { drainEdgeQueue, reconcileEdge } from "@/modules/codes/server";
@@ -27,6 +27,7 @@ export async function GET(request: Request) {
     }
     if(job==="retry"&&pageFormsEnabled())try{await retryPageDeliveries();}catch{console.error("[cron] page delivery retry failed");}
     if(job==="retry"&&pageFormsEnabled()&&connectionsEnabled())try{await deliverConnections();}catch{console.error("[cron] connection delivery retry failed");}
+    if(job==="retry")try{await cleanCalendarBookings();}catch{console.error("[cron] calendar cleanup failed");}
     return Response.json(result, { status: result.ok ? 200 : 500 });
   } catch (error) {
     console.error(`[cron] edge-sync ${job} failed`, error);

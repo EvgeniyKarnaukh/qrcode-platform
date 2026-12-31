@@ -19,8 +19,8 @@ function scoped(account:AccountContext){
 }
 export async function requestNav(account:AccountContext){
  if(!hasPermission(account,"requests.manage"))return {visible:false,newCount:0};
- const [entitlements,total,fresh]=await Promise.all([getEntitlements(account.accountId),scoped(account).select("id",{count:"exact",head:true}).eq("account_id",account.accountId),scoped(account).select("id",{count:"exact",head:true}).eq("account_id",account.accountId).eq("status","new")]);
- return {visible:(pageFormsEnabled()&&can(entitlements,"page_form"))||(total.count??0)>0,newCount:fresh.count??0};
+ const [entitlements,total,fresh,bookings]=await Promise.all([getEntitlements(account.accountId),scoped(account).select("id",{count:"exact",head:true}).eq("account_id",account.accountId),scoped(account).select("id",{count:"exact",head:true}).eq("account_id",account.accountId).eq("status","new"),serviceSupabase().from("page_bookings").select("id",{count:"exact",head:true}).eq("account_id",account.accountId).not("event_id","is",null)]);
+ return {visible:(pageFormsEnabled()&&can(entitlements,"page_form"))||(total.count??0)>0||(bookings.count??0)>0,newCount:fresh.count??0};
 }
 export async function listRequests(account:AccountContext,filter:RequestFilter,offset=0,limit=50){
  let query=scoped(account).select(columns,{count:"exact"}).eq("account_id",account.accountId).gt("expires_at",new Date().toISOString()).order("created_at",{ascending:false}).order("id").range(offset,offset+limit-1);
