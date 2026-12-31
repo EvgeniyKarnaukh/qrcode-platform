@@ -1,4 +1,4 @@
-import {expect,test,type Page,type TestInfo} from "@playwright/test";
+import {expect,test,type Locator,type Page,type TestInfo} from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import {localDb,signInBuyer,uniqueEmail,decodePng} from "./helpers";
 import {dismissCookies} from "./new-look-c27-helpers";
@@ -24,6 +24,13 @@ async function captureChoice(page:Page,info:TestInfo,name:string){
   await captureSwitchLayout(page,info,name);
   const a=await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa","wcag22aa"]).analyze();
   expect(a.violations).toEqual([]);
+}
+/** A key press right after a page load can land before React hydrates the button; press again until the sheet opens. */
+async function pressUntilOpen(trigger:Locator,sheet:Locator){
+  await expect(async()=>{
+    if(!(await sheet.isVisible()))await trigger.press("Enter");
+    await expect(sheet).toBeVisible({timeout:500});
+  }).toPass({timeout:15_000});
 }
 const saveButton=(page:Page)=>page.getByTestId(page.viewportSize()!.width>=860?"page-save-desktop":"page-save-mobile");
 async function fillRow(page:Page,row:string,fields:Record<string,string>,info:TestInfo){
@@ -179,7 +186,7 @@ test("buy page by card, keep canceled draft and print the same slug through both
     await captureSwitchLayout(page,info,`${width}-${lang}-link`);
   }
   await page.goto(detail);
-  await pageChoice.press("Enter");
+  await pressUntilOpen(pageChoice,page.getByTestId("code-switch-page-sheet"));
   await expect(page.getByTestId("close-switch")).toBeFocused();
   await captureChoice(page,info,`${width}-switch-page-question`);
   await page.keyboard.press("Escape");
@@ -206,7 +213,7 @@ test("buy page by card, keep canceled draft and print the same slug through both
   const restored=await qrPicture();
   expect(restored.text).toBe(original.text);
   expect(restored.bytes.equals(original.bytes)).toBe(true);
-  await linkChoice.press("Enter");
+  await pressUntilOpen(linkChoice,page.getByTestId("code-switch-link-sheet"));
   await expect(page.getByTestId("close-switch")).toBeFocused();
   await expect(page.getByTestId("code-switch-link-sheet")).toContainText(retained);
   await captureChoice(page,info,`${width}-switch-link-question`);
