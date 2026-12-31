@@ -13,7 +13,7 @@ The approved first screen asks "What should the code open?" with three rows: `ki
 
 ## 2. Existing codes
 On the page of a code (`/dashboard/codes/[id]`), row "Opens":
-- a link code: next to "Edit" stands in the edit sheet the text button `switch.toPage`. It asks once (`switch.title`, `switch.text`), makes a page with the code's name and opens the editor. The link is kept in `destination`;
+- a link code: directly under the row "Opens" stands a row with `switch.toPage` (C-45; until then it was hidden in the edit sheet). It asks once (`switch.title`, `switch.text`), makes a page with the code's name and opens the editor. The link is kept in `destination`;
 - a page code: "Edit" opens the editor. In its dots menu: `switch.toLink`, which opens the known link form with the old link filled in; saving it goes through all its present checks.
 - This loosens "a code keeps its kind" in ADR 0012 and in `saveCode` **only** between link and page, in both directions. Other kinds stay as they are. The printed code never changes; the sentence `same` says so.
 
