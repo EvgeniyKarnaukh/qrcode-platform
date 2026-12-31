@@ -6,15 +6,16 @@ Screens: `screens/2-owner-fills-page.png`. Mockup: `kind`, `edit`, `pc1`. Texts:
 The approved first screen asks "What should the code open?" with three rows: `kind.website`, `kind.page`, `kind.other`.
 - `/create` starts with these rows above the present form instead of the kind picker. "My website" is chosen from the start and its field is open, so buying a link code takes **not one tap more** than today. "Wi-Fi, contact, PDF and more" opens the present kinds; there is no PDF kind, so the words are
   `kind.other` from the texts, not those of the mockup. `?kind=page` opens the page kind (for links from help and search pages).
-- "A page we make for you" asks only what is needed before paying: **name** (required), **text**, and the **drawing** (the offered pictures in a row that scrolls sideways, radio buttons). Under them the live preview in the phone frame of the mockup. The sentence `afterPaying` says that everything else is filled in afterwards.
+- "Landing page" (`kind.page`, until C-45 "A page we make for you") asks only what is needed before paying: **name** (required), **text**, and the **drawing** (the offered pictures in a row that scrolls sideways, radio buttons). Under them the live preview in the phone frame of the mockup. The sentence `afterPaying` says that everything else is filled in afterwards.
 - A code with this kind is bought by card or credit exactly like any other (`startCheckout`, `createWithCredit`; new branch in `dynamicContentFromForm`, `contentType: "page"`). The page row is saved together with the pending code. If saving the page fails, there is no checkout. The draft in `sessionStorage` keeps the three fields.
 - On `/create/done` a page code gets one more button, `fillIn`, which leads to the editor (through sign-in, `next`). The email after the purchase names the kind and the page's name, and links there too.
 - The bulk form and the API still make link codes only.
 
 ## 2. Existing codes
-On the page of a code (`/dashboard/codes/[id]`), row "Opens":
-- a link code: directly under the row "Opens" stands a row with `switch.toPage` (C-45; until then it was hidden in the edit sheet). It asks once (`switch.title`, `switch.text`), makes a page with the code's name and opens the editor. The link is kept in `destination`;
-- a page code: "Edit" opens the editor. In its dots menu: `switch.toLink`, which opens the known link form with the old link filled in; saving it goes through all its present checks.
+On the page of a code (`/dashboard/codes/[id]`) stand two rows, "My link" and "Landing page", with the one that opens now marked (C-45, texts `texts/link-or-page.json`; before that the change was hidden in the edit sheet and the dots menu):
+- to the page: asks once (`switch.title`, `switch.text`), makes a page with the code's name, or brings back the earlier one, and opens the editor. The link is kept in `destination`;
+- to the link: asks once (`switch.back`), then saves the kept link through all its present checks. Without a kept link the known link form opens.
+- "Edit" in the chosen row opens the link form or the editor.
 - This loosens "a code keeps its kind" in ADR 0012 and in `saveCode` **only** between link and page, in both directions. Other kinds stay as they are. The printed code never changes; the sentence `same` says so.
 
 ## 3. The editor, `/dashboard/codes/[id]/page`
