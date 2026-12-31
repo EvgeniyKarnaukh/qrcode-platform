@@ -54,7 +54,7 @@ How to read it:
 | C-41 | Connections: booking link, Zapier, Make | codex | done | C-40 | after C-40 | #145 |
 | C-44 | Prices, help, legal texts and three search pages for all this | codex | done | C-41 (founder approved `legal.md` 29 Dec) | after C-41 | #147 |
 | C-42 | Direct HubSpot, Pipedrive, Zoho CRM, Salesforce | codex | done | C-41, developer accounts | after C-41 | #149 |
-| C-45 | Button "Open a page we make for you instead" directly on the code's page | codex | ready | C-39 | 2 Jan | |
+| C-45 | Choice "My link" or "Landing page" directly on the code's page | codex | ready | C-39 | 2 Jan | |
 | C-43 | Booking in the owner's Google or Outlook calendar | codex | ready | C-41, Google and Microsoft apps | after C-41 | |
 | C-25 | New look: Clients and Own domain | codex | done | C-23 | 27 Dec | #97 |
 | C-26 | New look: Brand kits and API | codex | done | C-25 | 28 Dec | #98 |
@@ -624,23 +624,31 @@ How to read it:
   - C-41: `CONNECTIONS_KEY` in Vercel. C-44: his yes to the legal texts, then `PAGE_FORMS=on`.
   - C-42 and C-43: developer accounts at the chosen CRMs, a Google Cloud and a Microsoft Entra app; Claude gives the steps when the card is near.
 
-### C-45 · The page button directly on the code's page
-- **Owner:** codex · **Status:** ready · **Asked by:** Claude, 31 Dec 2026, after the founder could not find the button himself.
-- **Goal:** an owner whose code opens a link sees at once that it can open a page instead. Today the button is hidden: code page → "Edit" in the row "Opens" → under the two fields. The founder needed written steps to find it, so a customer will miss it too.
-- **Read:** `docs/agents/specs/C-37/editor.md` (section on existing codes), `docs/agents/specs/C-23/README.md` (look), `app/[lang]/dashboard/codes/[id]/code-detail.tsx`.
-- **May touch:** `app/[lang]/dashboard/codes/[id]/code-detail.tsx`, `e2e/page-editor.spec.ts`, the report.
-- **Must not touch:** `makePage` and the other actions, the editor, `modules/`, `messages/`, `scripts/e2e-scope.mjs`, `app/[lang]/dashboard/{connections,requests}/` (C-42 works there, both cards may run at the same time).
+### C-45 · "My link" or "Landing page": one clear choice on the code's page
+- **Owner:** codex · **Status:** ready · **Asked by:** Yevhen, 31 Dec 2026. He could not find the button, did not understand the words "Open a page we make for you instead", suggested "landing page", and wants to find and switch it easily. This text replaces the first version of the card from the same day.
+- **Goal:** on the page of a code the owner sees both possibilities at once, which one opens now, and changes it with one tap and one question, in both directions.
+- **Read:** `docs/agents/specs/C-37/editor.md` section 2, `docs/agents/specs/C-23/README.md` (look), `app/[lang]/dashboard/codes/[id]/{page,code-detail}.tsx`, and the two rows "What should the code open?" in `app/[lang]/create/create-form.tsx`, which are the pattern for the look.
+- **Texts:** `docs/agents/specs/C-37/texts/link-or-page.json`, ten languages, for `messages/page-editor`: `kind.page` and `kind.pageHint` replace the present ones, `choose` is new, in `switch` the keys `title` and `confirm` are replaced and `back`, `backText`, `backConfirm` are new; `switch.text` stays; delete `switch.toPage` and `switch.toLink`. Copy them as they are.
+- **May touch:** `app/[lang]/dashboard/codes/[id]/{page,code-detail}.tsx`, `messages/page-editor/*` (only `kind`, `choose`, `switch`), `messages/help/*` and `messages/landing/*` (only the quoted old name of the choice, see 6), e2e specs, the report.
+- **Must not touch:** `page-actions.ts`, `dashboard/actions.ts`, the editor, `modules/`, database, `scripts/e2e-scope.mjs`, `app/[lang]/dashboard/{connections,requests}/`. C-43 may run at the same time and leaves `codes/[id]/{page,code-detail}.tsx` and the three text blocks above alone.
 - **Do:**
-  1. Add one row directly under the row "Opens" and above the short link, in the same style as the row "Design" (`row` class, full width, chevron at the end). Label `editor.switch.toPage`; second line, smaller and muted, `editor.kind.pageHint`. Both texts exist in all ten languages; write no new ones.
-  2. It is a `<button type="button">` with `aria-haspopup="dialog"` and `data-testid="switch-to-page"`. It opens the present sheet `switch-page` with its question, unchanged. The code changes only after "Make the page". Closing the sheet returns the focus to the row.
-  3. Show it under exactly today's conditions: the person may edit, the code is active or archived, and it opens a plain link. Never for page codes, for Wi-Fi, contact and other hosted kinds, for viewers, or for blocked, refunded and disputed codes.
-  4. Remove the button from the "Edit" sheet, so there is one place for it. "Open a link instead" stays in the dots menu of a page code.
+  1. For a link code or a page code that the person may edit (active or archived), replace the row "Opens" by a group with the heading `kind.question` and two rows, link first, page second. Same place, same width, look of the two rows on `/create`: icon, name, second line, tick and `aqua-soft` on the chosen one.
+     - `choose.link`; second line: the saved link, or `choose.linkEmpty`.
+     - `choose.page`; second line: `choose.pageHint`.
+     - The chosen row also shows `choose.now` as text (never colour alone) and the present "Edit" button with its present `data-testid` (`edit-code` or `edit-page`) and behaviour. "Edit" stands beside the row's button, never inside it.
+  2. Tap on "Landing page" while the link is chosen: the present question sheet with `switch.title`, `switch.text`, `switch.confirm`. After the yes: `makePage`, then the editor, as today. A page made earlier comes back with all its content; the database already keeps it.
+  3. Tap on "My link" while the page is chosen: a sheet with `switch.back`, `switch.backText`, the saved link as text and `switch.backConfirm`. The yes saves the old link through the present `saveCode` with all its checks and stays on the code's page. If there is no saved link, or it fails the checks, open the known link form with the message instead.
+  4. Tap on the row that is already chosen does nothing. Nothing ever changes without the question. Closing a sheet returns the focus to the row that opened it.
+  5. Remove the old text button from the "Edit" sheet and "Open a link instead" from the dots menu, so there is one place for this. Wi-Fi, contact and other hosted kinds, viewers, and blocked, refunded or disputed codes keep today's "Opens" row without the choice.
+  6. Help and search pages quote the old name of the choice ("choose A page we make for you", in `messages/help/*` and `messages/landing/*`, ten languages). Put the new `kind.page` there, in the quotation marks of that language, and change nothing else in the sentence.
 - **Acceptance criteria:**
-  1. On a link code the row is visible without opening anything, at 360 and 1280 px, with no sideways scrolling and no cut text in the longest languages (check de, nl and uk).
-  2. e2e: row → question → "Close" leaves the code on its link and the focus on the row; row → "Make the page" opens the editor; the slug stays the same; "Open a link instead" still brings the old link back.
-  3. e2e: no row on a page code, on a Wi-Fi code and for a viewer; the "Edit" sheet no longer has the button.
-  4. Works with the keyboard alone; axe finds nothing new on the code page.
-  5. `pnpm check` and `pnpm build` pass; ADR 0003 tests untouched. Pictures of the code page at 360 and 1280 px in the e2e report.
+  1. Both rows and the current state are visible without opening anything at 360 and 1280 px; no sideways scrolling; long links wrap or shorten; checked in de, nl, uk and tr.
+  2. e2e: link to page to link again without typing the link; the scan opens the right thing after each change; slug, printed picture and page content stay the same; closing each question changes nothing and returns the focus.
+  3. e2e: a page code bought as a page (no link yet) shows `choose.linkEmpty`, and "My link" opens the link form.
+  4. e2e: no choice for a Wi-Fi code and for a viewer; the old button and the old menu entry are gone.
+  5. A screen reader hears the question, both names and which one is chosen (`aria-pressed` as on `/create`); everything works with the keyboard; axe finds nothing new.
+  6. `/create` shows the new name and hint, and no text on the site quotes the old name of the choice.
+  7. `pnpm check` and `pnpm build` pass; ADR 0003 tests untouched. Pictures at 360 and 1280 px of both states and both questions in the e2e report.
 
 ### C-20 · Second reading of fr, it, pt, nl, pl, tr texts for meaning errors
 - **Owner:** codex · **Status:** done (#87) · **Due:** 29 Dec

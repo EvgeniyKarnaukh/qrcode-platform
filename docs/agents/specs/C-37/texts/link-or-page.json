@@ -1,0 +1,202 @@
+{
+  "en": {
+    "kind": {
+      "page": "Landing page",
+      "pageHint": "A page we make for you. No website needed. Included with every permanent code."
+    },
+    "choose": {
+      "link": "My link",
+      "linkEmpty": "No link yet",
+      "page": "Landing page",
+      "pageHint": "A page we make for you. No website needed.",
+      "now": "Opens now"
+    },
+    "switch": {
+      "title": "Open the landing page instead of your link?",
+      "confirm": "Open the landing page",
+      "back": "Open your link instead of the landing page?",
+      "backText": "The printed code stays the same. We keep your landing page, so you can go back at any time.",
+      "backConfirm": "Open my link"
+    }
+  },
+  "de": {
+    "kind": {
+      "page": "Landingpage",
+      "pageHint": "Eine Seite, die wir für Sie erstellen. Keine Website nötig. Bei jedem dauerhaften Code dabei."
+    },
+    "choose": {
+      "link": "Mein Link",
+      "linkEmpty": "Noch kein Link",
+      "page": "Landingpage",
+      "pageHint": "Eine Seite, die wir für Sie erstellen. Keine Website nötig.",
+      "now": "Öffnet sich jetzt"
+    },
+    "switch": {
+      "title": "Landingpage statt Ihres Links öffnen?",
+      "confirm": "Landingpage öffnen",
+      "back": "Ihren Link statt der Landingpage öffnen?",
+      "backText": "Der gedruckte Code bleibt gleich. Ihre Landingpage bleibt gespeichert, Sie können jederzeit zurück.",
+      "backConfirm": "Meinen Link öffnen"
+    }
+  },
+  "fr": {
+    "kind": {
+      "page": "Landing page",
+      "pageHint": "Une page que nous créons pour vous. Aucun site nécessaire. Comprise avec chaque code permanent."
+    },
+    "choose": {
+      "link": "Mon lien",
+      "linkEmpty": "Pas encore de lien",
+      "page": "Landing page",
+      "pageHint": "Une page que nous créons pour vous. Aucun site nécessaire.",
+      "now": "S’ouvre actuellement"
+    },
+    "switch": {
+      "title": "Ouvrir la landing page au lieu de votre lien ?",
+      "confirm": "Ouvrir la landing page",
+      "back": "Ouvrir votre lien au lieu de la landing page ?",
+      "backText": "Le code imprimé ne change pas. Nous gardons votre landing page, vous pouvez y revenir à tout moment.",
+      "backConfirm": "Ouvrir mon lien"
+    }
+  },
+  "es": {
+    "kind": {
+      "page": "Landing page",
+      "pageHint": "Una página que creamos para usted. No necesita sitio web. Incluida con cada código permanente."
+    },
+    "choose": {
+      "link": "Mi enlace",
+      "linkEmpty": "Todavía sin enlace",
+      "page": "Landing page",
+      "pageHint": "Una página que creamos para usted. No necesita sitio web.",
+      "now": "Se abre ahora"
+    },
+    "switch": {
+      "title": "¿Abrir la landing page en lugar de su enlace?",
+      "confirm": "Abrir la landing page",
+      "back": "¿Abrir su enlace en lugar de la landing page?",
+      "backText": "El código impreso no cambia. Guardamos su landing page y puede volver a ella cuando quiera.",
+      "backConfirm": "Abrir mi enlace"
+    }
+  },
+  "it": {
+    "kind": {
+      "page": "Landing page",
+      "pageHint": "Una pagina che creiamo per te. Non serve un sito. Inclusa in ogni codice permanente."
+    },
+    "choose": {
+      "link": "Il mio link",
+      "linkEmpty": "Ancora nessun link",
+      "page": "Landing page",
+      "pageHint": "Una pagina che creiamo per te. Non serve un sito.",
+      "now": "Si apre ora"
+    },
+    "switch": {
+      "title": "Aprire la landing page al posto del link?",
+      "confirm": "Apri la landing page",
+      "back": "Aprire il link al posto della landing page?",
+      "backText": "Il codice stampato resta uguale. Conserviamo la tua landing page, puoi tornare indietro quando vuoi.",
+      "backConfirm": "Apri il mio link"
+    }
+  },
+  "pt": {
+    "kind": {
+      "page": "Landing page",
+      "pageHint": "Uma página que criamos para si. Não precisa de site. Incluída em cada código permanente."
+    },
+    "choose": {
+      "link": "O meu link",
+      "linkEmpty": "Ainda sem link",
+      "page": "Landing page",
+      "pageHint": "Uma página que criamos para si. Não precisa de site.",
+      "now": "Abre agora"
+    },
+    "switch": {
+      "title": "Abrir a landing page em vez do seu link?",
+      "confirm": "Abrir a landing page",
+      "back": "Abrir o seu link em vez da landing page?",
+      "backText": "O código impresso fica igual. Guardamos a sua landing page e pode voltar atrás em qualquer altura.",
+      "backConfirm": "Abrir o meu link"
+    }
+  },
+  "nl": {
+    "kind": {
+      "page": "Landingspagina",
+      "pageHint": "Een pagina die we voor je maken. Geen website nodig. Inbegrepen bij elke permanente code."
+    },
+    "choose": {
+      "link": "Mijn link",
+      "linkEmpty": "Nog geen link",
+      "page": "Landingspagina",
+      "pageHint": "Een pagina die we voor je maken. Geen website nodig.",
+      "now": "Opent nu"
+    },
+    "switch": {
+      "title": "De landingspagina openen in plaats van je link?",
+      "confirm": "Landingspagina openen",
+      "back": "Je link openen in plaats van de landingspagina?",
+      "backText": "De gedrukte code blijft hetzelfde. We bewaren je landingspagina, dus je kunt altijd terug.",
+      "backConfirm": "Mijn link openen"
+    }
+  },
+  "pl": {
+    "kind": {
+      "page": "Landing page",
+      "pageHint": "Strona, którą zrobimy dla Ciebie. Bez własnej witryny. W cenie każdego stałego kodu."
+    },
+    "choose": {
+      "link": "Mój link",
+      "linkEmpty": "Nie ma jeszcze linku",
+      "page": "Landing page",
+      "pageHint": "Strona, którą zrobimy dla Ciebie. Bez własnej witryny.",
+      "now": "Otwiera się teraz"
+    },
+    "switch": {
+      "title": "Otwierać landing page zamiast linku?",
+      "confirm": "Otwieraj landing page",
+      "back": "Otwierać link zamiast landing page?",
+      "backText": "Wydrukowany kod się nie zmieni. Zachowamy Twój landing page, więc możesz do niego wrócić w każdej chwili.",
+      "backConfirm": "Otwieraj mój link"
+    }
+  },
+  "uk": {
+    "kind": {
+      "page": "Лендинг",
+      "pageHint": "Сторінка, яку зробимо ми. Сайт не потрібен. Входить у кожен постійний код."
+    },
+    "choose": {
+      "link": "Моє посилання",
+      "linkEmpty": "Посилання ще немає",
+      "page": "Лендинг",
+      "pageHint": "Сторінка, яку зробимо ми. Сайт не потрібен.",
+      "now": "Відкривається зараз"
+    },
+    "switch": {
+      "title": "Відкривати лендинг замість посилання?",
+      "confirm": "Відкривати лендинг",
+      "back": "Відкривати посилання замість лендингу?",
+      "backText": "Надрукований код не зміниться. Ми збережемо ваш лендинг, і ви зможете повернутися до нього будь-коли.",
+      "backConfirm": "Відкривати моє посилання"
+    }
+  },
+  "tr": {
+    "kind": {
+      "page": "Açılış sayfası",
+      "pageHint": "Sizin için hazırladığımız bir sayfa. Web sitesi gerekmez. Her kalıcı koda dahildir."
+    },
+    "choose": {
+      "link": "Bağlantım",
+      "linkEmpty": "Henüz bağlantı yok",
+      "page": "Açılış sayfası",
+      "pageHint": "Sizin için hazırladığımız bir sayfa. Web sitesi gerekmez.",
+      "now": "Şu anda açılıyor"
+    },
+    "switch": {
+      "title": "Bağlantınız yerine açılış sayfası mı açılsın?",
+      "confirm": "Açılış sayfasını aç",
+      "back": "Açılış sayfası yerine bağlantınız mı açılsın?",
+      "backText": "Basılı kod aynı kalır. Açılış sayfanızı saklarız, istediğiniz zaman geri dönebilirsiniz.",
+      "backConfirm": "Bağlantımı aç"
+    }
+  }
+}
