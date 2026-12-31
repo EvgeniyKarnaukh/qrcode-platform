@@ -24,7 +24,7 @@ const copy = {
       "title": "Eine Seite für Ihren Code erstellen",
       "summary": "Zeigen Sie Ihr Unternehmen nach dem Scan, ohne eigene Website.",
       "steps": [
-        "Wählen Sie beim Erstellen eines dauerhaften Codes „Eine Seite, die wir für Sie erstellen“. Geben Sie Name, kurzen Text und Bild an und zahlen Sie oder nutzen Sie ein Guthaben.",
+        "Wählen Sie beim Erstellen eines dauerhaften Codes „Landingpage“. Geben Sie Name, kurzen Text und Bild an und zahlen Sie oder nutzen Sie ein Guthaben.",
         "Öffnen Sie den Code in Meine Codes und wählen Sie Ändern. Schalten Sie ein, was Sie brauchen, etwa Hauptbutton, Kontaktdaten und Öffnungszeiten.",
         "Speichern Sie und scannen Sie den Code. Sie können die Seite jederzeit ändern, der gedruckte Code bleibt gleich."
       ]

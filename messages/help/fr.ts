@@ -24,7 +24,7 @@ const copy = {
       "title": "Créer une page pour votre code",
       "summary": "Présentez votre activité après un scan, sans site web.",
       "steps": [
-        "En créant un code permanent, choisissez « Une page que nous créons pour vous ». Ajoutez le nom, un texte court et une image, puis payez ou utilisez un crédit.",
+        "En créant un code permanent, choisissez « Landing page ». Ajoutez le nom, un texte court et une image, puis payez ou utilisez un crédit.",
         "Ouvrez le code dans Mes codes et choisissez Modifier. Activez ce dont vous avez besoin : bouton principal, coordonnées, horaires.",
         "Enregistrez et scannez le code. Vous pouvez modifier la page à tout moment, le code imprimé ne change pas."
       ]

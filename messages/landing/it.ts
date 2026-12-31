@@ -701,7 +701,7 @@ const it = {
       "h1": "Un modulo di contatto dietro il tuo codice QR",
       "intro": "Le persone scansionano, scrivono che cosa serve e tu lo ricevi subito via email.",
       "steps": [
-        "Crea un codice permanente e scegli \"Una pagina che creiamo per te\".",
+        "Crea un codice permanente e scegli \"Landing page\".",
         "Con Business o Agency attiva il modulo e scegli che cosa chiedere.",
         "Stampa il codice e rispondi dalla tua email o dal tuo account."
       ],

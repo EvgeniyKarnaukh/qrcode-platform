@@ -24,7 +24,7 @@ const copy = {
       "title": "Jak zrobić stronę dla kodu",
       "summary": "Pokaż swoją firmę po skanie, bez własnej witryny.",
       "steps": [
-        "Tworząc stały kod, wybierz „Strona, którą zrobimy dla Ciebie”. Dodaj nazwę, krótki tekst i obraz, a potem zapłać lub użyj kredytu.",
+        "Tworząc stały kod, wybierz „Landing page”. Dodaj nazwę, krótki tekst i obraz, a potem zapłać lub użyj kredytu.",
         "Otwórz kod w Moje kody i wybierz Zmień. Włącz potrzebne części, na przykład główny przycisk, kontakt i godziny otwarcia.",
         "Zapisz i zeskanuj kod. Stronę możesz zmieniać w każdej chwili, a wydrukowany kod pozostaje ten sam."
       ]

@@ -24,7 +24,7 @@ const copy = {
       "title": "Make a page for your code",
       "summary": "Show your business after a scan, without a website of your own.",
       "steps": [
-        "When you make a permanent code, choose A page we make for you. Add the name, a short text and a picture, then pay or use a credit.",
+        "When you make a permanent code, choose “Landing page”. Add the name, a short text and a picture, then pay or use a credit.",
         "Open the code in My codes and choose Edit. Turn on the parts you need, such as the main button, contact details and opening hours.",
         "Save and scan the code. You can change the page at any time, and the printed code stays the same."
       ]

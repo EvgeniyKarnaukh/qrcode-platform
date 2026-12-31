@@ -24,7 +24,7 @@ const copy = {
       "title": "Creare una pagina per il tuo codice",
       "summary": "Mostra la tua attività dopo la scansione, senza un sito.",
       "steps": [
-        "Quando crei un codice permanente, scegli \"Una pagina che creiamo per te\". Aggiungi nome, testo breve e immagine, poi paga o usa un credito.",
+        "Quando crei un codice permanente, scegli \"Landing page\". Aggiungi nome, testo breve e immagine, poi paga o usa un credito.",
         "Apri il codice in I miei codici e scegli Modifica. Attiva ciò che ti serve, come pulsante principale, contatti e orari.",
         "Salva e scansiona il codice. Puoi cambiare la pagina quando vuoi, il codice stampato resta uguale."
       ]

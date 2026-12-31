@@ -701,7 +701,7 @@ const tr = {
       "h1": "QR kodunuzun arkasında bir iletişim formu",
       "intro": "İnsanlar tarar, neye ihtiyaç duyduğunu yazar ve size hemen e-posta gelir.",
       "steps": [
-        "Kalıcı bir kod oluşturun ve \"Sizin için hazırladığımız bir sayfa\" seçeneğini seçin.",
+        "Kalıcı bir kod oluşturun ve \"Açılış sayfası\" seçeneğini seçin.",
         "Business veya Agency ile iletişim formunu açın ve ne sorulacağını seçin.",
         "Kodu basın ve talepleri e-postanızdan veya hesabınızdan yanıtlayın."
       ],

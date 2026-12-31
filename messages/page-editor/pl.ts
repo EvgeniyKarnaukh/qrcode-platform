@@ -3,18 +3,26 @@ const messages = {
     "question": "Co ma otwierać kod?",
     "website": "Moja strona internetowa",
     "websiteHint": "Dowolny link, który już masz",
-    "page": "Strona, którą zrobimy dla Ciebie",
-    "pageHint": "Bez własnej witryny. W cenie każdego stałego kodu.",
+    "page": "Landing page",
+    "pageHint": "Strona, którą zrobimy dla Ciebie. Bez własnej witryny. W cenie każdego stałego kodu.",
     "other": "Wi-Fi, kontakt, wydarzenie i inne"
   },
   "afterPaying": "Przyciski, godziny otwarcia i własne zdjęcie dodasz po zapłacie.",
   "fillIn": "Uzupełnij stronę",
+  "choose": {
+    "link": "Mój link",
+    "linkEmpty": "Nie ma jeszcze linku",
+    "page": "Landing page",
+    "pageHint": "Strona, którą zrobimy dla Ciebie. Bez własnej witryny.",
+    "now": "Otwiera się teraz"
+  },
   "switch": {
-    "toPage": "Otwieraj stronę, którą zrobimy",
-    "title": "Otwierać stronę zamiast linku?",
+    "title": "Otwierać landing page zamiast linku?",
     "text": "Wydrukowany kod się nie zmieni. Zachowamy link, więc możesz do niego wrócić w każdej chwili.",
-    "confirm": "Utwórz stronę",
-    "toLink": "Otwieraj link zamiast strony"
+    "confirm": "Otwieraj landing page",
+    "back": "Otwierać link zamiast landing page?",
+    "backText": "Wydrukowany kod się nie zmieni. Zachowamy Twój landing page, więc możesz do niego wrócić w każdej chwili.",
+    "backConfirm": "Otwieraj mój link"
   },
   "same": "Wydrukowany kod się nie zmieni.",
   "title": "Twoja strona",

@@ -701,7 +701,7 @@ const de = {
       "h1": "Ein Kontaktformular hinter Ihrem QR-Code",
       "intro": "Menschen scannen, schreiben, was sie brauchen, und Sie erhalten es sofort per E-Mail.",
       "steps": [
-        "Erstellen Sie einen dauerhaften Code und wählen Sie „Eine Seite, die wir für Sie erstellen“.",
+        "Erstellen Sie einen dauerhaften Code und wählen Sie „Landingpage“.",
         "Schalten Sie mit Business oder Agency das Kontaktformular ein und wählen Sie die Fragen.",
         "Drucken Sie den Code und beantworten Sie Anfragen per E-Mail oder im Konto."
       ],

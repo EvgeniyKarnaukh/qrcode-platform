@@ -24,7 +24,7 @@ const copy = {
       "title": "Een pagina maken voor je code",
       "summary": "Laat je bedrijf zien na een scan, zonder eigen website.",
       "steps": [
-        "Kies bij het maken van een permanente code ‘Een pagina die we voor je maken’. Voeg naam, korte tekst en afbeelding toe en betaal of gebruik een credit.",
+        "Kies bij het maken van een permanente code ‘Landingspagina’. Voeg naam, korte tekst en afbeelding toe en betaal of gebruik een credit.",
         "Open de code in Mijn codes en kies Wijzigen. Zet aan wat je nodig hebt, zoals hoofdknop, contactgegevens en openingstijden.",
         "Sla op en scan de code. Je kunt de pagina altijd wijzigen, de gedrukte code blijft hetzelfde."
       ]

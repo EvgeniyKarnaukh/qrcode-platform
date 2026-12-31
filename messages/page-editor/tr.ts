@@ -3,18 +3,26 @@ const messages = {
     "question": "Kod neyi açsın?",
     "website": "Web sitem",
     "websiteHint": "Elinizdeki herhangi bir bağlantı",
-    "page": "Sizin için hazırladığımız bir sayfa",
-    "pageHint": "Web sitesi gerekmez. Her kalıcı koda dahildir.",
+    "page": "Açılış sayfası",
+    "pageHint": "Sizin için hazırladığımız bir sayfa. Web sitesi gerekmez. Her kalıcı koda dahildir.",
     "other": "Wi-Fi, kişi, etkinlik ve fazlası"
   },
   "afterPaying": "Düğmeleri, çalışma saatlerini ve kendi fotoğrafınızı ödemeden sonra eklersiniz.",
   "fillIn": "Sayfanızı doldurun",
+  "choose": {
+    "link": "Bağlantım",
+    "linkEmpty": "Henüz bağlantı yok",
+    "page": "Açılış sayfası",
+    "pageHint": "Sizin için hazırladığımız bir sayfa. Web sitesi gerekmez.",
+    "now": "Şu anda açılıyor"
+  },
   "switch": {
-    "toPage": "Bunun yerine hazırladığımız bir sayfayı aç",
-    "title": "Bağlantınız yerine bir sayfa mı açılsın?",
+    "title": "Bağlantınız yerine açılış sayfası mı açılsın?",
     "text": "Basılı kod aynı kalır. Bağlantınızı saklarız, istediğiniz zaman geri dönebilirsiniz.",
-    "confirm": "Sayfayı oluştur",
-    "toLink": "Bunun yerine bağlantı aç"
+    "confirm": "Açılış sayfasını aç",
+    "back": "Açılış sayfası yerine bağlantınız mı açılsın?",
+    "backText": "Basılı kod aynı kalır. Açılış sayfanızı saklarız, istediğiniz zaman geri dönebilirsiniz.",
+    "backConfirm": "Bağlantımı aç"
   },
   "same": "Basılı kodunuz aynı kalır.",
   "title": "Sayfanız",

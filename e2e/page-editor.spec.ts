@@ -1,13 +1,36 @@
-import {expect,test,type Page,type TestInfo} from "@playwright/test";
+import {expect,test,type Locator,type Page,type TestInfo} from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import {localDb,signInBuyer,uniqueEmail,decodePng} from "./helpers";
 import {dismissCookies} from "./new-look-c27-helpers";
 import {parsePage,renderPage} from "../modules/pages";
 import messages from "../messages/page/en";
+import de from "@/messages/page-editor/de";
+import nl from "@/messages/page-editor/nl";
+import uk from "@/messages/page-editor/uk";
+import tr from "@/messages/page-editor/tr";
+
+// Playwright does not resolve the lazy locale imports like Next does.
+const editorTranslations = {de,nl,uk,tr};
 
 async function capture(page:Page,info:TestInfo,name:string){
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   await info.attach(name,{body:await page.screenshot({fullPage:true}),contentType:"image/png"});
+}
+async function captureSwitchLayout(page:Page,info:TestInfo,name:string){
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize()!.width);
+  await capture(page,info,name);
+}
+async function captureChoice(page:Page,info:TestInfo,name:string){
+  await captureSwitchLayout(page,info,name);
+  const a=await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa","wcag22aa"]).analyze();
+  expect(a.violations).toEqual([]);
+}
+/** A key press right after a page load can land before React hydrates the button; press again until the sheet opens. */
+async function pressUntilOpen(trigger:Locator,sheet:Locator){
+  await expect(async()=>{
+    if(!(await sheet.isVisible()))await trigger.press("Enter");
+    await expect(sheet).toBeVisible({timeout:500});
+  }).toPass({timeout:15_000});
 }
 const saveButton=(page:Page)=>page.getByTestId(page.viewportSize()!.width>=860?"page-save-desktop":"page-save-mobile");
 async function fillRow(page:Page,row:string,fields:Record<string,string>,info:TestInfo){
@@ -19,11 +42,13 @@ async function fillRow(page:Page,row:string,fields:Record<string,string>,info:Te
   await page.getByTestId("page-sheet-"+row).getByTestId("page-sheet-done").click();
 }
 test("buy page by card, keep canceled draft and print the same slug through both switches",async({page,context,request},info)=>{
-  test.setTimeout(180_000);
+  test.setTimeout(240_000);
   const db=localDb(),email=uniqueEmail("pagecard");
   await page.setViewportSize({width:info.project.name==="mobile"?360:1280,height:850});
   await page.goto("/create?kind=page");
   await dismissCookies(page);
+  await expect(page.getByTestId("create-kind-page")).toContainText("Landing page");
+  await expect(page.getByTestId("create-kind-page")).toContainText("A page we make for you. No website needed. Included with every permanent code.");
   await page.getByTestId("page-name-input").fill("Harbour Café");
   await page.getByTestId("page-text-input").fill("Fresh coffee");
   await page.getByTestId("page-art-cafe").check();
@@ -112,23 +137,132 @@ test("buy page by card, keep canceled draft and print the same slug through both
   expect(await publicPage.text()).toBe(expected);
   if(page.viewportSize()!.width<860)await page.getByTestId("page-sheet-preview").getByTestId("page-sheet-done").click();
   await page.goto(detail);
+  const linkChoice=page.getByTestId("code-kind-link"),pageChoice=page.getByTestId("code-kind-page");
+  const width=page.viewportSize()!.width;
+  await expect(linkChoice).toContainText("No link yet");
+  await expect(pageChoice).toHaveAttribute("aria-pressed","true");
+  await expect(pageChoice).toContainText("Opens now");
+  await pageChoice.click();
+  await expect(page.getByTestId("code-switch-page-sheet")).toHaveCount(0);
   await page.getByTestId("code-menu").click();
-  await page.getByTestId("switch-to-link").click();
-  await page.getByTestId("code-destination").fill("https://example.com/retained");
+  await expect(page.getByTestId("code-menu-panel")).toBeVisible();
+  await expect(page.getByTestId("switch-to-link")).toHaveCount(0);
+  await page.keyboard.press("Escape");
+
+  // A page bought as a page has no previous destination. Nothing changes until the link is saved.
+  await linkChoice.click();
+  await expect(page.getByTestId("code-switch-link-sheet")).toBeVisible();
+  await page.getByTestId("confirm-switch-link").click();
+  await expect(page.getByTestId("code-destination")).toHaveValue("");
+  await expect(page.getByTestId("save-status")).toContainText("No link yet");
+  await page.getByTestId("close-edit").click();
+  await expect(linkChoice).toBeFocused();
+  expect((await request.get("/qr/"+slug,{maxRedirects:0})).status()).toBe(200);
+  const retained="https://example.com/retained/"+"a".repeat(150);
+  await linkChoice.click();
+  await page.getByTestId("confirm-switch-link").click();
+  await page.getByTestId("code-destination").fill(retained);
   await page.getByTestId("save-code").click();
   await expect(page.getByTestId("code-page-status")).toContainText("Saved");
-  expect((await request.get("/qr/"+slug,{maxRedirects:0})).headers().location).toBe("https://example.com/retained");
+  await expect(linkChoice).toHaveAttribute("aria-pressed","true");
+  await expect(linkChoice).toContainText("Opens now");
+  await expect(linkChoice).toContainText(retained);
+  await expect(pageChoice).toHaveAttribute("aria-pressed","false");
+  expect((await request.get("/qr/"+slug,{maxRedirects:0})).headers().location).toBe(retained);
+  await captureChoice(page,info,`${width}-link-chosen`);
+  await linkChoice.click();
+  await expect(page.getByTestId("code-switch-link-sheet")).toHaveCount(0);
   await page.getByTestId("edit-code").click();
-  await page.getByTestId("switch-to-page").click();
+  await expect(page.getByTestId("switch-to-page")).toHaveCount(0);
+  await page.getByTestId("close-edit").click();
+
+  // Test both states and long link wrapping in the four requested translations.
+  for(const lang of ["de","nl","uk","tr"] as const){
+    const t=editorTranslations[lang];
+    await page.goto("/"+lang+detail);
+    await expect(linkChoice).toContainText(t.choose.link);
+    await expect(linkChoice).toContainText(t.choose.now);
+    await expect(pageChoice).toContainText(t.choose.page);
+    await captureSwitchLayout(page,info,`${width}-${lang}-link`);
+  }
+  await page.goto(detail);
+  await pressUntilOpen(pageChoice,page.getByTestId("code-switch-page-sheet"));
+  await expect(page.getByTestId("close-switch")).toBeFocused();
+  await captureChoice(page,info,`${width}-switch-page-question`);
+  await page.keyboard.press("Escape");
+  await expect(pageChoice).toBeFocused();
+  await expect(linkChoice).toHaveAttribute("aria-pressed","true");
+  expect((await request.get("/qr/"+slug,{maxRedirects:0})).headers().location).toBe(retained);
+  await pageChoice.click();
   await page.getByTestId("confirm-switch-page").click();
   await expect(page.getByTestId("page-editor")).toBeVisible();
+  expect(await (await request.get("/qr/"+slug,{maxRedirects:0})).text()).toContain("Fresh bread today");
   await page.goto(detail);
+  await expect(pageChoice).toHaveAttribute("aria-pressed","true");
+  await expect(linkChoice).toContainText(retained);
+  await captureChoice(page,info,`${width}-page-chosen`);
+  for(const lang of ["de","nl","uk","tr"] as const){
+    const t=editorTranslations[lang];
+    await page.goto("/"+lang+detail);
+    await expect(pageChoice).toContainText(t.choose.page);
+    await expect(pageChoice).toContainText(t.choose.now);
+    await expect(linkChoice).toContainText(t.choose.link);
+    await captureSwitchLayout(page,info,`${width}-${lang}-page`);
+  }
+  await page.goto(detail);
+  const restored=await qrPicture();
+  expect(restored.text).toBe(original.text);
+  expect(restored.bytes.equals(original.bytes)).toBe(true);
+  await pressUntilOpen(linkChoice,page.getByTestId("code-switch-link-sheet"));
+  await expect(page.getByTestId("close-switch")).toBeFocused();
+  await expect(page.getByTestId("code-switch-link-sheet")).toContainText(retained);
+  await captureChoice(page,info,`${width}-switch-link-question`);
+  await page.getByTestId("close-switch").click();
+  await expect(linkChoice).toBeFocused();
+  await expect(pageChoice).toHaveAttribute("aria-pressed","true");
+  expect(await (await request.get("/qr/"+slug,{maxRedirects:0})).text()).toContain("Fresh bread today");
+  await linkChoice.click();
+  await page.getByTestId("confirm-switch-link").click();
+  await expect(linkChoice).toHaveAttribute("aria-pressed","true");
+  await expect(page.getByTestId("code-edit-sheet")).toHaveCount(0);
+  await expect(page.getByTestId("code-page-status")).toContainText("Saved");
+  expect((await request.get("/qr/"+slug,{maxRedirects:0})).headers().location).toBe(retained);
   expect((await qrPicture()).text).toBe(original.text);
-  await page.getByTestId("code-menu").click();
-  await page.getByTestId("switch-to-link").click();
-  await expect(page.getByTestId("code-destination")).toHaveValue("https://example.com/retained");
+  expect((await db.from("codes").select("slug,style").eq("id",code.id).single()).data).toEqual({slug,style:code.style});
+  expect((await db.from("code_pages").select("content").eq("code_id",code.id).single()).data!.content).toEqual(content);
+  // Archived codes keep both choices and can still be switched.
+  expect((await db.from("codes").update({status:"archived"}).eq("id",code.id)).error).toBeNull();
+  await page.goto(detail);
+  await expect(page.getByTestId("code-details-"+code.id)).toHaveAttribute("data-status","archived");
+  await expect(linkChoice).toHaveAttribute("aria-pressed","true");
+  // Failed validation must not switch the code; the existing edit form shows the error.
+  await pageChoice.click();
+  await page.getByTestId("confirm-switch-page").click();
+  await expect(page.getByTestId("page-editor")).toBeVisible();
+  expect((await db.from("codes").update({destination:"http://example.com/unsafe"}).eq("id",code.id)).error).toBeNull();
+  await page.goto(detail);
+  await linkChoice.click();
+  await page.getByTestId("confirm-switch-link").click();
+  await expect(page.getByTestId("code-destination")).toHaveValue("http://example.com/unsafe");
+  await expect(page.getByTestId("save-status")).not.toBeEmpty();
   await page.getByTestId("close-edit").click();
-  await expect((await db.from("codes").select("slug,style").eq("id",code.id).single()).data).toEqual({slug,style:code.style});
+  await expect(pageChoice).toHaveAttribute("aria-pressed","true");
+  expect(await (await request.get("/qr/"+slug,{maxRedirects:0})).text()).toContain("Fresh bread today");
+
+  // A hosted Wi-Fi code and stopped codes retain the old Opens row.
+  const wifi=await db.from("codes").insert({owner_id:code.owner_id,slug:"w"+code.id.replaceAll("-","").slice(0,8),
+    name:"Wi-Fi",destination:"WIFI:T:WPA;S:Cafe;P:password;;",content_type:"wifi",status:"active",paid_at:new Date().toISOString()}).select("id").single();
+  expect(wifi.error).toBeNull();
+  await page.goto("/dashboard/codes/"+wifi.data!.id);
+  await expect(page.getByTestId("edit-code")).toBeVisible();
+  await expect(page.getByTestId("code-kind-choice")).toHaveCount(0);
+  await expect(page.getByTestId("code-details-"+wifi.data!.id)).toContainText("Opens");
+  for(const status of ["blocked","refunded","disputed"]){
+    expect((await db.from("codes").update({status}).eq("id",code.id)).error).toBeNull();
+    await page.goto(detail);
+    await expect(page.getByTestId("code-details-"+code.id)).toHaveAttribute("data-status",status);
+    await expect(page.getByTestId("code-kind-choice")).toHaveCount(0);
+  }
 });
 
 test("buy a page with credit; upload scrubbed images, handle R2 outage and preserve used files",async({page,context,request,browser},info)=>{
@@ -212,8 +346,16 @@ test("buy a page with credit; upload scrubbed images, handle R2 outage and prese
     await noAccess.getByTestId("account-menu").click();
     await noAccess.getByTestId("account-switcher").selectOption(owner);
     await noAccess.getByTestId("switch-account").click();
+    // The switch is a server action; navigating immediately can abort it before
+    // the workspace cookie is set. Both requests below must use the viewer account.
+    await expect(noAccess.getByTestId("account-menu-sheet")).toBeHidden();
+    await expect.poll(async()=> (await outsider.cookies()).find(cookie=>cookie.name==="ltqr_account")?.value).toBe(owner);
     await noAccess.goto("/dashboard/codes/"+code.id+"/page");
     await expect(noAccess.getByTestId("code-not-found")).toBeVisible();
+    await noAccess.goto("/dashboard/codes/"+code.id);
+    await expect(noAccess.getByTestId("code-details-"+code.id)).toBeVisible();
+    await expect(noAccess.getByTestId("code-kind-choice")).toHaveCount(0);
+    await expect(noAccess.getByTestId("edit-page")).toHaveCount(0);
   }finally{await outsider.close();}
 });
 
