@@ -25,6 +25,7 @@ export default defineConfig({
     { name: "mobile", use: { ...devices["Pixel 7"] } },
   ],
   webServer: [
+    {command:"node e2e/fake-crm.mjs",url:"http://localhost:12115/health",reuseExistingServer:!process.env.CI},
     {command:"node e2e/fake-connections.mjs",url:"http://localhost:12114/health",reuseExistingServer:!process.env.CI},
     {
       command: "node e2e/fake-stripe.mjs",
@@ -50,6 +51,11 @@ export default defineConfig({
         PAGE_FORMS: "on",
         CONNECTIONS_KEY: Buffer.alloc(32,42).toString("base64"),
         CONNECTIONS_TEST_RECEIVER: "http://localhost:12114/events",
+        CRM_TEST_BASE:"http://localhost:12115",
+        HUBSPOT_CLIENT_ID:"fixture",HUBSPOT_CLIENT_SECRET:"fixture",
+        PIPEDRIVE_CLIENT_ID:"fixture",PIPEDRIVE_CLIENT_SECRET:"fixture",
+        ZOHO_CLIENT_ID:"fixture",ZOHO_CLIENT_SECRET:"fixture",
+        SALESFORCE_CONNECTIONS:"on",
         TRUSTPILOT_AFS_EMAIL: "trustpilot-afs@example.com",
         SITE_URL: `http://localhost:${PORT}`,
         NEXT_PUBLIC_GA_MEASUREMENT_ID: "G-E2ETEST",

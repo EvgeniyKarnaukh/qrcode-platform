@@ -50,6 +50,41 @@ const messages = {
     "subject": "{service} não aceita os seus pedidos",
     "text": "Nenhum pedido se perdeu: estão todos na sua conta. Abra Ligações e verifique esta.",
     "button": "Abrir Ligações"
+  },
+  "direct": {
+    "connect": "Ligar {service}",
+    "continue": "Continuar com {service}",
+    "notNow": "Agora não",
+    "willAsk": "{service} vai pedir-lhe que inicie sessão e autorize.",
+    "ask1": "Cada pedido torna-se um contacto ou potencial cliente",
+    "ask1Hint": "Com a mensagem como nota",
+    "ask2": "Nunca eliminamos nem substituímos nada",
+    "ask2Hint": "Primeiro procuramos um contacto existente pelo e-mail",
+    "ask3": "Pode desligar em qualquer altura",
+    "ask3Hint": "Os contactos já criados ficam em {service}",
+    "connected": "Ligado",
+    "auto": "Cada novo pedido segue automaticamente para {service}.",
+    "toName": "Nome do contacto",
+    "toNote": "Nota",
+    "pageName": "Nome da página",
+    "toSource": "Origem",
+    "testMade": "Adicionámos um contacto de teste \"{name}\". Pode eliminá-lo em {service}.",
+    "handedOver": "Entregue"
+  },
+  "reason": {
+    "denied": "O acesso não foi autorizado. Nada mudou.",
+    "expired": "Demorou demasiado. Ligue novamente.",
+    "signInAgain": "{service} já não aceita o nosso acesso. Ligue novamente.",
+    "noAnswer": "{service} não respondeu. Vamos tentar novamente.",
+    "rejected": "{service} não aceitou este pedido. Verifique lá os campos obrigatórios."
+  },
+  "salesforce": {
+    "id": "ID da organização Salesforce",
+    "step1": "No Salesforce, abra Setup, Company Information, e copie o Organization ID.",
+    "step2": "Ative o Web-to-Lead e deixe a verificação reCAPTCHA desligada.",
+    "note": "Desta forma o Salesforce aceita até 500 potenciais clientes por dia e não confirma cada um.",
+    "testSent": "Enviámos um potencial cliente de teste chamado «{name}». O Salesforce não o confirma, por isso procure-o entre os seus potenciais clientes.",
+    "repeats": "O Salesforce cria um novo potencial cliente para cada pedido. As regras de duplicados do próprio Salesforce decidem o que acontece às repetições."
   }
 };
 export default messages;

@@ -15,3 +15,11 @@ Business and Agency can deliver page requests to the tools they already use, wit
 
 ## Consequences
 Configure `CONNECTIONS_KEY` (32 bytes, standard base64) through Vercel, not source. Keep a safe backup of the key; changing it without migration makes old envelopes unreadable. Apply the migration on staging before merge. Turning off the flag/key hides the feature and stops webhooks, but the code and page continue to resolve. Before launch the new migration can be reversed by dropping its trigger, functions and tables; after launch preserve its data and disable the key instead.
+
+## C-42 addendum (2026-12-30): direct CRM connections
+
+- OAuth authorization codes are exchanged server-side, with a fixed SITE_URL callback, hashed single-use state and a separate hashed cookie binding, scoped to the signed-in user, current account and provider. Expiry is ten minutes; Zoho additionally uses S256 PKCE and a closed regional allowlist. OAuth state is service-only.
+- A per-connection 90-second database lease in existing private config serializes network operations including refresh, send, tests and disconnect across instances. Token rotation is persisted with the lease and prior encrypted value as fences; each network request has a ten-second total timeout. Unknown or invalid provider responses are reduced to our own fixed reason codes.
+- HubSpot, Pipedrive and Zoho look up email before creating any contact/lead, then append a note with page source. They never update existing contact fields. No phone search. Pipedrive exact email search is the explicitly approved exception to the no-visitor-data-in-URLs rule: raw server-to-server HTTPS request, no redirect, no Next fetch instrumentation, no URL or upstream error logging. Zoho queries via POST COQL. Tokens are never URL parameters.
+- Salesforce Web-to-Lead is a form handover only: no OAuth, lookups or confirmed receipt; one form per delivery attempt. Display “Handed over”, never “received”. Provider-side duplicate rules apply. External APIs cannot guarantee exactly-once notes if a response or our database acknowledgement is lost; C-41's durable retry semantics remain.
+- Every provider is individually hidden until its settings are present. No calls to real CRM services in tests. No changes to paid-code resolution or checkout.
