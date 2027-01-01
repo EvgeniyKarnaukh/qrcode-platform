@@ -19,7 +19,9 @@ const messages = {
   "reply": "Répondre par e-mail",
   "call": "Appeler",
   "markDone": "Marquer comme traitée",
-  "markOpen": "Marquer comme à traiter",
+  "markOpen": "Rouvrir",
+  "doneHint": "Marquez-la comme traitée une fois que vous avez répondu : elle passera dans l’onglet « Traitées ».",
+  "openHint": "Cette demande est traitée. Rouvrez-la s’il reste quelque chose à faire.",
   "delete": {
     "button": "Supprimer",
     "title": "Supprimer cette demande ?",

@@ -2,7 +2,7 @@
 import {useEffect,useRef,useState,useTransition,type ReactNode} from "react";
 import {Sheet} from "@/app/_components/account/sheet";
 import {Icon} from "@/app/_components/icon";
-import {accountDanger,accountField,accountPrimary,accountQuiet,accountSheetHeading} from "@/app/_components/chrome-classes";
+import {accountDanger,accountField,accountPair,accountPrimary,accountQuiet,accountSheetHeading} from "@/app/_components/chrome-classes";
 import {format,formatDate,type Locale} from "@/modules/i18n";
 import type {ConnectionsMessages} from "@/messages/connections";
 import {DirectConnections} from "./direct";
@@ -35,16 +35,16 @@ export function Connections({rows,t,close,locale,services,labels,initial,calenda
  <section className="space-y-2"><h2 className="font-semibold">{t.crm}</h2><DirectConnections services={services} rows={rows} t={t} close={close} locale={locale} labels={labels} initial={initial}/>{visibleRows.map((r,i)=>row(r.id,t.hook.title+" "+(i+1),t.hook.hint,"+","#51666f",r.status))}{webhookRows.length<3&&row("new",t.hook.title,t.hook.hint,"+","#51666f")}</section>
  {sheet&&<Sheet open onClose={done} busy={busy} label={sheet==="booking"?t.book.other:t.hook.title} testId="connection-sheet">
  <h2 className={accountSheetHeading}>{sheet==="booking"?t.book.other:confirm?format(t.disconnect.title,{service:t.hook.title}):t.hook.title}</h2>
- {sheet==="booking"?<p>{t.book.where}</p>:confirm&&current?<><p>{t.disconnect.text}</p>{resultMessage}<button className={accountQuiet} onClick={()=>setConfirm(false)}>{close}</button><button data-testid="connection-confirm-disconnect" disabled={busy} className={accountDanger} onClick={()=>start(async()=>{if(await disconnect(current.id)){forgetTest(current.id);done();}else feedback(false);})}>{t.disconnect.button}</button></>:<>
+ {sheet==="booking"?<p>{t.book.where}</p>:confirm&&current?<><p>{t.disconnect.text}</p>{resultMessage}<div className={accountPair}><button data-testid="connection-confirm-disconnect" disabled={busy} className={accountDanger} onClick={()=>start(async()=>{if(await disconnect(current.id)){forgetTest(current.id);done();}else feedback(false);})}>{t.disconnect.button}</button><button className={accountQuiet} disabled={busy} onClick={()=>setConfirm(false)}>{close}</button></div></>:<>
  {<label className="flex flex-col gap-1">{t.hook.address}<input data-testid="connection-address" className={accountField} type="url" value={url} onChange={e=>setUrl(e.target.value)} maxLength={2048}/></label>}
  {resultMessage}
  {current&&<>{url&&<button data-testid="connection-change-address" className={accountQuiet} disabled={busy} onClick={()=>start(async()=>{if(await changeAddress(current.id,url)){forgetTest(current.id);setUrl("");setMessage("");}else {setFailed(true);setMessage(t.error.blocked);}})}>{t.save}</button>}<button data-testid="connection-test" className={accountPrimary} disabled={busy} onClick={()=>start(async()=>{setMessage("");const result=await sendTest(current.id);const row=result.row;if(row)setTestedRows(previous=>({...previous,[current.id]:row}));feedback(result.ok);})}>{t.test.button}</button>
  <div className="space-y-2"><h3 className="font-semibold">{t.secret.title}</h3><p className="text-sm text-muted">{t.secret.text}</p><button data-testid="connection-show-secret" className={accountQuiet} disabled={busy} onClick={()=>start(async()=>{const s=await showSecret(current.id);if(s)setSecret(s);else feedback(false);})}>{t.secret.show}</button>{secret&&<p data-testid="connection-secret" className="select-all break-all font-mono">{secret}</p>}</div>
  {current.last_ok_at&&<p className="text-muted">{format(t.last,{time:formatDate(locale,current.last_ok_at)})}</p>}</>}
  <ol className="list-decimal space-y-2 pl-5 text-sm"><li>{t.hook.zapier1}</li><li>{t.hook.make1}</li><li>{t.hook.step2}</li><li>{t.hook.step3}</li></ol><p className="text-sm text-muted">{t.hook.cost}</p>
- {!current?<button data-testid="connection-save" disabled={busy} className={accountPrimary} onClick={()=>start(async()=>{const id=await connect(url);if(id)open(id);else {setFailed(true);setMessage(t.error.blocked);}})}>{t.save}</button>:<button data-testid="connection-disconnect" className={accountQuiet} onClick={()=>{setMessage("");setConfirm(true);}}>{t.disconnect.button}</button>}
+ <div className={accountPair}>{!current?<button data-testid="connection-save" disabled={busy} className={accountPrimary} onClick={()=>start(async()=>{const id=await connect(url);if(id)open(id);else {setFailed(true);setMessage(t.error.blocked);}})}>{t.save}</button>:<button data-testid="connection-disconnect" className={accountQuiet} onClick={()=>{setMessage("");setConfirm(true);}}>{t.disconnect.button}</button>}<button className={accountQuiet} disabled={busy} onClick={done}>{close}</button></div>
  </>}
- {!confirm&&<button className={accountQuiet} disabled={busy} onClick={done}>{close}</button>}
+ {sheet==="booking"&&<button className={accountQuiet} onClick={done}>{close}</button>}
  </Sheet>}
  </>;
 }

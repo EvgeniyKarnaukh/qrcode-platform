@@ -19,7 +19,9 @@ const messages = {
   "reply": "Reply by email",
   "call": "Call",
   "markDone": "Mark as done",
-  "markOpen": "Mark as not done",
+  "markOpen": "Reopen",
+  "doneHint": "Mark it as done once you have answered: it moves to the “Done” tab.",
+  "openHint": "You marked this request as done. Reopen it if there is more to do.",
   "delete": {
     "button": "Delete",
     "title": "Delete this request?",

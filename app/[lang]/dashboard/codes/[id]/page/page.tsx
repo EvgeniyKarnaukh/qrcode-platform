@@ -22,7 +22,7 @@ import {AccountHeader} from "@/app/_components/account/account-header";
 import {PageEditor} from "./editor";
 export function generateMetadata(){return seoMetadata("/dashboard/codes/[id]/page");}
 export default function EditorPage({params}:PageProps<"/[lang]/dashboard/codes/[id]/page">){
-  return <Suspense fallback={<AccountHeader active="codes" loading/>}><Editor params={params}/></Suspense>;
+  return <div className="min-h-dvh bg-white"><Suspense fallback={<AccountHeader active="codes" loading/>}><Editor params={params}/></Suspense></div>;
 }
 async function Editor({params}:{params:Promise<{lang:string;id:string}>}){
   const [{id},user,to,locale,t,m,s,safety,origin]=await Promise.all([params,getCurrentUser(),getHref(),getLocale(),getMessages(editorMessages),getMessages(pageMessages),getMessages(siteMessages),getMessages(safetyMessages),requestOrigin()]);

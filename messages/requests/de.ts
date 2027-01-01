@@ -19,7 +19,9 @@ const messages = {
   "reply": "Per E-Mail antworten",
   "call": "Anrufen",
   "markDone": "Als erledigt markieren",
-  "markOpen": "Als offen markieren",
+  "markOpen": "Wieder öffnen",
+  "doneHint": "Markieren Sie die Anfrage als erledigt, sobald Sie geantwortet haben: Sie finden sie dann unter „Erledigt“.",
+  "openHint": "Diese Anfrage ist erledigt. Öffnen Sie sie wieder, wenn noch etwas zu tun ist.",
   "delete": {
     "button": "Löschen",
     "title": "Diese Anfrage löschen?",

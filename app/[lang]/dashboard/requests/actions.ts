@@ -15,7 +15,8 @@ export async function updateRequest(id:string,status:"open"|"done"|"delete",list
  await changeRequest(account,id,status);
  revalidatePath("/[lang]/dashboard/requests","page");
  revalidatePath("/[lang]/dashboard/requests/[id]","page");
- redirect(list);
+ // The list stays behind a deleted request; otherwise the page shows its new state.
+ if(status==="delete")redirect(list);
 }
 
 export async function resendRequest(id:string){

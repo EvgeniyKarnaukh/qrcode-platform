@@ -19,7 +19,9 @@ const messages = {
   "reply": "Antwoorden per e-mail",
   "call": "Bellen",
   "markDone": "Als afgehandeld markeren",
-  "markOpen": "Als open markeren",
+  "markOpen": "Heropenen",
+  "doneHint": "Markeer de aanvraag als afgehandeld zodra je hebt geantwoord: je vindt haar dan onder ‘Afgehandeld’.",
+  "openHint": "Deze aanvraag is afgehandeld. Heropen haar als er nog iets moet gebeuren.",
   "delete": {
     "button": "Verwijderen",
     "title": "Deze aanvraag verwijderen?",

@@ -19,7 +19,9 @@ const messages = {
   "reply": "Responder por e-mail",
   "call": "Ligar",
   "markDone": "Marcar como tratado",
-  "markOpen": "Marcar como por tratar",
+  "markOpen": "Reabrir",
+  "doneHint": "Marque-o como tratado depois de responder: passa para o separador «Tratados».",
+  "openHint": "Este pedido está tratado. Reabra-o se ainda houver algo a fazer.",
   "delete": {
     "button": "Eliminar",
     "title": "Eliminar este pedido?",

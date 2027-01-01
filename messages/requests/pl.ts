@@ -21,7 +21,9 @@ const messages = {
   "reply": "Odpowiedz e-mailem",
   "call": "Zadzwoń",
   "markDone": "Oznacz jako załatwione",
-  "markOpen": "Oznacz jako niezałatwione",
+  "markOpen": "Otwórz ponownie",
+  "doneHint": "Po udzieleniu odpowiedzi oznacz zgłoszenie jako załatwione: trafi do zakładki „Załatwione”.",
+  "openHint": "To zgłoszenie jest załatwione. Otwórz je ponownie, jeśli zostało coś do zrobienia.",
   "delete": {
     "button": "Usuń",
     "title": "Usunąć to zgłoszenie?",

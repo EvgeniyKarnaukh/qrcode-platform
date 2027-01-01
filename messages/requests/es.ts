@@ -19,7 +19,9 @@ const messages = {
   "reply": "Responder por correo",
   "call": "Llamar",
   "markDone": "Marcar como resuelta",
-  "markOpen": "Marcar como pendiente",
+  "markOpen": "Reabrir",
+  "doneHint": "Márquela como resuelta cuando haya respondido: pasará a la pestaña «Resueltas».",
+  "openHint": "Esta solicitud está resuelta. Reábrala si queda algo por hacer.",
   "delete": {
     "button": "Borrar",
     "title": "¿Borrar esta solicitud?",

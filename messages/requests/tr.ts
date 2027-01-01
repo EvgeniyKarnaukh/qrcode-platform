@@ -19,7 +19,9 @@ const messages = {
   "reply": "E-posta ile yanıtla",
   "call": "Ara",
   "markDone": "Tamamlandı olarak işaretle",
-  "markOpen": "Tamamlanmadı olarak işaretle",
+  "markOpen": "Yeniden aç",
+  "doneHint": "Yanıtladıktan sonra tamamlandı olarak işaretleyin: “Tamamlanan” sekmesine taşınır.",
+  "openHint": "Bu talep tamamlandı. Yapılacak bir şey kaldıysa yeniden açın.",
   "delete": {
     "button": "Sil",
     "title": "Bu talep silinsin mi?",
