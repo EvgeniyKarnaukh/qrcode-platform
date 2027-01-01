@@ -1,0 +1,502 @@
+{
+  "en": {
+    "tile": {
+      "link": "Link",
+      "form": "Form",
+      "book": "Booking",
+      "news": "News",
+      "pay": "Payment"
+    },
+    "newsTitle": "News or information",
+    "hint": {
+      "form": "People leave their details, you get an email.",
+      "book": "People choose a day and time.",
+      "news": "An offer, an event, or who you are and where to find you.",
+      "pay": "People pay through your own payment link."
+    },
+    "stillOpens": "Scans still open “{name}” until you save.",
+    "saveSwitch": "Save and switch",
+    "switched": "Saved. Scans open it now.",
+    "undo": "Undo",
+    "undone": "Changed back.",
+    "also": "Also on the page",
+    "heading": "Heading",
+    "shared": "The same for all pages of this code",
+    "formExtra": "For people who find no suitable time",
+    "bookWhere": "Where do people book?",
+    "myCalendar": "My calendar",
+    "myBookLink": "My booking link",
+    "buttonOptional": "Button (optional)",
+    "until": "Show until (optional)",
+    "untilHint": "After this day the code opens your link again. Leave it empty to keep the page.",
+    "untilNoLink": "To use an end date, first save a link under “{name}”.",
+    "untilPast": "Choose today or a later day.",
+    "ended": "The page ended on {date}. The code opens your link.",
+    "payFor": "What is it for?",
+    "amount": "Amount (optional)",
+    "payLink": "Your payment link",
+    "payHint": "From {providers}. The money goes straight to you.",
+    "payWrong": "We do not know this payment link. Use a link from {providers}.",
+    "inPlan": "In Business and Agency",
+    "planText": "This is part of Business and Agency. Your code keeps working without a plan.",
+    "summary": {
+      "form": "Requests go to {email}",
+      "news": "{title}, until {date}"
+    },
+    "page": {
+      "pay": "Continue to payment",
+      "payOn": "You pay on {host}. Check the amount there before you pay.",
+      "noTime": "No time that suits? Write to us"
+    }
+  },
+  "de": {
+    "tile": {
+      "link": "Link",
+      "form": "Formular",
+      "book": "Buchung",
+      "news": "Aktuelles",
+      "pay": "Zahlung"
+    },
+    "newsTitle": "Aktuelles oder Informationen",
+    "hint": {
+      "form": "Besucher hinterlassen ihre Daten, Sie erhalten eine E-Mail.",
+      "book": "Besucher wählen Tag und Uhrzeit.",
+      "news": "Ein Angebot, eine Veranstaltung oder wer Sie sind und wo man Sie findet.",
+      "pay": "Besucher zahlen über Ihren eigenen Zahlungslink."
+    },
+    "stillOpens": "Bis Sie speichern, öffnet der Code weiterhin „{name}“.",
+    "saveSwitch": "Speichern und umstellen",
+    "switched": "Gespeichert. Der Code öffnet es ab jetzt.",
+    "undo": "Rückgängig",
+    "undone": "Wieder wie vorher.",
+    "also": "Außerdem auf der Seite",
+    "heading": "Überschrift",
+    "shared": "Gleich für alle Seiten dieses Codes",
+    "formExtra": "Für alle, die keinen passenden Termin finden",
+    "bookWhere": "Wo wird gebucht?",
+    "myCalendar": "Mein Kalender",
+    "myBookLink": "Mein Buchungslink",
+    "buttonOptional": "Button (optional)",
+    "until": "Anzeigen bis (optional)",
+    "untilHint": "Nach diesem Tag öffnet der Code wieder Ihren Link. Lassen Sie das Feld leer, um die Seite zu behalten.",
+    "untilNoLink": "Für ein Enddatum speichern Sie zuerst einen Link unter „{name}“.",
+    "untilPast": "Wählen Sie heute oder einen späteren Tag.",
+    "ended": "Die Seite endete am {date}. Der Code öffnet Ihren Link.",
+    "payFor": "Wofür ist die Zahlung?",
+    "amount": "Betrag (optional)",
+    "payLink": "Ihr Zahlungslink",
+    "payHint": "Von {providers}. Das Geld geht direkt an Sie.",
+    "payWrong": "Diesen Zahlungslink kennen wir nicht. Nutzen Sie einen Link von {providers}.",
+    "inPlan": "In Business und Agency",
+    "planText": "Das gehört zu Business und Agency. Ihr Code funktioniert auch ohne Tarif weiter.",
+    "summary": {
+      "form": "Anfragen gehen an {email}",
+      "news": "{title}, bis {date}"
+    },
+    "page": {
+      "pay": "Weiter zur Zahlung",
+      "payOn": "Sie zahlen auf {host}. Prüfen Sie dort den Betrag, bevor Sie zahlen.",
+      "noTime": "Kein passender Termin? Schreiben Sie uns"
+    }
+  },
+  "fr": {
+    "tile": {
+      "link": "Lien",
+      "form": "Formulaire",
+      "book": "Réservation",
+      "news": "Infos",
+      "pay": "Paiement"
+    },
+    "newsTitle": "Actualité ou informations",
+    "hint": {
+      "form": "Les visiteurs laissent leurs coordonnées, vous recevez un e-mail.",
+      "book": "Les visiteurs choisissent un jour et une heure.",
+      "news": "Une offre, un événement, ou qui vous êtes et où vous trouver.",
+      "pay": "Les visiteurs paient avec votre propre lien de paiement."
+    },
+    "stillOpens": "Jusqu’à l’enregistrement, le code ouvre toujours « {name} ».",
+    "saveSwitch": "Enregistrer et changer",
+    "switched": "Enregistré. Le code l’ouvre dès maintenant.",
+    "undo": "Annuler",
+    "undone": "Retour au choix précédent.",
+    "also": "Aussi sur la page",
+    "heading": "Titre",
+    "shared": "Identique pour toutes les pages de ce code",
+    "formExtra": "Pour ceux qui ne trouvent pas d’horaire adapté",
+    "bookWhere": "Où les visiteurs réservent-ils ?",
+    "myCalendar": "Mon agenda",
+    "myBookLink": "Mon lien de réservation",
+    "buttonOptional": "Bouton (facultatif)",
+    "until": "Afficher jusqu’au (facultatif)",
+    "untilHint": "Après ce jour, le code ouvre de nouveau votre lien. Laissez vide pour garder la page.",
+    "untilNoLink": "Pour fixer une date de fin, enregistrez d’abord un lien sous « {name} ».",
+    "untilPast": "Choisissez aujourd’hui ou un jour suivant.",
+    "ended": "La page a pris fin le {date}. Le code ouvre votre lien.",
+    "payFor": "À quoi correspond le paiement ?",
+    "amount": "Montant (facultatif)",
+    "payLink": "Votre lien de paiement",
+    "payHint": "De {providers}. L’argent vous est versé directement.",
+    "payWrong": "Nous ne connaissons pas ce lien de paiement. Utilisez un lien de {providers}.",
+    "inPlan": "Dans Business et Agency",
+    "planText": "Cela fait partie de Business et Agency. Votre code continue de fonctionner sans offre.",
+    "summary": {
+      "form": "Les demandes vont à {email}",
+      "news": "{title}, jusqu’au {date}"
+    },
+    "page": {
+      "pay": "Continuer vers le paiement",
+      "payOn": "Vous payez sur {host}. Vérifiez-y le montant avant de payer.",
+      "noTime": "Aucun horaire ne convient ? Écrivez-nous"
+    }
+  },
+  "es": {
+    "tile": {
+      "link": "Enlace",
+      "form": "Formulario",
+      "book": "Reserva",
+      "news": "Novedades",
+      "pay": "Pago"
+    },
+    "newsTitle": "Novedades o información",
+    "hint": {
+      "form": "Las personas dejan sus datos y usted recibe un correo.",
+      "book": "Las personas eligen día y hora.",
+      "news": "Una oferta, un evento o quién es usted y dónde encontrarle.",
+      "pay": "Las personas pagan con el enlace de pago de usted."
+    },
+    "stillOpens": "Hasta que guarde, el código sigue abriendo «{name}».",
+    "saveSwitch": "Guardar y cambiar",
+    "switched": "Guardado. El código ya lo abre.",
+    "undo": "Deshacer",
+    "undone": "Se ha vuelto a la opción anterior.",
+    "also": "También en la página",
+    "heading": "Título",
+    "shared": "Igual en todas las páginas de este código",
+    "formExtra": "Para quien no encuentre una hora adecuada",
+    "bookWhere": "¿Dónde se reserva?",
+    "myCalendar": "Mi calendario",
+    "myBookLink": "Mi enlace de reserva",
+    "buttonOptional": "Botón (opcional)",
+    "until": "Mostrar hasta (opcional)",
+    "untilHint": "Después de ese día, el código vuelve a abrir su enlace. Déjelo vacío para mantener la página.",
+    "untilNoLink": "Para usar una fecha de fin, guarde primero un enlace en «{name}».",
+    "untilPast": "Elija hoy o un día posterior.",
+    "ended": "La página terminó el {date}. El código abre su enlace.",
+    "payFor": "¿Para qué es el pago?",
+    "amount": "Importe (opcional)",
+    "payLink": "Su enlace de pago",
+    "payHint": "De {providers}. El dinero le llega directamente a usted.",
+    "payWrong": "No conocemos este enlace de pago. Use un enlace de {providers}.",
+    "inPlan": "En Business y Agency",
+    "planText": "Forma parte de Business y Agency. Su código sigue funcionando sin plan.",
+    "summary": {
+      "form": "Las solicitudes llegan a {email}",
+      "news": "{title}, hasta el {date}"
+    },
+    "page": {
+      "pay": "Continuar al pago",
+      "payOn": "El pago se hace en {host}. Compruebe allí el importe antes de pagar.",
+      "noTime": "¿No le va bien ninguna hora? Escríbanos"
+    }
+  },
+  "it": {
+    "tile": {
+      "link": "Link",
+      "form": "Modulo",
+      "book": "Prenotazione",
+      "news": "Novità",
+      "pay": "Pagamento"
+    },
+    "newsTitle": "Novità o informazioni",
+    "hint": {
+      "form": "Le persone lasciano i loro dati, tu ricevi un’email.",
+      "book": "Le persone scelgono giorno e ora.",
+      "news": "Un’offerta, un evento, oppure chi sei e dove trovarti.",
+      "pay": "Le persone pagano con il tuo link di pagamento."
+    },
+    "stillOpens": "Finché non salvi, il codice apre ancora «{name}».",
+    "saveSwitch": "Salva e cambia",
+    "switched": "Salvato. Ora il codice lo apre.",
+    "undo": "Annulla",
+    "undone": "È tornato come prima.",
+    "also": "Anche sulla pagina",
+    "heading": "Titolo",
+    "shared": "Uguale per tutte le pagine di questo codice",
+    "formExtra": "Per chi non trova un orario adatto",
+    "bookWhere": "Dove si prenota?",
+    "myCalendar": "Il mio calendario",
+    "myBookLink": "Il mio link di prenotazione",
+    "buttonOptional": "Pulsante (facoltativo)",
+    "until": "Mostra fino al (facoltativo)",
+    "untilHint": "Dopo questo giorno il codice apre di nuovo il tuo link. Lascia vuoto per mantenere la pagina.",
+    "untilNoLink": "Per usare una data di fine, salva prima un link in «{name}».",
+    "untilPast": "Scegli oggi o un giorno successivo.",
+    "ended": "La pagina è terminata il {date}. Il codice apre il tuo link.",
+    "payFor": "A cosa serve il pagamento?",
+    "amount": "Importo (facoltativo)",
+    "payLink": "Il tuo link di pagamento",
+    "payHint": "Da {providers}. Il denaro arriva direttamente a te.",
+    "payWrong": "Non conosciamo questo link di pagamento. Usa un link di {providers}.",
+    "inPlan": "In Business e Agency",
+    "planText": "Fa parte di Business e Agency. Il tuo codice continua a funzionare anche senza piano.",
+    "summary": {
+      "form": "Le richieste vanno a {email}",
+      "news": "{title}, fino al {date}"
+    },
+    "page": {
+      "pay": "Vai al pagamento",
+      "payOn": "Il pagamento avviene su {host}. Controlla lì l’importo prima di pagare.",
+      "noTime": "Nessun orario adatto? Scrivici"
+    }
+  },
+  "pt": {
+    "tile": {
+      "link": "Link",
+      "form": "Formulário",
+      "book": "Marcação",
+      "news": "Novidades",
+      "pay": "Pagamento"
+    },
+    "newsTitle": "Novidades ou informações",
+    "hint": {
+      "form": "As pessoas deixam os seus dados e recebe um e-mail.",
+      "book": "As pessoas escolhem o dia e a hora.",
+      "news": "Uma oferta, um evento, ou quem é e onde o encontrar.",
+      "pay": "As pessoas pagam através do seu próprio link de pagamento."
+    },
+    "stillOpens": "Até guardar, o código continua a abrir «{name}».",
+    "saveSwitch": "Guardar e mudar",
+    "switched": "Guardado. O código já o abre.",
+    "undo": "Anular",
+    "undone": "Voltou à opção anterior.",
+    "also": "Também na página",
+    "heading": "Título",
+    "shared": "Igual em todas as páginas deste código",
+    "formExtra": "Para quem não encontra uma hora adequada",
+    "bookWhere": "Onde se faz a marcação?",
+    "myCalendar": "O meu calendário",
+    "myBookLink": "O meu link de marcação",
+    "buttonOptional": "Botão (opcional)",
+    "until": "Mostrar até (opcional)",
+    "untilHint": "Depois deste dia, o código volta a abrir o seu link. Deixe vazio para manter a página.",
+    "untilNoLink": "Para usar uma data de fim, guarde primeiro um link em «{name}».",
+    "untilPast": "Escolha hoje ou um dia posterior.",
+    "ended": "A página terminou a {date}. O código abre o seu link.",
+    "payFor": "A que se refere o pagamento?",
+    "amount": "Valor (opcional)",
+    "payLink": "O seu link de pagamento",
+    "payHint": "De {providers}. O dinheiro vai diretamente para si.",
+    "payWrong": "Não conhecemos este link de pagamento. Use um link de {providers}.",
+    "inPlan": "No Business e no Agency",
+    "planText": "Faz parte do Business e do Agency. O seu código continua a funcionar sem plano.",
+    "summary": {
+      "form": "Os pedidos vão para {email}",
+      "news": "{title}, até {date}"
+    },
+    "page": {
+      "pay": "Continuar para o pagamento",
+      "payOn": "O pagamento é feito em {host}. Confirme aí o valor antes de pagar.",
+      "noTime": "Nenhuma hora serve? Escreva-nos"
+    }
+  },
+  "nl": {
+    "tile": {
+      "link": "Link",
+      "form": "Formulier",
+      "book": "Boeking",
+      "news": "Nieuws",
+      "pay": "Betaling"
+    },
+    "newsTitle": "Nieuws of informatie",
+    "hint": {
+      "form": "Mensen laten hun gegevens achter, jij krijgt een e-mail.",
+      "book": "Mensen kiezen een dag en tijd.",
+      "news": "Een aanbieding, een evenement, of wie je bent en waar je te vinden bent.",
+      "pay": "Mensen betalen via je eigen betaallink."
+    },
+    "stillOpens": "Tot je opslaat, opent de code nog steeds ‘{name}’.",
+    "saveSwitch": "Opslaan en wisselen",
+    "switched": "Opgeslagen. De code opent dit nu.",
+    "undo": "Ongedaan maken",
+    "undone": "Weer zoals het was.",
+    "also": "Ook op de pagina",
+    "heading": "Kop",
+    "shared": "Hetzelfde voor alle pagina’s van deze code",
+    "formExtra": "Voor wie geen geschikte tijd vindt",
+    "bookWhere": "Waar boeken mensen?",
+    "myCalendar": "Mijn agenda",
+    "myBookLink": "Mijn boekingslink",
+    "buttonOptional": "Knop (optioneel)",
+    "until": "Tonen tot en met (optioneel)",
+    "untilHint": "Na deze dag opent de code weer je link. Laat leeg om de pagina te houden.",
+    "untilNoLink": "Sla eerst een link op onder ‘{name}’ om een einddatum te gebruiken.",
+    "untilPast": "Kies vandaag of een latere dag.",
+    "ended": "De pagina eindigde op {date}. De code opent je link.",
+    "payFor": "Waar is de betaling voor?",
+    "amount": "Bedrag (optioneel)",
+    "payLink": "Je betaallink",
+    "payHint": "Van {providers}. Het geld gaat rechtstreeks naar jou.",
+    "payWrong": "We kennen deze betaallink niet. Gebruik een link van {providers}.",
+    "inPlan": "In Business en Agency",
+    "planText": "Dit hoort bij Business en Agency. Je code blijft ook zonder abonnement werken.",
+    "summary": {
+      "form": "Aanvragen gaan naar {email}",
+      "news": "{title}, tot en met {date}"
+    },
+    "page": {
+      "pay": "Verder naar betaling",
+      "payOn": "Je betaalt op {host}. Controleer daar het bedrag voordat je betaalt.",
+      "noTime": "Geen geschikte tijd? Schrijf ons"
+    }
+  },
+  "pl": {
+    "tile": {
+      "link": "Link",
+      "form": "Formularz",
+      "book": "Rezerwacja",
+      "news": "Ogłoszenie",
+      "pay": "Płatność"
+    },
+    "newsTitle": "Ogłoszenie lub informacje",
+    "hint": {
+      "form": "Klienci zostawiają swoje dane, a Ty dostajesz e-mail.",
+      "book": "Klienci wybierają dzień i godzinę.",
+      "news": "Oferta, wydarzenie albo kim jesteś i gdzie Cię znaleźć.",
+      "pay": "Klienci płacą przez Twój własny link do płatności."
+    },
+    "stillOpens": "Dopóki nie zapiszesz, kod nadal otwiera „{name}”.",
+    "saveSwitch": "Zapisz i przełącz",
+    "switched": "Zapisano. Kod już to otwiera.",
+    "undo": "Cofnij",
+    "undone": "Przywrócono poprzedni wybór.",
+    "also": "Dodatkowo na stronie",
+    "heading": "Nagłówek",
+    "shared": "Takie samo na wszystkich stronach tego kodu",
+    "formExtra": "Dla osób, które nie znajdą pasującego terminu",
+    "bookWhere": "Gdzie klienci rezerwują?",
+    "myCalendar": "Mój kalendarz",
+    "myBookLink": "Mój link do rezerwacji",
+    "buttonOptional": "Przycisk (opcjonalnie)",
+    "until": "Pokazuj do (opcjonalnie)",
+    "untilHint": "Po tym dniu kod znów otworzy Twój link. Zostaw puste, aby strona pozostała.",
+    "untilNoLink": "Aby ustawić datę końcową, najpierw zapisz link w „{name}”.",
+    "untilPast": "Wybierz dzisiejszy lub późniejszy dzień.",
+    "ended": "Strona zakończyła się {date}. Kod otwiera Twój link.",
+    "payFor": "Za co jest płatność?",
+    "amount": "Kwota (opcjonalnie)",
+    "payLink": "Twój link do płatności",
+    "payHint": "Z {providers}. Pieniądze trafiają bezpośrednio do Ciebie.",
+    "payWrong": "Nie znamy tego linku do płatności. Użyj linku z {providers}.",
+    "inPlan": "W planach Business i Agency",
+    "planText": "To część planów Business i Agency. Twój kod działa dalej także bez planu.",
+    "summary": {
+      "form": "Zgłoszenia trafiają na {email}",
+      "news": "{title}, do {date}"
+    },
+    "page": {
+      "pay": "Przejdź do płatności",
+      "payOn": "Płatność odbywa się na {host}. Przed zapłatą sprawdź tam kwotę.",
+      "noTime": "Żaden termin nie pasuje? Napisz do nas"
+    }
+  },
+  "uk": {
+    "tile": {
+      "link": "Посилання",
+      "form": "Форма",
+      "book": "Запис",
+      "news": "Новини",
+      "pay": "Оплата"
+    },
+    "newsTitle": "Новини або інформація",
+    "hint": {
+      "form": "Люди залишають свої дані, а ви отримуєте лист.",
+      "book": "Люди обирають день і час.",
+      "news": "Пропозиція, подія або хто ви і де вас знайти.",
+      "pay": "Люди платять за вашим власним платіжним посиланням."
+    },
+    "stillOpens": "Поки ви не збережете, код і далі відкриває «{name}».",
+    "saveSwitch": "Зберегти й перемкнути",
+    "switched": "Збережено. Код уже відкриває це.",
+    "undo": "Скасувати",
+    "undone": "Повернуто попередній вибір.",
+    "also": "Також на сторінці",
+    "heading": "Заголовок",
+    "shared": "Однаково для всіх сторінок цього коду",
+    "formExtra": "Для тих, кому не підійшов жоден час",
+    "bookWhere": "Де люди записуються?",
+    "myCalendar": "Мій календар",
+    "myBookLink": "Моє посилання для запису",
+    "buttonOptional": "Кнопка (необов’язково)",
+    "until": "Показувати до (необов’язково)",
+    "untilHint": "Після цього дня код знову відкриватиме ваше посилання. Залиште порожнім, щоб сторінка лишилася.",
+    "untilNoLink": "Щоб указати дату завершення, спочатку збережіть посилання в розділі «{name}».",
+    "untilPast": "Виберіть сьогодні або пізніший день.",
+    "ended": "Показ сторінки завершився {date}. Код відкриває ваше посилання.",
+    "payFor": "За що оплата?",
+    "amount": "Сума (необов’язково)",
+    "payLink": "Ваше платіжне посилання",
+    "payHint": "Із {providers}. Гроші надходять одразу вам.",
+    "payWrong": "Ми не знаємо цього платіжного посилання. Використайте посилання з {providers}.",
+    "inPlan": "У Business і Agency",
+    "planText": "Це входить у Business і Agency. Ваш код працює й без тарифу.",
+    "summary": {
+      "form": "Запити надходять на {email}",
+      "news": "{title}, до {date}"
+    },
+    "page": {
+      "pay": "Перейти до оплати",
+      "payOn": "Ви платите на {host}. Перевірте там суму перед оплатою.",
+      "noTime": "Не підходить жоден час? Напишіть нам"
+    }
+  },
+  "tr": {
+    "tile": {
+      "link": "Bağlantı",
+      "form": "Form",
+      "book": "Randevu",
+      "news": "Duyuru",
+      "pay": "Ödeme"
+    },
+    "newsTitle": "Duyuru veya bilgi",
+    "hint": {
+      "form": "Ziyaretçiler bilgilerini bırakır, size e-posta gelir.",
+      "book": "Ziyaretçiler gün ve saat seçer.",
+      "news": "Bir kampanya, bir etkinlik ya da kim olduğunuz ve nerede bulunduğunuz.",
+      "pay": "Ziyaretçiler sizin ödeme bağlantınız üzerinden öder."
+    },
+    "stillOpens": "Siz kaydedene kadar kod “{name}” seçeneğini açmaya devam eder.",
+    "saveSwitch": "Kaydet ve geç",
+    "switched": "Kaydedildi. Kod artık bunu açıyor.",
+    "undo": "Geri al",
+    "undone": "Önceki seçime dönüldü.",
+    "also": "Sayfada ayrıca",
+    "heading": "Başlık",
+    "shared": "Bu kodun tüm sayfalarında aynı",
+    "formExtra": "Uygun saat bulamayanlar için",
+    "bookWhere": "Randevu nereden alınıyor?",
+    "myCalendar": "Takvimim",
+    "myBookLink": "Randevu bağlantım",
+    "buttonOptional": "Düğme (isteğe bağlı)",
+    "until": "Şu tarihe kadar göster (isteğe bağlı)",
+    "untilHint": "Bu günden sonra kod yeniden bağlantınızı açar. Sayfanın kalması için boş bırakın.",
+    "untilNoLink": "Bitiş tarihi kullanmak için önce “{name}” altında bir bağlantı kaydedin.",
+    "untilPast": "Bugünü veya daha sonraki bir günü seçin.",
+    "ended": "Sayfanın süresi doldu: {date}. Kod bağlantınızı açıyor.",
+    "payFor": "Ödeme ne için?",
+    "amount": "Tutar (isteğe bağlı)",
+    "payLink": "Ödeme bağlantınız",
+    "payHint": "{providers} bağlantısı. Para doğrudan size gelir.",
+    "payWrong": "Bu ödeme bağlantısını tanımıyoruz. {providers} bağlantısı kullanın.",
+    "inPlan": "Business ve Agency planlarında",
+    "planText": "Bu, Business ve Agency planlarına dahildir. Kodunuz plan olmadan da çalışmaya devam eder.",
+    "summary": {
+      "form": "Talepler {email} adresine gider",
+      "news": "{title}, son gün: {date}"
+    },
+    "page": {
+      "pay": "Ödemeye geç",
+      "payOn": "Ödeme {host} üzerinde yapılır. Ödemeden önce tutarı orada kontrol edin.",
+      "noTime": "Uygun saat yok mu? Bize yazın"
+    }
+  }
+}

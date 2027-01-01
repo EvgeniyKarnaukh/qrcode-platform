@@ -1,7 +1,7 @@
 # Backlog
 
 Written by **Claude** (management). **Codex reads it and never edits it.** Rules: `AGENTS.md`
-section 3. Last updated: 2026-12-28.
+section 3. Last updated: 2027-01-01.
 
 How to read it:
 - Owner `codex` = Codex does it; owner `claude` = Claude does it (payments, database security,
@@ -56,6 +56,9 @@ How to read it:
 | C-42 | Direct HubSpot, Pipedrive, Zoho CRM, Salesforce | codex | done | C-41, developer accounts | after C-41 | #149 |
 | C-45 | Choice "My link" or "Landing page" directly on the code's page | codex | done | C-39 | 2 Jan | #152 |
 | C-43 | Booking in the owner's Google or Outlook calendar | codex | done | C-41, Google and Microsoft apps | after C-41 | #153 |
+| C-46 | One choice of five: data, scanned page, payment links, end date | codex | ready | C-45 | 4 Jan | |
+| C-47 | One choice of five: tiles on the code's page and short settings | codex | queued | C-46 | after C-46 | |
+| C-48 | One choice of five: help, prices, search pages | codex | queued | C-47, texts by Claude | after C-47 | |
 | C-25 | New look: Clients and Own domain | codex | done | C-23 | 27 Dec | #97 |
 | C-26 | New look: Brand kits and API | codex | done | C-25 | 28 Dec | #98 |
 | C-30 | New look: My codes, the page of one code and the account menu (mockup approved by the founder 26 Dec) | codex | done | C-26 | 28 Dec | #100 |
@@ -649,6 +652,14 @@ How to read it:
   5. A screen reader hears the question, both names and which one is chosen (`aria-pressed` as on `/create`); everything works with the keyboard; axe finds nothing new.
   6. `/create` shows the new name and hint, and no text on the site quotes the old name of the choice.
   7. `pnpm check` and `pnpm build` pass; ADR 0003 tests untouched. Pictures at 360 and 1280 px of both states and both questions in the e2e report.
+
+### C-46 to C-48 · One clear choice of what a code opens
+- **Owner:** codex · **Status:** C-46 ready; C-47 and C-48 queued, one after another. **Asked by:** Yevhen, 1 Jan 2027, who approved the mockup the same day.
+- **Goal:** instead of one long page editor the owner sees five tiles on the code's page (Link, Form, Booking, News, Payment), sets up only the chosen one, and the scan changes only when they save. Printed codes and pages made earlier keep working unchanged.
+- **Read:** `docs/agents/specs/C-46/README.md` completely, then `docs/agents/specs/C-37/README.md` section 4, ADR 0003, 0006, 0007, 0012, 0018. Pictures in `screens/`, words in ten languages in `texts/purpose.json`: copy them as they are.
+- **May touch / must not touch:** section 8 of the README. `modules/redirect`, `workers`, `modules/billing` and the ADR 0003 tests stay as they are.
+- **Acceptance criteria:** section 7 of the README for the card; `pnpm check`, `pnpm build`, full e2e (label `full-e2e`) and Lighthouse; pictures of every state at 360 and 1280 px.
+- **Before the merge of C-46:** Claude applies the migration to staging. **Needs from Yevhen:** one real payment link each from Revolut and SumUp, if he wants them in the list; the card does not wait for it.
 
 ### C-20 · Second reading of fr, it, pt, nl, pl, tr texts for meaning errors
 - **Owner:** codex · **Status:** done (#87) · **Due:** 29 Dec
