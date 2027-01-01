@@ -50,9 +50,23 @@ test("contact requests: editor, scripted and plain POST, replay, quota, isolatio
  await page.goto("/dashboard/requests");
  await expect(page.getByTestId("request-"+row.data!.id)).toContainText(malicious);
  await captureC27(page,"requests-list");
+ // Every tab keeps the same place and width, also when it is empty.
+ const box=async()=>{const b=(await page.getByTestId("requests-list").boundingBox())!;return [b.x,b.width];};
+ const all0=await box();
+ for(const tab of ["new","done"]){await page.getByTestId("requests-filter-"+tab).click();await expect(page.getByTestId("requests-filter-"+tab)).toHaveAttribute("aria-current","page");expect(await box()).toEqual(all0);await captureC27(page,"requests-"+tab);}
+ await page.getByTestId("requests-filter-all").click();await expect(page.getByTestId("requests-filter-all")).toHaveAttribute("aria-current","page");
  await page.getByTestId("request-"+row.data!.id).click();
  await expect(page.getByTestId("request-detail")).toContainText(malicious);
  await captureC27(page,"request-detail");
+ // Done is shown on the request itself, fills the Done tab and can be taken back.
+ await page.getByTestId("request-done").click();
+ await expect(page.getByTestId("request-status")).toBeVisible();await expect(page).toHaveURL(new RegExp("/dashboard/requests/"+row.data!.id+"$"));
+ await captureC27(page,"request-done");
+ expect((await db.from("page_requests").select("status").eq("id",row.data!.id).single()).data?.status).toBe("done");
+ await page.goto("/dashboard/requests?filter=done");await page.getByTestId("request-"+row.data!.id).click();
+ await page.getByTestId("request-done").click();
+ await expect(page.getByTestId("request-status")).toHaveCount(0);
+ expect((await db.from("page_requests").select("status").eq("id",row.data!.id).single()).data?.status).toBe("open");
  await page.getByTestId("request-delete").click();
  await captureC27(page,"delete-question");
  await page.getByTestId("request-delete-yes").click();

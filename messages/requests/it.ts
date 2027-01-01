@@ -19,7 +19,9 @@ const messages = {
   "reply": "Rispondi via email",
   "call": "Chiama",
   "markDone": "Segna come gestita",
-  "markOpen": "Segna come da gestire",
+  "markOpen": "Riapri",
+  "doneHint": "Segnala come gestita dopo aver risposto: passerà alla scheda «Gestite».",
+  "openHint": "Questa richiesta è gestita. Riaprila se c’è ancora qualcosa da fare.",
   "delete": {
     "button": "Elimina",
     "title": "Eliminare questa richiesta?",

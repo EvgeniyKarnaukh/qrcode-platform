@@ -2,6 +2,7 @@ import {seoMetadata} from "@/app/_lib/seo";
 import {Suspense} from "react";
 import {notFound,redirect} from "next/navigation";
 import {AccountHeader} from "@/app/_components/account/account-header";
+import {AccountPage} from "@/app/_components/account/account-page";
 import {accountHeading,accountPrimary} from "@/app/_components/chrome-classes";
 import {getCurrentUser} from "@/modules/auth/server";
 import {getAccountContext} from "@/modules/workspaces/server";
@@ -18,7 +19,7 @@ import {firstEditablePage,getPage,nextPageBooking,bookingWhen} from "@/modules/p
 import {CalendarConnections} from "./calendar";
 import {Connections} from "./connections";
 export function generateMetadata(){return seoMetadata("/dashboard/connections");}
-export default function Page({searchParams}:PageProps<"/[lang]/dashboard/connections">){return <Suspense fallback={<AccountHeader active="connections" loading/>}><Content searchParams={searchParams}/></Suspense>;}
+export default function Page({searchParams}:PageProps<"/[lang]/dashboard/connections">){return <AccountPage><Suspense fallback={<AccountHeader active="connections" loading/>}><Content searchParams={searchParams}/></Suspense></AccountPage>;}
 async function Content({searchParams}:{searchParams:PageProps<"/[lang]/dashboard/connections">["searchParams"]}){
  const [user,to,t,locale,site,requests,query]=await Promise.all([getCurrentUser(),getHref(),getMessages(copy),getLocale(),getMessages(siteCopy),getMessages(requestsCopy),searchParams]);
  if(!user)redirect(to("/login")+"?next="+encodeURIComponent(to("/dashboard/connections")));
@@ -34,7 +35,7 @@ async function Content({searchParams}:{searchParams:PageProps<"/[lang]/dashboard
  const booking=await getMessages(bookingCopy);
  const next=calendar?await nextPageBooking(account):null;
  const initial=typeof query.crm==="string"&&isCrmService(query.crm)&&services.includes(query.crm)&&typeof query.result==="string"&&["connected","denied","expired"].includes(query.result)?{service:query.crm,result:query.result}:undefined;
- return <><AccountHeader active="connections"/><main data-testid="connections" className="mx-auto w-full min-w-0 max-w-[824px] space-y-5 px-5 pb-16 pt-6 sm:px-8 sm:pt-14">
+ return <><AccountHeader active="connections"/><main data-testid="connections" className="mx-auto w-full min-w-0 max-w-[824px] space-y-5 px-5 pt-5 pb-8 sm:px-8 sm:pt-14 sm:pb-16">
  <h1 className={accountHeading}>{t.title}</h1>
  {included?<><p className="text-muted">{t.intro}</p><Connections rows={rows} t={t} close={site.dashboardUi.close} locale={locale} services={services} labels={requests.column} initial={initial} calendarRows={providers.length>0&&<CalendarConnections providers={providers} current={calendar} canConfigure={included} initialHours={hours} nextBooking={next?bookingWhen(next,locale):null} locale={locale} t={booking} c={t} close={site.dashboardUi.close} result={typeof query.calendar==="string"&&typeof query.result==="string"?query.result:undefined}/>}/></>:<><p>{t.inPlans}</p><a className={accountPrimary} href={to("/pricing")}>{t.seePrices}</a>{calendar&&<CalendarConnections providers={providers} current={calendar} canConfigure={false} initialHours={null} nextBooking={next?bookingWhen(next,locale):null} locale={locale} t={booking} c={t} close={site.dashboardUi.close}/>}</>}
  </main></>;
