@@ -13,8 +13,17 @@ concurrency:
 
 jobs:
   e2e:
+    # The suite outgrew one 45-minute job (1 Jan 2027: cancelled at 45 min with ~400 of 430
+    # tests done), so it runs in two shards side by side. Every test still runs exactly once;
+    # Lighthouse runs in shard 1. Keep each shard well under the limit; add a shard rather than
+    # raise the limit.
+    name: e2e (${{ matrix.shard }}/2)
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2]
     env:
       CI: "1"
       STRIPE_SECRET_KEY: sk_test_e2e_fake
@@ -81,12 +90,15 @@ jobs:
 
       - name: End-to-end tests
         run: |
-          if [ "$SPECS" = "full" ]; then pnpm exec playwright test --trace off; else pnpm exec playwright test --trace off $SPECS; fi
+          shard="--shard=${SHARD}/2 --pass-with-no-tests"
+          if [ "$SPECS" = "full" ]; then pnpm exec playwright test --trace off $shard; else pnpm exec playwright test --trace off $shard $SPECS; fi
         env:
           E2E_SKIP_BUILD: "1"
           SPECS: ${{ steps.scope.outputs.specs }}
+          SHARD: ${{ matrix.shard }}
 
       - name: Lighthouse
+        if: matrix.shard == 1
         run: pnpm dlx @lhci/cli@0.16.1 autorun
         env:
           LHCI_BUILD_CONTEXT__CURRENT_HASH: ${{ github.sha }}
@@ -94,7 +106,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: e2e-and-lighthouse-reports
+          name: e2e-and-lighthouse-reports-${{ matrix.shard }}
           path: |
             playwright-report/
             test-results/
@@ -106,7 +118,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: lighthouse-reports
+          name: lighthouse-reports-${{ matrix.shard }}
           path: .lighthouseci/
           include-hidden-files: true
           retention-days: 14
