@@ -1,7 +1,7 @@
 "use client";
-import {useEffect,useState,useTransition,type ReactNode} from "react";
+import {useEffect,useRef,useState,useTransition,type ReactNode} from "react";
 import type {BookingMessages} from "@/messages/booking";
-import {ART,COLORS,DAYS,type PageContent,type Hours,type Span,type Day,type PageIssues,type FormSettings,type BookingSettings,parseBooking,emailAddress} from "@/modules/pages";
+import {ART,COLORS,DAYS,type PageContent,type Hours,type Span,type Day,type PageIssues,type FormSettings,type BookingSettings,parseBooking,emailAddress,type PagePurpose,type PurposeShow,type PaymentSettings,paymentLink,paymentProviderNames,purposeFlags,newsEnded} from "@/modules/pages";
 import {pageImageDimensions,pageImageLimit,stripCanvasImageMetadata,inspectPageImage} from "@/modules/files";
 import {format,formatParts,plural,type Locale} from "@/modules/i18n";
 import type {ConnectionsMessages} from "@/messages/connections";
@@ -11,9 +11,8 @@ import {ArtPicker,PagePreview,PageIcon} from "@/app/_components/account/page-pre
 import {Sheet} from "@/app/_components/account/sheet";
 import {Icon} from "@/app/_components/icon";
 import {accountField,accountHeading,accountPair,accountPrimary,accountQuiet,accountSheetHeading} from "@/app/_components/chrome-classes";
-import {savePage} from "../page-actions";
+import {savePurpose} from "../page-actions";
 type Row="look"|"text"|"button"|"contact"|"hours"|"note"|"form"|"book";
-const baseRows:Row[]=["look","text","button","contact","hours","note"];
 const defaults=()=>Object.fromEntries(DAYS.map(d=>[d,[]])) as unknown as Hours["days"];
 const span={from:"09:00",to:"17:00"};
 const fieldRow="flex min-w-0 flex-col gap-1 font-medium";
@@ -22,7 +21,7 @@ function Field({label,value,onChange,max,type="text",multiline=false,id}:{label:
 }
 function Toggle({value,onChange,label,id}:{value:boolean;onChange:()=>void;label:string;id:string}){
   return <button type="button" role="switch" aria-label={label} aria-checked={value} data-testid={id} onClick={onChange} className="flex min-h-11 min-w-11 items-center justify-center">
-    <span aria-hidden="true" className={`flex h-7 w-12 items-center rounded-full p-1 ${value?"justify-end bg-evergreen":"justify-start bg-muted"}`}><span className="size-5 rounded-full bg-white"/></span>
+    <span aria-hidden="true" className={`flex h-[30px] w-[52px] items-center rounded-full p-1 ${value?"justify-end bg-evergreen":"justify-start bg-muted"}`}><span className="size-5 rounded-full bg-white"/></span>
   </button>;
 }
 async function convertPicture(file:File,kind:"cover"|"logo"){
@@ -50,28 +49,27 @@ async function convertPicture(file:File,kind:"cover"|"logo"){
     throw new Error("photoSize");
   }finally{URL.revokeObjectURL(url);}
 }
-export function PageEditor({id,slug,initial,locale,origin,link,t,m,unsafe,back,backText,branded,forms,initialForm,pricing,bookingEnabled,initialBooking,conn,calendarReady,bookCopy}:{id:string;slug:string;initial:{content:PageContent;version:string|null};locale:Locale;origin:string;link:string;t:PageEditorMessages;m:PageMessages;unsafe:string;back:string;backText:string;branded:boolean;forms:boolean;initialForm:{settings:FormSettings;confirmed:boolean}|null;pricing:string;bookingEnabled:boolean;initialBooking:BookingSettings|null;conn:ConnectionsMessages;calendarReady:boolean;bookCopy:BookingMessages}){
+export function PageEditor({id,slug,initial,locale,origin,link,t,m,unsafe,back,backText,branded,forms,initialForm,pricing,bookingEnabled,initialBooking,conn,calendarReady,bookCopy,purpose,current,keptLink,initialPayment}:{id:string;slug:string;initial:{content:PageContent;version:string|null};locale:Locale;origin:string;link:string;t:PageEditorMessages;m:PageMessages;unsafe:string;back:string;backText:string;branded:boolean;forms:boolean;initialForm:{settings:FormSettings;confirmed:boolean}|null;pricing:string;bookingEnabled:boolean;initialBooking:BookingSettings|null;conn:ConnectionsMessages;calendarReady:boolean;bookCopy:BookingMessages;purpose:PagePurpose;current:PagePurpose|"link";keptLink:string;initialPayment:PaymentSettings|null}){
   const [form,setForm]=useState(initialForm?.settings);
+  const [payment,setPayment]=useState(initialPayment?.url??"");
+  const [savedPayment,setSavedPayment]=useState(payment);
   const [savedForm,setSavedForm]=useState(JSON.stringify(initialForm?.settings));
-  const [pendingEmail,setPendingEmail]=useState("");
   const [book,setBook]=useState<BookingSettings|undefined>(bookingEnabled?(initialBooking??{enabled:false,label:conn.book.label,url:""}):undefined);
   const [savedBook,setSavedBook]=useState(JSON.stringify(book));
-  const rows:Row[]=forms?[...baseRows.slice(0,4),"form",...baseRows.slice(4)]:baseRows.slice();
-  if(bookingEnabled)rows.splice(rows.indexOf("hours"),0,"book");
   const [content,setContent]=useState(initial.content);
   const [saved,setSaved]=useState(JSON.stringify(initial.content));
-  const [version,setVersion]=useState(initial.version);
+  const version=initial.version;
   const [sheet,setSheet]=useState<Row|"preview"|null>(null);
   const [error,setError]=useState("");
-  const [status,setStatus]=useState("");
   const [busy,start]=useTransition();
   const [uploading,setUploading]=useState(false);
+  const navigating=useRef(false);
   const [leave,setLeave]=useState<string|null>(null);
-  const dirty=JSON.stringify(content)!==saved||JSON.stringify(form)!==savedForm||JSON.stringify(book)!==savedBook;
-  const update=(patch:Partial<PageContent>)=>{setContent(c=>({...c,...patch}));setStatus("");};
+  const dirty=JSON.stringify(content)!==saved||JSON.stringify(form)!==savedForm||JSON.stringify(book)!==savedBook||payment!==savedPayment;
+  const update=(patch:Partial<PageContent>)=>{setContent(c=>({...c,...patch}));};
   useEffect(()=>{
     if(!dirty)return;
-    const warn=(e:BeforeUnloadEvent)=>{e.preventDefault();e.returnValue="";};
+    const warn=(e:BeforeUnloadEvent)=>{if(navigating.current)return;e.preventDefault();e.returnValue="";};
     const click=(e:MouseEvent)=>{
       const a=(e.target as HTMLElement).closest("a[href]") as HTMLAnchorElement|null;
       if(!a||a.target==="_blank"||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
@@ -86,13 +84,30 @@ export function PageEditor({id,slug,initial,locale,origin,link,t,m,unsafe,back,b
     setSheet(row);
     return field==="name"&&issues?.name==="required"?t.error.nameMissing:field==="phone"?t.error.phone:field==="email"?t.error.email:field==="hours"?t.error.hours:field==="button"&&!content.button?.label?t.error.labelMissing:t.error.failed;
   };
+  const selected=content.purposes![purpose]!;
+  const show=selected.show;
+  const patchPurpose=(patch:Partial<NonNullable<PageContent["purposes"]>[PagePurpose]>&{text?:string;amount?:string;button?:{label:string;url:string}|null;until?:{date:string;timeZone:string}})=>setContent(c=>({...c,purposes:{...c.purposes,[purpose]:{...c.purposes![purpose],...patch}}}));
+  const toggleExtra=(key:keyof PurposeShow,row:Row)=>{const enabled=!show[key];patchPurpose({show:{...show,[key]:enabled}});if(enabled&&(row==="contact"?!content.phone&&!content.email&&!content.address:row==="hours"?!content.hours||!DAYS.some(day=>content.hours?.days[day].length):row==="note"?!content.note:row==="form"?!form?.sendTo:row==="button"?!content.button:false))setSheet(row);};
+  const news=content.purposes?.news;
+  const pay=content.purposes?.pay;
+  const switching=current!==purpose;
+  const saveLabel=switching?t.purpose.saveSwitch:t.save;
+  const providers=paymentProviderNames.join(", ");
+  const flags=purposeFlags(content);
   const save=()=>{setError("");start(async()=>{
-    if(form&&!emailAddress(form.sendTo.trim())){setSheet("form");setError(t.error.email);return;}
-    if(book&&!parseBooking(book)){setSheet("book");setError(conn.error.address);return;}
-    const result=await savePage(id,version,content,form,book);
-    if("version" in result){setVersion(result.version);setSaved(JSON.stringify(content));setSavedForm(JSON.stringify(form));setSavedBook(JSON.stringify(book));if(result.confirmation&&form)setPendingEmail(form.sendTo);setStatus(t.saved);setSheet(null);}
-    else if(result.error==="invalid")setError(showError(result.issues));
-    else if(result.error==="unsafe"){setSheet(result.issues?.show?"book":"button");setError(unsafe);}
+    if(flags.form&&(!form||!emailAddress(form.sendTo.trim()))){if(purpose==="book")setSheet("form");else document.querySelector<HTMLElement>('[data-testid="page-form-email"]')?.focus();setError(t.error.email);return;}
+    if(flags.booking&&(!book||!parseBooking({...book,enabled:true}))){document.querySelector<HTMLElement>('[data-testid="page-book-url"]')?.focus();setError(conn.error.address);return;}
+    if(purpose==="pay"&&(!pay?.title.trim()||!paymentLink(payment))){document.querySelector<HTMLElement>(!pay?.title.trim()?'[data-testid="purpose-title"]':'[data-testid="purpose-payment-link"]')?.focus();setError(!paymentLink(payment)?format(t.purpose.payWrong,{providers}):t.error.nameMissing);return;}
+    if(purpose==="news"&&news?.until&&newsEnded(news.until,new Date())&&news.until.date!==initial.content.purposes?.news?.until?.date){setError(t.purpose.untilPast);return;}
+    const clean=purpose==="news"&&news?.button&&!news.button.label.trim()&&!news.button.url.trim()?{...content,purposes:{...content.purposes,news:{...news,button:null}}}:content;
+    const result=await savePurpose(id,version,clean,flags.form?form:undefined,flags.booking?book:undefined,purpose==="pay"?{url:payment}:undefined);
+    if("version" in result){
+      navigating.current=true;
+      setSaved(JSON.stringify(content));setSavedForm(JSON.stringify(form));setSavedBook(JSON.stringify(book));setSavedPayment(payment);
+      const query=new URLSearchParams();if(switching)query.set("previous",current);if(result.confirmation)query.set("confirmation","1");location.assign(back+(query.size?"?"+query:""));
+    }
+    else if(result.error==="invalid"){if(result.issues?.purposes||result.issues?.show)setError(t.error.failed);else setError(showError(result.issues));}
+    else if(result.error==="unsafe"){if(show.button&&content.button)setSheet("button");setError(unsafe);}
     else setError(t.error[result.error]);
   });};
   async function upload(file:File|undefined,kind:"cover"|"logo"){
@@ -113,12 +128,12 @@ export function PageEditor({id,slug,initial,locale,origin,link,t,m,unsafe,back,b
   const dayName=(i:number)=>new Intl.DateTimeFormat(locale,{weekday:"short",timeZone:"UTC"}).format(new Date(Date.UTC(2026,0,5+i)));
   const summary:Record<Row,string>={
     look:format(t.row.lookSummary,{drawing:content.cover.kind==="art"?t.drawing[content.cover.id]:t.look.own,color:t.color[content.color]}),
-    text:content.name||t.row.empty,button:content.show.button===false?t.row.off:content.button?.label||t.row.empty,
-    contact:content.show.contact?([content.phone,content.email,content.address].some(Boolean)?plural(locale,[content.phone,content.email,content.address].filter(Boolean).length,t.row.buttons):t.row.empty):t.row.off,
-    hours:content.show.hours?DAYS.filter(d=>hours.days[d].length).map(d=>dayName(DAYS.indexOf(d))).join(", ")||t.row.empty:t.row.off,
-    book:book?.enabled?book.label:t.row.off,note:content.note||t.row.empty,form:form?.enabled?plural(locale,2+Number(form.message)+Number(form.date),t.row.fields):t.row.off
+    text:content.name||t.row.empty,button:!show.button?t.row.off:content.button?.label||t.row.empty,
+    contact:show.contact?([content.phone,content.email,content.address].some(Boolean)?plural(locale,[content.phone,content.email,content.address].filter(Boolean).length,t.row.buttons):t.row.empty):t.row.off,
+    hours:show.hours?DAYS.filter(d=>hours.days[d].length).map(d=>dayName(DAYS.indexOf(d))).join(", ")||t.row.empty:t.row.off,
+    book:book?.label||t.row.empty,note:show.note?(content.note||t.row.empty):t.row.off,form:form?plural(locale,2+Number(form.message)+Number(form.date),t.row.fields):t.row.off
   };
-  const preview=<PagePreview content={content} t={t} m={m} locale={locale} origin={origin} slug={slug} branded={branded} booking={parseBooking(book)} form={form?.enabled?{message:form.message,date:form.date,stamp:""}:null}/>;
+  const preview=<PagePreview content={content} t={t} m={m} locale={locale} origin={origin} slug={slug} branded={branded} payment={purpose==="pay"?{url:payment}:null} booking={flags.booking&&book?parseBooking({...book,enabled:true}):null} form={flags.form&&form?{message:form.message,date:form.date,stamp:""}:null}/>;
   const open=(row:Row|"preview")=>{setError("");setSheet(row);};
   const fields:Record<Row,ReactNode>={
     look:<><ArtPicker t={t} value={content.cover} onChange={id=>update({cover:{kind:"art",id},color:ART[id].color})}/>
@@ -133,19 +148,39 @@ export function PageEditor({id,slug,initial,locale,origin,link,t,m,unsafe,back,b
       {DAYS.map((day,i)=><fieldset key={day} className="min-w-0 border-t border-line pt-2"><legend className="sr-only">{dayName(i)}</legend><div className="flex items-center justify-between"><span>{dayName(i)}</span><Toggle label={dayName(i)} id={`page-hours-${day}`} value={!!hours.days[day].length} onChange={()=>changeHours(day,hours.days[day].length?[]:[span])}/></div>
         {hours.days[day].map((s,j)=><div key={j} className="grid grid-cols-2 gap-2">{(["from","to"] as const).map(f=><label key={f} className="min-w-0 text-sm">{t.hours[f]}<input data-testid={`page-hours-${day}-${j}-${f}`} className="block h-11 w-full min-w-0 rounded border border-line px-1" type="time" value={s[f]} onChange={e=>changeHours(day,hours.days[day].map((v,k)=>k===j?{...v,[f]:e.target.value}:v))}/></label>)}</div>)}
         {!!hours.days[day].length&&<div className="flex flex-wrap gap-2"><button type="button" className="min-h-11 text-sm text-evergreen-deep" onClick={()=>changeHours(day,hours.days[day].length===2?hours.days[day].slice(0,1):[...hours.days[day],{from:"18:00",to:"20:00"}])}>{hours.days[day].length===2?t.look.remove:t.hours.addBreak}</button><button type="button" className="min-h-11 text-sm text-evergreen-deep" onClick={()=>update({hours:{...hours,days:Object.fromEntries(DAYS.map(d=>[d,hours.days[day]])) as Hours["days"]}})}>{t.hours.copyToAll}</button></div>}</fieldset>)}</>,
-    form:form?<><div className="flex items-center justify-between"><span>{t.row.form}</span><Toggle id="page-form-enabled" label={t.row.form} value={form.enabled} onChange={()=>setForm({...form,enabled:!form.enabled})}/></div><p>{t.form.name} · {t.form.always}</p><p>{t.form.contact} · {t.form.always}</p><div className="flex items-center justify-between"><span>{t.form.message}</span><Toggle id="page-form-message" label={t.form.message} value={form.message} onChange={()=>setForm({...form,message:!form.message})}/></div><div className="flex items-center justify-between"><span>{t.form.date}</span><Toggle id="page-form-date" label={t.form.date} value={form.date} onChange={()=>setForm({...form,date:!form.date})}/></div><Field id="page-form-email" label={t.form.sendTo} value={form.sendTo} type="email" max={254} onChange={sendTo=>setForm({...form,sendTo})}/>{pendingEmail&&<p>{format(t.form.confirm,{email:pendingEmail})}</p>}</>:<a href={pricing} className={accountQuiet}>{t.inPlans}</a>,
-    book:book?<><Field id="page-book-label" label={t.field.label} max={30} value={book.label} onChange={label=>setBook({...book,label})}/>{(calendarReady||book.mode==="calendar")&&<div className="flex flex-wrap gap-2"><button type="button" className={accountQuiet} aria-pressed={book.mode==="calendar"} disabled={!calendarReady} data-testid="page-book-calendar" onClick={()=>setBook({...book,mode:"calendar",url:""})}>{bookCopy.owner.useCalendar}</button><button type="button" className={accountQuiet} aria-pressed={book.mode!=="calendar"} data-testid="page-book-link-mode" onClick={()=>setBook({...book,mode:"link"})}>{bookCopy.owner.useLink}</button></div>}{book.mode==="calendar"?(!calendarReady&&<p>{bookCopy.owner.broken}</p>):<><Field id="page-book-url" label={conn.book.link} type="url" value={book.url} onChange={url=>setBook({...book,url})}/><p className="text-sm text-muted">{conn.book.otherHint}</p></>}</>:null,
+    form:form?<><div className="flex items-center justify-between border-y border-line py-3"><div><p className="font-semibold">{t.form.name}, {t.form.contact}</p><p className="text-sm text-muted">{t.form.always}</p></div><Icon name="check" className="text-evergreen-deep"/></div><div className="flex items-center justify-between border-b border-line pb-2"><span>{t.form.message}</span><Toggle id="page-form-message" label={t.form.message} value={form.message} onChange={()=>setForm({...form,message:!form.message})}/></div><div className="flex items-center justify-between border-b border-line pb-2"><span>{t.form.date}</span><Toggle id="page-form-date" label={t.form.date} value={form.date} onChange={()=>setForm({...form,date:!form.date})}/></div><Field id="page-form-email" label={t.form.sendTo} value={form.sendTo} type="email" max={254} onChange={sendTo=>setForm({...form,sendTo})}/></>:<a href={pricing} className={accountQuiet}>{t.inPlans}</a>,
+    book:book?<><p className="font-medium">{t.purpose.bookWhere}</p><Field id="page-book-label" label={t.field.label} max={30} value={book.label} onChange={label=>setBook({...book,label})}/>{(calendarReady||book.mode==="calendar")&&<div className="flex flex-wrap gap-2"><button type="button" className={accountQuiet} aria-pressed={book.mode==="calendar"} disabled={!calendarReady} data-testid="page-book-calendar" onClick={()=>setBook({...book,mode:"calendar",url:""})}>{t.purpose.myCalendar}</button><button type="button" className={accountQuiet} aria-pressed={book.mode!=="calendar"} data-testid="page-book-link-mode" onClick={()=>setBook({...book,mode:"link"})}>{t.purpose.myBookLink}</button></div>}{book.mode==="calendar"?(!calendarReady&&<p>{bookCopy.owner.broken}</p>):<><Field id="page-book-url" label={conn.book.link} type="url" value={book.url} onChange={url=>setBook({...book,url})}/><p className="text-sm text-muted">{conn.book.otherHint}</p></>}</>:null,
     note:<Field id="page-note" label={t.field.note} value={content.note} max={600} multiline onChange={note=>update({note})}/>
   };
+  const extras: {row:Row;key:keyof PurposeShow;label?:string}[]=[...(purpose==="book"&&forms?[{row:"form" as const,key:"form" as const,label:t.purpose.formExtra}]:[]),{row:"contact",key:"contact"},{row:"hours",key:"hours"},{row:"note",key:"note"},...(show.button||initial.content.purposes?.[purpose]?.show.button?[{row:"button" as const,key:"button" as const}]:[])];
+  const rowButton=(row:Row,label=t.row[row])=><button type="button" data-testid={`page-row-${row}`} className="flex min-w-0 flex-1 items-center gap-3 py-3 text-left" onClick={()=>open(row)}><PageIcon name={row==="form"?"contact":row==="book"?"hours":row}/><span className="min-w-0 flex-1"><strong className="block font-semibold">{label}</strong><span className="block text-sm text-muted [overflow-wrap:anywhere]">{summary[row]}</span></span><Icon name="chevron-right" className="text-muted"/></button>;
+  const title=purpose==="news"?t.purpose.newsTitle:purpose==="form"?t.row.form:t.purpose.tile[purpose];
   return <main className="mx-auto w-full max-w-[1000px] px-4 pb-28 pt-5 sm:px-8" data-testid="page-editor">
-    <a href={back} className="mb-3 hidden min-h-11 items-center gap-1 text-muted sm:inline-flex"><Icon name="chevron-left"/>{backText}</a>
-    <div className="mb-5 flex flex-wrap items-center justify-between gap-3"><h1 className={accountHeading}>{t.title}</h1><button type="button" onClick={save} disabled={busy||uploading} data-testid="page-save-desktop" className={`${accountPrimary} max-[859.98px]:hidden`}>{t.save}</button></div>
-    <p className="mb-6 flex items-center gap-2 text-evergreen-deep [overflow-wrap:anywhere]"><Icon name="check"/><span>{formatParts(t.liveAt,{url:<a key="url" href={link} target="_blank" rel="noopener" className="underline">{link}</a>})}</span></p>
-    <div className="grid gap-8 min-[860px]:grid-cols-[minmax(0,1fr)_340px]"><div inert={busy} className="divide-y divide-line border-y border-line">{rows.map(row=><div key={row} className="flex min-h-[76px] items-center gap-2"><button type="button" data-testid={`page-row-${row}`} className="flex min-w-0 flex-1 items-center gap-3 py-3 text-left" onClick={()=>open(row)}><PageIcon name={row==="form"?"contact":row==="book"?"hours":row}/><span className="min-w-0 flex-1"><strong className="block font-semibold">{t.row[row]}</strong><span className="block truncate text-sm text-muted">{summary[row]}</span></span><Icon name="chevron-right" className="text-muted"/></button>
-      {row==="book"&&book&&<Toggle id="page-toggle-book" value={book.enabled} label={t.row.book} onChange={()=>setBook({...book,enabled:!book.enabled})}/>}{(["button","contact","hours"] as const).some(v=>v===row)&&<Toggle id={`page-toggle-${row}`} value={content.show[row as "button"|"contact"|"hours"]!==false} label={t.row[row]} onChange={()=>update({show:{...content.show,[row]:content.show[row as "button"|"contact"|"hours"]===false}})}/>}</div>)}</div><div className="hidden min-[860px]:block">{preview}</div></div>
-    <p role="status" data-testid="page-save-status" className="mt-4 text-evergreen-deep">{status}</p>{pendingEmail&&<p className="text-muted">{format(t.form.confirm,{email:pendingEmail})}</p>}{error&&!sheet&&<p role="alert" data-testid="page-save-error" className="text-alert">{error}</p>}
-    <div className="fixed inset-x-0 bottom-0 z-10 flex gap-2 border-t border-line bg-white px-4 pt-3 pb-[calc(12px+env(safe-area-inset-bottom))] min-[860px]:hidden"><button type="button" data-testid="page-view" className={accountQuiet} onClick={()=>open("preview")}><PageIcon name="view"/>{t.view}</button><button type="button" data-testid="page-save-mobile" disabled={busy||uploading} className={`${accountPrimary} flex-1`} onClick={save}>{t.save}</button></div>
+    <a href={back} className="mb-3 inline-flex min-h-11 items-center gap-1 text-muted"><Icon name="chevron-left"/>{backText}</a>
+    <div className="mb-3 flex flex-wrap items-center justify-between gap-3"><h1 className={accountHeading}>{title}</h1><button type="button" onClick={save} disabled={busy||uploading} data-testid="page-save-desktop" className={`${accountPrimary} max-[859.98px]:hidden`}>{saveLabel}</button></div>
+    <p className="mb-3 text-muted">{t.purpose.hint[purpose]}</p>
+    {switching?<p className="mb-5 rounded-xl bg-aqua-soft p-3">{format(t.purpose.stillOpens,{name:t.purpose.tile[current]})}</p>:<p className="mb-5 text-evergreen-deep [overflow-wrap:anywhere]">{formatParts(t.liveAt,{url:<a key="url" href={link} target="_blank" rel="noopener" className="underline">{link}</a>})}</p>}
+    <div className="grid gap-8 min-[860px]:grid-cols-[minmax(0,1fr)_340px]"><div inert={busy} className="min-w-0">
+      <div className="flex flex-col gap-4">
+        <Field id="purpose-title" label={purpose==="pay"?t.purpose.payFor:t.purpose.heading} value={selected.title} max={60} onChange={title=>patchPurpose({title})}/>
+        {purpose==="form"&&fields.form}
+        {purpose==="book"&&fields.book}
+        {purpose==="news"&&news&&<>
+          <Field id="purpose-news-text" label={t.field.text} value={news.text} max={600} multiline onChange={text=>patchPurpose({text})}/>
+          <fieldset className="flex min-w-0 flex-col gap-3"><legend className="font-semibold">{t.purpose.buttonOptional}</legend>
+          <Field id="purpose-news-label" label={t.field.label} max={30} value={news.button?.label??""} onChange={label=>patchPurpose({button:{label,url:news.button?.url??""}})}/>
+          <Field id="purpose-news-url" label={t.field.link} type="url" value={news.button?.url??""} onChange={url=>patchPurpose({button:{label:news.button?.label??"",url}})}/>
+          {news.button&&<button type="button" className={accountQuiet} onClick={()=>patchPurpose({button:null})}>{t.look.remove}</button>}</fieldset>
+          {keptLink?<><Field id="purpose-until" label={t.purpose.until} type="date" value={news.until?.date??""} onChange={date=>patchPurpose({until:date?{date,timeZone:news.until?.timeZone??Intl.DateTimeFormat().resolvedOptions().timeZone}:undefined})}/><p className="text-sm text-muted">{t.purpose.untilHint}</p></>:<p>{format(t.purpose.untilNoLink,{name:t.purpose.tile.link})}</p>}
+        </>}
+        {purpose==="pay"&&pay&&<><Field id="purpose-amount" label={t.purpose.amount} value={pay.amount} max={20} onChange={amount=>patchPurpose({amount})}/><Field id="purpose-payment-link" label={t.purpose.payLink} value={payment} type="url" onChange={setPayment}/><p className="text-sm text-muted">{format(t.purpose.payHint,{providers})}</p></>}
+      </div>
+      {error&&!sheet&&<p role="alert" data-testid="page-save-error" className="mt-4 text-alert">{error}</p>}
+      <h2 className="mt-7 mb-2 font-semibold">{t.purpose.also}</h2><div className="divide-y divide-line border-y border-line">{extras.map(({row,key,label})=><div key={row} className="flex min-h-[76px] items-center gap-2">{rowButton(row,label)}<Toggle id={`page-toggle-${row}`} value={!!show[key]} label={label??t.row[row]} onChange={()=>toggleExtra(key,row)}/></div>)}</div>
+      <h2 className="mt-7 mb-2 font-semibold">{t.purpose.shared}</h2><div className="divide-y divide-line border-y border-line">{(["text","look"] as const).map(row=><div key={row}>{rowButton(row)}</div>)}</div>
+    </div><div className="hidden min-[860px]:block">{preview}</div></div>
+    <div className="fixed inset-x-0 bottom-0 z-10 flex gap-2 border-t border-line bg-white px-4 pt-3 pb-[calc(12px+env(safe-area-inset-bottom))] min-[860px]:hidden"><button type="button" data-testid="page-view" className={accountQuiet} onClick={()=>open("preview")}><PageIcon name="view"/>{t.view}</button><button type="button" data-testid="page-save-mobile" disabled={busy||uploading} className={`${accountPrimary} flex-1`} onClick={save}>{saveLabel}</button></div>
     {sheet&&<Sheet open fullScreen={sheet==="preview"} onClose={()=>setSheet(null)} busy={uploading} label={sheet==="preview"?t.view:t.row[sheet]} testId={`page-sheet-${sheet}`}><h2 className={accountSheetHeading}>{sheet==="preview"?t.view:t.row[sheet]}</h2>{sheet==="preview"?preview:fields[sheet]}{error&&<p role="alert" data-testid="page-field-error" className="text-alert">{error}</p>}<button type="button" data-testid="page-sheet-done" className={accountPrimary} disabled={uploading} onClick={()=>setSheet(null)}>{t.done}</button></Sheet>}
-    {leave&&<Sheet open label={t.leave.title} onClose={()=>setLeave(null)} testId="page-leave"><h2 className={accountSheetHeading}>{t.leave.title}</h2><div className={accountPair}><button type="button" className={accountPrimary} onClick={()=>setLeave(null)}>{t.leave.stay}</button><button type="button" className={accountQuiet} onClick={()=>{setSaved(JSON.stringify(content));setSavedForm(JSON.stringify(form));setSavedBook(JSON.stringify(book));setTimeout(()=>location.assign(leave),0);}}>{t.leave.go}</button></div></Sheet>}
+    {leave&&<Sheet open label={t.leave.title} onClose={()=>setLeave(null)} testId="page-leave"><h2 className={accountSheetHeading}>{t.leave.title}</h2><div className={accountPair}><button type="button" className={accountPrimary} onClick={()=>setLeave(null)}>{t.leave.stay}</button><button type="button" className={accountQuiet} onClick={()=>{setSaved(JSON.stringify(content));setSavedForm(JSON.stringify(form));setSavedBook(JSON.stringify(book));setSavedPayment(payment);navigating.current=true;setTimeout(()=>location.assign(leave),0);}}>{t.leave.go}</button></div></Sheet>}
   </main>;
 }

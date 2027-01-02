@@ -1,4 +1,49 @@
 const messages = {
+  "purpose": {
+    "tile": {
+      "link": "Link",
+      "form": "Form",
+      "book": "Booking",
+      "news": "News",
+      "pay": "Payment"
+    },
+    "newsTitle": "News or information",
+    "hint": {
+      "form": "People leave their details, you get an email.",
+      "book": "People choose a day and time.",
+      "news": "An offer, an event, or who you are and where to find you.",
+      "pay": "People pay through your own payment link."
+    },
+    "stillOpens": "Scans still open “{name}” until you save.",
+    "saveSwitch": "Save and switch",
+    "switched": "Saved. Scans open it now.",
+    "undo": "Undo",
+    "undone": "Changed back.",
+    "also": "Also on the page",
+    "heading": "Heading",
+    "shared": "The same for all pages of this code",
+    "formExtra": "For people who find no suitable time",
+    "bookWhere": "Where do people book?",
+    "myCalendar": "My calendar",
+    "myBookLink": "My booking link",
+    "buttonOptional": "Button (optional)",
+    "until": "Show until (optional)",
+    "untilHint": "After this day the code opens your link again. Leave it empty to keep the page.",
+    "untilNoLink": "To use an end date, first save a link under “{name}”.",
+    "untilPast": "Choose today or a later day.",
+    "ended": "The page ended on {date}. The code opens your link.",
+    "payFor": "What is it for?",
+    "amount": "Amount (optional)",
+    "payLink": "Your payment link",
+    "payHint": "From {providers}. The money goes straight to you.",
+    "payWrong": "We do not know this payment link. Use a link from {providers}.",
+    "inPlan": "In Business and Agency",
+    "planText": "This is part of Business and Agency. Your code keeps working without a plan.",
+    "summary": {
+      "form": "Requests go to {email}",
+      "news": "{title}, until {date}"
+    }
+  },
   "kind": {
     "question": "What should the code open?",
     "website": "My website",
@@ -12,17 +57,7 @@ const messages = {
   "choose": {
     "link": "My link",
     "linkEmpty": "No link yet",
-    "page": "Landing page",
-    "pageHint": "A page we make for you. No website needed.",
     "now": "Opens now"
-  },
-  "switch": {
-    "title": "Open the landing page instead of your link?",
-    "text": "The printed code stays the same. We keep your link, so you can go back at any time.",
-    "confirm": "Open the landing page",
-    "back": "Open your link instead of the landing page?",
-    "backText": "The printed code stays the same. We keep your landing page, so you can go back at any time.",
-    "backConfirm": "Open my link"
   },
   "same": "Your printed code stays the same.",
   "title": "Your page",

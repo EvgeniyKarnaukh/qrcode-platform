@@ -50,22 +50,17 @@ test("connections, signed jobs, private destinations, booking and overlapping cl
  await expect(page).toHaveURL(/\/dashboard$/);
  const {data:code}=await db.from("codes").select("id,slug").eq("owner_id",id).single();
  const path="/qr/"+code!.slug,editor="/dashboard/codes/"+code!.id+"/page";
- await page.goto(editor);
- await page.getByTestId("page-row-form").click();
- await page.getByTestId("page-form-enabled").click();
- await page.getByTestId("page-sheet-done").click();
- await page.getByTestId("page-row-book").click();
+ await page.goto(editor+"?purpose=book");
  await page.getByTestId("page-book-url").fill("https://example.com/booking");
+ await page.getByTestId("page-toggle-form").click();
  await captureC27(page,"booking-settings");
- await page.getByTestId("page-sheet-done").click();
- await page.getByTestId("page-toggle-book").click();
  await page.getByTestId(info.project.name==="mobile"?"page-save-mobile":"page-save-desktop").click();
- await expect(page.getByTestId("page-save-status")).toContainText("Saved.");
+ await expect(page.getByTestId("code-kind-book")).toHaveAttribute("aria-pressed","true");
  await page.goto(path);
  await expect(page.getByTestId("page-book-link")).toBeVisible();
  await captureC27(page,"booking-public");
  await request.post(receiver+"/control",{data:{statuses:[500,200],delay:0}});
- await page.getByTestId("request-name").fill("Guest");await page.getByTestId("request-contact").fill("guest@example.com");await page.waitForTimeout(2100);
+ await page.getByTestId("page-book-form").click();await page.getByTestId("request-name").fill("Guest");await page.getByTestId("request-contact").fill("guest@example.com");await page.waitForTimeout(2100);
  await page.getByTestId("request-send").click();
  await expect(page.getByTestId("request-success")).toBeVisible();
  const {data:r}=await db.from("page_requests").select("id").eq("account_id",id).single();
@@ -87,7 +82,7 @@ test("connections, signed jobs, private destinations, booking and overlapping cl
  // A terminal failure must be visible after five tries, and the warning is rate-limited.
  await request.post(receiver+"/control",{data:{statuses:[410],delay:0}});
  const visitor=async(name:string)=>{
-  await page.goto(path);await page.getByTestId("request-name").fill(name);await page.getByTestId("request-contact").fill("guest@example.com");await page.waitForTimeout(2100);
+  await page.goto(path);await page.getByTestId("page-book-form").click();await page.getByTestId("request-name").fill(name);await page.getByTestId("request-contact").fill("guest@example.com");await page.waitForTimeout(2100);
   await page.getByTestId("request-send").click();await expect(page.getByTestId("request-success")).toBeVisible();
   const {data}=await db.from("page_requests").select("id").eq("account_id",id).eq("name",name).single();return data!.id;
  };
@@ -103,7 +98,7 @@ test("connections, signed jobs, private destinations, booking and overlapping cl
  await expect.poll(async()=> (await request.get("http://localhost:12111/__emails/latest?to="+encodeURIComponent(email)+"&kind=connection-failed")).status()).toBe(200);
  await page.goto("/dashboard/requests/"+bad);await expect(page.getByTestId("request-resend")).toBeVisible();await captureC27(page,"delivery-failed");
  await request.post(receiver+"/control",{data:{statuses:[200],delay:9000}});
- await page.goto(path);await page.getByTestId("request-name").fill("Slow");await page.getByTestId("request-contact").fill("guest@example.com");await page.waitForTimeout(2100);
+ await page.goto(path);await page.getByTestId("page-book-form").click();await page.getByTestId("request-name").fill("Slow");await page.getByTestId("request-contact").fill("guest@example.com");await page.waitForTimeout(2100);
  const started=Date.now();await page.getByTestId("request-send").click();await expect(page.getByTestId("request-success")).toBeVisible({timeout:8000});expect(Date.now()-started).toBeLessThan(9000);
  const {data:slow}=await db.from("page_requests").select("id").eq("account_id",id).eq("name","Slow").single();
  expect(slow?.id).toBeTruthy();

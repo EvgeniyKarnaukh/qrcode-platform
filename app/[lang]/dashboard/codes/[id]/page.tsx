@@ -1,3 +1,6 @@
+import {currentPurpose,endedNewsLink,type PagePurpose} from "@/modules/pages";
+import {getEditablePage,pagePurposeSettings,pageFormsEnabled} from "@/modules/pages/server";
+import {connectionsEnabled} from "@/modules/connections/server";
 import pageEditor from "@/messages/page-editor";
 import pageMessages from "@/messages/page";
 import { notFound, redirect } from "next/navigation";
@@ -76,6 +79,22 @@ async function Detail({ params, searchParams }: Pick<PageProps<"/[lang]/dashboar
   const parts = shortLinkPartsFor(origin, code);
   const working = code.status === "active" || code.status === "archived";
   const editable = hasPermission(account, "codes.edit") && working;
+  const switchable = editable && (code.contentType === "url" || code.contentType === "page");
+  const editor = await getMessages(pageEditor);
+  const purposes = switchable ? await (async () => {
+    const [{content}, settings] = await Promise.all([getEditablePage(id, code.name ?? code.slug), pagePurposeSettings(id, account.accountId)]);
+    const ended = code.contentType === "page" && !!endedNewsLink(content, code.destination, new Date());
+    const current: PagePurpose | "link" = code.contentType === "url" || ended ? "link" : currentPurpose(content, settings.form, settings.booking);
+    const news = content.purposes?.news;
+    const pay = content.purposes?.pay;
+    const date = news?.until?.date;
+    const summary = current === "link" ? (ended && date ? format(editor.purpose.ended,{date}) : code.destination || editor.choose.linkEmpty)
+      : current === "form" ? format(editor.purpose.summary.form,{email:settings.form?.sendTo || editor.row.empty})
+      : current === "book" ? (settings.booking?.mode === "calendar" ? editor.purpose.myCalendar : settings.booking?.url || editor.row.empty)
+      : current === "news" ? (date ? format(editor.purpose.summary.news,{title:news?.title || content.name,date}) : news?.title || content.name)
+      : [pay?.title || content.name,pay?.amount].filter(Boolean).join(" · ");
+    return {current,summary,forms:pageFormsEnabled(),booking:connectionsEnabled(),confirmation:query.confirmation==="1"&&settings.form?format(editor.form.confirm,{email:settings.form.sendTo}):undefined};
+  })() : undefined;
   const transfer = transfers.find(x => x.codeId === id);
   const clientOptions = clients.ok ? clients.clients.map(({ id, name, archived }) => ({ id, name, archived })) : [];
   const client = clientOptions.find(c => c.id === code.clientId);
@@ -85,7 +104,7 @@ async function Detail({ params, searchParams }: Pick<PageProps<"/[lang]/dashboar
   return <>
     <AccountHeader active="codes" backLink={<CodeBack {...backTo} header />} />
     <main data-testid={`code-details-${id}`} data-code-id={id} data-slug={code.slug} data-status={code.status}
-      className="mx-auto w-full max-w-[900px] px-5 pt-4 pb-12 sm:px-8 sm:pt-10 sm:pb-16">
+      className="mx-auto w-full max-w-[1160px] px-5 pt-4 pb-12 sm:px-8 sm:pt-10 sm:pb-16">
       <CodeBack {...backTo} />
       <CodeScreen designable={editable} designer={<>
         <h1 className={`${accountHeading} mb-6`}>{t.designTitle}</h1>
@@ -100,7 +119,7 @@ async function Detail({ params, searchParams }: Pick<PageProps<"/[lang]/dashboar
         hosts={hosts} currentHost={code.linkHost}
         transfer={transfer ? { id: transfer.id, text: format(team.pendingTransfer, { email: transfer.toEmail, date: formatDate(locale, transfer.expiresAt) }) } : undefined}
         transferable={working && hasPermission(account, "codes.transfer") && !transfer}
-        editable={editable} switchable={editable && (code.contentType === "url" || code.contentType === "page")} editor={await getMessages(pageEditor)} editorHref={to(`/dashboard/codes/${id}/page`)} oldDestination={code.destination??""} pageCode={code.contentType === "page"} copy={copy} t={t} team={team} domains={domains} generator={generator} design={design}
+        editable={editable} switchable={switchable} purposes={purposes} editor={editor} editorHref={to(`/dashboard/codes/${id}/page`)} oldDestination={code.destination??""} pageCode={code.contentType === "page"} copy={copy} t={t} team={team} domains={domains} generator={generator} design={design}
         pictureAlt={format(copy.codeAlt, { link: parts.link })} designHref={designHref} />} />
     </main>
   </>;

@@ -1,4 +1,49 @@
 const messages = {
+  "purpose": {
+    "tile": {
+      "link": "Bağlantı",
+      "form": "Form",
+      "book": "Randevu",
+      "news": "Duyuru",
+      "pay": "Ödeme"
+    },
+    "newsTitle": "Duyuru veya bilgi",
+    "hint": {
+      "form": "Ziyaretçiler bilgilerini bırakır, size e-posta gelir.",
+      "book": "Ziyaretçiler gün ve saat seçer.",
+      "news": "Bir kampanya, bir etkinlik ya da kim olduğunuz ve nerede bulunduğunuz.",
+      "pay": "Ziyaretçiler sizin ödeme bağlantınız üzerinden öder."
+    },
+    "stillOpens": "Siz kaydedene kadar kod “{name}” seçeneğini açmaya devam eder.",
+    "saveSwitch": "Kaydet ve geç",
+    "switched": "Kaydedildi. Kod artık bunu açıyor.",
+    "undo": "Geri al",
+    "undone": "Önceki seçime dönüldü.",
+    "also": "Sayfada ayrıca",
+    "heading": "Başlık",
+    "shared": "Bu kodun tüm sayfalarında aynı",
+    "formExtra": "Uygun saat bulamayanlar için",
+    "bookWhere": "Randevu nereden alınıyor?",
+    "myCalendar": "Takvimim",
+    "myBookLink": "Randevu bağlantım",
+    "buttonOptional": "Düğme (isteğe bağlı)",
+    "until": "Şu tarihe kadar göster (isteğe bağlı)",
+    "untilHint": "Bu günden sonra kod yeniden bağlantınızı açar. Sayfanın kalması için boş bırakın.",
+    "untilNoLink": "Bitiş tarihi kullanmak için önce “{name}” altında bir bağlantı kaydedin.",
+    "untilPast": "Bugünü veya daha sonraki bir günü seçin.",
+    "ended": "Sayfanın süresi doldu: {date}. Kod bağlantınızı açıyor.",
+    "payFor": "Ödeme ne için?",
+    "amount": "Tutar (isteğe bağlı)",
+    "payLink": "Ödeme bağlantınız",
+    "payHint": "{providers} bağlantısı. Para doğrudan size gelir.",
+    "payWrong": "Bu ödeme bağlantısını tanımıyoruz. {providers} bağlantısı kullanın.",
+    "inPlan": "Business ve Agency planlarında",
+    "planText": "Bu, Business ve Agency planlarına dahildir. Kodunuz plan olmadan da çalışmaya devam eder.",
+    "summary": {
+      "form": "Talepler {email} adresine gider",
+      "news": "{title}, son gün: {date}"
+    }
+  },
   "kind": {
     "question": "Kod neyi açsın?",
     "website": "Web sitem",
@@ -12,17 +57,7 @@ const messages = {
   "choose": {
     "link": "Bağlantım",
     "linkEmpty": "Henüz bağlantı yok",
-    "page": "Açılış sayfası",
-    "pageHint": "Sizin için hazırladığımız bir sayfa. Web sitesi gerekmez.",
     "now": "Şu anda açılıyor"
-  },
-  "switch": {
-    "title": "Bağlantınız yerine açılış sayfası mı açılsın?",
-    "text": "Basılı kod aynı kalır. Bağlantınızı saklarız, istediğiniz zaman geri dönebilirsiniz.",
-    "confirm": "Açılış sayfasını aç",
-    "back": "Açılış sayfası yerine bağlantınız mı açılsın?",
-    "backText": "Basılı kod aynı kalır. Açılış sayfanızı saklarız, istediğiniz zaman geri dönebilirsiniz.",
-    "backConfirm": "Bağlantımı aç"
   },
   "same": "Basılı kodunuz aynı kalır.",
   "title": "Sayfanız",

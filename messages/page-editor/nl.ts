@@ -1,4 +1,49 @@
 const messages = {
+  "purpose": {
+    "tile": {
+      "link": "Link",
+      "form": "Formulier",
+      "book": "Boeking",
+      "news": "Nieuws",
+      "pay": "Betaling"
+    },
+    "newsTitle": "Nieuws of informatie",
+    "hint": {
+      "form": "Mensen laten hun gegevens achter, jij krijgt een e-mail.",
+      "book": "Mensen kiezen een dag en tijd.",
+      "news": "Een aanbieding, een evenement, of wie je bent en waar je te vinden bent.",
+      "pay": "Mensen betalen via je eigen betaallink."
+    },
+    "stillOpens": "Tot je opslaat, opent de code nog steeds ‘{name}’.",
+    "saveSwitch": "Opslaan en wisselen",
+    "switched": "Opgeslagen. De code opent dit nu.",
+    "undo": "Ongedaan maken",
+    "undone": "Weer zoals het was.",
+    "also": "Ook op de pagina",
+    "heading": "Kop",
+    "shared": "Hetzelfde voor alle pagina’s van deze code",
+    "formExtra": "Voor wie geen geschikte tijd vindt",
+    "bookWhere": "Waar boeken mensen?",
+    "myCalendar": "Mijn agenda",
+    "myBookLink": "Mijn boekingslink",
+    "buttonOptional": "Knop (optioneel)",
+    "until": "Tonen tot en met (optioneel)",
+    "untilHint": "Na deze dag opent de code weer je link. Laat leeg om de pagina te houden.",
+    "untilNoLink": "Sla eerst een link op onder ‘{name}’ om een einddatum te gebruiken.",
+    "untilPast": "Kies vandaag of een latere dag.",
+    "ended": "De pagina eindigde op {date}. De code opent je link.",
+    "payFor": "Waar is de betaling voor?",
+    "amount": "Bedrag (optioneel)",
+    "payLink": "Je betaallink",
+    "payHint": "Van {providers}. Het geld gaat rechtstreeks naar jou.",
+    "payWrong": "We kennen deze betaallink niet. Gebruik een link van {providers}.",
+    "inPlan": "In Business en Agency",
+    "planText": "Dit hoort bij Business en Agency. Je code blijft ook zonder abonnement werken.",
+    "summary": {
+      "form": "Aanvragen gaan naar {email}",
+      "news": "{title}, tot en met {date}"
+    }
+  },
   "kind": {
     "question": "Wat moet de code openen?",
     "website": "Mijn website",
@@ -12,17 +57,7 @@ const messages = {
   "choose": {
     "link": "Mijn link",
     "linkEmpty": "Nog geen link",
-    "page": "Landingspagina",
-    "pageHint": "Een pagina die we voor je maken. Geen website nodig.",
     "now": "Opent nu"
-  },
-  "switch": {
-    "title": "De landingspagina openen in plaats van je link?",
-    "text": "De gedrukte code blijft hetzelfde. We bewaren je link, dus je kunt altijd terug.",
-    "confirm": "Landingspagina openen",
-    "back": "Je link openen in plaats van de landingspagina?",
-    "backText": "De gedrukte code blijft hetzelfde. We bewaren je landingspagina, dus je kunt altijd terug.",
-    "backConfirm": "Mijn link openen"
   },
   "same": "Je gedrukte code blijft hetzelfde.",
   "title": "Je pagina",
