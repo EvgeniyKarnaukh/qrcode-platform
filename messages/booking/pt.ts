@@ -68,7 +68,13 @@ const messages = {
     "useCalendar": "O seu calendário",
     "useLink": "Um link",
     "moved": "Se mover ou eliminar uma marcação no calendário, avise o visitante. Nesse caso, não lhe escrevemos.",
-    "broken": "O seu calendário tem de ser ligado novamente."
+    "broken": "O seu calendário tem de ser ligado novamente.",
+    "missing": {
+      "calendar": "Escolha um calendário.",
+      "service": "Adicione pelo menos um serviço.",
+      "name": "Dê um nome a cada serviço.",
+      "check": "Verifique o fuso horário, o horário e os números."
+    }
   }
 };
 export default messages;

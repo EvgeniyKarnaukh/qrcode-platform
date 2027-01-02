@@ -68,7 +68,13 @@ const messages = {
     "useCalendar": "Votre calendrier",
     "useLink": "Un lien",
     "moved": "Si vous déplacez ou supprimez une réservation dans votre calendrier, prévenez vous-même le visiteur. Dans ce cas, nous ne lui écrivons pas.",
-    "broken": "Votre calendrier doit être reconnecté."
+    "broken": "Votre calendrier doit être reconnecté.",
+    "missing": {
+      "calendar": "Choisissez un calendrier.",
+      "service": "Ajoutez au moins une prestation.",
+      "name": "Donnez un nom à chaque prestation.",
+      "check": "Vérifiez le fuseau horaire, les horaires et les nombres."
+    }
   }
 };
 export default messages;

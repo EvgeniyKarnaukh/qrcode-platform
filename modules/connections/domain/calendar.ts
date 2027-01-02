@@ -28,3 +28,10 @@ export function parseCalendarSettings(raw:unknown):CalendarSettings|null{
  for(const s of v.services){if(!s||typeof s.id!=="string"||!/^[a-zA-Z0-9-]{1,64}$/.test(s.id)||services.some(x=>x.id===s.id)||typeof s.name!=="string"||!s.name.trim()||Array.from(s.name).length>80||!integer(s.minutes,5,720)||typeof s.price!=="string"||Array.from(s.price).length>60)return null;services.push({id:s.id,name:s.name.trim(),minutes:s.minutes,price:s.price.trim()});}
  return {calendarId:v.calendarId,timeZone:v.timeZone,hours,services,breakMinutes:v.breakMinutes,noticeMinutes:v.noticeMinutes,aheadDays:v.aheadDays};
 }
+/** Why settings cannot be saved yet, so the owner reads the real reason. */
+export function calendarSettingsIssue(s:CalendarSettings):"calendar"|"service"|"name"|"check"|null{
+ if(!s.calendarId)return "calendar";
+ if(!s.services.length)return "service";
+ if(s.services.some(v=>!v.name.trim()))return "name";
+ return parseCalendarSettings(s)?null:"check";
+}

@@ -68,7 +68,13 @@ const messages = {
     "useCalendar": "Je agenda",
     "useLink": "Een link",
     "moved": "Verplaats of verwijder je een afspraak in je agenda, laat het de bezoeker dan zelf weten. Wij sturen dan geen bericht.",
-    "broken": "Je agenda moet opnieuw worden gekoppeld."
+    "broken": "Je agenda moet opnieuw worden gekoppeld.",
+    "missing": {
+      "calendar": "Kies een agenda.",
+      "service": "Voeg minstens één dienst toe.",
+      "name": "Geef elke dienst een naam.",
+      "check": "Controleer de tijdzone, de werktijden en de getallen."
+    }
   }
 };
 export default messages;
