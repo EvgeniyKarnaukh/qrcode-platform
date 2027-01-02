@@ -1,5 +1,5 @@
 import pageMessages from "@/messages/page";
-import { getPage } from "@/modules/pages/server";
+import { getPage,pageDestinationLinks } from "@/modules/pages/server";
 import { accountHeading, accountField, accountQuiet, quietLinkClass } from "@/app/_components/chrome-classes";
 import { Facts } from "../../_lib/list";
 import { SheetTrigger } from "../../_lib/action-sheet";
@@ -39,6 +39,7 @@ export default function AdminCodePage({ params, searchParams }: PageProps<"/[lan
         ]);
         const actorEmails = await getUserEmails(actions.map((a) => a.actorId ?? ""));
         const content = code.contentType === "page" ? await getPage(code.id, code.name ?? code.slug) : null;
+        const links = content ? await pageDestinationLinks(code) : [];
         const p = pageMessages.en;
         const c = t.code;
         const pause = pauses.get(code.id);
@@ -61,7 +62,7 @@ export default function AdminCodePage({ params, searchParams }: PageProps<"/[lan
                 { label: p.admin.name, value: content.name },
                 { label: p.admin.text, value: content.text },
                 { label: p.admin.note, value: content.note },
-                { label: p.admin.link, value: content.button?.url },
+                { label: p.admin.link, value: links.map(link=>link.destination).join(" · ") },
                 { label: p.admin.phone, value: content.phone },
                 { label: p.admin.email, value: content.email },
                 { label: p.admin.address, value: content.address },
@@ -78,7 +79,7 @@ export default function AdminCodePage({ params, searchParams }: PageProps<"/[lan
               {code.status === "blocked" && <SheetTrigger title={t.panel.restoreQuestion} label={t.panel.restore} action={restoreCodeAction} testId="admin-code-restore" sheetId="admin-code-sheet" confirm={t.panel.restore} close={t.panel.close}>
                 <input type="hidden" name="codeId" value={code.id} /><label className="flex flex-col gap-1">{t.panel.whatChecked}<input data-sheet-focus name="note" required maxLength={2000} className={accountField} /></label>
               </SheetTrigger>}
-              {(content ? content.button?.url : code.destination) && <form action={checkLinkNowAction}><input type="hidden" name="codeId" value={code.id} /><button data-testid="admin-code-check" className={accountQuiet} type="submit">{t.panel.checkLink}</button></form>}
+              {(content ? links.length>0 : code.destination) && <form action={checkLinkNowAction}><input type="hidden" name="codeId" value={code.id} /><button data-testid="admin-code-check" className={accountQuiet} type="submit">{t.panel.checkLink}</button></form>}
             </div>
             <Section title={c.reports} empty={reports.length === 0}>
               {reports.map((r) => (

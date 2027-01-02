@@ -1,5 +1,6 @@
 import { getDestinationIssue } from "@/modules/codes";
 import { buildEmailPayload, buildPhonePayload } from "@/modules/qr-render";
+import {isPagePurpose,parsePurposes,validPurposes,type PagePurpose,type PurposeSettings} from "./purpose.ts";
 import { ART, type ArtId } from "./art.ts";
 
 export const COLORS = {
@@ -15,6 +16,8 @@ export type Span = { from: string; to: string };
 export type Hours = { timeZone: string; days: Record<Day, Span[]> };
 export interface PageContent {
   v: 1;
+  purpose?: PagePurpose;
+  purposes?: PurposeSettings;
   cover: { kind: "art"; id: ArtId } | { kind: "photo"; file: string };
   color: PageColor;
   logo: { kind: "letter" } | { kind: "file"; file: string };
@@ -58,7 +61,7 @@ export function parsePage(raw: unknown, fallbackName = ""): PageContent {
     const r = obj(raw), c = obj(r.cover), l = obj(r.logo), b = obj(r.button), s = obj(r.show);
     const phone = str(r.phone, 60), email = str(r.email, 254);
     return {
-      v:1, cover:c.kind === "photo" && file(c.file) ? {kind:"photo",file:c.file} :
+      v:1, ...(isPagePurpose(r.purpose)?{purpose:r.purpose}:{}), ...(r.purposes&&typeof r.purposes==="object"&&!Array.isArray(r.purposes)?{purposes:parsePurposes(r.purposes)}:{}), cover:c.kind === "photo" && file(c.file) ? {kind:"photo",file:c.file} :
         {kind:"art",id:c.kind === "art" && typeof c.id === "string" && Object.hasOwn(ART,c.id) ? c.id as ArtId : "plain"},
       color:typeof r.color === "string" && Object.hasOwn(COLORS,r.color) ? r.color as PageColor : "teal",
       logo:l.kind === "file" && file(l.file) ? {kind:"file",file:l.file} : {kind:"letter"},
@@ -74,6 +77,9 @@ export type PageIssues = Partial<Record<keyof PageContent, "required"|"too-long"
 export function validatePage(input: unknown): PageIssues {
   const r = obj(input), issues: PageIssues = {};
   if (r.v !== 1) issues.v = "invalid";
+  if (r.purpose!==undefined&&!isPagePurpose(r.purpose)) issues.purpose="invalid";
+  if (r.purposes!==undefined&&!validPurposes(r.purposes)) issues.purposes="invalid";
+  if (isPagePurpose(r.purpose)&&!obj(r.purposes)[r.purpose]) issues.purposes="required";
   for (const [k,max] of Object.entries({name:60,text:200,note:600,address:200,phone:60,email:254}) as [keyof PageIssues,number][]) {
     const v = r[k];
     if (k === "name" && (typeof v !== "string" || !v.trim())) issues[k] = "required";

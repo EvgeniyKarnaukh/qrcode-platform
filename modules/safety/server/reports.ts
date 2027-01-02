@@ -1,6 +1,6 @@
 import "server-only";
 import { createHash } from "node:crypto";
-import { getPage } from "@/modules/pages/server";
+import { pageDestinationLinks } from "@/modules/pages/server";
 import { hostedContentFor } from "@/modules/codes";
 import { getCodeBySlug, type Code } from "@/modules/codes/server";
 import { optionalEnv, serviceSupabase } from "@/modules/core/server";
@@ -85,10 +85,11 @@ export async function submitReport(input: ReportInput & { ip: string | null }): 
   // Only web links go to Google. A hosted-page code (ADR 0012) holds Wi-Fi passwords or contact
   // details: check just a contact's website, never send the rest anywhere.
   const hosted = code.contentType === "url" ? null : hostedContentFor(code.contentType, code.destination);
-  const checkUrl =
-    code.contentType === "page" ? (await getPage(code.id).catch(() => null))?.button?.url ?? null : code.contentType === "url" ? code.destination : hosted?.type === "vcard" && hosted.website ? hosted.website : null;
-  if (checkUrl && (code.status === "active" || code.status === "archived")) {
-    const verdict = await checkDestination(checkUrl, "report", code.id);
+  const links = code.contentType === "page" ? await pageDestinationLinks(code).catch(() => []) :
+    [{destination:code.contentType === "url" ? code.destination : hosted?.type === "vcard" && hosted.website ? hosted.website : null,private:false}];
+  for (const link of links) {
+    if (!link.destination || !["active","archived"].includes(code.status)) continue;
+    const verdict = await checkDestination(link.destination, "report", code.id, link.private);
     checkText = verdict.verdict === "unsafe" ? `UNSAFE (${verdict.threats.join(", ")})` : verdict.verdict;
     if (verdict.verdict === "unsafe") {
       const paused = await pauseCode({
@@ -106,6 +107,7 @@ export async function submitReport(input: ReportInput & { ip: string | null }): 
           .update({ status: "actioned", handled_at: new Date().toISOString(), resolution_note: "Auto-paused after Google check" })
           .eq("id", report.id);
       }
+      if (autoPaused) break;
     }
   }
 

@@ -489,3 +489,17 @@ export async function switchOwnedCodeToPage(ownerId:string, codeId:string, conte
   if(code) await syncEdge(code);
   return true;
 }
+
+/** One transaction preserves the old scan destination on any failed save. */
+export async function saveOwnedCodePurpose(accountId:string,userId:string,codeId:string,version:string|null,content:object,form:object|null,booking:object|null,payment:object|null){
+  const {data,error}=await serviceSupabase().rpc("save_code_purpose",{p_account:accountId,p_user:userId,p_code:codeId,p_version:version,p_content:content,p_form:form,p_booking:booking,p_payment:payment});
+  if(error)throw new Error("Purpose save failed");
+  if(data&&!["conflict","image","denied"].includes(data)){const code=await getCodeById(codeId);if(code)await syncEdge(code);}
+  return data as string|null;
+}
+export async function switchOwnedCodePurpose(accountId:string,userId:string,codeId:string,purpose:string,version:string|null){
+  const {data,error}=await serviceSupabase().rpc("switch_code_purpose",{p_account:accountId,p_user:userId,p_code:codeId,p_purpose:purpose,p_version:version});
+  if(error)throw new Error("Purpose switch failed");
+  if(data&&!["denied","conflict"].includes(data)){const code=await getCodeById(codeId);if(code)await syncEdge(code);}
+  return data as string|null;
+}

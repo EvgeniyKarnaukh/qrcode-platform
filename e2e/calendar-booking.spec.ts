@@ -2,6 +2,7 @@ import {randomBytes} from "node:crypto";
 import {expect,test} from "@playwright/test";
 import {businessBuyer,captureC27,dismissCookies} from "./new-look-c27-helpers";
 import {signInBuyer} from "./helpers";
+import {parsePage,toPurpose} from "../modules/pages";
 test.use({timezoneId:"Europe/Warsaw"});
 test("calendar booking: OAuth, owner settings, race, cancel, failure and plan expiry",async({page,context,request},info)=>{
  test.setTimeout(180000);const fake="http://localhost:12116";await request.post(fake+"/control",{data:{reset:true}});
@@ -23,7 +24,16 @@ test("calendar booking: OAuth, owner settings, race, cancel, failure and plan ex
  const submit=(stamp:string,n:number)=>request.post("/api/pages/"+code!.slug+"/book?lang=en",{form:{service,start:timeValue,name:"Visitor "+n,email:"calendar-"+n+"@example.com",stamp,website:""}});
  const results=await Promise.all([submit(stamp1,1),submit(stamp2,2)]);expect(results.map(r=>r.status()).sort()).toEqual([200,409]);const winner=await results.find(r=>r.status()===200)!.text();expect(winner).toContain("You are booked");await page.setContent(winner);await captureC27(page,"calendar-booked");
  const manage=winner.match(/href="([^"]+)" data-testid="booking-manage"/)?.[1];expect(manage).toBeTruthy();const {data:booked}=await db.from("page_bookings").select("id,status,event_id,cancel_hash").eq("account_id",id).eq("status","booked");expect(booked).toHaveLength(1);expect((await (await request.get(fake+"/state")).json()).events).toHaveLength(1);
+ // C-46: stop showing booking without changing a booked visitor's cancellation link.
+ const stored=await db.from("code_pages").select("content,updated_at").eq("code_id",code!.id).single();
+ const privateSettings=await db.from("page_settings").select("booking").eq("code_id",code!.id).single();
+ expect(stored.error).toBeNull();expect(privateSettings.error).toBeNull();
+ const news=toPurpose(parsePage(stored.data!.content),null,privateSettings.data!.booking,"news");
+ const changed=await db.rpc("save_code_purpose",{p_account:id,p_user:id,p_code:code!.id,p_version:stored.data!.updated_at,p_content:news,p_form:null,p_booking:privateSettings.data!.booking,p_payment:null});
+ expect(changed.error).toBeNull();expect(changed.data).not.toBe("conflict");expect(changed.data).not.toBe("denied");
+ await page.goto("/qr/"+code!.slug);await expect(page.getByTestId("page-book-link")).toHaveCount(0);
  await page.goto(manage!);await captureC27(page,"calendar-manage");await page.getByTestId("booking-cancel").click();await page.getByTestId("booking-confirm-cancel").click();await expect(page.getByTestId("booking-cancel")).toHaveCount(0);expect((await (await request.get(fake+"/state")).json()).events).toHaveLength(0);
+ const restored=await db.rpc("switch_code_purpose",{p_account:id,p_user:id,p_code:code!.id,p_purpose:"book"});expect(restored.error).toBeNull();expect(restored.data).not.toBe("denied");
  const stamp3=await readStamp();expect(stamp3).not.toBe("");await page.waitForTimeout(2100);await request.post(fake+"/control",{data:{fail:true}});const failed=await submit(stamp3,3);expect(failed.status()).toBe(409);expect(await failed.text()).not.toContain("You are booked");
  const stamp4=await readStamp();expect(stamp4).not.toBe("");await page.waitForTimeout(2100);await request.post(fake+"/control",{data:{}});expect((await submit(stamp4,4)).status()).toBe(200);
  await request.post(fake+"/control",{data:{slow:true}});const slow=await request.get("/api/pages/"+code!.slug+"/slots?service="+service);expect(slow.status()).toBe(503);expect(await slow.json()).toEqual({available:false});await request.post(fake+"/control",{data:{}});

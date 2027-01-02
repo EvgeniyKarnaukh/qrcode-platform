@@ -8,8 +8,8 @@ export type ScreenResult = { allowed: true } | { allowed: false; threats: string
  * Only a confirmed Google match blocks the save; if Google is down or not set up,
  * the save goes ahead and the daily recheck covers it.
  */
-export async function screenDestination(url: string, context: CheckContext, codeId: string | null = null): Promise<ScreenResult> {
-  const verdict = await checkDestination(url, context, codeId);
+export async function screenDestination(url: string, context: CheckContext, codeId: string | null = null, privateLink = false): Promise<ScreenResult> {
+  const verdict = await checkDestination(url, context, codeId, privateLink);
   return verdict.verdict === "unsafe" ? { allowed: false, threats: verdict.threats } : { allowed: true };
 }
 

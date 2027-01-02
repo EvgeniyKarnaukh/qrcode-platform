@@ -1,4 +1,9 @@
 const messages = {
+  "page": {
+    "pay": "Continue to payment",
+    "payOn": "You pay on {host}. Check the amount there before you pay.",
+    "noTime": "No time that suits? Write to us"
+  },
   "kind": "Page",
   "call": "Call",
   "email": "Email",

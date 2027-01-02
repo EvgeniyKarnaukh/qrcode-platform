@@ -1,4 +1,9 @@
 const messages = {
+  "page": {
+    "pay": "Vai al pagamento",
+    "payOn": "Il pagamento avviene su {host}. Controlla lì l’importo prima di pagare.",
+    "noTime": "Nessun orario adatto? Scrivici"
+  },
   "kind": "Pagina",
   "call": "Chiama",
   "email": "Email",

@@ -80,9 +80,10 @@ export async function checkDestination(
   url: string,
   context: CheckContext,
   codeId: string | null = null,
+  privateLink = false,
 ): Promise<LinkVerdict> {
   const verdict = (await lookupLinks([url])).get(url) ?? { verdict: "skipped" };
-  await recordChecks([{ url, codeId, verdict }], context);
+  await recordChecks([{ url, codeId, verdict, privateLink }], context);
   return verdict;
 }
 
@@ -94,7 +95,7 @@ export async function checkDestinations(urls: string[], context: CheckContext): 
 }
 
 export async function recordChecks(
-  rows: { url: string; codeId: string | null; verdict: LinkVerdict }[],
+  rows: { url: string; codeId: string | null; verdict: LinkVerdict; privateLink?:boolean }[],
   context: CheckContext,
 ): Promise<void> {
   if (rows.length === 0) return;
@@ -103,7 +104,7 @@ export async function recordChecks(
     .from("link_checks")
     .insert(
       rows.map((r) => ({
-        url: r.url.slice(0, 2048),
+        url: r.privateLink ? "[private payment link]" : r.url.slice(0, 2048),
         code_id: r.codeId,
         verdict: r.verdict.verdict,
         threats: r.verdict.verdict === "unsafe" ? r.verdict.threats : [],
