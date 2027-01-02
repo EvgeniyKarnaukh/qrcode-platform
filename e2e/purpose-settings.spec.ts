@@ -20,6 +20,7 @@ test("five settings, save-only switching, Undo, expiry and plan gate",async({pag
   const tile=(p:string)=>page.getByTestId("code-kind-"+p);
   const capture=async(name:string)=>{
     await page.evaluate(()=>document.fonts.ready.then(()=>undefined));await expect(page).toHaveTitle(/\S/);
+    await expect(page.locator("main h1:visible")).toHaveCount(1); // not the streamed "Loading" shell
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
     await info.attach(name,{body:await page.screenshot({fullPage:true}),contentType:"image/png"});
     expect((await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa","wcag22aa"]).analyze()).violations).toEqual([]);
@@ -28,8 +29,11 @@ test("five settings, save-only switching, Undo, expiry and plan gate",async({pag
   await page.goto(detail);
   await expect(tile("link")).toHaveAttribute("aria-pressed","true");await capture("link-live");
   for(const kind of ["form","book","news","pay"]){
-    await tile(kind).press("Enter");
-    await expect(page.getByTestId("page-editor")).toBeVisible();
+    // A key pressed before the streamed page is hydrated is lost: press until the settings open.
+    await expect(async()=>{
+      if(!/purpose=/.test(page.url()))await tile(kind).press("Enter",{timeout:1_000});
+      await expect(page.getByTestId("page-editor")).toBeVisible({timeout:1_500});
+    }).toPass({timeout:15_000});
     expect((await scan()).headers().location).toBe(link);
     await page.getByTestId("purpose-title").fill("My "+kind);
     if(kind==="book")await page.getByTestId("page-book-url").fill("https://example.com/book");
@@ -68,8 +72,8 @@ test("five settings, save-only switching, Undo, expiry and plan gate",async({pag
   await page.goto(detail);await expect(tile("link")).toHaveAttribute("aria-pressed","true");expect((await scan()).headers().location).toBe(link);
   await tile("news").click();await expect(page.getByTestId("purpose-until")).toHaveValue("2000-01-01");await page.goto(detail);
   expect((await db.from("subscriptions").update({status:"canceled",current_period_end:new Date(0).toISOString()}).eq("user_id",id)).error).toBeNull();
-  await page.goto(detail);await tile("form").click();await expect(page.getByTestId("page-editor")).toHaveCount(0);await capture("plan-gate-form");
-  await page.goto(detail);await tile("book").click();await expect(page.getByTestId("page-editor")).toHaveCount(0);await capture("plan-gate-book");
+  await page.goto(detail);await tile("form").click();await expect(page.getByTestId("purpose-plan")).toBeVisible();await expect(page.getByTestId("page-editor")).toHaveCount(0);await capture("plan-gate-form");
+  await page.goto(detail);await tile("book").click();await expect(page.getByTestId("purpose-plan")).toBeVisible();await expect(page.getByTestId("page-editor")).toHaveCount(0);await capture("plan-gate-book");
   await page.setViewportSize({width:320,height:850});
   for(const lang of ["de","nl","pl","uk","tr"]){await page.goto("/"+lang+detail);await expect(tile("pay")).toBeVisible();await capture(lang+"-320");}
   expect((await db.from("codes").select("slug,style").eq("id",code!.id).single()).data).toEqual({slug:code!.slug,style:code!.style});

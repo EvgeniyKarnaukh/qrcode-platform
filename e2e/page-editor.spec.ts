@@ -32,6 +32,11 @@ async function pressUntilOpen(trigger:Locator,sheet:Locator){
     await expect(sheet).toBeVisible({timeout:500});
   }).toPass({timeout:15_000});
 }
+/** Saves and waits for the code's page. Next keeps that page hidden in the DOM behind the editor, so a tile alone proves nothing. */
+async function saveAndReturn(page:Page){
+  await saveButton(page).click();
+  await expect(page).toHaveURL(/\/dashboard\/codes\/[^/?]+$/);
+}
 const saveButton=(page:Page)=>page.getByTestId(page.viewportSize()!.width>=860?"page-save-desktop":"page-save-mobile");
 async function fillRow(page:Page,row:string,fields:Record<string,string>,info:TestInfo){
   await page.getByTestId("page-row-"+row).click();
@@ -101,7 +106,7 @@ test("buy page by card, keep canceled draft and print the same slug through both
   await page.getByTestId("page-hours-mon-0-from").fill("08:00");
   await capture(page,info,"hours");
   await page.getByTestId("page-sheet-hours").getByTestId("page-sheet-done").click();
-  await saveButton(page).click();
+  await saveAndReturn(page);
   await expect(page.getByTestId("code-kind-news")).toHaveAttribute("aria-pressed","true");
   const scanned=await request.get("/qr/"+slug,{headers:{"Accept-Language":"en"}});
   expect(await scanned.text()).toContain("Fresh bread today");
@@ -111,7 +116,7 @@ test("buy page by card, keep canceled draft and print the same slug through both
   await page.getByTestId("edit-page").click();
   await page.getByTestId("purpose-news-label").fill("");await page.getByTestId("purpose-news-url").fill("");
   for(const toggle of ["contact","hours"])await page.getByTestId("page-toggle-"+toggle).click();
-  await saveButton(page).click();
+  await saveAndReturn(page);
   await expect(page.getByTestId("code-kind-news")).toHaveAttribute("aria-pressed","true");
   expect(await (await request.get("/qr/"+slug)).text()).not.toContain("https://example.com/menu");
   await second.getByTestId("page-row-text").click();
@@ -123,7 +128,7 @@ test("buy page by card, keep canceled draft and print the same slug through both
   await page.getByTestId("edit-page").click();
   await page.getByTestId("purpose-news-label").fill("Menu");await page.getByTestId("purpose-news-url").fill("https://example.com/menu");
   for(const toggle of ["contact","hours"])await page.getByTestId("page-toggle-"+toggle).click();
-  await saveButton(page).click();
+  await saveAndReturn(page);
   await expect(page.getByTestId("code-kind-news")).toHaveAttribute("aria-pressed","true");
   expect(await (await request.get("/qr/"+slug)).text()).toContain("https://example.com/menu");
   await capture(page,info,"saved");
@@ -166,11 +171,13 @@ test("buy page by card, keep canceled draft and print the same slug through both
     await expect(pageChoice).toContainText(t.purpose.tile.news);
     await captureSwitchLayout(page,info,`${width}-${lang}-link`);
   }
-  await page.goto(detail);await pageChoice.press("Enter");
-  await expect(page.getByTestId("page-editor")).toBeVisible();
+  await page.goto(detail);await expect(async()=>{
+    if(!/purpose=/.test(page.url()))await pageChoice.press("Enter",{timeout:1_000});
+    await expect(page.getByTestId("page-editor")).toBeVisible({timeout:1_500});
+  }).toPass({timeout:15_000});
   expect((await request.get("/qr/"+slug,{maxRedirects:0})).headers().location).toBe(retained);
   await captureChoice(page,info,`${width}-news-draft`);
-  await saveButton(page).click();await expect(pageChoice).toHaveAttribute("aria-pressed","true");
+  await saveAndReturn(page);await expect(pageChoice).toHaveAttribute("aria-pressed","true");
   expect(await (await request.get("/qr/"+slug,{maxRedirects:0})).text()).toContain("Fresh bread today");
   await captureChoice(page,info,`${width}-news-chosen`);
   const restored=await qrPicture();expect(restored.text).toBe(original.text);expect(restored.bytes.equals(original.bytes)).toBe(true);
@@ -186,7 +193,7 @@ test("buy page by card, keep canceled draft and print the same slug through both
   expect((await db.from("code_pages").select("content").eq("code_id",code.id).single()).data!.content).toEqual(content);
   expect((await db.from("codes").update({status:"archived"}).eq("id",code.id)).error).toBeNull();
   await page.goto(detail);await expect(linkChoice).toHaveAttribute("aria-pressed","true");
-  await pageChoice.click();await saveButton(page).click();await expect(pageChoice).toHaveAttribute("aria-pressed","true");
+  await pageChoice.click();await saveAndReturn(page);await expect(pageChoice).toHaveAttribute("aria-pressed","true");
   expect((await db.from("codes").update({destination:"http://example.com/unsafe"}).eq("id",code.id)).error).toBeNull();
   await page.goto(detail);await linkChoice.click();await page.getByTestId("save-code").click();
   await expect(page.getByTestId("save-status")).not.toBeEmpty();
@@ -263,7 +270,7 @@ test("buy a page with credit; upload scrubbed images, handle R2 outage and prese
   await expect.poll(async()=> (await db.from("page_images").select("id").eq("account_id",owner)).data?.length).toBe(2);
   await expect(page.getByTestId("page-sheet-done")).toBeEnabled();
   await page.getByTestId("page-sheet-look").getByTestId("page-sheet-done").click();
-  await saveButton(page).click();
+  await saveAndReturn(page);
   await expect(page.getByTestId("code-kind-news")).toHaveAttribute("aria-pressed","true");
   await request.get("http://localhost:12112/__down?on=1");
   try{

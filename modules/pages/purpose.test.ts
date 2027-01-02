@@ -64,3 +64,9 @@ test("booking with form uses details only with working booking, and falls back t
  const fallback=renderPage({...args,content:book,form:renderForm}).html;
  assert.doesNotMatch(fallback,/<details/);assert.match(fallback,/data-testid="request-name"/);
 });
+
+test("a code without a name does not show its short code to visitors under the heading",()=>{
+ const pay=toPurpose(parsePage(null,args.slug),null,null,"pay"),payment={url:"https://buy.stripe.com/abc"};pay.purposes!.pay!.title="Deposit";
+ assert.doesNotMatch(renderPage({...args,content:pay,payment}).html,new RegExp(`<p class="muted">${args.slug}`));
+ assert.match(renderPage({...args,content:{...pay,name:"Fern & Field"},payment}).html,/<p class="muted">Fern/);
+});

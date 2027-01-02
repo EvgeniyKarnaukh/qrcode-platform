@@ -87,7 +87,7 @@ async function Detail({ params, searchParams }: Pick<PageProps<"/[lang]/dashboar
     const current: PagePurpose | "link" = code.contentType === "url" || ended ? "link" : currentPurpose(content, settings.form, settings.booking);
     const news = content.purposes?.news;
     const pay = content.purposes?.pay;
-    const date = news?.until?.date;
+    const date = news?.until && new Intl.DateTimeFormat(locale,{dateStyle:"long",timeZone:"UTC"}).format(new Date(news.until.date));
     const summary = current === "link" ? (ended && date ? format(editor.purpose.ended,{date}) : code.destination || editor.choose.linkEmpty)
       : current === "form" ? format(editor.purpose.summary.form,{email:settings.form?.sendTo || editor.row.empty})
       : current === "book" ? (settings.booking?.mode === "calendar" ? editor.purpose.myCalendar : settings.booking?.url || editor.row.empty)

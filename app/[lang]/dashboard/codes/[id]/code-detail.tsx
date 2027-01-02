@@ -172,7 +172,7 @@ export function CodeDetail({ code, t, copy, generator, team, domains, design, la
               const chosen=purposes.current===kind;
               return <button key={kind} type="button" data-testid={`code-kind-${kind}`} aria-pressed={chosen}
                 className={`col-span-2 ${i>=3?"col-span-3":""} min-[860px]:col-span-1 flex min-h-[76px] min-[860px]:min-h-[88px] min-w-0 flex-col items-center justify-center gap-1 rounded-2xl border px-1 py-2 text-center text-sm font-semibold [overflow-wrap:anywhere] ${chosen?"border-evergreen bg-aqua-soft ring-1 ring-evergreen":"border-line-strong hover:bg-quiet"}`}
-                onClick={e=>choose(kind,e.currentTarget)}><Icon name={{link:"link",form:"mail",book:"calendar",news:"receipt",pay:"card"}[kind] as "link"|"mail"|"calendar"|"receipt"|"card"} className="text-evergreen-deep"/><span className="min-w-0 max-w-full">{editor.purpose.tile[kind]}</span></button>;
+                onClick={e=>choose(kind,e.currentTarget)}><Icon name={({link:"link",form:"chat",book:"calendar",news:"megaphone",pay:"card"} as const)[kind]} className="text-evergreen-deep"/><span className="min-w-0 max-w-full">{editor.purpose.tile[kind]}</span></button>;
             })}
           </div>
           <div className="mt-4 flex min-w-0 flex-wrap items-center justify-between gap-3 rounded-2xl bg-aqua-soft p-4">
@@ -192,7 +192,7 @@ export function CodeDetail({ code, t, copy, generator, team, domains, design, la
         </div>
         <p role="status" className={copyState === "failed" ? "text-sm text-alert" : "sr-only"}>{copyState === "failed" ? copy.copyFailed : copyState === "copied" ? copy.copied : ""}</p>
         <Link data-testid="code-scans" href={code.scans.href} className={row}><span>{code.scans.linkText}</span><span className="ml-auto text-right text-[15px] text-muted">{code.scans.label}</span><Icon name="chevron-right" className="text-muted" /></Link>
-        {editable && <ScreenLink data-testid="design-code" href={designHref} aria-label={design.changeDesign} className={row}>{copy.design}<Icon name="chevron-right" className="text-muted" /></ScreenLink>}
+        {editable && <ScreenLink data-testid="design-code" href={designHref} className={row}>{copy.design}<Icon name="chevron-right" className="text-muted" /></ScreenLink>}
         <button type="button" data-testid="print-sizes" aria-haspopup="dialog" onClick={e => show("print", e.currentTarget)} className={`${row} w-full border-b text-left`}>{copy.pdfPrint}<Icon name="chevron-right" className="text-muted" /></button>
         {!editable && <div className="mt-4">{labelsText}</div>}
       </div>
