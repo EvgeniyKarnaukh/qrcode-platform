@@ -1,4 +1,49 @@
 const messages = {
+  "purpose": {
+    "tile": {
+      "link": "Link",
+      "form": "Formular",
+      "book": "Buchung",
+      "news": "Aktuelles",
+      "pay": "Zahlung"
+    },
+    "newsTitle": "Aktuelles oder Informationen",
+    "hint": {
+      "form": "Besucher hinterlassen ihre Daten, Sie erhalten eine E-Mail.",
+      "book": "Besucher wählen Tag und Uhrzeit.",
+      "news": "Ein Angebot, eine Veranstaltung oder wer Sie sind und wo man Sie findet.",
+      "pay": "Besucher zahlen über Ihren eigenen Zahlungslink."
+    },
+    "stillOpens": "Bis Sie speichern, öffnet der Code weiterhin „{name}“.",
+    "saveSwitch": "Speichern und umstellen",
+    "switched": "Gespeichert. Der Code öffnet es ab jetzt.",
+    "undo": "Rückgängig",
+    "undone": "Wieder wie vorher.",
+    "also": "Außerdem auf der Seite",
+    "heading": "Überschrift",
+    "shared": "Gleich für alle Seiten dieses Codes",
+    "formExtra": "Für alle, die keinen passenden Termin finden",
+    "bookWhere": "Wo wird gebucht?",
+    "myCalendar": "Mein Kalender",
+    "myBookLink": "Mein Buchungslink",
+    "buttonOptional": "Button (optional)",
+    "until": "Anzeigen bis (optional)",
+    "untilHint": "Nach diesem Tag öffnet der Code wieder Ihren Link. Lassen Sie das Feld leer, um die Seite zu behalten.",
+    "untilNoLink": "Für ein Enddatum speichern Sie zuerst einen Link unter „{name}“.",
+    "untilPast": "Wählen Sie heute oder einen späteren Tag.",
+    "ended": "Die Seite endete am {date}. Der Code öffnet Ihren Link.",
+    "payFor": "Wofür ist die Zahlung?",
+    "amount": "Betrag (optional)",
+    "payLink": "Ihr Zahlungslink",
+    "payHint": "Von {providers}. Das Geld geht direkt an Sie.",
+    "payWrong": "Diesen Zahlungslink kennen wir nicht. Nutzen Sie einen Link von {providers}.",
+    "inPlan": "In Business und Agency",
+    "planText": "Das gehört zu Business und Agency. Ihr Code funktioniert auch ohne Tarif weiter.",
+    "summary": {
+      "form": "Anfragen gehen an {email}",
+      "news": "{title}, bis {date}"
+    }
+  },
   "kind": {
     "question": "Was soll der Code öffnen?",
     "website": "Meine Website",
@@ -12,17 +57,7 @@ const messages = {
   "choose": {
     "link": "Mein Link",
     "linkEmpty": "Noch kein Link",
-    "page": "Landingpage",
-    "pageHint": "Eine Seite, die wir für Sie erstellen. Keine Website nötig.",
     "now": "Öffnet sich jetzt"
-  },
-  "switch": {
-    "title": "Landingpage statt Ihres Links öffnen?",
-    "text": "Der gedruckte Code bleibt gleich. Ihr Link bleibt gespeichert, Sie können jederzeit zurück.",
-    "confirm": "Landingpage öffnen",
-    "back": "Ihren Link statt der Landingpage öffnen?",
-    "backText": "Der gedruckte Code bleibt gleich. Ihre Landingpage bleibt gespeichert, Sie können jederzeit zurück.",
-    "backConfirm": "Meinen Link öffnen"
   },
   "same": "Ihr gedruckter Code bleibt gleich.",
   "title": "Ihre Seite",

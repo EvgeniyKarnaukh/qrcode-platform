@@ -68,7 +68,7 @@ const AREAS = [
   [/^app\/\[lang\]\/(support|report|codex|developers|terms|privacy|dpa|refund-policy|digest)\//, ["new-look-rest", "support-email"]],
   [/^app\/\[lang\]\/(not-found\.tsx|\[\.\.\.missing\]\/)/, ["new-look-rest"]],
   [/^app\/\[lang\]\/dashboard\/(page\.tsx|code-card\.tsx|code-list-controls\.tsx|compact-row\.tsx|credits-bar\.tsx|data-row\.tsx|account-notice\.tsx|subscription-card\.tsx|organization\.tsx|your-data\.tsx)$/, ["new-look-codes", "new-look-many-codes", "dashboard-organization"]],
-  [/^app\/\[lang\]\/dashboard\/(design-editor\.tsx|codes\/)/, ["new-look-codes", "new-look-kits", "turtle-frame"]],
+  [/^app\/\[lang\]\/dashboard\/(design-editor\.tsx|codes\/)/, ["new-look-codes", "new-look-kits", "turtle-frame", "purpose-settings", "page-editor", "page-requests", "connections", "calendar-booking", "code-purpose"]],
   [/^app\/\[lang\]\/dashboard\/brand-kits\//, ["new-look-kits"]],
   [/^app\/\[lang\]\/dashboard\/bulk\//, ["new-look-many-codes"]],
   [/^app\/\[lang\]\/dashboard\/clients\//, ["new-look-clients", "agency-ui"]],

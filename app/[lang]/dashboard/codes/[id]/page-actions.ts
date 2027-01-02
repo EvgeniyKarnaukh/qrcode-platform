@@ -122,3 +122,16 @@ export async function switchPurpose(codeId:string,purpose:PagePurpose):Promise<P
     return saved(await switchOwnedCodePurpose(account.accountId,account.userId,codeId,purpose,version));
   }catch{return {error:"failed"};}
 }
+
+/** Undo a switch to Link using only the retained page owned by this account. */
+export async function restorePurpose(codeId:string,purpose:PagePurpose):Promise<PageSaveResult>{
+  if(!isPagePurpose(purpose))return {error:"failed"};
+  const account=await editorAccount();
+  if(!account)return {error:"failed"};
+  const code=await getCodeById(codeId);
+  if(!code||code.ownerId!==account.accountId||!["url","page"].includes(code.contentType))return {error:"failed"};
+  if(code.contentType==="page")return switchPurpose(codeId,purpose);
+  const [{content,version},settings]=await Promise.all([getEditablePage(codeId,code.name??code.slug),pagePurposeSettings(codeId,account.accountId)]);
+  const {toPurpose}=await import("@/modules/pages");
+  return savePurpose(codeId,version,toPurpose(content,settings.form,settings.booking,purpose));
+}

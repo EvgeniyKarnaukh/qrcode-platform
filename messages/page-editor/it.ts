@@ -1,4 +1,49 @@
 const messages = {
+  "purpose": {
+    "tile": {
+      "link": "Link",
+      "form": "Modulo",
+      "book": "Prenotazione",
+      "news": "Novità",
+      "pay": "Pagamento"
+    },
+    "newsTitle": "Novità o informazioni",
+    "hint": {
+      "form": "Le persone lasciano i loro dati, tu ricevi un’email.",
+      "book": "Le persone scelgono giorno e ora.",
+      "news": "Un’offerta, un evento, oppure chi sei e dove trovarti.",
+      "pay": "Le persone pagano con il tuo link di pagamento."
+    },
+    "stillOpens": "Finché non salvi, il codice apre ancora «{name}».",
+    "saveSwitch": "Salva e cambia",
+    "switched": "Salvato. Ora il codice lo apre.",
+    "undo": "Annulla",
+    "undone": "È tornato come prima.",
+    "also": "Anche sulla pagina",
+    "heading": "Titolo",
+    "shared": "Uguale per tutte le pagine di questo codice",
+    "formExtra": "Per chi non trova un orario adatto",
+    "bookWhere": "Dove si prenota?",
+    "myCalendar": "Il mio calendario",
+    "myBookLink": "Il mio link di prenotazione",
+    "buttonOptional": "Pulsante (facoltativo)",
+    "until": "Mostra fino al (facoltativo)",
+    "untilHint": "Dopo questo giorno il codice apre di nuovo il tuo link. Lascia vuoto per mantenere la pagina.",
+    "untilNoLink": "Per usare una data di fine, salva prima un link in «{name}».",
+    "untilPast": "Scegli oggi o un giorno successivo.",
+    "ended": "La pagina è terminata il {date}. Il codice apre il tuo link.",
+    "payFor": "A cosa serve il pagamento?",
+    "amount": "Importo (facoltativo)",
+    "payLink": "Il tuo link di pagamento",
+    "payHint": "Da {providers}. Il denaro arriva direttamente a te.",
+    "payWrong": "Non conosciamo questo link di pagamento. Usa un link di {providers}.",
+    "inPlan": "In Business e Agency",
+    "planText": "Fa parte di Business e Agency. Il tuo codice continua a funzionare anche senza piano.",
+    "summary": {
+      "form": "Le richieste vanno a {email}",
+      "news": "{title}, fino al {date}"
+    }
+  },
   "kind": {
     "question": "Che cosa deve aprire il codice?",
     "website": "Il mio sito web",
@@ -12,17 +57,7 @@ const messages = {
   "choose": {
     "link": "Il mio link",
     "linkEmpty": "Ancora nessun link",
-    "page": "Landing page",
-    "pageHint": "Una pagina che creiamo per te. Non serve un sito.",
     "now": "Si apre ora"
-  },
-  "switch": {
-    "title": "Aprire la landing page al posto del link?",
-    "text": "Il codice stampato resta uguale. Conserviamo il tuo link, puoi tornare indietro quando vuoi.",
-    "confirm": "Apri la landing page",
-    "back": "Aprire il link al posto della landing page?",
-    "backText": "Il codice stampato resta uguale. Conserviamo la tua landing page, puoi tornare indietro quando vuoi.",
-    "backConfirm": "Apri il mio link"
   },
   "same": "Il codice stampato resta uguale.",
   "title": "La tua pagina",

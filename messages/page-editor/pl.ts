@@ -1,4 +1,49 @@
 const messages = {
+  "purpose": {
+    "tile": {
+      "link": "Link",
+      "form": "Formularz",
+      "book": "Rezerwacja",
+      "news": "Ogłoszenie",
+      "pay": "Płatność"
+    },
+    "newsTitle": "Ogłoszenie lub informacje",
+    "hint": {
+      "form": "Klienci zostawiają swoje dane, a Ty dostajesz e-mail.",
+      "book": "Klienci wybierają dzień i godzinę.",
+      "news": "Oferta, wydarzenie albo kim jesteś i gdzie Cię znaleźć.",
+      "pay": "Klienci płacą przez Twój własny link do płatności."
+    },
+    "stillOpens": "Dopóki nie zapiszesz, kod nadal otwiera „{name}”.",
+    "saveSwitch": "Zapisz i przełącz",
+    "switched": "Zapisano. Kod już to otwiera.",
+    "undo": "Cofnij",
+    "undone": "Przywrócono poprzedni wybór.",
+    "also": "Dodatkowo na stronie",
+    "heading": "Nagłówek",
+    "shared": "Takie samo na wszystkich stronach tego kodu",
+    "formExtra": "Dla osób, które nie znajdą pasującego terminu",
+    "bookWhere": "Gdzie klienci rezerwują?",
+    "myCalendar": "Mój kalendarz",
+    "myBookLink": "Mój link do rezerwacji",
+    "buttonOptional": "Przycisk (opcjonalnie)",
+    "until": "Pokazuj do (opcjonalnie)",
+    "untilHint": "Po tym dniu kod znów otworzy Twój link. Zostaw puste, aby strona pozostała.",
+    "untilNoLink": "Aby ustawić datę końcową, najpierw zapisz link w „{name}”.",
+    "untilPast": "Wybierz dzisiejszy lub późniejszy dzień.",
+    "ended": "Strona zakończyła się {date}. Kod otwiera Twój link.",
+    "payFor": "Za co jest płatność?",
+    "amount": "Kwota (opcjonalnie)",
+    "payLink": "Twój link do płatności",
+    "payHint": "Z {providers}. Pieniądze trafiają bezpośrednio do Ciebie.",
+    "payWrong": "Nie znamy tego linku do płatności. Użyj linku z {providers}.",
+    "inPlan": "W planach Business i Agency",
+    "planText": "To część planów Business i Agency. Twój kod działa dalej także bez planu.",
+    "summary": {
+      "form": "Zgłoszenia trafiają na {email}",
+      "news": "{title}, do {date}"
+    }
+  },
   "kind": {
     "question": "Co ma otwierać kod?",
     "website": "Moja strona internetowa",
@@ -12,17 +57,7 @@ const messages = {
   "choose": {
     "link": "Mój link",
     "linkEmpty": "Nie ma jeszcze linku",
-    "page": "Landing page",
-    "pageHint": "Strona, którą zrobimy dla Ciebie. Bez własnej witryny.",
     "now": "Otwiera się teraz"
-  },
-  "switch": {
-    "title": "Otwierać landing page zamiast linku?",
-    "text": "Wydrukowany kod się nie zmieni. Zachowamy link, więc możesz do niego wrócić w każdej chwili.",
-    "confirm": "Otwieraj landing page",
-    "back": "Otwierać link zamiast landing page?",
-    "backText": "Wydrukowany kod się nie zmieni. Zachowamy Twój landing page, więc możesz do niego wrócić w każdej chwili.",
-    "backConfirm": "Otwieraj mój link"
   },
   "same": "Wydrukowany kod się nie zmieni.",
   "title": "Twoja strona",

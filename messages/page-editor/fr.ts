@@ -1,4 +1,49 @@
 const messages = {
+  "purpose": {
+    "tile": {
+      "link": "Lien",
+      "form": "Formulaire",
+      "book": "Réservation",
+      "news": "Infos",
+      "pay": "Paiement"
+    },
+    "newsTitle": "Actualité ou informations",
+    "hint": {
+      "form": "Les visiteurs laissent leurs coordonnées, vous recevez un e-mail.",
+      "book": "Les visiteurs choisissent un jour et une heure.",
+      "news": "Une offre, un événement, ou qui vous êtes et où vous trouver.",
+      "pay": "Les visiteurs paient avec votre propre lien de paiement."
+    },
+    "stillOpens": "Jusqu’à l’enregistrement, le code ouvre toujours « {name} ».",
+    "saveSwitch": "Enregistrer et changer",
+    "switched": "Enregistré. Le code l’ouvre dès maintenant.",
+    "undo": "Annuler",
+    "undone": "Retour au choix précédent.",
+    "also": "Aussi sur la page",
+    "heading": "Titre",
+    "shared": "Identique pour toutes les pages de ce code",
+    "formExtra": "Pour ceux qui ne trouvent pas d’horaire adapté",
+    "bookWhere": "Où les visiteurs réservent-ils ?",
+    "myCalendar": "Mon agenda",
+    "myBookLink": "Mon lien de réservation",
+    "buttonOptional": "Bouton (facultatif)",
+    "until": "Afficher jusqu’au (facultatif)",
+    "untilHint": "Après ce jour, le code ouvre de nouveau votre lien. Laissez vide pour garder la page.",
+    "untilNoLink": "Pour fixer une date de fin, enregistrez d’abord un lien sous « {name} ».",
+    "untilPast": "Choisissez aujourd’hui ou un jour suivant.",
+    "ended": "La page a pris fin le {date}. Le code ouvre votre lien.",
+    "payFor": "À quoi correspond le paiement ?",
+    "amount": "Montant (facultatif)",
+    "payLink": "Votre lien de paiement",
+    "payHint": "De {providers}. L’argent vous est versé directement.",
+    "payWrong": "Nous ne connaissons pas ce lien de paiement. Utilisez un lien de {providers}.",
+    "inPlan": "Dans Business et Agency",
+    "planText": "Cela fait partie de Business et Agency. Votre code continue de fonctionner sans offre.",
+    "summary": {
+      "form": "Les demandes vont à {email}",
+      "news": "{title}, jusqu’au {date}"
+    }
+  },
   "kind": {
     "question": "Que doit ouvrir le code ?",
     "website": "Mon site web",
@@ -12,17 +57,7 @@ const messages = {
   "choose": {
     "link": "Mon lien",
     "linkEmpty": "Pas encore de lien",
-    "page": "Landing page",
-    "pageHint": "Une page que nous créons pour vous. Aucun site nécessaire.",
     "now": "S’ouvre actuellement"
-  },
-  "switch": {
-    "title": "Ouvrir la landing page au lieu de votre lien ?",
-    "text": "Le code imprimé ne change pas. Nous gardons votre lien, vous pouvez y revenir à tout moment.",
-    "confirm": "Ouvrir la landing page",
-    "back": "Ouvrir votre lien au lieu de la landing page ?",
-    "backText": "Le code imprimé ne change pas. Nous gardons votre landing page, vous pouvez y revenir à tout moment.",
-    "backConfirm": "Ouvrir mon lien"
   },
   "same": "Votre code imprimé ne change pas.",
   "title": "Votre page",

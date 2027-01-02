@@ -15,15 +15,12 @@ test("contact requests: editor, scripted and plain POST, replay, quota, isolatio
  const {data:code}=await db.from("codes").select("id,slug").eq("owner_id",id).single();
  expect(code).toBeTruthy();
  const path="/qr/"+code!.slug,editor="/dashboard/codes/"+code!.id+"/page";
- await page.goto(editor);
- await page.getByTestId("page-row-form").click();
- await page.getByTestId("page-form-enabled").click();
+ await page.goto(editor+"?purpose=form");
  await page.getByTestId("page-form-date").click();
  const external=uniqueEmail("request-external");await page.getByTestId("page-form-email").fill(external);
  await captureC27(page,"form-settings");
- await page.getByTestId("page-sheet-form").getByTestId("page-sheet-done").click();
  await page.getByTestId(info.project.name==="mobile"?"page-save-mobile":"page-save-desktop").click();
- await expect(page.getByTestId("page-save-status")).toContainText("Saved.");
+ await expect(page.getByTestId("code-kind-form")).toHaveAttribute("aria-pressed","true");
  await expect.poll(async()=> (await request.get("http://localhost:12111/__emails/latest?to="+encodeURIComponent(external)+"&kind=page-confirm")).status()).toBe(200);
  await page.goto(path);
  await captureC27(page,"visitor-form");
