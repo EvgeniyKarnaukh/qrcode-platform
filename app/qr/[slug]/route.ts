@@ -10,8 +10,8 @@ import { getEntitlements } from "@/modules/entitlements/server";
 import { localeFromAcceptLanguage } from "@/modules/i18n";
 import { LINK_HOST_HEADER, opensOnHost, resolveRedirect, scanPage } from "@/modules/redirect";
 import { publishLinkHost } from "@/modules/redirect/server";
-import { parsePage, renderPage,formScript } from "@/modules/pages";
-import { getPage, pageOrigin,publicForm,publicBooking } from "@/modules/pages/server";
+import { parsePage, renderPage,formScript,endedNewsLink } from "@/modules/pages";
+import { getPage, pageOrigin,publicForm,publicBooking,publicPayment } from "@/modules/pages/server";
 import pageMessages from "@/messages/page";
 import hostedMessages from "@/messages/hosted";
 import scanPages from "@/messages/scan-pages/all";
@@ -68,16 +68,19 @@ export async function GET(request: Request, { params }: RouteContext<"/qr/[slug]
       // it here, so this route never counts content scans (no double counts).
       if (decision.record.contentType === "page" && code) {
         try {
-          const [content, messages, branded, form, booking] = await Promise.all([
+          const [content, messages, branded, form, booking,payment] = await Promise.all([
             // A slow or failed read never turns the code off (ADR 0003, README rule 1): show the name on the plain drawing.
             withPageDeadline(getPage(code.id, code.name ?? code.slug)).catch(() => parsePage(null, code.name ?? code.slug)),
             pageMessages.load(lang),
             showsOurName(code.ownerId),
             withPageDeadline(publicForm(code)).catch(()=>null),
             withPageDeadline(publicBooking(code)).catch(()=>null),
+            withPageDeadline(publicPayment(code)).catch(()=>null),
           ]);
+          const now=new Date(),ended=endedNewsLink(content,code.destination,now);
+          if(ended)return new Response(null,{status:302,headers:{Location:ended,"Cache-Control":"no-store"}});
           const origin = pageOrigin();
-          const { html } = renderPage({ content, messages, lang, slug, now: new Date(), origin, branded, form, booking });
+          const { html } = renderPage({ content, messages, lang, slug, now, origin, branded, form, booking,payment });
           return new Response(html, { headers: {
             "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex",
             "Content-Security-Policy": `default-src 'none'; style-src 'unsafe-inline'; script-src ${form?"'sha256-"+createHash("sha256").update(formScript).digest("base64")+"'":"'none'"}; img-src ${origin}; connect-src ${origin}; form-action ${origin}; base-uri 'none'; frame-ancestors 'none'`,

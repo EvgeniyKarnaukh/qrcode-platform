@@ -35,3 +35,7 @@ export async function listPageBookings(...args:Parameters<typeof import("./serve
 export async function cleanCalendarBookings(...args:Parameters<typeof import("./server/calendar-booking.ts").cleanCalendarBookings>){return (await import("./server/calendar-booking.ts")).cleanCalendarBookings(...args);}
 export async function nextPageBooking(...args:Parameters<typeof import("./server/calendar-booking.ts").nextPageBooking>){return (await import("./server/calendar-booking.ts")).nextPageBooking(...args);}
 export async function exportPageBookings(...args:Parameters<typeof import("./server/calendar-booking.ts").exportPageBookings>){return (await import("./server/calendar-booking.ts")).exportPageBookings(...args);}
+
+export async function pagePurposeSettings(...args:Parameters<typeof import("./server/purpose.ts").pagePurposeSettings>){return (await import("./server/purpose.ts")).pagePurposeSettings(...args);}
+export async function publicPayment(...args:Parameters<typeof import("./server/purpose.ts").publicPayment>){return (await import("./server/purpose.ts")).publicPayment(...args);}
+export async function pageDestinationLinks(...args:Parameters<typeof import("./server/purpose.ts").pageDestinationLinks>){return (await import("./server/purpose.ts")).pageDestinationLinks(...args);}

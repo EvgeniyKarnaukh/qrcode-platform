@@ -22,7 +22,7 @@ export async function runDailySafetyJob(options: { maxCodes?: number } = {}) {
       let after: string | null = null;
       let checkedKind = 0;
       while (checkedKind < max) {
-        const rows = await list(after, 200);
+        const rows: {id:string;destination:string|null;private?:boolean}[] = await list(after, 200);
         if (!rows.length) break;
         after = rows[rows.length - 1].id;
         const page = rows.filter(c => c.destination);
@@ -35,7 +35,7 @@ export async function runDailySafetyJob(options: { maxCodes?: number } = {}) {
         await recordChecks(
           page
             .filter((c) => verdicts.get(c.destination!)?.verdict !== "safe")
-            .map((c) => ({ url: c.destination!, codeId: c.id, verdict: verdicts.get(c.destination!)! })),
+            .map((c) => ({ url: c.destination!, codeId: c.id, verdict: verdicts.get(c.destination!)!, privateLink:c.private })),
           "recheck",
         );
         for (const c of unsafe) {

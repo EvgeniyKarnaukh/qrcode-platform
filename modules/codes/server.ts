@@ -21,6 +21,8 @@ export {
   listCodesPage,
   updateOwnedCode,
   switchOwnedCodeToPage,
+  saveOwnedCodePurpose,
+  switchOwnedCodePurpose,
 } from "./server/repository.ts";
 export type { EdgeHealth, EdgeJobResult } from "./server/edge-jobs.ts";
 export { drainEdgeQueue, edgeHealth, reconcileEdge, syncEdge } from "./server/edge-jobs.ts";

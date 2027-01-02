@@ -1,4 +1,9 @@
 const messages = {
+  "page": {
+    "pay": "Ödemeye geç",
+    "payOn": "Ödeme {host} üzerinde yapılır. Ödemeden önce tutarı orada kontrol edin.",
+    "noTime": "Uygun saat yok mu? Bize yazın"
+  },
   "kind": "Sayfa",
   "call": "Ara",
   "email": "E-posta",

@@ -1,9 +1,9 @@
 "use server";
 import {getCurrentUser} from "@/modules/auth/server";
 import {getAccountContext,hasPermission} from "@/modules/workspaces/server";
-import {getCodeById,switchOwnedCodeToPage} from "@/modules/codes/server";
-import {parsePage,validatePage,type PageContent,type PageIssues,parseForm,type FormSettings,parseBooking,type BookingSettings} from "@/modules/pages";
-import {editorBooking,saveOwnedPage,savePageAndForm,pageFormsEnabled,prepareConfirmation,sendFormConfirmation,savePageAndBooking} from "@/modules/pages/server";
+import {getCodeById,switchOwnedCodeToPage,saveOwnedCodePurpose,switchOwnedCodePurpose,type Code} from "@/modules/codes/server";
+import {parsePage,validatePage,type PageContent,type PageIssues,parseForm,type FormSettings,parseBooking,type BookingSettings,purposeFlags,paymentLink,parsePayment,isPagePurpose,type PaymentSettings,type PagePurpose} from "@/modules/pages";
+import {editorBooking,saveOwnedPage,savePageAndForm,pageFormsEnabled,prepareConfirmation,sendFormConfirmation,savePageAndBooking,pagePurposeSettings,getEditablePage} from "@/modules/pages/server";
 import {getEntitlements} from "@/modules/entitlements/server";
 import {can} from "@/modules/entitlements";
 import {connectionsEnabled,calendarSummary} from "@/modules/connections/server";
@@ -32,6 +32,7 @@ export async function savePage(codeId:string,version:string|null,content:PageCon
     if(!account)return {error:"failed"};
     const code=await getCodeById(codeId);
     if(!code||code.ownerId!==account.accountId||code.contentType!=="page"||!["active","archived"].includes(code.status))return {error:"failed"};
+    if(content.purpose)return savePurpose(codeId,version,content,form,booking);
     const issues=validatePage(content);
     if(Object.keys(issues).length)return {error:"invalid",issues};
     const parsed=parsePage(content);
@@ -51,5 +52,73 @@ export async function savePage(codeId:string,version:string|null,content:PageCon
     const confirmation=settings?await prepareConfirmation(codeId,account.accountId,settings).catch(()=>null):null;
     const sent=confirmation?await sendFormConfirmation(confirmation).catch(()=>false):false;
     return {version:result,confirmation:sent};
+  }catch{return {error:"failed"};}
+}
+
+type Settings=Awaited<ReturnType<typeof pagePurposeSettings>>;
+async function checkedPurpose(accountId:string,code:Code,content:PageContent,settings:Settings,prior:Settings):Promise<PageSaveResult|null>{
+  const issues=validatePage(content);
+  if(Object.keys(issues).length||!content.purpose)return {error:"invalid",issues};
+  const flags=purposeFlags(content),entitlements=flags.form||flags.booking?await getEntitlements(accountId):null;
+  if(flags.form&&(!settings.form||!pageFormsEnabled()||!entitlements||!can(entitlements,"page_form")))return {error:"invalid",issues:{show:"invalid"}};
+  if(flags.booking&&(!settings.booking||!connectionsEnabled()||!entitlements||!can(entitlements,"page_booking")))return {error:"invalid",issues:{show:"invalid"}};
+  if(flags.booking){
+    const book=parseBooking({...settings.booking,enabled:true});
+    if(!book)return {error:"invalid",issues:{show:"invalid"}};
+    if(book.mode==="calendar"){
+      const calendar=await calendarSummary(accountId);
+      if((calendar?.status!=="on"||!calendar.settings)&&JSON.stringify(prior.booking)!==JSON.stringify(book))return {error:"invalid",issues:{show:"invalid"}};
+    }
+  }
+  const news=content.purposes?.news;
+  if(content.purpose==="news"&&!news?.title.trim()&&!news?.text.trim()&&!content.name.trim()&&!content.text.trim())return {error:"invalid",issues:{purposes:"required"}};
+  if(content.purpose==="pay"&&(!content.purposes?.pay?.title.trim()||!settings.payment))return {error:"invalid",issues:{purposes:"required"}};
+  const links=[content.button?.url,news?.button?.url,settings.booking?.url,settings.payment?.url,news?.until?code.destination:null];
+  if(news?.until){try{if(!code.destination||!["http:","https:"].includes(new URL(code.destination).protocol))return {error:"invalid",issues:{purposes:"invalid"}};}catch{return {error:"invalid",issues:{purposes:"invalid"}};}}
+  for(const url of new Set(links.filter((v):v is string=>!!v))){
+    if(!(await screenDestination(url,"edit",code.id,!!paymentLink(url))).allowed)return {error:"unsafe",issues:{purposes:"invalid"}};
+  }
+  return null;
+}
+function saved(result:string|null):PageSaveResult{
+  if(result==="conflict")return {error:"changedElsewhere"};
+  if(result==="image")return {error:"invalid",issues:{cover:"invalid"}};
+  if(!result||result==="denied")return {error:"failed"};
+  revalidatePath("/[lang]/dashboard","page");
+  revalidatePath("/[lang]/dashboard/codes/[id]","page");
+  revalidatePath("/[lang]/dashboard/codes/[id]/page","page");
+  return {version:result};
+}
+export async function savePurpose(codeId:string,version:string|null,content:PageContent,form?:FormSettings,booking?:BookingSettings,payment?:PaymentSettings|null):Promise<PageSaveResult>{
+  try{
+    const account=await editorAccount();
+    if(!account)return {error:"failed"};
+    const code=await getCodeById(codeId);
+    if(!code||code.ownerId!==account.accountId||!["url","page"].includes(code.contentType)||!["active","archived"].includes(code.status))return {error:"failed"};
+    const issues=validatePage(content);if(Object.keys(issues).length)return {error:"invalid",issues};
+    const parsed=parsePage(content),flags=purposeFlags(parsed),prior=await pagePurposeSettings(codeId,account.accountId);
+    const settings={
+      form:form===undefined?prior.form:parseForm({...form,enabled:flags.form}),
+      booking:booking===undefined?prior.booking:parseBooking({...booking,enabled:flags.booking}),
+      payment:payment===undefined?prior.payment:parsePayment(payment),
+    };
+    if(form!==undefined&&!settings.form||booking!==undefined&&!settings.booking||payment!=null&&!settings.payment)return {error:"invalid",issues:{purposes:"invalid"}};
+    const error=await checkedPurpose(account.accountId,code,parsed,settings,prior);
+    if(error)return error;
+    const result=saved(await saveOwnedCodePurpose(account.accountId,account.userId,codeId,version,parsed,settings.form,settings.booking,settings.payment));
+    if("error" in result)return result;
+    const confirmation=flags.form&&settings.form?await prepareConfirmation(codeId,account.accountId,{...settings.form,enabled:true}).catch(()=>null):null;
+    return {...result,confirmation:confirmation?await sendFormConfirmation(confirmation).catch(()=>false):false};
+  }catch{return {error:"failed"};}
+}
+export async function switchPurpose(codeId:string,purpose:PagePurpose):Promise<PageSaveResult>{
+  try{
+    const account=await editorAccount();if(!account||!isPagePurpose(purpose))return {error:"failed"};
+    const code=await getCodeById(codeId);
+    if(!code||code.ownerId!==account.accountId||code.contentType!=="page"||!["active","archived"].includes(code.status))return {error:"failed"};
+    const [{content,version},settings]=await Promise.all([getEditablePage(codeId,code.name??code.slug),pagePurposeSettings(codeId,account.accountId)]);
+    const error=await checkedPurpose(account.accountId,code,{...content,purpose},settings,settings);
+    if(error)return error;
+    return saved(await switchOwnedCodePurpose(account.accountId,account.userId,codeId,purpose,version));
   }catch{return {error:"failed"};}
 }

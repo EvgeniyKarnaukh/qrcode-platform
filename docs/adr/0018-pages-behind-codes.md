@@ -64,3 +64,16 @@ sitemap and structured data are localized and describe the paid product, not a
 free generator. Pricing lists optional tools by the shared entitlement and
 their configured availability. Legal Part A is published before enabling forms;
 direct CRM/calendar providers are not advertised in this launch.
+
+## C-46: purposes and private payment links
+
+Keep v1 and the original renderer branch for rows without a purpose. A purpose
+save locks the code and writes the shared page, retained settings, derived form
+and booking flags and content type atomically; the kept URL, slug and QR style
+are unchanged. Switching the type invalidates the kept page version. Payment
+links are account-scoped, allowlisted HTTPS provider links, screened by the same
+Google gate without storing the URL in the safety log. We do not process money.
+An ended news page redirects to a valid retained HTTP(S) destination after its
+last local calendar day, without a second scan count. Without a retained URL
+or a readable page, the hosted page remains available. Apply the migration on
+staging before merging; rollback application code only, retaining the data.

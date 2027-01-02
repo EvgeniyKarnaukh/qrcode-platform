@@ -1,6 +1,6 @@
 "use server";
 
-import { getPage } from "@/modules/pages/server";
+import { pageDestinationLinks } from "@/modules/pages/server";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { getCodeForModeration } from "@/modules/codes/server";
@@ -60,8 +60,9 @@ export async function checkLinkNowAction(form: FormData) {
   const codeId = String(form.get("codeId") ?? "");
   if (!UUID.test(codeId)) back("/admin/codes", "failed");
   const code = await getCodeForModeration(codeId);
-  const destination = code?.contentType === "page" ? (await getPage(code.id)).button?.url : code?.destination;
-  if (!code || !destination) back(`/admin/codes/${codeId}`, "failed");
-  await checkDestination(destination, "recheck", code.id);
+  if (!code) back(`/admin/codes/${codeId}`, "failed");
+  const links = code.contentType === "page" ? await pageDestinationLinks(code) : [{destination:code.destination,private:false}];
+  if (!links.some(link=>link.destination)) back(`/admin/codes/${codeId}`, "failed");
+  for (const link of links) if (link.destination) await checkDestination(link.destination, "recheck", code.id, link.private);
   back(`/admin/codes/${codeId}`, "checked");
 }
