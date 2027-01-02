@@ -2,6 +2,7 @@
 import {useEffect,useRef,useState,useTransition,type ReactNode} from "react";
 import type {BookingMessages} from "@/messages/booking";
 import {ART,COLORS,DAYS,type PageContent,type Hours,type Span,type Day,type PageIssues,type FormSettings,type BookingSettings,parseBooking,emailAddress,type PagePurpose,type PurposeShow,type PaymentSettings,paymentLink,paymentProviderNames,purposeFlags,newsEnded} from "@/modules/pages";
+import {getDestinationIssue,normalizeHttpUrl} from "@/modules/codes";
 import {pageImageDimensions,pageImageLimit,stripCanvasImageMetadata,inspectPageImage} from "@/modules/files";
 import {format,formatParts,plural,type Locale} from "@/modules/i18n";
 import type {ConnectionsMessages} from "@/messages/connections";
@@ -61,6 +62,10 @@ export function PageEditor({id,slug,initial,locale,origin,link,t,m,unsafe,back,b
   const version=initial.version;
   const [sheet,setSheet]=useState<Row|"preview"|null>(null);
   const [error,setError]=useState("");
+  const [errorAt,setErrorAt]=useState<"button"|null>(null);
+  const errorLine=useRef<HTMLParagraphElement>(null);
+  // "Save" stands at the top or the bottom of a long page: bring the reason into view.
+  useEffect(()=>{if(error)errorLine.current?.scrollIntoView({block:"center"});},[error]);
   const [busy,start]=useTransition();
   const [uploading,setUploading]=useState(false);
   const navigating=useRef(false);
@@ -94,16 +99,26 @@ export function PageEditor({id,slug,initial,locale,origin,link,t,m,unsafe,back,b
   const saveLabel=switching?t.purpose.saveSwitch:t.save;
   const providers=new Intl.ListFormat(locale,{type:"disjunction"}).format(paymentProviderNames);
   const flags=purposeFlags(content);
-  const save=()=>{setError("");start(async()=>{
-    if(flags.form&&(!form||!emailAddress(form.sendTo.trim()))){if(purpose==="book")setSheet("form");else document.querySelector<HTMLElement>('[data-testid="page-form-email"]')?.focus();setError(t.error.email);return;}
-    if(flags.booking&&(!book||!parseBooking({...book,enabled:true}))){document.querySelector<HTMLElement>('[data-testid="page-book-url"]')?.focus();setError(conn.error.address);return;}
-    if(purpose==="pay"&&(!pay?.title.trim()||!paymentLink(payment))){document.querySelector<HTMLElement>(!pay?.title.trim()?'[data-testid="purpose-title"]':'[data-testid="purpose-payment-link"]')?.focus();setError(!paymentLink(payment)?format(t.purpose.payWrong,{providers}):t.error.nameMissing);return;}
-    if(purpose==="news"&&news?.until&&newsEnded(news.until,new Date())&&news.until.date!==initial.content.purposes?.news?.until?.date){setError(t.purpose.untilPast);return;}
-    const clean=purpose==="news"&&news?.button&&!news.button.label.trim()&&!news.button.url.trim()?{...content,purposes:{...content.purposes,news:{...news,button:null}}}:content;
-    const result=await savePurpose(id,version,clean,flags.form?form:undefined,flags.booking?book:undefined,purpose==="pay"?{url:payment}:undefined);
+  const fail=(message:string,field?:string,at:"button"|null=null)=>{if(field)document.querySelector<HTMLElement>(`[data-testid="${field}"]`)?.focus();setErrorAt(at);setError(message);};
+  const save=()=>{setError("");setErrorAt(null);
+    // People paste "shop.ie/menu": add https:// for them, and show it in the field.
+    const filled=(b:{label:string;url:string})=>b.label.trim()||b.url.trim()?{label:b.label,url:normalizeHttpUrl(b.url)}:null;
+    const clean:PageContent={...content,...(content.button?{button:filled(content.button)}:{}),...(news?{purposes:{...content.purposes,news:{...news,button:news.button&&filled(news.button)}}}:{})};
+    const cleanBook=book&&book.mode!=="calendar"?{...book,url:normalizeHttpUrl(book.url)}:book,cleanPayment=normalizeHttpUrl(payment);
+    setContent(clean);setBook(cleanBook);setPayment(cleanPayment);
+    start(async()=>{
+    if(flags.form&&(!form||!emailAddress(form.sendTo.trim()))){if(purpose==="book")setSheet("form");fail(t.error.email,"page-form-email");return;}
+    if(flags.booking&&(!cleanBook||!parseBooking({...cleanBook,enabled:true}))){const noLabel=!cleanBook?.label.trim();fail(noLabel?t.error.labelMissing:conn.error.address,noLabel?"page-book-label":"page-book-url");return;}
+    if(purpose==="pay"&&!pay?.title.trim()){fail(t.purpose.payFor+" "+t.row.empty+".","purpose-title");return;}
+    if(purpose==="pay"&&!paymentLink(cleanPayment)){fail(format(t.purpose.payWrong,{providers}),"purpose-payment-link");return;}
+    const button=clean.purposes?.news?.button;
+    if(purpose==="news"&&button&&!button.label.trim()){fail(t.error.labelMissing,"purpose-news-label","button");return;}
+    if(purpose==="news"&&button&&getDestinationIssue(button.url)){fail(conn.error.address,"purpose-news-url","button");return;}
+    if(purpose==="news"&&news?.until&&newsEnded(news.until,new Date())&&news.until.date!==initial.content.purposes?.news?.until?.date){fail(t.purpose.untilPast,"purpose-until");return;}
+    const result=await savePurpose(id,version,clean,flags.form?form:undefined,flags.booking?cleanBook:undefined,purpose==="pay"?{url:cleanPayment}:undefined);
     if("version" in result){
       navigating.current=true;
-      setSaved(JSON.stringify(content));setSavedForm(JSON.stringify(form));setSavedBook(JSON.stringify(book));setSavedPayment(payment);
+      setSaved(JSON.stringify(clean));setSavedForm(JSON.stringify(form));setSavedBook(JSON.stringify(cleanBook));setSavedPayment(cleanPayment);
       const query=new URLSearchParams();if(switching)query.set("previous",current);if(result.confirmation)query.set("confirmation","1");location.assign(back+(query.size?"?"+query:""));
     }
     else if(result.error==="invalid"){if(result.issues?.purposes||result.issues?.show)setError(t.error.failed);else setError(showError(result.issues));}
@@ -154,6 +169,7 @@ export function PageEditor({id,slug,initial,locale,origin,link,t,m,unsafe,back,b
   };
   const extras: {row:Row;key:keyof PurposeShow;note?:string}[]=[...(purpose==="book"&&forms?[{row:"form" as const,key:"form" as const,note:t.purpose.formExtra}]:[]),{row:"contact",key:"contact"},{row:"hours",key:"hours"},{row:"note",key:"note"},...(show.button||initial.content.purposes?.[purpose]?.show.button?[{row:"button" as const,key:"button" as const}]:[])];
   const rowButton=(row:Row,note?:string)=><button type="button" data-testid={`page-row-${row}`} className="flex min-w-0 flex-1 items-center gap-3 py-3 text-left" onClick={()=>open(row)}>{row==="form"?<Icon name="chat" className="text-evergreen-deep"/>:<PageIcon name={row==="book"?"hours":row}/>}<span className="min-w-0 flex-1"><strong className="block font-semibold">{t.row[row]}</strong><span className="block text-sm text-muted [overflow-wrap:anywhere]">{note??summary[row]}</span></span><Icon name="chevron-right" className="text-muted"/></button>;
+  const errorText=error&&!sheet?<p ref={errorLine} role="alert" data-testid="page-save-error" className="text-alert">{error}</p>:null;
   const title=purpose==="news"?t.purpose.newsTitle:purpose==="form"?t.row.form:t.purpose.tile[purpose];
   return <main className="mx-auto w-full max-w-[1000px] px-4 pb-28 pt-5 sm:px-8" data-testid="page-editor">
     <a href={back} className="mb-3 hidden min-h-11 no-underline sm:inline-flex items-center gap-1 text-muted"><Icon name="chevron-left"/>{backText}</a>
@@ -170,12 +186,12 @@ export function PageEditor({id,slug,initial,locale,origin,link,t,m,unsafe,back,b
           <fieldset className="flex min-w-0 flex-col gap-3"><legend className="font-semibold">{t.purpose.buttonOptional}</legend>
           <div className="grid grid-cols-2 items-end gap-2.5"><Field id="purpose-news-label" label={t.field.label} max={30} value={news.button?.label??""} onChange={label=>patchPurpose({button:{label,url:news.button?.url??""}})}/>
           <Field id="purpose-news-url" label={t.field.link} type="url" value={news.button?.url??""} onChange={url=>patchPurpose({button:{label:news.button?.label??"",url}})}/></div>
-          {news.button&&<button type="button" className={accountQuiet} onClick={()=>patchPurpose({button:null})}>{t.look.remove}</button>}</fieldset>
+          {news.button&&<button type="button" className={accountQuiet} onClick={()=>{patchPurpose({button:null});setError("");}}>{t.look.remove}</button>}{errorAt==="button"&&errorText}</fieldset>
           {keptLink?<><Field id="purpose-until" label={t.purpose.until} type="date" value={news.until?.date??""} onChange={date=>patchPurpose({until:date?{date,timeZone:news.until?.timeZone??Intl.DateTimeFormat().resolvedOptions().timeZone}:undefined})}/><p className="text-sm text-muted">{t.purpose.untilHint}</p></>:<p>{format(t.purpose.untilNoLink,{name:t.purpose.tile.link})}</p>}
         </>}
         {purpose==="pay"&&pay&&<><Field id="purpose-amount" label={t.purpose.amount} value={pay.amount} max={20} onChange={amount=>patchPurpose({amount})}/><Field id="purpose-payment-link" label={t.purpose.payLink} value={payment} type="url" onChange={url=>{setPayment(url);setError("");}}/><p className="text-sm text-muted">{format(t.purpose.payHint,{providers})}</p></>}
       </div>
-      {error&&!sheet&&<p role="alert" data-testid="page-save-error" className="mt-4 text-alert">{error}</p>}
+      {!errorAt&&errorText&&<div className="mt-4">{errorText}</div>}
       <h2 className="mt-7 mb-2 font-semibold">{t.purpose.also}</h2><div className="divide-y divide-line border-y border-line">{extras.map(({row,key,note})=><div key={row} className="flex min-h-[76px] items-center gap-2">{rowButton(row,note)}<Toggle id={`page-toggle-${row}`} value={!!show[key]} label={t.row[row]} onChange={()=>toggleExtra(key,row)}/></div>)}</div>
       <h2 className="mt-7 mb-2 font-semibold">{t.purpose.shared}</h2><div className="divide-y divide-line border-y border-line">{(["text","look"] as const).map(row=><div key={row} className="flex min-h-[76px] items-center">{rowButton(row)}</div>)}</div>
     </div><div className="hidden min-[860px]:block">{preview}</div></div>

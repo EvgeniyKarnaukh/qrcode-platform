@@ -36,8 +36,19 @@ test("five settings, save-only switching, Undo, expiry and plan gate",async({pag
     }).toPass({timeout:15_000});
     expect((await scan()).headers().location).toBe(link);
     await page.getByTestId("purpose-title").fill("My "+kind);
-    if(kind==="book")await page.getByTestId("page-book-url").fill("https://example.com/book");
-    if(kind==="news")await page.getByTestId("purpose-news-text").fill("New announcement");
+    if(kind==="book")await page.getByTestId("page-book-url").fill("example.com/book");
+    if(kind==="news"){
+      await page.getByTestId("purpose-news-text").fill("New announcement");
+      // A half-filled button names what is missing, beside the button, and nothing is saved.
+      const why=page.locator("fieldset").getByTestId("page-save-error");
+      await page.getByTestId("purpose-news-label").fill("Menu");
+      await save();await expect(why).toContainText("https://");await expect(why).toBeInViewport();await expect(page.getByTestId("purpose-news-url")).toBeFocused();
+      await page.getByTestId("purpose-news-label").fill("");await page.getByTestId("purpose-news-url").fill("example.com/menu");
+      await save();await expect(why).toHaveText("Add the words on the button.");await expect(page.getByTestId("purpose-news-label")).toBeFocused();
+      await expect(page.getByTestId("purpose-news-url")).toHaveValue("https://example.com/menu");
+      expect((await scan()).headers().location).toBe(link);
+      await page.getByTestId("purpose-news-label").fill("Menu");await page.getByTestId("purpose-news-url").fill("example.com/menu");
+    }
     if(kind==="pay"){
       await page.getByTestId("purpose-amount").fill("€12");
       await page.getByTestId("purpose-payment-link").fill("https://buy.stripe.com.example.org/test");
@@ -52,6 +63,7 @@ test("five settings, save-only switching, Undo, expiry and plan gate",async({pag
     }
     await save();await expect(tile(kind)).toHaveAttribute("aria-pressed","true");
     expect(await (await scan()).text()).toContain("My "+kind);
+    if(kind==="news")expect(await (await scan()).text()).toContain('href="https://example.com/menu"');
     await capture(kind+"-live");
     await page.getByTestId("purpose-undo").click();
     await expect(tile("link")).toHaveAttribute("aria-pressed","true");
