@@ -1,0 +1,332 @@
+{
+  "en": {
+    "help": {
+      "articles.make-page.steps.1": "Open the code in My codes. Under “What should the code open?” choose “News”, “Form”, “Booking” or “Payment”. Fill in the fields and switch on what you need, such as contact details and opening hours. Form and booking are part of Business and Agency.",
+      "articles.receive-requests.summary": "Let people leave their details after a scan. For Business and Agency.",
+      "articles.receive-requests.steps.0": "Open the code in My codes, choose “Form” and choose what to ask. Name and phone or email are always asked.",
+      "articles.booking-link.title": "Take bookings with your code",
+      "articles.booking-link.steps.1": "Open the code in My codes, choose “Booking”, paste the link and choose the words on the button.",
+      "articles.payment-page.title": "Take payments with your code",
+      "articles.payment-page.summary": "Open your own Stripe or PayPal payment link. Included with every permanent code.",
+      "articles.payment-page.steps.0": "Create a payment link in your own Stripe or PayPal account and copy it. We accept only services we know, so that nobody is led to a false payment page.",
+      "articles.payment-page.steps.1": "Open the code in My codes, choose “Payment”, write what it is for and paste the link. You can show an amount too, but the amount people pay is the one set in your link.",
+      "articles.payment-page.steps.2": "Save, scan the code and check the page. The money goes straight to you: we never hold it, take no share and cannot see who has paid. You find your payments in Stripe or PayPal, which may charge their own fee."
+    },
+    "seo": {
+      "/help/booking-link.title": "Take bookings with your code",
+      "/help/payment-page.title": "Take payments with your code",
+      "/help/payment-page.description": "Open your own Stripe or PayPal payment link. Included with every permanent code."
+    },
+    "landing": {
+      "pages.qr-code-contact-form.steps.1": "With Business or Agency, open the code in My codes, choose “Form” and choose what to ask.",
+      "pages.qr-code-landing-page.faq.2.q": "Can people pay me through the page?",
+      "pages.qr-code-landing-page.faq.2.a": "Yes, through your own Stripe or PayPal payment link. It comes with every permanent code. The money goes straight to you, and we take no share."
+    },
+    "pricing": {
+      "packs.included.1 (insert; the present items 1 to 4 move down)": "A payment page for your own Stripe or PayPal link"
+    },
+    "connections": {
+      "book.where": "Set it on each code: open the code in My codes and choose “Booking”."
+    },
+    "page-editor": {
+      "kind.pageHint": "A page we host for you: news, information or a payment link. No website needed. Included with every permanent code."
+    }
+  },
+  "de": {
+    "help": {
+      "articles.make-page.steps.1": "Öffnen Sie den Code in Meine Codes. Wählen Sie unter „Was soll der Code öffnen?“ „Aktuelles“, „Formular“, „Buchung“ oder „Zahlung“. Füllen Sie die Felder aus und schalten Sie ein, was Sie brauchen, etwa Kontaktdaten und Öffnungszeiten. Formular und Buchung gehören zu Business und Agency.",
+      "articles.receive-requests.summary": "Besucher hinterlassen nach dem Scan ihre Daten. Für Business und Agency.",
+      "articles.receive-requests.steps.0": "Öffnen Sie den Code in Meine Codes, wählen Sie „Formular“ und dann die Fragen. Name und Telefon oder E-Mail werden immer gefragt.",
+      "articles.booking-link.title": "Buchungen über Ihren Code erhalten",
+      "articles.booking-link.steps.1": "Öffnen Sie den Code in Meine Codes, wählen Sie „Buchung“, fügen Sie den Link ein und wählen Sie den Text auf dem Button.",
+      "articles.payment-page.title": "Zahlungen über Ihren Code erhalten",
+      "articles.payment-page.summary": "Öffnet Ihren eigenen Zahlungslink von Stripe oder PayPal. Bei jedem dauerhaften Code dabei.",
+      "articles.payment-page.steps.0": "Erstellen Sie in Ihrem eigenen Konto bei Stripe oder PayPal einen Zahlungslink und kopieren Sie ihn. Wir nehmen nur Dienste an, die wir kennen, damit niemand auf einer falschen Zahlungsseite landet.",
+      "articles.payment-page.steps.1": "Öffnen Sie den Code in Meine Codes, wählen Sie „Zahlung“, schreiben Sie, wofür die Zahlung ist, und fügen Sie den Link ein. Sie können auch einen Betrag anzeigen. Gezahlt wird aber der Betrag, der in Ihrem Link festgelegt ist.",
+      "articles.payment-page.steps.2": "Speichern Sie, scannen Sie den Code und prüfen Sie die Seite. Das Geld geht direkt an Sie: Wir verwahren es nie, behalten keinen Anteil und sehen nicht, wer gezahlt hat. Ihre Zahlungen finden Sie bei Stripe oder PayPal. Dort können eigene Gebühren anfallen."
+    },
+    "seo": {
+      "/help/booking-link.title": "Buchungen über Ihren Code erhalten",
+      "/help/payment-page.title": "Zahlungen über Ihren Code erhalten",
+      "/help/payment-page.description": "Öffnet Ihren eigenen Zahlungslink von Stripe oder PayPal. Bei jedem dauerhaften Code dabei."
+    },
+    "landing": {
+      "pages.qr-code-contact-form.steps.1": "Öffnen Sie mit Business oder Agency den Code in Meine Codes, wählen Sie „Formular“ und dann die Fragen.",
+      "pages.qr-code-landing-page.faq.2.q": "Kann man mich über die Seite bezahlen?",
+      "pages.qr-code-landing-page.faq.2.a": "Ja, über Ihren eigenen Zahlungslink von Stripe oder PayPal. Das gehört zu jedem dauerhaften Code. Das Geld geht direkt an Sie, wir behalten keinen Anteil."
+    },
+    "pricing": {
+      "packs.included.1 (insert; the present items 1 to 4 move down)": "Eine Zahlungsseite für Ihren eigenen Link von Stripe oder PayPal"
+    },
+    "connections": {
+      "book.where": "Für jeden Code einstellbar: Code in Meine Codes öffnen und „Buchung“ wählen."
+    },
+    "page-editor": {
+      "kind.pageHint": "Eine Seite bei uns: Aktuelles, Informationen oder ein Zahlungslink. Keine Website nötig. Bei jedem dauerhaften Code dabei."
+    }
+  },
+  "fr": {
+    "help": {
+      "articles.make-page.steps.1": "Ouvrez le code dans Mes codes. Sous « Que doit ouvrir le code ? », choisissez « Infos », « Formulaire », « Réservation » ou « Paiement ». Remplissez les champs et activez ce dont vous avez besoin, comme les coordonnées et les horaires. Le formulaire et la réservation font partie de Business et Agency.",
+      "articles.receive-requests.summary": "Les visiteurs laissent leurs coordonnées après le scan. Pour Business et Agency.",
+      "articles.receive-requests.steps.0": "Ouvrez le code dans Mes codes, choisissez « Formulaire », puis les questions. Le nom et un téléphone ou e-mail sont toujours demandés.",
+      "articles.booking-link.title": "Recevoir des réservations avec votre code",
+      "articles.booking-link.steps.1": "Ouvrez le code dans Mes codes, choisissez « Réservation », collez le lien et choisissez le texte du bouton.",
+      "articles.payment-page.title": "Recevoir des paiements avec votre code",
+      "articles.payment-page.summary": "Ouvre votre propre lien de paiement Stripe ou PayPal. Compris avec chaque code permanent.",
+      "articles.payment-page.steps.0": "Créez un lien de paiement dans votre propre compte Stripe ou PayPal et copiez-le. Nous n’acceptons que les services que nous connaissons, pour que personne n’arrive sur une fausse page de paiement.",
+      "articles.payment-page.steps.1": "Ouvrez le code dans Mes codes, choisissez « Paiement », indiquez à quoi correspond le paiement et collez le lien. Vous pouvez aussi afficher un montant, mais c’est celui défini dans votre lien qui est payé.",
+      "articles.payment-page.steps.2": "Enregistrez, scannez le code et vérifiez la page. L’argent vous est versé directement : nous ne le détenons jamais, ne prenons aucune part et ne voyons pas qui a payé. Vos paiements se trouvent dans Stripe ou PayPal, qui peuvent appliquer leurs propres frais."
+    },
+    "seo": {
+      "/help/booking-link.title": "Recevoir des réservations avec votre code",
+      "/help/payment-page.title": "Recevoir des paiements avec votre code",
+      "/help/payment-page.description": "Ouvre votre propre lien de paiement Stripe ou PayPal. Compris avec chaque code permanent."
+    },
+    "landing": {
+      "pages.qr-code-contact-form.steps.1": "Avec Business ou Agency, ouvrez le code dans Mes codes, choisissez « Formulaire », puis les questions.",
+      "pages.qr-code-landing-page.faq.2.q": "Peut-on me payer depuis la page ?",
+      "pages.qr-code-landing-page.faq.2.a": "Oui, avec votre propre lien de paiement Stripe ou PayPal. C’est compris avec chaque code permanent. L’argent vous est versé directement et nous ne prenons aucune part."
+    },
+    "pricing": {
+      "packs.included.1 (insert; the present items 1 to 4 move down)": "Une page de paiement pour votre propre lien Stripe ou PayPal"
+    },
+    "connections": {
+      "book.where": "À régler pour chaque code : ouvrez le code dans Mes codes et choisissez « Réservation »."
+    },
+    "page-editor": {
+      "kind.pageHint": "Une page hébergée chez nous : actualité, informations ou lien de paiement. Aucun site nécessaire. Comprise avec chaque code permanent."
+    }
+  },
+  "es": {
+    "help": {
+      "articles.make-page.steps.1": "Abra el código en Mis códigos. En «¿Qué debe abrir el código?», elija «Novedades», «Formulario», «Reserva» o «Pago». Rellene los campos y active lo que necesite, como el contacto y el horario. El formulario y la reserva forman parte de Business y Agency.",
+      "articles.receive-requests.summary": "Las personas dejan sus datos tras el escaneo. Para Business y Agency.",
+      "articles.receive-requests.steps.0": "Abra el código en Mis códigos, elija «Formulario» y después qué preguntar. El nombre y el teléfono o correo se piden siempre.",
+      "articles.booking-link.title": "Recibir reservas con su código",
+      "articles.booking-link.steps.1": "Abra el código en Mis códigos, elija «Reserva», pegue el enlace y elija el texto del botón.",
+      "articles.payment-page.title": "Recibir pagos con su código",
+      "articles.payment-page.summary": "Abre su propio enlace de pago de Stripe o PayPal. Incluido con cada código permanente.",
+      "articles.payment-page.steps.0": "Cree un enlace de pago en su propia cuenta de Stripe o PayPal y cópielo. Solo aceptamos servicios que conocemos, para que nadie llegue a una página de pago falsa.",
+      "articles.payment-page.steps.1": "Abra el código en Mis códigos, elija «Pago», escriba para qué es el pago y pegue el enlace. También puede mostrar un importe, pero se paga el que esté fijado en su enlace.",
+      "articles.payment-page.steps.2": "Guarde, escanee el código y revise la página. El dinero le llega directamente a usted: nunca lo retenemos, no nos quedamos con ninguna parte y no vemos quién ha pagado. Encontrará sus pagos en Stripe o PayPal, que pueden cobrar su propia comisión."
+    },
+    "seo": {
+      "/help/booking-link.title": "Recibir reservas con su código",
+      "/help/payment-page.title": "Recibir pagos con su código",
+      "/help/payment-page.description": "Abre su propio enlace de pago de Stripe o PayPal. Incluido con cada código permanente."
+    },
+    "landing": {
+      "pages.qr-code-contact-form.steps.1": "Con Business o Agency, abra el código en Mis códigos, elija «Formulario» y después qué preguntar.",
+      "pages.qr-code-landing-page.faq.2.q": "¿Me pueden pagar desde la página?",
+      "pages.qr-code-landing-page.faq.2.a": "Sí, con su propio enlace de pago de Stripe o PayPal. Está incluido con cada código permanente. El dinero le llega directamente a usted y no nos quedamos con ninguna parte."
+    },
+    "pricing": {
+      "packs.included.1 (insert; the present items 1 to 4 move down)": "Una página de pago para su propio enlace de Stripe o PayPal"
+    },
+    "connections": {
+      "book.where": "Se configura en cada código: abra el código en Mis códigos y elija «Reserva»."
+    },
+    "page-editor": {
+      "kind.pageHint": "Una página alojada por nosotros: novedades, información o un enlace de pago. No necesita sitio web. Incluida con cada código permanente."
+    }
+  },
+  "it": {
+    "help": {
+      "articles.make-page.steps.1": "Apri il codice in I miei codici. Sotto \"Che cosa deve aprire il codice?\" scegli \"Novità\", \"Modulo\", \"Prenotazione\" o \"Pagamento\". Compila i campi e attiva ciò che ti serve, come contatti e orari. Modulo e prenotazione fanno parte di Business e Agency.",
+      "articles.receive-requests.summary": "Le persone lasciano i loro dati dopo la scansione. Per Business e Agency.",
+      "articles.receive-requests.steps.0": "Apri il codice in I miei codici, scegli \"Modulo\" e poi che cosa chiedere. Nome e telefono o email sono sempre richiesti.",
+      "articles.booking-link.title": "Ricevere prenotazioni con il tuo codice",
+      "articles.booking-link.steps.1": "Apri il codice in I miei codici, scegli \"Prenotazione\", incolla il link e scegli il testo del pulsante.",
+      "articles.payment-page.title": "Ricevere pagamenti con il tuo codice",
+      "articles.payment-page.summary": "Apre il tuo link di pagamento Stripe o PayPal. Incluso in ogni codice permanente.",
+      "articles.payment-page.steps.0": "Crea un link di pagamento nel tuo account Stripe o PayPal e copialo. Accettiamo solo servizi che conosciamo, così nessuno finisce su una falsa pagina di pagamento.",
+      "articles.payment-page.steps.1": "Apri il codice in I miei codici, scegli \"Pagamento\", scrivi a cosa serve il pagamento e incolla il link. Puoi anche mostrare un importo, ma si paga quello impostato nel tuo link.",
+      "articles.payment-page.steps.2": "Salva, scansiona il codice e controlla la pagina. Il denaro arriva direttamente a te: non passa mai da noi, non tratteniamo nulla e non vediamo chi ha pagato. Trovi i pagamenti in Stripe o PayPal, che possono applicare le proprie commissioni."
+    },
+    "seo": {
+      "/help/booking-link.title": "Ricevere prenotazioni con il tuo codice",
+      "/help/payment-page.title": "Ricevere pagamenti con il tuo codice",
+      "/help/payment-page.description": "Apre il tuo link di pagamento Stripe o PayPal. Incluso in ogni codice permanente."
+    },
+    "landing": {
+      "pages.qr-code-contact-form.steps.1": "Con Business o Agency apri il codice in I miei codici, scegli \"Modulo\" e poi che cosa chiedere.",
+      "pages.qr-code-landing-page.faq.2.q": "Le persone possono pagarmi dalla pagina?",
+      "pages.qr-code-landing-page.faq.2.a": "Sì, con il tuo link di pagamento Stripe o PayPal. È incluso in ogni codice permanente. Il denaro arriva direttamente a te e non tratteniamo nulla."
+    },
+    "pricing": {
+      "packs.included.1 (insert; the present items 1 to 4 move down)": "Una pagina di pagamento per il tuo link Stripe o PayPal"
+    },
+    "connections": {
+      "book.where": "Si imposta per ogni codice: apri il codice in I miei codici e scegli \"Prenotazione\"."
+    },
+    "page-editor": {
+      "kind.pageHint": "Una pagina ospitata da noi: novità, informazioni o un link di pagamento. Non serve un sito. Inclusa in ogni codice permanente."
+    }
+  },
+  "pt": {
+    "help": {
+      "articles.make-page.steps.1": "Abra o código em Os meus códigos. Em \"O que deve abrir o código?\", escolha \"Novidades\", \"Formulário\", \"Marcação\" ou \"Pagamento\". Preencha os campos e ative o que precisa, como os contactos e o horário. O formulário e a marcação fazem parte do Business e do Agency.",
+      "articles.receive-requests.summary": "As pessoas deixam os seus dados depois de ler o código. Para Business e Agency.",
+      "articles.receive-requests.steps.0": "Abra o código em Os meus códigos, escolha \"Formulário\" e depois o que perguntar. Nome e telefone ou e-mail são sempre pedidos.",
+      "articles.booking-link.title": "Receber marcações com o seu código",
+      "articles.booking-link.steps.1": "Abra o código em Os meus códigos, escolha \"Marcação\", cole o link e escolha o texto do botão.",
+      "articles.payment-page.title": "Receber pagamentos com o seu código",
+      "articles.payment-page.summary": "Abre o seu próprio link de pagamento do Stripe ou do PayPal. Incluído em cada código permanente.",
+      "articles.payment-page.steps.0": "Crie um link de pagamento na sua própria conta do Stripe ou do PayPal e copie-o. Só aceitamos serviços que conhecemos, para que ninguém vá parar a uma página de pagamento falsa.",
+      "articles.payment-page.steps.1": "Abra o código em Os meus códigos, escolha \"Pagamento\", escreva a que se refere o pagamento e cole o link. Também pode mostrar um valor, mas o que se paga é o definido no seu link.",
+      "articles.payment-page.steps.2": "Guarde, leia o código e verifique a página. O dinheiro vai diretamente para si: nunca o guardamos, não ficamos com nenhuma parte e não vemos quem pagou. Encontra os pagamentos no Stripe ou no PayPal, que podem cobrar a sua própria comissão."
+    },
+    "seo": {
+      "/help/booking-link.title": "Receber marcações com o seu código",
+      "/help/payment-page.title": "Receber pagamentos com o seu código",
+      "/help/payment-page.description": "Abre o seu próprio link de pagamento do Stripe ou do PayPal. Incluído em cada código permanente."
+    },
+    "landing": {
+      "pages.qr-code-contact-form.steps.1": "Com Business ou Agency, abra o código em Os meus códigos, escolha \"Formulário\" e depois o que perguntar.",
+      "pages.qr-code-landing-page.faq.2.q": "Podem pagar-me através da página?",
+      "pages.qr-code-landing-page.faq.2.a": "Sim, com o seu próprio link de pagamento do Stripe ou do PayPal. Está incluído em cada código permanente. O dinheiro vai diretamente para si e não ficamos com nenhuma parte."
+    },
+    "pricing": {
+      "packs.included.1 (insert; the present items 1 to 4 move down)": "Uma página de pagamento para o seu link do Stripe ou do PayPal"
+    },
+    "connections": {
+      "book.where": "Define-se em cada código: abra o código em Os meus códigos e escolha \"Marcação\"."
+    },
+    "page-editor": {
+      "kind.pageHint": "Uma página alojada por nós: novidades, informações ou um link de pagamento. Não precisa de site. Incluída em cada código permanente."
+    }
+  },
+  "nl": {
+    "help": {
+      "articles.make-page.steps.1": "Open de code in Mijn codes. Kies onder ‘Wat moet de code openen?’ ‘Nieuws’, ‘Formulier’, ‘Boeking’ of ‘Betaling’. Vul de velden in en zet aan wat je nodig hebt, zoals contactgegevens en openingstijden. Formulier en boeking horen bij Business en Agency.",
+      "articles.receive-requests.summary": "Mensen laten na het scannen hun gegevens achter. Voor Business en Agency.",
+      "articles.receive-requests.steps.0": "Open de code in Mijn codes, kies ‘Formulier’ en kies wat je vraagt. Naam en telefoon of e-mail worden altijd gevraagd.",
+      "articles.booking-link.title": "Boekingen ontvangen met je code",
+      "articles.booking-link.steps.1": "Open de code in Mijn codes, kies ‘Boeking’, plak de link en kies de tekst op de knop.",
+      "articles.payment-page.title": "Betalingen ontvangen met je code",
+      "articles.payment-page.summary": "Opent je eigen betaallink van Stripe of PayPal. Inbegrepen bij elke permanente code.",
+      "articles.payment-page.steps.0": "Maak een betaallink in je eigen account bij Stripe of PayPal en kopieer die. We accepteren alleen diensten die we kennen, zodat niemand op een valse betaalpagina terechtkomt.",
+      "articles.payment-page.steps.1": "Open de code in Mijn codes, kies ‘Betaling’, schrijf waar de betaling voor is en plak de link. Je kunt ook een bedrag tonen, maar mensen betalen het bedrag dat in je link staat.",
+      "articles.payment-page.steps.2": "Sla op, scan de code en controleer de pagina. Het geld gaat rechtstreeks naar jou: wij bewaren het nooit, houden niets in en zien niet wie heeft betaald. Je vindt je betalingen bij Stripe of PayPal, die eigen kosten kunnen rekenen."
+    },
+    "seo": {
+      "/help/booking-link.title": "Boekingen ontvangen met je code",
+      "/help/payment-page.title": "Betalingen ontvangen met je code",
+      "/help/payment-page.description": "Opent je eigen betaallink van Stripe of PayPal. Inbegrepen bij elke permanente code."
+    },
+    "landing": {
+      "pages.qr-code-contact-form.steps.1": "Open met Business of Agency de code in Mijn codes, kies ‘Formulier’ en kies wat je vraagt.",
+      "pages.qr-code-landing-page.faq.2.q": "Kunnen mensen me via de pagina betalen?",
+      "pages.qr-code-landing-page.faq.2.a": "Ja, via je eigen betaallink van Stripe of PayPal. Dat hoort bij elke permanente code. Het geld gaat rechtstreeks naar jou en wij houden niets in."
+    },
+    "pricing": {
+      "packs.included.1 (insert; the present items 1 to 4 move down)": "Een betaalpagina voor je eigen link van Stripe of PayPal"
+    },
+    "connections": {
+      "book.where": "Stel dit per code in: open de code in Mijn codes en kies ‘Boeking’."
+    },
+    "page-editor": {
+      "kind.pageHint": "Een pagina bij ons: nieuws, informatie of een betaallink. Geen website nodig. Inbegrepen bij elke permanente code."
+    }
+  },
+  "pl": {
+    "help": {
+      "articles.make-page.steps.1": "Otwórz kod w Moje kody. W części „Co ma otwierać kod?” wybierz „Ogłoszenie”, „Formularz”, „Rezerwacja” lub „Płatność”. Wypełnij pola i włącz to, czego potrzebujesz, na przykład kontakt i godziny otwarcia. Formularz i rezerwacja są w planach Business i Agency.",
+      "articles.receive-requests.summary": "Klienci zostawiają swoje dane po zeskanowaniu. Dla Business i Agency.",
+      "articles.receive-requests.steps.0": "Otwórz kod w Moje kody, wybierz „Formularz”, a potem pytania. Imię i nazwisko oraz telefon lub e-mail są zawsze w formularzu.",
+      "articles.booking-link.title": "Jak przyjmować rezerwacje przez kod",
+      "articles.booking-link.steps.1": "Otwórz kod w Moje kody, wybierz „Rezerwacja”, wklej link i wpisz tekst przycisku.",
+      "articles.payment-page.title": "Jak przyjmować płatności przez kod",
+      "articles.payment-page.summary": "Otwiera Twój własny link do płatności Stripe lub PayPal. W cenie każdego stałego kodu.",
+      "articles.payment-page.steps.0": "Utwórz link do płatności na własnym koncie Stripe lub PayPal i skopiuj go. Przyjmujemy tylko usługi, które znamy, aby nikt nie trafił na fałszywą stronę płatności.",
+      "articles.payment-page.steps.1": "Otwórz kod w Moje kody, wybierz „Płatność”, napisz, czego dotyczy płatność, i wklej link. Możesz też pokazać kwotę, ale klient płaci tę, która jest ustawiona w Twoim linku.",
+      "articles.payment-page.steps.2": "Zapisz, zeskanuj kod i sprawdź stronę. Pieniądze trafiają prosto do Ciebie: nigdy ich nie przechowujemy, nie pobieramy prowizji i nie widzimy, kto zapłacił. Płatności znajdziesz w Stripe lub PayPal, które mogą pobierać własną opłatę."
+    },
+    "seo": {
+      "/help/booking-link.title": "Jak przyjmować rezerwacje przez kod",
+      "/help/payment-page.title": "Jak przyjmować płatności przez kod",
+      "/help/payment-page.description": "Otwiera Twój własny link do płatności Stripe lub PayPal. W cenie każdego stałego kodu."
+    },
+    "landing": {
+      "pages.qr-code-contact-form.steps.1": "W planie Business lub Agency otwórz kod w Moje kody, wybierz „Formularz”, a potem pytania.",
+      "pages.qr-code-landing-page.faq.2.q": "Czy można mi zapłacić przez tę stronę?",
+      "pages.qr-code-landing-page.faq.2.a": "Tak, przez Twój własny link do płatności Stripe lub PayPal. To jest w cenie każdego stałego kodu. Pieniądze trafiają prosto do Ciebie, a my nie pobieramy prowizji."
+    },
+    "pricing": {
+      "packs.included.1 (insert; the present items 1 to 4 move down)": "Strona płatności z Twoim linkiem Stripe lub PayPal"
+    },
+    "connections": {
+      "book.where": "Ustawisz to przy każdym kodzie: otwórz kod w Moje kody i wybierz „Rezerwacja”."
+    },
+    "page-editor": {
+      "kind.pageHint": "Strona u nas: ogłoszenie, informacje lub link do płatności. Bez własnej witryny. W cenie każdego stałego kodu."
+    }
+  },
+  "uk": {
+    "help": {
+      "articles.make-page.steps.1": "Відкрийте код у «Мої коди». Під запитанням «Що має відкривати код?» виберіть «Новини», «Форма», «Запис» або «Оплата». Заповніть поля та ввімкніть потрібне, наприклад контакти й години роботи. Форма та запис входять у Business і Agency.",
+      "articles.receive-requests.summary": "Люди залишають свої контакти після сканування. Для Business і Agency.",
+      "articles.receive-requests.steps.0": "Відкрийте код у «Мої коди», виберіть «Форма», а потім що питати. Ім’я та телефон або пошту питаємо завжди.",
+      "articles.booking-link.title": "Як приймати записи через код",
+      "articles.booking-link.steps.1": "Відкрийте код у «Мої коди», виберіть «Запис», вставте посилання та вкажіть напис на кнопці.",
+      "articles.payment-page.title": "Як приймати оплату через код",
+      "articles.payment-page.summary": "Відкриває ваше власне платіжне посилання Stripe або PayPal. Входить у кожен постійний код.",
+      "articles.payment-page.steps.0": "Створіть платіжне посилання у своєму акаунті Stripe або PayPal і скопіюйте його. Ми приймаємо лише відомі нам сервіси, щоб ніхто не потрапив на фальшиву сторінку оплати.",
+      "articles.payment-page.steps.1": "Відкрийте код у «Мої коди», виберіть «Оплата», напишіть, за що оплата, і вставте посилання. Можна показати й суму, але люди платять ту, що задана у вашому посиланні.",
+      "articles.payment-page.steps.2": "Збережіть, відскануйте код і перевірте сторінку. Гроші надходять одразу вам: ми їх не тримаємо, нічого не утримуємо й не бачимо, хто заплатив. Свої платежі ви знайдете в Stripe або PayPal, які можуть брати власну комісію."
+    },
+    "seo": {
+      "/help/booking-link.title": "Як приймати записи через код",
+      "/help/payment-page.title": "Як приймати оплату через код",
+      "/help/payment-page.description": "Відкриває ваше власне платіжне посилання Stripe або PayPal. Входить у кожен постійний код."
+    },
+    "landing": {
+      "pages.qr-code-contact-form.steps.1": "У Business або Agency відкрийте код у «Мої коди», виберіть «Форма», а потім що питати.",
+      "pages.qr-code-landing-page.faq.2.q": "Чи можна заплатити мені через сторінку?",
+      "pages.qr-code-landing-page.faq.2.a": "Так, через ваше власне платіжне посилання Stripe або PayPal. Це входить у кожен постійний код. Гроші надходять одразу вам, ми нічого не утримуємо."
+    },
+    "pricing": {
+      "packs.included.1 (insert; the present items 1 to 4 move down)": "Сторінка оплати з вашим посиланням Stripe або PayPal"
+    },
+    "connections": {
+      "book.where": "Налаштовується для кожного коду: відкрийте код у «Мої коди» й виберіть «Запис»."
+    },
+    "page-editor": {
+      "kind.pageHint": "Сторінка в нас: новини, інформація або платіжне посилання. Сайт не потрібен. Входить у кожен постійний код."
+    }
+  },
+  "tr": {
+    "help": {
+      "articles.make-page.steps.1": "Kodu Kodlarım bölümünde açın. \"Kod neyi açsın?\" altında \"Duyuru\", \"Form\", \"Randevu\" veya \"Ödeme\" seçeneğini seçin. Alanları doldurun, iletişim bilgileri ve çalışma saatleri gibi ihtiyacınız olanları açın. Form ve randevu Business ve Agency planlarına dahildir.",
+      "articles.receive-requests.summary": "İnsanlar taramadan sonra bilgilerini bırakır. Business ve Agency için.",
+      "articles.receive-requests.steps.0": "Kodu Kodlarım bölümünde açın, \"Form\" seçeneğini ve ne sorulacağını seçin. Ad ve telefon veya e-posta her zaman sorulur.",
+      "articles.booking-link.title": "Kodunuzla randevu alma",
+      "articles.booking-link.steps.1": "Kodu Kodlarım bölümünde açın, \"Randevu\" seçeneğini seçin, bağlantıyı yapıştırın ve düğme yazısını girin.",
+      "articles.payment-page.title": "Kodunuzla ödeme alma",
+      "articles.payment-page.summary": "Kendi Stripe veya PayPal ödeme bağlantınızı açar. Her kalıcı koda dahildir.",
+      "articles.payment-page.steps.0": "Kendi Stripe veya PayPal hesabınızda bir ödeme bağlantısı oluşturup kopyalayın. Kimse sahte bir ödeme sayfasına yönlendirilmesin diye yalnızca tanıdığımız hizmetleri kabul ediyoruz.",
+      "articles.payment-page.steps.1": "Kodu Kodlarım bölümünde açın, \"Ödeme\" seçeneğini seçin, ödemenin ne için olduğunu yazın ve bağlantıyı yapıştırın. Tutar da gösterebilirsiniz, ancak ödenen tutar bağlantınızda belirlenen tutardır.",
+      "articles.payment-page.steps.2": "Kaydedin, kodu tarayın ve sayfayı kontrol edin. Para doğrudan size gider: parayı hiçbir zaman tutmayız, pay almayız ve kimin ödediğini göremeyiz. Ödemelerinizi Stripe veya PayPal’da bulursunuz, bu hizmetler kendi ücretlerini alabilir."
+    },
+    "seo": {
+      "/help/booking-link.title": "Kodunuzla randevu alma",
+      "/help/payment-page.title": "Kodunuzla ödeme alma",
+      "/help/payment-page.description": "Kendi Stripe veya PayPal ödeme bağlantınızı açar. Her kalıcı koda dahildir."
+    },
+    "landing": {
+      "pages.qr-code-contact-form.steps.1": "Business veya Agency ile kodu Kodlarım bölümünde açın, \"Form\" seçeneğini ve ne sorulacağını seçin.",
+      "pages.qr-code-landing-page.faq.2.q": "Sayfa üzerinden bana ödeme yapılabilir mi?",
+      "pages.qr-code-landing-page.faq.2.a": "Evet, kendi Stripe veya PayPal ödeme bağlantınızla. Her kalıcı koda dahildir. Para doğrudan size gider, pay almayız."
+    },
+    "pricing": {
+      "packs.included.1 (insert; the present items 1 to 4 move down)": "Kendi Stripe veya PayPal bağlantınız için ödeme sayfası"
+    },
+    "connections": {
+      "book.where": "Her kodda ayarlanır: kodu Kodlarım bölümünde açın ve \"Randevu\" seçeneğini seçin."
+    },
+    "page-editor": {
+      "kind.pageHint": "Bizde barındırılan bir sayfa: duyuru, bilgi veya ödeme bağlantısı. Web sitesi gerekmez. Her kalıcı koda dahildir."
+    }
+  }
+}
