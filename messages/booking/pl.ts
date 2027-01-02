@@ -70,7 +70,13 @@ const messages = {
     "useCalendar": "Twój kalendarz",
     "useLink": "Link",
     "moved": "Jeśli przeniesiesz lub usuniesz rezerwację w kalendarzu, powiadom o tym gościa. My wtedy do niego nie piszemy.",
-    "broken": "Kalendarz trzeba połączyć ponownie."
+    "broken": "Kalendarz trzeba połączyć ponownie.",
+    "missing": {
+      "calendar": "Wybierz kalendarz.",
+      "service": "Dodaj co najmniej jedną usługę.",
+      "name": "Podaj nazwę każdej usługi.",
+      "check": "Sprawdź strefę czasową, godziny pracy i liczby."
+    }
   }
 };
 export default messages;

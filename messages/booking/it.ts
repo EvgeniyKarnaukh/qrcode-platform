@@ -68,7 +68,13 @@ const messages = {
     "useCalendar": "Il tuo calendario",
     "useLink": "Un link",
     "moved": "Se sposti o elimini una prenotazione nel calendario, avvisa tu il visitatore. In quel caso noi non gli scriviamo.",
-    "broken": "Il calendario va collegato di nuovo."
+    "broken": "Il calendario va collegato di nuovo.",
+    "missing": {
+      "calendar": "Scelga un calendario.",
+      "service": "Aggiunga almeno un servizio.",
+      "name": "Dia un nome a ogni servizio.",
+      "check": "Controlli il fuso orario, gli orari e i numeri."
+    }
   }
 };
 export default messages;

@@ -68,7 +68,13 @@ const messages = {
     "useCalendar": "Your calendar",
     "useLink": "A link",
     "moved": "If you move or delete a booking in your calendar, please tell the visitor yourself. We do not write to them then.",
-    "broken": "Your calendar needs to be connected again."
+    "broken": "Your calendar needs to be connected again.",
+    "missing": {
+      "calendar": "Choose a calendar.",
+      "service": "Add at least one service.",
+      "name": "Give every service a name.",
+      "check": "Check the time zone, working hours and numbers."
+    }
   }
 };
 export default messages;

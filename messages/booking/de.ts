@@ -68,7 +68,13 @@ const messages = {
     "useCalendar": "Ihr Kalender",
     "useLink": "Ein Link",
     "moved": "Wenn Sie eine Buchung in Ihrem Kalender verschieben oder löschen, informieren Sie den Besucher bitte selbst. Wir schreiben ihm dann nicht.",
-    "broken": "Ihr Kalender muss erneut verbunden werden."
+    "broken": "Ihr Kalender muss erneut verbunden werden.",
+    "missing": {
+      "calendar": "Wählen Sie einen Kalender.",
+      "service": "Fügen Sie mindestens eine Leistung hinzu.",
+      "name": "Geben Sie jeder Leistung einen Namen.",
+      "check": "Prüfen Sie Zeitzone, Arbeitszeiten und Zahlen."
+    }
   }
 };
 export default messages;

@@ -68,7 +68,13 @@ const messages = {
     "useCalendar": "Takviminiz",
     "useLink": "Bir bağlantı",
     "moved": "Takviminizde bir randevuyu taşır veya silerseniz lütfen ziyaretçiye kendiniz haber verin. Bu durumda biz yazmayız.",
-    "broken": "Takviminizin yeniden bağlanması gerekiyor."
+    "broken": "Takviminizin yeniden bağlanması gerekiyor.",
+    "missing": {
+      "calendar": "Bir takvim seçin.",
+      "service": "En az bir hizmet ekleyin.",
+      "name": "Her hizmete bir ad verin.",
+      "check": "Saat dilimini, çalışma saatlerini ve sayıları kontrol edin."
+    }
   }
 };
 export default messages;
