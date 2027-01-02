@@ -57,8 +57,8 @@ How to read it:
 | C-45 | Choice "My link" or "Landing page" directly on the code's page | codex | done | C-39 | 2 Jan | #152 |
 | C-43 | Booking in the owner's Google or Outlook calendar | codex | done | C-41, Google and Microsoft apps | after C-41 | #153 |
 | C-46 | One choice of five: data, scanned page, payment links, end date | codex | done | C-45 | 4 Jan | #158 |
-| C-47 | One choice of five: tiles on the code's page and short settings | codex | in-review | C-46 | after C-46 | #160 |
-| C-48 | One choice of five: help, prices, search pages | codex | queued | C-47 (texts ready: `specs/C-46/texts/words.json`) | after C-47 | |
+| C-47 | One choice of five: tiles on the code's page and short settings | codex | done | C-46 | after C-46 | #160 |
+| C-48 | One choice of five: help, prices, search pages | codex | ready | C-47 (texts ready: `specs/C-46/texts/words.json`) | after C-47 | |
 | C-25 | New look: Clients and Own domain | codex | done | C-23 | 27 Dec | #97 |
 | C-26 | New look: Brand kits and API | codex | done | C-25 | 28 Dec | #98 |
 | C-30 | New look: My codes, the page of one code and the account menu (mockup approved by the founder 26 Dec) | codex | done | C-26 | 28 Dec | #100 |
