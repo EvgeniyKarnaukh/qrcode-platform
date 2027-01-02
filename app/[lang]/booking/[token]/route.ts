@@ -2,7 +2,7 @@ import {bookingByToken,bookingWhen,bookingIcs,cancelBooking,bookingSlug,bookingM
 import {isLocale,href} from "@/modules/i18n";
 import {after} from "next/server";
 import copy from "@/messages/booking";
-import {document,esc,link,bookUrl,field} from "@/app/api/pages/[slug]/book/view";
+import {addToCalendar,document,esc,link,bookUrl,field} from "@/app/api/pages/[slug]/book/view";
 export async function GET(request:Request,{params}:RouteContext<"/[lang]/booking/[token]">){
  const {lang:raw,token}=await params,lang=isLocale(raw)?raw:"en",t=await copy.load(lang),r=await bookingByToken(token);
  if(!r)return document(lang,t.manage.title,esc(t.manage.past),404);
@@ -12,7 +12,7 @@ export async function GET(request:Request,{params}:RouteContext<"/[lang]/booking
  if(r.status==="cancelled")return document(lang,t.manage.title,details+`<p>${esc(t.manage.cancelled)}</p>`+(slug?link(bookUrl(slug,lang),t.visitor.another):""));
  if(Date.parse(r.starts_at)<=Date.now())return document(lang,t.manage.title,details+`<p>${esc(t.manage.past)}</p>`);
  if(u.searchParams.has("cancel")||u.searchParams.has("change"))return document(lang,t.manage.title,details+`<p>${esc(t.manage.ask)}</p><form method="post" action="${esc(url)}">${field("confirm","yes")}${field("change",u.searchParams.has("change")?"yes":"no")}<button data-testid="booking-confirm-cancel">${esc(t.manage.cancel)}</button></form>`+link(url,t.manage.keep));
- return document(lang,t.manage.title,details+link(url+"?cancel=1",t.manage.cancel,"booking-cancel")+link(url+"?change=1",t.visitor.another,"booking-change")+link(url+"?ics=1",t.visitor.addCalendar));
+ return document(lang,t.manage.title,details+link(url+"?cancel=1",t.manage.cancel,"booking-cancel")+link(url+"?change=1",t.visitor.another,"booking-change")+addToCalendar(r,url,t.visitor.addCalendar));
 }
 export async function POST(request:Request,{params}:RouteContext<"/[lang]/booking/[token]">){
  const {lang:raw,token}=await params,lang=isLocale(raw)?raw:"en",t=await copy.load(lang);

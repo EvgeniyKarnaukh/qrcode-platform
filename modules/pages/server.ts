@@ -22,7 +22,7 @@ export async function editorBooking(...args:Parameters<typeof import("./server/b
 export async function publicBooking(...args:Parameters<typeof import("./server/booking.ts").publicBooking>){return (await import("./server/booking.ts")).publicBooking(...args);}
 export async function savePageAndBooking(...args:Parameters<typeof import("./server/booking.ts").savePageAndBooking>){return (await import("./server/booking.ts")).savePageAndBooking(...args);}
 
-export {bookingWhen,bookingIcs} from "./domain/booking-visit.ts";
+export {bookingWhen,bookingIcs,bookingGoogleUrl} from "./domain/booking-visit.ts";
 export {bookingStamp} from "./server/booking-stamp.ts";
 export async function bookingContext(...args:Parameters<typeof import("./server/calendar-booking.ts").bookingContext>){return (await import("./server/calendar-booking.ts")).bookingContext(...args);}
 export async function bookingMail(...args:Parameters<typeof import("./server/calendar-booking.ts").bookingMail>){return (await import("./server/calendar-booking.ts")).bookingMail(...args);}

@@ -17,7 +17,7 @@ import {editorBooking} from "./booking.ts";
 import {getPage,pageOrigin} from "./repository.ts";
 import {emailAddress} from "../domain/requests.ts";
 import {verifyStamp,senderHash} from "../domain/stamp.ts";
-import {bookingWhen,bookingIcs} from "../domain/booking-visit.ts";
+import {bookingWhen,bookingIcs,bookingGoogleUrl} from "../domain/booking-visit.ts";
 const db=serviceSupabase,key=()=>optionalEnv("DIGEST_SIGNING_SECRET")??"bookings:"+requireEnv("SUPABASE_SECRET_KEY");
 const tokenFor=(id:string)=>createHmac("sha256",key()).update("booking:"+id).digest("base64url"),hash=(token:string)=>createHash("sha256").update(token).digest("hex");
 export type BookingRow={id:string;account_id:string;code_id:string|null;connection_id:string;calendar_id:string;service:CalendarService;page_name:string;place:string;time_zone:string;starts_at:string;ends_at:string;name:string;email:string;status:"held"|"booked"|"cancelled";event_id:string|null;lang:Locale;created_at:string;visitor_sent_at:string|null;owner_sent_at:string|null};
@@ -69,7 +69,7 @@ export async function bookingMail(id:string,cancelled=false){
  const subject=format(cancelled?t.mailVisitor.cancelSubject:t.mailVisitor.subject,{name:r.page_name,when}),ownerSubject=format(cancelled?ownerT.mailOwner.cancelSubject:ownerT.mailOwner.subject,{visitor:r.name,when:ownerWhen}),details=[r.page_name,r.service.name,when,r.time_zone,r.place].filter(Boolean).join(" · "),ownerDetails=[r.page_name,r.service.name,ownerWhen,r.time_zone,r.place].filter(Boolean).join(" · ");
  for(const [to,sub,lang,body,isVisitor,sent] of [[r.email,subject,r.lang,details,true,r.visitor_sent_at],[owner,ownerSubject,ownerLang,ownerDetails+" · "+r.name+" · "+r.email+" · "+(cancelled?"":ownerT.mailOwner.text),false,r.owner_sent_at]] as const){
   if(!to||!cancelled&&sent)continue;
-  const result=await sendEmail({to,subject:sub.replace(/[\r\n]/g," "),text:body+(isVisitor&&!cancelled?"\n"+link:""),html:emailDocument({title:sub,preheader:body,brand:"Lifetime QR Code",lang,body:html(paragraph(body),...(isVisitor&&!cancelled?[button(t.mailVisitor.manage,link)]:[])),footer:html("Lifetime QR Code")}),attachments:isVisitor&&!cancelled?[{filename:"booking.ics",content:bookingIcs(r),contentType:"text/calendar"}]:undefined,idempotencyKey:"calendar-"+id+"-"+(isVisitor?"visitor":"owner")+"-"+(cancelled?"cancel":"book")});
+  const result=await sendEmail({to,subject:sub.replace(/[\r\n]/g," "),text:body+(isVisitor&&!cancelled?"\n"+link+"\n"+t.visitor.addCalendar+" (Google): "+bookingGoogleUrl(r):""),html:emailDocument({title:sub,preheader:body,brand:"Lifetime QR Code",lang,body:html(paragraph(body),...(isVisitor&&!cancelled?[button(t.mailVisitor.manage,link),button(t.visitor.addCalendar+" (Google)",bookingGoogleUrl(r))]:[])),footer:html("Lifetime QR Code")}),attachments:isVisitor&&!cancelled?[{filename:"booking.ics",content:bookingIcs(r),contentType:"text/calendar"}]:undefined,idempotencyKey:"calendar-"+id+"-"+(isVisitor?"visitor":"owner")+"-"+(cancelled?"cancel":"book")});
   if(result.state==="sent"&&!cancelled)await db().from("page_bookings").update(isVisitor?{visitor_sent_at:new Date().toISOString()}:{owner_sent_at:new Date().toISOString()}).eq("id",id);
  }
 }

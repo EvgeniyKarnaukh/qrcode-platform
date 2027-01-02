@@ -4,7 +4,7 @@ import {isLocale,href,format,plural,type Locale} from "@/modules/i18n";
 import {after} from "next/server";
 import copy from "@/messages/booking";
 import pageCopy from "@/messages/page";
-import {document,esc,link,bookUrl,detailsView,servicesView,fallback} from "./view";
+import {addToCalendar,document,esc,link,bookUrl,detailsView,servicesView,fallback} from "./view";
 const locale=(u:URL):Locale=>{const l=u.searchParams.get("lang")??"";return isLocale(l)?l:"en";};
 const sender=(r:Request)=>r.headers.get("x-vercel-forwarded-for")?.split(",")[0]??"unknown";
 export async function GET(request:Request,{params}:RouteContext<"/api/pages/[slug]/book">){
@@ -30,7 +30,7 @@ export async function POST(request:Request,{params}:RouteContext<"/api/pages/[sl
  const data=new URLSearchParams(Buffer.concat(chunks).toString()),get=(k:string)=>data.get(k)??"",result=await makeBooking(slug,{service:get("service"),start:get("start"),name:get("name"),email:get("email"),stamp:get("stamp"),trap:get("website")},lang,sender(request)).catch(()=>({issue:"failed" as const}));
  if("token" in result&&result.token){const row=await bookingByToken(result.token);if(row){
   const sending=bookingMail(row.id).catch(()=>{});let timer:ReturnType<typeof setTimeout>|undefined;try{await Promise.race([sending,new Promise<void>(r=>{timer=setTimeout(r,3000);})]);}finally{clearTimeout(timer);}after(()=>sending);
-  const sent=(await bookingByToken(result.token))?.visitor_sent_at,url=href(lang,"/booking/"+result.token);return document(lang,t.visitor.doneTitle,`<p>${esc(row.page_name+" · "+bookingWhen(row,lang)+" · "+row.time_zone)}</p>${sent?`<p>${esc(t.visitor.doneText)}</p>`:""}${link(url+"?ics=1",t.visitor.addCalendar,"booking-ics")}${link(url,t.mailVisitor.manage,"booking-manage")}`);
+  const sent=(await bookingByToken(result.token))?.visitor_sent_at,url=href(lang,"/booking/"+result.token);return document(lang,t.visitor.doneTitle,`<p>${esc(row.page_name+" · "+bookingWhen(row,lang)+" · "+row.time_zone)}</p>${sent?`<p>${esc(t.visitor.doneText)}</p>`:""}${link(url,t.mailVisitor.manage,"booking-manage")}${addToCalendar(row,url,t.visitor.addCalendar)}`);
  }}
  const ctx=await bookingContext(slug).catch(()=>null),name=ctx?.page.name??"";
  return document(lang,name||t.visitor.book,`<p role="alert">${esc(format(t.visitor[result.issue??"failed"],{name}))}</p>${link(bookUrl(slug,lang,{service:get("service")}),t.visitor.another)}`,409);
